@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.com.toin.tpirateswg.tpirateswg.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "OverworldEffectsMixin",
+    "CloudRenderHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

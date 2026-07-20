@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "tpirateswg:pirates_generator",
+    "biome_source": {
+      "type": "tpirateswg:gerador_de_fronteira",
+      "mar_salmoura": "tpirateswg:mar_salmoura",
+      "larimar": "tpirateswg:larimar",
+      "mar_heliotropio": "tpirateswg:mar_heliotropio",
+      "polo_americio": "tpirateswg:polo_americio",
+      "polo_selenio": "tpirateswg:polo_selenio",
+      "warm_ocean": "minecraft:warm_ocean",
+      "land_a": "tpirateswg:plainsnew",
+      "land_b": "tpirateswg:forestnew",
+      "land_c": "tpirateswg:birchnew",
+      "land_d": "tpirateswg:snowytaiganew",
+      "radioactive_ocean": "tpirateswg:mar_radioativo",
+      "radioactive_land": "tpirateswg:mar_radioativo",
+      "cat_island": "tpirateswg:cat_island"
+    }
+  }
+}

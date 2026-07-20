@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "tpirateswg:cat_island",
+  "features": "tpirateswg:ore_wool_upper",
+  "step": "underground_ores"
+}

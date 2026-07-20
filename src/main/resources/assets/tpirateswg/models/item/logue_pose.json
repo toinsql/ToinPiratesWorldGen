@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tpirateswg:item/log_pose_00"
+  },
+  "overrides": [
+    { "predicate": { "angle": 0.0000001 }, "model": "tpirateswg:item/log_pose_00" },
+    { "predicate": { "angle": 0.0156250 }, "model": "tpirateswg:item/log_pose_01" },
+    { "predicate": { "angle": 0.0468750 }, "model": "tpirateswg:item/log_pose_02" },
+    { "predicate": { "angle": 0.0781250 }, "model": "tpirateswg:item/log_pose_03" },
+    { "predicate": { "angle": 0.1093750 }, "model": "tpirateswg:item/log_pose_04" },
+    { "predicate": { "angle": 0.1406250 }, "model": "tpirateswg:item/log_pose_05" },
+    { "predicate": { "angle": 0.1718750 }, "model": "tpirateswg:item/log_pose_06" },
+    { "predicate": { "angle": 0.2031250 }, "model": "tpirateswg:item/log_pose_07" },
+    { "predicate": { "angle": 0.2343750 }, "model": "tpirateswg:item/log_pose_08" },
+    { "predicate": { "angle": 0.2656250 }, "model": "tpirateswg:item/log_pose_09" },
+    { "predicate": { "angle": 0.2968750 }, "model": "tpirateswg:item/log_pose_10" },
+    { "predicate": { "angle": 0.3281250 }, "model": "tpirateswg:item/log_pose_11" },
+    { "predicate": { "angle": 0.3593750 }, "model": "tpirateswg:item/log_pose_12" },
+    { "predicate": { "angle": 0.3906250 }, "model": "tpirateswg:item/log_pose_13" },
+    { "predicate": { "angle": 0.4218750 }, "model": "tpirateswg:item/log_pose_14" },
+    { "predicate": { "angle": 0.4531250 }, "model": "tpirateswg:item/log_pose_15" },
+    { "predicate": { "angle": 0.4843750 }, "model": "tpirateswg:item/log_pose_16" },
+    { "predicate": { "angle": 0.5156250 }, "model": "tpirateswg:item/log_pose_17" },
+    { "predicate": { "angle": 0.5468750 }, "model": "tpirateswg:item/log_pose_18" },
+    { "predicate": { "angle": 0.5781250 }, "model": "tpirateswg:item/log_pose_19" },
+    { "predicate": { "angle": 0.6093750 }, "model": "tpirateswg:item/log_pose_20" },
+    { "predicate": { "angle": 0.6406250 }, "model": "tpirateswg:item/log_pose_21" },
+    { "predicate": { "angle": 0.6718750 }, "model": "tpirateswg:item/log_pose_22" },
+    { "predicate": { "angle": 0.7031250 }, "model": "tpirateswg:item/log_pose_23" },
+    { "predicate": { "angle": 0.7343750 }, "model": "tpirateswg:item/log_pose_24" },
+    { "predicate": { "angle": 0.7656250 }, "model": "tpirateswg:item/log_pose_25" },
+    { "predicate": { "angle": 0.7968750 }, "model": "tpirateswg:item/log_pose_26" },
+    { "predicate": { "angle": 0.8281250 }, "model": "tpirateswg:item/log_pose_27" },
+    { "predicate": { "angle": 0.8593750 }, "model": "tpirateswg:item/log_pose_28" },
+    { "predicate": { "angle": 0.8906250 }, "model": "tpirateswg:item/log_pose_29" },
+    { "predicate": { "angle": 0.9218750 }, "model": "tpirateswg:item/log_pose_30" },
+    { "predicate": { "angle": 0.9531250 }, "model": "tpirateswg:item/log_pose_31" },
+    { "predicate": { "angle": 0.9843750 }, "model": "tpirateswg:item/log_pose_00" }
+  ]
+}

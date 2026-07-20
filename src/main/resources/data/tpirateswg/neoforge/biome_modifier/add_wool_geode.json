@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "tpirateswg:cat_island",
+  "features": "tpirateswg:wool_geode",
+  "step": "local_modifications"
+}

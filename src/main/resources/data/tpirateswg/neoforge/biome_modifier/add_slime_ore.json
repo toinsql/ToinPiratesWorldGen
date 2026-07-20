@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "tpirateswg:mar_radioativo",
+  "features": "tpirateswg:ore_slime",
+  "step": "underground_ores"
+}
