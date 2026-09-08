@@ -818,9 +818,6 @@ public class CustomBiomeStructureSpawner {
             }
             if (structure == null) return false;
 
-            if (!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)) {
-                return false; // Only handle Jigsaw structures here
-            }
 
             // Extract start pool and parameters from the JigsawStructure via reflection
             net.minecraft.core.Holder<StructureTemplatePool> startPoolHolder = null;
@@ -861,15 +858,9 @@ public class CustomBiomeStructureSpawner {
             }
 
             if (startPoolHolder == null) {
-                // Try fallback: find the pool whose path matches cfg.name
-                String namePath = cfg.name.contains(":") ? cfg.name.substring(cfg.name.indexOf(':') + 1) : cfg.name;
-                for (var e : poolReg.entrySet()) {
-                    String poolPath = e.getKey().location().getPath();
-                    if (poolPath.equals(namePath) || poolPath.startsWith(namePath + "/") ||
-                        e.getKey().location().toString().equals(cfg.name)) {
-                        startPoolHolder = net.minecraft.core.Holder.direct(e.getValue());
-                        break;
-                    }
+                var poolEntry = findTemplatePool(poolReg, cfg.name);
+                if (poolEntry != null) {
+                    startPoolHolder = net.minecraft.core.Holder.direct(poolEntry.getValue());
                 }
             }
 
@@ -929,7 +920,7 @@ public class CustomBiomeStructureSpawner {
                     maxDepth,
                     startPos,
                     useExpansionHack,
-                    java.util.Optional.empty(),           // no heightmap override (fixed Y)
+                    java.util.Optional.of(Heightmap.Types.WORLD_SURFACE_WG), // natural island surface heightmap
                     maxDistFromCenter,
                     net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup.EMPTY,
                     net.minecraft.world.level.levelgen.structure.pools.DimensionPadding.ZERO,
