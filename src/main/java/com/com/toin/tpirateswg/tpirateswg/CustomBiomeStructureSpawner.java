@@ -188,7 +188,7 @@ public class CustomBiomeStructureSpawner {
                     return Map.entry(subRl, subOpt.get());
                 }
             }
-            for (String suffix : List.of("/start_pool", "/start", "/root", "/center", "/town_center", "_1", "_2", "/donut_arch", "/gingerbread_town")) {
+            for (String suffix : List.of("/start_pool", "/start", "/root", "/center", "/base", "/town_center", "/town_centers", "_1", "_2", "/donut_arch", "/gingerbread_town")) {
                 ResourceLocation poolRl = ResourceLocation.tryParse(rl.getNamespace() + ":" + sub + rl.getPath() + suffix);
                 if (poolRl != null) {
                     var poolOpt = registry.getOptional(ResourceKey.create(Registries.TEMPLATE_POOL, poolRl));
@@ -274,6 +274,29 @@ public class CustomBiomeStructureSpawner {
                                     return opt.get();
                                 }
                             }
+                        }
+                    }
+
+                    // ResourceLocation pointing directly to a registered TemplatePool
+                    if (val instanceof ResourceLocation poolLoc && poolReg != null) {
+                        LOGGER.info("[PiratesWG Debug] Field {} contained ResourceLocation: {}", f.getName(), poolLoc);
+                        var opt = poolReg.getOptional(poolLoc);
+                        if (opt.isPresent()) {
+                            LOGGER.info("[PiratesWG Debug] Resolved StructureTemplatePool from ResourceLocation field {}: {}", f.getName(), poolLoc);
+                            return opt.get();
+                        }
+                    }
+
+                    // ResourceKey<StructureTemplatePool>
+                    if (val instanceof net.minecraft.resources.ResourceKey<?> key &&
+                        net.minecraft.core.registries.Registries.TEMPLATE_POOL.equals(key.registryKey()) &&
+                        poolReg != null) {
+                        ResourceLocation poolLoc = key.location();
+                        LOGGER.info("[PiratesWG Debug] Field {} contained ResourceKey<StructureTemplatePool>: {}", f.getName(), poolLoc);
+                        var opt = poolReg.getOptional(poolLoc);
+                        if (opt.isPresent()) {
+                            LOGGER.info("[PiratesWG Debug] Resolved StructureTemplatePool from ResourceKey field {}: {}", f.getName(), poolLoc);
+                            return opt.get();
                         }
                     }
 
