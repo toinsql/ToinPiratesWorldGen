@@ -701,7 +701,7 @@ public class CustomBiomeStructureSpawner {
                         net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager tmplMgr = THREAD_TEMPLATE_MANAGER.get();
                         ChunkGenerator chunkGen = THREAD_CHUNK_GENERATOR.get();
                         if (regAccess != null && structState != null && tmplMgr != null && chunkGen != null) {
-                            jigsawPlaced = tryJigsawAssemblyAtSurface(level, regAccess, structState, tmplMgr, chunkGen, cfg, cPos, groundY, island);
+                            jigsawPlaced = tryJigsawAssemblyAtSurface(level, regAccess, structState, tmplMgr, chunkGen, cfg, cPos, groundY, island, chunk);
                         }
                         if (!jigsawPlaced) {
                             placeStructure(level, chunk, structureManager, cfg, new BlockPos(targetWorldX, placeY, targetWorldZ), random, minX, minZ);
@@ -730,7 +730,7 @@ public class CustomBiomeStructureSpawner {
             net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager tmplMgr = THREAD_TEMPLATE_MANAGER.get();
             ChunkGenerator chunkGen = THREAD_CHUNK_GENERATOR.get();
             if (regAccess != null && structState != null && tmplMgr != null && chunkGen != null) {
-                jigsawPlaced = tryJigsawAssemblyAtSurface(level, regAccess, structState, tmplMgr, chunkGen, cfg, cPos, groundY, island);
+                jigsawPlaced = tryJigsawAssemblyAtSurface(level, regAccess, structState, tmplMgr, chunkGen, cfg, cPos, groundY, island, chunk);
             }
             if (!jigsawPlaced) {
                 placeStructure(level, chunk, structureManager, cfg, new BlockPos(worldX, placeY, worldZ), random, minX, minZ);
@@ -786,7 +786,8 @@ public class CustomBiomeStructureSpawner {
             BiomeStructureConfig cfg,
             ChunkPos cPos,
             int groundY,
-            IslandMath.IslandData island) {
+            IslandMath.IslandData island,
+            ChunkAccess chunk) {
 
         if (level.getServer() == null) return false;
 
@@ -982,19 +983,39 @@ public class CustomBiomeStructureSpawner {
             }
 
             // Use non-blocking chunk access for registration to avoid deadlock
-            ChunkAccess chunkForReg = getChunkIfLoaded(level, cPos.x, cPos.z);
-            if (chunkForReg == null) {
-                LOGGER.warn("[PiratesWG Jigsaw] Chunk not loaded yet for StructureStart registration of '{}'", cfg.name);
-                try { chunkForReg = level.getChunk(cPos.x, cPos.z); } catch (Throwable ignored2) {}
-            }
-            // level.structureManager() doesn't exist on WorldGenLevel — use level.getLevel().structureManager()
+            long startChunkPosLong = cPos.toLong();
             net.minecraft.world.level.StructureManager sm = (level.getLevel() != null) ? level.getLevel().structureManager() : null;
-            if (chunkForReg != null) {
-                chunkForReg.setStartForStructure(structure, start);
-                chunkForReg.addReferenceForStructure(structure, cPos.toLong());
-                if (sm != null) {
+
+            // Origin chunk → use the current chunk that is being decorated (provided directly)
+            chunk.setStartForStructure(structure, start);
+            chunk.addReferenceForStructure(structure, startChunkPosLong);
+            if (sm != null) {
+                try {
+                    sm.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, start, chunk);
+                } catch (Throwable ignored) {}
+            }
+
+            // Iterate over every chunk the bounding box touches and register references
+            int minCX = totalBox.minX() >> 4;
+            int maxCX = totalBox.maxX() >> 4;
+            int minCZ = totalBox.minZ() >> 4;
+            int maxCZ = totalBox.maxZ() >> 4;
+            for (int cx = minCX; cx <= maxCX; cx++) {
+                for (int cz = minCZ; cz <= maxCZ; cz++) {
+                    STRUCTURE_CHUNK_WHITELIST.add(ChunkPos.asLong(cx, cz));
+                    if (cx == cPos.x && cz == cPos.z) {
+                        continue; // already handled with the active chunk
+                    }
                     try {
-                        sm.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunkForReg), structure, start, chunkForReg);
+                        ChunkAccess neighbour = getChunkIfLoaded(level, cx, cz);
+                        if (neighbour != null) {
+                            neighbour.addReferenceForStructure(structure, startChunkPosLong);
+                            if (sm != null) {
+                                try {
+                                    sm.setStartForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, start, neighbour);
+                                } catch (Throwable ignored) {}
+                            }
+                        }
                     } catch (Throwable ignored) {}
                 }
             }
@@ -1215,6 +1236,11 @@ public class CustomBiomeStructureSpawner {
                 
                 chunk.setStartForStructure(structure, dummyStart);
                 long startChunkPosLong = chunk.getPos().toLong();
+                // Register reference for the origin chunk so advancement detection works
+                chunk.addReferenceForStructure(structure, startChunkPosLong);
+                try {
+                    structureManager.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, dummyStart, chunk);
+                } catch (Throwable ignored) {}
 
                 int minChunkX = bbMinX >> 4;
                 int maxChunkX = bbMaxX >> 4;
