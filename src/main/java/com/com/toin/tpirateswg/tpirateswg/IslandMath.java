@@ -17,6 +17,17 @@ public class IslandMath {
     // A base resolution of 750 allows us to perfectly scale to 1500 and 2250 grids!
     public static final int CELL_SIZE = 750;
 
+    private static final Map<Long, IslandData> ISLAND_DATA_CACHE = new ConcurrentHashMap<>();
+
+    public static IslandData getCachedIslandData(int cx, int cz) {
+        long key = ((long) cx << 32) ^ (cz & 0xFFFFFFFFL);
+        return ISLAND_DATA_CACHE.computeIfAbsent(key, k -> new IslandData(cx, cz));
+    }
+
+    public static void clearIslandDataCache() {
+        ISLAND_DATA_CACHE.clear();
+    }
+
     // ====================================================================
     // ISLAND SHAPE REGISTRY
     // Reads shape_distribution from biome JSONs so the user's configured
@@ -34,6 +45,7 @@ public class IslandMath {
         public static synchronized void reload() {
             PER_BIOME.clear();
             PER_SEA.clear();
+            IslandMath.ISLAND_DATA_CACHE.clear();
             globalWeights = new int[]{40, 25, 10, 15, 5, 5};
             File biomeDir = resolveBiomeDir();
             if (biomeDir != null && biomeDir.exists()) {
@@ -285,4 +297,4 @@ public class IslandMath {
         }
     }
 }
-
+

@@ -72,6 +72,7 @@ public class CustomBiomeStructureSpawner {
 
     private static final Map<String, List<BiomeStructureConfig>> STRUCTURES_PER_BIOME = new ConcurrentHashMap<>();
     private static final Map<String, StructureTemplate> TEMPLATE_CACHE = new ConcurrentHashMap<>();
+    private static final Map<String, CachedJigsawParams> JIGSAW_PARAMS_CACHE = new ConcurrentHashMap<>();
     private static boolean initialized = false;
 
     // Set of AABB regions [minX, minZ, maxX, maxZ] where mob spawn restrictions are relaxed
@@ -648,6 +649,20 @@ public class CustomBiomeStructureSpawner {
         public void postProcess(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.StructureManager structureManager, net.minecraft.world.level.chunk.ChunkGenerator chunkGenerator, net.minecraft.util.RandomSource random, net.minecraft.world.level.levelgen.structure.BoundingBox box, net.minecraft.world.level.ChunkPos chunkPos, net.minecraft.core.BlockPos pos) {}
     }
 
+    private static class CachedJigsawParams {
+        final net.minecraft.core.Holder<StructureTemplatePool> startPoolHolder;
+        final int maxDepth;
+        final int maxDistFromCenter;
+        final boolean useExpansionHack;
+
+        CachedJigsawParams(net.minecraft.core.Holder<StructureTemplatePool> startPoolHolder, int maxDepth, int maxDistFromCenter, boolean useExpansionHack) {
+            this.startPoolHolder = startPoolHolder;
+            this.maxDepth = maxDepth;
+            this.maxDistFromCenter = maxDistFromCenter;
+            this.useExpansionHack = useExpansionHack;
+        }
+    }
+
     public static void placeCustomStructures(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         if (!initialized) reloadStructures();
 
@@ -885,6 +900,10 @@ public class CustomBiomeStructureSpawner {
                 if (poolEntry != null) {
                     startPoolHolder = net.minecraft.core.Holder.direct(poolEntry.getValue());
                 }
+            }
+
+            if (cachedParams == null && startPoolHolder != null) {
+                JIGSAW_PARAMS_CACHE.put(cfg.name, new CachedJigsawParams(startPoolHolder, maxDepth, maxDistFromCenter, useExpansionHack));
             }
 
             if (startPoolHolder == null) {
@@ -1667,6 +1686,7 @@ public class CustomBiomeStructureSpawner {
     public static synchronized void reloadStructures() {
         STRUCTURES_PER_BIOME.clear();
         TEMPLATE_CACHE.clear();
+        JIGSAW_PARAMS_CACHE.clear();
         STRUCTURE_CHUNK_WHITELIST.clear();
         File biomeDir = resolveBiomeDir();
         if (biomeDir != null && biomeDir.exists()) {

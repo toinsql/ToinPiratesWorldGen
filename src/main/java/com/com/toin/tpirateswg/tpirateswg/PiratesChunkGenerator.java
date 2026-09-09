@@ -69,6 +69,14 @@ public class PiratesChunkGenerator extends ChunkGenerator {
         return 0;
     }
 
+    private static boolean isArchPotential(int realX, int realZ) {
+        double deltaX = Math.abs(realX);
+        double distZ1 = Math.abs(realZ - (-2000));
+        double distZ2 = Math.abs(realZ - 2000);
+        double wallWidth = 75.0;
+        return deltaX <= 50.0 && (distZ1 < wallWidth || distZ2 < wallWidth);
+    }
+
     @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess chunk) {
         ChunkPos chunkPos = chunk.getPos();
@@ -110,6 +118,20 @@ public class PiratesChunkGenerator extends ChunkGenerator {
         double driftX = (chunkRand.nextDouble() - 0.5) * 0.6;
         double driftZ = (chunkRand.nextDouble() - 0.5) * 0.6;
 
+        // Pre-cache island data for this chunk so getIslandHeight reuses immutable data
+        // instead of allocating 25 IslandData objects for every single column.
+        int minCellX = Math.floorDiv(startX, IslandMath.CELL_SIZE) - 2;
+        int maxCellX = Math.floorDiv(startX + 15, IslandMath.CELL_SIZE) + 2;
+        int minCellZ = Math.floorDiv(startZ, IslandMath.CELL_SIZE) - 2;
+        int maxCellZ = Math.floorDiv(startZ + 15, IslandMath.CELL_SIZE) + 2;
+        for (int cx = minCellX; cx <= maxCellX; cx++) {
+            for (int cz = minCellZ; cz <= maxCellZ; cz++) {
+                IslandMath.getCachedIslandData(cx, cz);
+            }
+        }
+
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+
         for (int x = 0; x < 16; x++) {
             int realX = startX + x;
             for (int z = 0; z < 16; z++) {
@@ -127,8 +149,11 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                 ResourceLocation biomeLoc = biomeHolder.unwrapKey().map(k -> k.location()).orElse(null);
                 CustomBiomeSurfaceHelper.BiomeSurface surface = CustomBiomeSurfaceHelper.getSurface(biomeLoc);
 
-                for (int y = getMinY(); y <= 800; y++) {
-                    BlockPos pos = new BlockPos(x, y, z);
+                boolean archPotential = isArchPotential(realX, realZ);
+                int maxYForColumn = archPotential ? 800 : Math.min(800, Math.max(193, Math.max(surfaceHeight, naturalFloor) + 2));
+
+                for (int y = getMinY(); y <= maxYForColumn; y++) {
+                    pos.set(x, y, z);
 
                     if (y >= 641) {
                         chunk.setBlockState(pos, air, false);
@@ -194,6 +219,12 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                     } else if (y <= 192) {
                         chunk.setBlockState(pos, water, false);
                     } else {
+                        chunk.setBlockState(pos, air, false);
+                    }
+                }
+                if (!archPotential) {
+                    for (int y = maxYForColumn + 1; y <= 800; y++) {
+                        pos.set(x, y, z);
                         chunk.setBlockState(pos, air, false);
                     }
                 }
@@ -342,7 +373,7 @@ public class PiratesChunkGenerator extends ChunkGenerator {
         int islandHeight = 0;
         for (int cx = currentCellX - 2; cx <= currentCellX + 2; cx++) {
             for (int cz = currentCellZ - 2; cz <= currentCellZ + 2; cz++) {
-                IslandMath.IslandData island = new IslandMath.IslandData(cx, cz);
+                IslandMath.IslandData island = IslandMath.getCachedIslandData(cx, cz);
                 if (!island.isValid) continue;
 
                 double adjustedDistance = island.getAdjustedDistance(realX, realZ);
