@@ -1092,7 +1092,8 @@ public class CustomBiomeStructureSpawner {
                     long chunkId = ChunkPos.asLong(cx, cz);
                     STRUCTURE_CHUNK_WHITELIST.add(chunkId);
 
-                    // Ensure the structure manager knows about this chunk, even if the neighbor chunk isn't loaded yet.
+                    // Always register a reference for every chunk in the bounding box,
+                    // regardless of whether the neighbor chunk is loaded.
                     if (sm != null) {
                         try {
                             sm.addReferenceForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, startChunkPosLong, chunk);
