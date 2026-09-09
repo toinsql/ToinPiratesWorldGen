@@ -1008,7 +1008,7 @@ public class CustomBiomeStructureSpawner {
                     sm.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, start, chunk);
                 } catch (Throwable ignored) {}
                 try {
-                    sm.addReferenceForStructure(structure, startChunkPosLong);
+                    sm.addReferenceForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, startChunkPosLong, chunk);
                 } catch (Throwable ignored) {}
             }
 
@@ -1025,7 +1025,8 @@ public class CustomBiomeStructureSpawner {
                     // This ensures advancement detection works when the player enters any chunk.
                     if (sm != null) {
                         try {
-                            sm.addReferenceForStructure(structure, chunkLong);
+                            net.minecraft.world.level.StructureAccess structureAccess = chunk;
+                            sm.addReferenceForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, chunkLong, structureAccess);
                         } catch (Throwable ignored) {}
                     }
                     if (cx == cPos.x && cz == cPos.z) {
