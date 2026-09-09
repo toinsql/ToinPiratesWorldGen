@@ -1055,16 +1055,18 @@ public class CustomBiomeStructureSpawner {
                 for (int cz = boxMinCZ; cz <= boxMaxCZ; cz++) {
                     long chunkId = ChunkPos.asLong(cx, cz);
                     STRUCTURE_CHUNK_WHITELIST.add(chunkId);
-                    // Add reference for every chunk in the bounding box, even if not loaded yet.
-                    // This ensures advancement detection works when the player enters any chunk.
+
+                    // Ensure the structure manager knows about this chunk, even if the neighbor chunk isn't loaded yet.
                     if (sm != null) {
                         try {
-                            sm.addReferenceForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, chunkId, chunk);
+                            sm.addReferenceForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, startChunkPosLong, chunk);
                         } catch (Throwable ignored) {}
                     }
+
                     if (cx == cPos.x && cz == cPos.z) {
-                        continue; // already handled with the active chunk
+                        continue; // origin chunk already handled
                     }
+
                     try {
                         ChunkAccess neighbour = getChunkIfLoaded(level, cx, cz);
                         if (neighbour != null) {
@@ -1319,16 +1321,41 @@ public class CustomBiomeStructureSpawner {
 
                 for (int cx = minChunkX; cx <= maxChunkX; cx++) {
                     for (int cz = minChunkZ; cz <= maxChunkZ; cz++) {
-                        STRUCTURE_CHUNK_WHITELIST.add(ChunkPos.asLong(cx, cz));
+                        long chunkId = ChunkPos.asLong(cx, cz);
+                        STRUCTURE_CHUNK_WHITELIST.add(chunkId);
+
+                        // Ensure a reference exists in the structure manager for every chunk the structure touches.
+                        if (structureManager != null) {
+                            try {
+                                structureManager.addReferenceForStructure(
+                                        net.minecraft.core.SectionPos.of(cx, 0, cz),
+                                        structure,
+                                        startChunkPosLong,
+                                        chunk
+                                );
+                            } catch (Throwable ignored) {}
+                        }
+
+                        if (cx == chunk.getPos().x && cz == chunk.getPos().z) {
+                            continue; // origin chunk already handled
+                        }
+
                         try {
                             // CRITICAL: use non-blocking getChunkIfLoaded to avoid deadlock.
                             // level.getChunk() blocks waiting for chunk gen which may itself be blocked.
                             ChunkAccess c = getChunkIfLoaded(level, cx, cz);
                             if (c != null) {
                                 c.addReferenceForStructure(structure, startChunkPosLong);
-                                try {
-                                    structureManager.setStartForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, dummyStart, c);
-                                } catch (Throwable ignored) {}
+                                if (structureManager != null) {
+                                    try {
+                                        structureManager.setStartForStructure(
+                                                net.minecraft.core.SectionPos.of(cx, 0, cz),
+                                                structure,
+                                                dummyStart,
+                                                c
+                                        );
+                                    } catch (Throwable ignored) {}
+                                }
                             }
                         } catch (Throwable ignored) {}
                     }
