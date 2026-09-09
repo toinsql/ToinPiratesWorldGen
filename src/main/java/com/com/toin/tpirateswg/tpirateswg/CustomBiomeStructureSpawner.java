@@ -1047,19 +1047,19 @@ public class CustomBiomeStructureSpawner {
             }
 
             // Iterate over every chunk the bounding box touches and register references
-            int minCX = totalBox.minX() >> 4;
-            int maxCX = totalBox.maxX() >> 4;
-            int minCZ = totalBox.minZ() >> 4;
-            int maxCZ = totalBox.maxZ() >> 4;
-            for (int cx = minCX; cx <= maxCX; cx++) {
-                for (int cz = minCZ; cz <= maxCZ; cz++) {
-                    long chunkLong = ChunkPos.asLong(cx, cz);
-                    STRUCTURE_CHUNK_WHITELIST.add(chunkLong);
+            int boxMinCX = totalBox.minX() >> 4;
+            int boxMaxCX = totalBox.maxX() >> 4;
+            int boxMinCZ = totalBox.minZ() >> 4;
+            int boxMaxCZ = totalBox.maxZ() >> 4;
+            for (int cx = boxMinCX; cx <= boxMaxCX; cx++) {
+                for (int cz = boxMinCZ; cz <= boxMaxCZ; cz++) {
+                    long chunkId = ChunkPos.asLong(cx, cz);
+                    STRUCTURE_CHUNK_WHITELIST.add(chunkId);
                     // Add reference for every chunk in the bounding box, even if not loaded yet.
                     // This ensures advancement detection works when the player enters any chunk.
                     if (sm != null) {
                         try {
-                            sm.addReferenceForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, chunkLong, chunk);
+                            sm.addReferenceForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, chunkId, chunk);
                         } catch (Throwable ignored) {}
                     }
                     if (cx == cPos.x && cz == cPos.z) {
@@ -1083,19 +1083,14 @@ public class CustomBiomeStructureSpawner {
             String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
             SPAWNED_NATIVE_STRUCTURES.add(spawnedKey);
 
-            // Place all pieces into every chunk they overlap, using the current chunk's bounding box
-            // so no part gets cut off.
-            int minCX = totalBox.minX() >> 4;
-            int maxCX = totalBox.maxX() >> 4;
-            int minCZ = totalBox.minZ() >> 4;
-            int maxCZ = totalBox.maxZ() >> 4;
-
-            for (int cx = minCX; cx <= maxCX; cx++) {
-                for (int cz = minCZ; cz <= maxCZ; cz++) {
-                    int chunkMinX = ChunkPos.getMinBlockX(cx);
-                    int chunkMinZ = ChunkPos.getMinBlockZ(cz);
-                    int chunkMaxX = ChunkPos.getMaxBlockX(cx);
-                    int chunkMaxZ = ChunkPos.getMaxBlockZ(cz);
+            // Place all pieces into every chunk they overlap, using a proper chunk bounding box
+            // derived from the chunk coordinate rather than the piece's own bounding box.
+            for (int cx = boxMinCX; cx <= boxMaxCX; cx++) {
+                for (int cz = boxMinCZ; cz <= boxMaxCZ; cz++) {
+                    int chunkMinX = cx * 16;
+                    int chunkMinZ = cz * 16;
+                    int chunkMaxX = cx * 16 + 15;
+                    int chunkMaxZ = cz * 16 + 15;
                     net.minecraft.world.level.levelgen.structure.BoundingBox chunkBox =
                             new net.minecraft.world.level.levelgen.structure.BoundingBox(
                                     chunkMinX, level.getMinBuildHeight(), chunkMinZ,
