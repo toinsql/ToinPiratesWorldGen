@@ -1059,8 +1059,7 @@ public class CustomBiomeStructureSpawner {
                     // This ensures advancement detection works when the player enters any chunk.
                     if (sm != null) {
                         try {
-                            net.minecraft.world.level.StructureAccess structureAccess = chunk;
-                            sm.addReferenceForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, chunkLong, structureAccess);
+                            sm.addReferenceForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, chunkLong, chunk);
                         } catch (Throwable ignored) {}
                     }
                     if (cx == cPos.x && cz == cPos.z) {
