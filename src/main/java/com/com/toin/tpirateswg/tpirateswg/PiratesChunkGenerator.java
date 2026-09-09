@@ -3,9 +3,13 @@ package com.com.toin.tpirateswg.tpirateswg;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Blocks;
@@ -112,12 +116,16 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                 int realZ = startZ + z;
 
                 int surfaceHeight = getIslandHeight(realX, realZ);
-                boolean baseIsOcean = surfaceHeight < 191;
+                boolean baseIsOcean = surfaceHeight <= 192;
                 double caveMask = Math.sin(realX * 0.015) + Math.cos(realZ * 0.015);
 
                 double noiseX = Math.sin(realX * 0.04) + Math.sin(realX * 0.015 + 2.0);
                 double noiseZ = Math.cos(realZ * 0.04) + Math.cos(realZ * 0.015 + 1.0);
                 int naturalFloor = 151 + (int) ((noiseX + noiseZ) * 2.2 * 1.2);
+
+                Holder<Biome> biomeHolder = this.getBiomeSource().getNoiseBiome(realX >> 2, surfaceHeight >> 2, realZ >> 2, randomState.sampler());
+                ResourceLocation biomeLoc = biomeHolder.unwrapKey().map(k -> k.location()).orElse(null);
+                CustomBiomeSurfaceHelper.BiomeSurface surface = CustomBiomeSurfaceHelper.getSurface(biomeLoc);
 
                 for (int y = getMinY(); y <= 800; y++) {
                     BlockPos pos = new BlockPos(x, y, z);
@@ -145,7 +153,7 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                     if (archState != 0 && y <= naturalFloor) {
                         archState = 0;
                         effectiveSurface = naturalFloor;
-                        isOcean = effectiveSurface < 191;
+                        isOcean = effectiveSurface <= 192;
                     }
 
                     if (y <= effectiveSurface || archState != 0) {
@@ -158,7 +166,7 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                                 if (Math.abs(tunnel) < 0.15) isCave = true;
                             }
 
-                            if (hasEntrance && !isOcean && y <= effectiveSurface && y > 191 && y <= 450) {
+                            if (hasEntrance && !isOcean && y <= effectiveSurface && y > 192 && y <= 450) {
                                 double currentHoleX = entX + (effectiveSurface - y) * driftX;
                                 double currentHoleZ = entZ + (effectiveSurface - y) * driftZ;
                                 double distSq = (x - currentHoleX) * (x - currentHoleX) + (z - currentHoleZ) * (z - currentHoleZ);
@@ -167,23 +175,23 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                         }
 
                         if (archState == 1) {
-                            chunk.setBlockState(pos, y <= 191 ? water : air, false);
+                            chunk.setBlockState(pos, y <= 192 ? water : air, false);
                         } else if (archState == 2) {
                             chunk.setBlockState(pos, cobble, false);
                         } else if (isCave) {
                             if (y < 40) chunk.setBlockState(pos, lava, false);
-                            else if (isOcean && y <= 191) chunk.setBlockState(pos, water, false);
+                            else if (isOcean && y <= 192) chunk.setBlockState(pos, water, false);
                             else chunk.setBlockState(pos, air, false);
                         } else {
-                            if (effectiveSurface >= 191) {
-                                if (y == effectiveSurface) chunk.setBlockState(pos, effectiveSurface <= 193 ? sand : grass, false);
-                                else if (y > effectiveSurface - 4) chunk.setBlockState(pos, effectiveSurface <= 193 ? sand : dirt, false);
-                                else chunk.setBlockState(pos, stone, false);
+                            if (effectiveSurface >= 193) {
+                                if (y == effectiveSurface) chunk.setBlockState(pos, effectiveSurface <= 194 ? surface.underwater : surface.top, false);
+                                else if (y > effectiveSurface - 4) chunk.setBlockState(pos, effectiveSurface <= 194 ? surface.underwater : surface.under, false);
+                                else chunk.setBlockState(pos, surface.stone, false);
                             } else {
-                                chunk.setBlockState(pos, y == effectiveSurface ? sand : stone, false);
+                                chunk.setBlockState(pos, y == effectiveSurface ? surface.underwater : surface.stone, false);
                             }
                         }
-                    } else if (y <= 191) {
+                    } else if (y <= 192) {
                         chunk.setBlockState(pos, water, false);
                     } else {
                         chunk.setBlockState(pos, air, false);
@@ -193,6 +201,61 @@ public class PiratesChunkGenerator extends ChunkGenerator {
         }
 
         return CompletableFuture.completedFuture(chunk);
+    }
+
+    @Override
+    public void createStructures(net.minecraft.core.RegistryAccess registryAccess, net.minecraft.world.level.chunk.ChunkGeneratorStructureState structureState, StructureManager structureManager, ChunkAccess chunk, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templateManager) {
+        super.createStructures(registryAccess, structureState, structureManager, chunk, templateManager);
+        CustomBiomeStructureSpawner.generateRegisteredStructures(this, registryAccess, structureState, structureManager, chunk, templateManager);
+    }
+
+    @Override
+    public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
+        super.applyBiomeDecoration(level, chunk, structureManager);
+        
+        // Force-place custom Jigsaw structures that Vanilla skips due to biome config mismatch
+        net.minecraft.world.level.levelgen.structure.BoundingBox chunkBox = new net.minecraft.world.level.levelgen.structure.BoundingBox(chunk.getPos().getMinBlockX(), level.getMinBuildHeight(), chunk.getPos().getMinBlockZ(), chunk.getPos().getMaxBlockX(), level.getMaxBuildHeight(), chunk.getPos().getMaxBlockZ());
+        net.minecraft.world.level.levelgen.WorldgenRandom worldgenrandom = new net.minecraft.world.level.levelgen.WorldgenRandom(new net.minecraft.world.level.levelgen.XoroshiroRandomSource(level.getSeed()));
+        worldgenrandom.setDecorationSeed(level.getSeed(), chunk.getPos().getMinBlockX(), chunk.getPos().getMinBlockZ());
+        net.minecraft.core.SectionPos sectionPos = net.minecraft.core.SectionPos.bottomOf(chunk);
+        var structureRegistry = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        
+        for (java.util.Map.Entry<net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure>, net.minecraft.world.level.levelgen.structure.Structure> entry : structureRegistry.entrySet()) {
+            ResourceLocation id = entry.getKey().location();
+            if (CustomBiomeStructureSpawner.isCustomJigsawStructure(id)) {
+                net.minecraft.world.level.levelgen.structure.Structure structure = entry.getValue();
+                structureManager.startsForStructure(sectionPos, structure).forEach(start -> {
+                    if (start != null && start.isValid() && start.getBoundingBox().intersects(chunkBox)) {
+                        start.placeInChunk(level, structureManager, this, worldgenrandom, chunkBox, chunk.getPos());
+                    }
+                });
+            }
+        }
+        
+        // Register Native Jigsaw structures in DungeonManager
+        for (java.util.Map.Entry<net.minecraft.world.level.levelgen.structure.Structure, net.minecraft.world.level.levelgen.structure.StructureStart> entry : chunk.getAllStarts().entrySet()) {
+            net.minecraft.world.level.levelgen.structure.StructureStart start = entry.getValue();
+            if (start != null && start.isValid()) {
+                var structureReg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+                net.minecraft.resources.ResourceLocation id = structureReg.getKey(entry.getKey());
+                if (id != null) {
+                    String bossId = null;
+                    String mobId = null;
+                    net.minecraft.resources.ResourceLocation biomeId = level.getBiome(chunk.getPos().getWorldPosition()).unwrapKey().map(k -> k.location()).orElse(null);
+                    if (biomeId != null) {
+                        CustomBiomeStructureSpawner.BiomeStructureConfig cfg = CustomBiomeStructureSpawner.getConfigForStructure(biomeId, id.toString());
+                        if (cfg != null) {
+                            bossId = cfg.boss;
+                            mobId = cfg.mobs;
+                        }
+                    }
+                    DungeonManager.registerDungeon(level.getLevel(), id.toString(), bossId, mobId, start.getBoundingBox());
+                }
+            }
+        }
+        
+        CustomBiomeOreSpawner.placeCustomOres(level, chunk);
+        CustomBiomeStructureSpawner.placeCustomStructures(level, chunk, structureManager);
     }
 
     @Override
@@ -216,14 +279,14 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                 isStructureCall = true; break;
             }
         }
-        if (isStructureCall && surface < 191) return 191 - 30;
+        if (isStructureCall && surface < 192) return 192 - 30;
         return surface;
     }
 
     @Override
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState randomState) {
         int height = getIslandHeight(x, z);
-        BlockState[] states = new BlockState[Math.max(height, 191) - getMinY()];
+        BlockState[] states = new BlockState[Math.max(height, 192) - getMinY()];
         for (int i = 0; i < states.length; i++) {
             int y = getMinY() + i;
             states[i] = y <= height ? Blocks.STONE.defaultBlockState() : Blocks.WATER.defaultBlockState();
@@ -235,7 +298,7 @@ public class PiratesChunkGenerator extends ChunkGenerator {
     public int getGenDepth() { return 864; }
 
     @Override
-    public int getSeaLevel() { return 191; }
+    public int getSeaLevel() { return 192; }
 
     @Override
     public int getMinY() { return -64; }
@@ -257,10 +320,10 @@ public class PiratesChunkGenerator extends ChunkGenerator {
 
         if (distToNorthWall < wallWidth) {
             double factor = Math.cos((distToNorthWall / wallWidth) * (Math.PI / 2));
-            wallHeight = 191 + (int)(factor * 150);
+            wallHeight = 192 + (int)(factor * 150);
         } else if (distToSouthWall < wallWidth) {
             double factor = Math.cos((distToSouthWall / wallWidth) * (Math.PI / 2));
-            wallHeight = 191 + (int)(factor * 150);
+            wallHeight = 192 + (int)(factor * 150);
         }
 
         double distToXEdge = 15000 - Math.abs(realX);
@@ -269,11 +332,11 @@ public class PiratesChunkGenerator extends ChunkGenerator {
 
         if (distToXEdge < edgeWidth) {
             double factor = 1.0 - Math.max(0, distToXEdge / edgeWidth);
-            wallHeight = Math.max(wallHeight, 191 + (int)(Math.pow(factor, 2) * 250));
+            wallHeight = Math.max(wallHeight, 192 + (int)(Math.pow(factor, 2) * 250));
         }
         if (distToZEdge < edgeWidth) {
             double factor = 1.0 - Math.max(0, distToZEdge / edgeWidth);
-            wallHeight = Math.max(wallHeight, 191 + (int)(Math.pow(factor, 2) * 250));
+            wallHeight = Math.max(wallHeight, 192 + (int)(Math.pow(factor, 2) * 250));
         }
 
         int islandHeight = 0;
@@ -288,11 +351,11 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                     double factor = 1.0 - (adjustedDistance / island.islandRadius);
                     double maxHillHeight = (island.isSmall ? 25.0 : 55.0) * island.hillMultiplier;
                     double hillHeight = Math.sin(factor * Math.PI / 2) * maxHillHeight;
-                    islandHeight = 191 + (int) hillHeight + (int) (terrainNoise * factor);
+                    islandHeight = 192 + (int) hillHeight + (int) (terrainNoise * factor);
                 }
                 else if (adjustedDistance - island.islandRadius < 45.0) {
                     double slopeFactor = 1.0 - ((adjustedDistance - island.islandRadius) / 45.0);
-                    islandHeight = baseHeight + (int) (slopeFactor * (191 - baseHeight));
+                    islandHeight = baseHeight + (int) (slopeFactor * (192 - baseHeight));
                 }
             }
         }
