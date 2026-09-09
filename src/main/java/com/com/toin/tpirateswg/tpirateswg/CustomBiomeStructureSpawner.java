@@ -623,6 +623,42 @@ public class CustomBiomeStructureSpawner {
                         structureManager.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, start, chunk);
                         STRUCTURE_CHUNK_WHITELIST.add(cPos.toLong());
 
+                        // Register references on every chunk the native structure occupies
+                        int nativeMinX = start.getBoundingBox().minX() >> 4;
+                        int nativeMaxX = start.getBoundingBox().maxX() >> 4;
+                        int nativeMinZ = start.getBoundingBox().minZ() >> 4;
+                        int nativeMaxZ = start.getBoundingBox().maxZ() >> 4;
+                        for (int nx = nativeMinX; nx <= nativeMaxX; nx++) {
+                            for (int nz = nativeMinZ; nz <= nativeMaxZ; nz++) {
+                                long chunkIdLong = ChunkPos.asLong(nx, nz);
+                                STRUCTURE_CHUNK_WHITELIST.add(chunkIdLong);
+                                if (nx == cPos.x && nz == cPos.z) {
+                                    continue;
+                                }
+
+                                ChunkAccess neighbour = getChunkIfLoaded(level, nx, nz);
+                                if (neighbour != null) {
+                                    neighbour.addReferenceForStructure(structure, cPos.toLong());
+                                    if (structureManager != null) {
+                                        try {
+                                            structureManager.setStartForStructure(
+                                                    net.minecraft.core.SectionPos.of(nx, 0, nz),
+                                                    structure,
+                                                    start,
+                                                    neighbour
+                                            );
+                                            structureManager.addReferenceForStructure(
+                                                    net.minecraft.core.SectionPos.of(nx, 0, nz),
+                                                    structure,
+                                                    cPos.toLong(),
+                                                    neighbour
+                                            );
+                                        } catch (Throwable ignored) {}
+                                    }
+                                }
+                            }
+                        }
+
                         String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
                         SPAWNED_NATIVE_STRUCTURES.add(spawnedKey);
 
