@@ -1083,12 +1083,30 @@ public class CustomBiomeStructureSpawner {
             String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
             SPAWNED_NATIVE_STRUCTURES.add(spawnedKey);
 
-            // Place the pieces into the world using the full structure bounding box,
-            // not just the current chunk, to avoid abrupt cuts.
-            for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : pieces) {
-                if (sm != null) {
-                    ChunkPos pieceChunkPos = new ChunkPos(piece.getBoundingBox().minX() >> 4, piece.getBoundingBox().minZ() >> 4);
-                    piece.postProcess(level, sm, chunkGenerator, assemblyRandom, totalBox, pieceChunkPos, startPos);
+            // Place all pieces into every chunk they overlap, using the current chunk's bounding box
+            // so no part gets cut off.
+            int minCX = totalBox.minX() >> 4;
+            int maxCX = totalBox.maxX() >> 4;
+            int minCZ = totalBox.minZ() >> 4;
+            int maxCZ = totalBox.maxZ() >> 4;
+
+            for (int cx = minCX; cx <= maxCX; cx++) {
+                for (int cz = minCZ; cz <= maxCZ; cz++) {
+                    int chunkMinX = ChunkPos.getMinBlockX(cx);
+                    int chunkMinZ = ChunkPos.getMinBlockZ(cz);
+                    int chunkMaxX = ChunkPos.getMaxBlockX(cx);
+                    int chunkMaxZ = ChunkPos.getMaxBlockZ(cz);
+                    net.minecraft.world.level.levelgen.structure.BoundingBox chunkBox =
+                            new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                                    chunkMinX, level.getMinBuildHeight(), chunkMinZ,
+                                    chunkMaxX, level.getMaxBuildHeight(), chunkMaxZ);
+
+                    ChunkPos chunkPos = new ChunkPos(cx, cz);
+                    for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : pieces) {
+                        if (sm != null && piece.getBoundingBox().intersects(chunkBox)) {
+                            piece.postProcess(level, sm, chunkGenerator, assemblyRandom, chunkBox, chunkPos, startPos);
+                        }
+                    }
                 }
             }
 
