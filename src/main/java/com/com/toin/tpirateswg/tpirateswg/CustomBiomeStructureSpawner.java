@@ -1007,6 +1007,9 @@ public class CustomBiomeStructureSpawner {
                 try {
                     sm.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, start, chunk);
                 } catch (Throwable ignored) {}
+                try {
+                    sm.addReferenceForStructure(structure, startChunkPosLong);
+                } catch (Throwable ignored) {}
             }
 
             // Iterate over every chunk the bounding box touches and register references
@@ -1016,7 +1019,15 @@ public class CustomBiomeStructureSpawner {
             int maxCZ = totalBox.maxZ() >> 4;
             for (int cx = minCX; cx <= maxCX; cx++) {
                 for (int cz = minCZ; cz <= maxCZ; cz++) {
-                    STRUCTURE_CHUNK_WHITELIST.add(ChunkPos.asLong(cx, cz));
+                    long chunkLong = ChunkPos.asLong(cx, cz);
+                    STRUCTURE_CHUNK_WHITELIST.add(chunkLong);
+                    // Add reference for every chunk in the bounding box, even if not loaded yet.
+                    // This ensures advancement detection works when the player enters any chunk.
+                    if (sm != null) {
+                        try {
+                            sm.addReferenceForStructure(structure, chunkLong);
+                        } catch (Throwable ignored) {}
+                    }
                     if (cx == cPos.x && cz == cPos.z) {
                         continue; // already handled with the active chunk
                     }
@@ -1038,14 +1049,12 @@ public class CustomBiomeStructureSpawner {
             String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
             SPAWNED_NATIVE_STRUCTURES.add(spawnedKey);
 
-            // Place the pieces into the world
-            net.minecraft.world.level.levelgen.structure.BoundingBox placeBounds = new net.minecraft.world.level.levelgen.structure.BoundingBox(
-                    cPos.getMinBlockX(), level.getMinBuildHeight(), cPos.getMinBlockZ(),
-                    cPos.getMaxBlockX(), level.getMaxBuildHeight(), cPos.getMaxBlockZ());
+            // Place the pieces into the world using the full structure bounding box,
+            // not just the current chunk, to avoid abrupt cuts.
             for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : pieces) {
-                // Use the ServerLevel's structureManager — level.structureManager() doesn't exist on WorldGenLevel
                 if (sm != null) {
-                    piece.postProcess(level, sm, chunkGenerator, assemblyRandom, placeBounds, cPos, startPos);
+                    ChunkPos pieceChunkPos = new ChunkPos(piece.getBoundingBox().minX() >> 4, piece.getBoundingBox().minZ() >> 4);
+                    piece.postProcess(level, sm, chunkGenerator, assemblyRandom, totalBox, pieceChunkPos, startPos);
                 }
             }
 
