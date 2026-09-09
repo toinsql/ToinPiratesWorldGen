@@ -857,42 +857,57 @@ public class CustomBiomeStructureSpawner {
             if (structure == null) return false;
 
 
-            // Extract start pool and parameters from the JigsawStructure via reflection
-            net.minecraft.core.Holder<StructureTemplatePool> startPoolHolder = null;
-            int maxDepth = 7;
-            int maxDistFromCenter = 80;
-            boolean useExpansionHack = false;
+            // Try cached reflection results to avoid re-inspecting JigsawStructure fields on every chunk.
+            CachedJigsawParams cachedParams = JIGSAW_PARAMS_CACHE.get(cfg.name);
 
-            Class<?> curr = structure.getClass();
-            while (curr != null && curr != Object.class) {
-                for (java.lang.reflect.Field f : curr.getDeclaredFields()) {
-                    try {
-                        f.setAccessible(true);
-                        Object val = f.get(structure);
-                        if (val instanceof net.minecraft.core.Holder<?> h && h.isBound() && h.value() instanceof StructureTemplatePool) {
-                            @SuppressWarnings("unchecked")
-                            net.minecraft.core.Holder<StructureTemplatePool> cast = (net.minecraft.core.Holder<StructureTemplatePool>) h;
-                            startPoolHolder = cast;
-                        } else if (val instanceof net.minecraft.core.Holder<?> h && h.unwrapKey().isPresent()) {
-                            var poolOpt = poolReg.getOptional(h.unwrapKey().get().location());
-                            if (poolOpt.isPresent()) {
-                                // Wrap in a direct holder
-                                startPoolHolder = net.minecraft.core.Holder.direct(poolOpt.get());
+            net.minecraft.core.Holder<StructureTemplatePool> startPoolHolder;
+            int maxDepth;
+            int maxDistFromCenter;
+            boolean useExpansionHack;
+
+            if (cachedParams != null) {
+                startPoolHolder = cachedParams.startPoolHolder;
+                maxDepth = cachedParams.maxDepth;
+                maxDistFromCenter = cachedParams.maxDistFromCenter;
+                useExpansionHack = cachedParams.useExpansionHack;
+            } else {
+                // Extract start pool and parameters from the JigsawStructure via reflection
+                startPoolHolder = null;
+                maxDepth = 7;
+                maxDistFromCenter = 80;
+                useExpansionHack = false;
+
+                Class<?> curr = structure.getClass();
+                while (curr != null && curr != Object.class) {
+                    for (java.lang.reflect.Field f : curr.getDeclaredFields()) {
+                        try {
+                            f.setAccessible(true);
+                            Object val = f.get(structure);
+                            if (val instanceof net.minecraft.core.Holder<?> h && h.isBound() && h.value() instanceof StructureTemplatePool) {
+                                @SuppressWarnings("unchecked")
+                                net.minecraft.core.Holder<StructureTemplatePool> cast = (net.minecraft.core.Holder<StructureTemplatePool>) h;
+                                startPoolHolder = cast;
+                            } else if (val instanceof net.minecraft.core.Holder<?> h && h.unwrapKey().isPresent()) {
+                                var poolOpt = poolReg.getOptional(h.unwrapKey().get().location());
+                                if (poolOpt.isPresent()) {
+                                    // Wrap in a direct holder
+                                    startPoolHolder = net.minecraft.core.Holder.direct(poolOpt.get());
+                                }
                             }
-                        }
-                        // Try to get maxDepth / size
-                        if (f.getType() == int.class && f.getName().toLowerCase().contains("depth")) {
-                            int v = (int) val; if (v > 0 && v < 20) maxDepth = v;
-                        }
-                        if (f.getType() == int.class && (f.getName().toLowerCase().contains("dist") || f.getName().toLowerCase().contains("size") || f.getName().toLowerCase().contains("radius"))) {
-                            int v = (int) val; if (v > 0 && v < 500) maxDistFromCenter = v;
-                        }
-                        if (f.getType() == boolean.class && f.getName().toLowerCase().contains("expand")) {
-                            useExpansionHack = (boolean) val;
-                        }
-                    } catch (Throwable ignored) {}
+                            // Try to get maxDepth / size
+                            if (f.getType() == int.class && f.getName().toLowerCase().contains("depth")) {
+                                int v = (int) val; if (v > 0 && v < 20) maxDepth = v;
+                            }
+                            if (f.getType() == int.class && (f.getName().toLowerCase().contains("dist") || f.getName().toLowerCase().contains("size") || f.getName().toLowerCase().contains("radius"))) {
+                                int v = (int) val; if (v > 0 && v < 500) maxDistFromCenter = v;
+                            }
+                            if (f.getType() == boolean.class && f.getName().toLowerCase().contains("expand")) {
+                                useExpansionHack = (boolean) val;
+                            }
+                        } catch (Throwable ignored) {}
+                    }
+                    curr = curr.getSuperclass();
                 }
-                curr = curr.getSuperclass();
             }
 
             if (startPoolHolder == null) {
