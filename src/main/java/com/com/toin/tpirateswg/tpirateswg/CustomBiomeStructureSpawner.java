@@ -614,20 +614,15 @@ public class CustomBiomeStructureSpawner {
                     // surface fallback in placeCustomStructures place them at the correct island Y instead.
                     boolean isSurfacePlacement = !"underground".equalsIgnoreCase(cfg.placement);
                     int nativeMinY = start.getBoundingBox().minY();
-                    if (isSurfacePlacement && nativeMinY < 193) {
-                        LOGGER.warn("[PiratesWG Debug] Native start for {} is underground (minY={}) but placement is '{}'. Rejecting native start so NBT surface fallback can place it correctly.", cfg.name, nativeMinY, cfg.placement);
-                        // Do NOT add to SPAWNED_NATIVE_STRUCTURES — let placeCustomStructures handle it on the surface
-                    } else {
-                        chunk.setStartForStructure(structure, start);
-                        chunk.addReferenceForStructure(structure, cPos.toLong());
-                        structureManager.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, start, chunk);
-                        STRUCTURE_CHUNK_WHITELIST.add(cPos.toLong());
+                    chunk.setStartForStructure(structure, start);
+                    chunk.addReferenceForStructure(structure, cPos.toLong());
+                    structureManager.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, start, chunk);
+                    STRUCTURE_CHUNK_WHITELIST.add(cPos.toLong());
 
-                        String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
-                        SPAWNED_NATIVE_STRUCTURES.add(spawnedKey);
+                    String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
+                    SPAWNED_NATIVE_STRUCTURES.add(spawnedKey);
 
-                        LOGGER.info("[PiratesWG Debug] Native Jigsaw structure {} ({}) successfully generated natively at {}, box: {}", cfg.name, structId, cPos, start.getBoundingBox());
-                    }
+                    LOGGER.info("[PiratesWG Debug] Native Jigsaw structure {} ({}) successfully generated natively at {}, box: {}", cfg.name, structId, cPos, start.getBoundingBox());
                 } else {
                     LOGGER.warn("[PiratesWG Debug] Native Jigsaw structure {} ({}) returned invalid start at {}, will fall back to surface placement", cfg.name, structId, cPos);
                 }
@@ -873,9 +868,9 @@ public class CustomBiomeStructureSpawner {
             } else {
                 // Extract start pool and parameters from the JigsawStructure via reflection
                 startPoolHolder = null;
-                maxDepth = 7;
-                maxDistFromCenter = 80;
-                useExpansionHack = false;
+                maxDepth = 10;
+                maxDistFromCenter = 120;
+                useExpansionHack = true;
 
                 Class<?> curr = structure.getClass();
                 while (curr != null && curr != Object.class) {
