@@ -624,14 +624,15 @@ public class CustomBiomeStructureSpawner {
                     int nativeMinY = start.getBoundingBox().minY();
                     int deltaY = (groundY + 1) - nativeMinY;
                     if (deltaY != 0) {
-                        for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : start.getPieces().pieces()) {
-                            piece.offset(0, deltaY, 0);
+                        java.util.List<net.minecraft.world.level.levelgen.structure.StructurePiece> pieces = start.getPieces();
+                        for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : pieces) {
+                            piece.move(0, deltaY, 0);
                         }
                     }
 
                     // Rebuild the StructureStart using the shifted PiecesContainer so the bounding box recalculates.
                     net.minecraft.world.level.levelgen.structure.StructureStart shiftedStart =
-                            new net.minecraft.world.level.levelgen.structure.StructureStart(structure, cPos, 0, start.getPieces());
+                            new net.minecraft.world.level.levelgen.structure.StructureStart(structure, cPos, 0, new net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer(start.getPieces()));
                     if (!shiftedStart.isValid()) {
                         shiftedStart = start;
                     }
