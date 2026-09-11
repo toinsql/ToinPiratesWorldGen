@@ -183,6 +183,17 @@ public class CustomBiomeStructureSpawner {
         ResourceLocation rl = ResourceLocation.tryParse(clean);
         if (rl == null) return null;
 
+        if (rl.getNamespace().equals("tpirateswg") && rl.getPath().startsWith("gingerbread_town")) {
+            ResourceLocation townCenter = ResourceLocation.tryParse("tpirateswg:gingerbread_town/town_center");
+            if (townCenter != null) {
+                var townOpt = registry.getOptional(ResourceKey.create(Registries.TEMPLATE_POOL, townCenter));
+                if (townOpt.isPresent()) {
+                    LOGGER.info("[PiratesWG Debug] Found tpirateswg gingerbread_town start pool: {}", townCenter);
+                    return Map.entry(townCenter, townOpt.get());
+                }
+            }
+        }
+
         var opt = registry.getOptional(ResourceKey.create(Registries.TEMPLATE_POOL, rl));
         if (opt.isPresent()) {
             LOGGER.info("[PiratesWG Debug] Found exact template pool: {}", rl);

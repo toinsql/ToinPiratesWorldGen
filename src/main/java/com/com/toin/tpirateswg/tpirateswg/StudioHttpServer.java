@@ -808,7 +808,8 @@ public class StudioHttpServer {
                 {"mss:floating_island", "Floating Island (Moog's Soaring)", "mss"},
                 {"unseaworthy:sunken_galleon", "Sunken Galleon (Unseaworthy)", "unseaworthy"},
                 {"tpirateswg:pirate_ship_sable", "Pirate Galleon (Create/Sable)", "tpirateswg"},
-                {"tpirateswg:pirate_outpost", "Pirate Outpost (Toin Pirates)", "tpirateswg"}
+                {"tpirateswg:pirate_outpost", "Pirate Outpost (Toin Pirates)", "tpirateswg"},
+                {"tpirateswg:gingerbread_town", "Gingerbread Town (PiratesWG)", "tpirateswg"}
             };
 
             for (String[] km : knownModded) {
