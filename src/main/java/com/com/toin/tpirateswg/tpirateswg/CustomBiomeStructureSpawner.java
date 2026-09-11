@@ -80,14 +80,25 @@ public class CustomBiomeStructureSpawner {
     // Tracks structures successfully generated natively to avoid duplicate NBT placement
     public static final Set<String> SPAWNED_NATIVE_STRUCTURES = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
-    // Thread-local worldgen context: set in generateRegisteredStructures, read in placeCustomStructures.
-    // This avoids passing additional parameters through callers we don't control.
-    private static final ThreadLocal<net.minecraft.core.RegistryAccess> THREAD_REGISTRY_ACCESS = new ThreadLocal<>();
-    private static final ThreadLocal<ChunkGenerator> THREAD_CHUNK_GENERATOR = new ThreadLocal<>();
-    private static final ThreadLocal<net.minecraft.world.level.chunk.ChunkGeneratorStructureState> THREAD_STRUCTURE_STATE = new ThreadLocal<>();
-    private static final ThreadLocal<net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager> THREAD_TEMPLATE_MANAGER = new ThreadLocal<>();
+    // Thread-safe chunk generation context: set in generateRegisteredStructures and read in placeCustomStructures.
+    // This avoids relying on worker-thread ThreadLocals, which may not be shared across pipeline stages.
+    private static final Map<Long, GenerationContextInfo> GENERATION_CONTEXT = new ConcurrentHashMap<>();
 
+    private static class GenerationContextInfo {
+        final net.minecraft.core.RegistryAccess registryAccess;
+        final ChunkGenerator chunkGenerator;
+        final net.minecraft.world.level.chunk.ChunkGeneratorStructureState structureState;
+        final net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templateManager;
 
+        GenerationContextInfo(net.minecraft.core.RegistryAccess registryAccess, ChunkGenerator chunkGenerator,
+                              net.minecraft.world.level.chunk.ChunkGeneratorStructureState structureState,
+                              net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templateManager) {
+            this.registryAccess = registryAccess;
+            this.chunkGenerator = chunkGenerator;
+            this.structureState = structureState;
+            this.templateManager = templateManager;
+        }
+    }
 
     public static BiomeStructureConfig getConfigForStructure(ResourceLocation biomeId, String structureName) {
         if (biomeId == null || structureName == null) return null;
@@ -514,13 +525,10 @@ public class CustomBiomeStructureSpawner {
     public static void generateRegisteredStructures(ChunkGenerator chunkGenerator, net.minecraft.core.RegistryAccess registryAccess, net.minecraft.world.level.chunk.ChunkGeneratorStructureState structureState, StructureManager structureManager, ChunkAccess chunk, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templateManager) {
         if (!initialized) reloadStructures();
 
-        // Store context in thread-locals so placeCustomStructures (called from applyBiomeDecoration on the same thread) can access it for Jigsaw surface assembly
-        THREAD_REGISTRY_ACCESS.set(registryAccess);
-        THREAD_CHUNK_GENERATOR.set(chunkGenerator);
-        THREAD_STRUCTURE_STATE.set(structureState);
-        THREAD_TEMPLATE_MANAGER.set(templateManager);
-
         ChunkPos cPos = chunk.getPos();
+
+        // Store generation context so Jigsaw assembly can use the actual parameters on the decoration thread.
+        GENERATION_CONTEXT.put(cPos.toLong(), new GenerationContextInfo(registryAccess, chunkGenerator, structureState, templateManager));
 
         int minX = cPos.getMinBlockX();
         int minZ = cPos.getMinBlockZ();
@@ -608,21 +616,55 @@ public class CustomBiomeStructureSpawner {
                 );
                 
                 if (start != null && start.isValid()) {
-                    // For island_surface placements, reject any native start that generated underground.
-                    // Alex's Caves cave structures (gingerbread_town, donut_arch) target cave Y-coords
-                    // and will generate below bedrock (Y~< 0). We must reject these and let the NBT
-                    // surface fallback in placeCustomStructures place them at the correct island Y instead.
-                    boolean isSurfacePlacement = !"underground".equalsIgnoreCase(cfg.placement);
+                    // Force native Jigsaw starts above island surface. Do not reject cave Y starts.
+                    int localSurfaceX = sampleX - minX;
+                    int localSurfaceZ = sampleZ - minZ;
+                    int groundY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, localSurfaceX, localSurfaceZ);
+
                     int nativeMinY = start.getBoundingBox().minY();
-                    chunk.setStartForStructure(structure, start);
+                    int deltaY = (groundY + 1) - nativeMinY;
+                    if (deltaY != 0) {
+                        for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : start.getPieces().pieces()) {
+                            piece.offset(0, deltaY, 0);
+                        }
+                    }
+
+                    // Rebuild the StructureStart using the shifted PiecesContainer so the bounding box recalculates.
+                    net.minecraft.world.level.levelgen.structure.StructureStart shiftedStart =
+                            new net.minecraft.world.level.levelgen.structure.StructureStart(structure, cPos, 0, start.getPieces());
+                    if (!shiftedStart.isValid()) {
+                        shiftedStart = start;
+                    }
+
+                    net.minecraft.world.level.levelgen.structure.BoundingBox bb = shiftedStart.getBoundingBox();
+
+                    chunk.setStartForStructure(structure, shiftedStart);
                     chunk.addReferenceForStructure(structure, cPos.toLong());
-                    structureManager.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, start, chunk);
+                    structureManager.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, shiftedStart, chunk);
                     STRUCTURE_CHUNK_WHITELIST.add(cPos.toLong());
+
+                    // Multi-chunk reference registration for advancements and /locate.
+                    long originChunkLong = cPos.toLong();
+                    int minRefCX = bb.minX() >> 4;
+                    int maxRefCX = bb.maxX() >> 4;
+                    int minRefCZ = bb.minZ() >> 4;
+                    int maxRefCZ = bb.maxZ() >> 4;
+                    for (int refCx = minRefCX; refCx <= maxRefCX; refCx++) {
+                        for (int refCz = minRefCZ; refCz <= maxRefCZ; refCz++) {
+                            long refChunkLong = ChunkPos.asLong(refCx, refCz);
+                            STRUCTURE_CHUNK_WHITELIST.add(refChunkLong);
+                            if (structureManager != null) {
+                                try {
+                                    structureManager.addReferenceForStructure(net.minecraft.core.SectionPos.of(refCx, 0, refCz), structure, originChunkLong, chunk);
+                                } catch (Throwable ignored) {}
+                            }
+                        }
+                    }
 
                     String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
                     SPAWNED_NATIVE_STRUCTURES.add(spawnedKey);
 
-                    LOGGER.info("[PiratesWG Debug] Native Jigsaw structure {} ({}) successfully generated natively at {}, box: {}", cfg.name, structId, cPos, start.getBoundingBox());
+                    LOGGER.info("[PiratesWG Debug] Native Jigsaw structure {} ({}) successfully generated natively at {}, box: {}", cfg.name, structId, cPos, shiftedStart.getBoundingBox());
                 } else {
                     LOGGER.warn("[PiratesWG Debug] Native Jigsaw structure {} ({}) returned invalid start at {}, will fall back to surface placement", cfg.name, structId, cPos);
                 }
@@ -662,6 +704,8 @@ public class CustomBiomeStructureSpawner {
         if (!initialized) reloadStructures();
 
         ChunkPos cPos = chunk.getPos();
+        GenerationContextInfo ctx = GENERATION_CONTEXT.remove(cPos.toLong());
+
         int minX = cPos.getMinBlockX();
         int minZ = cPos.getMinBlockZ();
         int sampleX = minX + 8;
@@ -729,12 +773,8 @@ public class CustomBiomeStructureSpawner {
                         int placeY = "underground".equalsIgnoreCase(cfg.placement) ? (140 + rand.nextInt(50)) : (groundY + 1);
                         // Try Jigsaw surface assembly first (for multi-piece structures like gingerbread_town, donut_arch)
                         boolean jigsawPlaced = false;
-                        net.minecraft.core.RegistryAccess regAccess = THREAD_REGISTRY_ACCESS.get();
-                        net.minecraft.world.level.chunk.ChunkGeneratorStructureState structState = THREAD_STRUCTURE_STATE.get();
-                        net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager tmplMgr = THREAD_TEMPLATE_MANAGER.get();
-                        ChunkGenerator chunkGen = THREAD_CHUNK_GENERATOR.get();
-                        if (regAccess != null && structState != null && tmplMgr != null && chunkGen != null) {
-                            jigsawPlaced = tryJigsawAssemblyAtSurface(level, regAccess, structState, tmplMgr, chunkGen, cfg, cPos, groundY, island, chunk);
+                        if (ctx != null) {
+                            jigsawPlaced = tryJigsawAssemblyAtSurface(level, level.registryAccess(), ctx.structureState, ctx.templateManager, ctx.chunkGenerator, cfg, cPos, groundY, island, chunk);
                         }
                         if (!jigsawPlaced) {
                             placeStructure(level, chunk, structureManager, cfg, new BlockPos(targetWorldX, placeY, targetWorldZ), random, minX, minZ);
@@ -758,12 +798,8 @@ public class CustomBiomeStructureSpawner {
             int placeY = "underground".equalsIgnoreCase(cfg.placement) ? (140 + random.nextInt(Math.max(1, groundY - 160))) : (groundY + 1);
             // Try Jigsaw surface assembly first (for multi-piece structures like gingerbread_town, donut_arch)
             boolean jigsawPlaced = false;
-            net.minecraft.core.RegistryAccess regAccess = THREAD_REGISTRY_ACCESS.get();
-            net.minecraft.world.level.chunk.ChunkGeneratorStructureState structState = THREAD_STRUCTURE_STATE.get();
-            net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager tmplMgr = THREAD_TEMPLATE_MANAGER.get();
-            ChunkGenerator chunkGen = THREAD_CHUNK_GENERATOR.get();
-            if (regAccess != null && structState != null && tmplMgr != null && chunkGen != null) {
-                jigsawPlaced = tryJigsawAssemblyAtSurface(level, regAccess, structState, tmplMgr, chunkGen, cfg, cPos, groundY, island, chunk);
+            if (ctx != null) {
+                jigsawPlaced = tryJigsawAssemblyAtSurface(level, level.registryAccess(), ctx.structureState, ctx.templateManager, ctx.chunkGenerator, cfg, cPos, groundY, island, chunk);
             }
             if (!jigsawPlaced) {
                 placeStructure(level, chunk, structureManager, cfg, new BlockPos(worldX, placeY, worldZ), random, minX, minZ);
