@@ -180,7 +180,7 @@
     },
     {
       "source": "modded",
-      "name": "alexscaves:gingerbread_town",
+      "name": "tpirateswg:gingerbread_town",
       "placement": "island_surface",
       "enableZone": false,
       "zone": "uniform",
