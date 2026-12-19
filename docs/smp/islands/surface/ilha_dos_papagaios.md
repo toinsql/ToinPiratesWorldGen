@@ -40,3 +40,15 @@ compileJava em lote passou. Pendente em mundo descartável pela principal — fa
 ### Referência específica do autor · 19/12 · ninho-copa
 
 [Original recebido](../../references/autor-1912/ninho-copa.png). Ninho aberto de madeira 2 × 2 × 2 com ovo sobre ramo real de jacarandá na copa, respeitando tronco e folhagem. Restrita a esta peça. Pendente de implementação e comparação no cliente.
+
+
+
+### 19/12 · S11-1912-01B/C · Apoiar o ninho aberto na ramificação do jacarandá
+
+Original do autor em autor-1912/ninho-copa.png. Modelo de madeira 2 × 2 × 2 com ovo de quartzo e duas faces abertas. Procurar em copas de jacarandá com madeira vizinha na horizontal e folhas acima, somente em oito posições de ar no chunk ativo. Conferidos os nomes dos troncos e folhas em BWG e BOP, oito estados e limites das caixas. compileJava com patches passou. Verificar frequência, suporte, abertura, aves e visada da copa junto ao pomar na principal. Comparação visual pendente.
+
+
+
+### 19/12 · S11-1912-01B/C · Sincronizar a textura do ovo da copa
+
+A correção da principal usa quartz_block_bottom. Igualdade dos cinco modelos JSON conferida diretamente com o checkout compartilhado. Nenhuma nova mudança de jogo na integração da principal. Manter a prova pendente de 6d87496.

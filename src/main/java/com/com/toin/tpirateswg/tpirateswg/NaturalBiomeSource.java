@@ -155,6 +155,9 @@ public final class NaturalBiomeSource extends BiomeSource {
     Holder<Biome> islandBiome(int x, int z) {
         var island=layout.cellAt(x,z);
         var base=islandBiome(island);
+        if(chart()!=null && chart().atlas.version()==2 && island.occupied()
+                && island.biomeIndex()==SmpTerrain.EGG && SmpEggPasture.green(island,x,z))
+            return chart().definition(island).base();
         var region=SmpPorts.get(island.biomeIndex());
         if(chart()==null || region==null || !region.theme().equals("seasons")) return base;
         int u=x-island.x(),v=z-island.z();

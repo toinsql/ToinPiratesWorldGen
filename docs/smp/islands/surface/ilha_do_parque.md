@@ -62,3 +62,13 @@ Na nova busca, o [Phantom Node](https://market.phantom-node.com/post/my-little-p
 ### Referência específica do autor · 19/12 · montanha-russa
 
 [Original recebido](../../references/autor-1912/montanha-russa.png). Montanha-russa de madeira 33 × 9 × 33, treliças e estação, circuito fechado com subida e descida passando pela mesma roda de cobre. Não duplicar a roda. Restrita a esta peça. Pendente de implementação e comparação no cliente.
+
+
+
+## 19/12 · S11-1912-03B · Roda de cobre e circuito de madeira do autor
+
+Complemento S11-1912-03C. Fontes diretas docs/smp/references/autor-1912/roda-gigante.png e montanha-russa.png, abertas no compartilhado. A roda do primeiro desenho prevalece sobre a branca da vista de conjunto. Uma roda de 25 × 29 × 5, 12 gôndolas, aro e nervuras de cobre em diferentes estágios, sol central, luminárias, bilheteria e rampa externa. A gôndola vermelha fica sobre o ouro em (0,−1,−3). O caminho com marcas de cobre liga a rampa ao embarque. Substitui a indicação antiga da reta sul e topo de sete blocos.
+
+Conforme planta 33 × 9 e frente 33 × 33 do segundo desenho, a montanha-russa sobe a oeste, passa atrás da mesma roda, desce e faz outra elevação a leste. Partir da estação para oeste em (12,0,−7). Marcos seguintes (0,9,−7), (−16,27,−11), (0,16,−15), (16,3,−11), depois retornar. Completar a volta dá a pista da gôndola. A mesa no acesso continua trocando redstone por carrinho e abóbora por biscoitos.
+
+Extraí as posições do construtor Java local com saídas de bloco simuladas. Revisei duas vistas 3D por peça e do conjunto. 2.092 posições, 80 trilhos, 71 energizados com fonte a até oito ligações, 5 marcos, três blocos livres acima dos trilhos e dois sobre a rampa. Corrigidas interferências da treliça e luz, e a curva nordeste. compileJava, 16 patches compilados juntos e git apply --check na principal passaram. Aplicar tools/ilha_do_parque_autor.patch após a primeira versão do Parque. Verificar impulso real, curvas, embarque, pista, alcance do ouro e escala na chegada. A treliça e o perfil da descida ainda diferem da perspectiva artística. Sem aprovação visual.

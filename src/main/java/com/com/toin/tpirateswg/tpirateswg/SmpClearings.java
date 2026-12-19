@@ -99,6 +99,8 @@ final class SmpClearings {
                             high=Math.max(high,y);
                         }
                     if(low<=64 || high-low>=least)continue;
+                    if(district.theme().equals("light") && name.equals("sea_pair")
+                            && !SmpLighthouseWreck.clearance(generator,level,random,model,x,z,high))continue;
                     least=high-low;
                     best=new Site(name,cp,(low+high)/2-1,turn);
                     if(least==0)break;

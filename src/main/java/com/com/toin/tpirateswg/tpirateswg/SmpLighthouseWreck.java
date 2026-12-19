@@ -70,6 +70,30 @@ final class SmpLighthouseWreck {
         }
     }
 
+    // Verify the whole landing and approaches, not just the centre and corners.
+    static boolean clearance(NaturalChunkGenerator generator,net.minecraft.world.level.LevelHeightAccessor level,
+                             net.minecraft.world.level.levelgen.RandomState random,SmpModels.Model model,
+                             int x,int z,int high) {
+        var heights=new SmpRouteHeights(generator,level,random);
+        int viable=0;
+        for(int dx=-2;dx<=2;dx+=2)for(int dz=-2;dz<=2;dz+=2) {
+            int low=320,top=-64;
+            boolean fits=true;
+            outer:for(int u=-model.width()/2;u<=(model.width()-1)/2;u++)
+                for(int v=-model.length()/2;v<=(model.length()-1)/2;v++) {
+                    int y=heights.at(x+dx+u,z+dz+v);
+                    low=Math.min(low,y);
+                    top=Math.max(top,y);
+                    if(y<64 || top-low>1 || Math.abs(y-high+1)>1) {
+                        fits=false;
+                        break outer;
+                    }
+                }
+            if(fits && ++viable>=3)return true;
+        }
+        return false;
+    }
+
     static void draw(SmpFleet.Mooring ship,ChunkAccess chunk) {
         var m=model(ship.vessel().model(),ship.turn());
         if(!ship.near(chunk.getPos().getMiddleBlockX(),chunk.getPos().getMiddleBlockZ()))return;

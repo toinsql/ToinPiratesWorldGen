@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "tpirateswg:block/ilha_dos_papagaios_base",
+      "y": 0
+    },
+    "part=4": {
+      "model": "tpirateswg:block/ilha_dos_papagaios_rim0",
+      "y": 0
+    },
+    "part=1": {
+      "model": "tpirateswg:block/ilha_dos_papagaios_base",
+      "y": 90
+    },
+    "part=5": {
+      "model": "tpirateswg:block/ilha_dos_papagaios_rim1",
+      "y": 90
+    },
+    "part=2": {
+      "model": "tpirateswg:block/ilha_dos_papagaios_base",
+      "y": 180
+    },
+    "part=6": {
+      "model": "tpirateswg:block/ilha_dos_papagaios_rim2",
+      "y": 180
+    },
+    "part=3": {
+      "model": "tpirateswg:block/ilha_dos_papagaios_base",
+      "y": 270
+    },
+    "part=7": {
+      "model": "tpirateswg:block/ilha_dos_papagaios_rim3",
+      "y": 270
+    }
+  }
+}

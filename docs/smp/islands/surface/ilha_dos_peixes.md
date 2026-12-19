@@ -54,3 +54,11 @@ Aplicar tools/ilha_dos_peixes.patch. O canal usa o recuo de 40, inverte margens 
 Leitura do arquivo privado gerado e compileJava conjunto com Correios passaram. A principal deve atualizar o teste do balcão fixo de Moinhos. Conferir em jogo as duas casas únicas, contato de cada estaca, plantas, água, circulação de barco, camas e residentes, escadas, trocas, dois pesqueiros e silhueta. A densidade de casas ainda é inferior ao conceito. Sem aceite.
 
 - 19/12 · S11-1912-01B/C · ilha_dos_peixes · cskslo5g · 2235 · Mar mostra a palafita e a segunda estrutura fica atrás da vegetação. Em vila há água aberta entre defumador e trapiche, sem ligação legível nem iluminação da rota. Rua obstruída pela escada não serve como evidência de interior. Mapa parcial 510/9310. Tornar legível o percurso de pesca e defumação, conferir apoios e acesso. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps e evidence/gradle.log). Pendente. Retestar apenas o que mudar.
+
+- 19/12 · S11-1912-01B/C · ilha_dos_peixes · cskslo5g · 2235 · routes passou com três moradores no salvo anterior a 6dcea69. Manter palafitas e conferir somente mudança de balizas e acessos, incluindo interior inédito. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
+
+
+
+### 19/12 · S11-1912-01B/C · Sinalizar a passagem de barco entre as escadas
+
+cskslo5g, seed 2235. O salvo confirma escadas nos extremos X −22227 e −22208, com musgo e salgueiro no eixo Z679. Sinalizar o lado norte a partir dos degraus usando os mesmos troncos de carvalho escuro e lanternas da palafita do autor. Em Z677 há solo para apoios em X −22225, −22219 e −22210. O do meio desvia do capim alto submerso em −22218. Buscar até duas colunas ao lado no mesmo chunk. A visada da rua recua da escada. compileJava conjunto passou. Conferir navegação real junto aos postes, luz à noite, apoios e interior desde a bancada do defumador. Musgo em −22212 pede desvio local. Vista externa não prova o interior.

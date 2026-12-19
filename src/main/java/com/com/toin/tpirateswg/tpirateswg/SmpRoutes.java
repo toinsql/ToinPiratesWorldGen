@@ -76,7 +76,7 @@ final class SmpRoutes {
             long begin=System.nanoTime();
             var heights=new SmpRouteHeights(gen,level,random);
             var names=new ArrayList<String>();
-            names.add(district.landmark());
+            if(!district.theme().equals("naval"))names.add(district.landmark());
             names.addAll(district.outposts());
             var style=district.streets();
             boolean postal=district.id().equals("ilha_dos_correios");
@@ -98,7 +98,7 @@ final class SmpRoutes {
                 List<Point> bestPath=List.of();
                 // The island defines the density, not the coordinates of individual buildings.
                 int branches=style.branches();
-                double bearing=angle+(postal && index>0?Math.PI/3:0)+Math.PI*2*((index-1)%branches)/branches
+                double bearing=(postal && index>0 ? (index%2==1?.18:.82)*Math.PI+.05*angle : angle+Math.PI*2*((index-1)%branches)/branches)
                         +rng.nextDouble(-.38,.38);
                 double radius=index==0?0:style.innerRadius()+(style.outerRadius()-style.innerRadius())
                         *(index-1.)/Math.max(1,names.size()-2);
@@ -121,7 +121,9 @@ final class SmpRoutes {
                     if(n>(postal && index>0?120:60) && best!=null)break;
                     int turn=rng.nextInt(4);
                     if(coastalMill && index==0)turn=0;
-                    var source=SmpModels.coastal(name,turn);
+                    boolean hall=SmpGreekExchange.NAME.equals(name);
+                    if(hall)turn=0;
+                    var source=hall?SmpGreekExchange.model(turn):SmpModels.coastal(name,turn);
                     if(source==null)break;
                     var model=district.theme().equals("heights")?SmpFavela.facade(name,source):source;
                     int span=index==0?54+n/2:postal?10+n/6:10+n/3;
@@ -246,6 +248,8 @@ final class SmpRoutes {
                 if(dock!=null)quays.put(i,dock);
                 else com.mojang.logging.LogUtils.getLogger().warn("No supported grain quay {}",i.salt());
             }
+            if(district.theme().equals("naval"))
+                SmpNavalWorkshop.launch(gen,i,district,level,random,result,paths,network,surface,heights);
             lanes.put(i,new SmpLanes(result,style,paths,plots));
             if("1".equals(System.getenv("PIRATES_QA_PATHS"))) {
                 long elapsed=(System.nanoTime()-begin)/1_000_000;
@@ -274,9 +278,11 @@ final class SmpRoutes {
     void draw(NaturalChunkGenerator gen,NaturalIslands.Island island,LevelHeightAccessor level,
               RandomState random,ChunkAccess chunk) {
         var district=SmpPorts.get(island.biomeIndex());
+        if(district.theme().equals("naval"))district.draw(chunk,island);
         if(!nearby(district,island,chunk.getPos()))return;
         var sites=plan(gen,island,level,random);
         if(!district.stilts())lanes.get(island).draw(chunk);
+        else SmpFishChannel.mark(sites,chunk);
         for(var site:sites) {
             site.draw(chunk);
             if(district.stilts())SmpFishChannel.support(site,chunk);

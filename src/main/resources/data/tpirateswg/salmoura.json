@@ -45,12 +45,22 @@
     "id": "ilha_dos_homens",
     "kind": -30,
     "theme": "naval",
-    "layout": "port",
+    "layout": "routes",
     "landmark": "longship",
+    "marketBlock": "minecraft:fletching_table",
+    "spread": 0.38,
+    "coastSetback": 41,
+    "streets": {
+      "road": "ilha_dos_homens_via",
+      "lamp": "ilha_dos_homens_lanterna",
+      "counterSite": "ilha_dos_homens_cordas",
+      "lampSpacing": 9, "innerRadius": 21, "outerRadius": 45,
+      "branches": 4, "faceNetwork": true
+    },
     "outposts": [
-      "saw",
-      "fishing",
-      "sea_hut"
+      "ilha_dos_homens_oficina", "ilha_dos_homens_cordas", "ilha_dos_homens_pesca",
+      "ilha_dos_homens_cartas", "ilha_dos_homens_ferreiro",
+      "ilha_dos_homens_piloto", "ilha_dos_homens_remadores"
     ],
     "trade": [
       "oak_log",
@@ -367,9 +377,16 @@
     "id": "ilha_da_grecia",
     "kind": -42,
     "theme": "marble",
-    "uniqueClearings": true,
-    "layout": "town",
-    "landmark": "bandstand",
+    "layout": "routes",
+    "landmark": "ilha_da_grecia_templo",
+    "marketBlock": "minecraft:fletching_table",
+    "spread": 0.4,
+    "coastSetback": 76,
+    "streets": {
+      "road": "grain_road", "lamp": "grain_lamp", "lampSpacing": 9,
+      "innerRadius": 38, "outerRadius": 75, "branches": 3,
+      "counterSite": "ilha_da_grecia_templo", "faceNetwork": true
+    },
     "outposts": [
       "picnic",
       "apiary"
@@ -544,7 +561,7 @@
       "2"
     ],
     "spread": 0.42,
-    "coastSetback": 60,
+    "coastSetback": 46,
     "market": [
       -6,
       16,
@@ -670,7 +687,7 @@
     "streets": {
       "road": "mail_road",
       "lamp": "mail_lamp",
-      "lampSpacing": 10,
+      "lampSpacing": 6,
       "innerRadius": 17,
       "outerRadius": 28,
       "branches": 3,

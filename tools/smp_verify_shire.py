@@ -55,6 +55,8 @@ def sample(run,island,model_key,block_entities=None,block_light=None):
     if island=="ilha_dos_espadachins" and model_key=="ilha_dos_espadachins_dojo":
         lib.update(nb.load(game/"config/tpirateswg/smp-structures/ilha_dos_espadachins.nbt"))
         lib[model_key]=lib["dojo"]
+    if island=="ilha_dos_homens" and (game/"config/tpirateswg/smp-structures/ilha_dos_homens.nbt").is_file():
+        lib.update(nb.load(game/"config/tpirateswg/smp-structures/ilha_dos_homens.nbt"))
     model=lib[model_key]
 
     @lru_cache(6)

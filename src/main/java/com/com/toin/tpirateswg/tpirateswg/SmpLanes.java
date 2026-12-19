@@ -34,6 +34,7 @@ final class SmpLanes {
 
     static List<Point> entrances(SmpRoutes.Site lot,Set<Point> network) {
         var m=lot.model();
+        if(SmpGreekExchange.NAME.equals(lot.name()))return List.of(new Point(lot.x(),lot.z()+18));
         int x=m.width()/2,z=m.length()/2;
         int dx=0,dz=1,best=Integer.MAX_VALUE;
         // A template may face inward. Follow the door axis towards the nearer exterior.
@@ -107,6 +108,12 @@ final class SmpLanes {
             }
             for(int i=0;i<path.size();i+=style.lampSpacing())candidates.add(path.get(i));
         }
+        if(style.road().equals("mail_road"))for(var site:sites) {
+            for(var edge:entrances(site,Set.of())) {
+                for(var p:SmpMailCoast.threshold(site,edge))
+                    paving.computeIfAbsent(p.chunk(),k->new LinkedHashMap<>()).put(p,center);
+            }
+        }
         for(var path:paths)for(var p:path)
             paving.computeIfAbsent(p.chunk(),k->new LinkedHashMap<>()).put(p,center);
         for(var path:paths)candidates.add(0,path.getFirst());
@@ -114,7 +121,7 @@ final class SmpLanes {
         for(var p:candidates)for(int t=0;t<4;t++) {
             var a=p.move(2*DIR[t][0],2*DIR[t][1]);
             if(plots.contains(a) || paving.getOrDefault(a.chunk(),Map.of()).containsKey(a)
-                    || lights.stream().anyMatch(b->a.distance(b)<8))continue;
+                    || lights.stream().anyMatch(b->a.distance(b)<(style.road().equals("mail_road")?6:8)))continue;
             var lamp=new SmpRoutes.Site(style.lamp(),a.x(),0,a.z(),t,
                     Objects.requireNonNull(SmpModels.coastal(style.lamp(),t)));
             boolean fits=true;

@@ -90,7 +90,14 @@ final class SmpModels {
     private static final class Dojo {
         static final Map<String, Model[]> MODELS = load("ilha_dos_espadachins");
     }
+    private static final class Naval {
+        static final Map<String, Model[]> MODELS = load("ilha_dos_homens");
+    }
     static Model coastal(String name, int turns) {
+        if(name!=null && name.startsWith("ilha_dos_homens_")) {
+            var models=Naval.MODELS.get(name);
+            return models==null ? null : models[Math.floorMod(turns,4)];
+        }
         if(name!=null && name.startsWith("ilha_dos_espadachins_") && !name.equals("ilha_dos_espadachins_dojo")) {
             var models=Dojo.MODELS.get(name);
             return models==null ? null : models[Math.floorMod(turns,4)];

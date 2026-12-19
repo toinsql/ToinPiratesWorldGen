@@ -38,7 +38,7 @@ final class SmpTrials {
     static {
         register("arena",0,0,24, -17,0,12, -17,0,-12, 0,0,-24, 17,0,-12, 17,0,12);
         register("naval",0,-3,87, -12,-3,108, 12,-3,135, -12,-3,162, 12,-3,191);
-        register("park",0,0,16, -16,0,0, 0,7,-16, 16,0,0);
+        register("park",12,0,-7, 0,9,-7, -16,27,-11, 0,16,-15, 16,3,-11);
         for(String name:List.of("circus","clown")) {
             var gates=new ArrayList<Gate>();
             // Intermediate lit steps keep jump spans below three blocks.
@@ -249,7 +249,7 @@ final class SmpTrials {
     private static void signal(ServerPlayer player,NaturalIslands.Island island,SmpPorts region) {
         var level=player.serverLevel();
         var lamp=new BlockPos(region.centerX(island)-3,region.floor()+27,region.centerZ(island)+2);
-        if(!lamp.closerToCenterThan(player.position(),180) || !level.hasChunkAt(lamp)
+        if(!lamp.closerToCenterThan(player.position(),232) || !level.hasChunkAt(lamp)
                 || !level.getBlockState(lamp).is(GLOWSTONE))return;
         if(player.tickCount%100==0 && player.getMainHandItem().is(Items.PAPER)
                 && lamp.closerToCenterThan(player.position(),45))
@@ -257,10 +257,10 @@ final class SmpTrials {
                     "Use papel na bancada do faroleiro para mapear os destroços."),true);
         long phase=level.getGameTime()+island.salt();
         double angle=Math.floorMod(phase,160)*Math.PI/80;
-        for(int r=3;r<=31;r+=4)
+        for(int r=2;r<=68;r+=3)
             level.sendParticles(player,net.minecraft.core.particles.ParticleTypes.END_ROD,true,
-                    lamp.getX()+.5+r*Math.cos(angle),lamp.getY()+.5,lamp.getZ()+.5+r*Math.sin(angle),
-                    2,.12,.08,.12,0);
+                    lamp.getX()+.5+r*Math.cos(angle),lamp.getY()+.5-r*.09,lamp.getZ()+.5+r*Math.sin(angle),
+                    3,.22,.16,.22,0);
         if(Math.floorMod(phase,1200)<300 && player.getY()<74)
             level.sendParticles(player,net.minecraft.core.particles.ParticleTypes.CLOUD,false,
                     player.getX(),player.getY()+1,player.getZ(),14,7,.7,7,.005);
@@ -370,7 +370,7 @@ final class SmpTrials {
         if(r!=null && (r.course!=c || now-r.start>2400)){runs.remove(player);r=null;}
         int index=r==null?0:r.next%c.gates.size();
         var gate=c.gates.get(index);
-        var center=new BlockPos(p.centerX(island)+gate.x,p.floor()+gate.h,p.centerZ(island)+gate.z);
+        var center=new BlockPos(p.centerX(island)+gate.x,(sail?65:p.floor())+gate.h,p.centerZ(island)+gate.z);
         if(p.amphitheatre()) {
             if(player.tickCount%10==0 && center.closerToCenterThan(player.position(),62))
                 player.serverLevel().sendParticles(player,net.minecraft.core.particles.ParticleTypes.END_ROD,

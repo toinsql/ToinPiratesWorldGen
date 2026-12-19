@@ -1,5 +1,5 @@
 {
-  "textures": {"particle": "minecraft:block/hay_block_top", "hay_block_top": "minecraft:block/hay_block_top", "bamboo_planks": "minecraft:block/bamboo_planks", "smooth_quartz": "minecraft:block/smooth_quartz", "spruce_planks": "minecraft:block/spruce_planks"},
+  "textures": {"particle": "minecraft:block/hay_block_top", "hay_block_top": "minecraft:block/hay_block_top", "bamboo_planks": "minecraft:block/bamboo_planks", "smooth_quartz": "minecraft:block/quartz_block_bottom", "spruce_planks": "minecraft:block/spruce_planks"},
   "elements": [
     {"from": [0, 0, 0], "to": [16, 5, 16], "faces": {"up": {"texture": "#hay_block_top"}, "down": {"texture": "#hay_block_top"}, "north": {"texture": "#hay_block_top"}, "south": {"texture": "#hay_block_top"}, "east": {"texture": "#hay_block_top"}, "west": {"texture": "#hay_block_top"}}},
     {"from": [0, 5, 0], "to": [16, 8, 3], "faces": {"up": {"texture": "#hay_block_top"}, "down": {"texture": "#hay_block_top"}, "north": {"texture": "#hay_block_top"}, "south": {"texture": "#hay_block_top"}, "east": {"texture": "#hay_block_top"}, "west": {"texture": "#hay_block_top"}}},

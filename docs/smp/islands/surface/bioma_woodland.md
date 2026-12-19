@@ -55,3 +55,5 @@ O modelo CTOV fox_lodge de 9 × 11 × 9 tem porta de abeto local (4,1,2) voltada
 ### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
 
 A nova referência mostra uma única cabana entre árvores e uma fogueira. As quatro cabanas e vinte fogueiras de gset4axq excedem esse limite. A geração agora usa um plano por seed e ocorrência com fox_lodge e fox_fire separados por no máximo dois chunks em cada eixo. O plano não protege retângulos contra cavernas. A mata nasce antes do encaixe. Se a posição falhar, permanece o registro de ausência e a ilha reprova.
+
+- 19/12 · S11-1912-02B/C · bioma_woodland · ik5b46rx · 2235 · Gerador rejeitou fox_lodge no chunk [-1915,310], Y93 giro 3. fox_fire em -30665,93,4951 fica escondido entre árvores, chão enquadra terra e noite sem trilha clara. Preservar as 14 raposas observadas e procurar local com acesso e contraste de luz na mata, sem remover a copa. Conferir abrigo inteiro e acesso à fogueira. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ik5b46rx (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.

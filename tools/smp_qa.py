@@ -328,6 +328,9 @@ def main():
         fish = coast_library.with_name("ilha_dos_peixes.nbt")
         if "ilha_dos_peixes" in args.island or (ROOT/"run"/fish).is_file():
             shutil.copyfile(ROOT/"run"/fish, game/fish)
+        naval_library = coast_library.with_name("ilha_dos_homens.nbt")
+        if "ilha_dos_homens" in args.island or (ROOT/"run"/naval_library).is_file():
+            shutil.copyfile(ROOT/"run"/naval_library, game/naval_library)
         dojo = coast_library.with_name("ilha_dos_espadachins.nbt")
         if "ilha_dos_espadachins" in args.island or (ROOT/"run"/dojo).is_file():
             shutil.copyfile(ROOT/"run"/dojo, game/dojo)

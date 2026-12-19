@@ -90,9 +90,44 @@ final class SmpFishChannel {
         }
     }
 
+    private static BlockPos rung(SmpRoutes.Site site) {
+        return java.util.Arrays.stream(site.model().cells()).filter(c->c.state().is(Blocks.LADDER))
+                .map(site::at).min(java.util.Comparator.<BlockPos>comparingInt(BlockPos::getY)
+                        .thenComparingInt(BlockPos::getZ)).orElseThrow();
+    }
+
+    // The lit edge is two blocks north of the ladder mouths. Boats pass on its north side.
+    static void mark(List<SmpRoutes.Site> sites,ChunkAccess chunk) {
+        if(sites.size()!=2)return;
+        if(sites.stream().allMatch(s->Math.abs(s.x()-chunk.getPos().getMiddleBlockX())>96
+                || Math.abs(s.z()-chunk.getPos().getMiddleBlockZ())>96))return;
+        var a=rung(sites.getFirst());
+        var b=rung(sites.getLast());
+        int left=Math.min(a.getX(),b.getX())+2,right=Math.max(a.getX(),b.getX())-2;
+        int z=Math.min(a.getZ(),b.getZ())-2;
+        int spans=Math.max(1,(right-left+7)/8);
+        for(int i=0;i<=spans;i++) {
+            int target=left+(right-left)*i/spans;
+            if((target>>4)!=chunk.getPos().x || (z>>4)!=chunk.getPos().z)continue;
+            for(int shift:new int[]{0,-1,1,-2,2}) {
+                int x=target+shift;
+                var p=new BlockPos(x,63,z);
+                if(!chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(p))
+                        || !chunk.getBlockState(p).isAir() || !chunk.getBlockState(p.above()).isAir())continue;
+                int y=62;
+                while(y>=36 && chunk.getBlockState(new BlockPos(x,y,z)).is(Blocks.WATER))y--;
+                if(y==62 || y<36 || !chunk.getBlockState(new BlockPos(x,y,z)).isFaceSturdy(chunk,
+                        new BlockPos(x,y,z),net.minecraft.core.Direction.UP))continue;
+                for(int h=y+1;h<=63;h++)
+                    chunk.setBlockState(new BlockPos(x,h,z),Blocks.DARK_OAK_LOG.defaultBlockState(),false);
+                chunk.setBlockState(p.above(),Blocks.LANTERN.defaultBlockState(),false);
+                break;
+            }
+        }
+    }
+
     static BlockPos landing(SmpRoutes.Site site) {
-        for (var c : site.model().cells())
-            if (c.state().is(Blocks.LADDER) && c.y() == 4) return site.at(c);
-        return new BlockPos(site.x(),63,site.z());
+        var a=rung(site);
+        return new BlockPos(a.getX()+Integer.signum(a.getX()-site.x())*4,63,a.getZ()-4);
     }
 }

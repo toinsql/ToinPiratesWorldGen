@@ -40,3 +40,11 @@ compileJava em lote passou. Pendente em mundo descartável pela principal — co
 ### Referência específica do autor · 19/12 · templo-comercial
 
 [Original recebido](../../references/autor-1912/templo-comercial.png). Templo de 25 × 18 × 35 pela legenda e planta, colunas claras, friso azul, frontão com balança, telha terracota, entrada e bancas no salão de trocas. Restrita a esta peça. Pendente de implementação e comparação no cliente.
+
+- 19/12 · S11-1912-01B/C · ilha_da_grecia · cskslo5g · 2235 · Versão SQUARE anterior à imagem do autor. O templo some da chegada marítima. Rua cortada por desnível e vila de madeira genérica sem linguagem grega, noite com fogo à direita. Trocar o núcleo inteiro pela linguagem do templo comercial, conferir ligação do salão ao porto, apiário e piquenique. Exigir vistas externas, interiores e atividade comercial na mudança. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps e evidence/gradle.log). Pendente. Retestar apenas o que mudar.
+
+
+
+### 19/12 · S11-1912-01B/C · Ligar o templo comercial ao apiário e ao piquenique
+
+Substitui a implantação anterior. Fonte do autor em autor-1912/templo-comercial.png, planta e legenda 25 × 18 × 35. A escada de nove blocos leva à nave entre doze bancas. Colunas de quartzo, friso azul, frontão com balança, telha de barro e lanternas. Um ensaio local da geometria com estados simulados contou 5.531 células, três degraus, corredor central 3 × 3 livre e uma banca de flechas. A garrafa aponta para o apiário da rota. Conferir em jogo o encontro da escada com a rua, posição da colmeia, nave, balcão e visada do mar. Friso, estandartes e balança simplificados em blocos. Permanecem pendentes porto, casas próprias e comparação com a referência. compileJava do lote passou.

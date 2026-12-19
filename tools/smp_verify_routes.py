@@ -19,12 +19,29 @@ def verify(run, island):
     required = [district["landmark"], *district["outposts"]]
     if len(set(required)) != len(required) or Counter(s[0] for s in sites) != Counter(required):
         raise ValueError((island, "missing or repeated route", required, sites))
-    _, _, lib, _, chunk, _, state = sample(run, island, district["landmark"])
+    _, _, lib, _, chunk, _, state = sample(run, island, "picnic" if island == "ilha_da_grecia" else district["landmark"])
     errors = Counter()
     soil = Counter()
     occupied = set()
     for name, sx, sy, sz, rotation in sites:
         cx, cy, cz, turn = map(int, (sx, sy, sz, rotation))
+        if name == "ilha_da_grecia_templo":
+            cells = {}
+            for line in (game / "greek-temple.txt").read_text("utf8").splitlines():
+                x, y, z, expected = line.split()
+                pos = int(x), int(y), int(z)
+                if pos in occupied:
+                    raise ValueError((name, "overlap", pos))
+                occupied.add(pos)
+                cells[pos] = expected
+                actual = state(*pos)
+                if actual != expected:
+                    errors[name, expected, actual] += 1
+            bounds = tuple(max(axis) - min(axis) + 1 for axis in zip(*cells))
+            if bounds != (25, 18, 35) or "minecraft:fletching_table" not in cells.values():
+                raise ValueError((name, bounds, "invalid dimensions or counter"))
+            print(name, bounds, "checked", len(cells))
+            continue
         if name == "ilha_dos_espadachins_dojo":
             cy -= 2  # SmpModels retains the two foundation layers under the dojo.
         model = lib[name]

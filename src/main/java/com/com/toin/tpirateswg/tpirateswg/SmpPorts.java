@@ -74,7 +74,8 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                     if(streets==null || streets.road==null || streets.lamp==null
                             || streets.innerRadius<8 || streets.outerRadius<streets.innerRadius
                             || streets.outerRadius>80 || streets.branches<1 || streets.branches>12
-                            || streets.lampSpacing<6 || !p.outposts.contains(streets.counterSite)
+                            || streets.lampSpacing<6 || (!p.outposts.contains(streets.counterSite)
+                            && !(p.theme.equals("marble") && p.landmark.equals(streets.counterSite)))
                             || !p.outposts.containsAll(streets.aboveGround))
                         throw new IllegalArgumentException("Invalid street layout "+p.id);
                 }
@@ -192,7 +193,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
         if(town()) return Math.min(Math.max(Math.abs(x)-50,Math.abs(z)-24),
                 Math.max(Math.abs(x)-26,Math.abs(z+49)-25));
         int radius=switch(theme) {
-            case "light" -> 27;
+            case "light" -> 23;
             case "mangrove" -> 12;
             case "seasons" -> 2;
             default -> 24;
@@ -267,7 +268,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
     }
 
     void draw(ChunkAccess chunk,NaturalIslands.Island island) {
-        if(!repeat() && !routes()) new District(this,chunk,island).build();
+        if(!repeat() && (!routes() || theme.equals("naval"))) new District(this,chunk,island).build();
     }
 
     private static final class District {
@@ -281,7 +282,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
             this.p=p;this.chunk=chunk;this.site=site;
             x0=chunk.getPos().getMinBlockX()-p.centerX(site);
             z0=chunk.getPos().getMinBlockZ()-p.centerZ(site);
-            y=p.floor();
+            y=p.theme.equals("naval")?65:p.floor();
         }
         void set(int x,int h,int z,Block b) {
             if(x<x0 || x>=x0+16 || z<z0 || z>=z0+16) return;
@@ -664,28 +665,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
             for(int x=x0;x<x0+16;x++)for(int z=z0;z<z0+16;z++) {
                 double r=Math.hypot(x,z);
                 if(r>23)continue;
-                if(wheel) {
-                    if(Math.abs(x)==16 && Math.abs(z)<=16 || Math.abs(z)==16 && Math.abs(x)<=16) {
-                        int distance=Math.abs(x);
-                        int lift=z==-16?Math.max(0,Math.min(7,11-distance)):0;
-                        boolean slope=z==-16 && distance>=5 && distance<=11;
-                        // Keep momentum to the next corner even when starting at the picnic stop.
-                        boolean boost=(Math.abs(x)==16 ? Math.abs(z)%6==0 : distance%6==0) || slope;
-                        for(int h=0;h<lift;h++)set(x,h,z,x%3==0?DARK_OAK_LOG:OAK_FENCE);
-                        set(x,lift,z,boost?REDSTONE_BLOCK:SPRUCE_PLANKS);
-                        var shape=Math.abs(x)==16?net.minecraft.world.level.block.state.properties.RailShape.NORTH_SOUTH:
-                                net.minecraft.world.level.block.state.properties.RailShape.EAST_WEST;
-                        if(Math.abs(x)==16 && Math.abs(z)==16)
-                            shape=x>0?(z>0?net.minecraft.world.level.block.state.properties.RailShape.NORTH_WEST:net.minecraft.world.level.block.state.properties.RailShape.SOUTH_WEST)
-                                    :(z>0?net.minecraft.world.level.block.state.properties.RailShape.NORTH_EAST:net.minecraft.world.level.block.state.properties.RailShape.SOUTH_EAST);
-                        if(slope)shape=x<0?net.minecraft.world.level.block.state.properties.RailShape.ASCENDING_EAST:
-                                net.minecraft.world.level.block.state.properties.RailShape.ASCENDING_WEST;
-                        chunk.setBlockState(pos.set(p.centerX(site)+x,y+lift+1,p.centerZ(site)+z),boost?
-                                POWERED_RAIL.defaultBlockState().setValue(net.minecraft.world.level.block.PoweredRailBlock.SHAPE,shape)
-                                    .setValue(net.minecraft.world.level.block.PoweredRailBlock.POWERED,true):RAIL.defaultBlockState().setValue(
-                                net.minecraft.world.level.block.RailBlock.SHAPE,shape),false);
-                    }
-                } else if(r<=18) {
+                if(!wheel && r<=18) {
                     int stripe=(int)Math.floor(Math.atan2(x,z)*8/Math.PI);
                     set(x,22-(int)(r*.68),z,(stripe&1)==0?cloth:WHITE_WOOL);
                     if(r>16 && Math.abs(x)>2 && Math.abs(z)>2)
@@ -695,35 +675,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                 }
             }
             if(wheel) {
-                for(int x=-12;x<=12;x++)for(int h=-12;h<=12;h++) {
-                    double radius=Math.hypot(x,h);
-                    if(radius<=12.5 && (radius>=11.5 || x==0 || h==0 || Math.abs(h)==Math.abs(x)))
-                        set(x,h+15,-4,radius>11?OXIDIZED_COPPER:Math.abs(x)+Math.abs(h)<3?SEA_LANTERN:STRIPPED_SPRUCE_LOG);
-                    if(h<=0 && Math.abs(x)==-h/3)for(int z:new int[]{-5,-3})set(x,h+15,z,DARK_OAK_LOG);
-                }
-                for(int n=0;n<8;n++) {
-                    int x=(int)Math.round(12*Math.cos(n*Math.PI/4)),h=15+(int)Math.round(12*Math.sin(n*Math.PI/4));
-                    for(int u=-1;u<=1;u++)set(x+u,h,-3,n%2==0?RED_CONCRETE:BLUE_CONCRETE);
-                    set(x,h+1,-3,SPRUCE_STAIRS);
-                    for(int side:new int[]{-1,1})set(x+side,h+1,-3,DARK_OAK_FENCE);
-                    if(n!=6)set(x,h+2,-3,SHROOMLIGHT);
-                    else {
-                        // Leave two clear blocks above the seat and a crawl-free dig from the side.
-                        set(x,h+4,-3,SHROOMLIGHT);
-                        for(int side:new int[]{-1,1}) {
-                            set(x+side,h+2,-3,DARK_OAK_FENCE);
-                            set(x+side,h+3,-3,DARK_OAK_FENCE);
-                            set(x+side,h+4,-3,SPRUCE_SLAB);
-                        }
-                        for(int step=1;step<=h;step++) {
-                            int approach=1-step;
-                            for(int post=1;post<step;post++)set(x,post,approach,STRIPPED_SPRUCE_LOG);
-                            set(x,step,approach,SPRUCE_STAIRS);
-                        }
-                        set(x,-1,-3,GOLD_BLOCK);
-                    }
-                }
-                for(int h=1;h<=3;h++)for(int z:new int[]{-5,-3})for(int side:new int[]{-4,4})set(side,h,z,DARK_OAK_LOG);
+                new SmpParkRides(chunk,p.centerX(site),y,p.centerZ(site)).build();
                 model("tent",-10,0,8,0);
                 model("picnic",9,0,9,0);
                 for(int side:new int[]{-1,1}) {

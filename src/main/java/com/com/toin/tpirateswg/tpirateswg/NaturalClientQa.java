@@ -331,6 +331,53 @@ public final class NaturalClientQa {
       }
    }
 
+   private static final java.util.Set<BlockPos> photographedNests = new java.util.HashSet<>();
+
+   private static void nestView(Minecraft client, Shot shot) {
+      boolean pasture=shot.name().startsWith("ilha_do_ovo-posto-");
+      boolean canopy=shot.name().startsWith("ilha_dos_papagaios-");
+      if ((!pasture && !canopy) || shot.name().contains("-ninho-") || shot.name().endsWith("-noite"))return;
+      var level=client.level;
+      if(level==null)return;
+      String id=pasture?"ilha_do_ovo":"ilha_dos_papagaios";
+      var middle=BlockPos.containing(shot.subject());
+      var found=new java.util.ArrayList<BlockPos>();
+      for(int dx=-5;dx<=5;dx++)for(int dz=-5;dz<=5;dz++) {
+         int cx=(middle.getX()>>4)+dx, cz=(middle.getZ()>>4)+dz;
+         var chunk=level.getChunkSource().getChunk(cx,cz,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,false);
+         if(chunk==null)continue;
+         for(int sy=0;sy<chunk.getSections().length;sy++) {
+            var section=chunk.getSections()[sy];
+            if(!section.maybeHas(s->pasture?s.getBlock() instanceof SmpPastureNest:s.getBlock() instanceof SmpCanopyNest))continue;
+            for(int y=0;y<16;y++)for(int x=0;x<16;x++)for(int z=0;z<16;z++) {
+               var state=section.getBlockState(x,y,z);
+               if(!(pasture?state.getBlock() instanceof SmpPastureNest:state.getBlock() instanceof SmpCanopyNest))continue;
+               if(state.getValues().values().stream().noneMatch(Integer.valueOf(0)::equals))continue;
+               var base=new BlockPos(cx*16+x,level.getSectionYFromSectionIndex(sy)*16+y,cz*16+z);
+               if(!photographedNests.contains(base))found.add(base);
+            }
+         }
+      }
+      found.sort(java.util.Comparator.comparingDouble(p->p.distSqr(middle)));
+      for(var base:found) {
+         var egg=Vec3.atLowerCornerOf(base).add(1,1,1);
+         for(int angle:new int[]{0,1,-1,2,-2,3,-3,4}) {
+            var offset=new Vec3(0,pasture?.65:1.45,3.6).yRot((float)(angle*Math.PI/4));
+            boolean clear=true;
+            for(int i=4;i<=10;i++) {
+               var p=BlockPos.containing(egg.add(offset.scale(i*.1)));
+               if(!level.hasChunkAt(p) || !level.getBlockState(p).isAir()) {clear=false;break;}
+            }
+            if(!clear)continue;
+            photographedNests.add(base);
+            shots=new java.util.ArrayList<>(shots);
+            shots.add(next+1,new Shot(id+"-ninho-"+photographedNests.size(),egg.add(offset),egg,false));
+            LogUtils.getLogger().warn("SMP nest {} {}",id,base);
+            return;
+         }
+      }
+   }
+
    private static void captureScene(Minecraft client, IntegratedServer server, UUID player, Shot shot) {
       if (!dispatched) {
          if (COAST_QA
@@ -551,6 +598,7 @@ public final class NaturalClientQa {
                         }
                      }
 
+                     nestView(client,shot);
                      mapping = server.submit(() -> surveyBlocks(server, shot));
                   }
 
@@ -1318,6 +1366,13 @@ public final class NaturalClientQa {
                if (id.equals("ilha_das_mares")) {
                   // Keep the full 80-block survey margin inside the 11-chunk view.
                   views.add(new Shot(id+"-panorama",new Vec3(x+10,135,z+80),new Vec3(x,89,z+12),false));
+               } else if (id.equals("ilha_do_parque")) {
+                  int floor=district.floor();
+                  views.add(new Shot(id+"-panorama",new Vec3(x+37,floor+40,z+41),new Vec3(x,floor+12,z-6),false));
+                  views.add(new Shot(id+"-roda",new Vec3(x+.5,floor+13,z+27),new Vec3(x+.5,floor+14,z-4),false));
+                  views.add(new Shot(id+"-estacao",new Vec3(x+12.5,floor+2.7,z-3),new Vec3(x+12.5,floor+1,z-9),false));
+                  views.add(new Shot(id+"-trilhos",new Vec3(x-26,floor+27,z-35),new Vec3(x,floor+14,z-12),false));
+                  views.add(new Shot(id+"-embarque",new Vec3(x+.5,floor+2.8,z+5),new Vec3(x+.5,floor+3,z-3),false));
                } else if (venue) {
                   views.add(
                      new NaturalClientQa.Shot(id + "-panorama", new Vec3((double)(x + 8), 202.0, (double)z), new Vec3((double)x, 102.0, (double)z), false)
@@ -1718,6 +1773,34 @@ public final class NaturalClientQa {
                for(var site:sites) {
                   LogUtils.getLogger().warn("SMP route {} {} x={} y={} z={} turn={}",id,site.name(),site.x(),site.y(),site.z(),site.turn());
                   boolean main=site.name().equals(district.landmark());
+                  if(main && SmpGreekExchange.NAME.equals(site.name())) {
+                     var blueprint=new java.util.ArrayList<String>();
+                     for(var c:site.model().cells()) {
+                        var p=site.at(c);
+                        blueprint.add(p.getX()+" "+p.getY()+" "+p.getZ()+" "+
+                              net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(c.state().getBlock()));
+                     }
+                     try {
+                        java.nio.file.Files.write(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("greek-temple.txt"),blueprint);
+                     } catch(java.io.IOException ex) {
+                        throw new java.io.UncheckedIOException(ex);
+                     }
+                  }
+                  if(main && district.stilts()) {
+                     for(var c:site.model().cells())if(c.state().is(net.minecraft.world.level.block.Blocks.SMOKER)) {
+                        var target=Vec3.atCenterOf(site.at(c));
+                        for(var direction:net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                           var camera=site.at(c).relative(direction,3).above();
+                           if(java.util.Arrays.stream(site.model().cells()).anyMatch(cell->site.at(cell).equals(camera)))continue;
+                           views.add(new Shot(id+"-interior-defumador",Vec3.atCenterOf(camera),target,false));
+                           break;
+                        }
+                        break;
+                     }
+                  }
+                  if(main && SmpGreekExchange.NAME.equals(site.name()))
+                     views.add(new Shot(id+"-interior-salao",new Vec3(site.x()+.5,site.y()+4.65,site.z()+11.5),
+                        new Vec3(site.x()+.5,site.y()+4.5,site.z()-4.5),false));
                   int high=main?(district.theme().equals("mail")?24:13):4;
                   int range=main?54:Math.max(14,site.model().length()+6);
                   views.add(new Shot(id+(main?"-destino":"-posto-"+site.name()),

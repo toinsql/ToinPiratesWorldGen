@@ -41,3 +41,5 @@ Correção de f22_ynrn na seed 2235. Panorama, chão e mar mostram o terraço ex
 ### Principal · 19/12 · f22_ynrn · seed 2235
 
 Talhões nus em grade. X −67 a 31, Z 4345 a 4439 e Y 69 a 82. Apenas 22 farmland contra 9.241 silt_grass_block e 21.998 silt_dirt. O filtro excluía o solo nativo. Falta destacar celeiro e cevada do convés. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_dos_campos). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
+
+- 19/12 · S11-1912-02B/C · ilha_dos_campos · ik5b46rx · 2235 · Quatro fotos e mapa parcial 943/14720. Culturas voltaram, mas grade retangular se estende repetida até a encosta. Chegada sem celeiro nem horizonte de cevada. Faltam as bordas vivas e curvas de nível vistas em Campos de Trevo e Pequeninos. Variar talhões com a inclinação, escolher encosta voltada ao mar e preservar manchas naturais. Conferir a luz de acesso e a cevada. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ik5b46rx (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.

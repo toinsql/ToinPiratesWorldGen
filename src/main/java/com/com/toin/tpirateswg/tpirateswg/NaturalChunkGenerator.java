@@ -427,10 +427,15 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 }
                 if(island.biomeIndex()==SmpTerrain.EGG && source.chart().atlas.version()==2) {
                     super.applyBiomeDecoration(level,chunk,structures);
-                    for(var lot:clearings.plan(this,island,level,level.getLevel().getChunkSource().randomState()))
-                        if(cp.equals(lot.chunk()) && !SmpSalmoura.placeClearing(chunk,island,lot))
+                    var meadows=clearings.plan(this,island,level,level.getLevel().getChunkSource().randomState());
+                    if(meadows.stream().noneMatch(lot->cp.equals(lot.chunk())))
+                        SmpEggPasture.grove(level,this,chunk,island);
+                    for(var lot:meadows)if(cp.equals(lot.chunk())) {
+                        if(!SmpSalmoura.placeClearing(chunk,island,lot))
                             com.mojang.logging.LogUtils.getLogger().error("SMP rejected egg meadow {}",lot);
-                    for(var lot:clearings.plan(this,island,level,level.getLevel().getChunkSource().randomState()))
+                        else if(!lot.model().equals("picnic"))SmpEggPasture.illuminate(chunk);
+                    }
+                    for(var lot:meadows)
                         if(!lot.model().equals("picnic") && cp.getChessboardDistance(lot.chunk())==1
                                 && cp.x==lot.chunk().x && cp.z==lot.chunk().z+(lot.turn()%2==0?1:-1))
                             SmpPastureNest.pasture(chunk,island.salt());
@@ -462,7 +467,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 boolean lighthouse=district!=null && district.theme().equals("light");
                 // Grow the biome before choosing an outpost anchor, including its own chunk.
                 if (!landing && (lighthouse || nearby.stream().noneMatch(ship->ship.near(x,z)))) {
-                    if (margin>reach && !buffer || district!=null && district.theme().equals("seasons")) super.applyBiomeDecoration(level,chunk,structures);
+                    if (lighthouse || margin>reach && !buffer || district!=null && district.theme().equals("seasons")) super.applyBiomeDecoration(level,chunk,structures);
                     else if (buffer && margin>reach || occupiedCourt && (margin>=16 || district.outsideCourt(island,x,z))) {
                         // Keep the full buffer against lakes. Only vegetation can start
                         // on the outer shoulder, with eight blocks clear around buildings.
@@ -504,6 +509,8 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                     if(source.chart().atlas.version()==2 && island.biomeIndex()==SmpTerrain.MUSIC)
                         SmpSalmoura.lavenderEdge(chunk,island);
                 }
+                if(island.biomeIndex()==SmpTerrain.BIRDS && source.chart().atlas.version()==2 && margin>reach)
+                    SmpCanopyNest.canopy(chunk,island.salt());
                 SmpEcology.ores(source,chunk);
                 return;
             }

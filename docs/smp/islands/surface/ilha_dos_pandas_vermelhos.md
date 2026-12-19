@@ -36,3 +36,5 @@ O lodge privado CTOV de 11 × 13 × 11 tem porta de bétula, duas fogueiras e du
 ### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
 
 Conceito da principal consultado. A geração natural volta ao centro e os acampamentos repetidos saem. Procurar uma clareira na serra com até um bloco de diferença nas sondagens. Selecionar uma cabana CTOV e tentar rotações dentro do chunk após a mata. A pista do animal segue a posição do plano, a entrega procura cama cinza no andar efetivo em vez de uma cota fixa. A rejeição do único encaixe é registrada e reprova a seed.
+
+- 19/12 · S11-1912-02B/C · ilha_dos_pandas_vermelhos · ik5b46rx · 2235 · Paleta de outono identificável do mar, mas solo em patamares sem pista, copa escura à noite e panorama sem fauna registrada. Falta a passagem elevada de madeira sobre água da referência. Procurar o modelo na ordem de fontes e comprovar habitats. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ik5b46rx (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.

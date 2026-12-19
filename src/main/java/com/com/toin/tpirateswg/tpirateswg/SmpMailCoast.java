@@ -9,8 +9,40 @@ import java.util.function.ToIntFunction;
 final class SmpMailCoast {
     private SmpMailCoast() {}
 
+    // The pathfinder stops at the bounding box. Trace the remaining run to the real threshold.
+    static List<Point> threshold(SmpRoutes.Site site, Point edge) {
+        var path=new java.util.ArrayList<Point>();
+        int closest=Integer.MAX_VALUE;
+        for(var c:site.model().cells()) {
+            if(c.y()>2 || !(c.state().getBlock() instanceof net.minecraft.world.level.block.DoorBlock)
+                    || c.state().getValue(net.minecraft.world.level.block.DoorBlock.HALF)
+                        !=net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER)continue;
+            var at=site.at(c);
+            int dx=at.getX()-edge.x(),dz=at.getZ()-edge.z();
+            int steps=Math.abs(dx)+Math.abs(dz);
+            if(dx!=0 && dz!=0 || steps>=closest)continue;
+            var axis=c.state().getValue(net.minecraft.world.level.block.DoorBlock.FACING);
+            if(dx!=0 && axis.getStepX()==0 || dz!=0 && axis.getStepZ()==0)continue;
+            closest=steps;
+            path.clear();
+            for(int k=1;k<steps;k++)path.add(edge.move(k*Integer.signum(dx),k*Integer.signum(dz)));
+        }
+        return path;
+    }
+
+    private static boolean walkable(SmpRoutes.Site site,Point access,SmpRouteHeights heights) {
+        int last=heights.at(access.x(),access.z());
+        for(var p:threshold(site,access)) {
+            int y=heights.at(p.x(),p.z());
+            if(y<64 || Math.abs(y-last)>1)return false;
+            last=y;
+        }
+        return Math.abs(last-site.y())<=1;
+    }
+
     static double penalty(SmpRoutes.Site site, Point access, SmpRouteHeights heights,
                           SmpRoutes.Site tower, int coastZ) {
+        if(!walkable(site,access,heights))return Double.POSITIVE_INFINITY;
         if (tower == null) {
             // Prefer the public door on the seaward side and a clear view of the globe.
             int run = Math.max(1, coastZ + 24 - site.z());
@@ -24,8 +56,10 @@ final class SmpMailCoast {
         }
         // Keep tall roofs to the sides of the approach. The open cart can face the landing.
         int clearance = Math.abs(site.x() - tower.x()) - site.model().width() / 2;
-        return site.z() > tower.z() && clearance < 6 && !site.name().equals("mail_cart")
-                ? (6 - clearance) * 4 : 0;
+        double setback=Math.max(0,tower.z()-site.z()-6)*.8;
+        double frontage=Math.max(0,Math.abs(site.x()-tower.x())-30)*.7;
+        return setback+frontage+(site.z() > tower.z() && clearance < 6 && !site.name().equals("mail_cart")
+                ? (6 - clearance) * 4 : 0);
     }
 
     static List<Point> landing(SmpRoutes.Site tower, int coastZ, Set<Point> street,

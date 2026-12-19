@@ -205,7 +205,7 @@ final class SmpEcology {
             }
         }
         long salt=island.salt()^net.minecraft.util.Mth.getSeed(cp.x,1,cp.z);
-        if(Math.floorMod(salt, k==SmpTerrain.EGG?18:35)!=0) return;
+        if(Math.floorMod(salt, k==SmpTerrain.EGG && source.chart().atlas.version()==2?54:k==SmpTerrain.EGG?18:35)!=0) return;
         var candidates=source.chart().definition(island).surfaceMobs();
         if(candidates.isEmpty()) return;
         var id=switch(k) {
@@ -224,7 +224,7 @@ final class SmpEcology {
             var chunk=level.getChunkSource().getChunkNow(cp.x,cp.z);
             if(chunk==null || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)) return;
             var rng=new XoroshiroRandomSource(salt);
-            int remaining=k==SmpTerrain.EGG?4:2;
+            int remaining=k==SmpTerrain.EGG && source.chart().atlas.version()!=2?4:2;
             for(int attempt=0;attempt<32 && remaining>0;attempt++) {
                 int u=x+rng.nextInt(12)-6,v=z+rng.nextInt(12)-6;
                 int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,u,v);

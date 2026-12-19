@@ -54,3 +54,13 @@ No mapa 2 a direção dos pastos depende da seed. Procurar duas clareiras oposta
 ### 19/12 · S11-1912-01B/C · Cobrir o ovo na pastagem dos galinheiros
 
 Fonte do autor em autor-1912/ninho-pasto.png. Base natural 2 × 1 × 2. Três camadas acima, cesto com ovo, postes e telhado de palha. Altura total de quatro blocos incluindo capim. Cada galinheiro indica uma área vizinha de busca, com até 225 encaixes apenas em ar. Sem encaixe, preservar a vegetação e reportar ausência em QA. A troca só começa após localizar o outro galinheiro. Conferidos 12 estados e limites das caixas, compileJava conjunto passou. Principal deve verificar os dois campos, ovo visível, colisão, textura e acesso ao feno. Comparação com foto pendente.
+
+- 19/12 · S11-1912-01B/C · ilha_do_ovo · cskslo5g · 2235 · Versão anterior ao ninho. Há dois galinheiros e um piquenique isolados em monocultura amarela, 108 galinhas à superfície no panorama e noite apagada. Aproximar bosques e pastagem verde da referência. Conferir o apoio dos ninhos no solo do bioma. Verificador de clareiras sem perfil do Ovo, pendente de verificação dedicada. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
+
+- 19/12 · S11-1912-01B/C · ilha_do_ovo · cskslo5g · 2235 · Conferência inédita do CTOV no salvo, ilha_do_ovo-acervos.txt. Piquenique 64, galinheiros 275 e 244 células e giros conferidos. Manter resultado. A principal corrigiu referência de textura nos ovos dos dois ninhos, quartz_block_bottom como no JAR. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
+
+
+
+### 19/12 · S11-1912-01B/C · Alternar campos verdes e cevada e iluminar os currais
+
+O salvo cskslo5g mostra 0 bases 2 × 2 livres nos dois chunks vizinhos previstos. Procurar primeiro ar. Somente se faltar encaixe aceitar cevada BOP e capim nas células efetivas de cesto e poste, sem tocar no solo e em torno. Ensaio de suporte sobre o salvo anterior encontrou 213 e 146 opções. Alternar pasture com a planície autorizada, bosques de carvalho e bétula por ruído, lanternas nas quinas das cercas CTOV e grupos extras reduzidos de 4/18 para 2/54 por chunk elegível na carta 2. Textura do ovo sincronizada com a correção da principal. compileJava conjunto passou. Preservar provas dos dois galinheiros e do piquenique. Conferir a nova vegetação, apoios, noite, fauna e acesso com sementes.

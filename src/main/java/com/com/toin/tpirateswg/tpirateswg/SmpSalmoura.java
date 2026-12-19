@@ -402,8 +402,9 @@ final class SmpSalmoura {
                 if(Math.max(Math.abs(dx),Math.abs(dz))!=r)continue;
                 int x=cp.getMiddleBlockX()+dx,z=cp.getMiddleBlockZ()+dz;
                 int left=x-m.width()/2,north=z-m.length()/2;
-                if(left<=cp.getMinBlockX() || north<=cp.getMinBlockZ()
-                        || left+m.width()>cp.getMaxBlockX() || north+m.length()>cp.getMaxBlockZ())continue;
+                int rim=site.model().equals("sea_pair") && i.biomeIndex()==SmpPorts.kind("ilha_do_farol")?0:1;
+                if(left<cp.getMinBlockX()+rim || north<cp.getMinBlockZ()+rim
+                        || left+m.width()+rim>cp.getMaxBlockX()+1 || north+m.length()+rim>cp.getMaxBlockZ()+1)continue;
                 if(i.biomeIndex()==MEADOW) {
                     if(tryOutpost(c,i,MEADOW,x,z,site.model(),2,m))return true;
                     continue;

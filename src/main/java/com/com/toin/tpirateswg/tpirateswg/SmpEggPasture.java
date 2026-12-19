@@ -58,6 +58,53 @@ final class SmpEggPasture {
         return Alpine.ROTATIONS.isEmpty()?null:Alpine.ROTATIONS.get(turn);
     }
 
+    private static double meadow(NaturalIslands.Island island,int x,int z) {
+        return NaturalIslands.noise(island.salt()^227L,x/85.,z/85.)
+                +.36*NaturalIslands.noise(island.salt()^511L,x/31.,z/31.);
+    }
+
+    static boolean green(NaturalIslands.Island island,int x,int z) {
+        return meadow(island,x,z)<.22;
+    }
+
+    static void grove(net.minecraft.world.level.WorldGenLevel level,NaturalChunkGenerator gen,
+                      net.minecraft.world.level.chunk.ChunkAccess chunk,NaturalIslands.Island island) {
+        var cp=chunk.getPos();
+        int x=cp.getMiddleBlockX(),z=cp.getMiddleBlockZ();
+        if(island.interior(x,z)<40 || meadow(island,x,z)>-.32)return;
+        var random=new net.minecraft.world.level.levelgen.XoroshiroRandomSource(island.salt()^cp.toLong());
+        var trees=level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE);
+        for(int n=0;n<3;n++) {
+            int u=x-4+random.nextInt(8),v=z-4+random.nextInt(8);
+            int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,u,v);
+            var soil=new net.minecraft.core.BlockPos(u,y,v);
+            if(y<64 || !chunk.getBlockState(soil).is(Blocks.GRASS_BLOCK))continue;
+            var key=random.nextInt(4)==0?net.minecraft.data.worldgen.features.TreeFeatures.BIRCH
+                    :net.minecraft.data.worldgen.features.TreeFeatures.OAK;
+            trees.getHolderOrThrow(key).value().place(level,gen,random,soil.above());
+        }
+    }
+
+    static void illuminate(net.minecraft.world.level.chunk.ChunkAccess chunk) {
+        var cp=chunk.getPos();
+        for(int x=cp.getMinBlockX();x<=cp.getMaxBlockX();x++)
+            for(int z=cp.getMinBlockZ();z<=cp.getMaxBlockZ();z++) {
+                int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x,z);
+                var p=new net.minecraft.core.BlockPos(x,y,z);
+                var b=chunk.getBlockState(p);
+                if(!(b.is(Blocks.OAK_FENCE) || b.is(Blocks.DARK_OAK_FENCE)))continue;
+                if(!chunk.getBlockState(p.above()).isAir())continue;
+                int links=0;
+                for(var dir:net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                    var next=p.relative(dir);
+                    if(cp.equals(new ChunkPos(next)) && chunk.getBlockState(next).is(b.getBlock()))links++;
+                }
+                if(links==2 && b.getValue(net.minecraft.world.level.block.FenceBlock.NORTH)
+                        !=b.getValue(net.minecraft.world.level.block.FenceBlock.SOUTH))
+                    chunk.setBlockState(p.above(),Blocks.LANTERN.defaultBlockState(),false);
+            }
+    }
+
     static List<SmpClearings.Site> plan(NaturalChunkGenerator gen,NaturalIslands.Island island,
                                         LevelHeightAccessor level,RandomState random) {
         var heights=new SmpRouteHeights(gen,level,random);

@@ -34,3 +34,9 @@ Registrar a volta da enseada na oficina do cais.
 A prova de SmpTrials já exige barco e passagem nos pares de boias. Guardar o melhor tempo da ilha por jogador e retornar com tábua de carvalho ao cortador da serraria saw do HARBOR, em (-38,2,12) relativamente à implantação atual. Primeiro registro rende um barco de carga por uma tábua. Os próximos atualizam a marca se houver melhora. A planta do porto continua provisória.
 
 compileJava em lote passou. Pendente em mundo descartável pela principal — volta de barco, retorno ao cortador, entrega única e nova marca. Sem aceite.
+
+
+
+### 19/12 · S11-1912-01B/C · Ligar a oficina da regata a sete lotes da costa
+
+Substitui HARBOR. Navio privado longship 21 × 22 × 13 com 539 células, escadas, carvalho escuro e abeto. Oficina, cordoaria, pesca, cartografia, ferreiro e moradias do piloto e remadores no mod instalado T&T 1.13.11, old_growth_taiga_polish. Via de cascalho do conjunto e poste meadow_swiss. Inspeção em dois ângulos. Telhados altos de abeto, descartados salão e tendas nórdicas de porte e solo incompatíveis. Extrair apenas para uso local com tools/ilha_dos_homens.py sobre run, sem redistribuir os modelos. Confirmadas nove peças, bancada, cortador e camas no arquivo privado. A regata usa as boias e o cortador do lote real, com caminho de retorno buscado na margem. compileJava em lote passou. Conferir as oito implantações, calado, aproximação à margem, largada verde, zigue-zague, volta e registro, fachadas, interiores e acessos. Sem aprovação visual.

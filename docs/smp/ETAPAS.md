@@ -125,3 +125,29 @@ As três trabalhadoras confirmaram B com dez IDs distintos por conta e execuçã
 A tentativa lxw4qqxc parou antes de fotografar, sem mail_pilot. A busca postal tem mais candidatos e o QA em lote mantém a reprovação de implantação incompleta sem perder as outras ilhas. Cliente cskslo5g, seed 2235, revisão a413e49, em curso com 21 IDs. Correios com os nove lotes fotografados e cais. Peixes com a câmera da rua na escada. Farol sem sea_pair e sem feixe legível. Evidência e devoluções em QA_SALMOURA_1912.md. Preservar fotografias e aguardar o fechamento do save para as verificações. Galeria local F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html.
 
 Para o próximo cliente, integrados 9933b36 Espadachins, b6b4f24 Japão, a0c030a Estações, implantação de Linda e f08f4ff Amor, 52b43d7 cais de Moinhos e 8053ca7 acampamento de Violão. Bibliotecas privadas regeneradas. Não atribuir a estas versões as imagens da rodada em curso. Acompanhar confirmações de C e novas devolutivas. Sem LOD, --whole-map nem testes de extras.
+
+## 19/12 · Balanço civil 14h–15h · principal
+
+Retomada às 14h13 e confirmação das ordens B às 14h23. Janela civil parcial de atividade. Meta integral por conta, sem extrapolar o ritmo. A janela móvel 14h13–15h13 é a mesma produção e não se soma ao déficit civil.
+
+| Conta | IDs com implementação completa | IDs testados como completos | IDs aprovados | Déficit para 10 |
+|---|---|---|---|---|
+| ilha-01 | nenhum | nenhum | nenhum | 10 |
+| ilha-02 | nenhum | nenhum | nenhum | 10 |
+| ilha-03 | nenhum | nenhum | nenhum | 10 |
+
+Principal em integração e QA, sem lote de autoria adicional. Total 0/30 e déficit 30. Nenhum reteste contado.
+
+- ilha-01 · alterações parciais até 15h em ilha_dos_correios, ilha_dos_peixes, ilha_do_farol, ilha_dos_espadachins, ilha_da_grecia, ilha_dos_papagaios, ilha_da_musica, ilha_do_ovo, bioma_marsh, ilha_dos_homens.
+- ilha-02 · alterações parciais até 15h em ilha_dos_moinhos, ilha_dos_campos, ilha_das_estacoes, ilha_do_japao, ilha_dos_pandas, ilha_dos_pandas_vermelhos, bioma_baobab_savanna, bioma_woodland, ilha_da_preguica. Estaleiros com pesquisa e dique recebido, sem entrega implementada até o corte.
+- ilha-03 · alterações parciais até 15h em ilha_das_mares, ilha_do_guarda_chuva, ilha_do_parque, ilha_da_favela, ilha_do_cassino, ilha_pirata, ilha_tropical, ilha_violao, ilha_linda, ilha_do_amor.
+
+Referências específicas do autor copiadas e vinculadas nas cinco fichas. Recebimentos de C confirmados por ilha-01 e ilha-02. Em ilha-03 o último balanço ainda aponta pedido aberto, reiterado no Feedback. Ninho de pasto 4083497 compilado na revisão de integração 6db9352. Ninho de jacarandá 6d87496 integrado depois. Nenhum dos dois está no cliente cskslo5g, iniciado antes das entregas. Evidência f22_ynrn e cskslo5g em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura e QA_SALMOURA_1912.md. Concluir a leitura de cskslo5g antes de montar o lote seguinte.
+
+## 19/12 · 15h09 · S11-1912 B/C
+
+Ordens B e referências específicas C confirmadas pelas três trabalhadoras, a última às 15h02. cskslo5g encerrou durante Moinhos, 56 fotos de sete IDs, seis mapas parciais. Manter evidência. Grade de Correios apenas 1/9, estruturas 9/9. Peixes 2/2 e três moradores. Ovo 583 células conferidas antes do ninho. Farol sem sea_pair, duas cercas de sea_hut e uma lã de carga substituídas, sem pedra suspensa no recorte. Ver relatórios em evidence. Galeria salmoura-1912.html com comparação de Pequeninos e Campos de Trevo por ficha.
+
+ik5b46rx em curso, seed 2235. Somente 14 IDs sem foto em cskslo5g e novas implantações de Estações, Japão e Violão. Feedback das primeiras cinco ilhas enviado à ilha-02, incluindo rejeição de fox_lodge. Não confundir o Parque deste cliente com a versão e6bd03a posterior. Consultar island-changes.json antes de novo lote. Horário 14–15h, nenhuma ilha nova completa. Próximo balanço civil às 16h.
+
+Integração posterior em codex/integracao-salmoura-1912 até 37cb18b / 09b45f4 / e6bd03a. compileJava passou. Novos modelos privados de Homens gerados em run. Ninhos com textura corrigida de acordo com o JAR 1.21.1. Parque com circuito de 80 coordenadas e altura total 33, falta volta real. Novo QA de ninhos, estação, salão e defumador preparado. Conferir as devolutivas de Farol, Peixes, Correios, Grécia, Espadachins, Ovo, Papagaios, Homens, Moinhos e Parque antes da próxima execução. Não contar esses IDs como completos. Preservar a base de cada conta e o índice do autor.

@@ -99,3 +99,11 @@ Compilação conjunta passou. Patch cumulativo contra 46d2038. Conferir 9/9, WOR
 Torre com globo já visível do mar, mas ainda sem cais coberto e quase isolada. Seis de nove acessos confirmados. A grade não alcançou arquivo, triagem ou oficina. 472 pisos em 62 grupos e seis moradores registrados. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_dos_correios). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
 
 - 19/12 · S11-1912-01B/C · ilha_dos_correios · cskslo5g · 2235 · Mar mostra torre e cais. mail_pilot recuperado e nove lotes fotografados. Mapa parcial 803/7308. Rua aponta para flores na base da torre. Poucas fachadas e luzes visíveis do cais à noite. Corrigir composição e ligação do desembarque ao serviço postal, sem nivelar. Grade pendente do salvamento. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps e evidence/gradle.log). Pendente. Retestar apenas o que mudar.
+
+- 19/12 · S11-1912-01B/C · ilha_dos_correios · cskslo5g · 2235 · routes passou com sete moradores, lanes 474 pisos em 47 grupos. walk_grid confirma somente 1/9, 100 posições visitadas, saída da torre em -22001,92,-4014. Corrigir o primeiro desnível da soleira para a rua, sem raspar entorno, e verificar o restante da ligação no plano. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
+
+
+
+### 19/12 · S11-1912-01B/C · Conferir o trecho entre a porta e a rua e orientar fachadas para o cais
+
+No salvo cskslo5g em Z −4014 há piso Y91 contínuo da saída em −22001 ao andesito em −21995. O girassol em −22000 explica a interrupção inicial da grade. Busca auxiliar em memória com flores atravessáveis e pisos de folhas atingiu oito dos nove acessos, sem provar passagem em jogo. O arquivo tinha folhas nos dois lados da porta em −21991,87,−3989. O planejador agora verifica as alturas entre a porta e a borda do modelo, prolonga o piso importado quando a relva está livre e orienta os lotes laterais para o cais. Postes a cada seis blocos quando couberem. compileJava em lote passou. Pendente nova grade, interior do arquivo, visada da torre, saída do cais e iluminação. Preservar plantas.

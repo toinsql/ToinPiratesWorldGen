@@ -78,6 +78,7 @@ public class tpirateswg {
         ITEMS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
         PIECE_TYPES.register(modEventBus);
+        SmpCanopyNest.REGISTER.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);

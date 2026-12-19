@@ -280,18 +280,62 @@ def tide_coast(run, game, tx, tz, x, z, lib, state, chunk, entities, errors):
         errors["missing tide residents"]+=1
 
 
+def archive_piece(archive, path, count, alpine=False):
+    """Read the exact source in the QA client, including model-specific replacements."""
+    import gzip
+    from zipfile import ZipFile
+
+    with ZipFile(archive) as source:
+        raw = nb.File.parse(io.BytesIO(gzip.decompress(source.read(path))))
+    w, h, length = map(int, raw["size"])
+    palette, positions, states = [], [], []
+    for cell in raw["blocks"]:
+        x, y, z = map(int, cell["pos"])
+        entry = raw["palette"][int(cell["state"])]
+        block = str(entry["Name"])
+        if block in {"minecraft:air", "minecraft:structure_block"}:
+            continue
+        if alpine and block == "incubation:hay_nest":
+            entry = {"Name": "minecraft:hay_block"}
+        if alpine and block == "minecraft:jigsaw":
+            entry = {"Name": "minecraft:grass_block" if y == 0 else "minecraft:dark_oak_fence_gate"}
+        positions.append((y * length + z) * w + x)
+        states.append(len(palette))
+        palette.append(entry)
+    if len(set(positions)) != count or len(positions) != count:
+        raise ValueError(f"Unexpected number of cells in {path}")
+    return {"size": (w,h,length), "palette": palette, "pos": positions, "states": states}
+
+
 def verify(run, island, require_fleet=False):
     if not re.fullmatch(r"[a-z0-9_]{8}",run):
         raise ValueError("Specify a disposable client ID")
     profiles = BASE/("mqdk-client-"+run)/"salmoura.json"
     if not profiles.exists():
         profiles = Path(__file__).resolve().parents[1] / "src/main/resources/data/tpirateswg/salmoura.json"
-    district = next(p for p in json.loads(profiles.read_text("utf8")) if p["id"] == island)
+    if island == "ilha_do_ovo":
+        # SmpEggPasture has no town or central landmark.
+        district = {"layout":"pasture", "landmark":None, "outposts":["coop","ilha_do_ovo_alpine","picnic"]}
+    else:
+        district = next(p for p in json.loads(profiles.read_text("utf8")) if p["id"] == island)
     names = district["outposts"]
     entities = {}
-    x, z, lib, _, chunk, _, state = sample(run, island, district["landmark"], entities)
+    x, z, lib, _, chunk, _, state = sample(run, island, district["landmark"] or "coop", entities)
     game = BASE / ("mqdk-client-" + run) / "leve"
     log = (game / "logs/latest.log").read_text("utf8", errors="replace")
+    if island == "ilha_do_ovo":
+        lib = dict(lib)
+        lib["ilha_do_ovo_alpine"] = archive_piece(
+            game/"config/tpirateswg/smp-structures/ilhas/ct-overhaul-village.zip",
+            "data/ctov/structure/village/mountain_alpine/jobsite/chicken_coop.nbt", 244, alpine=True)
+    if island == "ilha_do_farol" and "ilha_do_farol_mastro" in log:
+        lib = dict(lib)
+        lib["ilha_do_farol_mastro"] = archive_piece(
+            next((game/"mods").glob("lithostitched-*.jar")),
+            "overlay.breaks_seed_parity/data/minecraft/structure/shipwreck/with_mast_degraded.nbt", 649)
+        lib["ilha_do_farol_carga"] = archive_piece(
+            next((game/"mods").glob("t_and_t-*.jar")),
+            "data/kaisyn/structure/ships/wreckage_ocean/wreckage_1.nbt", 47)
     if f"SMP inland fallback {island} " in log:
         raise ValueError("No coastal terrace found")
     placements = re.findall(rf"SMP outpost center={x},{z} piece=(\w+) pos=(-?\d+),(-?\d+),(-?\d+) rise=\d+", log)
