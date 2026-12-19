@@ -22,3 +22,17 @@ Modelo de referência local `dojo`. Fora do núcleo, procurar sakura, archery, w
 ## Verificação
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Medir variedade real contra uma repetível semelhante para verificar a meta 5×.
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_dos_espadachins.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas um dojo de telhado largo de telhas grafite com beirais curvos, pátio para mestres espadachins treinando com katanas, alvos de palha, uma oficina de espadas discreta e cerejeiras rosa entre pinheiros na encosta. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Vista inferior do pátio pelos pilares do dojo, lâminas e alvos, mar ao fundo.
+
+### 19/12 · S11-1912-01B · implantação em revisão
+
+Vincular a forja do dojo ao treino dos dois alvos na clareira.
+
+Caderno 1714, conceito da principal, dojo ATi 35 × 40 × 29 e archery 11 × 20 × 12 da biblioteca privada. A oficina fica na bancada de ferraria do modelo em (-9,3,0) relativa ao centro horizontal. A fundação entra dois blocos no chão. O par de alvos em (3,2,-6) e (3,2,-4) envolve uma cerca de abeto. Só vale o par do chunk de treino escolhido por seed. A busca de clareiras agora planeja uma ocorrência por posto. Não importar modelos novos.
+
+Usar espada de ferro ou lingote na bancada para localizar o treino. Tocar com botão direito e espada de ferro nos dois alvos em qualquer ordem em até cinco segundos e voltar à bancada com três lingotes. Recompensa única simplyswords:iron_katana, confirmada no modelo e receita do JAR 1.70.2. Agachar preserva a bancada. Testar os dois sentidos, expiração, persistência, clareira realmente implantada, acesso à forja e pagamento. Compilação com patch passou. A planta BLOSSOM e a ausência dos mestres impedem aceite.

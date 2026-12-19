@@ -77,9 +77,9 @@ final class SmpTrials {
         var pos=event.getPos();
         var i=g.naturalBiomes().layout().cellAt(pos.getX(),pos.getZ());
         var district=SmpPorts.get(i.biomeIndex());
-        if(district==null || !district.theme().equals("casino") || pos.getZ()!=i.z()-24
+        if(district==null || !district.theme().equals("casino") || pos.getZ()!=district.centerZ(i)-24
                 || pos.getY()!=district.floor()+2)return;
-        int x=pos.getX()-i.x()-7;
+        int x=pos.getX()-district.centerX(i)-7;
         if(x<0 || x>6 || x%3!=0)return;
         event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         event.setCanceled(true);
@@ -90,12 +90,25 @@ final class SmpTrials {
             round=new Round(now+200,0,tokens);
         } else if(x/3!=target(round.deadline,round.step) || round.step==4) {
             boolean win=x/3==target(round.deadline,round.step);
-            if(win)tokens++;
+            if(win) {
+                tokens++;
+                // The glint leads back to the exchange inside the hall, never to a second cash payout.
+                var booth=SmpMarket.localCounter(i);
+                var toward=net.minecraft.world.phys.Vec3.atCenterOf(booth).subtract(player.position()).normalize();
+                for(int n=1;n<=8;n++) {
+                    var spark=player.position().add(toward.scale(n));
+                    player.serverLevel().sendParticles(player,net.minecraft.core.particles.ParticleTypes.END_ROD,
+                            false,spark.x,spark.y+1,spark.z,2,.08,.08,.08,.01);
+                }
+            }
             tables.put(player,new Round(-1,0,tokens));
             player.displayClientMessage(Component.translatable(win?"trial.tpirateswg.win":"trial.tpirateswg.miss",tokens),true);
             return;
         } else round=new Round(round.deadline,round.step+1,tokens);
         tables.put(player,round);
+        int next=district.centerX(i)+7+3*target(round.deadline,round.step);
+        player.serverLevel().sendParticles(player,net.minecraft.core.particles.ParticleTypes.WAX_ON,
+                false,next+.5,pos.getY()+.5,pos.getZ()+1.12,12,.23,.23,.01,.02);
         player.displayClientMessage(Component.translatable("trial.tpirateswg.tap",
                 target(round.deadline,round.step)+1,round.step+1),true);
     }
@@ -238,6 +251,10 @@ final class SmpTrials {
         var lamp=new BlockPos(region.centerX(island)-3,region.floor()+27,region.centerZ(island)+2);
         if(!lamp.closerToCenterThan(player.position(),180) || !level.hasChunkAt(lamp)
                 || !level.getBlockState(lamp).is(GLOWSTONE))return;
+        if(player.tickCount%100==0 && player.getMainHandItem().is(Items.PAPER)
+                && lamp.closerToCenterThan(player.position(),45))
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "Use papel na bancada do faroleiro para mapear os destroços."),true);
         long phase=level.getGameTime()+island.salt();
         double angle=Math.floorMod(phase,160)*Math.PI/80;
         for(int r=3;r<=31;r+=4)
@@ -274,9 +291,27 @@ final class SmpTrials {
         };
         if(bit==0)return;
         var data=player.getPersistentData();
-        int mask=data.getInt(SAMPLES)|bit;
+        int previous=data.getInt(SAMPLES)&15;
+        int mask=previous|bit;
         data.putInt(SAMPLES,mask);
-        player.displayClientMessage(Component.translatable("market.tpirateswg.samples",Integer.bitCount(mask)),true);
+        if((previous&bit)==0) {
+            var mote=switch(bit) {
+                case 1 -> net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES;
+                case 2 -> net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER;
+                case 4 -> net.minecraft.core.particles.ParticleTypes.FALLING_HONEY;
+                default -> net.minecraft.core.particles.ParticleTypes.SNOWFLAKE;
+            };
+            level.sendParticles(player,mote,false,pos.getX()+.5,pos.getY()+1.2,pos.getZ()+.5,8,.3,.15,.3,.01);
+        }
+        var message=Component.translatable("market.tpirateswg.samples",Integer.bitCount(mask));
+        if(mask!=15) {
+            String[] biomes={"biomeswevegone.sakura_grove","regions_unexplored.grassland",
+                    "biomesoplenty.seasonal_forest","biomesoplenty.snowy_coniferous_forest"};
+            String[] labels={"Sakuras","Campina","Mata outonal","Coníferas nevadas"};
+            for(int i=0;i<4;i++)if((mask&(1<<i))==0)
+                message.append(" · ").append(Component.translatableWithFallback("biome."+biomes[i],labels[i]));
+        }
+        player.displayClientMessage(message,true);
         event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         event.setCanceled(true);
     }
@@ -362,6 +397,8 @@ final class SmpTrials {
                 return;
             }
             player.displayClientMessage(Component.translatable("trial.tpirateswg.finish",(now-r.start)/20.0),false);
+            if(sail && g.naturalBiomes().chart().atlas.version()==2)
+                SmpNavalWorkshop.finish(player,island,now-r.start);
             if(rail && !player.isCreative() && g.naturalBiomes().chart().atlas.version()==2) {
                 var cache=new BlockPos(p.centerX(island),p.floor()-1,p.centerZ(island)-3);
                 if(player.serverLevel().hasChunkAt(cache)) {

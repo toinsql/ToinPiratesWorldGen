@@ -80,3 +80,26 @@ Moinhos, ufoa3unk. A porta de serviço foi orientada para a saída, alterando a 
 ## 19/12 · [Comparação visual c34zz_iv](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-c34zz_iv.html#ilha_dos_moinhos)
 
 Seed 2235. A oficina ficou junto do moinho e a lavoura na faixa intermediária. O moinho não aparece na chegada pelo mar. Faltam o cais, os campos contínuos, as árvores das encostas e o perfil de telhados da referência. A câmera da rua entrou em uma cobertura, por isso a foto não comprova o acesso. A grade ampliada encontrou silte junto a duas portas. O ritmo das plantações ainda não acompanha Campos de Trevo. As entradas precisam do acabamento dos Pequeninos. Aprovação pendente.
+
+### 19/12 · Conferência da principal · seed 2235
+
+zwpskf4l alcançou 9/9. Preservar. c34zz_iv mostra encosta nua na chegada, sem pás no horizonte. Corrigir implantação, campos, cais e vegetação. Verificar silhueta, apoios, acessos deslocados e iluminação quando mudar. [Comparativo parcial](file:///F:/Minecraft/PiratesWorldGen/smp-qa/base1912-s4g5qhs_/comparacao.jpg). Sem novo cliente ou aceite.
+
+
+
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+No conceito, as pás dominam a chegada sobre o trigo. Conferi os dois ângulos do big_windmill de Create LTAB e a biblioteca privada salmoura.nbt. Volume 28 × 27 × 19, eixo (9,18,16), 69 células de vela e armação em Z17, Y11–26. Preservadas as peças e permissões da ficha. A rotação zero expõe as pás ao sul.
+
+Aplicar tools/ilha_dos_moinhos.patch junto de SmpGrainIsland. O alvo recua 84 blocos da costa sul da seed. O traçado estima a visada até o convés a Y67 e afasta os lotes altos do eixo. Se algum dos nove lotes falhar, o plano anterior é recalculado. Faixas de trigo maduro acompanham a superfície livre entre o moinho e o mar. Mantidos a oficina, o comércio, a escolha entre venda e moagem e as plantas existentes. Sem irrigação artificial nas faixas novas, após a colheita convém replantar logo.
+
+Conferir 9/9, acessos, sombras, silhueta através das copas e continuidade efetiva dos campos na seed 2235. A visada amostra terreno, não árvores. Cais e arborização adicional pendentes. A mudança ainda não comprova o enquadramento de referência.
+
+f22_ynrn mostra o plano interior (35241,95,−4469), rotação 3, sem pás na chegada. O amostrador de ruas devolve 63 em todo leito baixo. A condição anterior de no máximo 61 nunca passava. Consultar OCEAN_FLOOR_WG no ponto do convés, buscar também a oeste e a leste e preservar o plano completo anterior em último caso.
+
+Conferidos os dois ângulos de small_oak_tree e medium_oak_tree, MoogsVoyagerStructures-universal-1.21-5.2.1.jar, data/mvs/structure/1_21_0/nature. Biblioteca privada, sem redistribuição. NBT local sem entidades nem cargas em blocos, 252 e 483 células, 11 × 12 × 11 e 12 × 18 × 14. Testadas quatro rotações em memória. A seleção evita o eixo frontal, exige solo sob todas as raízes e ar em cada célula efetiva. Sem substituir a camada de terra. Para o cais descartar as pontes vermelhas de end_castle e seu terminal isolado.
+
+### Principal · 19/12 · f22_ynrn · seed 2235
+
+Nove de nove lotes alcançados, quatro moradores registrados, 476 pisos em dez grupos. Pás ocultas do convés, lavouras fragmentadas, encostas nuas e câmera da rua sob cobertura. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_dos_moinhos). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.

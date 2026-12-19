@@ -20,3 +20,17 @@ Modelo de referência local `longship`. Fora do núcleo, procurar tent, fishing,
 ## Verificação
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Medir variedade real contra uma repetível semelhante para verificar a meta 5×.
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_pirata.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é povoada. Mostre apenas porto clandestino hostil sob enormes bandeiras negras, navio comprido atracado, estacas, barracas de mercado de pescado, oficina de serragem, casas de madeira naval reaproveitada sobre a enseada, piratas e mata tropical densa. Arquitetura própria em todas as fachadas, volumes e entradas variados, caminhos locais acompanhando o terreno, nada de vila genérica.Da sombra das lonas do mercado enquadrar o navio e a entrada estreita entre penhascos. Paleta de alcatrão, cobre e velas vinho.
+
+## 19/12 · S11-1912-03B · Atracação do navio e carga junto ao púlpito
+
+O conceito ilha_pirata.png pede um cais hostil, sinal preto e mercado clandestino entre penhascos. Comparei as duas faces de longship 21×22×13, saw, fishing, kitchen, beach_center, sea_books, villa e sea_orchard da biblioteca privada de tools/smp_salmoura.py. Descartei a praça de barracas brancas e o pomar de chegada. O núcleo agora mantém livres a vista do sino e a saída para o toldo, com oito peças diferentes e sem repetir a serraria, a tenda ou a pesca das três clareiras. Uso local, sem distribuição presumida.
+
+O navio passa de Z65 a Z62 local, com amarração lateral 0 ou 1 por seed. O deslocamento −1 colidia com um alçapão em Y65. Em ambas as opções livres o cais termina em 58 e a borda da embarcação começa em 59. Ao desembarcar, decidir entre o convés próximo do púlpito com o baú de provisões (15,3,4) e a travessia até o toldo a oeste. Voltar com bacalhau para a luneta ou linha para a besta. Conferir o bloco livre acima do baú e a abertura real.
+
+Aplicar tools/ilha_pirata.patch. compileJava e compilação conjunta passaram. Validar pela água, passarela, presença hostil, cômodos e trocas. A costa ainda usa a geometria antiga do porto e requer avaliação contra o conceito. Sem aprovação.

@@ -225,17 +225,17 @@ final class SmpTideCoast {
                 double a=x+44+.10*(z+6), h=y-113;
                 // Eroded sockets, nasal cleft and the vaulted lower sea cave.
                 boolean face=z>=-29 && z<=10 && Math.abs(a)<30;
-                double eye=Math.abs(a)-10;
+                double eye=Math.abs(a)-8;
                 double socketHeight=h-6-.24*eye;
-                double brow=sq(eye/6.6)+sq(socketHeight/(socketHeight>0?5.1:6.1));
+                double brow=sq(eye/5.2)+sq(socketHeight/(socketHeight>0?4.3:5.0));
                 boolean socket=face && (brow<1+ripple*.07
                         || Math.abs(a)<(116-y)*.43 && y>=106 && y<116 && (y>107 || Math.abs(a)>1));
                 // The cheekbones project beyond the jaw. Above them the forehead curves back into the ridge.
-                double width=y>=139 ? 0 : y>=113 ? Math.sqrt(Math.max(0,1-sq((y-113)/26.)))*22
-                        : 15+6*fade((y-101)/10.);
+                double width=y>=139 ? 0 : y>=113 ? Math.sqrt(Math.max(0,1-sq((y-113)/26.)))*18
+                        : 13+5*fade((y-101)/10.);
                 boolean bone=face && y>=96 && Math.abs(a)<width;
                 boolean recess=face && y>=99 && y<139 && z> -9
-                        && Math.abs(a)<23 && (Math.abs(a)>width || z>5-.021*sq(a)-.015*sq(y-115));
+                        && Math.abs(a)<19 && (Math.abs(a)>width || z>5-.021*sq(a)-.015*sq(y-115));
                 boolean vault=face && y>85 && sq((x+44)/14.)+sq((y-90)/13.)<1+ripple*.1
                         && !(y>98 && Math.floorMod(x,4)<2 && z> -10);
                 boolean bridge=x< -82 && z>3+5*ripple && z<62+4*grain && y>=52
@@ -258,6 +258,12 @@ final class SmpTideCoast {
                     b=SHROOMLIGHT;
                 else if(voidBelow && y<84 && (x>85 || x< -64) && roll%5==0)
                     b=roll%3==0?SEA_LANTERN:PRISMARINE;
+                else if(y==top && top<=59 && top>=52 && x>port-35 && x<port+66 && z>28 && z<109) {
+                    // Pale shallows with scattered light under the reef, outside the western gallery.
+                    double reef=noise(x,z,12,461);
+                    b=reef>.18 && roll%23==0 ? SEA_LANTERN :
+                            reef>.12 && grain>.03 ? PRISMARINE_BRICKS : SAND;
+                }
                 else if(y==top)b=beach?SAND:cliff && roll%5==0?MOSS_BLOCK:GRASS_BLOCK;
                 else if(y>=top-3 && !cliff)b=beach?SANDSTONE:DIRT;
                 else if(bone && z>=-21) {
@@ -360,21 +366,21 @@ final class SmpTideCoast {
                 new SmpModels.Placement(model,cx+x,low,cz+z).draw(chunk,pos);
             }
     }
-    // Three individual village lights, each on bare natural ground beside a different service.
+    // Seek a bare shoulder above each service, keeping the lamp and its base in this chunk.
     private void bankLights() {
         var cp=chunk.getPos();
         for(var lot:lots) {
             String light=switch(lot.piece.model) {
-                case "tide_fruit" -> "tide_reed_light";
-                case "tide_pilot" -> "tide_oak_light";
-                case "tide_forge" -> "tide_torch_light";
+                case "tide_fruit", "sea_books" -> "tide_reed_light";
+                case "tide_pilot", "kitchen" -> "tide_oak_light";
+                case "tide_forge", "sea_pair" -> "tide_torch_light";
                 default -> null;
             };
             if(light==null)continue;
             var b=lot.placement;
             int x=b.x+b.model.width()/2,z=b.z+b.model.length()/2;
             if((x>>4)!=cp.x || (z>>4)!=cp.z)continue;
-            var rng=new SplittableRandom(seed^light.hashCode());
+            var rng=new SplittableRandom(seed^light.hashCode()^lot.piece.model.hashCode());
             var lamp=Objects.requireNonNull(SmpModels.coastal(light,rng.nextInt(4)));
             int best=Integer.MAX_VALUE;
             SmpModels.Placement choice=null;
@@ -383,7 +389,7 @@ final class SmpTideCoast {
                     int distance=Math.abs(x-u)+Math.abs(z-v);
                     if(distance>13 || distance<3)continue;
                     int h=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,u,v);
-                    if(h<63 || h>b.y+3 || h<b.y-3 || occupied(u-cx,h,v-cz))continue;
+                    if(h<63 || h>b.y+10 || h<b.y-3 || occupied(u-cx,h,v-cz))continue;
                     var soil=chunk.getBlockState(pos.set(u,h,v));
                     if(!soil.is(SAND) && !soil.is(GRASS_BLOCK))continue;
                     var piece=new SmpModels.Placement(lamp,u,h+1,v);
@@ -393,11 +399,50 @@ final class SmpTideCoast {
                         if(!chunk.getBlockState(pos.set(wx,wy,wz)).isAir()
                                 || occupied(wx-cx,wy,wz-cz))continue outer;
                     }
-                    int score=distance*3+Math.abs(v-(z+b.model.length()/2))+rng.nextInt(4);
+                    int score=distance+2*Math.abs(h-b.y-6)+Math.abs(v-z+5)+rng.nextInt(4);
                     if(score<best) {best=score;choice=piece;}
                 }
             if(choice!=null)choice.draw(chunk,pos);
             else com.mojang.logging.LogUtils.getLogger().warn("SMP missing bank light {}",light);
+        }
+    }
+
+    // The dock templates mark their perimeter piles with bars at the waterline.
+    // Continue only these anchors through uninterrupted water to the first solid bed.
+    private void moor(SmpModels.Placement b) {
+        var cp=chunk.getPos();
+        for(var c:b.model.cells()) {
+            if(c.y()!=0 || !c.state().is(IRON_BARS))continue;
+            int x=b.x+c.x(),z=b.z+c.z();
+            if((x>>4)!=cp.x || (z>>4)!=cp.z)continue;
+            int bed=b.y-1;
+            while(bed>49 && chunk.getBlockState(pos.set(x,bed,z)).is(WATER))bed--;
+            if(bed<=49 || !chunk.getBlockState(pos.set(x,bed,z)).isFaceSturdy(
+                    chunk,pos,net.minecraft.core.Direction.UP))continue;
+            for(int h=bed+1;h<b.y;h++)
+                chunk.setBlockState(pos.set(x,h,z),STRIPPED_SPRUCE_LOG.defaultBlockState(),false);
+        }
+    }
+
+    // Suspend lights below the seaward eaves. Require clear headroom and
+    // the original solid beam. Never replace porch furniture, plants or windows.
+    private void lightPorch(SmpModels.Placement b) {
+        var cp=chunk.getPos();
+        for(var c:b.model.cells()) {
+            if(c.y()<4 || c.y()>9 || c.state().isAir())continue;
+            if(Math.floorMod(7*c.x()+11*c.z()+c.y(),5)!=0)continue;
+            if(c.z()<b.model.length()/2)continue;
+            int u=b.x+c.x(),v=b.z+c.z(),h=b.y+c.y();
+            if((u>>4)!=cp.x || (v>>4)!=cp.z)continue;
+            var beam=chunk.getBlockState(pos.set(u,h,v));
+            if(beam.is(net.minecraft.tags.BlockTags.UNSTABLE_BOTTOM_CENTER)
+                    || !beam.isFaceSturdy(chunk,pos,net.minecraft.core.Direction.DOWN,
+                            net.minecraft.world.level.block.SupportType.CENTER))continue;
+            if(!chunk.getBlockState(pos.set(u,h-1,v)).isAir()
+                    || !chunk.getBlockState(pos.set(u,h-2,v)).isAir()
+                    || !chunk.getBlockState(pos.set(u,h-3,v)).isAir())continue;
+            chunk.setBlockState(pos.set(u,h-1,v),LANTERN.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.LanternBlock.HANGING,true),false);
         }
     }
 
@@ -408,6 +453,8 @@ final class SmpTideCoast {
         if(b.x>cp.getMaxBlockX() || b.x+b.model.width()<=cp.getMinBlockX()
                 || b.z>cp.getMaxBlockZ() || b.z+b.model.length()<=cp.getMinBlockZ())return;
         b.draw(chunk,pos);
+        if(p.zone.equals("water"))moor(b);
+        if(p.zone.equals("land") || p.zone.equals("water"))lightPorch(b);
         if(p.loot==null || !(chunk instanceof ProtoChunk))return;
         // Select one authored container per destination independently of chunk order.
         for(var c:b.model.cells()) {

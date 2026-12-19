@@ -175,8 +175,6 @@ FIELD_PIECES = {
     "marsh_chart": "swamp/jobsite/cartographer",
     "mangrove_weaver": "swamp/jobsite/shepherd",
     "mangrove_shelter": "swamp/house/small_1",
-    "savanna_fold": "savanna/jobsite/shepherd",
-    "savanna_shelter": "savanna/house/small_3",
     "tide_fisher": "swamp/jobsite/fishing_hut",
     "tide_chemist": "swamp/jobsite/chemist",
     "tide_vault": "jungle/jobsite/vault",
@@ -312,6 +310,24 @@ def rural_models():
     cart = installed("dungeons-and-taverns-v4.4.4.jar",
                      "data/nova_structures/structure/tavern/tavern_event_trader_car_cartographer")
     models["mail_cart"] = packed(*resolved(cart))
+    tent = installed("t_and_t-fabric-neoforge-1.13.11.jar",
+                     "data/kaisyn/structure/outpost/camps/savanna_plateau/side/tent_savanna_plateau_3")
+    fold = installed("create_ltab-4.1.1.jar","data/create_ltab/structure/pillage/houses/plains_animal_pen_1")
+    if tent.get("entities") or fold.get("entities"):
+        raise ValueError("Unexpected savanna camp entities")
+    # The chest has an outpost loot payload. packed keeps only its state.
+    palette, canvas = resolved(tent)
+    if canvas.shape!=(5,9,9) or palette[int(canvas[0,3,4])]["Name"]!="minecraft:chest":
+        raise ValueError("Review the brush chest")
+    models["savanna_shelter"] = packed(palette,np.pad(canvas,((1,0),(0,0),(0,0)),constant_values=-1))
+    palette, rails = template(fold)
+    gate=next(b for b in fold["blocks"] if list(b["pos"])==[0,1,2])
+    if gate["nbt"]["final_state"]!="minecraft:oak_fence_gate[facing=east,in_wall=false,open=false,powered=false]":
+        raise ValueError("Review the pen gate")
+    rails[1,2,0]=len(palette)
+    palette.append(state("oak_fence_gate",dict(facing="east",in_wall="false",open="false",powered="false")))
+    rails[0]=-1
+    models["savanna_fold"] = packed(palette,rails[:2])
     mill = installed("create_ltab-4.1.1.jar","data/create_ltab/structure/big_windmill")
     palette, grid = resolved(mill)
     # The source fixes an open door across the side passage. Its original
@@ -507,7 +523,7 @@ def tide_models(vault=None):
                      "cloth":"desert/deco/stall","fruit":"desert/deco/stall_2","fish":"jungle/deco/stall_1",
                      "lane":"beach/roads/straight","lamp":"beach/deco/lamp_2"}.items():
         add(key,read_model(CTOV,"data/ctov/structure/village/"+path+".nbt"))
-    validate_tide_plan({**result, "tide_vault":vault if vault is not None else field_pieces()["tide_vault"]})
+
     return result
 
 
@@ -541,6 +557,12 @@ def prepare():
             trees[name]=packed(*template(root))
             models[name]=trees[name]
         ridge_variants(models["shire"],trees)
+        for size in ("small","medium"):
+            raw=archive.read(f"data/mvs/structure/1_21_0/nature/{size}_oak_tree.nbt")
+            root=nb.File.parse(io.BytesIO(gzip.decompress(raw)))
+            if root.get("entities") or any("nbt" in cell for cell in root["blocks"]):
+                raise ValueError("Unexpected grain grove data")
+            models["grain_oak_"+size]=packed(*template(root))
         raw = archive.read("data/mvs/structure/1_21_0/houses/barn.nbt")
         palette, grid = template(nb.File.parse(io.BytesIO(gzip.decompress(raw))))
         assert grid.shape == (10, 18, 15)
@@ -624,6 +646,8 @@ def prepare():
                 raise ValueError((path,name))
             palette[i] = nb.Compound(Name=nb.String("minecraft:"+material))
         models[key] = packed(palette,grid)
+    # The hillside now also references CTOV models loaded above.
+    validate_tide_plan(models)
     target = ROOT / "run" / LIB / "salmoura.nbt"
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix(".nbt.tmp")

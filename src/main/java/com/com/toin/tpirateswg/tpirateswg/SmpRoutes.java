@@ -52,11 +52,26 @@ final class SmpRoutes {
             }
         }
     }
+    private final Map<NaturalIslands.Island,Site> piers=new ConcurrentHashMap<>();
     private final Map<NaturalIslands.Island,List<Site>> plans=new ConcurrentHashMap<>();
 
     List<Site> plan(NaturalChunkGenerator gen, NaturalIslands.Island island, LevelHeightAccessor level, RandomState random) {
         return plans.computeIfAbsent(island,i->{
             var district=SmpPorts.get(i.biomeIndex());
+            if(district.stilts())return SmpFishChannel.plan(gen,i,level,random,district);
+            if(district.id().equals("ilha_dos_moinhos")) {
+                for(int offset:new int[]{0,-112,112}) {
+                    var coastal=solve(gen,i,level,random,district,offset);
+                    if(coastal!=null)return coastal;
+                }
+            }
+            return solve(gen,i,level,random,district,Integer.MIN_VALUE);
+        });
+    }
+
+    private List<Site> solve(NaturalChunkGenerator gen, NaturalIslands.Island i, LevelHeightAccessor level,
+                             RandomState random, SmpPorts district, int offset) {
+            boolean coastalMill=offset!=Integer.MIN_VALUE;
             var result=new ArrayList<Site>();
             long begin=System.nanoTime();
             var heights=new SmpRouteHeights(gen,level,random);
@@ -64,6 +79,8 @@ final class SmpRoutes {
             names.add(district.landmark());
             names.addAll(district.outposts());
             var style=district.streets();
+            boolean postal=district.id().equals("ilha_dos_correios");
+            int coastZ=postal ? district.centerZ(i)+district.coastSetback() : 0;
             var network=new java.util.LinkedHashSet<Point>();
             var plots=new java.util.HashSet<Point>();
             var paths=new ArrayList<List<Point>>();
@@ -81,26 +98,52 @@ final class SmpRoutes {
                 List<Point> bestPath=List.of();
                 // The island defines the density, not the coordinates of individual buildings.
                 int branches=style.branches();
-                double bearing=angle+Math.PI*2*((index-1)%branches)/branches
+                double bearing=angle+(postal && index>0?Math.PI/3:0)+Math.PI*2*((index-1)%branches)/branches
                         +rng.nextDouble(-.38,.38);
                 double radius=index==0?0:style.innerRadius()+(style.outerRadius()-style.innerRadius())
                         *(index-1.)/Math.max(1,names.size()-2);
+                if(district.theme().equals("resort") && index>0) {
+                    // The fishing counter faces the bay. Bedrooms follow two inland arcs.
+                    bearing=(name.equals("fishing")?Math.PI*.5:Math.PI*(.94+.14*(index-2)))
+                            +rng.nextDouble(-.12,.12);
+                    if(name.equals("fishing"))radius=27;
+                }
                 int ox=result.isEmpty()?district.centerX(i):result.getFirst().x();
                 int oz=result.isEmpty()?district.centerZ(i):result.getFirst().z();
+                if(coastalMill && index==0) {
+                    ox+=offset;
+                    oz=SmpGrainIsland.coastalTarget(i,ox);
+                }
                 int tx=ox+(int)(radius*Math.cos(bearing)),tz=oz+(int)(radius*Math.sin(bearing));
-                for(int n=0;n<240;n++) {
-                    if(n>60 && best!=null)break;
+                // Only widen the search after the compact postal district fails to fit.
+                int attempts=postal && index>0 ? 560 : 240;
+                for(int n=0;n<attempts;n++) {
+                    if(n>(postal && index>0?120:60) && best!=null)break;
                     int turn=rng.nextInt(4);
-                    var model=SmpModels.coastal(name,turn);
-                    if(model==null)break;
-                    int span=index==0?54+n/2:10+n/3;
+                    if(coastalMill && index==0)turn=0;
+                    var source=SmpModels.coastal(name,turn);
+                    if(source==null)break;
+                    var model=district.theme().equals("heights")?SmpFavela.facade(name,source):source;
+                    int span=index==0?54+n/2:postal?10+n/6:10+n/3;
                     int x=tx+rng.nextInt(-span,span+1),z=tz+rng.nextInt(-span,span+1);
                     if(i.interior(x,z)<Math.max(model.width(),model.length())+16 ||
-                            result.stream().anyMatch(site->site.overlaps(x,z,model)))continue;
+                            result.stream().anyMatch(site->postal ?
+                                    Math.abs(x-site.x())<(model.width()+site.model().width()+1)/2+2 &&
+                                    Math.abs(z-site.z())<(model.length()+site.model().length()+1)/2+2 :
+                                    site.overlaps(x,z,model)))continue;
+                    if(coastalMill && index>0 && z>oz && Math.abs(x-ox+5)<model.width()/2+8
+                            && !name.equals("grain_wheat") && !name.equals("grain_harvest"))continue;
                     double distance=Math.hypot(x-tx,z-tz);
+                    // A saddle under the previous front door is preferable to a second flat row.
+                    boolean downhill=district.theme().equals("heights") && index>0;
                     if(index>0 && distance>=min) {
                         if(n>=24 && min<12)break;
                         continue;
+                    }
+                    if(index==0 && district.theme().equals("umbrella")) {
+                        // Favor sight of open water but retain inland candidates if the bank is steep.
+                        distance+=5*Math.abs(i.interior(x,z)-25);
+                        if(i.interior(x,z+38)>0)distance+=90;
                     }
                     int lo=320,hi=-64;
                     int dx=Math.max(1,model.width()/2-1),dz=Math.max(1,model.length()/2-1);
@@ -112,9 +155,13 @@ final class SmpRoutes {
                         if(lo<64 || hi-lo>1 || index>0 && distance+32*(hi-lo)>=min)break;
                     }
                     if(lo<64 || hi-lo>1 || hi>245 || index>0 && distance+32*(hi-lo)>=min)continue;
+                    if(coastalMill && index==0 && !SmpGrainIsland.visible(heights,x,hi,z,i,gen,level,random))continue;
                     double score=32*(hi-lo)+distance;
-                    if(index==0)score-=2*(lo-64);
-                    else score+=Math.abs(hi-result.getFirst().y())*2;
+                    if(index==0)score-=(postal ? .5 : 2)*(lo-64);
+                    else if(downhill) {
+                        int wanted=result.getFirst().y()-2-2*((index-1)/branches);
+                        score+=Math.abs(hi-wanted)*4;
+                    } else score+=Math.abs(hi-result.getFirst().y())*2;
                     if(score<min) {
                         int floor=style.aboveGround().contains(name)?lo+1:lo;
                         // Tall landmarks have several foundation levels. Sample both faces of
@@ -154,6 +201,8 @@ final class SmpRoutes {
                                 int setback=lowerBound-SmpPathfinder.distance(new Point(x,z),network);
                                 cost+=Math.max(0,setback+4)*2.5;
                             }
+                            if(postal)cost+=SmpMailCoast.penalty(site,access,heights,
+                                    result.isEmpty()?null:result.getFirst(),coastZ);
                             if(cost<min) {
                                 min=cost;
                                 best=site;
@@ -164,12 +213,28 @@ final class SmpRoutes {
                     }
                     if(n>=24 && best!=null && min<12)break;
                 }
+                if(best==null && coastalMill)return null;
                 if(best==null)com.mojang.logging.LogUtils.getLogger().error("SMP route missing {} {}",district.id(),name);
                 else {
                     result.add(best);
                     SmpLanes.reserve(best,plots);
                     network.addAll(bestPath);
                     paths.add(bestPath);
+                    if(postal && index==0) {
+                        var shore=SmpMailCoast.landing(best,coastZ,network,surface,heights,start->{
+                            var pier=SmpMailPier.fit(start,heights,(u,v)->gen.getBaseHeight(u,v,
+                                    net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1);
+                            if(pier==null || result.stream().anyMatch(l->l.overlaps(pier.x(),pier.z(),pier.model())))return false;
+                            piers.put(i,pier);
+                            SmpLanes.reserve(pier,plots);
+                            return true;
+                        });
+                        if(!piers.containsKey(i))com.mojang.logging.LogUtils.getLogger().warn("SMP missing postal pier {}",i.salt());
+                        if(!shore.isEmpty()) {
+                            network.addAll(shore);
+                            paths.add(shore);
+                        } else com.mojang.logging.LogUtils.getLogger().warn("SMP no dry postal landing {}",i.salt());
+                    }
                 }
             }
             lanes.put(i,new SmpLanes(result,style,paths,plots));
@@ -179,11 +244,17 @@ final class SmpRoutes {
                 System.out.println("SMP streets "+district.id()+" ms="+elapsed+" probes="+probes+" cells="+network.size());
             }
             return List.copyOf(result);
-        });
     }
 
     // The largest search displacement is 173 + 80 + 89, plus model and chunk radii.
+    void drawPier(NaturalIslands.Island i,ChunkAccess chunk) {
+        SmpMailPier.draw(piers.get(i),chunk);
+    }
+
     static boolean nearby(SmpPorts district,NaturalIslands.Island i,ChunkPos cp) {
+        if(district.id().equals("ilha_dos_moinhos") &&
+                Math.abs(cp.getMiddleBlockX()-district.centerX(i))<=560 &&
+                Math.abs(cp.getMiddleBlockZ()-SmpGrainIsland.coastalTarget(i,district.centerX(i)))<=600)return true;
         return Math.abs(cp.getMiddleBlockX()-district.centerX(i))<=440
             && Math.abs(cp.getMiddleBlockZ()-district.centerZ(i))<=440;
     }
@@ -195,11 +266,18 @@ final class SmpRoutes {
         var district=SmpPorts.get(island.biomeIndex());
         if(!nearby(district,island,chunk.getPos()))return;
         var sites=plan(gen,island,level,random);
-        lanes.get(island).draw(chunk);
-        for(var site:sites)site.draw(chunk);
+        if(!district.stilts())lanes.get(island).draw(chunk);
+        for(var site:sites) {
+            site.draw(chunk);
+            if(district.stilts())SmpFishChannel.support(site,chunk);
+        }
+        if(district.id().equals("ilha_dos_moinhos"))SmpGrainIsland.sow(chunk,island,sites);
+        if(district.theme().equals("umbrella") && !sites.isEmpty() && sites.getFirst().name().equals("bandstand"))
+            SmpUmbrella.grow(chunk,sites.getFirst(),island.salt());
     }
 
     BlockPos streetView(NaturalIslands.Island island,Site landmark) {
+        if(SmpPorts.get(island.biomeIndex()).stilts())return SmpFishChannel.landing(landmark);
         return lanes.get(island).streetView(landmark);
     }
 

@@ -6,16 +6,16 @@
     {
       "model": "tide_bazaar",
       "zone": "water",
-      "x": 53,
-      "z": 42,
+      "x": 51,
+      "z": 40,
       "y": 63,
       "turn": 0
     },
     {
       "model": "tide_boathouse",
       "zone": "water",
-      "x": 30,
-      "z": 56,
+      "x": 28,
+      "z": 52,
       "y": 63,
       "turn": 1
     },
@@ -23,7 +23,7 @@
       "model": "tide_charts",
       "zone": "water",
       "x": 5,
-      "z": 56,
+      "z": 54,
       "y": 63,
       "turn": 0,
       "loot": "shipwreck_map"
@@ -31,7 +31,7 @@
     {
       "model": "tide_angler",
       "zone": "water",
-      "x": -14,
+      "x": -13,
       "z": 37,
       "y": 63,
       "turn": 3,
@@ -180,6 +180,30 @@
       "turn": 3,
       "zone": "peak",
       "loot": "underwater_ruin_big"
+    },
+    {
+      "model": "kitchen",
+      "zone": "land",
+      "x": -10,
+      "z": -6,
+      "y": 72,
+      "turn": 0
+    },
+    {
+      "model": "sea_books",
+      "zone": "land",
+      "x": 17,
+      "z": -6,
+      "y": 73,
+      "turn": 2
+    },
+    {
+      "model": "sea_pair",
+      "zone": "land",
+      "x": -21,
+      "z": -5,
+      "y": 74,
+      "turn": 2
     }
   ]
 }

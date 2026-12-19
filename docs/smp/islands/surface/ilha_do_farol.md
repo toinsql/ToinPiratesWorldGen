@@ -35,3 +35,19 @@ Destinos e postos herdados nesta revisão, em ordem de função — beacon, wood
 Triagem das alternativas externas em ordem de consulta — [market.phantom-node.com](https://market.phantom-node.com/post/lighthouse-gold-foo0ioiy) · [minecraft-schematics.com](https://www.minecraft-schematics.com/schematic/8007/) · [shulkr.com](https://www.shulkr.com/en/schematics/gC380LtgAl5n/red-and-white-coastal-lighthouse) · [bloxelizer.com](https://bloxelizer.com/schematics/lighthouse-4). Nenhum arquivo externo novo foi incorporado. Autoria, gratuidade, versão e licença não confirmadas para adoção. Manter a pesquisa de descobertas secundárias. A comparação de diversidade e a visita livre continuam abertas.
 
 [Referência de composição para comparação](https://www.planetminecraft.com/project/realistic-lighthouse/).
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_do_farol.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas um único farol de pedra clara com lanterna dourada acesa sobre promontório de rocha escura, neblina costeira entrecortada pelo facho, vegetação curvada pelo vento, recifes e destroços de um naufrágio na praia. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Na vista inferior os destroços parcialmente submersos em primeiro plano conduzem o olhar até o sinal.
+
+### 19/12 · S11-1912-01B · implantação em revisão
+
+Mapear o naufrágio à luz do farol e devolver a carta ao faroleiro.
+
+Comparação do conceito da principal com o caderno 1726 e os dois ângulos do catálogo. O casco de lado de Lithostitched não tem o mastro que sobressai na névoa. A variante inteira with_mast de 21 blocos de altura compete com o farol. Selecionada with_mast_degraded de 9 × 13 × 28 em lithostitched-1.8.1-neoforge-21.1.jar, overlay.breaks_seed_parity/data/minecraft/structure/shipwreck/with_mast_degraded.nbt. Na margem oposta, t_and_t-fabric-neoforge-1.13.11.jar, data/kaisyn/structure/ships/wreckage_ocean/wreckage_1.nbt, 14 × 3 × 14. Só leitura dos mods presentes. Sem copiar inventários ou entidades, ativar overlay ou distribuir os modelos.
+
+Aplicar tools/ilha_do_farol.patch. A frota escolhe rotação e profundidade por seed. Removida a exclusão de vegetação do desembarque e dos chunks dos destroços no Farol. O mastro mostra o lado dos baús. Usar papel na bancada para a pista, nos recipientes em qualquer ordem e de volta na bancada para obter uma bússola por jogador. A primeira marca orienta a próxima travessia. O progresso persiste entre visitas.
+
+Inspeção dos NBT confirma 649 e 47 blocos úteis, três baús e três barris sem tampa bloqueada. Compilação conjunta passou. A principal precisa conferir o acesso dos dois lados, neblina, alcance do feixe, contêineres persistidos, recompensa única e altura do promontório. O mastro da peça ainda é vertical e a referência mostra inclinação. Sem aceite.

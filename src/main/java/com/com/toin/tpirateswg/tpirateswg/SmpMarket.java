@@ -155,7 +155,10 @@ final class SmpMarket implements Merchant {
         if(player.tickCount%60==0 && player.canInteractWithBlock(pos,0)
                 && player.pick(player.blockInteractionRange(),1,false) instanceof net.minecraft.world.phys.BlockHitResult hit
                 && hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK && hit.getBlockPos().equals(pos))
-            player.displayClientMessage(Component.translatable(region.routes() || region.layout().equals("wild") || region.layout().equals("grotto")?
+            player.displayClientMessage(region.stilts()
+                    ? Component.translatableWithFallback("market.tpirateswg.hint_fish",
+                            "Troque salmão ou bacalhau com a mão vazia. Agache para fabricar.")
+                    : Component.translatable(region.routes() || region.layout().equals("wild") || region.layout().equals("grotto")?
                     "market.tpirateswg.hint_"+region.theme():region.quarter()!=null?"market.tpirateswg.royal_hint":region.amphitheatre()
                     ?"market.tpirateswg.equipment_hint":"market.tpirateswg.kitchen_hint"),true);
     }
@@ -182,7 +185,20 @@ final class SmpMarket implements Merchant {
             if(!pos.equals(counter))return;
         }
         if (kind==SmpTerrain.GUITAR) {
-            int n=firstUntuned(player.serverLevel()::getBlockState,pos);
+            var room=player.serverLevel();
+            for(int string=0;string<6;string++)
+                if(!room.hasChunkAt(pos.offset(2*string-5,0,-4)))return;
+            int n=firstUntuned(room::getBlockState,pos);
+            // Sound the missing pitch at its own string. Once tuned, play the full open chord.
+            for(int string=0;string<6;string++) {
+                if(n>=0 && n!=string)continue;
+                var key=pos.offset(2*string-5,0,-4);
+                float pitchScale=(float)Math.pow(2,(pitch(string)-12)/12.);
+                room.playSound(null,key,SoundEvents.NOTE_BLOCK_GUITAR.value(),SoundSource.RECORDS,
+                        n<0?.23f:.65f,pitchScale);
+                room.sendParticles(player,net.minecraft.core.particles.ParticleTypes.NOTE,false,
+                        key.getX()+.5,key.getY()+1.2,key.getZ()+.5,0,pitch(string)/24.,0,0,1);
+            }
             if(n>=0) {
                 player.displayClientMessage(Component.translatable("market.tpirateswg.tune",n+1,pitch(n)),true);
                 event.setCancellationResult(InteractionResult.SUCCESS);

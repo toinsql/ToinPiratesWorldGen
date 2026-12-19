@@ -27,27 +27,45 @@ final class SmpFields {
             int y=floor(x,z);
             if (y<65) continue;
             pos.set(wx,y,wz);
+            // Preserve vegetation and structures at the actual planting cell.
+            var state=chunk.getBlockState(pos);
+            var soil=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock());
+            boolean silt=soil.getNamespace().equals("regions_unexplored")
+                    && (soil.getPath().equals("silt_grass_block") || soil.getPath().equals("silt_dirt"));
+            if(!(silt || state.is(GRASS_BLOCK) || state.is(DIRT) || state.is(COARSE_DIRT))
+                    || !chunk.getBlockState(pos.above()).isAir())continue;
             double path = Math.sin(z/10.);
             long grain = net.minecraft.util.Mth.getSeed(wx,0,wz) ^ salt;
             if (Math.abs(x-path)<=1.6 && z>=-6 && z<=55 || Math.abs(z-22)<=1 && Math.abs(x)<=44) {
                 chunk.setBlockState(pos, (grain%5==0?COARSE_DIRT:DIRT_PATH).defaultBlockState(),false);
                 continue;
             }
-            if (Math.abs(x)==3 && z>=0 && z<=55 && z%16==0) {
+            if (Math.abs(x)==3 && z>=0 && z<=55 && z%16==0
+                    && chunk.getBlockState(pos.above(2)).isAir() && chunk.getBlockState(pos.above(3)).isAir()) {
                 for (int h=1;h<=2;h++) chunk.setBlockState(pos.setY(y+h),SPRUCE_FENCE.defaultBlockState(),false);
                 chunk.setBlockState(pos.setY(y+3),LANTERN.defaultBlockState(),false);
                 continue;
             }
-            // A level 9x9 bed with one covered source in its centre. The rim separates terraces.
-            int row=Math.floorDiv(z+5,11), col=Math.floorDiv(Math.abs(x)+5,11);
-            int u=Math.abs(x)-11*col, v=z-11*row;
-            if (row>=-3 && row<=5 && col>=1 && col<=4 && Math.abs(u)<=4 && Math.abs(v)<=4
-                    && row!=2 && (row>0 || col>=3) && inland>=34) {
+            // On each terrace the outer rows taper into the barley. Keep every crop
+            // within four blocks of a covered source at the same elevation.
+            int row=Math.floorDiv(z+5,11);
+            if(row< -3 || row>5 || row==2 || inland<34)continue;
+            int side=x<0?-1:1;
+            int shift=Math.floorMod(net.minecraft.util.Mth.getSeed(side,row,(int)salt),3)-1;
+            int col=Math.floorDiv(Math.abs(x)-shift+4,9);
+            int u=Math.abs(x)-shift-9*col, v=z-11*row;
+            if(col<1 || col>5 || row<=0 && col<3 || Math.abs(v)>4)continue;
+            int sourceX=side*(9*col+shift);
+            if(floor(sourceX,row*11)!=y || island.interior(island.x()+sourceX,island.z()+row*11)<34)continue;
+            double fringe=44+4*Math.sin(z*.13+side*(salt&7))-Math.abs(v)*.8;
+            if(Math.abs(x)>fringe && u>0)continue;
+            if(col==5 && 45+shift>44+4*Math.sin(row*11*.13+side*(salt&7)))continue;
+            {
                 if (u==0 && v==0) {
                     chunk.setBlockState(pos,OAK_SLAB.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,true),false);
                 } else {
                     chunk.setBlockState(pos,FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE,7),false);
-                    CropBlock crop=(CropBlock)switch (Math.floorMod(salt+col*3+row+(x<0?2:0),7)) {
+                    CropBlock crop=(CropBlock)switch (Math.floorMod(salt+col*3+row+(x<0?2:0),9)) {
                         case 0 -> CARROTS;
                         case 1 -> POTATOES;
                         default -> WHEAT;

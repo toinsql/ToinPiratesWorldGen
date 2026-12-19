@@ -67,3 +67,33 @@ Correios, m0oyabch. Entrada da torre livre. A análise dos blocos indica rotas d
 ## 19/12 · [Comparação visual c34zz_iv](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-c34zz_iv.html#ilha_dos_correios)
 
 Seed 2235. As oficinas ficaram mais próximas do globo. A chegada pelo mar continua sem a torre e o cais da referência. As fachadas e a iluminação ainda não apresentam a continuidade do conjunto original. A grade alcançou nove lotes. Os trechos de rua e a vegetação ainda não oferecem a sequência de fachadas e acessos dos Pequeninos nem a silhueta de Campos de Trevo. Aprovação pendente.
+
+### 19/12 · Conferência da principal · seed 2235
+
+od38solq, evidence/ilha_dos_correios-walk_grid.txt 8/9. Conferi no save folhas de carvalho dos dois lados da porta (-22074,91,-4604), em X -22073 e -22075. Buscar outro encaixe sem limpar o entorno. c34zz_iv mostra costa sem torre nem cais. Com implantação nova, verificar triagem, lotes deslocados, fachadas, cais e chegada. [Comparativo parcial](file:///F:/Minecraft/PiratesWorldGen/smp-qa/base1912-s4g5qhs_/comparacao.jpg). Sem novo cliente ou aceite.
+
+
+
+### 19/12 · S11-1912-01B · implantação em revisão
+
+Aproximar a torre da costa e ligar a margem seca à rede postal.
+
+Aplicar tools/ilha_dos_correios.patch na base 46d2038. O recuo de 56 blocos usa a procura de costa por seed e preserva o terreno de routes. A torre de 22 × 58 × 21 favorece a porta sul e penaliza a obstrução do globo pelo relevo. A busca das fachadas passa de dois ramos de 21–43 para três de 21–36, com preferência pelas laterais da chegada. A subida parte de Y64, com sete tentativas transversais. Falha de encaixe gera aviso e exige revisão. A estante leva ao selo da carroça ou ao da torre e o balcão paga uma vez por percurso. Voltar pelo outro selo.
+
+No NBT privado de mail_sorters (17 × 20 × 15) a porta fica em (9,1,9), eixo X. Não existem folhas nos dois vãos do modelo. A nova implantação desloca a triagem sem cortar copas. A altura de ruído não prevê folhas de decoração. Conferir os dois lados na seed 2235, os nove lotes, continuidade das fachadas e visibilidade do mar contra o conceito. Sem aceite.
+
+Cais ainda pendente. No catálogo, end_castle/dock/dock_house_cross e end_castle/main/end_castle_galleon_dock_1 e 2 aparecem nos dois ângulos com torres e alvenaria incompatíveis. Nos oito acervos, ct-overhaul-village.zip, data/ctov/structure/village/swamp/deco/pier.nbt, é só um tablado de 5 × 2 × 5 com 15 tábuas, dez troncos e um conector vazio. Sem apoio nem serviço coberto. Inspeção local, sem redistribuição. A rota em terra não resolve o cais.
+
+Gradle compileJava com sobreposição temporária do patch passou. Ensaio isolado do A* em margem sintética desviou de obstáculo em 46 pontos, recusou terreno inteiramente bloqueado e preferiu a porta sul. Falta validação em mundo pela principal.
+
+Conservar a torre de f22_ynrn e encaixar o cais coberto na subida.
+
+Conferi as fotos e blocos salvos de f22_ynrn, 2235. O globo já aparece. A oficina tem folhas nos dois lados em Y92. A triagem contém tronco de carvalho a leste da porta. No arquivo, o desnível encontra a copa acima do degrau. O registro mostra 6/9 e 472 pisos em 62 grupos. Manter os critérios da torre. Alterar somente os ramos dos lotes em 60 graus, raios de 17 a 28, distância entre volumes de pelo menos dois blocos e mais sondas próximas. Não remover vegetação nos vãos.
+
+Revisão da fonte instalada para o serviço de carga. Diferentemente do uso residencial rejeitado em Peixes, a base de pedra e a ausência de camas servem ao entreposto postal. DungeonsArise-1.21.1-2.1.68-release.jar, data/dungeons_arise/structure/fishing_hut/fishing_hut_main.nbt, 21 × 14 × 17. Dois ângulos, piso de carvalho Y local 2, encaixe em X0, baia e degraus X17–20, três barris, bancada, fornalha e lanterna. Carregar 1.056 células sem ar nem conector de spawner, sem loot ou entidades, diretamente do mod. Não redistribuir. As estacas descem apenas pela água. A conexão da margem procura nove cortes naturais e conserva a estrada sem cais se nenhum encaixe for possível. A ausência reprova.
+
+Compilação conjunta passou. Patch cumulativo contra 46d2038. Conferir 9/9, WORKSHOP, continuidade das ruas, contato da prancha com a praia, escada no mar, globo e visada entre telhados. Sem aceite.
+
+### Principal · 19/12 · f22_ynrn · seed 2235
+
+Torre com globo já visível do mar, mas ainda sem cais coberto e quase isolada. Seis de nove acessos confirmados. A grade não alcançou arquivo, triagem ou oficina. 472 pisos em 62 grupos e seis moradores registrados. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_dos_correios). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.

@@ -258,7 +258,7 @@ def main():
             if site["id"] in args.island:
                 print(site["name"], "· seed", args.seed, "·", status.get(site["id"], "Em teste"), flush=True)
         towns = {"ilha_tropical","ilha_da_musica","ilha_das_mulheres"} | {
-            d["id"] for d in districts if d["layout"] in ("port","town","hillside","routes")}
+            d["id"] for d in districts if d["layout"] in ("port","town","hillside","routes","stilts")}
         destinations = {d["id"] for d in districts if d["layout"]!="repeat"}
         args.island = list(dict.fromkeys(args.island))
         encounters = json.loads((ROOT/"src/main/resources/data/tpirateswg/island_encounters.json").read_text("utf8"))
@@ -275,6 +275,8 @@ def main():
         parser.error("--full-pack needs a client without exclusions or extra mods")
     if args.mod and args.profile != "client":
         parser.error("--mod needs the client profile")
+    if "t_and_t" in args.mod and "cristellib" not in args.mod:
+        args.mod.append("cristellib")
     extra = island_mods(args.mod) if args.mod else ()
     if sum((args.interiors, args.workshops, args.loft)) > 1:
         parser.error("Choose houses, workshops or loft")
@@ -323,6 +325,13 @@ def main():
     if (ROOT/"run"/coast_library).is_file():
         (game/coast_library).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT/"run"/coast_library, game/coast_library)
+        fish = coast_library.with_name("ilha_dos_peixes.nbt")
+        if "ilha_dos_peixes" in args.island or (ROOT/"run"/fish).is_file():
+            shutil.copyfile(ROOT/"run"/fish, game/fish)
+        if "ilha_do_ovo" in args.island:
+            coops = library.parent / "ilhas/ct-overhaul-village.zip"
+            (game/coops).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT/"run"/coops, game/coops)
     files = CLIENT if client else NAVAL if naval else ()
     if args.still_water:
         files = tuple(name for name in files if name != "Toin-Pirate-Sable-Seas-0.1.0.jar")
@@ -404,7 +413,7 @@ def main():
         tasks.append("build")
     evidence = directory / "evidence"
     def execute(output):
-        timeout = str(7200*len(args.island)) if args.whole_map else "1200" if args.island or args.full_pack or args.coast or args.row else "600"
+        timeout = str(7200*len(args.island)) if args.whole_map else str(max(1200,180*len(args.island))) if args.island or args.full_pack or args.coast or args.row else "600"
         cmd = [sys.executable, qa, "run", ROOT, *tasks, "--out", output, "--timeout", timeout]
         if not args.island:
             return subprocess.run(cmd, cwd=ROOT, env=env)
@@ -560,7 +569,7 @@ def main():
                                          stdout=output,stderr=subprocess.STDOUT)
                 if check.returncode:
                     missing.append(f"Saved clearing verification failed. See {path}")
-            if site["id"] in args.island and site["layout"]=="routes":
+            if site["id"] in args.island and site["layout"] in ("routes","stilts"):
                 for name in site["outposts"]:
                     shot=site["id"]+"-posto-"+name
                     if not any((game/"screenshots").glob(f"*-{shot}.png")):

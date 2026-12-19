@@ -35,3 +35,16 @@ Destinos e postos herdados nesta revisão, em ordem de função — picnic, apia
 Triagem das alternativas externas em ordem de consulta — [market.phantom-node.com](https://market.phantom-node.com/post/flower-farm-l29wtt20) · [minecraft-schematics.com](https://www.minecraft-schematics.com/schematic/16079/) · [shulkr.com](https://www.shulkr.com/es/schematics/YfkPMKy4Fdj7/pumpkin-melon-farms) · [bloxelizer.com](https://bloxelizer.com/schematics/macherberry-4x4-v1-1). Nenhum arquivo externo novo foi incorporado. Autoria, gratuidade, versão e licença não confirmadas para adoção. Manter a pesquisa de descobertas secundárias. A comparação de diversidade e a visita livre continuam abertas.
 
 [Referência de composição para comparação](https://www.planetminecraft.com/project/four-seasons-2729088/).
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_das_estacoes.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas quatro setores climáticos contíguos no relevo de UMA ilha, primavera de flores claras, verão verde, outono de bordos alaranjados e inverno nevado, um apiário e uma pequena banca de colheitas sazonais em clareira de piquenique. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Acima elevar a câmera para deixar visíveis os quatro setores unidos por um vale sem divisórias. Abaixo, da banca, avistar a transição das árvores até o sopé nevado.
+
+
+
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+Manter o percurso livre da página 1732 e o piquenique CTOV. A tesoura registra uma amostra por bioma real. Pétalas, verde, mel e neve identificam respectivamente sakuras, campina, floresta outonal e coníferas nevadas. A lista de regiões restantes permite escolher o próximo desvio. Repetir o bioma não emite nova marca. Ao fechar as quatro amostras, regressar ao barril e usar a mão vazia para retirar seis cenouras douradas e reiniciar. Sem mudança de peças. O gramado vazio de g7cqe767 continua em revisão.

@@ -672,7 +672,7 @@ public class NaturalWorldGameTests {
                         if(cell.state().isAir())continue;
                         var at=lot.at(cell);
                         test.assertTrue(occupied.add(at),"Overlapping route "+at);
-                        if(lot.name().equals(p.theme().equals("mail")?"mail_quills":"grain_wheat")
+                        if(lot.name().equals(p.streets().counterSite())
                                 && cell.state().is(p.counterBlock())) {
                             var stage=new ProtoChunk(new ChunkPos(at),UpgradeData.EMPTY,HEIGHT,biomes,null);
                             lot.draw(stage);

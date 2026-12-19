@@ -38,3 +38,23 @@ Dezoito pontos de céu aberto de cada lado e sete sob lã. Planta SQUARE provis�
 ## 19/12 · Cobertura e povoamento
 
 A imagem de e3u0g_vn mostra a cobertura de lã apoiada num poste sobre um terreno aberto. A referência mostra raízes, copa horizontal, cortina de água e coreto à beira do rio. A formação natural continua obrigatória. Dungeons Arise jungle_tree_house_0_main (31 × 44 × 31) é uma casa suspensa com arcos. Moogs Voyager Structures tree_monument (37 × 11 × 37) é uma ruína baixa. Não servem de cobertura. Triagem nos oito acervos e no Structure Pack de 323 itens. Em F:/Structure Pack, treeshroom.nbt tem perfil de cúpula pétrea, mega-cherry-tree.nbt tem copa rosa e raízes expostas. manepear-s-tree-from-unstable-smp.nbt (115 × 152 × 114) tem copa larga verde, mas inclui moradia, terreno e minérios. Não importar o terreno. Verificar separação da árvore, origem e permissão antes de qualquer uso. Não foi possível confirmar a página original no Bloxelizer. Sem implantação nova.
+
+
+
+## 19/12 · S11-1912-03B · Abrigo de basalto sobre o coreto das trilhas
+
+Integrar tools/ilha_do_guarda_chuva.patch pela principal. A referência conceitos/ilha_do_guarda_chuva.png pede estratos, raízes e interior seco. A formação é relevo próprio, com raio nominal 36 e quatro apoios nos cantos do coreto. Não importar o terreno, a casa e os minérios de manepear-s-tree-from-unstable-smp.nbt nem a cúpula de treeshroom.nbt, conferidas em duas vistas no catálogo de 323 itens. A chuva ainda precisa parecer uma cortina na borda.
+
+Conferi em dois ângulos os modelos privados CTOV de tools/smp_salmoura.py, plains/jobsite/gazebo 7×9×7, plains/deco/beekeeper, picnic_mat, beach/house/small_1, small_2 e big_3. O abrigo engloba peças baixas com camas e portas de selva. Descartei sea_loft pela altura e sea_inn pelo volume único de hospedagem. Uso local sem redistribuição presumida. O plano busca seis posições e caminhos por seed. Confirmar portas livres e sombra de cada casa. O barril de picnic passa a atender com mão vazia no lugar da mesa da praça antiga.
+
+Sair sob chuva a oeste ou leste e voltar em 600 ticks ao raio de dez blocos do coreto, sob tufo ou basalto real. Mantidos a escolha persistente, os andaimes ou lã e o retorno para trocar bambu e linha. Validar chuva, luz, contato, fauna e acesso em jogo. compileJava e compilação isolada das classes do patch passaram. QA ainda precisa resolver o balcão pelo perfil em NaturalWorldGameTests. Sem aprovação.
+
+## 19/12 · S11-1912-03B · Copa costeira com nervuras abertas e quedas sobre água
+
+Em f22_ynrn o coreto 22122 94 4421 ficou no interior. Os seis lotes foram verificados no relatório de rotas com três moradores, mas a floresta esconde a chegada e a copa parece um platô. Aplicar o complemento tools/ilha_do_guarda_chuva_costa.patch após o patch anterior. O eixo X continua escolhido pela seed. Procurar a borda sul com 25 blocos de recuo e priorizar candidatos com água à frente. Abrir espaços entre oito nervuras, reduzir a espessura do estrato e deixar raízes com luz abaixo da copa. As nascentes da face marítima só nascem onde a queda está livre até a água em Y62.
+
+compileJava e compilação conjunta passaram. Conferir os novos lotes, visada, quedas, luz noturna e atividade com início ao ar livre durante a chuva a leste ou oeste. Nenhuma árvore removida para abrir visada. A proximidade da água depende do encaixe real. Sem aceite.
+
+### Principal · 19/12 · f22_ynrn · seed 2235
+
+Seis modelos conferidos e três moradores registrados. A formação parece um platô do alto, some do mar e deixa as casas escuras entre os troncos. Faltam a borda de água e luz sob a copa. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_do_guarda_chuva). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.

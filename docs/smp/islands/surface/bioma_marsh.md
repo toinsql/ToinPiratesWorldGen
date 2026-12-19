@@ -33,3 +33,17 @@ Destinos e postos herdados nesta revisão, em ordem de função — fishing, ree
 Triagem das alternativas externas em ordem de consulta — [market.phantom-node.com](https://market.phantom-node.com/es/post/la-casa-del-pes-llb7wep2) · [minecraft-schematics.com](https://www.minecraft-schematics.com/schematic/8789/) · [shulkr.com](https://www.shulkr.com/en/schematics/WkxzwffHDWIr/fishing-hut) · [bloxelizer.com](https://bloxelizer.com/schematics/fishing-hut-on-stilts-2). Nenhum arquivo externo novo foi incorporado. Autoria, gratuidade, versão e licença não confirmadas para adoção. Manter a pesquisa de descobertas secundárias. A comparação de diversidade e a visita livre continuam abertas.
 
 [Referência de composição para comparação](https://www.planetminecraft.com/project/fisherman-s-hut-4924159/).
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/bioma_marsh.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas pântano costeiro amplo e baixo com juncos, canais naturais, bancos de lodo e raízes expostas, sapos, um único posto rústico de pesca sobre estacas com carta de navegação e remos. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Abaixo, perspectiva rente à água no canal de juncos, sapo em primeiro plano sobre raiz, reflexos entre estacas.
+
+### 19/12 · S11-1912-01B · implantação em revisão
+
+Vincular o prêmio dos sapos à captura real nos dois habitats.
+
+O conceito mostra margem e remanso entre raízes. Em SmpFieldTrips, manter a chave anterior para quem já ganhou. Em cada brejo válido, fisgar junto a um sapo visível a seis blocos da boia na faixa da margem e depois no interior ou ao inverso. O limite de 95 blocos acompanha o habitat do perfil. A primeira captura dá a pista do outro remanso. A segunda rende as quatro vitórias-régias originais. Sem mob extra. A disponibilidade de água interior e de sapos ainda precisa ser confirmada.
+
+compileJava em lote passou. Pendente em mundo descartável pela principal — água dos dois lados, sapos visíveis, ausência de prêmio só com boia e chave antiga. Sem aceite.

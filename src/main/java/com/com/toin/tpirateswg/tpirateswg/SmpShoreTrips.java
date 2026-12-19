@@ -56,7 +56,7 @@ final class SmpShoreTrips {
         String key="tpirateswg.bayou."+Long.toHexString(island.salt());
         int caught=data.getInt(key);
         if(caught==3)return;
-        boolean inner=z<52;
+        boolean inner=z<(p.stilts()?p.coastSetback()+27:52);
         if(event.getDrops().stream().noneMatch(s->s.is(Items.COD) || s.is(Items.SALMON)
                 || s.is(Items.TROPICAL_FISH)))return;
         if((caught&(inner?1:2))!=0) {
@@ -119,12 +119,32 @@ final class SmpShoreTrips {
             if(!grass.closerToCenterThan(player.position(),5) || !level.hasChunkAt(grass)
                     || !level.getBlockState(grass).is(Blocks.GRASS_BLOCK))return;
             var data=journal(player);
-            if(data.getBoolean("tpirateswg.tiny.dived"))return;
+            if(data.getBoolean("tpirateswg.tiny.dived")) {
+                // The hidden chart is still useful on later voyages.
+                if(player.getOnPos().equals(grass) && player.tickCount%120==0
+                        && player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty())
+                    player.displayClientMessage(Component.translatableWithFallback("shore.tpirateswg.tiny_chart",
+                            "Agache e use a grama com as duas mãos vazias para consultar a carta."),true);
+                return;
+            }
             if(player.getOnPos().equals(grass) && player.tickCount%80==0)tell(player,"dive");
-            if(player.isUnderWater() && at.getY()>60 && level.getFluidState(grass.below(2)).is(net.minecraft.tags.FluidTags.WATER))
-                level.sendParticles(player,net.minecraft.core.particles.ParticleTypes.BUBBLE,
-                        false,grass.getX()+.5,60.3,grass.getZ()+.5,6,.18,.22,.18,.03);
-            if(player.isUnderWater() && at.getX()==grass.getX() && at.getZ()==grass.getZ() && at.getY()<=60) {
+            // Choose an open side of the block from the seed, then lead the diver back under it.
+            for(int n=0;n<4;n++) {
+                var side=net.minecraft.core.Direction.from2DDataValue((int)(island.salt()+n)&3);
+                var edge=grass.relative(side).below();
+                if(!level.hasChunkAt(edge) || !level.getFluidState(edge).is(net.minecraft.tags.FluidTags.WATER))continue;
+                level.sendParticles(player,net.minecraft.core.particles.ParticleTypes.SPLASH,
+                        false,edge.getX()+.5,63.02,edge.getZ()+.5,5,.12,.02,.12,.01);
+                for(int depth=1;depth<=3;depth++) {
+                    var point=depth==1?edge:grass.below(depth);
+                    if(level.getFluidState(point).is(net.minecraft.tags.FluidTags.WATER))
+                        level.sendParticles(player,net.minecraft.core.particles.ParticleTypes.BUBBLE,
+                                false,point.getX()+.5,point.getY()+.35,point.getZ()+.5,4,.12,.15,.12,.01);
+                }
+                break;
+            }
+            if(player.isUnderWater() && at.getX()==grass.getX() && at.getZ()==grass.getZ()
+                    && at.getY()<=60 && level.getFluidState(at).is(net.minecraft.tags.FluidTags.WATER)) {
                 data.putBoolean("tpirateswg.tiny.dived",true);
                 give(player,new ItemStack(Items.NAUTILUS_SHELL));
                 tell(player,"shell");
@@ -132,7 +152,7 @@ final class SmpShoreTrips {
             return;
         }
         if(p==null || !(p.theme().equals("fish") || p.theme().equals("wreck") || p.theme().equals("umbrella"))
-                || island.interior(at.getX(),at.getZ())<0)return;
+                || (!p.stilts() && island.interior(at.getX(),at.getZ())<0))return;
         int x=at.getX()-p.centerX(island),z=at.getZ()-p.centerZ(island);
         if(p.theme().equals("fish") && player.tickCount%120==0 && Math.abs(x)<=32 && z>=12 && z<=86
                 && player.getMainHandItem().is(Items.FISHING_ROD)
@@ -140,22 +160,36 @@ final class SmpShoreTrips {
         if(p.theme().equals("wreck") && player.tickCount%120==0 && Math.abs(x)<=10 && z>=14 && z<=28
                 && journal(player).getInt("tpirateswg.ribs."+Long.toHexString(island.salt()))!=4095)tell(player,"shears");
         if(!p.theme().equals("umbrella") || !level.isRaining() || !player.onGround()
-                || Math.abs(at.getY()-p.floor())>5 || Math.hypot(x,z)>42)return;
+                || !(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen)
+                || gen.naturalBiomes().chart().atlas.version()!=2
+                || Math.max(Math.abs(x),Math.abs(z))>240)return;
+        var sites=gen.routes.plan(gen,island,level,level.getChunkSource().randomState());
+        if(sites.isEmpty() || !sites.getFirst().name().equals("bandstand"))return;
+        var hub=sites.getFirst();
+        x=at.getX()-hub.x();
+        z=at.getZ()-hub.z();
+        if(Math.abs(at.getY()-hub.y())>10 || Math.hypot(x,z)>55)return;
         var data=journal(player);
         String key="tpirateswg.rain."+Long.toHexString(island.salt());
         if(data.getBoolean(key+".done"))return;
         long now=level.getGameTime();
         double radius=Math.hypot(x,z);
-        if(radius>23 && level.isRainingAt(at) && x!=0) {
+        if(radius>30 && level.isRainingAt(at) && x!=0) {
             if(data.getLong(key+".until")<=now) {
                 tell(player,"shelter");
                 data.putLong(key+".until",now+600);
                 data.putInt(key+".side",Integer.signum(x));
             }
         } else if(radius<10 && !level.canSeeSky(at) && data.getLong(key+".until")>now) {
-            var roof=new BlockPos(at.getX(),p.floor()+27-(int)((x*x+z*z)/65.),at.getZ());
-            var cloth=level.getBlockState(roof);
-            if(!cloth.is(Blocks.CYAN_WOOL) && !cloth.is(Blocks.WHITE_WOOL))return;
+            boolean sheltered=false;
+            for(int h=23;h<=36;h++) {
+                var layer=level.getBlockState(new BlockPos(at.getX(),hub.y()+h,at.getZ()));
+                if(layer.is(Blocks.SMOOTH_BASALT) || layer.is(Blocks.TUFF)) {
+                    sheltered=true;
+                    break;
+                }
+            }
+            if(!sheltered)return;
             data.putBoolean(key+".done",true);
             boolean west=data.getInt(key+".side")<0;
             give(player,west?new ItemStack(Items.SCAFFOLDING,6):new ItemStack(Items.WHITE_WOOL,2));

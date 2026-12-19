@@ -1,69 +1,108 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
-import java.util.SplittableRandom;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** Seed-dependent placement of individual rural pieces without terrain clearing. */
+/** The installed mill faces +Z. Keep the shared lot and street solver in charge of access. */
 final class SmpGrainIsland {
-    private record Site(SmpModels.Model model, int x, int y, int z) {}
-    private static final Map<NaturalChunkGenerator, Map<NaturalIslands.Island, List<Site>>> CACHE = new WeakHashMap<>();
-    private static final String[] PIECES = {"grain_mill", "grain_workshop", "grain_wheat", "grain_orchard", "grain_pen", "grain_harvest", "grain_home_1", "grain_home_2", "grain_home_3"};
-
-    static void decorate(NaturalChunkGenerator generator, WorldGenLevel level, ChunkAccess chunk,
-                         NaturalIslands.Island island, SmpPorts district) {
-        List<Site> plan;
-        synchronized (CACHE) {
-            var plans = CACHE.computeIfAbsent(generator, g -> new java.util.HashMap<>());
-            plan = plans.computeIfAbsent(island, i -> plan(generator, level, i));
+    static int coastalTarget(NaturalIslands.Island island, int x) {
+        int low=island.z(), high=low+(int)island.radius()+151;
+        while(high-low>1) {
+            int mid=low+(high-low)/2;
+            if(island.interior(x,mid)>0)low=mid;
+            else high=mid;
         }
-        var cp = chunk.getPos(); var pos = new BlockPos.MutableBlockPos();
-        for (var site : plan) {
-            var model = site.model(); int left = site.x()-model.width()/2, top = site.z()-model.length()/2;
-            if (left > cp.getMaxBlockX() || top > cp.getMaxBlockZ() || left+model.width()-1 < cp.getMinBlockX() || top+model.length()-1 < cp.getMinBlockZ()) continue;
-            for (var cell : model.cells()) {
-                int x=left+cell.x(), z=top+cell.z();
-                if (x<cp.getMinBlockX() || x>cp.getMaxBlockX() || z<cp.getMinBlockZ() || z>cp.getMaxBlockZ() || cell.state().isAir()) continue;
-                chunk.setBlockState(pos.set(x,site.y()+cell.y(),z),cell.state(),false);
+        return low-84;
+    }
+
+    // Sample from the lower sail to the deck. Reject occlusion without clearing the hillside.
+    static boolean visible(SmpRouteHeights heights, int x, int y, int z, NaturalIslands.Island island,
+                           NaturalChunkGenerator gen, net.minecraft.world.level.LevelHeightAccessor level,
+                           net.minecraft.world.level.levelgen.RandomState random) {
+        int deck=coastalTarget(island,x)+84+44;
+        if(deck-z<70 || deck-z>168)return false;
+        for(int d=12;d<deck-z;d+=5) {
+            double t=(d-8.0)/(deck-z-8);
+            double ray=(y+11)*(1-t)+67*t;
+            if(heights.at(x-(int)Math.round(5*(1-t)),z+d)>=ray-1)return false;
+        }
+        // Route heights clamp everything below dry land to 63, including deep water.
+        return gen.getBaseHeight(x,deck,Heightmap.Types.OCEAN_FLOOR_WG,level,random)<=61;
+    }
+
+    // Extend the grain plots across open ground. Skip occupied soil, verge and access columns.
+    static void sow(ChunkAccess chunk, NaturalIslands.Island island, List<SmpRoutes.Site> sites) {
+        if(sites.isEmpty() || !sites.getFirst().name().equals("grain_mill"))return;
+        var mill=sites.getFirst();
+        var cp=chunk.getPos();
+        grove(chunk,island,mill,sites);
+        if(Math.abs(cp.getMiddleBlockX()-mill.x())>66 || Math.abs(cp.getMiddleBlockZ()-mill.z())>66)return;
+        var pos=new BlockPos.MutableBlockPos();
+        for(int x=cp.getMinBlockX();x<=cp.getMaxBlockX();x++)
+            for(int z=cp.getMinBlockZ();z<=cp.getMaxBlockZ();z++) {
+                int dx=x-mill.x(), dz=z-mill.z();
+                if(dz<10 || dz>56 || Math.abs(dx)>52 || island.interior(x,z)<16)continue;
+                double bend=NaturalIslands.noise(island.salt(),x/21.,z/18.)*5;
+                if(Math.abs(dx-bend)<3 || Math.abs(dx)>46+bend || Math.floorMod(dz+(int)bend,13)<2)continue;
+                if(nearLot(sites,x,z))continue;
+                int y=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,x&15,z&15);
+                if(y<65 || y>mill.y()+2 || !chunk.getBlockState(pos.set(x,y+1,z)).isAir()
+                        || !chunk.getBlockState(pos.setY(y+2)).isAir())continue;
+                if(!soil(chunk.getBlockState(pos.setY(y))))continue;
+                chunk.setBlockState(pos,Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE,7),false);
+                chunk.setBlockState(pos.setY(y+1),((net.minecraft.world.level.block.CropBlock)Blocks.WHEAT)
+                        .getStateForAge(7),false);
             }
+    }
+
+    private static boolean soil(net.minecraft.world.level.block.state.BlockState state) {
+        if(state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT))return true;
+        var key=BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        return key.getNamespace().equals("regions_unexplored")
+                && (key.getPath().equals("silt_grass_block") || key.getPath().equals("silt_dirt"));
+    }
+
+    // Fit a complete MVS crown inside this chunk. The source dirt at y=0 stays out.
+    private static void grove(ChunkAccess chunk, NaturalIslands.Island island, SmpRoutes.Site mill,
+                              List<SmpRoutes.Site> sites) {
+        var cp=chunk.getPos();
+        int cx=cp.getMiddleBlockX(),cz=cp.getMiddleBlockZ();
+        int dx=cx-mill.x(),dz=cz-mill.z();
+        if(dz>62 || dz< -118 || Math.abs(dx)>126 || dz> -32 && Math.abs(dx)<63
+                || island.interior(cx,cz)<28)return;
+        var rng=new java.util.SplittableRandom(island.salt()^cp.toLong());
+        if(NaturalIslands.noise(island.salt(),cx/44.,cz/44.)+rng.nextDouble()<.48)return;
+        var pos=new BlockPos.MutableBlockPos();
+        boolean tall=rng.nextBoolean();
+        search: for(int attempt=0;attempt<12;attempt++) {
+            var m=SmpModels.coastal(tall && attempt<6?"grain_oak_medium":"grain_oak_small",rng.nextInt(4));
+            if(m==null || m.width()>16 || m.length()>16)continue;
+            int left=cp.getMinBlockX()+rng.nextInt(17-m.width());
+            int north=cp.getMinBlockZ()+rng.nextInt(17-m.length());
+            int x=left+m.width()/2,z=north+m.length()/2;
+            for(var site:sites)if(site.overlaps(x,z,m))continue search;
+            int y=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,x&15,z&15);
+            if(y<65 || y>chunk.getMaxBuildHeight()-20)continue;
+            for(var cell:m.cells()) {
+                if(cell.y()==0)continue;
+                int u=left+cell.x(),v=north+cell.z();
+                if(cell.y()==1 && !soil(chunk.getBlockState(pos.set(u,y,v))))continue search;
+                if(!chunk.getBlockState(pos.set(u,y+cell.y(),v)).isAir())continue search;
+            }
+            for(var cell:m.cells())if(cell.y()>0)
+                chunk.setBlockState(pos.set(left+cell.x(),y+cell.y(),north+cell.z()),cell.state(),false);
+            return;
         }
     }
-    private static List<Site> plan(NaturalChunkGenerator generator, WorldGenLevel level, NaturalIslands.Island island) {
-        var sites = new ArrayList<Site>();
-        var randomState = level.getLevel().getChunkSource().randomState();
-        int reach = Math.max(1,(int)(island.radius()*.57));
-        for (String name : PIECES) {
-            var rng = new SplittableRandom(island.salt() ^ name.hashCode());
-            Site best = null; int bestScore = Integer.MAX_VALUE;
-            for (int n=0;n<600;n++) {
-                int turn=rng.nextInt(4); var model=SmpModels.coastal(name,turn);
-                if(model==null) break;
-                int x=island.x()+rng.nextInt(-reach,reach+1), z=island.z()+rng.nextInt(-reach,reach+1);
-                int extent=Math.max(model.width(),model.length())/2;
-                if(island.interior(x,z)<extent+32)continue;
-                boolean collision=false;
-                for(var other:sites) if(Math.abs(x-other.x()) < (model.width()+other.model().width())/2+16
-                        && Math.abs(z-other.z()) < (model.length()+other.model().length())/2+16) {collision=true;break;}
-                if(collision)continue;
-                int lo=320,hi=-64;
-                for(int dx:new int[]{-model.width()/2,0,(model.width()-1)/2})
-                    for(int dz:new int[]{-model.length()/2,0,(model.length()-1)/2}) {
-                        int y=generator.getBaseHeight(x+dx,z+dz,Heightmap.Types.OCEAN_FLOOR_WG,level,randomState);
-                        lo=Math.min(lo,y);hi=Math.max(hi,y);
-                    }
-                if(lo<=64 || hi-lo>2)continue;
-                int score=(hi-lo)*100 + (int)(Math.hypot(x-island.x(),z-island.z())/20);
-                if(score<bestScore) {bestScore=score;best=new Site(model,x,lo-1,z);}
-            }
-            if(best==null) com.mojang.logging.LogUtils.getLogger().error("SMP grain missing terrain or model {} island {}",name,island.salt());
-            else sites.add(best);
-        }
-        return List.copyOf(sites);
+
+    private static boolean nearLot(List<SmpRoutes.Site> sites,int x,int z) {
+        for(var s:sites)if(Math.abs(x-s.x())<=s.model().width()/2+2
+                && Math.abs(z-s.z())<=s.model().length()/2+2)return true;
+        return false;
     }
 }

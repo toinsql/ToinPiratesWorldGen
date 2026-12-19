@@ -282,7 +282,9 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
             int cx=Math.floorDiv(x+375,750), cz=Math.floorDiv(z+375,750);
             long key=NaturalIslands.key(cx,cz);
             var island = new NaturalIslands.Island(x,z,cx,cz,atlas.region(x,z),true,
-                    seed ^ (x*341873128712L) ^ (z*132897987541L),radius,1,1,0,atlas.version==1 && SmpTerrain.shape(def)<=SmpTerrain.GUITAR ? 0 : SmpTerrain.shape(def),0);
+                    seed ^ (x*341873128712L) ^ (z*132897987541L),radius,1,1,0,
+                    atlas.version==2 && def.id().equals("ilha_tropical") ? SmpPorts.kind(def.id()) :
+                    atlas.version==1 && SmpTerrain.shape(def)<=SmpTerrain.GUITAR ? 0 : SmpTerrain.shape(def),0);
             if (cells.putIfAbsent(key,new Site(island,def))!=null)
                 throw new IllegalArgumentException("SMP overlap " + def.id);
             for (int ix=Math.floorDiv(x-radius-180,750);ix<=Math.floorDiv(x+radius+180,750);ix++)

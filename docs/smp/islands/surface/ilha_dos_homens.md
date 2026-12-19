@@ -20,3 +20,17 @@ Modelo de referência local `longship`. Fora do núcleo, procurar saw, fishing, 
 ## Verificação
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Medir variedade real contra uma repetível semelhante para verificar a meta 5×.
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_dos_homens.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é povoada. Mostre apenas uma comunidade de carpinteiros navais e competidores de regata, oficina de barcos com serraria aberta, moradias com coberturas inspiradas em cascos, cabana de pesca, um navio longo de madeira e pequenas embarcações disputando corrida entre boias na enseada de encostas gramadas. Arquitetura própria em todas as fachadas, volumes e entradas variados, caminhos locais acompanhando o terreno, nada de vila genérica.Abaixo, enquadramento pela oficina de reparos aberta para o mar com as boias ao fundo.
+
+### 19/12 · S11-1912-01B · implantação em revisão
+
+Registrar a volta da enseada na oficina do cais.
+
+A prova de SmpTrials já exige barco e passagem nos pares de boias. Guardar o melhor tempo da ilha por jogador e retornar com tábua de carvalho ao cortador da serraria saw do HARBOR, em (-38,2,12) relativamente à implantação atual. Primeiro registro rende um barco de carga por uma tábua. Os próximos atualizam a marca se houver melhora. A planta do porto continua provisória.
+
+compileJava em lote passou. Pendente em mundo descartável pela principal — volta de barco, retorno ao cortador, entrega única e nova marca. Sem aceite.

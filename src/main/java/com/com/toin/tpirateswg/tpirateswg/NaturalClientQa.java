@@ -1233,8 +1233,13 @@ public final class NaturalClientQa {
 
             if(district!=null && district.routes()) {
                var sites=generator.routes.plan(generator,island,level,random);
-               if(sites.size()!=district.outposts().size()+1)
-                  throw new IllegalStateException("Incomplete route "+id+" "+sites.size());
+               if(sites.size()!=district.outposts().size()+1) {
+                  String failure="Incomplete route "+id+" "+sites.size();
+                  if(!requested.contains(","))throw new IllegalStateException(failure);
+                  // Missing required photos still fail this ID in smp_qa.py.
+                  LogUtils.getLogger().error(failure);
+                  continue;
+               }
                x=sites.getFirst().x();
                z=sites.getFirst().z();
             }

@@ -24,3 +24,15 @@ X 8802 Z −4380, diâmetro nominal 1.184. 6 gaios e 8 cervos. A câmera pegou a
 ### Cliente 6q708grk · seed 2235
 
 Seis blocos de notas e a bancada visíveis em cordas, mas isolados na grama e sem luz à noite. Integrada a casa do bardo CTOV orientada para sul. A oficina agora prevê uma jukebox, seis faixas em bétula sobre abeto e luzes laterais. Repetir as cenas após o GameTest e tocar os discos no local.
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_violao.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas uma ilha arborizada cuja costa natural tem silhueta de violão deitado, dois bojos, cintura e braço estreito, lagoa circular como boca na caixa, uma única oficina de bardo de madeira com jukebox e seis faixas de bétula sobre abeto iluminadas por lanternas. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Na imagem superior, substituir convés por vista aérea alta que mostre o contorno inteiro no oceano, sem violão objeto. Na inferior mostrar seis faixas e blocos de notas na oficina diante da lagoa.
+
+## 19/12 · S11-1912-03B · Afinação espacial das seis cordas na oficina
+
+O conceito ilha_violao.png mostra uma lagoa circular e as seis notas em frente à mata. O modelo CTOV bard 7×6×7 da biblioteca local tem sino, lanterna e toca-discos em (4,1,4), sem bloco imediatamente acima. O coreto maior não substitui o balcão. Conferi as duas faces e as células da oficina. Sem nova importação.
+
+A mesa indica a primeira corda desafinada por som no local e partícula na cor da nota. Ao concluir, tocar as seis cordas juntas e escolher disco por linha ou lápis-lazúli. Retornar ao toca-discos do bardo para reproduzi-lo. O som evita ler uma corda em chunk ausente. Verificados os alvos 10,15,20,1,5,10, valores iniciais inferiores e alcance do tom em cada nota. Aplicar tools/ilha_violao.patch. compileJava e compilação conjunta passaram. Conferir resposta sonora e interação no jogo. Faltam a comparação da frente iluminada e a vista da lagoa a partir da oficina. Sem aprovação.

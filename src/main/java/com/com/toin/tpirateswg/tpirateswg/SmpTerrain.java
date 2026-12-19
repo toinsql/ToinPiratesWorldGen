@@ -54,7 +54,7 @@ final class SmpTerrain {
                     + 1.6*NaturalIslands.noise(salt+37,x/5,z/5);
             case FIELDS -> radius - Math.hypot(x*.96,z*1.08) + 14*n
                     + 4*NaturalIslands.noise(salt+7,x/16,z/16);
-            case RESORT -> Math.min(radius-distance+13*n,
+            case RESORT, -311 -> Math.min(radius-distance+13*n,
                     Math.hypot(x*.92,z-radius*.91)-radius*.38+5*n);
             case BIRDS -> radius*(.90+.12*Math.sin(5*Math.atan2(x,z)))-distance+17*n;
             case BAMBOO -> radius-Math.hypot(x*1.15,z*.95)+14*n;

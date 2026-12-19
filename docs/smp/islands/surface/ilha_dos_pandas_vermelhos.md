@@ -22,3 +22,17 @@ As listas indicam permissão. Confirmar os blocos, a fauna e os acessos em mundo
 Localizar o abrigo e os acampamentos na floresta sem derrubar as árvores. Peças dos [acervos CTOV e Trek](../ESTRUTURAS.md), conforme o terreno. Verificar variação, acesso e iluminação.
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md) · Ainda sem aprovação. Conferir em 0, 2235 e −117 os encontros efetivos na superfície e em grutas, os pontos externos e a atividade. A lista de espécies permite o nascimento e não garante presença. Falta comparar descobertas com uma repetível do mesmo porte e demonstrar a meta de 5×.
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_dos_pandas_vermelhos.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas serra íngreme de bordos outonais laranja e vermelhos com afloramentos de granito, uma única cabana de montanha em clareira na encosta, pandas vermelhos pequenos de cauda listrada sobre troncos. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Abaixo mostrar caminho de acesso em pedra natural, panda vermelho em um galho baixo, telhado da cabana visto entre bordos. Sem pandas preto e branco.
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+O lodge privado CTOV de 11 × 13 × 11 tem porta de bétula, duas fogueiras e duas camas altas. Sob a rotação de duas voltas de 90°, a célula de cama (3,5,6) fica em (+2,5,−1) relativo ao abrigo. Observar agachado um panda-vermelho na mata a partir de Y76. Marcas âmbar indicam a direção do abrigo sem remover a copa. A cama existente no andar de cima confirma a chegada. Seis bagas para comer na descida ou plantar para a volta. Mantidas as peças e pendente a revisão do encaixe da cabana.
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+Conceito da principal consultado. A geração natural volta ao centro e os acampamentos repetidos saem. Procurar uma clareira na serra com até um bloco de diferença nas sondagens. Selecionar uma cabana CTOV e tentar rotações dentro do chunk após a mata. A pista do animal segue a posição do plano, a entrega procura cama cinza no andar efetivo em vez de uma cota fixa. A rejeição do único encaixe é registrada e reprova a seed.

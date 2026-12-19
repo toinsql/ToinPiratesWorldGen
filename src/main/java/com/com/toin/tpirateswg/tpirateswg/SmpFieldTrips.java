@@ -68,11 +68,8 @@ final class SmpFieldTrips {
                         ?ItemStack.EMPTY:new ItemStack(Items.GLOW_BERRIES,5);
             }
             case "marsh" -> {
-                var hook=player.fishing;
-                if(hook==null || !hook.isInWater() || hook.distanceToSqr(player)>256)
-                    yield ItemStack.EMPTY;
-                yield level.getEntitiesOfClass(Frog.class,hook.getBoundingBox().inflate(6),player::hasLineOfSight).isEmpty()
-                        ?ItemStack.EMPTY:new ItemStack(Items.LILY_PAD,4);
+                SmpMarshFishing.hint(player,site);
+                yield ItemStack.EMPTY;
             }
             case "baobab" -> {
                 if(!hand.is(Items.BRUSH) || level.getEntitiesOfClass(Armadillo.class,nearby,player::hasLineOfSight).isEmpty())

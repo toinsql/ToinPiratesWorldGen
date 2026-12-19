@@ -84,8 +84,11 @@ final class SmpModels {
         static final Map<String, Model[]> MODELS = load("salmoura");
     }
 
+    private static final class Fish {
+        static final Map<String, Model[]> MODELS = load("ilha_dos_peixes");
+    }
     static Model coastal(String name, int turns) {
-        var rotations = Salmoura.MODELS.get(name);
+        var rotations = (name!=null && name.startsWith("ilha_dos_peixes_") ? Fish.MODELS : Salmoura.MODELS).get(name);
         return rotations == null ? null : rotations[Math.floorMod(turns, 4)];
     }
 

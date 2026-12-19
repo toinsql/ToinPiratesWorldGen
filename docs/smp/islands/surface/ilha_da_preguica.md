@@ -24,3 +24,16 @@ Ao pisar na grama surge uma pista. O visitante pode ficar no bloco ou mergulhar 
 ### 19/12 · [Atividade e3u0g_vn · 2235](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-e3u0g_vn/evidence/ilha_da_preguica-activity.txt)
 
 Cinco blocos de água sob a grama e acesso lateral. A captura submersa não dá uma pista clara do ponto de mergulho. Apenas pré-requisitos verificados, sem aprovação. [Comparação das sete capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-e3u0g_vn/evidence/atividades-review.jpg).
+
+
+
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+Caderno 1726 e §9.1. Manter a silhueta de um bloco. A visita usa um lado com água escolhido pela seed e desenha apenas para o jogador uma trilha até Y60. O mergulho continua opcional e a concha única. Depois da descoberta, voltar com as duas mãos vazias revela o gesto da carta oculta já implementado em SmpCartography. Nenhuma peça, fauna ou terra adicional. Conferir visibilidade de fora e debaixo da água, inclusive em bordas de chunk.
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_da_preguica.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é selvagem. Mostre apenas um único bloco cúbico de terra com grama verde lisa no topo, exatamente 1×1×1 metro, isolado em oceano azul sem nenhuma outra terra até o horizonte, um respingo minúsculo de um lado e bolhas submersas. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Sem construção humana, casas, cais ou ruínas. Composição minimalista. Acima visão do bloco único flutuando em pleno mar aberto, sem pedras, sem vegetação extra, sem ilhas ao fundo. Abaixo câmera mergulhada olhando de baixo para o mesmo bloco, com uma linha de bolhas a descer três metros, sem fundo visível, sem outros blocos.

@@ -50,6 +50,8 @@ def sample(run,island,model_key,block_entities=None,block_light=None):
         raise ValueError(f"Run {run} has no logged coordinates for {island}")
     x,z=map(int,position.groups())
     lib=nb.load(game/"config/tpirateswg/smp-structures/salmoura.nbt")
+    if island=="ilha_dos_peixes" and model_key.startswith("ilha_dos_peixes_"):
+        lib=nb.load(game/"config/tpirateswg/smp-structures/ilha_dos_peixes.nbt")
     model=lib[model_key]
 
     @lru_cache(6)

@@ -22,3 +22,25 @@ As listas indicam permissão. Confirmar os blocos, a fauna e os acessos em mundo
 Buscar galinheiros e piqueniques nas pastagens. Conferir acesso aos ninhos e possibilidade de criação. Peças dos [acervos CTOV e Trek](../ESTRUTURAS.md), conforme o terreno. Verificar variação, acesso e iluminação.
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md) · Ainda sem aprovação. Conferir em 0, 2235 e −117 os encontros efetivos na superfície e em grutas, os pontos externos e a atividade. A lista de espécies permite o nascimento e não garante presença. Falta comparar descobertas com uma repetível do mesmo porte e demonstrar a meta de 5×.
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_do_ovo.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas pastagem verde de costa com silhueta oval de ovo, duas construções distintas de galinheiro rural em madeira e palha entre prados amplos, galinhas brancas, ninhos escondidos com ovos e bosques esparsos. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Acima câmera bem elevada para mostrar todo o litoral oval. Abaixo descoberta de um ninho em capim alto com os galinheiros ao longe. Sem ovo gigante construído.
+
+### 19/12 · S11-1912-01B · implantação em revisão
+
+Trocar ovos entre galinheiros da pastagem oval.
+
+O conceito mostra os dois galinheiros separados. Na peça CTOV coop 8 × 9 × 10, o feno em (5,3,2) fica sobre tijolos de pedra entre duas cercas de carvalho. Usar sementes de trigo junto a uma galinha adulta ali. Levar um ovo até o feno de outro galinheiro a pelo menos 32 blocos rende um bolo uma vez. Falta restringir a implantação às duas ocorrências previstas e confirmar os ninhos na relva.
+
+compileJava em lote passou. Pendente em mundo descartável pela principal — dois galinheiros, acesso ao feno, galinhas e consumo unitário. Sem aceite.
+
+### 19/12 · S11-1912-01B · implantação em revisão
+
+Limitar a pastagem a dois galinheiros distintos e um piquenique.
+
+O conceito mostra cercados afastados com telhas escuras baixas. Os modelos de galinha nos mods são conectores, sem construção. Comparação local em dois ângulos dos galinheiros CTOV plains, savanna, mountain_alpine, taiga, swamp e mountain. Descartados acácia clara, telha escura com base vermelha, área alagada e base mineral escura. Manter plains com feno sobre pedra e escolher mountain_alpine com feno sobre tábuas de abeto, cerca escura e 10 × 8 × 10. Origem privada config/tpirateswg/smp-structures/ilhas/ct-overhaul-village.zip, data/ctov/structure/village/mountain_alpine/jobsite/chicken_coop.nbt. Sem redistribuição ou ativação. Aproveita somente 244 células visuais, usa feno como no importador original e os dois estados finais dos conectores.
+
+No mapa 2 a direção dos pastos depende da seed. Procurar duas clareiras opostas e piquenique mais interno, sondar nove alturas e tentar encaixes e rotações no chunk após decoração. Removida a seleção repetitiva por grade neste perfil. A pista de entrega agora indica o deslocamento do segundo galinheiro. Compilação conjunta e aplicação cumulativa com Correios passaram. A principal precisa disponibilizar o ZIP local na configuração descartável e verificar as duas implantações, presença das aves, feno alcançável, piquenique e vegetação. Ninhos naturais pendentes.

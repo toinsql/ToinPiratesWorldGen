@@ -40,3 +40,17 @@ A gôndola inferior vermelha e o ouro estão no salvo novo. Não transportar a c
 ## 19/12 · Conjunto abandonado da foto 1724
 
 A roda e os trilhos precisam ser vistos juntos sobre a mata morta. O registro e3u0g_vn mostra uma clareira plana com trilhos rentes ao chão. A roda e a volta retangular continuam provisórias. A busca nominal por roda e montanha-russa não encontrou peças nos mods, nos oito acervos ou nos 323 itens da pasta do autor. Na pesquisa web do Phantom Node não apareceu correspondência. No Minecraft Schematics, [roda de dus2ia](https://www.minecraft-schematics.com/schematic/23990/) e [montanha-russa de madeira de Raycka13](https://www.minecraft-schematics.com/schematic/13383/) de 74 × 92 × 34. A página de download da montanha-russa pediu login. Sem arquivos importados, licença confirmada ou inspeção 3D dos dois modelos. Shulkr e Bloxelizer não mostraram conjunto equivalente na busca inicial. Não considerar esgotada a pesquisa.
+
+## 19/12 · S11-1912-03B · Acesso à cabine vermelha e volta de carrinho por seed
+
+Aplicar tools/ilha_do_parque.patch em salmoura.json e SmpPorts. Conferi a foto 1724, o conceito e os dois ângulos de tent, picnic e garden_ruin da biblioteca local. Mantidos a tenda com camas e baús e o piquenique com barril. A ruína pequena não substitui atração. A busca de roda e montanha-russa registrada acima continua aberta. Nenhuma peça externa importada.
+
+Conjunto deslocado pela seed em até 31% do raio por eixo, inclusive os trilhos antes desenhados pelo centro absoluto. No circuito existente, 128 células com dois vizinhos cada, diferença de altura até um, inclinações em todos os degraus e quatro marcos nas cotas 0,0,7,0. Impulsão a cada seis blocos nos lados e nas rampas. Escolher trocar redstone pelo carrinho ou abastecer-se na tenda, fazer a volta e procurar o brilho sob a cabine de baixo. Três degraus levam ao assento, com duas células livres e acesso lateral ao esconderijo. A pista distingue saque disponível e retirado.
+
+compileJava e compilação do patch passaram. Verificar partida a oeste desde o sul, curvas, iluminação, subida a pé e retirada por baixo. A silhueta e a clareira ainda divergem da referência. Sem aceite.
+
+## 19/12 · S11-1912-03B · Uma ruína externa sem repetir tenda e piquenique
+
+A inspeção cruzada encontrou tent e picnic tanto no conjunto da roda quanto na lista externa. O complemento tools/ilha_do_parque_jardim.patch deixa só garden_ruin em uma clareira calculada por seed. A tenda e o piquenique continuam ao lado dos trilhos. JSON e compilação conjunta conferidos. Verificar ocorrência única no salvo novo.
+
+Na nova busca, o [Phantom Node](https://market.phantom-node.com/post/my-little-pony-2nyvuxqd) retornou uma montagem temática incompatível. Minecraft Schematics exigiu login nos downloads das rodas de [dus2ia](https://www.minecraft-schematics.com/schematic/23990/) e [SuperNovaXIII](https://www.minecraft-schematics.com/schematic/11179/) e da [montanha-russa de madeira](https://www.minecraft-schematics.com/schematic/13383/). [Shulkr](https://www.shulkr.com/en) e [Bloxelizer](https://bloxelizer.com/schematics) não revelaram modelo gratuito acessível compatível com a mata morta e a cabine de saque. Sem licença verificada, descarga ou avaliação 3D desses arquivos. Solicitação à principal de referências específicas para a roda oxidada com gôndolas e para a volta de madeira.

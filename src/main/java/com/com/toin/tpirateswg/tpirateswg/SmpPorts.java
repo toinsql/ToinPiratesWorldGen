@@ -29,7 +29,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
     private static final Set<String> LEGACY_TOWNS=Set.of(
             "ilha_dos_homens","ilha_pirata","ilha_do_cassino",
             "ilha_da_favela","ilha_da_grecia","ilha_do_japao","ilha_dos_espadachins",
-            "ilha_dos_peixes","ilha_do_guarda_chuva");
+            "ilha_do_guarda_chuva");
 
     // Independent of model names, ordering, translation, reflection and rotation.
     static Set<List<String>> layouts(List<Plot> plots) {
@@ -64,7 +64,12 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                         || !p.outposts.contains(p.habitat.coastal) || p.outposts.size()!=2
                         || !ResourceLocation.parse(p.habitat.loot).getNamespace().equals("tpirateswg")))
                     throw new IllegalArgumentException("Invalid habitat "+p.id);
-                if(p.routes()) {
+                if(p.stilts()) {
+                    if(!p.id.equals("ilha_dos_peixes") || p.coastSetback<36 || p.outposts.size()!=1
+                            || p.streets==null || !p.landmark.equals(p.streets.counterSite)
+                            || p.landmark.equals(p.outposts.getFirst()) || p.marketBlock==null)
+                        throw new IllegalArgumentException("Invalid channel "+p.id);
+                } else if(p.routes()) {
                     var streets=p.streets;
                     if(streets==null || streets.road==null || streets.lamp==null
                             || streets.innerRadius<8 || streets.outerRadius<streets.innerRadius
@@ -94,7 +99,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                         || p.fleet.stream().anyMatch(v->v.model()==null || v.draft()<1 || v.minDepth()<=v.draft()
                                 || v.distance()<1 || v.distance()+p.coastSetback>130)))
                     throw new IllegalArgumentException("Invalid fleet for "+p.id);
-                if(p.uniqueClearings && (p.repeat() || new HashSet<>(p.outposts).size()!=p.outposts.size())
+                if(p.uniqueClearings && (p.repeat() && !p.searchClearing || new HashSet<>(p.outposts).size()!=p.outposts.size())
                         || p.kind>-30 || INDEX.put(p.kind,p)!=null || IDS.put(p.id,p.kind)!=null
                         || (p.amphitheatre() ? !p.outposts.isEmpty() || SmpEncounters.required(p.id)!=0 : p.outposts.isEmpty() == (SmpEncounters.required(p.id)==0)) || p.trade.size()!=(p.repeat()?0:8))
                     throw new IllegalArgumentException(p.id);
@@ -110,13 +115,17 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
     boolean amphitheatre(){return layout.equals("amphitheatre");}
     boolean repeat(){return layout.equals("repeat");}
     boolean port(){return layout.equals("port");}
-    boolean routes(){return layout.equals("routes");}
+    boolean stilts(){return layout.equals("stilts");}
+    boolean routes(){return layout.equals("routes") || stilts();}
     boolean town(){return layout.equals("town") || port();}
     int floor(){return amphitheatre()||port()||layout.equals("water")?65:theme.equals("mangrove")?61:80;}
     // Project a district into the inner part of this specific island. No shared
     // mutable coordinates: terrain, gameplay and cameras must agree on the offset.
     int centerX(NaturalIslands.Island i) {return coastSetback>0?coastalSite(i).x:i.x()+offset(i,i.salt());}
-    int centerZ(NaturalIslands.Island i) {return coastSetback>0?coastalSite(i).z:i.z()+offset(i,i.salt()>>>32);}
+    int centerZ(NaturalIslands.Island i) {
+        if(theme.equals("umbrella") && routes())return SmpUmbrella.shore(i,centerX(i));
+        return coastSetback>0?coastalSite(i).z:i.z()+offset(i,i.salt()>>>32);
+    }
 
     private record Terrace(NaturalIslands.Island site,int x,int z) {}
     // Density sampling revisits a site many times. Cache only the last immutable result per worker.
@@ -561,8 +570,25 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                 model("fishing",-16,0,22,0);
                 model("kitchen",14,0,22,0);
             } else {
-                model("longship",0,-5,65,0);
+                boolean corsair=p.theme.equals("pirate");
+                // The gangplank ends at z=58. Three hull columns have a clear gunwale at z=-3.
+                int berth=corsair?Math.floorMod(site.salt(),2):0;
+                model("longship",berth,-5,corsair?62:65,0);
                 if(p.theme.equals("pirate")) {
+                    // A single original hold chest, beside the lectern, with no imported inventory.
+                    var hold=new BlockPos(p.centerX(site)+berth+5,y-2,p.centerZ(site)+60);
+                    if(chunk instanceof net.minecraft.world.level.chunk.ProtoChunk
+                            && chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(hold))
+                            && chunk.getBlockState(hold).is(CHEST)) {
+                        var tag=new net.minecraft.nbt.CompoundTag();
+                        tag.putString("id","minecraft:chest");
+                        tag.putInt("x",hold.getX());
+                        tag.putInt("y",hold.getY());
+                        tag.putInt("z",hold.getZ());
+                        tag.putString("LootTable","minecraft:chests/shipwreck_supply");
+                        tag.putLong("LootTableSeed",site.salt()^hold.asLong());
+                        chunk.setBlockEntityNbt(tag);
+                    }
                     // Signal the black market at the left pier with a dark canopy and pennant.
                     for(int x=-21;x<=-13;x++)for(int z=35;z<=48;z++) {
                         set(x,0,z,DARK_OAK_PLANKS);
@@ -643,7 +669,8 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                         int distance=Math.abs(x);
                         int lift=z==-16?Math.max(0,Math.min(7,11-distance)):0;
                         boolean slope=z==-16 && distance>=5 && distance<=11;
-                        boolean boost=x==0 || z==0 || slope || z==-16 && distance==12;
+                        // Keep momentum to the next corner even when starting at the picnic stop.
+                        boolean boost=(Math.abs(x)==16 ? Math.abs(z)%6==0 : distance%6==0) || slope;
                         for(int h=0;h<lift;h++)set(x,h,z,x%3==0?DARK_OAK_LOG:OAK_FENCE);
                         set(x,lift,z,boost?REDSTONE_BLOCK:SPRUCE_PLANKS);
                         var shape=Math.abs(x)==16?net.minecraft.world.level.block.state.properties.RailShape.NORTH_SOUTH:
@@ -653,7 +680,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                                     :(z>0?net.minecraft.world.level.block.state.properties.RailShape.NORTH_EAST:net.minecraft.world.level.block.state.properties.RailShape.SOUTH_EAST);
                         if(slope)shape=x<0?net.minecraft.world.level.block.state.properties.RailShape.ASCENDING_EAST:
                                 net.minecraft.world.level.block.state.properties.RailShape.ASCENDING_WEST;
-                        chunk.setBlockState(pos.set(site.x()+x,y+lift+1,site.z()+z),boost?
+                        chunk.setBlockState(pos.set(p.centerX(site)+x,y+lift+1,p.centerZ(site)+z),boost?
                                 POWERED_RAIL.defaultBlockState().setValue(net.minecraft.world.level.block.PoweredRailBlock.SHAPE,shape)
                                     .setValue(net.minecraft.world.level.block.PoweredRailBlock.POWERED,true):RAIL.defaultBlockState().setValue(
                                 net.minecraft.world.level.block.RailBlock.SHAPE,shape),false);
@@ -679,8 +706,22 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                     for(int u=-1;u<=1;u++)set(x+u,h,-3,n%2==0?RED_CONCRETE:BLUE_CONCRETE);
                     set(x,h+1,-3,SPRUCE_STAIRS);
                     for(int side:new int[]{-1,1})set(x+side,h+1,-3,DARK_OAK_FENCE);
-                    set(x,h+2,-3,SHROOMLIGHT);
-                    if(n==6)set(x,-1,-3,GOLD_BLOCK);
+                    if(n!=6)set(x,h+2,-3,SHROOMLIGHT);
+                    else {
+                        // Leave two clear blocks above the seat and a crawl-free dig from the side.
+                        set(x,h+4,-3,SHROOMLIGHT);
+                        for(int side:new int[]{-1,1}) {
+                            set(x+side,h+2,-3,DARK_OAK_FENCE);
+                            set(x+side,h+3,-3,DARK_OAK_FENCE);
+                            set(x+side,h+4,-3,SPRUCE_SLAB);
+                        }
+                        for(int step=1;step<=h;step++) {
+                            int approach=1-step;
+                            for(int post=1;post<step;post++)set(x,post,approach,STRIPPED_SPRUCE_LOG);
+                            set(x,step,approach,SPRUCE_STAIRS);
+                        }
+                        set(x,-1,-3,GOLD_BLOCK);
+                    }
                 }
                 for(int h=1;h<=3;h++)for(int z:new int[]{-5,-3})for(int side:new int[]{-4,4})set(side,h,z,DARK_OAK_LOG);
                 model("tent",-10,0,8,0);

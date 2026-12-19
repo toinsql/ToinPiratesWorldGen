@@ -47,6 +47,12 @@ final class SmpSalmoura {
             new Lot("sea_hut",-24,9,0,0),new Lot("sea_loft",-10,12,0,0),
             new Lot("sea_inn",13,12,0,0),new Lot("villa",29,10,0,0),
             new Lot("fishing",41,14,0,0)};
+    // Leave a sightline down the central mole to the bell. Service doors face the quay.
+    private static final Lot[] CORSAIRS={
+            new Lot("sea_books",-30,-14,2,1),new Lot("sea_loft",-15,-9,2,0),
+            new Lot("kitchen",5,-12,2,0),new Lot("sea_inn",20,-8,2,0),
+            new Lot("sea_pair",34,-14,2,0),new Lot("villa",-26,12,0,0),
+            new Lot("sea_hut",-10,9,0,0),new Lot("bungalow",17,14,0,0)};
     private static final Lot[] BLOSSOM={
             new Lot("plains_center",0,0,0,0),new Lot("sakura",-40,-12,2,0),
             new Lot("sakura",-25,-13,2,0),new Lot("books",-12,-12,0,0),
@@ -58,7 +64,7 @@ final class SmpSalmoura {
     private static Lot[] lots(int kind) {
         var region=SmpPorts.get(kind);
         if(region!=null) {
-            if(region.port())return HARBOR;
+            if(region.port())return region.theme().equals("pirate")?CORSAIRS:HARBOR;
             if(region.theme().equals("sakura") || region.theme().equals("dojo"))return BLOSSOM;
             return region.town() && region.quarter()==null?SQUARE:EMPTY;
         }
@@ -86,7 +92,7 @@ final class SmpSalmoura {
             case FIELDS -> Math.max(Math.abs(x)-52,Math.abs(z-11)-50);
             case RESORT -> Math.max(Math.abs(x)-48,Math.abs(z-29)-20);
             case MUSIC -> Math.max(Math.abs(x)-49,Math.abs(z)-24);
-            case MAPLES -> Math.max(Math.abs(x)-8,Math.abs(z+16)-9);
+            case MAPLES -> Integer.MAX_VALUE;
             case BIRDS -> Math.max(Math.abs(x)-11,Math.abs(z+18)-10);
             default -> Integer.MAX_VALUE;
         };
@@ -104,7 +110,7 @@ final class SmpSalmoura {
     }
 
     static boolean natural(int kind) {
-        return SmpPorts.get(kind)!=null || kind==EGG || kind==BAMBOO || kind==ROSES || kind==MEADOW || kind==GUITAR || margin(kind,0,0)!=Integer.MAX_VALUE;
+        return SmpPorts.get(kind)!=null || kind==EGG || kind==BAMBOO || kind==MAPLES || kind==ROSES || kind==MEADOW || kind==GUITAR || margin(kind,0,0)!=Integer.MAX_VALUE;
     }
 
     static int chunkReach(NaturalIslands.Island island) {
@@ -342,6 +348,10 @@ final class SmpSalmoura {
         var cp=c.getPos();
         int k=i.biomeIndex(), x=cp.getMiddleBlockX(), z=cp.getMiddleBlockZ();
         double inland=i.interior(x,z);
+        if(k==BAMBOO) {
+            if(!landmarkOnly)SmpBambooNursery.grow(c,i);
+            return false;
+        }
         if(inland<18) return false;
         var district=SmpPorts.get(k);
         int stride=district!=null && district.habitat()!=null?district.habitat().stride():k==EGG ? 4 : 6;
@@ -355,7 +365,7 @@ final class SmpSalmoura {
             case MUSIC -> variant==0 ? "bandstand" : variant==1 ? "bard" : "apiary";
             case BIRDS -> variant==0 ? "wood_camp" : "sea_orchard";
             case BAMBOO -> variant==0 ? "garden_ruin" : "wood_camp";
-            case MAPLES -> variant==0 ? "lodge" : "wood_camp";
+            case MAPLES -> null;
             case EGG -> variant==0 ? "picnic" : "coop";
             case ARCHERY -> variant==0 ? "archery" : variant==1 ? "wood_camp" : "coop";
             case GUITAR -> variant==0 ? "bard" : "wood_camp";
@@ -386,7 +396,7 @@ final class SmpSalmoura {
         if(!cp.equals(site.chunk()))return false;
         for(int turn=0;turn<4;turn++) {
             int rotation=(turn+site.turn())%4;
-            var m=SmpModels.coastal(site.model(),rotation);
+            var m=SmpEggPasture.model(site.model(),rotation);
             if(m==null)continue;
             for(int r=0;r<=6;r++)for(int dx=-r;dx<=r;dx++)for(int dz=-r;dz<=r;dz++) {
                 if(Math.max(Math.abs(dx),Math.abs(dz))!=r)continue;
@@ -396,7 +406,7 @@ final class SmpSalmoura {
                         || left+m.width()>cp.getMaxBlockX() || north+m.length()>cp.getMaxBlockZ())continue;
                 if(tryOutpost(c,i,i.biomeIndex(),x,z,site.model(),0,m)) {
                     if(SURVEY)com.mojang.logging.LogUtils.getLogger().warn(
-                            "SMP clearing {} {} turn={} x={} z={}",SmpPorts.get(i.biomeIndex()).id(),site.model(),rotation,x,z);
+                            "SMP clearing {} {} turn={} x={} z={}",i.biomeIndex()==EGG?"ilha_do_ovo":SmpPorts.get(i.biomeIndex()).id(),site.model(),rotation,x,z);
                     return true;
                 }
             }
@@ -432,6 +442,29 @@ final class SmpSalmoura {
             hi=Math.max(hi,h);
             if(hi-lo>1) return false;
         }
+        // The taiga lodge's door faces inward. Follow its rotated normal out to
+        // the first two cells beyond the eaves. A blocked exit rejects this fit.
+        if(name.equals("fox_lodge") && k==SmpPorts.kind("bioma_woodland")) {
+            for(var cell:m.cells()) {
+                if(cell.y()!=1 || !(cell.state().getBlock() instanceof net.minecraft.world.level.block.DoorBlock))continue;
+                var out=cell.state().getValue(net.minecraft.world.level.block.DoorBlock.FACING).getOpposite();
+                var door=new BlockPos(left+cell.x(),hi,north+cell.z());
+                int previous=hi;
+                for(int step=1;step<=4;step++) {
+                    var foot=door.relative(out,step);
+                    if(!c.getPos().equals(new net.minecraft.world.level.ChunkPos(foot)))return false;
+                    int ground=c.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR,
+                            foot.getX()&15,foot.getZ()&15);
+                    if(Math.abs(ground-previous)>1 || !c.getBlockState(foot.atY(ground)).is(net.minecraft.tags.BlockTags.DIRT))return false;
+                    int walk=step<=2?hi:ground;
+                    for(int dy=1;dy<=2;dy++) {
+                        var head=c.getBlockState(foot.atY(walk+dy));
+                        if(!head.getFluidState().isEmpty() || !head.isAir() && !head.canBeReplaced())return false;
+                    }
+                    previous=walk;
+                }
+            }
+        }
         // A foundation can rest on a one-block step. Never level the site.
         int floor=hi;
         // Match the turf in the imported CTOV profiles, including the pond bed.
@@ -439,10 +472,59 @@ final class SmpSalmoura {
             case "tide_fisher", "sea_orchard" -> 1;
             default -> 0;
         };
+        boolean savanna=k==SmpPorts.kind("bioma_baobab_savanna")
+                && (name.equals("savanna_shelter") || name.equals("savanna_fold"));
+        if(savanna) {
+            for(var cell:m.cells()) {
+                int u=left+cell.x(),v=north+cell.z();
+                if(cell.y()==1 && !cell.state().isAir() && !c.getBlockState(p.set(u,floor,v)).isSolid())return false;
+                if(cell.y()!=0)continue;
+                var state=cell.state();
+                if(state.is(WATER)) {
+                    // The stock pond must not leak through a one-block drop at the rim.
+                    if(!c.getBlockState(p.set(u,floor-1,v)).isSolid())return false;
+                    for(var direction:net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                        int nx=u+direction.getStepX(),nz=v+direction.getStepZ();
+                        if(!c.getPos().equals(new net.minecraft.world.level.ChunkPos(nx,nz))
+                                || !c.getBlockState(p.set(nx,floor,nz)).isSolid())return false;
+                    }
+                }
+                if(state.is(STONE_BRICKS) && !c.getBlockState(p.set(u,floor-1,v)).isSolid())return false;
+            }
+        }
         var placed=new SmpModels.Placement(m,x,floor-buried,z);
         for(var cell:m.cells()) {
             if(cell.state().isAir())continue;
+            // The CTOV grass border is source terrain, not part of the acacia shelter.
+            if(savanna && cell.y()==0 && (cell.state().is(GRASS_BLOCK) || cell.state().is(DIRT)))continue;
             c.setBlockState(p.set(placed.x+cell.x(),placed.y+cell.y(),placed.z+cell.z()),cell.state(),false);
+        }
+        if(k==ROSES && c instanceof net.minecraft.world.level.chunk.ProtoChunk
+                && (name.equals("bandstand") || name.equals("picnic"))) {
+            boolean concert=name.equals("bandstand");
+            // Keep the two seats and the original jukebox free. Light the post under
+            // the corner flowerpot, and the place where guests open the basket.
+            for(var cell:m.cells()) {
+                if(!cell.state().is(concert?POTTED_PINK_TULIP:BARREL))continue;
+                var foot=new BlockPos(placed.x+cell.x(),placed.y+cell.y()-1,placed.z+cell.z());
+                var old=c.getBlockState(foot);
+                if(old.is(OAK_LOG) || old.is(GRASS_BLOCK) || old.is(OAK_PLANKS))
+                    c.setBlockState(foot,SHROOMLIGHT.defaultBlockState(),false);
+            }
+            for(var cell:m.cells()) {
+                if(!cell.state().is(concert?CHEST:BARREL))continue;
+                var at=new BlockPos(placed.x+cell.x(),placed.y+cell.y(),placed.z+cell.z());
+                if(!c.getBlockState(at.above()).isAir())continue;
+                var tag=new net.minecraft.nbt.CompoundTag();
+                tag.putString("id",concert?"minecraft:chest":"minecraft:barrel");
+                tag.putInt("x",at.getX());
+                tag.putInt("y",at.getY());
+                tag.putInt("z",at.getZ());
+                tag.putString("LootTable","tpirateswg:chests/ilha_do_amor_"+(concert?"coreto":"cesta"));
+                tag.putLong("LootTableSeed",i.salt()^at.asLong());
+                c.setBlockEntityNbt(tag);
+                break;
+            }
         }
         var region=SmpPorts.get(k);
         if(region!=null && region.habitat()!=null && c instanceof net.minecraft.world.level.chunk.ProtoChunk) {
@@ -465,8 +547,20 @@ final class SmpSalmoura {
         if(SURVEY) com.mojang.logging.LogUtils.getLogger().warn(
                 "SMP outpost center={},{} piece={} pos={},{},{} rise={}",i.x(),i.z(),name,x,placed.y,z,hi-lo);
         // Rare, recoverable flower treasure hidden beneath the smallest ruin.
-        if(k==MEADOW && name.equals("garden_ruin") && variant==2)
-            c.setBlockState(p.set(x,floor-1,z),OCHRE_FROGLIGHT.defaultBlockState(),false);
+        if(k==MEADOW && name.equals("garden_ruin") && variant==2) {
+            // The intact cobble nearest the centre is sometimes under a slab after rotation.
+            // A lit amber pane takes only the existing, exposed paving cell.
+            for(var stone:m.cells()) {
+                if(stone.y()!=0 || !stone.state().is(COBBLESTONE))continue;
+                int u=placed.x+stone.x(),v=placed.z+stone.z();
+                if(!c.getBlockState(p.set(u,floor+1,v)).isAir())continue;
+                var bed=c.getBlockState(p.set(u,floor-1,v));
+                if(!bed.is(net.minecraft.tags.BlockTags.DIRT) && !bed.is(STONE))continue;
+                c.setBlockState(p,OCHRE_FROGLIGHT.defaultBlockState(),false);
+                c.setBlockState(p.set(u,floor,v),YELLOW_STAINED_GLASS.defaultBlockState(),false);
+                break;
+            }
+        }
         return true;
     }
 
@@ -514,7 +608,7 @@ final class SmpSalmoura {
             }
         }
         var region=SmpPorts.get(k);
-        if(region!=null && region.quarter()!=null) {
+        if(region!=null && (region.quarter()!=null || region.theme().equals("casino"))) {
             region.draw(chunk,island);
             return;
         }

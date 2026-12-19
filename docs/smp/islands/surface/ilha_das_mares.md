@@ -130,3 +130,29 @@ A gruta passou na conferência do salvo. O arco parecia uma caverna fechada pela
 ## 19/12 · [Comparação visual c34zz_iv](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-c34zz_iv.html#ilha_das_mares)
 
 Seed 2235. O arco emoldura a água e a cascata esconde uma galeria lateral. A caveira ainda domina a fachada. Faltam a água turquesa, as encostas iluminadas e o conjunto de telhados e trapiches da referência. O ponto de vista do navio e o sentido da luz diferem do original. A galeria atrás da cascata liga o arco e a segunda boca por 78 passos de grade com água em Y62 e três blocos livres de largura e altura. Evidência em galeria-cascata.txt. A vegetação e a iluminação estão abaixo das referências de acabamento, sobretudo entre os dois acessos. Aprovação pendente.
+
+### 19/12 · Conferência da principal · seed 2235
+
+c34zz_iv mostra casas esparsas na água escura e encosta vazia sob a caveira. Aproximar telhados, trapiches, cor da água e luz de porto.png, preservando a passagem verificada. Conferir conjunto do mar, apoios e noite quando mudar. Só rever galeria se afetada. [Comparativo parcial](file:///F:/Minecraft/PiratesWorldGen/smp-qa/base1912-s4g5qhs_/comparacao.jpg). Sem novo cliente ou aceite.
+
+
+
+## 19/12 · S11-1912-03B · Conectar os sete trapiches e reduzir a máscara de calcário
+
+Comparação com porto.png, caveira.png e base1912-s4g5qhs_/comparacao.jpg. Inspeção nos dois ângulos de smp_structure_views.render dos modelos privados de salmoura.nbt, incluindo tide_grotto (ATi), cais, mapa, pesca, bazar e garagem. Descartei tide_jetty por descontinuidades no piso. Sem nova importação nem permissão de redistribuição inferida.
+
+O porto deriva com a seed. Desloquei pesca um bloco a leste, mapas dois ao norte, bazar dois a oeste e dois ao norte, garagem dois a oeste e quatro ao norte. A busca ortogonal em Y64 sobre fogueiras, lajes de pinheiro e carvalho e alçapões de pinheiro com Y65 e Y66 livres ligou 1.031 posições dos sete módulos. Nenhum bloco de modelo aquático coincide com outro ou com os lotes terrestres e o caminho. A travessia no jogo ainda precisa confirmar as formas dos blocos, sobretudo na junção estreita da passarela. As barras de borda recebem estacas somente pela água até apoio firme. A face passa de 44 a 36 blocos de largura máxima. Luminárias procuram encosta acima dos serviços. Fundo claro com prismarina e luz local sem trocar o bioma nem alterar a galeria oeste.
+
+compileJava passou. Preservar a evidência c34zz_iv da galeria. Conferir aproximação, noite, estacas e acesso aos mapas e ao bazar. A cor turquesa e a densidade dos telhados na encosta seguem pendentes, sem aprovação.
+
+## 19/12 · S11-1912-03B · Água de Salmoura fora da origem e segunda linha de telhados
+
+f22_ynrn mostrou o recife cinzento. O teste inStartingSea limitava a seleção de mar_salmoura a ±800 em X e Z, muito antes da ilha de seed 2235. Aplicar tools/ilha_das_mares.patch em NaturalBiomeSource para o recife v2, Y48–68 e faixa sul 28–150. Mantida a condição antiga para praias iniciais. Sem outra paleta global. O braço oeste da cascata não foi escavado.
+
+Nos dois ângulos privados CTOV, escolhi kitchen pela cozinha com duas luzes, sea_books pela torre com porta sobre escada e sea_pair pelos dois leitos. Descartei beach_center pelo plano de praça e sea_orchard pelo talhão plano. A frente dos três lotes acompanha a deriva do mercado em níveis 72–74, sem coincidência de blocos com os demais lotes. Lâmpadas procuram seis pontos e pendem sob apoios válidos dos beirais, preservando passagem. Sem novos arquivos de estrutura.
+
+Nos postos de f22_ynrn, as fotos não demonstram todos os pés. tide_chemist tem quatro troncos de apoio em Y local 0 e primeiro degrau no mesmo nível. tide_fisher tem quatro troncos em Y1 sobre 70 células de terra em Y0, enterradas um bloco. A diferença permitida pelo encaixe é de um bloco. Não alterar nem repetir esses postos com base apenas na câmera. Conferir contato em dados salvos se disponível. compileJava e seis patches juntos passaram. Conferir exclusivamente a cor, telhados, portas e iluminação alterados.
+
+### Principal · 19/12 · f22_ynrn · seed 2235
+
+Trapiches conectados visualmente no porto, porém a água continua escura e há poucas fachadas iluminadas na encosta. Conferidas 79.710 células da gruta, 383 do pescador e 362 do químico. Galeria oeste sem mudança. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_das_mares). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.

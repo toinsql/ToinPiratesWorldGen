@@ -22,3 +22,17 @@ As listas indicam permissão. Confirmar os blocos, a fauna e os acessos em mundo
 Alternar ruínas de jardim e acampamentos nas aberturas do bambuzal. Peças dos [acervos CTOV e Trek](../ESTRUTURAS.md), conforme o terreno. Verificar variação, acesso e iluminação.
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md) · Ainda sem aprovação. Conferir em 0, 2235 e −117 os encontros efetivos na superfície e em grutas, os pontos externos e a atividade. A lista de espécies permite o nascimento e não garante presença. Falta comparar descobertas com uma repetível do mesmo porte e demonstrar a meta de 5×.
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_dos_pandas.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é selvagem. Mostre apenas bosque monumental de bambu verde em colinas úmidas descendo até a água, clareiras ensolaradas, riacho sobre pedras musgosas e uma família de pandas gigantes pretos e brancos. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Sem construção humana, casas, cais ou ruínas. Abaixo vislumbrar os pandas pela fresta entre bambus, escala de animal do jogo. Nenhum outro animal.
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+O bambuzal permanece selvagem. A escolha é localizar uma clareira com oito colmos ou cultivar os que faltam. Agachar segurando bambu perto de um panda informa o número de colunas no entorno de quatro blocos, sem contar a altura de um único colmo várias vezes. Ao completar, quatro farinhas de osso individuais para recompor a mata. A área de criação pode voltar a ser usada com os pandas. Não há criação automática de entidades, remoção de flora ou novos modelos.
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+Conceito da principal consultado. A mata e as clareiras substituem os postos humanos previstos na proposta antiga. O bioma cresce primeiro, a busca lê a superfície do próprio chunk e acrescenta colmos de 7 a 15 blocos em solos permitidos, apenas em colunas de ar. A máscara de ruído deixa áreas abertas e a margem livre para os encontros. Conferir transição até a água, luminosidade e presença de família de pandas. O riacho do conceito depende do relevo local.

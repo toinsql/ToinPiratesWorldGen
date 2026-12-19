@@ -15,6 +15,7 @@ final class SmpLanes {
     private final Set<Point> plots;
     private final List<List<Point>> paths;
     private final BlockState center;
+    private final boolean resort;
     private final Map<Long,Map<Point,BlockState>> paving=new HashMap<>();
     private final Map<Long,List<SmpRoutes.Site>> lamps=new HashMap<>();
     private Point streetView;
@@ -65,6 +66,7 @@ final class SmpLanes {
 
     SmpLanes(List<SmpRoutes.Site> sites,SmpPorts.Streets style,List<List<Point>> paths,Set<Point> plots) {
         this.plots=Set.copyOf(plots);
+        resort=style.counterSite().equals("fishing") && sites.stream().anyMatch(s->s.name().equals("sea_inn"));
         this.paths=List.copyOf(paths);
         var road=Objects.requireNonNull(SmpModels.coastal(style.road(),0));
         center=Arrays.stream(road.cells()).map(SmpModels.Cell::state)
@@ -132,14 +134,14 @@ final class SmpLanes {
         return new BlockPos(p.x(),landmark.y(),p.z());
     }
 
-    private static BlockPos ground(ChunkAccess chunk,Point p) {
+    private BlockPos ground(ChunkAccess chunk,Point p) {
         int y=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,p.x()&15,p.z()&15);
         var pos=new BlockPos(p.x(),y,p.z());
         var soil=chunk.getBlockState(pos);
         var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(soil.getBlock());
         boolean silt=id.getNamespace().equals("regions_unexplored")
                 && (id.getPath().equals("silt_grass_block") || id.getPath().equals("silt_dirt"));
-        return y>=64 && (silt || soil.is(Blocks.GRASS_BLOCK)||soil.is(Blocks.DIRT)||soil.is(Blocks.COARSE_DIRT))
+        return y>=64 && (silt || resort && soil.is(Blocks.SAND) || soil.is(Blocks.GRASS_BLOCK)||soil.is(Blocks.DIRT)||soil.is(Blocks.COARSE_DIRT))
                 && chunk.getBlockState(pos.above()).isAir() && chunk.getBlockState(pos.above(2)).isAir()?pos:null;
     }
 
@@ -192,7 +194,12 @@ final class SmpLanes {
                         break;
                     }
                 }
-                if(connected)chunk.setBlockState(at,detours.contains(p)?center:cells.get(p),false);
+                if(connected) {
+                    var tile=detours.contains(p)?center:cells.get(p);
+                    if(resort && chunk.getBlockState(at).is(Blocks.SAND))
+                        tile=Blocks.SMOOTH_SANDSTONE.defaultBlockState();
+                    chunk.setBlockState(at,tile,false);
+                }
             }
         }
         for(var lamp:lamps.getOrDefault(key,List.of())) {

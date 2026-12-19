@@ -218,3 +218,7 @@ O autor reprovou a versão anterior. Exige ilha grande com vários segredos e re
 19/12 · O autor reiterou a continuidade do plano completo após compactação, prioridade de Marés, Correios e Moinhos, avanço das demais durante o QA, mínimo de dez ilhas por hora, registro contínuo e veto ao reteste de ilha sem alteração.
 
 **19/12 · Caminhos automáticos.** Nas ilhas compatíveis, gerar a implantação das estruturas e as ligações entre acessos a partir do terreno e da seed. Usar o módulo compartilhado para evitar posicionamento manual. Preservar os perfis próprios, a natureza e a verificação das rotas no jogo.
+
+## 19/12 · Produção simultânea por conta
+
+Cada conta trabalhadora conduz várias ilhas diferentes simultaneamente, com IDs exclusivos e meta mínima de dez ilhas novas completas por hora por conta, sem teto. Prioridade indica ordem de entrega. Avançar nas demais durante bloqueios e QA. Principal centraliza imagens, integração, conflitos, QA e avaliação visual. Sem subagentes.

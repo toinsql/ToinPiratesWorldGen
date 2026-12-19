@@ -30,3 +30,17 @@ X 8902 Z 4359, diâmetro nominal 1.804. 6 gaios, 6 abelhas e 4 pássaros. Rua e 
 ### 6q708grk · seed 2235 · mapa de blocos parcial
 
 Recaptura pelo mar confirmou a praia e o campo de lavanda sem os buracos da rodada anterior. Vista de blocos revela borda reta na clareira da vila. Corrigir a transição e demonstrar os postos externos. [Galeria](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/index.html#ilha_da_musica).
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_da_musica.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é povoada. Mostre apenas povoado de bardos entre campos de lavanda, coreto acústico de madeira com músicos, casas diferentes com galerias de instrumentos e lojas de música, fileiras de blocos de notas de Minecraft diante do coreto. Arquitetura própria em todas as fachadas, volumes e entradas variados, caminhos locais acompanhando o terreno, nada de vila genérica.Ritmo de telhados e beirais inspirado nos instrumentos de cordas. Sem formato de violão na ilha, sem notas flutuantes.
+
+### 19/12 · S11-1912-01B · implantação em revisão
+
+Tocar as duas vozes do coreto para obter o disco do mercado.
+
+Usar um graveto nas duas fileiras reais de SmpSalmoura. Contar do norte. Começar na grave e alternar 1, 3, 5, 8 ou começar na aguda e inverter. Cada tecla confere a afinação natural e indica a resposta. Até 20 segundos por intervalo. Cada voz paga seis lápis-lazúli uma vez, completando o custo do disco Cat. Faltam substituir SQUARE e comparar o conjunto com a referência.
+
+compileJava em lote passou. Pendente em mundo descartável pela principal — afinação, inversão, intervalos e compra do disco. Sem aceite.

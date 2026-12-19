@@ -15,10 +15,14 @@ final class SmpFleet {
     record Vessel(String model,int draft,int minDepth,int distance) {}
     record Mooring(Vessel vessel,int x,int y,int z,int turn) {
         boolean near(int cx,int cz) {
-            var model=SmpModels.coastal(vessel.model,turn);
+            var model=SmpLighthouseWreck.model(vessel.model,turn);
             return Math.abs(cx-x)<=model.width()/2+16 && Math.abs(cz-z)<=model.length()/2+16;
         }
         void draw(ChunkAccess chunk) {
+            if(vessel.model.startsWith("ilha_do_farol_")) {
+                SmpLighthouseWreck.draw(this,chunk);
+                return;
+            }
             var model=SmpModels.coastal(vessel.model,turn);
             new SmpModels.Placement(model,x,y,z).draw(chunk,new BlockPos.MutableBlockPos());
         }
@@ -37,7 +41,7 @@ final class SmpFleet {
                 side=-side;
                 for(int attempt=0;attempt<64;attempt++) {
                     int turn=rng.nextInt(4);
-                    var model=SmpModels.coastal(vessel.model,turn);
+                    var model=SmpLighthouseWreck.model(vessel.model,turn);
                     if(model==null)break;
                     int x=district.centerX(i)+side*rng.nextInt(30,66);
                     int z=district.centerZ(i)+district.coastSetback()+vessel.distance+rng.nextInt(16)+attempt;

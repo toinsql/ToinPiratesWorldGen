@@ -329,18 +329,20 @@ public final class NaturalBiomeSource extends BiomeSource {
         int z = QuartPos.toBlock(quartZ);
         // The two hand-shaped coasts have their own seabed. Do not tint the
         // hundred-block generation margin with the land biome's water colour.
-        if (smp.isPresent() && SmpTerrain.inStartingSea(x,z)) {
+        // Tidal reefs can be tens of thousands of blocks from the starter beaches.
+        boolean starter=SmpTerrain.inStartingSea(x,z);
+        if (smp.isPresent() && (starter || y>=48 && y<=68 && chart().atlas.version()==2)) {
             var island=layout.cellAt(x,z);
             // Keep the wetland inland and the native Salmoura water tint over the reef.
-            if(y>=48 && y<=64 && chart().atlas.version()==2) {
+            if(y>=48 && y<=68 && chart().atlas.version()==2) {
                 var district=SmpPorts.get(island.biomeIndex());
                 if(district!=null && district.theme().equals("tide")) {
                     int east=x-district.centerX(island),south=z-district.centerZ(island);
-                    if(Math.abs(east)<165 && south>=32 && south<=150)
+                    if(Math.abs(east)<165 && south>=28 && south<=150)
                         return oceans.get(island.climate());
                 }
             }
-            if ((island.biomeIndex()==SmpTerrain.HUB || island.biomeIndex()==SmpTerrain.BEACH)
+            if (starter && (island.biomeIndex()==SmpTerrain.HUB || island.biomeIndex()==SmpTerrain.BEACH)
                     && island.interior(x,z)<-12) return oceans.get(island.climate());
         }
         SculptedIsland sculpture = sculptureAt(x, z);

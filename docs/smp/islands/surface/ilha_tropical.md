@@ -30,3 +30,17 @@ X 87 Z −4376, diâmetro nominal 1.992. 4 gaivotas e 12 papagaios. Palmeiras, h
 ### 6q708grk · seed 2235 · mapa de blocos parcial
 
 O mapa mostra um centro compacto, caminhos de areia e palmeiras. A amostra contou 12 papagaios e 8 gaivotas, sem confirmação de fauna subterrânea. [Galeria](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/index.html#ilha_tropical).
+
+### 19/12 · Referência visual da principal · GPT Image
+
+[Chegada e descoberta](../../references/conceitos/ilha_tropical.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
+
+> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é povoada. Mostre apenas uma vila de praia numa enseada cristalina ao sul, palmeiras altas, pousada de varanda larga, pequena biblioteca ventilada, cabanas distintas de pescadores em madeira clara e palha, praça sombreada e pomar. Arquitetura própria em todas as fachadas, volumes e entradas variados, caminhos locais acompanhando o terreno, nada de vila genérica.Escala de 13 lotes, acesso de areia entre raízes e pequenas varandas, pescadores junto aos barcos.
+
+## 19/12 · S11-1912-03B · Hospedagem na enseada com caminhos da pousada à pesca
+
+A vista do conceito ilha_tropical.png põe a hospedagem sobre a praia. A amostra 6q708grk deixava centenas de blocos entre as casas e a enseada. No layout v2 o perfil de rotas −311 conserva o recorte de RESORT, procura recuo de 44 na baía sul e liga dez lotes ao relevo. O layout antigo mantém −11. Sem repetição da praça branca ou das casas em duas fileiras. Os trechos conectados sobre areia recebem arenito liso.
+
+Conferi nos dois ângulos os modelos CTOV de tools/smp_salmoura.py, em uso privado. Pousada sea_inn 11×5×7, hospedagens sea_hut, sea_pair, bungalow, villa e sea_loft, serviços kitchen, sea_orchard, sea_books e fishing com dois barris. Descartei beach_center por repetir a praça do porto. O primeiro barril da pesca troca seis bacalhaus pelo barco de selva ou três salmões por vara. A hospedagem é ponto de retorno para trazer a pesca da baía e preparar outro passeio.
+
+Aplicar tools/ilha_tropical.patch. Dez identificadores únicos, estoque, lâmpada, piso e balcão verificados no acervo. compileJava e compilação conjunta passaram. Conferir as dez implantações, acessos de areia à água e portas, moradores e palmeiras. Comparar a altura do hotel, arco rochoso e bancadas à beira-mar. Sem prova visual.

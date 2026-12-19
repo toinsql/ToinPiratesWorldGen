@@ -1,4 +1,4 @@
-"""Compare every non-air cell in a postal or milling route to the disposable save."""
+"""Compare every non-air cell in a route to the disposable save."""
 from collections import Counter
 import json
 import re
@@ -13,7 +13,7 @@ def verify(run, island):
     root = BASE / ("mqdk-client-" + run)
     game = root / "leve"
     district = next(d for d in json.loads((root / "salmoura.json").read_text("utf8"))
-                    if d["id"] == island and d["layout"] == "routes")
+                    if d["id"] == island and d["layout"] in ("routes","stilts"))
     log = (game / "logs/latest.log").read_text("utf8", errors="replace")
     sites = re.findall(rf"SMP route {re.escape(island)} (\w+) x=(-?\d+) y=(\d+) z=(-?\d+) turn=([0-3])", log)
     required = [district["landmark"], *district["outposts"]]

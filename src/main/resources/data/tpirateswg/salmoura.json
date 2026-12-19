@@ -1,5 +1,47 @@
 [
   {
+    "id": "ilha_tropical",
+    "kind": -311,
+    "theme": "resort",
+    "layout": "routes",
+    "landmark": "sea_inn",
+    "spread": 0.16,
+    "coastSetback": 44,
+    "outposts": [
+      "fishing",
+      "sea_hut",
+      "sea_pair",
+      "bungalow",
+      "villa",
+      "sea_loft",
+      "kitchen",
+      "sea_orchard",
+      "sea_books"
+    ],
+    "marketBlock": "minecraft:barrel",
+    "trade": [
+      "cod",
+      "6",
+      "jungle_boat",
+      "1",
+      "salmon",
+      "3",
+      "fishing_rod",
+      "1"
+    ],
+    "streets": {
+      "road": "grain_road",
+      "lamp": "tide_reed_light",
+      "lampSpacing": 9,
+      "innerRadius": 14,
+      "outerRadius": 44,
+      "branches": 4,
+      "counterSite": "fishing",
+      "faceNetwork": true,
+      "aboveGround": []
+    }
+  },
+  {
     "id": "ilha_dos_homens",
     "kind": -30,
     "theme": "naval",
@@ -108,7 +150,8 @@
       "8",
       "spyglass",
       "1"
-    ]
+    ],
+    "uniqueClearings": true
   },
   {
     "id": "baratie",
@@ -152,7 +195,15 @@
       "6",
       "music_disc_wait",
       "1"
-    ]
+    ],
+    "spread": 0.32,
+    "market": [
+      5,
+      1,
+      -60
+    ],
+    "marketBlock": "minecraft:barrel",
+    "uniqueClearings": true
   },
   {
     "id": "ilha_do_parque",
@@ -160,10 +211,9 @@
     "theme": "park",
     "layout": "show",
     "landmark": "tent",
+    "uniqueClearings": true,
     "outposts": [
-      "garden_ruin",
-      "tent",
-      "picnic"
+      "garden_ruin"
     ],
     "trade": [
       "redstone",
@@ -174,7 +224,8 @@
       "4",
       "cookie",
       "12"
-    ]
+    ],
+    "spread": 0.31
   },
   {
     "id": "ilha_do_circo",
@@ -278,12 +329,15 @@
     "id": "ilha_da_favela",
     "kind": -41,
     "theme": "heights",
-    "layout": "town",
+    "layout": "routes",
     "landmark": "loft",
     "outposts": [
-      "loft",
       "hut",
-      "bard"
+      "maps",
+      "bard",
+      "duplex",
+      "alehouse",
+      "books"
     ],
     "trade": [
       "clay_ball",
@@ -294,16 +348,29 @@
       "3",
       "red_concrete",
       "8"
-    ]
+    ],
+    "spread": 0.42,
+    "marketBlock": "minecraft:cartography_table",
+    "streets": {
+      "road": "mail_road",
+      "lamp": "tide_oak_light",
+      "lampSpacing": 7,
+      "innerRadius": 14,
+      "outerRadius": 54,
+      "branches": 2,
+      "counterSite": "maps",
+      "faceNetwork": true,
+      "aboveGround": []
+    }
   },
   {
     "id": "ilha_da_grecia",
     "kind": -42,
     "theme": "marble",
+    "uniqueClearings": true,
     "layout": "town",
     "landmark": "bandstand",
     "outposts": [
-      "bandstand",
       "picnic",
       "apiary"
     ],
@@ -395,6 +462,7 @@
     "id": "ilha_dos_espadachins",
     "kind": -46,
     "theme": "dojo",
+    "uniqueClearings": true,
     "layout": "town",
     "landmark": "dojo",
     "outposts": [
@@ -417,6 +485,10 @@
     "id": "ilha_do_farol",
     "kind": -47,
     "theme": "light",
+    "fleet": [
+      {"model":"ilha_do_farol_mastro","draft":5,"minDepth":6,"distance":6},
+      {"model":"ilha_do_farol_carga","draft":1,"minDepth":3,"distance":11}
+    ],
     "outpostSoils": [
       "minecraft:sand",
       "minecraft:stone",
@@ -453,13 +525,13 @@
     "id": "ilha_dos_peixes",
     "kind": -48,
     "theme": "fish",
-    "layout": "port",
-    "landmark": "fishing",
-    "outposts": [
-      "fishing",
-      "kitchen",
-      "sea_hut"
-    ],
+    "layout": "stilts",
+    "streets": {"counterSite":"ilha_dos_peixes_defumador"},
+    "coastSetback": 40,
+    "spread": 0.39,
+    "landmark": "ilha_dos_peixes_defumador",
+    "marketBlock": "minecraft:crafting_table",
+    "outposts": ["ilha_dos_peixes_trapiche"],
     "trade": [
       "salmon",
       "4",
@@ -475,12 +547,14 @@
     "id": "ilha_do_guarda_chuva",
     "kind": -49,
     "theme": "umbrella",
-    "layout": "town",
+    "layout": "routes",
     "landmark": "bandstand",
     "outposts": [
       "sea_hut",
       "apiary",
-      "picnic"
+      "picnic",
+      "sea_pair",
+      "bungalow"
     ],
     "trade": [
       "bamboo",
@@ -491,7 +565,20 @@
       "5",
       "white_wool",
       "2"
-    ]
+    ],
+    "spread": 0.27,
+    "marketBlock": "minecraft:barrel",
+    "streets": {
+      "road": "grain_road",
+      "lamp": "tide_reed_light",
+      "lampSpacing": 8,
+      "innerRadius": 12,
+      "outerRadius": 23,
+      "branches": 5,
+      "counterSite": "picnic",
+      "faceNetwork": true,
+      "aboveGround": []
+    }
   },
   {
     "id": "ilha_dos_estaleiros_abandonados",
@@ -546,14 +633,15 @@
     "id": "ilha_dos_correios",
     "kind": -52,
     "theme": "mail",
+    "coastSetback": 56,
     "layout": "routes",
     "streets": {
       "road": "mail_road",
       "lamp": "mail_lamp",
       "lampSpacing": 10,
-      "innerRadius": 21,
-      "outerRadius": 43,
-      "branches": 2,
+      "innerRadius": 17,
+      "outerRadius": 28,
+      "branches": 3,
       "counterSite": "mail_quills",
       "faceNetwork": true,
       "aboveGround": ["mail_cart"]
@@ -675,6 +763,7 @@
     "kind": -57,
     "theme": "woodland",
     "searchClearing": true,
+    "uniqueClearings": true,
     "habitat": {
       "stride": 5,
       "shore": 180,
@@ -715,6 +804,7 @@
     "kind": -59,
     "theme": "baobab",
     "searchClearing": true,
+    "uniqueClearings": true,
     "habitat": {
       "stride": 6,
       "shore": 165,
