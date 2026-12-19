@@ -51,10 +51,10 @@ final class SmpPastureCoops {
             if(!event.getItemStack().is(Items.WHEAT_SEEDS) || birds.isEmpty())
                 hint="Atraia uma galinha adulta com sementes de trigo. Use as sementes no feno do galinheiro.";
             else {
-                journal.putLong(key+".nest",pos.asLong());
                 var next=sites.stream().filter(s->!s.model().equals(home.model()) && !s.model().equals("picnic"))
                         .findFirst().orElse(null);
                 if(next==null)return;
+                journal.putLong(key+".nest",pos.asLong());
                 event.getItemStack().shrink(1);
                 int dx=next.chunk().getMiddleBlockX()-pos.getX(), dz=next.chunk().getMiddleBlockZ()-pos.getZ();
                 hint="Leve um ovo ao feno do outro galinheiro, "+Math.abs(dx)+(dx<0?" a oeste e ":" a leste e ")+

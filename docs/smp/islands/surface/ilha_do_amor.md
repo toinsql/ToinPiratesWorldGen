@@ -38,3 +38,11 @@ No conceito ilha_do_amor.png as luzes baixas conduzem da colmeia ao coreto. Insp
 Procurar o brilho da tulipa no coreto para escolher entre ouvir o disco sorteado com outro visitante e levá-lo para casa. O baú também contém duas tulipas para presentear. Sob o toldo, duas garrafas de mel e duas porções de comida no barril. Voltar ao palco com outro disco, visitar as abelhas durante o dia e comparar jardins à noite. Saque compartilhado, sem regeneração artificial. O pé do vaso e a base da cesta iluminam os acessos.
 
 Aplicar tools/ilha_do_amor.patch e integrar as duas tabelas locais. Nas quatro rotações o baú e o barril têm ar acima no modelo. JSON, compileJava e compilação conjunta passaram. Conferir itens reais, luz, música, apiário e acesso em jogo. O desnível do jardim e a queda da referência ainda precisam de prova. Sem aprovação.
+
+
+
+## 19/12 · S11-1912-03B · Jardim costeiro em torno de um coreto único
+
+Complemento a 7e0f6f4. A partir do contorno sul, buscar o coreto em encosta de até um bloco de desnível, preferindo 58 blocos de recuo. A seed escolhe o lado do apiário e o piquenique procura o outro lado, com a preferência de ficar dois blocos abaixo do palco. O cálculo usa alturas locais e a implantação verifica a vegetação já gerada. Evitar a repetição de coretos e de seus saques. Sem abrir ruas no jardim.
+
+Aplicar tools/ilha_do_amor_jardim.patch. compileJava, compilação conjunta e aplicação a seco na principal passaram. Conferir o trio em clearings.plan e no mundo. Uma posição escolhida não comprova construção, abelhas, luz, acessibilidade ou ligação entre as peças. Sem aprovação.

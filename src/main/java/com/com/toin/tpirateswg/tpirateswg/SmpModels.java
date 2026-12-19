@@ -87,7 +87,14 @@ final class SmpModels {
     private static final class Fish {
         static final Map<String, Model[]> MODELS = load("ilha_dos_peixes");
     }
+    private static final class Dojo {
+        static final Map<String, Model[]> MODELS = load("ilha_dos_espadachins");
+    }
     static Model coastal(String name, int turns) {
+        if(name!=null && name.startsWith("ilha_dos_espadachins_") && !name.equals("ilha_dos_espadachins_dojo")) {
+            var models=Dojo.MODELS.get(name);
+            return models==null ? null : models[Math.floorMod(turns,4)];
+        }
         var rotations = (name!=null && name.startsWith("ilha_dos_peixes_") ? Fish.MODELS : Salmoura.MODELS).get(name);
         return rotations == null ? null : rotations[Math.floorMod(turns, 4)];
     }
@@ -179,6 +186,18 @@ final class SmpModels {
                 }
             }
             LogUtils.getLogger().info("SMP loaded {} private templates from {}",models.size(),path);
+            if(library.equals("salmoura") && models.containsKey("dojo")) {
+
+                // Keep the two foundation levels while aligning the smithy with the hillside.
+                var tower=models.get("dojo");
+                var shifted=new Model[4];
+                for(int t=0;t<4;t++) {
+                    var original=tower[t];
+                    shifted[t]=new Model(original.width(),original.length(),java.util.Arrays.stream(original.cells())
+                            .map(c->new Cell(c.x(),c.y()-2,c.z(),c.state())).toArray(Cell[]::new));
+                }
+                models.put("ilha_dos_espadachins_dojo",shifted);
+            }
             return Map.copyOf(models);
         } catch(IOException e) {
             throw new IllegalStateException("Invalid private structure library "+path,e);

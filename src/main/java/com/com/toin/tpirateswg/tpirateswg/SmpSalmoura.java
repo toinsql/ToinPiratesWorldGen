@@ -404,7 +404,13 @@ final class SmpSalmoura {
                 int left=x-m.width()/2,north=z-m.length()/2;
                 if(left<=cp.getMinBlockX() || north<=cp.getMinBlockZ()
                         || left+m.width()>cp.getMaxBlockX() || north+m.length()>cp.getMaxBlockZ())continue;
+                if(i.biomeIndex()==MEADOW) {
+                    if(tryOutpost(c,i,MEADOW,x,z,site.model(),2,m))return true;
+                    continue;
+                }
                 if(tryOutpost(c,i,i.biomeIndex(),x,z,site.model(),0,m)) {
+                    if(i.biomeIndex()==ROSES)return true;
+                    if(i.biomeIndex()==GUITAR)return true;
                     if(SURVEY)com.mojang.logging.LogUtils.getLogger().warn(
                             "SMP clearing {} {} turn={} x={} z={}",i.biomeIndex()==EGG?"ilha_do_ovo":SmpPorts.get(i.biomeIndex()).id(),site.model(),rotation,x,z);
                     return true;
@@ -527,6 +533,7 @@ final class SmpSalmoura {
             }
         }
         var region=SmpPorts.get(k);
+        if(k==GUITAR && name.equals("wood_camp"))SmpGuitarCamp.strings(c,i,placed,m);
         if(region!=null && region.habitat()!=null && c instanceof net.minecraft.world.level.chunk.ProtoChunk) {
             // Only existing storage, one rolled cache per structure.
             for(var cell:m.cells()) {

@@ -1,6 +1,7 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
 import java.util.List;
+import com.com.toin.tpirateswg.tpirateswg.SmpPathfinder.Point;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Blocks;
@@ -98,6 +99,49 @@ final class SmpGrainIsland {
                 chunk.setBlockState(pos.set(left+cell.x(),y+cell.y(),north+cell.z()),cell.state(),false);
             return;
         }
+    }
+
+    static SmpRoutes.Site quay(NaturalIslands.Island island, SmpRouteHeights heights,
+                               NaturalChunkGenerator gen, net.minecraft.world.level.LevelHeightAccessor level,
+                               net.minecraft.world.level.levelgen.RandomState random, SmpRoutes.Site mill,
+                               java.util.Set<Point> plots, java.util.Set<Point> network, List<List<Point>> paths) {
+        var model=SmpModels.coastal("grain_quay",0);
+        if(model==null || network.isEmpty() || mill.turn()!=0)return null;
+        int attempts=0;
+        // The steps fall four blocks in four metres. Fit them to a bank facing the sea.
+        for(int n=0;n<55;n++) {
+            int x=mill.x()+(n%2==0?1:-1)*((n+1)/2)*3;
+            int coast=coastalTarget(island,x)+84;
+            int lo=coast-42,hi=coast+36;
+            while(hi-lo>1) {
+                int mid=lo+(hi-lo)/2;
+                if(heights.at(x,mid)>=66)lo=mid;
+                else hi=mid;
+            }
+            int z=lo+1;
+            if(z-mill.z()<28 || z-mill.z()>148)continue;
+            int landing=heights.at(x,z-1);
+            if(landing<66 || landing>68)continue;
+            var dock=new SmpRoutes.Site("grain_quay",x,62,z+6,0,model);
+            if(plots.stream().anyMatch(p->SmpLanes.inside(dock,p)))continue;
+            boolean clear=true;
+            for(int d=0;d<=11 && clear;d++)for(int side=-2;side<=2;side+=2) {
+                if(heights.at(x+side,z+d)>Math.max(63,66-d)) {clear=false;break;}
+            }
+            if(!clear || gen.getBaseHeight(x,z+11,Heightmap.Types.OCEAN_FLOOR_WG,level,random)>61)continue;
+            if(++attempts>3)break;
+            var route=SmpPathfinder.link(new Point(x,z-1),network,p->{
+                if(plots.contains(p) || SmpLanes.inside(dock,p))return SmpPathfinder.BLOCKED;
+                int y=heights.at(p.x(),p.z());
+                return y>=64 && y<=245?y:SmpPathfinder.BLOCKED;
+            },3800);
+            if(route.isEmpty())continue;
+            paths.add(route);
+            network.addAll(route);
+            SmpLanes.reserve(dock,plots);
+            return dock;
+        }
+        return null;
     }
 
     private static boolean nearLot(List<SmpRoutes.Site> sites,int x,int z) {

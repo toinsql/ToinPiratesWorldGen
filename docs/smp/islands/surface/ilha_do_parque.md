@@ -54,3 +54,11 @@ compileJava e compilação do patch passaram. Verificar partida a oeste desde o 
 A inspeção cruzada encontrou tent e picnic tanto no conjunto da roda quanto na lista externa. O complemento tools/ilha_do_parque_jardim.patch deixa só garden_ruin em uma clareira calculada por seed. A tenda e o piquenique continuam ao lado dos trilhos. JSON e compilação conjunta conferidos. Verificar ocorrência única no salvo novo.
 
 Na nova busca, o [Phantom Node](https://market.phantom-node.com/post/my-little-pony-2nyvuxqd) retornou uma montagem temática incompatível. Minecraft Schematics exigiu login nos downloads das rodas de [dus2ia](https://www.minecraft-schematics.com/schematic/23990/) e [SuperNovaXIII](https://www.minecraft-schematics.com/schematic/11179/) e da [montanha-russa de madeira](https://www.minecraft-schematics.com/schematic/13383/). [Shulkr](https://www.shulkr.com/en) e [Bloxelizer](https://bloxelizer.com/schematics) não revelaram modelo gratuito acessível compatível com a mata morta e a cabine de saque. Sem licença verificada, descarga ou avaliação 3D desses arquivos. Solicitação à principal de referências específicas para a roda oxidada com gôndolas e para a volta de madeira.
+
+### Referência específica do autor · 19/12 · roda-gigante
+
+[Original recebido](../../references/autor-1912/roda-gigante.png). Uma roda de cobre envelhecido 25 × 29 × 5 com sol central, luzes, gôndola acessível por rampa sobre o esconderijo e bilheteria. Restrita a esta peça. Pendente de implementação e comparação no cliente.
+
+### Referência específica do autor · 19/12 · montanha-russa
+
+[Original recebido](../../references/autor-1912/montanha-russa.png). Montanha-russa de madeira 33 × 9 × 33, treliças e estação, circuito fechado com subida e descida passando pela mesma roda de cobre. Não duplicar a roda. Restrita a esta peça. Pendente de implementação e comparação no cliente.

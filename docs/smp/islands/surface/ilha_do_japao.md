@@ -30,3 +30,14 @@ Modelo de referência local `shrine`. Fora do núcleo, procurar sakura, picnic, 
 ### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
 
 O conceito da principal mostra santuário vermelho sobre telhados escuros, entre sakuras, com escada e torii. O shrine privado atual tem 15 × 18 × 15, escada de mão, baús a Y1 e Y11 e sino central em (7,11,7). A pequena casa rosa Create LTAB cherry_house e seu alias smallcherryhouse têm fachada e cobertura distantes da referência nos dois ângulos. Não incorporadas. A rua genérica continua pendente. O balcão troca madeira por pétalas. Guardar para plantar ou levar uma ao sino, agachar com ela e receber uma muda por dia do mundo. O sino precisa estar íntegro e tocar. Sem alteração de arquitetura.
+
+
+
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+Conjunto ativo com oito lotes. O shrine Trek, village/cherry/houses/cherry_temple_1, traz telhas escuras, escada, lanternas e sino em (7,11,7). No mod instalado t_and_t-fabric-neoforge-1.13.11.jar, data/kaisyn/structure/village/flower_forest_japanese, conferidos dois ângulos e interior em dados. Madeira aparente, painéis de calcita, lanternas e telhas de ardósia. Escolhidos portal 2 de vão livre com pilares de mangue, luminária 1, faixa central de straight_04 e casas. medium_house_1 tem duas camas e duas entradas. small_house_3 tem portas duplas para o apicultor. small_house_4 tem lavoura junto da casa. Cartografia com mesa, biblioteca com púlpito único para comércio. Mantido apiário CTOV plains/deco/beekeeper. Descartadas 1, 2 e 6 por volume repetido e camas baixas. Sem entidades ou inventários importados. Uso privado.
+
+O gerador prefere o santuário alto e os lotes sucessivamente mais baixos. O portal aceita chegada no eixo do vão. O sino segue a posição e a altura da torre. Teste do extrator com hash do inventário, oito modelos novos, quatro camas, um púlpito, lotes e pavimento sem coordenadas duplicadas. Conferir 8/8, moradores, porta dos fundos, escadas, torii, lanternas e apiário, troca e oferenda.
+
+Comparação adicional com os dois ângulos em F:/Structure Pack. casita-sakura.nbt tem telhado azul. cdrsakura-tower.nbt excede a escala. four-tiered-japanese-pagoda.nbt, pagoda.nbt e japanese-castle-tiered-stone-keep-with-sweeping-roofs.nbt têm bases altas e não substituem moradias. torii-big-japanese-gate.nbt mede 11 × 45 × 71. japanese-house.nbt e japanese-temple.nbt têm a mesma silhueta e caixa de 51 × 42 × 57. As páginas [casa](https://bloxelizer.com/schematics/japanese-house) e [templo](https://bloxelizer.com/schematics/japanese-temple) mostram outras dimensões. Demais páginas homônimas sem confirmação. Não atribuir origem ou licença nem importar esses arquivos.

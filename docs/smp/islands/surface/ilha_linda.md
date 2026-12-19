@@ -32,3 +32,11 @@ X −8753 Z 4317, diâmetro nominal 1.336. 8 coelhos e 4 ouriços. Campo florido
 O conceito ilha_linda.png emoldura o achado entre flores e pedras. A vista de 7g3d6bkt não provou a ruína. Inspecionei a garden_ruin privada de 4×4×6 em duas vistas e nas quatro rotações. Há lajes e degraus sobre parte do piso. O piquenique não tem o pavimento de pedra da pista.
 
 Na variante 2, selecionar um paralelepípedo livre por cima e com terra ou pedra embaixo. O vidro amarelo revela a luz de sapo ocre, que o visitante pode desenterrar ou manter como sinal à noite. No retorno ao campo, a ausência da luz distingue uma ruína explorada. Não retirar flores nem abrir vala. Aplicar tools/ilha_linda.patch. As quatro rotações têm ao menos um candidato no modelo. compileJava e compilação conjunta passaram. Conferir luz, integridade do jardim e retirada em uma ruína nova. O arco florido maior e o baú da referência seguem pendentes. Sem aprovação.
+
+
+
+## 19/12 · S11-1912-03B · Uma ruína sobre o piquenique da encosta
+
+Complemento a cd1c931 para layout v2. A malha antiga podia repetir a mesma ruína sem relação com o piquenique. O plano escolhe uma direção pela seed, procura um ponto de terreno com até um bloco de desnível na faixa externa de 72% a 93% do raio e favorece o piquenique abaixo da ruína, mais próximo da água. A única ruína usa a variante de tesouro. A vegetação nasce antes de testar as quatro orientações e posições locais. Registrar como falha se faltar peça, mesmo com posição reservada.
+
+Aplicar tools/ilha_linda_encosta.patch. compileJava, compilação conjunta e aplicação a seco na principal passaram. Conferir os dois pontos de clearings.plan, subida, pista de âmbar e solo. Sem aprovação.

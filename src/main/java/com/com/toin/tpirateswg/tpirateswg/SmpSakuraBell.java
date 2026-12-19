@@ -32,7 +32,12 @@ final class SmpSakuraBell {
         var journal=root.getCompound(Player.PERSISTED_NBT_TAG);
         String key="tpirateswg.SmpSakuraBell."+Long.toHexString(island.salt());
         var district=SmpPorts.get(island.biomeIndex());
-        var bell=new BlockPos(district.centerX(island),district.floor()+11,district.centerZ(island)-49);
+        if(!SmpRoutes.nearby(district,island,player.chunkPosition()))return;
+        var sites=gen.routes.plan(gen,island,level,level.getChunkSource().randomState());
+        if(sites.isEmpty() || !sites.getFirst().name().equals("shrine"))return;
+        var shrine=sites.getFirst();
+        // The Trek temple's central bell is on the upper landing in every rotation.
+        var bell=new BlockPos(shrine.x(),shrine.y()+11,shrine.z());
         if(!bell.closerToCenterThan(player.position(),75))return;
         long day=Math.floorDiv(level.getDayTime(),24000);
         if(journal.contains(key) && journal.getLong(key)==day)return;

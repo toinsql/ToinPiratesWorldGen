@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "tpirateswg:block/ilha_do_ovo_base",
+      "y": 0
+    },
+    "part=4": {
+      "model": "tpirateswg:block/ilha_do_ovo_post",
+      "y": 0
+    },
+    "part=8": {
+      "model": "tpirateswg:block/ilha_do_ovo_roof",
+      "y": 0
+    },
+    "part=1": {
+      "model": "tpirateswg:block/ilha_do_ovo_base",
+      "y": 90
+    },
+    "part=5": {
+      "model": "tpirateswg:block/ilha_do_ovo_post",
+      "y": 90
+    },
+    "part=9": {
+      "model": "tpirateswg:block/ilha_do_ovo_roof",
+      "y": 90
+    },
+    "part=2": {
+      "model": "tpirateswg:block/ilha_do_ovo_base",
+      "y": 180
+    },
+    "part=6": {
+      "model": "tpirateswg:block/ilha_do_ovo_post",
+      "y": 180
+    },
+    "part=10": {
+      "model": "tpirateswg:block/ilha_do_ovo_roof",
+      "y": 180
+    },
+    "part=3": {
+      "model": "tpirateswg:block/ilha_do_ovo_base",
+      "y": 270
+    },
+    "part=7": {
+      "model": "tpirateswg:block/ilha_do_ovo_post",
+      "y": 270
+    },
+    "part=11": {
+      "model": "tpirateswg:block/ilha_do_ovo_roof",
+      "y": 270
+    }
+  }
+}

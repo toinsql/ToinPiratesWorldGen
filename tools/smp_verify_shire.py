@@ -52,6 +52,9 @@ def sample(run,island,model_key,block_entities=None,block_light=None):
     lib=nb.load(game/"config/tpirateswg/smp-structures/salmoura.nbt")
     if island=="ilha_dos_peixes" and model_key.startswith("ilha_dos_peixes_"):
         lib=nb.load(game/"config/tpirateswg/smp-structures/ilha_dos_peixes.nbt")
+    if island=="ilha_dos_espadachins" and model_key=="ilha_dos_espadachins_dojo":
+        lib.update(nb.load(game/"config/tpirateswg/smp-structures/ilha_dos_espadachins.nbt"))
+        lib[model_key]=lib["dojo"]
     model=lib[model_key]
 
     @lru_cache(6)

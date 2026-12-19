@@ -44,3 +44,13 @@ Limitar a pastagem a dois galinheiros distintos e um piquenique.
 O conceito mostra cercados afastados com telhas escuras baixas. Os modelos de galinha nos mods são conectores, sem construção. Comparação local em dois ângulos dos galinheiros CTOV plains, savanna, mountain_alpine, taiga, swamp e mountain. Descartados acácia clara, telha escura com base vermelha, área alagada e base mineral escura. Manter plains com feno sobre pedra e escolher mountain_alpine com feno sobre tábuas de abeto, cerca escura e 10 × 8 × 10. Origem privada config/tpirateswg/smp-structures/ilhas/ct-overhaul-village.zip, data/ctov/structure/village/mountain_alpine/jobsite/chicken_coop.nbt. Sem redistribuição ou ativação. Aproveita somente 244 células visuais, usa feno como no importador original e os dois estados finais dos conectores.
 
 No mapa 2 a direção dos pastos depende da seed. Procurar duas clareiras opostas e piquenique mais interno, sondar nove alturas e tentar encaixes e rotações no chunk após decoração. Removida a seleção repetitiva por grade neste perfil. A pista de entrega agora indica o deslocamento do segundo galinheiro. Compilação conjunta e aplicação cumulativa com Correios passaram. A principal precisa disponibilizar o ZIP local na configuração descartável e verificar as duas implantações, presença das aves, feno alcançável, piquenique e vegetação. Ninhos naturais pendentes.
+
+### Referência específica do autor · 19/12 · ninho-pasto
+
+[Original recebido](../../references/autor-1912/ninho-pasto.png). Ninho de pasto com base de capim 2 × 1 × 2, ovo visível, postes e cobertura de palha acima conforme foto. Medir a altura total com cobertura. Restrita a esta peça. Pendente de implementação e comparação no cliente.
+
+
+
+### 19/12 · S11-1912-01B/C · Cobrir o ovo na pastagem dos galinheiros
+
+Fonte do autor em autor-1912/ninho-pasto.png. Base natural 2 × 1 × 2. Três camadas acima, cesto com ovo, postes e telhado de palha. Altura total de quatro blocos incluindo capim. Cada galinheiro indica uma área vizinha de busca, com até 225 encaixes apenas em ar. Sem encaixe, preservar a vegetação e reportar ausência em QA. A troca só começa após localizar o outro galinheiro. Conferidos 12 estados e limites das caixas, compileJava conjunto passou. Principal deve verificar os dois campos, ovo visível, colisão, textura e acesso ao feno. Comparação com foto pendente.

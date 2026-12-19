@@ -162,6 +162,10 @@ final class SmpRoutes {
                         int wanted=result.getFirst().y()-2-2*((index-1)/branches);
                         score+=Math.abs(hi-wanted)*4;
                     } else score+=Math.abs(hi-result.getFirst().y())*2;
+                    if(district.id().equals("ilha_do_japao")) {
+                        if(index==0)score-=3*(lo-64);
+                        else score+=Math.max(0,hi+Math.min(index,5)-result.getFirst().y())*4;
+                    }
                     if(score<min) {
                         int floor=style.aboveGround().contains(name)?lo+1:lo;
                         // Tall landmarks have several foundation levels. Sample both faces of
@@ -237,6 +241,11 @@ final class SmpRoutes {
                     }
                 }
             }
+            if(coastalMill && !result.isEmpty()) {
+                var dock=SmpGrainIsland.quay(i,heights,gen,level,random,result.getFirst(),plots,network,paths);
+                if(dock!=null)quays.put(i,dock);
+                else com.mojang.logging.LogUtils.getLogger().warn("No supported grain quay {}",i.salt());
+            }
             lanes.put(i,new SmpLanes(result,style,paths,plots));
             if("1".equals(System.getenv("PIRATES_QA_PATHS"))) {
                 long elapsed=(System.nanoTime()-begin)/1_000_000;
@@ -259,6 +268,7 @@ final class SmpRoutes {
             && Math.abs(cp.getMiddleBlockZ()-district.centerZ(i))<=440;
     }
 
+    private final Map<NaturalIslands.Island,Site> quays=new ConcurrentHashMap<>();
     private final Map<NaturalIslands.Island,SmpLanes> lanes=new ConcurrentHashMap<>();
 
     void draw(NaturalChunkGenerator gen,NaturalIslands.Island island,LevelHeightAccessor level,
@@ -271,7 +281,11 @@ final class SmpRoutes {
             site.draw(chunk);
             if(district.stilts())SmpFishChannel.support(site,chunk);
         }
-        if(district.id().equals("ilha_dos_moinhos"))SmpGrainIsland.sow(chunk,island,sites);
+        if(district.id().equals("ilha_dos_moinhos")) {
+            var dock=quays.get(island);
+            if(dock!=null)dock.draw(chunk);
+            SmpGrainIsland.sow(chunk,island,sites);
+        }
         if(district.theme().equals("umbrella") && !sites.isEmpty() && sites.getFirst().name().equals("bandstand"))
             SmpUmbrella.grow(chunk,sites.getFirst(),island.salt());
     }

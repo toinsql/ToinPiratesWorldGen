@@ -158,7 +158,7 @@ public final class NaturalBiomeSource extends BiomeSource {
         var region=SmpPorts.get(island.biomeIndex());
         if(chart()==null || region==null || !region.theme().equals("seasons")) return base;
         int u=x-island.x(),v=z-island.z();
-        if(Math.abs(u)+Math.abs(v)<32) return base;
+        if(Math.abs(u)+Math.abs(v)<5) return base;
         boolean east=u+26*NaturalIslands.noise(island.salt(),v/71.,1)>0;
         boolean south=v+26*NaturalIslands.noise(island.salt(),u/63.,5)>0;
         if(south && !east) return base;

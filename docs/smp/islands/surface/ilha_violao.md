@@ -36,3 +36,11 @@ Seis blocos de notas e a bancada visíveis em cordas, mas isolados na grama e se
 O conceito ilha_violao.png mostra uma lagoa circular e as seis notas em frente à mata. O modelo CTOV bard 7×6×7 da biblioteca local tem sino, lanterna e toca-discos em (4,1,4), sem bloco imediatamente acima. O coreto maior não substitui o balcão. Conferi as duas faces e as células da oficina. Sem nova importação.
 
 A mesa indica a primeira corda desafinada por som no local e partícula na cor da nota. Ao concluir, tocar as seis cordas juntas e escolher disco por linha ou lápis-lazúli. Retornar ao toca-discos do bardo para reproduzi-lo. O som evita ler uma corda em chunk ausente. Verificados os alvos 10,15,20,1,5,10, valores iniciais inferiores e alcance do tom em cada nota. Aplicar tools/ilha_violao.patch. compileJava e compilação conjunta passaram. Conferir resposta sonora e interação no jogo. Faltam a comparação da frente iluminada e a vista da lagoa a partir da oficina. Sem aprovação.
+
+
+
+## 19/12 · S11-1912-03B · Seis linhas na fogueira do braço
+
+A carta 2 passa a procurar um único wood_camp no braço ou na cabeça do violão. Em vez de repetir o estande bard, a fumaça leva ao suprimento da oficina da lagoa. O jogador escolhe procurar a fogueira ou minerar lápis-lazúli, volta às cordas e troca pelo disco correspondente. Modelo privado já previsto na ficha, 8×5×9, uma fogueira e 14 toras. Só a tora (6,1,3) tem topo livre na camada 1. O barril toma essa posição e contém seis linhas, preço de Mall. Mantidos o musgo e a fogueira. Nenhuma peça nova importada.
+
+Busca por seed até 160 centros, nove alturas por candidato, desnível máximo de um bloco e rotação após decoração local. O encaixe final pode ser recusado por vegetação. Conferir ausência, duplicações, visibilidade da fumaça e saque real. Aplicar tools/ilha_violao_braco.patch após os complementos de Linda e Amor. compileJava e os 15 patches juntos passaram. Pendente conferir no mundo.

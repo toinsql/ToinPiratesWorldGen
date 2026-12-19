@@ -532,6 +532,8 @@ def prepare():
     models = nb.File()
     models.update(field_pieces())
     models.update(rural_models())
+    from ilha_do_japao import models as japanese_village
+    models.update(japanese_village())
     models.update(tide_models(models["tide_vault"]))
     models.update(clover_models())
     from smp_clover import models as reference_clovers
@@ -570,6 +572,24 @@ def prepare():
         assert palette[int(grid[1,7,8])]["Name"] == "minecraft:jigsaw"
         grid[1,7,8] = next(i for i,p in enumerate(palette) if p["Name"] == "minecraft:spruce_planks")
         models["campos_barn"] = packed(palette, grid)
+    # The separate jetty of the author's hut, including its own ladder and stair flight.
+    from pathlib import Path
+    dock_path = Path("F:/Structure Pack/fishing-hut.nbt")
+    if hashlib.sha256(dock_path.read_bytes()).hexdigest() != "512453e2b79dc8ce26b673189d2f97737e5540c82c35b85cad5bd059b58c6442":
+        raise ValueError("Review the mill quay")
+    hut=nb.load(dock_path)
+    palette, grid=template(hut)
+    pier=grid[:6,18:30,5:12].copy()
+    for index in np.unique(pier[0]):
+        if index<0:
+            continue
+        entry=palette[int(index)]
+        if entry["Name"]!="minecraft:spruce_slab":
+            raise ValueError("Unexpected submerged quay cell")
+        entry["Properties"]["waterlogged"]=nb.String("true")
+    models["grain_quay"]=packed(palette,pier)
+    if len(models["grain_quay"]["pos"])!=111:
+        raise ValueError("Incomplete mill quay")
     # Small terrain-fit encounters. Both Trek pieces have their ground layer at y=0.
     for key, path in {"wood_camp":"medium/camp_2", "garden_ruin":"common/ruine_5"}.items():
         root = read_model("trek", "data/trek/structure/overworld/"+path+".nbt")

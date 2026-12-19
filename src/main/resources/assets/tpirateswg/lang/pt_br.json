@@ -122,5 +122,6 @@
   "logpose.hud.targets": "Destinos · %s",
   "logpose.hud.searching": "Buscando campo magnético…",
   "logpose.hud.visited": "Ilhas registradas · %s",
-  "item.tpirateswg.pirate_studio": "Estúdio de Biomas Pirata"
+  "item.tpirateswg.pirate_studio": "Estúdio de Biomas Pirata",
+  "market.tpirateswg.hint_dojo": "Troque ferro ou bambu. Consulte o mestre com a mão livre."
 }

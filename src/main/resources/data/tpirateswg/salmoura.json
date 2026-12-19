@@ -440,12 +440,28 @@
     "id": "ilha_do_japao",
     "kind": -45,
     "theme": "sakura",
-    "layout": "town",
+    "layout": "routes",
+    "streets": {
+      "road": "sakura_road",
+      "lamp": "sakura_lamp",
+      "lampSpacing": 12,
+      "innerRadius": 20,
+      "outerRadius": 55,
+      "branches": 4,
+      "faceNetwork": true,
+      "counterSite": "sakura_library"
+    },
+    "spread": 0.26,
     "landmark": "shrine",
+    "marketBlock": "minecraft:lectern",
     "outposts": [
-      "sakura",
-      "picnic",
-      "apiary"
+      "sakura_gate",
+      "sakura_library",
+      "sakura_family",
+      "sakura_maps",
+      "sakura_beekeeper",
+      "apiary",
+      "sakura_gardener"
     ],
     "trade": [
       "cherry_log",
@@ -462,13 +478,29 @@
     "id": "ilha_dos_espadachins",
     "kind": -46,
     "theme": "dojo",
-    "uniqueClearings": true,
-    "layout": "town",
-    "landmark": "dojo",
+    "layout": "routes",
+    "spread": 0.41,
+    "coastSetback": 70,
+    "landmark": "ilha_dos_espadachins_dojo",
+    "streets": {
+      "road": "ilha_dos_espadachins_via",
+      "lamp": "ilha_dos_espadachins_lanterna",
+      "lampSpacing": 12,
+      "innerRadius": 25,
+      "outerRadius": 54,
+      "branches": 4,
+      "counterSite": "ilha_dos_espadachins_arcos",
+      "faceNetwork": true
+    },
     "outposts": [
-      "sakura",
-      "archery",
-      "wood_camp"
+      "ilha_dos_espadachins_armas",
+      "ilha_dos_espadachins_mestre",
+      "ilha_dos_espadachins_escola",
+      "ilha_dos_espadachins_aprendizes",
+      "ilha_dos_espadachins_arcos",
+      "ilha_dos_espadachins_artesao",
+      "ilha_dos_espadachins_jardim",
+      "archery"
     ],
     "trade": [
       "iron_ingot",

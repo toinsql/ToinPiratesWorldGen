@@ -52,6 +52,7 @@ final class SmpLanes {
             // Open stalls, workshops and fields can be approached along different banks.
             var edges=new ArrayList<Point>();
             for(var d:DIR) {
+                if(lot.name().equals("sakura_gate") && d[lot.turn()&1]==0)continue;
                 var side=new Point(lot.x(),lot.z());
                 while(inside(lot,side))side=side.move(d[0],d[1]);
                 edges.add(side);

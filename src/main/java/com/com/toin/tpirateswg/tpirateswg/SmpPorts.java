@@ -194,7 +194,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
         int radius=switch(theme) {
             case "light" -> 27;
             case "mangrove" -> 12;
-            case "seasons" -> 9;
+            case "seasons" -> 2;
             default -> 24;
         };
         return Math.max(Math.abs(x)-radius,Math.abs(z)-radius);

@@ -1,0 +1,11 @@
+{
+  "textures": {"particle": "minecraft:block/hay_block_top", "hay_block_top": "minecraft:block/hay_block_top", "bamboo_planks": "minecraft:block/bamboo_planks"},
+  "elements": [
+    {"from": [0, 0, 0], "to": [16, 4, 16], "faces": {"up": {"texture": "#hay_block_top"}, "down": {"texture": "#hay_block_top"}, "north": {"texture": "#hay_block_top"}, "south": {"texture": "#hay_block_top"}, "east": {"texture": "#hay_block_top"}, "west": {"texture": "#hay_block_top"}}},
+    {"from": [4, 4, 0], "to": [16, 8, 16], "faces": {"up": {"texture": "#hay_block_top"}, "down": {"texture": "#hay_block_top"}, "north": {"texture": "#hay_block_top"}, "south": {"texture": "#hay_block_top"}, "east": {"texture": "#hay_block_top"}, "west": {"texture": "#hay_block_top"}}},
+    {"from": [8, 8, 0], "to": [16, 12, 16], "faces": {"up": {"texture": "#hay_block_top"}, "down": {"texture": "#hay_block_top"}, "north": {"texture": "#hay_block_top"}, "south": {"texture": "#hay_block_top"}, "east": {"texture": "#hay_block_top"}, "west": {"texture": "#hay_block_top"}}},
+    {"from": [12, 12, 0], "to": [16, 16, 16], "faces": {"up": {"texture": "#hay_block_top"}, "down": {"texture": "#hay_block_top"}, "north": {"texture": "#hay_block_top"}, "south": {"texture": "#hay_block_top"}, "east": {"texture": "#hay_block_top"}, "west": {"texture": "#hay_block_top"}}},
+    {"from": [1, 0, 0], "to": [3, 6, 16], "faces": {"up": {"texture": "#bamboo_planks"}, "down": {"texture": "#bamboo_planks"}, "north": {"texture": "#bamboo_planks"}, "south": {"texture": "#bamboo_planks"}, "east": {"texture": "#bamboo_planks"}, "west": {"texture": "#bamboo_planks"}}},
+    {"from": [8, 7, 0], "to": [10, 13, 16], "faces": {"up": {"texture": "#bamboo_planks"}, "down": {"texture": "#bamboo_planks"}, "north": {"texture": "#bamboo_planks"}, "south": {"texture": "#bamboo_planks"}, "east": {"texture": "#bamboo_planks"}, "west": {"texture": "#bamboo_planks"}}}
+  ]
+}

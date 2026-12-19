@@ -103,3 +103,12 @@ Conferidos os dois ângulos de small_oak_tree e medium_oak_tree, MoogsVoyagerStr
 ### Principal · 19/12 · f22_ynrn · seed 2235
 
 Nove de nove lotes alcançados, quatro moradores registrados, 476 pisos em dez grupos. Pás ocultas do convés, lavouras fragmentadas, encostas nuas e câmera da rua sob cobertura. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_dos_moinhos). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
+
+
+
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+O catálogo instalado ofereceu módulos vermelhos de end_castle e cabanas inteiras. Nos oito acervos não apareceu um cais nominal compatível. Em F:/Structure Pack, conferidos dois ângulos de fishing-hut-on-stilts.nbt e fishing-hut.nbt. A primeira tem plataforma contínua com a casa. Na segunda, o cais é uma peça separável em X5–11, Y0–5, Z18–29, com escada, três metros de passagem central, lanterna de cada lado e acesso à água. Arquivo local SHA256 512453e2b79dc8ce26b673189d2f97737e5540c82c35b85cad5bd059b58c6442. Tentativa de conferir [página homônima](https://bloxelizer.com/schematics/fishing-hut) inconclusiva. Não atribuir licença. Apenas biblioteca privada local, sem redistribuição. Conversão de iron_chain para chain e lajes da linha d'água encharcadas. Extração isolada, 111 posições de 7 × 6 × 12, sem NBT dos recipientes.
+
+Plano independente dos nove lotes. Procura margem sul a partir da posição final do moinho, confere o patamar alto, o leito para desembarque e a ligação pelo caminho compartilhado. Sem ajuste de cota do barranco. Conferir lanterna, acesso pela água, ligação sem salto, contato lateral com o terreno e visada. Ausência do cais reprova a implantação.

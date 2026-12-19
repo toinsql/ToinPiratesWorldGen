@@ -149,6 +149,10 @@ final class SmpEcology {
                                     || !level.noCollision(box) || !level.getEntities(null,box).isEmpty())continue;
                             var mob=type.spawn(level,feet,MobSpawnType.STRUCTURE);
                             if(mob!=null) {
+                                if(site.name().equals("ilha_dos_espadachins_mestre")) {
+                                    mob.setCustomName(net.minecraft.network.chat.Component.literal("Mestre da lâmina"));
+                                    mob.addTag("tpirateswg_dojo_master");
+                                }
                                 mob.addTag("tpirateswg_"+port.id()+"_resident");
                                 mob.setPersistenceRequired();
                             }

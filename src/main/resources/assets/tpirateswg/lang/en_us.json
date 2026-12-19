@@ -122,5 +122,6 @@
   "logpose.hud.targets": "Destinations · %s",
   "logpose.hud.searching": "Searching for a magnetic field…",
   "logpose.hud.visited": "Islands recorded · %s",
-  "item.tpirateswg.pirate_studio": "Pirate World Studio"
+  "item.tpirateswg.pirate_studio": "Pirate World Studio",
+  "market.tpirateswg.hint_dojo": "Trade iron or bamboo. Talk to the master with an empty hand."
 }

@@ -222,3 +222,7 @@ O autor reprovou a versão anterior. Exige ilha grande com vários segredos e re
 ## 19/12 · Produção simultânea por conta
 
 Cada conta trabalhadora conduz várias ilhas diferentes simultaneamente, com IDs exclusivos e meta mínima de dez ilhas novas completas por hora por conta, sem teto. Prioridade indica ordem de entrega. Avançar nas demais durante bloqueios e QA. Principal centraliza imagens, integração, conflitos, QA e avaliação visual. Sem subagentes.
+
+## 19/12 · 14h56 · S11-1912 B/C · principal
+
+As três trabalhadoras confirmaram B com dez IDs distintos por conta e execução simultânea. Meta individual de dez ilhas novas completas por hora, sem teto. Nenhuma entrega completa comprovada até este ponto. Os seis originais enviados pelo autor ficaram em docs/smp/references/autor-1912, com cópias conferidas byte a byte, ordens C e vínculos em cinco fichas. A Grécia segue a planta 25 × 35 e a altura 18. No Parque, a roda de cobre é única. A outra imagem orienta o circuito de madeira. No Ovo o volume 2 × 1 × 2 corresponde à base, com cobertura de palha acima. Não atribuir a outros modelos a exceção dessas referências.

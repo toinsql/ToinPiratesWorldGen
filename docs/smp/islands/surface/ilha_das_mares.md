@@ -156,3 +156,9 @@ Nos postos de f22_ynrn, as fotos não demonstram todos os pés. tide_chemist tem
 ### Principal · 19/12 · f22_ynrn · seed 2235
 
 Trapiches conectados visualmente no porto, porém a água continua escura e há poucas fachadas iluminadas na encosta. Conferidas 79.710 células da gruta, 383 do pescador e 362 do químico. Galeria oeste sem mudança. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_das_mares). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
+
+
+
+## 19/12 · S11-1912-03B · Contato dos oito apoios no salvo f22_ynrn
+
+Inspeção somente leitura das paletas e dos índices dos blocos já salvos em leve/saves/qa-smp-naval/region na seed 2235. Conferidos os quatro cantos após as rotações registradas no log. Em tide_fisher, rotação 2, X −22394 e −22390 combinados com Z 4117 e 4121, há spruce_log em Y97 e Y96 e dirt em Y95. Em tide_chemist, rotação 3, X −22090 e −22084 combinados com Z 3906 e 3910, spruce_log em Y92 toca dirt em Y91 e Y90. Oito apoios com contato contínuo, nenhum vão nesses pés. Não extrapolar a outras seeds nem à galeria. Nenhuma alteração de jogo ou reteste.

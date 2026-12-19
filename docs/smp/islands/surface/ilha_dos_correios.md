@@ -97,3 +97,5 @@ Compilação conjunta passou. Patch cumulativo contra 46d2038. Conferir 9/9, WOR
 ### Principal · 19/12 · f22_ynrn · seed 2235
 
 Torre com globo já visível do mar, mas ainda sem cais coberto e quase isolada. Seis de nove acessos confirmados. A grade não alcançou arquivo, triagem ou oficina. 472 pisos em 62 grupos e seis moradores registrados. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_dos_correios). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
+
+- 19/12 · S11-1912-01B/C · ilha_dos_correios · cskslo5g · 2235 · Mar mostra torre e cais. mail_pilot recuperado e nove lotes fotografados. Mapa parcial 803/7308. Rua aponta para flores na base da torre. Poucas fachadas e luzes visíveis do cais à noite. Corrigir composição e ligação do desembarque ao serviço postal, sem nivelar. Grade pendente do salvamento. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps e evidence/gradle.log). Pendente. Retestar apenas o que mudar.

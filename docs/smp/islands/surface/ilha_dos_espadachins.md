@@ -36,3 +36,17 @@ Vincular a forja do dojo ao treino dos dois alvos na clareira.
 Caderno 1714, conceito da principal, dojo ATi 35 × 40 × 29 e archery 11 × 20 × 12 da biblioteca privada. A oficina fica na bancada de ferraria do modelo em (-9,3,0) relativa ao centro horizontal. A fundação entra dois blocos no chão. O par de alvos em (3,2,-6) e (3,2,-4) envolve uma cerca de abeto. Só vale o par do chunk de treino escolhido por seed. A busca de clareiras agora planeja uma ocorrência por posto. Não importar modelos novos.
 
 Usar espada de ferro ou lingote na bancada para localizar o treino. Tocar com botão direito e espada de ferro nos dois alvos em qualquer ordem em até cinco segundos e voltar à bancada com três lingotes. Recompensa única simplyswords:iron_katana, confirmada no modelo e receita do JAR 1.70.2. Agachar preserva a bancada. Testar os dois sentidos, expiração, persistência, clareira realmente implantada, acesso à forja e pagamento. Compilação com patch passou. A planta BLOSSOM e a ausência dos mestres impedem aceite.
+
+
+
+### 19/12 · S11-1912-01B · implantação em revisão
+
+Substituir BLOSSOM pelo distrito de treinamento em torno do dojo.
+
+O patch cumulativo substitui a clareira isolada. Posição costeira por seed com recuo preferencial 70. O modelo dojo da ATi preserva as duas camadas de fundação e o piso da forja. Quatro ramos de 25 a 54 blocos. Treino no par real de alvos do archery, com rotação acompanhada pelo desafio. A residência dos mestres fornece a pista da forja quando o jogador fala com a mão vazia. Comércio no flecheiro. Escola com estante e púlpito, armeiro com rebolo e jardim de treino fora dos quartos.
+
+Inspeção em dois ângulos da família flower_forest_japanese em t_and_t-fabric-neoforge-1.13.11.jar. As coberturas pretas curvas e a iluminação âmbar acompanham o dojo. Descartadas as duas versões iguais da casa rosa de Create LTAB e a torre priest_house vertical. Em data/kaisyn/structure/village/flower_forest_japanese, as casas fletcher, weaponsmith, library, medium_house, large_house, small_house_2 e park usam plantas distintas. Postes de flower_forest_lamp_1 e trecho contínuo de 33 blocos de straight_03. Nove modelos privados, sete camas, uma mesa de flechas na loja. Conferido arquivo gerado sem ar, jigsaw ou spawner. Nenhum JAR ou NBT em Git.
+
+Gerar com python tools/ilha_dos_espadachins.py run. Levar ilha_dos_espadachins.nbt para config/tpirateswg/smp-structures no cliente descartável. compileJava em conjunto passou. Verificar nove lotes, mestres nas camas da residência, balcão, interior do dojo, desafio, telhados e chegada. A distribuição de sakuras precisa de comprovação visual.
+
+- 19/12 · S11-1912-01B/C · ilha_dos_espadachins · cskslo5g · 2235 · Versão BLOSSOM anterior a 9933b36. Falharam sakura, archery e wood_camp. A rua é uma vila genérica de madeira separada do dojo vermelho. Reprovada. Conferir na próxima implantação por rotas os nove modelos, ligação com alvos e unidade das fachadas com o dojo. Não recuperar a planta antiga. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps e evidence/gradle.log). Pendente. Retestar apenas o que mudar.

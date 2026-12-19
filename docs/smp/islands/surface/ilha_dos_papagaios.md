@@ -36,3 +36,7 @@ Seguir as aves entre as copas até a reserva de frutas do pomar.
 No conceito, os frutos ficam escondidos entre jacarandás. Conferidos os quatro tipos de folha de jacarandá no JAR do BWG 2.6.4 e as composteiras nos NBT orchard e sea_orchard. Com sementes de trigo, tocar as folhas observando um papagaio e um tucano em qualquer ordem. A composteira central ou a do pomar com baús dá a pista e libera uma maçã dourada por jogador. Ninhos e integração das copas ainda pendentes.
 
 compileJava em lote passou. Pendente em mundo descartável pela principal — fauna real, linha de visão, dois pomares e recompensa. Sem aceite.
+
+### Referência específica do autor · 19/12 · ninho-copa
+
+[Original recebido](../../references/autor-1912/ninho-copa.png). Ninho aberto de madeira 2 × 2 × 2 com ovo sobre ramo real de jacarandá na copa, respeitando tronco e folhagem. Restrita a esta peça. Pendente de implementação e comparação no cliente.

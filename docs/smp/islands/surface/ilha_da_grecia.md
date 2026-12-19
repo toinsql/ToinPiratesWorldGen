@@ -36,3 +36,7 @@ A implantação de apiary e picnic agora usa clareiras únicas por seed. A colme
 Nos mods, acropolis de Cataclysm é um conjunto fragmentado de combate. Os templos das vilas IBÉRICA, rústica e suíça têm coberturas e torres incompatíveis nos dois ângulos. Busca nominal nos oito arquivos sem templo grego. No acervo do autor, the-parthenon.nbt tem 55 × 40 × 109, com 346 blocos de ouro e 154 de ouro bruto. [29753.schem](https://www.minecraft-schematics.com/schematic/29753/) mede 203 × 71 × 113. Os dois excedem o encaixe sem corte. Não incorporados. Pesquisas seguintes em [Phantom](https://market.phantom-node.com/post/templo-griego-z4rqhh6z), [Minecraft Schematics](https://www.minecraft-schematics.com/schematic/17957/), [Shulkr](https://www.shulkr.com/en/schematics/uExXBtiu9btp/greek-temple-villager-trading-hall) e [Bloxelizer](https://bloxelizer.com/schematics/ancient-greek-temple). Respectivamente 94 × 38 × 59, acesso bloqueado pela verificação do site, blocos de enxofre posteriores ao preset e 107 × 43 × 51. Sem importação. SQUARE e bandstand não representam o conceito.
 
 compileJava em lote passou. Pendente em mundo descartável pela principal — colmeia, abelhas, coleta e comércio. Sem aceite.
+
+### Referência específica do autor · 19/12 · templo-comercial
+
+[Original recebido](../../references/autor-1912/templo-comercial.png). Templo de 25 × 18 × 35 pela legenda e planta, colunas claras, friso azul, frontão com balança, telha terracota, entrada e bancas no salão de trocas. Restrita a esta peça. Pendente de implementação e comparação no cliente.

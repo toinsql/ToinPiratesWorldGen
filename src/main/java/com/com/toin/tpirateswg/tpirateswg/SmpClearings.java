@@ -16,10 +16,51 @@ final class SmpClearings {
 
     List<Site> plan(NaturalChunkGenerator generator, NaturalIslands.Island island,
                     LevelHeightAccessor level, RandomState random) {
+        if(island.biomeIndex()==SmpTerrain.MEADOW)
+            return sites.computeIfAbsent(island,i->SmpLindaMeadow.plan(i,new SmpRouteHeights(generator,level,random)));
+        if(island.biomeIndex()==SmpTerrain.GUITAR)
+            return sites.computeIfAbsent(island,i->SmpGuitarCamp.plan(i,new SmpRouteHeights(generator,level,random)));
         var district=SmpPorts.get(island.biomeIndex());
         if(island.biomeIndex()==SmpTerrain.EGG)
             return sites.computeIfAbsent(island,i->SmpEggPasture.plan(generator,i,level,random));
+        if(island.biomeIndex()==SmpTerrain.ROSES)
+            return sites.computeIfAbsent(island,i->SmpLoveGarden.plan(i,new SmpRouteHeights(generator,level,random)));
         if(district==null || !district.uniqueClearings())return List.of();
+        if(district.theme().equals("seasons"))return sites.computeIfAbsent(island,i->{
+            // The stall and hives belong to the picnic clearing, not distant regional outposts.
+            var heights=new SmpRouteHeights(generator,level,random);
+            var picnic=new ChunkPos(i.x()>>4,i.z()>>4);
+            var selected=new ArrayList<Site>();
+            for(String name:district.outposts()) {
+                var rng=new SplittableRandom(i.salt()^name.hashCode());
+                Site best=null;
+                double cost=Double.POSITIVE_INFINITY;
+                for(int u=-2;u<=2;u++)for(int v=-2;v<=2;v++) {
+                    var cp=new ChunkPos(picnic.x+u,picnic.z+v);
+                    if(cp.equals(picnic) || selected.stream().anyMatch(s->s.chunk().equals(cp)))continue;
+                    int x=cp.getMiddleBlockX(),z=cp.getMiddleBlockZ();
+                    double distance=Math.hypot(x-i.x(),z-i.z());
+                    if(distance<14 || distance>39 || i.interior(x,z)<18)continue;
+                    int y=heights.at(x,z),lo=y,hi=y;
+                    for(int dx=-1;dx<=1;dx+=2)for(int dz=-1;dz<=1;dz+=2) {
+                        int h=heights.at(x+dx,z+dz);
+                        lo=Math.min(lo,h);
+                        hi=Math.max(hi,h);
+                    }
+                    if(lo<64 || hi-lo>1)continue;
+                    boolean hive=name.equals("apiary");
+                    double score=distance+Math.abs(y-district.floor())*3+8*(hi-lo)+rng.nextDouble(6)
+                            +(hive && (u<0 || v>0)?14:0);
+                    if(score<cost) {
+                        best=new Site(name,cp,hi,rng.nextInt(4));
+                        cost=score;
+                    }
+                }
+                if(best!=null)selected.add(best);
+                else com.mojang.logging.LogUtils.getLogger().error("Missing seasonal site {} {}",name,i.salt());
+            }
+            return List.copyOf(selected);
+        });
         return sites.computeIfAbsent(island,i->{
             List<Site> result=new ArrayList<>();
             int reach=(int)Math.ceil(i.radius()/16.);

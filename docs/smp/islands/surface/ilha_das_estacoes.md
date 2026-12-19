@@ -48,3 +48,10 @@ Triagem das alternativas externas em ordem de consulta — [market.phantom-node.
 ### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
 
 Manter o percurso livre da página 1732 e o piquenique CTOV. A tesoura registra uma amostra por bioma real. Pétalas, verde, mel e neve identificam respectivamente sakuras, campina, floresta outonal e coníferas nevadas. A lista de regiões restantes permite escolher o próximo desvio. Repetir o bioma não emite nova marca. Ao fechar as quatro amostras, regressar ao barril e usar a mão vazia para retirar seis cenouras douradas e reiniciar. Sem mudança de peças. O gramado vazio de g7cqe767 continua em revisão.
+
+
+
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+Conceito da principal consultado. A banca CTOV jungle/deco/stall_1 e o apiário plains/deco/beekeeper medem 3 × 4 × 3 e 3 × 3 × 3. Aproximar do piquenique 5 × 7 × 5 e de seu barril. Procurar duas clareiras em chunks distintos com centros de 14 a 39 blocos, preferindo o lado das sakuras para a colmeia. O bioma volta a decorar inclusive o centro. A transição ondulada dos quatro setores começa mais perto da toalha, com o apoio central limitado à largura de cinco blocos. Sem máscara de escavação nos postos sazonais.

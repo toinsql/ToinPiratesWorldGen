@@ -25,6 +25,8 @@ def verify(run, island):
     occupied = set()
     for name, sx, sy, sz, rotation in sites:
         cx, cy, cz, turn = map(int, (sx, sy, sz, rotation))
+        if name == "ilha_dos_espadachins_dojo":
+            cy -= 2  # SmpModels retains the two foundation layers under the dojo.
         model = lib[name]
         w, h, l = map(int, model["size"])
         checked = oriented = 0
