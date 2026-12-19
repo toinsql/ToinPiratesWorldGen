@@ -1,0 +1,64 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acervo de estruturas · PiratesWorldGen</title>
+<style>
+*{box-sizing:border-box}body{background:#101822;color:#e2ecee;margin:0;font:15px/1.45 system-ui}header{padding:22px 4vw 12px}h1{margin:0;font:32px Georgia}p{color:#a9becd;margin:8px 0}nav{display:flex;gap:10px;flex-wrap:wrap;background:#101822;position:sticky;top:0;padding:12px 4vw;border-bottom:1px solid #394756;align-items:center}
+input,select,button{padding:9px;background:#1b2a38;color:inherit;border-radius:5px;border:1px solid #476074;max-width:100%}button{cursor:pointer}button:disabled{opacity:.35}input{flex:1;min-width:200px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr));gap:14px;padding:18px 4vw}article{border-radius:9px;background:#182230;overflow:hidden}img{width:100%;display:block}section{padding:12px;overflow-wrap:anywhere}small{color:#85c7ba}b{display:block}span{color:#eac385}
+</style>
+<header><h1>Acervo de estruturas</h1><p>Dois ângulos da geometria NBT · cores aproximadas · blocos parciais representados por cubos · conectores em rosa. Examine os conjuntos montados em jogo antes de aprovar.</p></header>
+<nav><input id="term" placeholder="Buscar por mod, estrutura ou caminho" aria-label="Pesquisar"><select id="mode" aria-label="Filtrar">
+<option value="all">Mods e biblioteca local</option><option value="pack">Structure Pack</option><option value="recent">Structure Pack · último lote</option><option value="mods">Mods instalados</option><option value="import">Modelos importados</option><option value="unique">Sem cópias idênticas</option><option value="large">Porte grande (40+)</option><option value="parts">Com jigsaw</option><option value="error">Sem vista</option></select>
+<select id="order" aria-label="Ordenar pela geometria">
+<option value="source">Por origem</option><option value="mtime">Modificados recentemente</option><option value="low">Mais baixas e largas</option><option value="high">Mais altas e estreitas</option><option value="area">Maior base</option></select>
+<label><input type="checkbox" id="blind" style="min-width:auto"> Ocultar nomes</label>
+<button id="compare">Comparar (0)</button><button id="prev">Anterior</button><span id="info"></span><button id="next">Próxima</button></nav><main id="tiles"></main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), count=48;
+let page=0,rows=[],comparing=false;
+const selected=new Set();
+function score(r,mode){
+ if(mode==='mtime')return r.mtime||0;
+ if(!r.img)return -1;
+ const [x,y,z]=r.size;
+ return mode==='area'?x*z:mode==='low'?Math.sqrt(x*z)/y:y/Math.sqrt(x*z)
+}
+function updateButton(){
+ $('compare').textContent=(comparing?'Voltar ao acervo':'Comparar')+' ('+selected.size+')';
+ $('compare').disabled=!comparing&&!selected.size;
+}
+function filter(){
+ const seen=new Set(),query=$('term').value.toLowerCase().trim().split(/\s+/),m=$('mode').value;
+ rows=comparing?[...selected]:data.filter(r=>{
+ if((m==='recent'&&!r.recent)||(m==='mods'&&(r.private||r.pack))||(m==='pack'&&!r.pack)||(m==='import'&&!r.private))return false;
+ if(!query.every(w=>(r.mod+' '+r.path+' '+(r.parents||[]).join(' ')).toLowerCase().includes(w)))return false;
+ if(m==='unique'){if(!r.img||seen.has(r.sha))return false;seen.add(r.sha)}
+ return m==='large'?r.img&&Math.max(...r.size)>=40:m==='parts'?r.jigsaw:m==='error'?!r.img:true});
+ const order=$('order').value;
+ if(order!=='source'&&!comparing)rows.sort((a,b)=>score(b,order)-score(a,order));
+ page=0;show()
+}
+function show(){
+ updateButton();
+ $('tiles').replaceChildren();$('prev').disabled=!page;$('next').disabled=(page+1)*count>=rows.length;
+ $('info').textContent=rows.length+' arquivos · '+(rows.length?page+1:0)+' / '+Math.ceil(rows.length/count);
+ for(const r of rows.slice(page*count,(page+1)*count)){
+ const card=document.createElement('article'),box=document.createElement('section');
+ if(r.img){let img=document.createElement('img');img.loading='lazy';img.alt=$('blind').checked?'Geometria em dois ângulos':r.path;img.src=r.img;card.append(img)}
+ for(const [tag,text] of [['small',r.mod],['small',' · '+(r.parents?.join(', ')||'Sem vínculo resolvido')],['b',r.path],['span',r.error||r.size.join(' × ')+' · '+r.blocks+' blocos'+(r.jigsaw?' · jigsaw':'')+(r.warning?' · '+r.warning:'')]]){
+ if($('blind').checked&&tag!=='span')continue;
+ const el=document.createElement(tag);el.textContent=text;box.append(el)}
+ const pick=document.createElement('button');
+ pick.style.display='block';
+ const label=()=>pick.textContent=selected.has(r)?'Retirar da comparação':'Comparar esta peça';
+ label();pick.onclick=()=>{
+ if(selected.has(r))selected.delete(r);else selected.add(r);
+ if(comparing){if(!selected.size)comparing=false;filter()}else{label();updateButton()}
+ };
+ box.append(pick);
+ card.append(box);$('tiles').append(card)}
+ window.scrollTo(0,0)
+}
+$('compare').onclick=()=>{comparing=!comparing;filter()};
+$('blind').onchange=show;
+$('term').oninput=$('order').onchange=$('mode').onchange=filter;$('prev').onclick=()=>{page--;show()};$('next').onclick=()=>{page++;show()};filter()
+</script></html>

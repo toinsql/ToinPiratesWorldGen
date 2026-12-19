@@ -1,0 +1,33 @@
+# Lavandais
+
+Salmoura · Carta 2 · Repetível · Em desenvolvimento, sem aceite.
+
+Perfil `bioma_lavender_field` · [L379](../../MASTER_PLAN.md#L379) · [Índice das referências](../REFERENCIAS.md)
+
+## Composição e atividade
+
+Buscar lavanda e colmeias. [Pesquisa de composição](https://www.pinterest.com/ideas/cherry-blossom-bee-farm-minecraft/901879559962/). Preservar os trechos de lavanda entre clareiras com apiários. Comparar a linha do horizonte, profundidade e agrupamento da vegetação com as [seis imagens](../../qa/reports/QA_MONTANHAS.md).
+
+Modelo de referência local `apiary`. Fora do núcleo, procurar apiary, picnic em terreno compatível. Modelos filtrados pela biblioteca privada [dos acervos](../ESTRUTURAS.md). Origem por peça em tools/smp_salmoura.py. Conferir apoios, portas, interiores, rotação e iluminação.
+
+## Permissões
+
+- Bioma biomesoplenty:lavender_field, alternativa minecraft:plains. Minérios — minecraft:copper_ore.
+- Superfície — minecraft:bee, minecraft:rabbit, minecraft:sheep.
+- Subsolo — minecraft:dripstone_caves com minecraft:bat, minecraft:spider.
+- Sem balcão central. Verificar o recurso do bioma em cada ocorrência.
+
+## Verificação
+
+[QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Comparar todas as cópias.
+
+
+### 18/12 · Salmoura · seed 2235 · avaliação aberta
+
+Entre jacarandás e manchas de lavanda, procurar o apiário pelo voo das abelhas. Levar lavanda até uma abelha com néctar por três favos. Voltar com frascos do piquenique para colher mel.
+
+Na carta 2, buscar picnic perto da costa, com transição em torno de 100 blocos e uma tentativa por região de 5 × 5 chunks. Saque tpirateswg:chests/lavender no primeiro recipiente existente. A recompensa de exploração é individual por ocorrência. Ainda falta comprovar a atividade em sobrevivência.
+
+Destinos e postos herdados nesta revisão, em ordem de função — apiary, picnic. Ver [procedências e restrições](../../qa/reports/QA_ESTRUTURAS.md#salmoura--18-de-dezembro--acesso-e-habitats). A reutilização de peças fora de vila de mod continua bloqueando o aceite.
+
+Triagem das alternativas externas em ordem de consulta — [market.phantom-node.com](https://market.phantom-node.com/post/flower-farm-l29wtt20) · [minecraft-schematics.com](https://www.minecraft-schematics.com/schematic/29468/) · [shulkr.com](https://www.shulkr.com/en/schematics/sRg3FbuW9LOa/dappled-witch-house) · [bloxelizer.com](https://bloxelizer.com/schematics/macherberry-4x4-v1-1). Nenhum arquivo externo novo foi incorporado. Autoria, gratuidade, versão e licença não confirmadas para adoção. Manter a pesquisa de descobertas secundárias. A comparação de diversidade e a visita livre continuam abertas.

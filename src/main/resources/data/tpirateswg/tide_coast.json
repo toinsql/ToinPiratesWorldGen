@@ -1,0 +1,185 @@
+{
+  "harborOffset": 23,
+  "grottoZ": -64,
+  "harborDrift": 6,
+  "pieces": [
+    {
+      "model": "tide_bazaar",
+      "zone": "water",
+      "x": 53,
+      "z": 42,
+      "y": 63,
+      "turn": 0
+    },
+    {
+      "model": "tide_boathouse",
+      "zone": "water",
+      "x": 30,
+      "z": 56,
+      "y": 63,
+      "turn": 1
+    },
+    {
+      "model": "tide_charts",
+      "zone": "water",
+      "x": 5,
+      "z": 56,
+      "y": 63,
+      "turn": 0,
+      "loot": "shipwreck_map"
+    },
+    {
+      "model": "tide_angler",
+      "zone": "water",
+      "x": -14,
+      "z": 37,
+      "y": 63,
+      "turn": 3,
+      "loot": "village/village_fisher"
+    },
+    {
+      "model": "tide_vault",
+      "zone": "cavern",
+      "x": -44,
+      "z": -18,
+      "y": 85,
+      "turn": 0,
+      "loot": "buried_treasure"
+    },
+    {
+      "model": "tide_vault_stairs",
+      "zone": "cavern",
+      "x": -44,
+      "z": -10,
+      "y": 83,
+      "turn": 1
+    },
+    {
+      "model": "tide_trident",
+      "x": -3,
+      "z": 8,
+      "y": 65,
+      "turn": 0,
+      "zone": "land",
+      "loot": "underwater_ruin_small"
+    },
+    {
+      "model": "tide_quay",
+      "x": 6,
+      "z": 38,
+      "y": 63,
+      "turn": 0,
+      "zone": "water",
+      "loot": "shipwreck_supply"
+    },
+    {
+      "model": "tide_gangway",
+      "x": 22,
+      "z": 42,
+      "y": 63,
+      "turn": 1,
+      "zone": "water"
+    },
+    {
+      "model": "tide_wheel",
+      "x": 34,
+      "z": 38,
+      "y": 63,
+      "turn": 0,
+      "zone": "water",
+      "loot": "shipwreck_map"
+    },
+    {
+      "model": "tide_pilot",
+      "x": -16,
+      "z": 14,
+      "y": 66,
+      "turn": 2,
+      "zone": "land"
+    },
+    {
+      "model": "tide_forge",
+      "x": 17,
+      "z": 9,
+      "y": 68,
+      "turn": 2,
+      "zone": "land",
+      "loot": "village/village_weaponsmith"
+    },
+    {
+      "model": "tide_watch",
+      "x": 29,
+      "z": 19,
+      "y": 70,
+      "turn": 1,
+      "zone": "land"
+    },
+    {
+      "model": "tide_inn",
+      "x": 5,
+      "z": -6,
+      "y": 74,
+      "turn": 2,
+      "zone": "land",
+      "loot": "village/village_cartographer"
+    },
+    {
+      "model": "tide_cloth",
+      "x": -6,
+      "z": 21,
+      "y": 65,
+      "turn": 2,
+      "zone": "land"
+    },
+    {
+      "model": "tide_fruit",
+      "x": 6,
+      "z": 20,
+      "y": 65,
+      "turn": 2,
+      "zone": "land"
+    },
+    {
+      "model": "tide_fish",
+      "x": 10,
+      "z": 15,
+      "y": 66,
+      "turn": 3,
+      "zone": "land"
+    },
+    {
+      "model": "tide_lane",
+      "x": 0,
+      "z": 20,
+      "y": 65,
+      "turn": 0,
+      "zone": "path"
+    },
+    {
+      "model": "tide_lamp",
+      "x": -3,
+      "z": 24,
+      "y": 64,
+      "turn": 0,
+      "zone": "land"
+    },
+    {
+      "model": "tide_corsair",
+      "x": -22,
+      "z": 95,
+      "y": 62,
+      "turn": 0,
+      "zone": "sea",
+      "loot": "shipwreck_treasure"
+    },
+    {
+      "model": "tide_lantern",
+      "x": -44,
+      "z": -31,
+      "y": 145,
+      "turn": 3,
+      "zone": "peak",
+      "loot": "underwater_ruin_big"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "tpirateswg:natural_overworld",
+      "generator": {
+        "type": "tpirateswg:natural_islands",
+        "settings": "tpirateswg:coastal_overworld",
+        "sea_barriers": true,
+        "biome_source": {
+          "submerged_shelf": true,
+          "oceans": [
+            "tpirateswg:polo_americio",
+            "tpirateswg:larimar",
+            "tpirateswg:mar_salmoura",
+            "tpirateswg:mar_heliotropio",
+            "tpirateswg:polo_selenio"
+          ],
+          "islands": [
+            [
+              "tpirateswg:cat_island",
+              "tpirateswg:birchnew"
+            ],
+            [
+              "tpirateswg:birchnew",
+              "tpirateswg:snowytaiganew"
+            ],
+            [
+              "tpirateswg:plainsnew",
+              "tpirateswg:forestnew",
+              "tpirateswg:candy_land"
+            ],
+            [
+              "tpirateswg:mar_radioativo",
+              "tpirateswg:plainsnew"
+            ],
+            [
+              "tpirateswg:mar_radioativo",
+              "tpirateswg:forestnew"
+            ]
+          ],
+          "classic_layout": true,
+          "preferred_islands": "#tpirateswg:preferred_islands"
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:nether",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:end",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        }
+      }
+    }
+  }
+}

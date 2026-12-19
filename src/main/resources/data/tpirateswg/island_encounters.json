@@ -1,0 +1,28 @@
+{
+  "ilha_dos_pequeninos": [
+    {
+      "structure": "nova_structures:remnant_ruin_smith",
+      "minInland": 120,
+      "maxInland": 450,
+      "maxRise": 5,
+      "radius": 16,
+      "mod": "mr_dungeons_andtaverns"
+    },
+    {
+      "structure": "nova_structures:remnant_medium_remnant",
+      "minInland": 55,
+      "maxInland": 230,
+      "maxRise": 4,
+      "radius": 14,
+      "mod": "mr_dungeons_andtaverns"
+    },
+    {
+      "structure": "nova_structures:well_oak",
+      "minInland": 190,
+      "maxInland": 540,
+      "maxRise": 4,
+      "radius": 14,
+      "mod": "mr_dungeons_andtaverns"
+    }
+  ]
+}

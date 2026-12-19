@@ -1,12 +1,23 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -14,333 +25,234 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.level.Level;
-import java.util.Optional;
 
 public class LoguePoseItem extends Item {
+    static final String DESTINATIONS = "MagneticDestinations";
+    private final LogPoseSea sea;
+    private final int heads;
 
-    public LoguePoseItem(Properties properties) {
+    LoguePoseItem(Properties properties, LogPoseSea sea, int heads) {
         super(properties);
+        this.sea = sea;
+        this.heads = heads;
     }
+
+    LogPoseSea sea() { return sea; }
+    int heads() { return heads; }
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (level.isClientSide() || !(entity instanceof Player player)) return;
-
-        CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-        CompoundTag tag = customData.copyTag();
-        boolean tagChanged = false;
-
-        int playerX = player.getBlockX();
-        int playerZ = player.getBlockZ();
-        int playerY = player.getBlockY();
-
-        int cellX = Math.floorDiv(playerX, IslandMath.CELL_SIZE);
-        int cellZ = Math.floorDiv(playerZ, IslandMath.CELL_SIZE);
-        boolean isOnAnyLand = false;
-        int currentCx = 0;
-        int currentCz = 0;
-
-        long[] visited = tag.contains("Visited") ? tag.getLongArray("Visited") : new long[0];
-
-        // Escaneia a ilha local
-        for (int cx = cellX - 1; cx <= cellX + 1; cx++) {
-            for (int cz = cellZ - 1; cz <= cellZ + 1; cz++) {
-                long hash = getIslandHash(cx, cz);
-                boolean alreadyVisited = false;
-                for (long v : visited) {
-                    if (v == hash) { alreadyVisited = true; break; }
-                }
-
-                if (!alreadyVisited) {
-                    IslandMath.IslandData island = new IslandMath.IslandData(cx, cz);
-                    if (island.isInsideDemarcation(playerX, playerZ, 8.0)) {
-                        isOnAnyLand = true;
-                        currentCx = cx;
-                        currentCz = cz;
-                        break;
-                    }
-                }
+        if (!(level instanceof ServerLevel server) || !(entity instanceof Player player)) return;
+        var navigation = new IslandNavigation(server);
+        var previous = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+        var data = previous.copyTag();
+        long now = server.getGameTime();
+        if (!navigation.available()) {
+            if (data.contains("RechargeStart")) {
+                pause(data, now);
+                write(stack, previous, data);
+                name(stack, data, now);
             }
-            if (isOnAnyLand) break;
+            return;
         }
+        migrate(stack, data, navigation);
 
-        boolean isOnLand = isOnAnyLand && playerY >= 61;
-        long currentTime = level.getGameTime();
-
-        // =========================================================
-        // FASE DE DETECÇÃO (NOVO CAMPO MAGNÉTICO - 5 SEGUNDOS)
-        // =========================================================
-        if (tag.contains("DetectionStart")) {
-            int detCx = tag.getInt("DetectionCx");
-            int detCz = tag.getInt("DetectionCz");
-
-            if (!isOnLand || currentCx != detCx || currentCz != detCz) {
-                tag.remove("DetectionStart");
-                tag.remove("DetectionCx");
-                tag.remove("DetectionCz");
-                tagChanged = true;
-                player.displayClientMessage(Component.literal("§cDetecção cancelada!"), true);
-            } else {
-                long elapsed = currentTime - tag.getLong("DetectionStart");
-
-                if (elapsed >= 100) {
-                    tag.remove("RechargeStart");
-                    tag.remove("RechargeDuration");
-                    tag.remove("PauseTick"); // Limpa qualquer freeze anterior
-
-                    tag.putLong("RechargeStart", currentTime);
-                    tag.putLong("RechargeDuration", 12000 + level.random.nextInt(36001));
-                    tag.putInt("RecordingCx", currentCx);
-                    tag.putInt("RecordingCz", currentCz);
-
-                    tag.remove("DetectionStart");
-                    tag.remove("DetectionCx");
-                    tag.remove("DetectionCz");
-                    tagChanged = true;
-
-                    level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8F, 1.0F);
-                    player.displayClientMessage(Component.literal("§aO campo magnético desta ilha começou a ser gravado."), true);
-                } else {
-                    if (elapsed % 20 == 0) {
-                        long segundosFaltando = 5 - (elapsed / 20);
-                        player.displayClientMessage(Component.literal("§6Você entrou em outra ilha! Detectando novo campo magnético..."), true);
-                    }
-                }
-            }
-
-            if (stack.has(DataComponents.LODESTONE_TRACKER)) {
-                stack.remove(DataComponents.LODESTONE_TRACKER);
-                tagChanged = true;
-            }
-
-        } else {
-            // =========================================================
-            // MÁQUINA DE ESTADOS PADRÃO DO LOG POSE
-            // =========================================================
-            if (tag.contains("RechargeStart")) { // GRAVANDO ATIVAMENTE
-                long startTick = tag.getLong("RechargeStart");
-                long duration = tag.getLong("RechargeDuration");
-                long elapsed = currentTime - startTick;
-
-                if (isOnLand) {
-                    if (tag.contains("RecordingCx") && (currentCx != tag.getInt("RecordingCx") || currentCz != tag.getInt("RecordingCz"))) {
-                        tag.putLong("DetectionStart", currentTime);
-                        tag.putInt("DetectionCx", currentCx);
-                        tag.putInt("DetectionCz", currentCz);
-                        tagChanged = true;
-
-                        level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 1.0F, 0.5F);
-                        player.displayClientMessage(Component.literal("§6Detectando novo campo magnético..."), true);
-                    }
-                    else if (elapsed >= duration) {
-                        long islandHash = getIslandHash(currentCx, currentCz);
-                        long[] newVisited = new long[visited.length + 1];
-                        System.arraycopy(visited, 0, newVisited, 0, visited.length);
-                        newVisited[visited.length] = islandHash;
-                        tag.putLongArray("Visited", newVisited);
-
-                        tag.putInt("LastRecordedCx", currentCx);
-                        tag.putInt("LastRecordedCz", currentCz);
-
-                        tag.remove("TargetCellX");
-                        tag.remove("TargetCellZ");
-                        tag.remove("RechargeStart");
-                        tag.remove("RechargeDuration");
-                        tag.remove("RecordingCx");
-                        tag.remove("RecordingCz");
-                        tag.remove("PauseTick"); // Limpeza total
-                        tagChanged = true;
-
-                        level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 1.0F);
-                        player.displayClientMessage(Component.literal("§aGravação concluída. O Log Pose agora aponta para a próxima ilha."), true);
-                    }
-                } else {
-                    // SAIU DA ILHA: PAUSA E SALVA O TICK EXATO DO FREEZE!
-                    tag.putLong("RechargeDuration", duration - elapsed);
-                    tag.putLong("PauseTick", currentTime);
-                    tag.remove("RechargeStart");
-                    tagChanged = true;
-
-                    level.playSound(null, player.blockPosition(), SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.PLAYERS, 1.0F, 1.5F);
-                    player.displayClientMessage(Component.literal("§cVocê saiu da ilha! A gravação foi pausada."), true);
-                }
-
-                if (stack.has(DataComponents.LODESTONE_TRACKER)) {
-                    stack.remove(DataComponents.LODESTONE_TRACKER);
-                    tagChanged = true;
-                }
-
-            } else if (tag.contains("RechargeDuration")) { // ESTÁ PAUSADO
-                if (isOnLand) {
-                    if (tag.contains("RecordingCx") && (currentCx != tag.getInt("RecordingCx") || currentCz != tag.getInt("RecordingCz"))) {
-                        tag.putLong("DetectionStart", currentTime);
-                        tag.putInt("DetectionCx", currentCx);
-                        tag.putInt("DetectionCz", currentCz);
-                        tagChanged = true;
-
-                        level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 1.0F, 0.5F);
-                        player.displayClientMessage(Component.literal("§6Detectando novo campo magnético..."), true);
-                    } else {
-                        // MESMA ILHA: RETOMA A GRAVAÇÃO E APAGA O FREEZE
-                        tag.putLong("RechargeStart", currentTime);
-                        tag.remove("PauseTick");
-                        tagChanged = true;
-
-                        level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8F, 1.0F);
-                        player.displayClientMessage(Component.literal("§aGravação retomada."), true);
-                    }
-                }
-                if (stack.has(DataComponents.LODESTONE_TRACKER)) {
-                    stack.remove(DataComponents.LODESTONE_TRACKER);
-                    tagChanged = true;
-                }
-
-            } else { // VIAJANDO OU BUSCANDO PRIMEIRA ILHA
-                if (isOnLand) {
-                    tag.putLong("RechargeStart", currentTime);
-                    tag.putLong("RechargeDuration", 12000 + level.random.nextInt(36001));
-
-                    tag.putInt("RecordingCx", currentCx);
-                    tag.putInt("RecordingCz", currentCz);
-                    tagChanged = true;
-
-                    level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8F, 1.0F);
-                    player.displayClientMessage(Component.literal("§aO campo magnético desta ilha começou a ser gravado."), true);
-
-                    if (stack.has(DataComponents.LODESTONE_TRACKER)) {
-                        stack.remove(DataComponents.LODESTONE_TRACKER);
-                        tagChanged = true;
-                    }
-                } else {
-                    if (!tag.contains("TargetCellX")) {
-                        findAndSetNextIsland(playerX, playerZ, tag, visited, level);
-                        tagChanged = true;
-                    }
-
-                    int targetCx = tag.getInt("TargetCellX");
-                    int targetCz = tag.getInt("TargetCellZ");
-
-                    if (!stack.has(DataComponents.LODESTONE_TRACKER)) {
-                        IslandMath.IslandData targetIsland = new IslandMath.IslandData(targetCx, targetCz);
-                        BlockPos targetPos = new BlockPos(targetIsland.centerX, 63, targetIsland.centerZ);
-                        stack.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(level.dimension(), targetPos)), false));
-                        tagChanged = true;
-                    }
-                }
+        var recording = currentRecording(data, navigation);
+        var field = navigation.fieldAt(player.getBlockX(), player.getY(), player.getBlockZ());
+        var contact = navigation.touchingLand(player);
+        if (field == null) field = contact;
+        if (heads == 3 && contact == null) {
+            var moored = navigation.dockedBoat(player);
+            if (navigation.belongsToSea(sea, moored)) {
+                contact = moored;
+                if (field == null) field = moored;
             }
         }
 
-        // =========================================================
-        // NOME DINÂMICO E CORES NA HOTBAR
-        // =========================================================
-        String dynamicName = "§fLog Pose";
-
-        if (tag.contains("DetectionStart")) {
-            dynamicName = "§6Log Pose [Detectando...]";
-        } else if (tag.contains("RechargeStart")) {
-            long startTick = tag.getLong("RechargeStart");
-            long duration = tag.getLong("RechargeDuration");
-            long elapsed = currentTime - startTick;
-            long remainingTicks = duration - elapsed;
-            if (remainingTicks < 0) remainingTicks = 0;
-            long minutes = remainingTicks / 1200;
-
-            dynamicName = "§eLog Pose [" + minutes + "m]";
-        } else if (tag.contains("RechargeDuration")) {
-            dynamicName = "§cLog Pose";
-        } else if (tag.contains("TargetCellX")) {
-            dynamicName = "§aLog Pose";
+        if (recording != null && recording.equals(field)) {
+            if (!data.contains("RechargeStart")) {
+                data.putLong("RechargeStart", now);
+                data.remove("PauseTick");
+                message(player, "resume", ChatFormatting.GREEN);
+            }
+            if (remaining(data, now) == 0) {
+                complete(data, recording);
+                server.playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, .8f, 1);
+                message(player, "complete", ChatFormatting.GREEN);
+            }
+        } else if (navigation.belongsToSea(sea, contact) && !visited(data, contact)) {
+            begin(data, player, contact, now);
+            server.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, .8f, 1);
+            message(player, "start", ChatFormatting.GREEN);
+        } else if (data.contains("RechargeStart")) {
+            pause(data, now);
+            message(player, "pause", ChatFormatting.RED);
         }
 
-        Component correctName = Component.literal(dynamicName)
-                .withStyle(net.minecraft.network.chat.Style.EMPTY.withItalic(false));
-
-        if (!stack.has(DataComponents.ITEM_NAME) || !stack.get(DataComponents.ITEM_NAME).equals(correctName)) {
-            stack.set(DataComponents.ITEM_NAME, correctName);
-            tagChanged = true;
+        boolean tracking = heads == 3 || !data.contains("RechargeDuration");
+        if (tracking && !data.contains(DESTINATIONS) && now >= data.getLong("NextSearch")) {
+            var targets = findDestinations(navigation, player, data);
+            if (targets.isEmpty()) data.putLong("NextSearch", now + 100);
+            else {
+                data.put(DESTINATIONS, targets);
+                var first = targets.getCompound(0);
+                data.putInt("TargetCellX", first.getInt("CellX"));
+                data.putInt("TargetCellZ", first.getInt("CellZ"));
+                data.remove("NextSearch");
+            }
         }
+        var targets = data.getList(DESTINATIONS, Tag.TAG_COMPOUND);
+        if (tracking && !targets.isEmpty()) {
+            var destination = BlockPos.of(targets.getCompound(0).getLong("Position"));
+            var tracker = new LodestoneTracker(Optional.of(GlobalPos.of(server.dimension(), destination)), false);
+            if (!tracker.equals(stack.get(DataComponents.LODESTONE_TRACKER))) stack.set(DataComponents.LODESTONE_TRACKER, tracker);
+        } else if (stack.has(DataComponents.LODESTONE_TRACKER)) stack.remove(DataComponents.LODESTONE_TRACKER);
+        write(stack, previous, data);
+        name(stack, data, now);
+    }
 
-        if (tagChanged) {
-            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+    private IslandNavigation.Island currentRecording(CompoundTag data, IslandNavigation navigation) {
+        if (!data.contains("RechargeDuration") || !data.contains("RecordingCx")) return null;
+        var island = navigation.island(data.getInt("RecordingCx"), data.getInt("RecordingCz"));
+        return navigation.belongsToSea(sea, island) ? island : null;
+    }
+
+    private void migrate(ItemStack stack, CompoundTag data, IslandNavigation navigation) {
+        if (!data.getString("IslandMap").equals(navigation.mapId())) {
+            if (data.contains("IslandMap") || !navigation.mapId().equals("classic")) {
+                data.remove("Visited");
+                data.remove("LastRecordedCx");
+                data.remove("LastRecordedCz");
+                clearRecording(data);
+            }
+            data.putString("IslandMap", navigation.mapId());
+            resetRoute(data);
+        }
+        if (data.getInt("MagneticVersion") != 1) {
+            data.remove("DetectionStart");
+            data.remove("DetectionCx");
+            data.remove("DetectionCz");
+            stack.remove(DataComponents.LODESTONE_TRACKER);
+            resetRoute(data);
+            if (currentRecording(data, navigation) == null) clearRecording(data);
+            var entries = Arrays.stream(data.getLongArray("Visited")).filter(key -> navigation.belongsToSea(sea,
+                    navigation.island((int) key, (int) (key >> 32)))).toArray();
+            data.putLongArray("Visited", entries);
+            data.putInt("MagneticVersion", 1);
         }
     }
 
-    private void findAndSetNextIsland(int playerX, int playerZ, CompoundTag tag, long[] visited, Level level) {
-        int originX = playerX;
-        int originZ = playerZ;
-        int cellX = Math.floorDiv(playerX, IslandMath.CELL_SIZE);
-        int cellZ = Math.floorDiv(playerZ, IslandMath.CELL_SIZE);
+    private static void begin(CompoundTag data, Player player, IslandNavigation.Island island, long now) {
+        clearRecording(data);
+        resetRoute(data);
+        data.putInt("RecordingCx", island.cellX());
+        data.putInt("RecordingCz", island.cellZ());
+        data.putLong("RechargeStart", now);
+        var random = RandomSource.create(now ^ player.getUUID().getLeastSignificantBits()
+                ^ Mth.getSeed(island.cellX(), 0, island.cellZ()));
+        data.putLong("RechargeDuration", 12000 + random.nextInt(36001));
+    }
 
-        if (tag.contains("LastRecordedCx") && tag.contains("LastRecordedCz")) {
-            int lastCx = tag.getInt("LastRecordedCx");
-            int lastCz = tag.getInt("LastRecordedCz");
-            IslandMath.IslandData lastIsland = new IslandMath.IslandData(lastCx, lastCz);
-            originX = lastIsland.centerX;
-            originZ = lastIsland.centerZ;
-            cellX = lastCx;
-            cellZ = lastCz;
-        }
+    private static void complete(CompoundTag data, IslandNavigation.Island island) {
+        var visited = data.getLongArray("Visited");
+        var updated = Arrays.copyOf(visited, visited.length + 1);
+        updated[visited.length] = key(island);
+        data.putLongArray("Visited", updated);
+        data.putInt("LastRecordedCx", island.cellX());
+        data.putInt("LastRecordedCz", island.cellZ());
+        clearRecording(data);
+        resetRoute(data);
+    }
 
-        double minDistance = Double.MAX_VALUE;
-        java.util.List<IslandMath.IslandData> allUnvisited = new java.util.ArrayList<>();
-
-        for (int r = 1; r <= 8; r++) {
-            for (int cx = cellX - r; cx <= cellX + r; cx++) {
-                for (int cz = cellZ - r; cz <= cellZ + r; cz++) {
-                    if (Math.max(Math.abs(cx - cellX), Math.abs(cz - cellZ)) == r) {
-                        long hash = getIslandHash(cx, cz);
-                        boolean alreadyVisited = false;
-                        for (long v : visited) {
-                            if (v == hash) { alreadyVisited = true; break; }
-                        }
-
-                        if (!alreadyVisited) {
-                            IslandMath.IslandData potentialIsland = new IslandMath.IslandData(cx, cz);
-
-                            if (!potentialIsland.isValid) continue;
-
-                            double deltaX = potentialIsland.centerX - originX;
-                            double deltaZ = potentialIsland.centerZ - originZ;
-                            double dist = Math.sqrt(deltaX * deltaX + deltaZ * deltaZ);
-
-                            allUnvisited.add(potentialIsland);
-                            if (dist < minDistance) {
-                                minDistance = dist;
-                            }
-                        }
-                    }
-                }
-            }
-            if (minDistance != Double.MAX_VALUE && (r * IslandMath.CELL_SIZE > minDistance + 3000)) {
-                break;
-            }
-        }
-
-        if (!allUnvisited.isEmpty()) {
-            java.util.List<IslandMath.IslandData> validCandidates = new java.util.ArrayList<>();
-            double maxAllowedDistance = minDistance + 400.0;
-
-            for (IslandMath.IslandData island : allUnvisited) {
-                double deltaX = island.centerX - originX;
-                double deltaZ = island.centerZ - originZ;
-                double dist = Math.sqrt(deltaX * deltaX + deltaZ * deltaZ);
-
-                if (dist <= maxAllowedDistance) {
-                    validCandidates.add(island);
-                }
-            }
-
-            IslandMath.IslandData chosen = validCandidates.get(level.random.nextInt(validCandidates.size()));
-            tag.putInt("TargetCellX", chosen.cx);
-            tag.putInt("TargetCellZ", chosen.cz);
-
-        } else {
-            tag.putInt("TargetCellX", cellX);
-            tag.putInt("TargetCellZ", cellZ);
+    private static void clearRecording(CompoundTag data) {
+        for (String key : List.of("RechargeStart", "RechargeDuration", "PauseTick", "RecordingCx", "RecordingCz")) {
+            data.remove(key);
         }
     }
 
-    private long getIslandHash(int cx, int cz) {
-        return ((long) cx & 0xFFFFFFFFL) | (((long) cz & 0xFFFFFFFFL) << 32);
+    private static void resetRoute(CompoundTag data) {
+        for (String key : List.of(DESTINATIONS, "TargetCellX", "TargetCellZ", "NextSearch")) data.remove(key);
+    }
+
+    private static void pause(CompoundTag data, long now) {
+        data.putLong("RechargeDuration", remaining(data, now));
+        data.putLong("PauseTick", now);
+        data.remove("RechargeStart");
+    }
+
+    static long remaining(CompoundTag data, long now) {
+        long spent = data.contains("RechargeStart") ? Math.max(0, now - data.getLong("RechargeStart")) : 0;
+        return Math.max(0, data.getLong("RechargeDuration") - spent);
+    }
+
+    private static long key(IslandNavigation.Island island) {
+        return (island.cellX() & 0xffffffffL) | ((long) island.cellZ() << 32);
+    }
+
+    private static boolean visited(CompoundTag data, IslandNavigation.Island island) {
+        long key = key(island);
+        for (long previous : data.getLongArray("Visited")) if (previous == key) return true;
+        return false;
+    }
+
+    private record Candidate(IslandNavigation.Island island, double distance) {}
+
+    private ListTag findDestinations(IslandNavigation navigation, Player player, CompoundTag data) {
+        var anchor = currentRecording(data, navigation);
+        if (anchor == null && data.contains("LastRecordedCx")) {
+            anchor = navigation.island(data.getInt("LastRecordedCx"), data.getInt("LastRecordedCz"));
+        }
+        int x = navigation.belongsToSea(sea, anchor) ? anchor.x() : player.getBlockX();
+        int z = navigation.belongsToSea(sea, anchor) ? anchor.z() : player.getBlockZ();
+        int cellSize = navigation.cellSize();
+        int cellX = Math.floorDiv(x, cellSize);
+        int cellZ = Math.floorDiv(navigation.nearestZ(sea,z), cellSize);
+        var excluded = currentRecording(data, navigation);
+        var candidates = new ArrayList<Candidate>();
+        for (int cz = cellZ - 10; cz <= cellZ + 10; cz++) {
+            for (int cx = cellX - 10; cx <= cellX + 10; cx++) {
+                var island = navigation.island(cx, cz);
+                if (!navigation.belongsToSea(sea, island) || island.equals(excluded) || visited(data, island)) continue;
+                candidates.add(new Candidate(island, Math.hypot(island.x() - (double) x, island.z() - (double) z)));
+            }
+        }
+        candidates.sort(Comparator.comparingDouble(Candidate::distance));
+        var result = new ListTag();
+        for (var candidate : candidates) {
+            var island = candidate.island;
+            var target = navigation.destination(island);
+            if (target == null) continue;
+            var entry = new CompoundTag();
+            entry.putInt("CellX", island.cellX());
+            entry.putInt("CellZ", island.cellZ());
+            entry.putLong("Position", target.asLong());
+            int instability = RandomSource.create(navigation.level().getSeed() ^ Mth.getSeed(
+                    island.cellX(), 0, island.cellZ())).nextInt(4);
+            entry.putInt("Instability", instability);
+            result.add(entry);
+            if (result.size() == heads) break;
+        }
+        return result;
+    }
+
+    private static void write(ItemStack stack, CustomData previous, CompoundTag data) {
+        var updated = CustomData.of(data);
+        if (!updated.equals(previous)) stack.set(DataComponents.CUSTOM_DATA, updated);
+    }
+
+    private void name(ItemStack stack, CompoundTag data, long now) {
+        var name = Component.translatable(getDescriptionId());
+        if (data.contains("RechargeStart")) {
+            long minutes = (remaining(data, now) + 1199) / 1200;
+            name.append(Component.literal(" [" + minutes + "m]").withStyle(ChatFormatting.YELLOW));
+        } else if (data.contains("RechargeDuration")) {
+            name.append(Component.translatable("logpose.status.paused").withStyle(ChatFormatting.RED));
+        }
+        if (!name.equals(stack.get(DataComponents.ITEM_NAME))) stack.set(DataComponents.ITEM_NAME, name);
+    }
+
+    private static void message(Player player, String event, ChatFormatting color) {
+        player.displayClientMessage(Component.translatable("logpose.message." + event).withStyle(color), true);
     }
 }
+

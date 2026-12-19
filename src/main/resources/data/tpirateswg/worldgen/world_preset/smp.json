@@ -1,0 +1,4439 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "tpirateswg:natural_overworld",
+      "generator": {
+        "type": "tpirateswg:natural_islands",
+        "settings": "tpirateswg:coastal_overworld",
+        "sea_barriers": true,
+        "biome_source": {
+          "submerged_shelf": true,
+          "oceans": [
+            "tpirateswg:polo_americio",
+            "tpirateswg:larimar",
+            "tpirateswg:mar_salmoura",
+            "tpirateswg:mar_heliotropio",
+            "tpirateswg:polo_selenio"
+          ],
+          "islands": [
+            [
+              "tpirateswg:cat_island",
+              "tpirateswg:birchnew"
+            ],
+            [
+              "tpirateswg:birchnew",
+              "tpirateswg:snowytaiganew"
+            ],
+            [
+              "tpirateswg:plainsnew",
+              "tpirateswg:forestnew",
+              "tpirateswg:candy_land"
+            ],
+            [
+              "tpirateswg:mar_radioativo",
+              "tpirateswg:plainsnew"
+            ],
+            [
+              "tpirateswg:mar_radioativo",
+              "tpirateswg:forestnew"
+            ]
+          ],
+          "classic_layout": true,
+          "preferred_islands": "#tpirateswg:smp_templates",
+          "smp": {
+            "layout_version": 2,
+            "extent": 37800,
+            "polar_start": 27300,
+            "size_percent": 100,
+            "catalog": [
+              {
+                "id": "reino_central",
+                "name": "Reino Central",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:mediterranean_forest",
+                "base": "minecraft:plains",
+                "cave": "biomesoplenty:mediterranean_forest",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [],
+                "cave_mobs": []
+              },
+              {
+                "id": "quatro_ilhas_dos_naufragos",
+                "name": "Quatro Ilhas dos Náufragos",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:rainbow_beach",
+                "base": "minecraft:plains",
+                "cave": "biomeswevegone:rainbow_beach",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:turtle",
+                  "minecraft:tropical_fish"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_dos_campos",
+                "name": "Ilha dos Campos",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:barley_fields",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:cow",
+                  "minecraft:sheep",
+                  "minecraft:chicken",
+                  "naturalist:turkey",
+                  "crittersandcompanions:ladybug"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:glow_squid",
+                  "alexsmobs:cockroach"
+                ]
+              },
+              {
+                "id": "ilha_tropical",
+                "name": "Ilha Tropical",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:tropics",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "alexsmobs:seagull",
+                  "minecraft:tropical_fish",
+                  "minecraft:dolphin",
+                  "naturalist:crab"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:axolotl",
+                  "minecraft:glow_squid",
+                  "alexsmobs:cockroach"
+                ]
+              },
+              {
+                "id": "ilha_dos_papagaios",
+                "name": "Ilha dos Papagaios",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:jacaranda_jungle",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "alexsmobs:toucan",
+                  "alexsmobs:hummingbird",
+                  "crittersandcompanions:leaf_insect"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:glow_squid",
+                  "alexsmobs:centipede_head"
+                ]
+              },
+              {
+                "id": "ilha_dos_pandas",
+                "name": "Ilha dos Pandas",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:bamboo_forest",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:panda",
+                  "crittersandcompanions:stick_bug",
+                  "naturalist:dragonfly"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:axolotl",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_dos_pandas_vermelhos",
+                "name": "Ilha dos Pandas Vermelhos",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:autumnal_maple_forest",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "crittersandcompanions:red_panda",
+                  "crittersandcompanions:shima_enaga",
+                  "naturalist:deer"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider",
+                  "alexsmobs:rocky_roller"
+                ]
+              },
+              {
+                "id": "ilha_do_ovo",
+                "name": "Ilha do Ovo",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:pasture",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "ovo",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "naturalist:duck",
+                  "naturalist:turkey"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:glow_squid",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "ilha_do_queijo",
+                "name": "Ilha do Queijo",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:grassland",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "naturalist:rat",
+                  "minecraft:chicken",
+                  "minecraft:pig"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "ilha_da_preguica",
+                "name": "Ilha da Preguiça",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:gravel_beach",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "preguica",
+                "repeatable": false,
+                "surface_mobs": [],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_coco",
+                "name": "Ilha Coco",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:tropics",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "coco",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:pig"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "ilha_da_musica",
+                "name": "Ilha da Música",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:lavender_field",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "naturalist:bird",
+                  "alexsmobs:blue_jay",
+                  "minecraft:bee",
+                  "naturalist:firefly"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:glow_squid",
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "ilha_violao",
+                "name": "Ilha Violão",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:woodland",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "violao",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:blue_jay",
+                  "naturalist:deer",
+                  "crittersandcompanions:stag_beetle"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "ilha_do_amor",
+                "name": "Ilha do Amor",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:rose_fields",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "naturalist:butterfly",
+                  "minecraft:bee",
+                  "alexsmobs:hummingbird",
+                  "naturalist:firefly"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:axolotl",
+                  "minecraft:glow_squid",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "ilha_linda",
+                "name": "Ilha Linda",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:flower_fields",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "crittersandcompanions:ladybug",
+                  "naturalist:hedgehog",
+                  "naturalist:butterfly"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:glow_squid",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_das_mulheres",
+                "name": "Ilha das Mulheres",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:orchard",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "naturalist:turkey",
+                  "naturalist:deer",
+                  "alexsmobs:blue_jay",
+                  "minecraft:bee"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton",
+                  "minecraft:spider",
+                  "alexsmobs:rocky_roller"
+                ]
+              },
+              {
+                "id": "ilha_dos_homens",
+                "name": "Ilha dos Homens",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:grassland",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:seagull",
+                  "naturalist:crab",
+                  "minecraft:turtle",
+                  "minecraft:dolphin"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:drowned",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_real_dominada",
+                "name": "Ilha Real Dominada",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:black_forest",
+                "base": "minecraft:plains",
+                "cave": "biomeswevegone:black_forest",
+                "ores": [],
+                "shape": "fallen_kingdom",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:skeleton",
+                  "minecraft:pillager",
+                  "minecraft:vindicator",
+                  "minecraft:witch"
+                ],
+                "cave_mobs": [
+                  "minecraft:cave_spider",
+                  "minecraft:husk",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_pirata",
+                "name": "Ilha Pirata",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:tropics",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "pirata",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:pillager",
+                  "alexsmobs:seagull",
+                  "minecraft:parrot",
+                  "naturalist:crab"
+                ],
+                "cave_mobs": [
+                  "minecraft:drowned",
+                  "minecraft:skeleton",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "baratie",
+                "name": "Baratiê",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:gravel_beach",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:seagull",
+                  "minecraft:dolphin",
+                  "minecraft:cod",
+                  "minecraft:salmon"
+                ],
+                "cave_mobs": [
+                  "minecraft:glow_squid",
+                  "minecraft:drowned",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_do_cassino",
+                "name": "Ilha do Cassino",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:skyris_vale",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "naturalist:firefly",
+                  "alexsmobs:blue_jay",
+                  "minecraft:rabbit"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_do_parque",
+                "name": "Ilha do Parque",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:dead_forest",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:crow",
+                  "minecraft:fox",
+                  "naturalist:hedgehog"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_do_circo",
+                "name": "Ilha do Circo",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:prairie",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:lapis_ore",
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:horse",
+                  "minecraft:rabbit",
+                  "naturalist:butterfly"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_dos_palhacos",
+                "name": "Ilha dos Palhaços",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:ominous_woods",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:witch",
+                  "minecraft:vindicator",
+                  "alexsmobs:crow"
+                ],
+                "cave_mobs": [
+                  "minecraft:cave_spider",
+                  "minecraft:skeleton",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_do_mangue",
+                "name": "Ilha do Mangue",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:white_mangrove_marshes",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:frog",
+                  "alexsmobs:caiman",
+                  "minecraft:tropical_fish",
+                  "naturalist:crab"
+                ],
+                "cave_mobs": [
+                  "minecraft:slime",
+                  "minecraft:bat",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_dos_pequeninos",
+                "name": "Ilha dos Pequeninos",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:highland_fields",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "naturalist:hedgehog",
+                  "minecraft:sheep",
+                  "minecraft:bee"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_da_favela",
+                "name": "Ilha da Favela",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:towering_cliffs",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:blue_jay",
+                  "minecraft:cat",
+                  "naturalist:bird"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "ilha_da_grecia",
+                "name": "Ilha da Grécia",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:mediterranean_forest",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:rabbit",
+                  "minecraft:bee"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_do_coliseu",
+                "name": "Ilha do Coliseu",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:chalk_cliffs",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:horse",
+                  "minecraft:donkey",
+                  "naturalist:turkey"
+                ],
+                "cave_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:skeleton",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_das_estacoes",
+                "name": "Ilha das Estações",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:seasonal_forest",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore",
+                  "minecraft:iron_ore",
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:fox",
+                  "minecraft:rabbit",
+                  "naturalist:deer",
+                  "naturalist:butterfly"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:glow_squid",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "ilha_do_japao",
+                "name": "Ilha do Japão",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:sakura_grove",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "crittersandcompanions:shima_enaga",
+                  "minecraft:bee",
+                  "minecraft:fox"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_dos_espadachins",
+                "name": "Ilha dos Espadachins",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:sakura_grove",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:fox",
+                  "minecraft:rabbit",
+                  "crittersandcompanions:shima_enaga"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:spider",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_do_farol",
+                "name": "Ilha do Farol",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:rocky_reef",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:seagull",
+                  "minecraft:turtle",
+                  "naturalist:crab"
+                ],
+                "cave_mobs": [
+                  "minecraft:drowned",
+                  "minecraft:bat",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_dos_peixes",
+                "name": "Ilha dos Peixes",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:bayou",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "peixes",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:salmon",
+                  "minecraft:cod",
+                  "minecraft:tropical_fish",
+                  "crittersandcompanions:otter",
+                  "alexsmobs:seagull"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:glow_squid",
+                  "minecraft:drowned"
+                ]
+              },
+              {
+                "id": "ilha_do_guarda_chuva",
+                "name": "Ilha do Guarda-Chuva",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:rainforest",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "naturalist:dragonfly",
+                  "minecraft:frog"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_dos_estaleiros_abandonados",
+                "name": "Ilha dos Estaleiros Abandonados",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:rocky_meadow",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:seagull",
+                  "naturalist:crab",
+                  "minecraft:turtle"
+                ],
+                "cave_mobs": [
+                  "minecraft:drowned",
+                  "minecraft:cave_spider",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_das_mares",
+                "name": "Ilha das Marés",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:wetland",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:frog",
+                  "minecraft:turtle",
+                  "naturalist:crab"
+                ],
+                "cave_mobs": [
+                  "minecraft:drowned",
+                  "minecraft:glow_squid",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_dos_correios",
+                "name": "Ilha dos Correios",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:field",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:crow",
+                  "naturalist:bird",
+                  "minecraft:horse"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:glow_squid",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "ilha_dos_moinhos",
+                "name": "Ilha dos Moinhos",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:barley_fields",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:cow",
+                  "minecraft:chicken",
+                  "naturalist:turkey",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "ilha_real_larimar",
+                "name": "Ilha Real de Larimar",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:snowy_coniferous_forest",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:fox",
+                  "minecraft:rabbit",
+                  "minecraft:wolf"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "ilha_de_gelo",
+                "name": "Ilha de Gelo",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:frozen_tundra",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_iceberg",
+                "name": "Ilha Iceberg",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:shattered_glacier",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "alexsmobs:seal"
+                ],
+                "cave_mobs": [
+                  "minecraft:stray"
+                ]
+              },
+              {
+                "id": "montanhas_de_gelo",
+                "name": "Montanhas de Gelo",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:icy_heights",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:emerald_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_nevada",
+                "name": "Ilha Nevada",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:howling_peaks",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:emerald_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_de_neve",
+                "name": "Ilha de Neve",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:snowy_coniferous_forest",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:diamond_ore",
+                  "minecraft:emerald_ore",
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_de_natal",
+                "name": "Ilha de Natal",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:snowy_maple_woods",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:lapis_ore",
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_da_nevoa",
+                "name": "Ilha da Névoa",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:muskeg",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:stray",
+                  "minecraft:skeleton"
+                ],
+                "cave_mobs": [
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "ilha_da_escalada",
+                "name": "Ilha da Escalada",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:towering_cliffs",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_da_tempestade",
+                "name": "Ilha da Tempestade",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:howling_peaks",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:copper_ore",
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:stray",
+                  "minecraft:drowned"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_eletrica",
+                "name": "Ilha Elétrica",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:dacite_ridges",
+                "base": "minecraft:snowy_taiga",
+                "cave": "alexscaves:magnetic_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_do_relogio",
+                "name": "Ilha do Relógio",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:windswept_maple_forest",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:gold_ore",
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_opalina",
+                "name": "Ilha Opalina",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:auroral_garden",
+                "base": "minecraft:snowy_taiga",
+                "cave": "regions_unexplored:prismachasm",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_dos_magos",
+                "name": "Ilha dos Magos",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:mystic_grove",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:lapis_ore",
+                  "minecraft:emerald_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_da_estrela",
+                "name": "Ilha da Estrela",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:enchanted_tangle",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "estrela",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_da_fonte",
+                "name": "Ilha da Fonte",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:hot_springs",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_da_cachoeira",
+                "name": "Ilha da Cachoeira",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:lush_stacks",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:salmon",
+                  "minecraft:rabbit"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:axolotl"
+                ]
+              },
+              {
+                "id": "ilha_de_poseidon",
+                "name": "Ilha de Poseidon",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:rocky_reef",
+                "base": "minecraft:snowy_taiga",
+                "cave": "alexscaves:abyssal_chasm",
+                "ores": [
+                  "minecraft:copper_ore",
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_das_sereias",
+                "name": "Ilha das Sereias",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:rainbow_beach",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_submersa",
+                "name": "Ilha Submersa",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:rocky_reef",
+                "base": "minecraft:snowy_taiga",
+                "cave": "alexscaves:abyssal_chasm",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_dos_fosseis_subaquaticos",
+                "name": "Ilha dos Fósseis Subaquáticos",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:dacite_shore",
+                "base": "minecraft:snowy_taiga",
+                "cave": "alexscaves:abyssal_chasm",
+                "ores": [
+                  "minecraft:coal_ore",
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "fortaleza_subaquatica",
+                "name": "Fortaleza Subaquática",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:gravel_beach",
+                "base": "minecraft:snowy_taiga",
+                "cave": "alexscaves:abyssal_chasm",
+                "ores": [
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_dos_redemoinhos",
+                "name": "Ilha dos Redemoinhos",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:crag",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "redemoinhos",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_do_tornado",
+                "name": "Ilha do Tornado",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:spires",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_das_torres_gigantes",
+                "name": "Ilha das Torres Gigantes",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:towering_cliffs",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "cemiterio_das_baleias",
+                "name": "Cemitério das Baleias",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:dacite_shore",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_das_agulhas_magneticas",
+                "name": "Ilha das Agulhas Magnéticas",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:ironwood_gour",
+                "base": "minecraft:snowy_taiga",
+                "cave": "alexscaves:magnetic_caves",
+                "ores": [
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "observatorio_boreal",
+                "name": "Observatório Boreal",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:auroral_garden",
+                "base": "minecraft:snowy_taiga",
+                "cave": "biomesoplenty:auroral_garden",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_da_geleira_partida",
+                "name": "Ilha da Geleira Partida",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:shattered_glacier",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "porto_dos_quebra_gelos",
+                "name": "Porto dos Quebra-Gelos",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:frosted_taiga",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_real_heliotropio",
+                "name": "Ilha Real de Heliotrópio",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:rainforest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:panda"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:axolotl"
+                ]
+              },
+              {
+                "id": "ilha_do_vulcao",
+                "name": "Ilha do Vulcão",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:volcano",
+                "base": "minecraft:jungle",
+                "cave": "regions_unexplored:scorching_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "vulcao",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:piglin",
+                  "minecraft:magma_cube"
+                ],
+                "cave_mobs": [
+                  "minecraft:blaze"
+                ]
+              },
+              {
+                "id": "ilha_das_cobras",
+                "name": "Ilha das Cobras",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:fungal_jungle",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:anaconda",
+                  "alexsmobs:rattlesnake"
+                ],
+                "cave_mobs": [
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_dos_macacos",
+                "name": "Ilha dos Macacos",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:tropical_rainforest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore",
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:capuchin_monkey",
+                  "minecraft:parrot"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "selva_exotica",
+                "name": "Selva Exótica",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:rocky_rainforest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "little_garden",
+                "name": "Little Garden",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:rainforest",
+                "base": "minecraft:jungle",
+                "cave": "alexscaves:primordial_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_jurassica",
+                "name": "Ilha Jurássica",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:fragment_jungle",
+                "base": "minecraft:jungle",
+                "cave": "alexscaves:primordial_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_dos_insetos",
+                "name": "Ilha dos Insetos",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:old_growth_bayou",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_das_aranhas",
+                "name": "Ilha das Aranhas",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:spider_nest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_das_flores_gigantes",
+                "name": "Ilha das Flores Gigantes",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:flower_fields",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "massive_garden",
+                "name": "Massive Garden",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:overgrowth_woodlands",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore",
+                  "minecraft:redstone_ore",
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_da_arvore_da_vida",
+                "name": "Ilha da Árvore da Vida",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:redwoods",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:bee",
+                  "alexsmobs:hummingbird"
+                ],
+                "cave_mobs": [
+                  "alexsmobs:bunfungus",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_da_arvore_gigante",
+                "name": "Ilha da Árvore Gigante",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:redwood_forest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_elefante",
+                "name": "Ilha Elefante",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:baobab_savanna",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "alexsmobs:elephant"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "jaya",
+                "name": "Jaya",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:fragment_jungle",
+                "base": "minecraft:jungle",
+                "cave": "alexscaves:primordial_caves",
+                "ores": [
+                  "minecraft:gold_ore",
+                  "minecraft:copper_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "jaya",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_indigena",
+                "name": "Ilha Indígena",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:sparse_rainforest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_do_folclore",
+                "name": "Ilha do Folclore",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:rainforest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_das_miragens",
+                "name": "Ilha das Miragens",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:fungal_fen",
+                "base": "minecraft:jungle",
+                "cave": "regions_unexplored:bioshroom_caves",
+                "ores": [
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_de_cabeca_para_baixo",
+                "name": "Ilha de Cabeça para Baixo",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:spires",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_doce",
+                "name": "Ilha Doce",
+                "sea": "heliotropio",
+                "preferred": "alexscaves:candy_cavity",
+                "base": "minecraft:jungle",
+                "cave": "alexscaves:candy_cavity",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_do_egito",
+                "name": "Ilha do Egito",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:mojave_desert",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "deserto_infinito",
+                "name": "Deserto Infinito",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:windswept_desert",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "cactos_finados",
+                "name": "Cactos Finados",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:saguaro_desert",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:emerald_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_do_redemoinho_de_areia",
+                "name": "Ilha do Redemoinho de Areia",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:joshua_desert",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:emerald_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_do_oeste",
+                "name": "Ilha do Oeste",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:red_rock_valley",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_do_velho_oeste",
+                "name": "Ilha do Velho Oeste",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:rugged_badlands",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_queimada",
+                "name": "Ilha Queimada",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:wasteland_steppe",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_de_fogo",
+                "name": "Ilha de Fogo",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:volcanic_plains",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:redstone_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:blaze"
+                ],
+                "cave_mobs": [
+                  "minecraft:magma_cube"
+                ]
+              },
+              {
+                "id": "ilha_do_lixao",
+                "name": "Ilha do Lixão",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:wasteland",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_do_laboratorio",
+                "name": "Ilha do Laboratório",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:ancient_delta",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_do_ouro",
+                "name": "Ilha do Ouro",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:atacama_outback",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "cidade_de_ouro",
+                "name": "Cidade de Ouro",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:jade_cliffs",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_da_mao",
+                "name": "Ilha da Mão",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:crag",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "mao",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_movel",
+                "name": "Ilha Móvel",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:tropics",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_das_fontes_termais",
+                "name": "Ilha das Fontes Termais",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:hot_springs",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_das_raizes_afogadas",
+                "name": "Ilha das Raízes Afogadas",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:old_growth_bayou",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_dos_camaleoes",
+                "name": "Ilha dos Camaleões",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:rainforest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "refinaria_perdida",
+                "name": "Refinaria Perdida",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:wasteland",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_dos_frutos_proibidos",
+                "name": "Ilha dos Frutos Proibidos",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:orchard",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:ocelot",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "ilha_do_warden",
+                "name": "Ilha do Warden",
+                "sea": "americio",
+                "preferred": "minecraft:deep_dark",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:deep_dark",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_fantasma",
+                "name": "Ilha Fantasma",
+                "sea": "americio",
+                "preferred": "biomeswevegone:forgotten_forest",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_da_noite_impossivel",
+                "name": "Ilha da Noite Impossível",
+                "sea": "americio",
+                "preferred": "biomeswevegone:black_forest",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_dos_vampiros",
+                "name": "Ilha dos Vampiros",
+                "sea": "americio",
+                "preferred": "biomeswevegone:weeping_witch_forest",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_monocromatica",
+                "name": "Ilha Monocromática",
+                "sea": "americio",
+                "preferred": "biomeswevegone:pale_bog",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:coal_ore",
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_do_inverno_eterno",
+                "name": "Ilha do Inverno Eterno",
+                "sea": "americio",
+                "preferred": "regions_unexplored:frozen_pine_taiga",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_do_ultimo_farol",
+                "name": "Ilha do Último Farol",
+                "sea": "americio",
+                "preferred": "biomesoplenty:cold_desert",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_dos_navios_congelados",
+                "name": "Ilha dos Navios Congelados",
+                "sea": "americio",
+                "preferred": "biomeswevegone:shattered_glacier",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_do_eclipse",
+                "name": "Ilha do Eclipse",
+                "sea": "americio",
+                "preferred": "biomesoplenty:ominous_woods",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "biblioteca_sob_o_gelo",
+                "name": "Biblioteca Sob o Gelo",
+                "sea": "americio",
+                "preferred": "regions_unexplored:icy_heights",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:lapis_ore",
+                  "minecraft:emerald_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_da_aurora_morta",
+                "name": "Ilha da Aurora Morta",
+                "sea": "americio",
+                "preferred": "biomesoplenty:auroral_garden",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "santuario_da_asa_norte",
+                "name": "Santuário da Asa Norte",
+                "sea": "americio",
+                "preferred": "biomeswevegone:shattered_glacier",
+                "base": "minecraft:snowy_plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:enderman"
+                ]
+              },
+              {
+                "id": "ilha_radioativa",
+                "name": "Ilha Radioativa",
+                "sea": "selenio",
+                "preferred": "biomesoplenty:wasteland",
+                "base": "minecraft:dark_forest",
+                "cave": "alexscaves:toxic_caves",
+                "ores": [
+                  "alexscaves:radrock_uranium_ore",
+                  "minecraft:emerald_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:slime",
+                  "minecraft:zombie",
+                  "minecraft:creeper"
+                ],
+                "cave_mobs": [
+                  "minecraft:slime",
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "ilha_zumbificada",
+                "name": "Ilha Zumbificada",
+                "sea": "selenio",
+                "preferred": "biomesoplenty:dead_forest",
+                "base": "minecraft:dark_forest",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "ilha_morta",
+                "name": "Ilha Morta",
+                "sea": "selenio",
+                "preferred": "biomesoplenty:old_growth_dead_forest",
+                "base": "minecraft:dark_forest",
+                "cave": "alexscaves:forlorn_hollows",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:zombie"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "castelo_negro",
+                "name": "Castelo Negro",
+                "sea": "selenio",
+                "preferred": "biomesoplenty:ominous_woods",
+                "base": "minecraft:dark_forest",
+                "cave": "alexscaves:forlorn_hollows",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "ilha_halloween",
+                "name": "Ilha Halloween",
+                "sea": "selenio",
+                "preferred": "biomeswevegone:pumpkin_valley",
+                "base": "minecraft:dark_forest",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "ilha_do_mar_infinito",
+                "name": "Ilha do Mar Infinito",
+                "sea": "selenio",
+                "preferred": "biomeswevegone:dead_sea",
+                "base": "minecraft:dark_forest",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "ilha_das_profundezas",
+                "name": "Ilha das Profundezas",
+                "sea": "selenio",
+                "preferred": "biomesoplenty:crag",
+                "base": "minecraft:dark_forest",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "irons_spellbooks:mithril_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "ilha_das_cinzas_verdes",
+                "name": "Ilha das Cinzas Verdes",
+                "sea": "selenio",
+                "preferred": "regions_unexplored:ashen_woodland",
+                "base": "minecraft:dark_forest",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "ilha_dos_olhos",
+                "name": "Ilha dos Olhos",
+                "sea": "selenio",
+                "preferred": "biomeswevegone:weeping_witch_forest",
+                "base": "minecraft:dark_forest",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "irons_spellbooks:mithril_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "ilha_do_hospital_abandonado",
+                "name": "Ilha do Hospital Abandonado",
+                "sea": "selenio",
+                "preferred": "biomeswevegone:pale_bog",
+                "base": "minecraft:dark_forest",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "far_islands",
+                "name": "Far Islands",
+                "sea": "selenio",
+                "preferred": "regions_unexplored:spires",
+                "base": "minecraft:dark_forest",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "santuario_da_asa_sul",
+                "name": "Santuário da Asa Sul",
+                "sea": "selenio",
+                "preferred": "biomeswevegone:crimson_tundra",
+                "base": "minecraft:dark_forest",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "irons_spellbooks:mithril_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "porto_celeste",
+                "name": "Porto Celeste",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "createpropulsion:platinum_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_dos_aeronautas",
+                "name": "Ilha dos Aeronautas",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_dos_pegasos",
+                "name": "Ilha dos Pégasos",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_dos_unicornios",
+                "name": "Ilha dos Unicórnios",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "inicio_do_arco_iris",
+                "name": "Início do Arco-Íris",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_das_nuvens",
+                "name": "Ilha das Nuvens",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_rosquinha",
+                "name": "Ilha Rosquinha",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "rosquinha",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_das_cachoeiras_suspensas",
+                "name": "Ilha das Cachoeiras Suspensas",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "cidade_dourada_celeste",
+                "name": "Cidade Dourada Celeste",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_dos_engenheiros",
+                "name": "Ilha dos Engenheiros",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore",
+                  "createpropulsion:platinum_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_das_minas_celestes",
+                "name": "Ilha das Minas Celestes",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "createpropulsion:platinum_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_vazia_do_ceu",
+                "name": "Ilha Vazia do Céu",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "cidade_dos_habitantes_do_ceu",
+                "name": "Cidade dos Habitantes do Céu",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_do_deus_do_mar_claro",
+                "name": "Ilha do Deus do Mar Claro",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_da_lua",
+                "name": "Ilha da Lua",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "lua",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_do_sol",
+                "name": "Ilha do Sol",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_das_ruinas_celestes",
+                "name": "Ilha das Ruínas Celestes",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_das_baleias_voadoras",
+                "name": "Ilha das Baleias Voadoras",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_das_torres_de_vento",
+                "name": "Ilha das Torres de Vento",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_do_trovao_branco",
+                "name": "Ilha do Trovão Branco",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_dos_motores_eternos",
+                "name": "Ilha dos Motores Eternos",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "arena_celestial",
+                "name": "Arena Celestial",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "arena_glacial",
+                "name": "Arena Glacial",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "estaleiro_das_nuvens",
+                "name": "Estaleiro das Nuvens",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_da_tempestade_perpetua",
+                "name": "Ilha da Tempestade Perpétua",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_do_deus_do_mar_branco",
+                "name": "Ilha do Deus do Mar Branco",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "final_do_arco_iris",
+                "name": "Final do Arco-Íris",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_dos_anjos_biblicos",
+                "name": "Ilha dos Anjos Bíblicos",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_dos_deuses",
+                "name": "Ilha dos Deuses",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_das_lagrimas",
+                "name": "Ilha das Lágrimas",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_dos_espelhos",
+                "name": "Ilha dos Espelhos",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_da_coroa",
+                "name": "Ilha da Coroa",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_do_silencio",
+                "name": "Ilha do Silêncio",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_dos_mil_olhos",
+                "name": "Ilha dos Mil Olhos",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_omni",
+                "name": "Ilha Omni",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_do_tesouro",
+                "name": "Ilha do Tesouro",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_do_deus_de_afrodite",
+                "name": "Ilha do Deus de Afrodite",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "prisao_da_divindade",
+                "name": "Prisão da Divindade",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "porto_dos_piglins",
+                "name": "Porto dos Piglins",
+                "sea": "luxuria",
+                "preferred": "biomesoplenty:undergrowth",
+                "base": "tpirateswg:smp/luxuria",
+                "cave": "biomesoplenty:undergrowth",
+                "ores": [
+                  "minecraft:nether_gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:piglin",
+                  "minecraft:hoglin"
+                ],
+                "cave_mobs": [
+                  "minecraft:zombified_piglin"
+                ]
+              },
+              {
+                "id": "bosque_carmesim",
+                "name": "Bosque Carmesim",
+                "sea": "luxuria",
+                "preferred": "regions_unexplored:infernal_holt",
+                "base": "tpirateswg:smp/luxuria",
+                "cave": "regions_unexplored:infernal_holt",
+                "ores": [
+                  "minecraft:nether_gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:piglin",
+                  "minecraft:hoglin"
+                ],
+                "cave_mobs": [
+                  "minecraft:zombified_piglin"
+                ]
+              },
+              {
+                "id": "feira_de_quartzo",
+                "name": "Feira de Quartzo",
+                "sea": "luxuria",
+                "preferred": "regions_unexplored:glistering_meadow",
+                "base": "tpirateswg:smp/luxuria",
+                "cave": "regions_unexplored:glistering_meadow",
+                "ores": [
+                  "minecraft:nether_quartz_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:piglin",
+                  "minecraft:hoglin"
+                ],
+                "cave_mobs": [
+                  "minecraft:zombified_piglin"
+                ]
+              },
+              {
+                "id": "ilha_dos_geiseres",
+                "name": "Ilha dos Gêiseres",
+                "sea": "flegetonte",
+                "preferred": "biomesoplenty:erupting_inferno",
+                "base": "tpirateswg:smp/flegetonte",
+                "cave": "biomesoplenty:erupting_inferno",
+                "ores": [
+                  "minecraft:nether_quartz_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:magma_cube",
+                  "minecraft:strider"
+                ],
+                "cave_mobs": [
+                  "minecraft:blaze"
+                ]
+              },
+              {
+                "id": "caldeira_dos_striders",
+                "name": "Caldeira dos Striders",
+                "sea": "flegetonte",
+                "preferred": "regions_unexplored:blackstone_basin",
+                "base": "tpirateswg:smp/flegetonte",
+                "cave": "regions_unexplored:blackstone_basin",
+                "ores": [
+                  "minecraft:nether_quartz_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:magma_cube",
+                  "minecraft:strider"
+                ],
+                "cave_mobs": [
+                  "minecraft:blaze"
+                ]
+              },
+              {
+                "id": "forja_vulcanica",
+                "name": "Forja Vulcânica",
+                "sea": "flegetonte",
+                "preferred": "minecraft:basalt_deltas",
+                "base": "tpirateswg:smp/flegetonte",
+                "cave": "minecraft:basalt_deltas",
+                "ores": [
+                  "minecraft:nether_gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:magma_cube",
+                  "minecraft:strider"
+                ],
+                "cave_mobs": [
+                  "minecraft:blaze"
+                ]
+              },
+              {
+                "id": "necropole_das_almas",
+                "name": "Necrópole das Almas",
+                "sea": "cemiterio",
+                "preferred": "luminous_nether:ash_forest",
+                "base": "tpirateswg:smp/cemiterio",
+                "cave": "luminous_nether:ash_forest",
+                "ores": [
+                  "minecraft:nether_quartz_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:ghast"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "fortaleza_espectral",
+                "name": "Fortaleza Espectral",
+                "sea": "cemiterio",
+                "preferred": "minecraft:soul_sand_valley",
+                "base": "tpirateswg:smp/cemiterio",
+                "cave": "minecraft:soul_sand_valley",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:ghast"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "rio_dos_mortos",
+                "name": "Rio dos Mortos",
+                "sea": "cemiterio",
+                "preferred": "minecraft:soul_sand_valley",
+                "base": "tpirateswg:smp/cemiterio",
+                "cave": "minecraft:soul_sand_valley",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:ghast"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "cranio_do_limbo",
+                "name": "Cranio do Limbo",
+                "sea": "limbo",
+                "preferred": "biomesoplenty:withered_abyss",
+                "base": "tpirateswg:smp/limbo",
+                "cave": "biomesoplenty:withered_abyss",
+                "ores": [
+                  "minecraft:ancient_debris"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:wither_skeleton"
+                ],
+                "cave_mobs": [
+                  "minecraft:magma_cube"
+                ]
+              },
+              {
+                "id": "ponte_dos_vultos",
+                "name": "Ponte dos Vultos",
+                "sea": "limbo",
+                "preferred": "regions_unexplored:mycotoxic_undergrowth",
+                "base": "tpirateswg:smp/limbo",
+                "cave": "regions_unexplored:mycotoxic_undergrowth",
+                "ores": [
+                  "minecraft:ancient_debris"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:wither_skeleton"
+                ],
+                "cave_mobs": [
+                  "minecraft:magma_cube"
+                ]
+              },
+              {
+                "id": "abismo_ancestral",
+                "name": "Abismo Ancestral",
+                "sea": "limbo",
+                "preferred": "regions_unexplored:redstone_abyss",
+                "base": "tpirateswg:smp/limbo",
+                "cave": "regions_unexplored:redstone_abyss",
+                "ores": [
+                  "minecraft:ancient_debris"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:wither_skeleton"
+                ],
+                "cave_mobs": [
+                  "minecraft:magma_cube"
+                ]
+              },
+              {
+                "id": "trono_do_nucleo",
+                "name": "Trono do Núcleo",
+                "sea": "nucleo",
+                "preferred": "biomesoplenty:crystalline_chasm",
+                "base": "tpirateswg:smp/nucleo",
+                "cave": "biomesoplenty:crystalline_chasm",
+                "ores": [
+                  "minecraft:nether_gold_ore",
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:blaze",
+                  "minecraft:magma_cube"
+                ],
+                "cave_mobs": [
+                  "minecraft:wither_skeleton"
+                ]
+              },
+              {
+                "id": "bioma_lavender_field",
+                "name": "Lavandais",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:lavender_field",
+                "base": "minecraft:plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:bee",
+                  "minecraft:rabbit",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "bioma_clover_plains",
+                "name": "Campos de trevo",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:clover_plains",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:cow",
+                  "minecraft:horse",
+                  "minecraft:donkey"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "bioma_rose_fields",
+                "name": "Roseirais",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:rose_fields",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:bee",
+                  "minecraft:sheep",
+                  "minecraft:fox"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "bioma_woodland",
+                "name": "Bosque costeiro",
+                "sea": "salmoura",
+                "preferred": "biomesoplenty:woodland",
+                "base": "minecraft:plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:fox",
+                  "minecraft:chicken",
+                  "minecraft:pig"
+                ],
+                "cave_mobs": [
+                  "minecraft:spider",
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "bioma_marsh",
+                "name": "Brejos",
+                "sea": "salmoura",
+                "preferred": "regions_unexplored:marsh",
+                "base": "minecraft:plains",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:frog",
+                  "minecraft:slime",
+                  "minecraft:tropical_fish"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:glow_squid"
+                ]
+              },
+              {
+                "id": "bioma_baobab_savanna",
+                "name": "Savana de baobás",
+                "sea": "salmoura",
+                "preferred": "biomeswevegone:baobab_savanna",
+                "base": "minecraft:plains",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:horse",
+                  "alexsmobs:gazelle",
+                  "minecraft:armadillo"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "bioma_snowy_coniferous_forest",
+                "name": "Coníferas geladas",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:snowy_coniferous_forest",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:coal_ore",
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:wolf",
+                  "minecraft:fox",
+                  "minecraft:rabbit"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "bioma_frozen_tundra",
+                "name": "Tundra congelada",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:frozen_tundra",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:polar_bear",
+                  "minecraft:stray",
+                  "minecraft:rabbit"
+                ],
+                "cave_mobs": [
+                  "minecraft:stray",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "bioma_frosted_taiga",
+                "name": "Taiga de geada",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:frosted_taiga",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "create:zinc_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:wolf"
+                ],
+                "cave_mobs": [
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "bioma_cold_boreal_taiga",
+                "name": "Bosque boreal",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:cold_boreal_taiga",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:fox",
+                  "alexsmobs:moose",
+                  "minecraft:wolf"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "bioma_snowblossom_grove",
+                "name": "Flores de neve",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:snowblossom_grove",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:fox",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "bioma_canadian_shield",
+                "name": "Escudo glacial",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:canadian_shield",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "alexsmobs:grizzly_bear",
+                  "minecraft:fox"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "bioma_pine_slopes",
+                "name": "Encostas de pinheiros",
+                "sea": "larimar",
+                "preferred": "regions_unexplored:pine_slopes",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:wolf",
+                  "minecraft:goat"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "bioma_snowy_maple_woods",
+                "name": "Bordos nevados",
+                "sea": "larimar",
+                "preferred": "biomesoplenty:snowy_maple_woods",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:redstone_ore",
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:stray",
+                  "minecraft:fox"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "bioma_eroded_borealis",
+                "name": "Rochedos boreais",
+                "sea": "larimar",
+                "preferred": "biomeswevegone:eroded_borealis",
+                "base": "minecraft:snowy_taiga",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:copper_ore",
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray",
+                  "minecraft:polar_bear"
+                ],
+                "cave_mobs": [
+                  "minecraft:zombie",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "bioma_fungal_jungle",
+                "name": "Selva de fungos",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:fungal_jungle",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:slime",
+                  "alexsmobs:leafcutter_ant",
+                  "minecraft:frog"
+                ],
+                "cave_mobs": [
+                  "minecraft:slime"
+                ]
+              },
+              {
+                "id": "bioma_eucalyptus_forest",
+                "name": "Eucaliptais",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:eucalyptus_forest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "alexsmobs:sugar_glider",
+                  "minecraft:wolf"
+                ],
+                "cave_mobs": [
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "bioma_tropical_rainforest",
+                "name": "Mata tropical",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:tropical_rainforest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:ocelot",
+                  "alexsmobs:toucan",
+                  "minecraft:parrot"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "bioma_rocky_rainforest",
+                "name": "Mata de pedra",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:rocky_rainforest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "alexsmobs:tiger",
+                  "minecraft:chicken"
+                ],
+                "cave_mobs": [
+                  "minecraft:cave_spider"
+                ]
+              },
+              {
+                "id": "bioma_rainforest",
+                "name": "Selva úmida",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:rainforest",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:parrot",
+                  "minecraft:frog"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat",
+                  "minecraft:spider"
+                ]
+              },
+              {
+                "id": "bioma_white_mangrove_marshes",
+                "name": "Mangues brancos",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:white_mangrove_marshes",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:frog",
+                  "alexsmobs:mudskipper",
+                  "minecraft:tropical_fish"
+                ],
+                "cave_mobs": [
+                  "minecraft:slime",
+                  "minecraft:zombie"
+                ]
+              },
+              {
+                "id": "bioma_bayou",
+                "name": "Pântanos",
+                "sea": "heliotropio",
+                "preferred": "biomesoplenty:bayou",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore",
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:frog",
+                  "alexsmobs:crocodile",
+                  "minecraft:pig"
+                ],
+                "cave_mobs": [
+                  "minecraft:slime",
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "bioma_dry_bushland",
+                "name": "Matagal seco",
+                "sea": "heliotropio",
+                "preferred": "regions_unexplored:dry_bushland",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore",
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:husk",
+                  "minecraft:armadillo"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "bioma_mojave_desert",
+                "name": "Dunas vermelhas",
+                "sea": "heliotropio",
+                "preferred": "biomeswevegone:mojave_desert",
+                "base": "minecraft:jungle",
+                "cave": "minecraft:dripstone_caves",
+                "ores": [
+                  "minecraft:redstone_ore",
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:husk",
+                  "alexsmobs:roadrunner"
+                ],
+                "cave_mobs": [
+                  "minecraft:cave_spider",
+                  "minecraft:skeleton"
+                ]
+              }
+            ]
+          },
+          "studio_biomes": [
+            "tpirateswg:smp/claro",
+            "tpirateswg:smp/branco",
+            "tpirateswg:smp/afrodite",
+            "tpirateswg:smp/luxuria",
+            "tpirateswg:smp/flegetonte",
+            "tpirateswg:smp/cemiterio",
+            "tpirateswg:smp/limbo",
+            "tpirateswg:smp/nucleo"
+          ]
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:nether",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:end",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        }
+      }
+    }
+  }
+}

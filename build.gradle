@@ -27,11 +27,29 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 base {
     archivesName = mod_id
+}
+
+tasks.named('jar', Jar).configure {
+    exclude('**/NaturalWorldGameTests.class', '**/StudioGameTests.class', '**/NaturalClientQa*.class',
+            '**/NaturalBiomeMapReport*.class', 'data/tpirateswg/structure/natural_world_test.nbt',
+            '**/SmpRaftGameTest*.class', '**/SmpSiteGameTest*.class', '**/SmpClientQa*.class', 'data/tpirateswg/structure/smp_raft_test.nbt')
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    from('studio') {
+        into 'studio'
+    }
 }
 
 // Mojang ships Java 21 to end users in 1.21.1, so mods should target Java 21.
@@ -52,11 +70,96 @@ neoForge {
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.
     runs {
+        clientLite {
+            client()
+            def freshRoot = providers.environmentVariable('PIRATES_MQDK_CLIENT_ROOT').orNull
+            gameDirectory = file((freshRoot ?: providers.gradleProperty('piratesTestRoot').getOrElse('F:/Minecraft/PiratesWorldGen')) + '/leve')
+            def qaWorld = providers.gradleProperty('piratesClientQaWorld').getOrNull()
+            def qaSeed = providers.gradleProperty('piratesClientFreshQaSeed').getOrNull()
+            if (freshRoot != null) {
+                def qaAgent = file(freshRoot + '/qa-agent.jar')
+                if (qaAgent.isFile() && providers.environmentVariable('PIRATES_MQDK_FULL').getOrElse('false') == 'true') {
+                    jvmArguments.addAll('--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED', '-javaagent:../qa-agent.jar')
+                }
+                def resumeHull = providers.environmentVariable('PIRATES_MQDK_REJOIN').orNull
+                def saves = file(freshRoot + '/leve/saves')
+                def qaSave = file(saves.path + '/qa-smp-naval')
+                def marker = file(qaSave.path + '/.smp-dry-qa')
+                if (!(file(freshRoot).canonicalFile.parentFile in [layout.buildDirectory.get().asFile.canonicalFile,
+                        file('F:/Minecraft/PiratesWorldGen/smp-qa/salmoura').canonicalFile]) ||
+                        !file(freshRoot).name.startsWith('mqdk-client-') || qaWorld != null || qaSeed != null ||
+                        (resumeHull == null ? saves.exists() :
+                            (qaSave.canonicalFile != new File(file(freshRoot).canonicalFile, 'leve/saves/qa-smp-naval') ||
+                            !marker.isFile() || marker.text.trim() != UUID.fromString(resumeHull).toString()))) {
+                    throw new GradleException('SMP client QA requires a fresh isolated directory')
+                }
+                qaWorld = 'qa-smp-naval'
+                if (resumeHull == null) {
+                    qaSeed = providers.environmentVariable('PIRATES_MQDK_SEED').get()
+                    systemProperty 'tpirateswg.stopOnSand', providers.environmentVariable('PIRATES_MQDK_STOP_DRY').getOrElse('false')
+                } else {
+                    systemProperty 'tpirateswg.rejoinHull', resumeHull
+                }
+                systemProperty 'tpirateswg.smpClientQa', 'true'
+                systemProperty 'tpirateswg.remoteQa', providers.environmentVariable('PIRATES_MQDK_REMOTE').getOrElse('false')
+                systemProperty 'tpirateswg.coastQa', providers.environmentVariable('PIRATES_MQDK_COAST').getOrElse('false')
+                systemProperty 'tpirateswg.housingQa', providers.environmentVariable('PIRATES_MQDK_HOUSING').getOrElse('false')
+                systemProperty 'tpirateswg.walkQa', providers.environmentVariable('PIRATES_MQDK_WALK').getOrElse('false')
+                systemProperty 'tpirateswg.guideQa', providers.environmentVariable('PIRATES_MQDK_GUIDE').getOrElse('false')
+                systemProperty 'tpirateswg.marketQa', providers.environmentVariable('PIRATES_MQDK_MARKET').getOrElse('false')
+                systemProperty 'tpirateswg.rowQa', providers.environmentVariable('PIRATES_MQDK_ROW').getOrElse('false')
+                systemProperty 'tpirateswg.loftQa', providers.environmentVariable('PIRATES_MQDK_LOFT').getOrElse('false')
+                systemProperty 'tpirateswg.landQa', providers.environmentVariable('PIRATES_MQDK_LAND').getOrElse('false')
+                systemProperty 'tpirateswg.approachesQa', providers.environmentVariable('PIRATES_MQDK_APPROACHES').getOrElse('false')
+                systemProperty 'tpirateswg.stillWaterQa', providers.environmentVariable('PIRATES_MQDK_STILL_WATER').getOrElse('false')
+                systemProperty 'tpirateswg.interiorsQa', providers.environmentVariable('PIRATES_MQDK_INTERIORS').getOrElse('false')
+                systemProperty 'tpirateswg.workshopsQa', providers.environmentVariable('PIRATES_MQDK_WORKSHOPS').getOrElse('false')
+                systemProperty 'tpirateswg.districtsQa', providers.environmentVariable('PIRATES_MQDK_DISTRICTS').getOrElse('false')
+                systemProperty 'tpirateswg.beachesQa', providers.environmentVariable('PIRATES_MQDK_BEACHES').getOrElse('false')
+                systemProperty 'tpirateswg.wholeMap', providers.environmentVariable('PIRATES_MQDK_WHOLE_MAP').getOrElse('false')
+                systemProperty 'tpirateswg.islandsQa', providers.environmentVariable('PIRATES_MQDK_ISLANDS').getOrElse('')
+            }
+            if (qaWorld == null) {
+                jvmArguments.addAll('-Xms512m', '-Xmx3G')
+            } else {
+                jvmArguments.addAll('-Xms512m', freshRoot ? (providers.environmentVariable('PIRATES_MQDK_FULL').getOrElse('false') == 'true' ? '-Xmx6G' : '-Xmx3G') : '-Xmx2500m', '-XX:+UseG1GC', '-XX:ActiveProcessorCount=6')
+            }
+            jvmArguments.add("-Djava.io.tmpdir=${gameDirectory.get().asFile}/tmp")
+            if (qaWorld != null) {
+                systemProperty 'tpirateswg.clientQa', qaWorld
+                systemProperty 'tpirateswg.logPoseQa', providers.gradleProperty('piratesLogPoseQa').getOrElse('false')
+                systemProperty 'tpirateswg.wallQa', providers.gradleProperty('piratesWallQa').getOrElse('false')
+                programArguments.addAll('--width', '1280', '--height', '720')
+                if (qaSeed == null) {
+                    programArguments.addAll('--quickPlaySingleplayer', qaWorld)
+                } else {
+                    systemProperty 'tpirateswg.clientFreshQaSeed', qaSeed
+                    systemProperty 'tpirateswg.compareArchivedTerrain',
+                            providers.gradleProperty('piratesClientQaCompareArchived').getOrElse('false')
+                }
+            }
+        }
+
+        clientModpack {
+            client()
+            gameDirectory = file(providers.gradleProperty('piratesTestRoot').getOrElse('F:/Minecraft/PiratesWorldGen') + '/modpack')
+            jvmArguments.addAll('-Xms1G', '-Xmx6G', "-Djava.io.tmpdir=${gameDirectory.get().asFile}/tmp")
+        }
+
         client {
             client()
 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+
+            // Performance JVM args: G1GC reduces pause times, higher heap prevents GC stutter during worldgen
+            jvmArguments.addAll(
+                '-Xms2G',
+                '-Xmx6G',
+                '-XX:+UseG1GC',
+                '-XX:+ParallelRefProcEnabled',
+                '-XX:MaxGCPauseMillis=200'
+            )
         }
 
         server {
@@ -70,7 +173,30 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
+            // Python on Windows uppercases environment keys. Keep MQDK's profile explicit.
+            def mqdkRoot = providers.environmentVariable('PIRATES_MQDK_ROOT').orNull
+            def mqdkProfile = providers.environmentVariable('PIRATES_MQDK_PROFILE').orNull
+            if (mqdkRoot != null || mqdkProfile != null) {
+                if (mqdkRoot == null || !(mqdkProfile in ['naval', 'light']) ||
+                        !(file(mqdkRoot).canonicalFile.parentFile in [layout.buildDirectory.get().asFile.canonicalFile,
+                            file('F:/Minecraft/PiratesWorldGen/smp-qa/salmoura').canonicalFile]) ||
+                        !file(mqdkRoot).name.startsWith("mqdk-${mqdkProfile}-")) {
+                    throw new GradleException('MQDK requires a disposable run directory in build')
+                }
+            }
+            def gameTestHeap = mqdkProfile == 'naval' ? '3G' : providers.gradleProperty('piratesGameTestHeap').getOrElse('1200m')
+            jvmArguments.addAll('-Xms256m', "-Xmx${gameTestHeap}", '-XX:ActiveProcessorCount=4')
+            gameDirectory = file((mqdkRoot ?: providers.gradleProperty('piratesTestRoot').getOrElse('F:/Minecraft/PiratesWorldGen')) + '/gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            def integrationWorld = providers.gradleProperty('piratesIntegrationWorld').getOrNull()
+            if (mqdkRoot != null && integrationWorld != null) throw new GradleException('MQDK cannot use an existing world')
+            if (mqdkProfile != null ? mqdkProfile == 'naval' : providers.gradleProperty('piratesNavalQa').getOrElse('false').toBoolean()) {
+                if (integrationWorld != null) throw new GradleException('Naval QA requires a disposable GameTest world')
+                systemProperty 'tpirateswg.navalQa', 'true'
+            } else if (integrationWorld != null) {
+                programArguments.addAll('--world', integrationWorld, '--spawnPos', '560,126,530')
+                systemProperty 'tpirateswg.integration', providers.gradleProperty('piratesIntegrationKind').getOrElse('natural')
+            }
         }
 
         data {
@@ -93,9 +219,8 @@ neoForge {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
 
             // Recommended logging level for the console
-            // You can set various levels here.
-            // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
-            logLevel = org.slf4j.event.Level.DEBUG
+            // WARN is far less spammy than DEBUG and avoids thousands of NeoForge internal messages per tick
+            logLevel = org.slf4j.event.Level.WARN
         }
     }
 
@@ -117,10 +242,20 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+def sableJar = file("run/mods/sable-neoforge-1.21.1-2.0.6.jar")
+def sableCompanion = tasks.register('extractSableCompanion', Sync) {
+    from(zipTree(sableJar)) {
+        include 'META-INF/jarjar/sable-companion-common-*.jar'
+        eachFile { path = 'companion.jar' }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('sable-api')
+}
 dependencies {
-    compileOnly files("run/mods/aeroportals-1.21.1-1.2.0.jar")
-    compileOnly files("run/mods/sable-neoforge-1.21.1-2.0.3.jar")
-    compileOnly files("run/mods/DistantHorizons-3.0.3-b-1.21.1-fabric-neoforge.jar")
+    compileOnly files("run/compile-libs/aeroportals-1.21.1-1.2.0.jar")
+    compileOnly files(sableJar)
+    compileOnly files(layout.buildDirectory.file('sable-api/companion.jar')).builtBy(sableCompanion)
+    // The modpack loads owo-lib from its own mods directory.
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -197,7 +332,7 @@ idea {
 tasks.register('dumpAero') {
     def projectDir = layout.projectDirectory.asFile
     doLast {
-        def jarFile = new File(projectDir, "run/mods/aeroportals-1.21.1-1.2.0.jar")
+        def jarFile = new File(projectDir, "run/compile-libs/aeroportals-1.21.1-1.2.0.jar")
         if (jarFile.exists()) {
             def zip = new java.util.zip.ZipFile(jarFile)
             def entry = zip.getEntry("com/breakinblocks/aeroportals/portal/SableBridge.class")

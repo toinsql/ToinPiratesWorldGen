@@ -1,0 +1,9 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:add",
+  "argument1": "tpirateswg:tectonic/tectonic/mountain_ridges/noiseshift/base",
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": -1,
+    "argument2": "tpirateswg:tectonic/tectonic/mountain_ridges/noiseshift/shiftx"
+  }
+}}

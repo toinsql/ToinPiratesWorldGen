@@ -183,7 +183,7 @@ public class IslandMath {
     public static class IslandData {
         public final int cx, cz;
         public final int centerX, centerZ;
-        public final int islandRadius;
+        public final int islandRadius, islandDiameter;
         public final boolean isSmall, isStar;
         public final int templateType;
         public final double phase1, phase2;
@@ -219,7 +219,7 @@ public class IslandMath {
             if (!isOuter && (Math.abs(cx) % 2 != 0 || Math.abs(cz) % 2 != 0)) validGrid = false;
 
             // Radius limits (Outer: Max 800 diameter | Brine: Max 500 diameter)
-            int islandDiameter = isOuter ? (400 + rand.nextInt(401)) : (250 + rand.nextInt(251));
+            this.islandDiameter = isOuter ? (400 + rand.nextInt(401)) : (250 + rand.nextInt(251));
             this.islandRadius = islandDiameter / 2;
             this.isSmall = islandDiameter < 350;
 

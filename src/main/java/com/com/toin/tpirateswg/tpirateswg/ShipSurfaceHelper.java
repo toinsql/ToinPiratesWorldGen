@@ -7,8 +7,17 @@ public final class ShipSurfaceHelper {
     }
 
     public static double resolveOverworldSurfaceY(ServerLevel overworld, double x, double z) {
-        int surfaceHeight = PiratesChunkGenerator.getIslandHeight((int) Math.floor(x), (int) Math.floor(z));
-        double minimumArrivalY = Config.SABLE_OVERWORLD_MIN_ARRIVAL_Y.get();
+        var chunks = overworld.getChunkSource();
+        var generator = chunks.getGenerator();
+        int blockX = (int) Math.floor(x);
+        int blockZ = (int) Math.floor(z);
+        int surfaceHeight = generator instanceof PiratesChunkGenerator
+                ? PiratesChunkGenerator.getIslandHeight(blockX, blockZ)
+                : generator.getBaseHeight(blockX, blockZ,
+                        net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,
+                        overworld, chunks.randomState()) - 1;
+        double minimumArrivalY = generator instanceof PiratesChunkGenerator
+                ? Config.SABLE_OVERWORLD_MIN_ARRIVAL_Y.get() : generator.getSeaLevel();
         double targetY = Math.max(minimumArrivalY, surfaceHeight + 1.0d);
 
         int minBuildHeight = overworld.getMinBuildHeight();

@@ -1,0 +1,82 @@
+{
+  "yungs-bridges": {
+    "title": "YUNG's Bridges",
+    "license": "LGPL-3.0-only",
+    "version": "urkCzBf6",
+    "release": "1.21.1-NeoForge-5.1.1",
+    "file": "YungsBridges-1.21.1-NeoForge-5.1.1.jar",
+    "url": "https://cdn.modrinth.com/data/Ht4BfYp6/versions/urkCzBf6/YungsBridges-1.21.1-NeoForge-5.1.1.jar",
+    "sha512": "20b07ae4c08974980f976bcae32f18ccb885745d6cd50d4a5d0156eb5c51c29e49f8b2bf7dc2ae160d39b62f2332513bd9850efc5cba13697e36a2ac2848bc3b",
+    "gallery": "https://modrinth.com/mod/yungs-bridges/gallery"
+  },
+  "yungs-extras": {
+    "title": "YUNG's Extras",
+    "license": "LGPL-3.0-only",
+    "version": "N2EpMhR7",
+    "release": "1.21.1-NeoForge-5.1.1",
+    "file": "YungsExtras-1.21.1-NeoForge-5.1.1.jar",
+    "url": "https://cdn.modrinth.com/data/ZYgyPyfq/versions/N2EpMhR7/YungsExtras-1.21.1-NeoForge-5.1.1.jar",
+    "sha512": "d4ef831a034977abdcaec40a7662adbc37c32cf141c68245250da501f6ada2ce193c5351166fbcf2ffb1c452b60bfca8ac578963332aa4a1b523e43912b8cb8c",
+    "gallery": "https://modrinth.com/mod/yungs-extras/gallery"
+  },
+  "trek": {
+    "title": "Trek",
+    "license": "MIT",
+    "version": "c92jt3Xd",
+    "release": "B0.6.2",
+    "file": "Trek 1.21-26.2 B0.6.2.zip",
+    "url": "https://cdn.modrinth.com/data/h2jngREY/versions/c92jt3Xd/Trek%201.21-26.2%20B0.6.2.zip",
+    "sha512": "36be4f658dd2d00fde30c228c946e74cc9a3187e3c48ae052e8a720c2d1739616838d79e2c7dab9d2ae10961320fdb749a8b1a2dbc43c3cf018b62889a3c183f",
+    "gallery": "https://modrinth.com/datapack/trek/gallery"
+  },
+  "explorify": {
+    "title": "Explorify",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "aQ2oh7MS",
+    "release": "v1.6.6",
+    "file": "Explorify v1.6.6.dp.zip",
+    "url": "https://cdn.modrinth.com/data/HSfsxuTo/versions/aQ2oh7MS/Explorify%20v1.6.6.dp.zip",
+    "sha512": "969400f73b37dd9739c7b0b160c69c44a57e0ab1034abb3a00bb29a0802100131a10bac742faf3cb1c464b69baf89ad43f8d587b1d4b0fbe4a1cda2b52da2666",
+    "gallery": "https://modrinth.com/datapack/explorify/gallery"
+  },
+  "structory": {
+    "title": "Structory",
+    "license": "LicenseRef-Stardust-Labs-License",
+    "version": "OIcllpSf",
+    "release": "1.3.17",
+    "file": "Structory_v1.3.7.zip",
+    "url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/OIcllpSf/Structory_v1.3.7.zip",
+    "sha512": "ac7d415d2000b531b82f3dc15eec598e13756f8c7d4de02bda02d40c85ef86e45da0f39a64500ad76952b20333e0d34765c99e3e23c172f089385bd206843fa6",
+    "gallery": "https://modrinth.com/datapack/structory/gallery"
+  },
+  "structures-mod": {
+    "title": "Structures",
+    "license": "LicenseRef-GaraKrrals-Project-License-2.0",
+    "version": "hgSQXmGN",
+    "release": "4.7",
+    "file": "Structures v4.7.zip",
+    "url": "https://cdn.modrinth.com/data/6lxFhM2b/versions/hgSQXmGN/Structures%20v4.7.zip",
+    "sha512": "94c95d35e524ffe1a8c19e57d5961b94f5e2277a515ef1bbd4c2ef64007a5f7e206fb2f490dec9259e9e3453378e348cfc9fd717b477848b5f10489148a94bf6",
+    "gallery": "https://modrinth.com/datapack/structures-mod/gallery"
+  },
+  "ati-structures-vanilla-edition": {
+    "title": "ATi Structures - Vanilla Edition",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "wXOXEDaQ",
+    "release": "1.4.7",
+    "file": "ATi Structures Vanilla V1.4.7.zip",
+    "url": "https://cdn.modrinth.com/data/YWVAO3wq/versions/wXOXEDaQ/ATi%20Structures%20Vanilla%20V1.4.7.zip",
+    "sha512": "e514a1c25c2caf3311f754b00380c6f089cd247a74b238069780111f153c195574d1553a1d00676062a609a55e2f51f143b1f0cd432824a311cbd988d4d4bf48",
+    "gallery": "https://modrinth.com/datapack/ati-structures-vanilla-edition/gallery"
+  },
+  "ct-overhaul-village": {
+    "title": "ChoiceTheorem's Overhauled Village",
+    "license": "CC-BY-NC-ND-4.0",
+    "version": "hJfyJvWt",
+    "release": "3.6.4",
+    "file": "[neoforge]ctov-1.21.1-3.6.4.jar",
+    "url": "https://cdn.modrinth.com/data/fgmhI8kH/versions/hJfyJvWt/%5Bneoforge%5Dctov-1.21.1-3.6.4.jar",
+    "sha512": "5e8666e25e280d619a1a8c74d35918fcfe9642416bf7c4d546284467d6ba080bd026893e9e4761ce98a1fb8395b2dcfdbdc51412263d069f6db1a3ec76bbfaa8",
+    "gallery": "https://modrinth.com/mod/ct-overhaul-village/gallery"
+  }
+}

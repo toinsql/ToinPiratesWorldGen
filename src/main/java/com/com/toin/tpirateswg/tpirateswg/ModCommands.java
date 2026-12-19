@@ -2,14 +2,22 @@ package com.com.toin.tpirateswg.tpirateswg;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 public class ModCommands {
@@ -31,14 +39,31 @@ public class ModCommands {
                     long[] visited = tag.contains("Visited") ? tag.getLongArray("Visited") : new long[0];
 
                     player.sendSystemMessage(Component.literal("§e--- Status do Log Pose ---"));
+                    var destinations = tag.getList(LoguePoseItem.DESTINATIONS, net.minecraft.nbt.Tag.TAG_COMPOUND);
+                    if (destinations.size() > 1) {
+                        for (int i = 0; i < destinations.size(); i++) {
+                            var target = destinations.getCompound(i);
+                            var position = BlockPos.of(target.getLong("Position"));
+                            player.sendSystemMessage(Component.literal("Agulha " + (i + 1) + " · X " + position.getX()
+                                    + " · Z " + position.getZ() + " · Instabilidade " + target.getInt("Instability") + "/3"));
+                        }
+                    }
 
                     if (tag.contains("TargetCellX")) {
                         int targetCx = tag.getInt("TargetCellX");
                         int targetCz = tag.getInt("TargetCellZ");
-                        IslandMath.IslandData targetIsland = new IslandMath.IslandData(targetCx, targetCz);
-
+                        var navigation = new IslandNavigation(player.serverLevel());
+                        var targetIsland = navigation.island(targetCx, targetCz);
+                        var tracker = stack.get(DataComponents.LODESTONE_TRACKER);
+                        var destination = tracker == null ? null : tracker.target().orElse(null);
                         player.sendSystemMessage(Component.literal("Alvo Atual: Célula (" + targetCx + ", " + targetCz + ")"));
-                        player.sendSystemMessage(Component.literal("§bCoordenadas do Alvo: X: " + targetIsland.centerX + " | Z: " + targetIsland.centerZ));
+                        if (destination != null && destination.dimension().equals(player.level().dimension())) {
+                            player.sendSystemMessage(Component.literal("§bCoordenadas do Alvo: X: " + destination.pos().getX()
+                                    + " | Z: " + destination.pos().getZ()));
+                        } else if (targetIsland != null) {
+                            player.sendSystemMessage(Component.literal("§bCentro da ilha: X: " + targetIsland.x()
+                                    + " | Z: " + targetIsland.z()));
+                        }
                     } else {
                         player.sendSystemMessage(Component.literal("Alvo Atual: Nenhum (Buscando...)"));
                     }
@@ -65,16 +90,19 @@ public class ModCommands {
                     // ESCANEAMENTO DE ILHAS PRÓXIMAS
                     int px = player.getBlockX();
                     int pz = player.getBlockZ();
-                    int cellX = Math.floorDiv(px, IslandMath.CELL_SIZE);
-                    int cellZ = Math.floorDiv(pz, IslandMath.CELL_SIZE);
+                    var navigation = new IslandNavigation(player.serverLevel());
+                    int cellX = Math.floorDiv(px, navigation.cellSize());
+                    int cellZ = Math.floorDiv(pz, navigation.cellSize());
 
                     player.sendSystemMessage(Component.literal("§6--- Ilhas Próximas à sua região ---"));
                     int count = 0;
-                    for (int cx = cellX - 1; cx <= cellX + 1; cx++) {
-                        for (int cz = cellZ - 1; cz <= cellZ + 1; cz++) {
-                            IslandMath.IslandData iso = new IslandMath.IslandData(cx, cz);
-                            double dist = Math.sqrt(Math.pow(px - iso.centerX, 2) + Math.pow(pz - iso.centerZ, 2));
-                            player.sendSystemMessage(Component.literal("Ilha " + cx + "," + cz + " -> §aX: " + iso.centerX + " | Z: " + iso.centerZ + " §f(Dist: " + (int)dist + " blocos)"));
+                    for (int cx = cellX - 3; cx <= cellX + 3; cx++) {
+                        for (int cz = cellZ - 3; cz <= cellZ + 3; cz++) {
+                            var island = navigation.island(cx, cz);
+                            if (island == null) continue;
+                            int dist = (int) Math.hypot(px - island.x(), pz - island.z());
+                            player.sendSystemMessage(Component.literal("Ilha " + cx + "," + cz + " -> §aX: "
+                                    + island.x() + " | Z: " + island.z() + " §f(Dist: " + dist + " blocos)"));
                             count++;
                         }
                     }
@@ -150,5 +178,133 @@ public class ModCommands {
                         )
                 )
         );
+
+        // ==========================================
+        // COMANDOS /pirates studio / gui E /tpirates studio / gui
+        // ==========================================
+        dispatcher.register(Commands.literal("pirates")
+                .then(studioCommand())
+                .then(Commands.literal("gui").executes(ModCommands::openGui))
+                // ==========================================
+                // /pirates spawn <structure_id>
+                // Spawns any vanilla or modded structure at your location with NO restrictions
+                // Example: /pirates spawn dungeons_arise:undead_pirate_ship
+                // ==========================================
+                .then(Commands.literal("spawn")
+                        .then(Commands.argument("structure", StringArgumentType.greedyString())
+                                .executes(context -> {
+                                    String structId = StringArgumentType.getString(context, "structure");
+                                    return spawnStructureCommand(context.getSource(), structId);
+                                })
+                        )
+                )
+        );
+
+        dispatcher.register(Commands.literal("tpirates")
+                .then(studioCommand())
+                .then(Commands.literal("gui").executes(ModCommands::openGui))
+        );
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> studioCommand() {
+        return Commands.literal("studio")
+                .executes(ModCommands::openStudio)
+                .then(Commands.literal("gui").executes(ModCommands::openGui))
+                .then(Commands.literal("livro")
+                        .then(Commands.argument("bioma", StringArgumentType.greedyString())
+                                .suggests((context, builder) -> {
+                                    var player = context.getSource().getPlayer();
+                                    if (player == null) return builder.buildFuture();
+                                    var folder = StudioTransfers.draftFolder(player);
+                                    if (!java.nio.file.Files.isDirectory(folder)) return builder.buildFuture();
+                                    try (var files = java.nio.file.Files.list(folder)) {
+                                        return net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                files.map(path -> path.getFileName().toString())
+                                                        .filter(name -> name.endsWith(".json"))
+                                                        .map(name -> name.substring(0, name.length() - 5).replace('+', ':')), builder);
+                                    } catch (java.io.IOException error) {
+                                        return builder.buildFuture();
+                                    }
+                                })
+                                .executes(context -> {
+                                    var player = context.getSource().getPlayerOrException();
+                                    try {
+                                        StudioTransfers.recover(player, StringArgumentType.getString(context, "bioma"));
+                                        context.getSource().sendSuccess(() -> Component.literal("Livro entregue no Minecraft."), false);
+                                        return 1;
+                                    } catch (java.io.IOException | RuntimeException error) {
+                                        context.getSource().sendFailure(Component.literal(
+                                                error.getMessage() == null ? "Não foi possível recuperar o rascunho." : error.getMessage()));
+                                        return 0;
+                                    }
+                                })));
+    }
+
+    private static int openGui(com.mojang.brigadier.context.CommandContext<CommandSourceStack> context)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        return openStudioScreen(context.getSource().getPlayerOrException(), StudioTransfers.OPEN_GUI);
+    }
+
+    private static int openStudio(com.mojang.brigadier.context.CommandContext<CommandSourceStack> context) {
+        var player = context.getSource().getPlayer();
+        if (player != null) return openStudioScreen(player, StudioTransfers.OPEN_WEB);
+        StudioHttpServer.startServer();
+        context.getSource().sendSuccess(() -> Component.literal(StudioHttpServer.url()), false);
+        return 1;
+    }
+
+    private static int openStudioScreen(ServerPlayer player, long screen) {
+        if (StudioTransfers.openFor(player, screen)) return 1;
+        player.sendSystemMessage(Component.literal("Atualize o Pirate Studio no cliente para abrir o editor."));
+        return 0;
+    }
+
+    // ==========================================
+    // /pirates spawn <structure_id>
+    // Spawns any vanilla or modded structure at player position with NO restrictions
+    // ==========================================
+    private static int spawnStructureCommand(CommandSourceStack source, String structureId) {
+        try {
+            ServerPlayer player = source.getPlayerOrException();
+            ServerLevel level = source.getLevel();
+
+            ResourceLocation rl = ResourceLocation.tryParse(structureId);
+            if (rl == null) {
+                source.sendFailure(Component.literal("§cID de estrutura inválido: " + structureId));
+                return 0;
+            }
+
+            var templateOpt = level.getStructureManager().get(rl);
+            if (templateOpt.isEmpty()) {
+                source.sendFailure(Component.literal("§cEstrutura não encontrada: " + structureId + "\n§7Verifique se o mod está instalado e o ID está correto."));
+                return 0;
+            }
+
+            StructureTemplate template = templateOpt.get();
+            BlockPos pos = player.blockPosition();
+
+            // Find the surface Y at the player's position
+            int surfaceY = pos.getY();
+            for (int y = pos.getY(); y > level.getMinBuildHeight(); y--) {
+                if (!level.getBlockState(new BlockPos(pos.getX(), y, pos.getZ())).isAir()) {
+                    surfaceY = y + 1;
+                    break;
+                }
+            }
+
+            BlockPos placePos = new BlockPos(pos.getX(), surfaceY, pos.getZ());
+            StructurePlaceSettings settings = new StructurePlaceSettings()
+                    .setRotation(Rotation.NONE)
+                    .setMirror(Mirror.NONE)
+                    .setIgnoreEntities(false);
+
+            template.placeInWorld(level, placePos, placePos, settings, level.getRandom(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+
+            source.sendSuccess(() -> Component.literal("§a✔ Estrutura '§e" + structureId + "§a' colocada em §f" + placePos.getX() + ", " + placePos.getY() + ", " + placePos.getZ()), true);
+            return 1;
+        } catch (Exception e) {
+            source.sendFailure(Component.literal("§cErro ao invocar estrutura: " + e.getMessage()));
+            return 0;
+        }
     }
 }

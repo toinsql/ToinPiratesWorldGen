@@ -9,9 +9,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
-import dev.ryanhcode.sable.mixinterface.entity.entities_stick_sublevels.EntityStickExtension;
+import net.neoforged.fml.ModList;
 
-@EventBusSubscriber(modid = ExampleMod.MODID) // Replace ExampleMod.MODID with your actual class reference
+@EventBusSubscriber(modid = tpirateswg.MODID) // Replace ExampleMod.MODID with your actual class reference
 public class HellTeleportHandler {
 
     // ====================================================================
@@ -35,7 +35,7 @@ public class HellTeleportHandler {
         long currentTime = level.getGameTime();
         long immunityTime = player.getPersistentData().getLong("HellImmunity");
 
-        if (level.dimension() == Level.OVERWORLD) {
+        if (level.dimension() == Level.OVERWORLD && isLegacyOverworld(level)) {
 
             if (player.getY() <= 15.0 && currentTime > immunityTime) {
 
@@ -90,7 +90,8 @@ public class HellTeleportHandler {
         long currentTime = level.getGameTime();
         long immunityTime = player.getPersistentData().getLong("HellImmunity");
 
-        if (level.dimension() == Level.NETHER && event.getDimension() == Level.OVERWORLD) {
+        if (level.dimension() == Level.NETHER && event.getDimension() == Level.OVERWORLD
+                && isLegacyOverworld(level.getServer().overworld())) {
 
             // FIX: If the player currently has immunity, it means WE triggered this dimension change.
             // We return immediately to let the vanilla engine safely finish our custom teleport without looping.
@@ -125,8 +126,20 @@ public class HellTeleportHandler {
         }
     }
 
+    private static boolean isLegacyOverworld(Level level) {
+        return level instanceof ServerLevel serverLevel
+                && serverLevel.getChunkSource().getGenerator() instanceof PiratesChunkGenerator;
+    }
+
     private static boolean isRidingSableSubLevel(ServerPlayer player) {
-        return player instanceof EntityStickExtension stickExtension && stickExtension.sable$getPlotPosition() != null;
+        return ModList.get().isLoaded("sable") && SableAccess.isRiding(player);
+    }
+
+    private static final class SableAccess {
+        private static boolean isRiding(ServerPlayer player) {
+            return player instanceof dev.ryanhcode.sable.mixinterface.entity.entities_stick_sublevels.EntityStickExtension extension
+                    && extension.sable$getPlotPosition() != null;
+        }
     }
 
     // ====================================================================

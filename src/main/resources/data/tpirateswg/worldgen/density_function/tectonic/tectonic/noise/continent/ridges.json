@@ -1,0 +1,4 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:flat_cache",
+  "argument": "tpirateswg:tectonic/tectonic/__constants/noise/ridge"
+}}

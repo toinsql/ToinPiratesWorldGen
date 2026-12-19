@@ -1,0 +1,89 @@
+[
+  {
+    "id": "ilha_real",
+    "kind": -31,
+    "theme": "crown",
+    "spread": 0.36,
+    "coastSetback": 70,
+    "uniqueClearings": true,
+    "market": [-6, 1, -11],
+    "marketBlock": "minecraft:spruce_stairs",
+    "residents": [
+      {"lot":"rt_cartographer_1","dy":1},
+      {"lot":"rt_big_house_1","dy":1,"dz":1},
+      {"lot":"rt_toolsmith_1","dy":1},
+      {"lot":"rt_fletcher_1","dy":1},
+      {"lot":"rt_library_1","dx":-1,"dy":1},
+      {"lot":"rt_tannery_1","dy":1,"dz":1},
+      {"lot":"rt_armorer_1","dx":1,"dy":2},
+      {"lot":"rt_mason_1","dy":2},
+      {"lot":"rt_market_1","dx":-1,"dy":1,"dz":-13,"guard":true},
+      {"lot":"rt_market_1","dx":11,"dy":1,"dz":-1,"guard":true}
+    ],
+    "quarter": [
+      {"model": "rt_market_1", "x": -5, "z": -7, "turn": 0},
+      {"model": "rt_straight_02", "x": 6, "z": -24, "turn": 0},
+      {"model": "rt_straight_04", "x": -24, "z": -22, "turn": 1},
+      {"model": "rt_straight_03", "x": 12, "z": 7, "turn": 3},
+      {"model": "rt_straight_01", "x": -14, "z": 7, "turn": 0},
+      {"model": "rt_corner_01", "x": 31, "z": -4, "turn": 0},
+      {"model": "rt_square_01", "x": 27, "z": 9, "turn": 1},
+      {"model": "rt_crossroad_02", "x": -42, "z": -13, "turn": 2},
+      {"model": "rt_cartographer_1", "x": 9, "z": -29, "turn": 0},
+      {"model": "rt_big_house_1", "x": 9, "z": -18, "turn": 0},
+      {"model": "rt_toolsmith_1", "x": -18, "z": -20, "turn": 3},
+      {"model": "rt_fletcher_1", "x": 19, "z": 5, "turn": 1},
+      {"model": "rt_medium_house_2", "x": 26, "z": -8, "turn": 3},
+      {"model": "rt_library_1", "x": 34, "z": 1, "turn": 0},
+      {"model": "rt_small_house_4", "x": 8, "z": 5, "turn": 1},
+      {"model": "rt_tannery_1", "x": 25, "z": 17, "turn": 1},
+      {"model": "rt_medium_house_1", "x": -16, "z": 4, "turn": 2},
+      {"model": "rt_armorer_1", "x": -41, "z": -1, "turn": 1},
+      {"model": "rt_mason_1", "x": -44, "z": -16, "turn": 2},
+      {"model": "rt_small_house_2", "x": -32, "z": -21, "turn": 3}
+    ],
+    "fleet": [
+      {"model":"royal_escort","draft":2,"minDepth":5,"distance":44},
+      {"model":"royal_cutter","draft":1,"minDepth":3,"distance":29}
+    ],
+    "layout": "town",
+    "landmark": "keep",
+    "outposts": [
+      "rt_shepherd_1",
+      "archery",
+      "apiary"
+    ],
+    "trade": [
+      "bread",
+      "16",
+      "golden_carrot",
+      "4",
+      "paper",
+      "16",
+      "compass",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_real_dominada",
+    "kind": -32,
+    "theme": "siege",
+    "layout": "town",
+    "landmark": "occupied",
+    "outposts": [
+      "tent",
+      "wood_camp",
+      "archery"
+    ],
+    "trade": [
+      "rotten_flesh",
+      "24",
+      "golden_apple",
+      "1",
+      "bone",
+      "16",
+      "shield",
+      "1"
+    ]
+  }
+]

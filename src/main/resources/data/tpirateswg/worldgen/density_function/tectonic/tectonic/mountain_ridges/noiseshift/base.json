@@ -1,0 +1,6 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:noise",
+  "noise": "tpirateswg:tectonic/tectonic/mountain_ridges/base",
+  "xz_scale": 1.7,
+  "y_scale": 1
+}}

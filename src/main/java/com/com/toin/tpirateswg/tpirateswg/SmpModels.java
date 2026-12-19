@@ -1,0 +1,184 @@
+package com.com.toin.tpirateswg.tpirateswg;
+
+import com.mojang.logging.LogUtils;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.neoforged.fml.loading.FMLPaths;
+
+/** Read only the private, preflighted visual palette. No block entity data or executable packs. */
+final class SmpModels {
+    record Cell(int x, int y, int z, BlockState state) {}
+    record Companion(String name,int x,int y,int z) {}
+    record Model(int width, int length, Cell[] cells, int[] terrain, int[] rows, Companion[][] variants) {
+        Companion[] companions(long salt) {
+            return variants[Math.floorMod(salt,variants.length)];
+        }
+        Model(int width,int length,Cell[] cells) {
+            this(width,length,cells,null,null,new Companion[][]{new Companion[0]});
+        }
+        int heightAt(int dx,int dz) {
+            int u=Math.clamp(dx+width/2,0,width-1);
+            int v=Math.clamp(dz+length/2,0,length-1);
+            return terrain[v*width+u];
+        }
+        // Widen a triangular filter along the boundary as the terrain recedes.
+        // A clamped lookup alone projects each stair step into a long straight ridge.
+        double edgeHeight(int dx,int dz,int distance) {
+            int r=Math.min(20,distance);
+            int sum=0;
+            for(int n=-r;n<=r;n++) {
+                int x=Math.clamp(dx+width/2+n,0,width-1);
+                int z=Math.clamp(dz+length/2+n,0,length-1);
+                sum+=terrain[z*width+x]*(r+1-Math.abs(n));
+            }
+            return sum/((r+1.)*(r+1.));
+        }
+        Model clockwise() {
+            var rotated = new Cell[cells.length];
+            for (int i=0;i<cells.length;i++) {
+                var c=cells[i];
+                rotated[i]=new Cell(length-1-c.z,c.y,c.x,c.state.rotate(Rotation.CLOCKWISE_90));
+            }
+            return new Model(length,width,rotated);
+        }
+    }
+
+    static final class Placement {
+        final Model model;
+        final int x, y, z;
+        Placement(Model model, int x, int y, int z) {
+            this.model=model;
+            this.x=x-model.width/2;
+            this.y=y;
+            this.z=z-model.length/2;
+        }
+
+        void draw(ChunkAccess chunk, BlockPos.MutableBlockPos pos) {
+            int u=chunk.getPos().getMinBlockX()-x, v=chunk.getPos().getMinBlockZ()-z;
+            if (u>=model.width || v>=model.length || u<=-16 || v<=-16) return;
+            int first=model.rows==null?0:model.rows[Math.max(0,v)];
+            int end=model.rows==null?model.cells.length:model.rows[Math.min(model.length,v+16)];
+            for (int n=first;n<end;n++) {
+                var c=model.cells[n];
+                if (c.x<u || c.x>=u+16 || c.z<v || c.z>=v+16) continue;
+                chunk.setBlockState(pos.set(x+c.x,y+c.y,z+c.z),c.state,false);
+            }
+        }
+    }
+
+    // One immutable snapshot per server process. Rotate states before placement, never by hand.
+    private static final Map<String, Model[]> LIBRARY = load("reino");
+    private static final class Salmoura {
+        static final Map<String, Model[]> MODELS = load("salmoura");
+    }
+
+    static Model coastal(String name, int turns) {
+        var rotations = Salmoura.MODELS.get(name);
+        return rotations == null ? null : rotations[Math.floorMod(turns, 4)];
+    }
+
+    static Model get(String name, int turns) {
+        var rotations=LIBRARY.get(name);
+        return rotations==null ? null : rotations[Math.floorMod(turns,4)];
+    }
+
+    private static Map<String, Model[]> load(String library) {
+        var path=FMLPaths.CONFIGDIR.get().resolve("tpirateswg/smp-structures/"+library+".nbt");
+        if (!Files.isRegularFile(path)) {
+            LogUtils.getLogger().warn("SMP missing private structure library {}",path);
+            return Map.of();
+        }
+        try {
+            var root=NbtIo.readCompressed(path,NbtAccounter.create(32L<<20));
+            var models=new HashMap<String, Model[]>();
+            for (String name:root.getAllKeys()) {
+                // Retired from the inhabited capital. Keep the private source file intact.
+                if(name.equals("house_1") || name.equals("big_house_1")) continue;
+                var tag=root.getCompound(name);
+                var dims=tag.getIntArray("size");
+                var blocks=tag.getIntArray("pos");
+                var states=tag.getIntArray("states");
+                if (dims.length!=3 || blocks.length!=states.length) throw new IOException(name);
+                for (int d:dims) if (d<1 || d>256) throw new IOException(name);
+                var palette=tag.getList("palette",Tag.TAG_COMPOUND);
+                var decoded=new BlockState[palette.size()];
+                var cells=new Cell[blocks.length];
+                for (int i=0;i<cells.length;i++) {
+                    int p=blocks[i], id=states[i];
+                    if (p<0 || p>=dims[0]*dims[1]*dims[2] || id<0 || id>=decoded.length) throw new IOException(name);
+                    if (decoded[id]==null) {
+                        var entry=palette.getCompound(id);
+                        var state=NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(),entry);
+                        if (state.isAir()) state=switch(entry.getString("Name")) {
+                            case "minecraft:air","minecraft:cave_air" -> Blocks.AIR.defaultBlockState();
+                            case "farmersdelight:stove" -> Blocks.SMOKER.defaultBlockState();
+                            case "farmersdelight:cutting_board" -> Blocks.OAK_PRESSURE_PLATE.defaultBlockState();
+                            case "farmersdelight:cooking_pot" -> Blocks.CAULDRON.defaultBlockState();
+                            default -> throw new IOException(name+" unknown block "+entry);
+                        };
+                        if (state.is(Blocks.LAVA_CAULDRON)) state=Blocks.CAULDRON.defaultBlockState();
+                        if (state.is(Blocks.CRACKED_STONE_BRICKS) || state.is(Blocks.MOSSY_STONE_BRICKS))
+                            state=Blocks.STONE_BRICKS.defaultBlockState();
+                        if (state.is(Blocks.POTTED_DEAD_BUSH) || state.is(Blocks.POTTED_WITHER_ROSE))
+                            state=Blocks.POTTED_POPPY.defaultBlockState();
+                        decoded[id]=state;
+                    }
+                    cells[i]=new Cell(p%dims[0],p/dims[0]/dims[2],p/dims[0]%dims[2],decoded[id]);
+                }
+                var modelsByTurn=new Model[4];
+                modelsByTurn[0]=new Model(dims[0],dims[2],java.util.Arrays.stream(cells)
+                        .filter(c->!c.state().is(Blocks.COBWEB)).toArray(Cell[]::new));
+                if (tag.contains("terrain")) {
+                    // Terrain-anchored maps keep the original orientation and are indexed by row.
+                    var relief=tag.getIntArray("terrain");
+                    if (relief.length!=dims[0]*dims[2]) throw new IOException(name+" invalid relief");
+                    for(int h:relief) if(h<0||h>=dims[1]) throw new IOException(name+" height");
+                    var sorted=modelsByTurn[0].cells;
+                    java.util.Arrays.sort(sorted,java.util.Comparator.comparingInt(Cell::z));
+                    int[] rows=new int[dims[2]+1];
+                    for(var c:sorted) rows[c.z+1]++;
+                    for(int n=1;n<rows.length;n++)rows[n]+=rows[n-1];
+                    var names=tag.getList("companions",Tag.TAG_STRING);
+                    var options=tag.getList("variants",Tag.TAG_INT_ARRAY);
+                    if(options.isEmpty() || names.isEmpty()) throw new IOException(name+" missing variants");
+                    var variants=new Companion[options.size()][names.size()];
+                    for(int n=0;n<options.size();n++) {
+                        int[] group=options.getIntArray(n);
+                        if(group.length!=3*names.size()) throw new IOException(name+" incomplete variant");
+                        for(int k=0;k<names.size();k++) variants[n][k]=new Companion(
+                                names.getString(k),group[k*3],group[k*3+1],group[k*3+2]);
+                    }
+                    modelsByTurn[0]=new Model(dims[0],dims[2],sorted,relief,rows,variants);
+                } else for (int i=1;i<4;i++) modelsByTurn[i]=modelsByTurn[i-1].clockwise();
+                models.put(name,modelsByTurn);
+            }
+            for(var rotations:models.values()) {
+                var base=rotations[0];
+                for(var option:base.variants) for(var item:option) {
+                    var group=models.get(item.name);
+                    if(group==null || group[0].terrain!=null) throw new IOException("Invalid companion "+item.name);
+                    var piece=group[0];
+                    int x=item.x+base.width/2-piece.width/2, z=item.z+base.length/2-piece.length/2;
+                    if(x<0 || z<0 || x+piece.width>base.width || z+piece.length>base.length)
+                        throw new IOException("Out of bounds "+item.name);
+                }
+            }
+            LogUtils.getLogger().info("SMP loaded {} private templates from {}",models.size(),path);
+            return Map.copyOf(models);
+        } catch(IOException e) {
+            throw new IllegalStateException("Invalid private structure library "+path,e);
+        }
+    }
+}

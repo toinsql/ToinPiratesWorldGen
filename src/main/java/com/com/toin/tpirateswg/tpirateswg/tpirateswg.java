@@ -43,12 +43,15 @@ public class tpirateswg {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    public static final DeferredRegister<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> PIECE_TYPES = DeferredRegister.create(Registries.STRUCTURE_PIECE, MODID);
 
     public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
 
     public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
             .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
+
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType, net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> DUMMY_PIECE = PIECE_TYPES.register("dummy_piece", () -> (context, tag) -> new CustomBiomeStructureSpawner.DummyPiece(context, tag));
 
     // ====================================================================
     // ABA DO SEU MOD: "Pirates World Gen" COM O LOGUE POSE!
@@ -57,36 +60,57 @@ public class tpirateswg {
             .title(Component.literal("Toin's Pirates World Gen")) // Nome que vai aparecer na aba
             .icon(() -> ModRegistries.LOGUE_POSE.get().getDefaultInstance()) // Ícone da aba será o próprio Logue Pose
             .displayItems((parameters, output) -> {
-                output.accept(ModRegistries.LOGUE_POSE.get());
+                ModRegistries.LOG_POSES.forEach(pose -> output.accept(pose.get()));
+                output.accept(ModRegistries.STUDIO_ITEM.get());
+                output.accept(ModRegistries.STRUCTURE_DETECTOR.get());
             }).build());
 
     public tpirateswg(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(StudioBiomeStore::registerPack);
+        modEventBus.addListener(StudioTransfers::register);
+        modEventBus.addListener(SmpHullSync::register);
+        modEventBus.addListener(SmpCartography::register);
+        modEventBus.addListener(SmpSkyline::register);
 
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
+        PIECE_TYPES.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
         ModRegistries.BIOME_SOURCES.register(modEventBus);
+        ModRegistries.DENSITY_TYPES.register(modEventBus);
         ModRegistries.CHUNK_GENERATORS.register(modEventBus);
         ModRegistries.ITEMS.register(modEventBus);
 
         NeoForge.EVENT_BUS.addListener(ModCommands::onRegisterCommands);
+        NeoForge.EVENT_BUS.addListener(NaturalChunkGenerator::setInitialSpawn);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent event) -> {
+            CustomBiomeStructureSpawner.reloadStructures();
+            CustomBiomeOreSpawner.reloadOres();
+        });
         AeroPortalsCompat.register();
+        StudioHttpServer.startServer();
 
         // AQUI: Registramos a matemática do Logue Pose apenas se estivermos jogando (dist == CLIENT)
         if (FMLEnvironment.dist == Dist.CLIENT) {
             modEventBus.addListener(ExampleModClient::onClientSetup);
+            modEventBus.addListener(ExampleModClient::registerPoseFrames);
+            modEventBus.addListener(ExampleModClient::bakeTriplePoses);
             modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         }
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("HELLO FROM COMMON SETUP");
+        BiomeDimensionSyncHelper.syncLegacyPreset();
+        // Eagerly load island shape registry so no worker thread triggers file I/O during worldgen.
+        IslandMath.IslandShapeRegistry.reload();
+        CustomBiomeSurfaceHelper.reloadSurfaces();
+        CustomBiomeStructureSpawner.reloadStructures();
         if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
             LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
         }
@@ -103,5 +127,29 @@ public class tpirateswg {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         LOGGER.info("HELLO from server starting");
+
+        // Export all entity types to studio/game_entities.js for autocomplete
+        try {
+            java.io.File studioDir = new java.io.File("studio");
+            if (!studioDir.exists()) studioDir.mkdirs();
+            java.io.File file = new java.io.File(studioDir, "game_entities.js");
+            StringBuilder sb = new StringBuilder();
+            sb.append("const GAME_ENTITIES = [\n");
+            for (net.minecraft.resources.ResourceLocation loc : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.keySet()) {
+                sb.append("  \"").append(loc.toString()).append("\",\n");
+            }
+            sb.append("];\n");
+            java.nio.file.Files.writeString(file.toPath(), sb.toString(), java.nio.charset.StandardCharsets.UTF_8);
+            LOGGER.info("[PiratesWG] Exported {} entities to studio/game_entities.js", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.keySet().size());
+        } catch (Exception e) {
+            LOGGER.error("[PiratesWG] Failed to export entities to studio/game_entities.js", e);
+        }
+    }
+
+    @SubscribeEvent
+    public void onLevelTick(net.neoforged.neoforge.event.tick.LevelTickEvent.Post event) {
+        if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            DungeonManager.tick(serverLevel);
+        }
     }
 }

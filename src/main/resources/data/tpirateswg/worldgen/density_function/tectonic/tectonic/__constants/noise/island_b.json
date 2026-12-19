@@ -1,0 +1,6 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:noise",
+  "noise": "tpirateswg:tectonic/tectonic/island/continents_b",
+  "xz_scale": 0.11,
+  "y_scale": 0
+}}

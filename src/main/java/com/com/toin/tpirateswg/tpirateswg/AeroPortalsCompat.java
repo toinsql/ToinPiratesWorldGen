@@ -80,7 +80,8 @@ public final class AeroPortalsCompat {
 
         ServerLevel overworld = server.getLevel(Level.OVERWORLD);
         ServerLevel nether = server.getLevel(Level.NETHER);
-        if (overworld == null || nether == null) {
+        if (overworld == null || nether == null
+                || !(overworld.getChunkSource().getGenerator() instanceof PiratesChunkGenerator)) {
             return;
         }
 

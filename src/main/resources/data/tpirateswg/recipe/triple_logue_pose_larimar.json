@@ -1,0 +1,19 @@
+{
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "tpirateswg:logue_pose_larimar"
+    },
+    {
+      "item": "tpirateswg:logue_pose_larimar"
+    },
+    {
+      "item": "tpirateswg:logue_pose_larimar"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "tpirateswg:triple_logue_pose_larimar",
+    "count": 1
+  }
+}

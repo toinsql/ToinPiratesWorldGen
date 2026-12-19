@@ -1,0 +1,14 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:clamp",
+  "input": {
+    "type": "minecraft:add",
+    "argument1": 1,
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": "tpirateswg:tectonic/tectonic/underground_river/noise/roof_sharpness",
+      "argument2": "tpirateswg:tectonic/tectonic/noise/continent/ridges_folded"
+    }
+  },
+  "min": 0,
+  "max": 1
+}}

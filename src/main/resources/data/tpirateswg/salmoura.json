@@ -1,0 +1,732 @@
+[
+  {
+    "id": "ilha_dos_homens",
+    "kind": -30,
+    "theme": "naval",
+    "layout": "port",
+    "landmark": "longship",
+    "outposts": [
+      "saw",
+      "fishing",
+      "sea_hut"
+    ],
+    "trade": [
+      "oak_log",
+      "12",
+      "oak_boat",
+      "1",
+      "string",
+      "6",
+      "fishing_rod",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_real_dominada",
+    "kind": -60,
+    "theme": "crown",
+    "spread": 0.36,
+    "coastSetback": 70,
+    "uniqueClearings": true,
+    "market": [
+      -6,
+      1,
+      -11
+    ],
+    "marketBlock": "minecraft:spruce_stairs",
+    "residents": [
+      {"lot": "rt_cartographer_1", "dy": 1},
+      {"lot": "rt_big_house_1", "dy": 1, "dz": 1},
+      {"lot": "rt_toolsmith_1", "dy": 1},
+      {"lot": "rt_fletcher_1", "dy": 1},
+      {"lot": "rt_armorer_1", "dx": 1, "dy": 2},
+      {"lot": "rt_mason_1", "dy": 2},
+      {"lot": "rt_market_1", "dx": -1, "dy": 1, "dz": -13, "guard": true},
+      {"lot": "rt_market_1", "dx": 11, "dy": 1, "dz": -1, "guard": true}
+    ],
+    "quarter": [
+      {"model": "rt_market_1", "x": -5, "z": -7, "turn": 0},
+      {"model": "rt_straight_02", "x": 6, "z": -24, "turn": 0},
+      {"model": "rt_straight_04", "x": -24, "z": -22, "turn": 1},
+      {"model": "rt_straight_03", "x": 12, "z": 7, "turn": 3},
+      {"model": "rt_straight_01", "x": -14, "z": 7, "turn": 0},
+      {"model": "rt_corner_01", "x": 31, "z": -4, "turn": 0},
+      {"model": "rt_square_01", "x": 27, "z": 9, "turn": 1},
+      {"model": "rt_crossroad_02", "x": -42, "z": -13, "turn": 2},
+      {"model": "rt_cartographer_1", "x": 9, "z": -29, "turn": 0},
+      {"model": "rt_big_house_1", "x": 9, "z": -18, "turn": 0},
+      {"model": "rt_toolsmith_1", "x": -18, "z": -20, "turn": 3},
+      {"model": "rt_fletcher_1", "x": 19, "z": 5, "turn": 1},
+      {"model": "rt_medium_house_2", "x": 26, "z": -8, "turn": 3},
+      {"model": "rt_library_1", "x": 34, "z": 1, "turn": 0},
+      {"model": "rt_small_house_4", "x": 8, "z": 5, "turn": 1},
+      {"model": "rt_tannery_1", "x": 25, "z": 17, "turn": 1},
+      {"model": "rt_medium_house_1", "x": -16, "z": 4, "turn": 2},
+      {"model": "rt_armorer_1", "x": -41, "z": -1, "turn": 1},
+      {"model": "rt_mason_1", "x": -44, "z": -16, "turn": 2},
+      {"model": "rt_small_house_2", "x": -32, "z": -21, "turn": 3}
+    ],
+    "fleet": [
+      {"model": "royal_escort", "draft": 2, "minDepth": 5, "distance": 44},
+      {"model": "royal_cutter", "draft": 1, "minDepth": 3, "distance": 29}
+    ],
+    "layout": "town",
+    "landmark": "keep",
+    "outposts": [
+      "rt_shepherd_1",
+      "archery",
+      "apiary"
+    ],
+    "trade": [
+      "rotten_flesh",
+      "24",
+      "golden_apple",
+      "1",
+      "bone",
+      "16",
+      "shield",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_pirata",
+    "kind": -33,
+    "theme": "pirate",
+    "layout": "port",
+    "landmark": "longship",
+    "outposts": [
+      "tent",
+      "fishing",
+      "saw"
+    ],
+    "trade": [
+      "string",
+      "16",
+      "crossbow",
+      "1",
+      "cod",
+      "8",
+      "spyglass",
+      "1"
+    ]
+  },
+  {
+    "id": "baratie",
+    "kind": -34,
+    "theme": "galley",
+    "layout": "water",
+    "landmark": "kitchen",
+    "outposts": [
+      "fishing",
+      "sea_hut",
+      "kitchen"
+    ],
+    "trade": [
+      "cod",
+      "3",
+      "pumpkin_pie",
+      "2",
+      "salmon",
+      "2",
+      "rabbit_stew",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_do_cassino",
+    "kind": -35,
+    "theme": "casino",
+    "layout": "town",
+    "landmark": "inn",
+    "outposts": [
+      "picnic",
+      "bard",
+      "bandstand"
+    ],
+    "trade": [
+      "gold_nugget",
+      "8",
+      "firework_rocket",
+      "4",
+      "amethyst_shard",
+      "6",
+      "music_disc_wait",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_do_parque",
+    "kind": -36,
+    "theme": "park",
+    "layout": "show",
+    "landmark": "tent",
+    "outposts": [
+      "garden_ruin",
+      "tent",
+      "picnic"
+    ],
+    "trade": [
+      "redstone",
+      "8",
+      "minecart",
+      "1",
+      "pumpkin",
+      "4",
+      "cookie",
+      "12"
+    ]
+  },
+  {
+    "id": "ilha_do_circo",
+    "kind": -37,
+    "theme": "circus",
+    "layout": "show",
+    "landmark": "bard",
+    "outposts": [
+      "tent",
+      "picnic",
+      "bandstand"
+    ],
+    "trade": [
+      "wheat",
+      "9",
+      "lead",
+      "1",
+      "feather",
+      "4",
+      "firework_rocket",
+      "6"
+    ]
+  },
+  {
+    "id": "ilha_dos_palhacos",
+    "kind": -38,
+    "theme": "clown",
+    "layout": "show",
+    "landmark": "tent",
+    "outposts": [
+      "tent",
+      "garden_ruin",
+      "wood_camp"
+    ],
+    "trade": [
+      "spider_eye",
+      "8",
+      "fermented_spider_eye",
+      "2",
+      "bone",
+      "8",
+      "carved_pumpkin",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_do_mangue",
+    "kind": -39,
+    "theme": "mangrove",
+    "coastSetback": 48,
+    "layout": "wild",
+    "landmark": "reeds",
+    "outposts": [
+      "mangrove_weaver",
+      "mangrove_shelter"
+    ],
+    "trade": [
+      "cod",
+      "4",
+      "mangrove_propagule",
+      "2",
+      "clay_ball",
+      "12",
+      "fishing_rod",
+      "1"
+    ],
+    "spread": 0.31,
+    "market": [
+      3,
+      4,
+      0
+    ],
+    "marketBlock": "minecraft:crafting_table",
+    "uniqueClearings": true
+  },
+  {
+    "id": "ilha_dos_pequeninos",
+    "kind": -40,
+    "theme": "hills",
+    "layout": "hillside",
+    "landmark": "shire",
+    "spread": 0.26,
+    "footprint": 80,
+    "halfLength": 128,
+    "depth": 20,
+    "market": [46,9,24],
+    "marketBlock": "minecraft:crafting_table",
+    "outposts": [],
+    "trade": [
+      "wheat",
+      "12",
+      "mushroom_stew",
+      "1",
+      "apple",
+      "6",
+      "cake",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_da_favela",
+    "kind": -41,
+    "theme": "heights",
+    "layout": "town",
+    "landmark": "loft",
+    "outposts": [
+      "loft",
+      "hut",
+      "bard"
+    ],
+    "trade": [
+      "clay_ball",
+      "12",
+      "bricks",
+      "8",
+      "red_dye",
+      "3",
+      "red_concrete",
+      "8"
+    ]
+  },
+  {
+    "id": "ilha_da_grecia",
+    "kind": -42,
+    "theme": "marble",
+    "layout": "town",
+    "landmark": "bandstand",
+    "outposts": [
+      "bandstand",
+      "picnic",
+      "apiary"
+    ],
+    "trade": [
+      "honey_bottle",
+      "2",
+      "golden_carrot",
+      "3",
+      "copper_ingot",
+      "8",
+      "spyglass",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_do_coliseu",
+    "kind": -43,
+    "theme": "arena",
+    "layout": "amphitheatre",
+    "landmark": "coliseum",
+    "footprint": 81,
+    "halfLength": 97,
+    "depth": -1,
+    "market": [0,1,94],
+    "marketBlock": "minecraft:quartz_pillar",
+    "outposts": [],
+    "trade": [
+      "leather",
+      "8",
+      "shield",
+      "1",
+      "flint",
+      "6",
+      "arrow",
+      "16"
+    ]
+  },
+  {
+    "id": "ilha_das_estacoes",
+    "kind": -44,
+    "theme": "seasons",
+    "layout": "wild",
+    "landmark": "picnic",
+    "outposts": [
+      "apiary",
+      "season_stall"
+    ],
+    "trade": [
+      "sweet_berries",
+      "12",
+      "snowball",
+      "12",
+      "pumpkin",
+      "2",
+      "melon_slice",
+      "8"
+    ],
+    "market": [
+      -2,
+      1,
+      0
+    ],
+    "marketBlock": "minecraft:barrel",
+    "uniqueClearings": true
+  },
+  {
+    "id": "ilha_do_japao",
+    "kind": -45,
+    "theme": "sakura",
+    "layout": "town",
+    "landmark": "shrine",
+    "outposts": [
+      "sakura",
+      "picnic",
+      "apiary"
+    ],
+    "trade": [
+      "cherry_log",
+      "8",
+      "pink_petals",
+      "12",
+      "salmon",
+      "4",
+      "cooked_salmon",
+      "6"
+    ]
+  },
+  {
+    "id": "ilha_dos_espadachins",
+    "kind": -46,
+    "theme": "dojo",
+    "layout": "town",
+    "landmark": "dojo",
+    "outposts": [
+      "sakura",
+      "archery",
+      "wood_camp"
+    ],
+    "trade": [
+      "iron_ingot",
+      "3",
+      "iron_sword",
+      "1",
+      "bamboo",
+      "12",
+      "target",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_do_farol",
+    "kind": -47,
+    "theme": "light",
+    "outpostSoils": [
+      "minecraft:sand",
+      "minecraft:stone",
+      "regions_unexplored:stone_grass_block"
+    ],
+    "layout": "wild",
+    "landmark": "beacon",
+    "outposts": [
+      "reef_chart",
+      "sea_pair",
+      "sea_hut"
+    ],
+    "trade": [
+      "copper_ingot",
+      "6",
+      "lightning_rod",
+      "1",
+      "coal",
+      "6",
+      "lantern",
+      "2"
+    ],
+    "spread": 0.42,
+    "coastSetback": 60,
+    "market": [
+      -6,
+      16,
+      -2
+    ],
+    "marketBlock": "minecraft:crafting_table",
+    "uniqueClearings": true
+  },
+  {
+    "id": "ilha_dos_peixes",
+    "kind": -48,
+    "theme": "fish",
+    "layout": "port",
+    "landmark": "fishing",
+    "outposts": [
+      "fishing",
+      "kitchen",
+      "sea_hut"
+    ],
+    "trade": [
+      "salmon",
+      "4",
+      "bucket",
+      "1",
+      "cod",
+      "5",
+      "fishing_rod",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_do_guarda_chuva",
+    "kind": -49,
+    "theme": "umbrella",
+    "layout": "town",
+    "landmark": "bandstand",
+    "outposts": [
+      "sea_hut",
+      "apiary",
+      "picnic"
+    ],
+    "trade": [
+      "bamboo",
+      "16",
+      "scaffolding",
+      "12",
+      "string",
+      "5",
+      "white_wool",
+      "2"
+    ]
+  },
+  {
+    "id": "ilha_dos_estaleiros_abandonados",
+    "kind": -50,
+    "theme": "wreck",
+    "layout": "water",
+    "landmark": "longship",
+    "outposts": [
+      "saw",
+      "garden_ruin",
+      "wood_camp"
+    ],
+    "trade": [
+      "iron_nugget",
+      "12",
+      "shears",
+      "1",
+      "oak_log",
+      "8",
+      "barrel",
+      "2"
+    ]
+  },
+  {
+    "id": "ilha_das_mares",
+    "kind": -51,
+    "theme": "tide",
+    "layout": "grotto",
+    "spread": 0.42,
+    "coastSetback": 52,
+    "footprint": 24,
+    "halfLength": 24,
+    "depth": 30,
+    "landmark": "tide_grotto",
+    "market": [3, 39, 13],
+    "marketBlock": "minecraft:barrel",
+    "uniqueClearings": true,
+    "outpostSoils": ["minecraft:mud", "minecraft:moss_block"],
+    "outposts": ["tide_fisher", "tide_chemist"],
+    "trade": [
+      "kelp",
+      "16",
+      "dried_kelp_block",
+      "2",
+      "prismarine_shard",
+      "4",
+      "sea_lantern",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_dos_correios",
+    "kind": -52,
+    "theme": "mail",
+    "layout": "routes",
+    "streets": {
+      "road": "mail_road",
+      "lamp": "mail_lamp",
+      "lampSpacing": 10,
+      "innerRadius": 21,
+      "outerRadius": 43,
+      "branches": 2,
+      "counterSite": "mail_quills",
+      "faceNetwork": true,
+      "aboveGround": ["mail_cart"]
+    },
+    "spread": 0.34,
+    "landmark": "mail_tower",
+    "marketBlock": "minecraft:fletching_table",
+    "outposts": [
+      "mail_quills",
+      "mail_cart",
+      "mail_stable",
+      "mail_postmaster",
+      "mail_rider",
+      "mail_sorters",
+      "mail_pilot",
+      "mail_archive"
+    ],
+    "trade": [
+      "paper",
+      "6",
+      "writable_book",
+      "1",
+      "feather",
+      "8",
+      "map",
+      "1"
+    ]
+  },
+  {
+    "id": "ilha_dos_moinhos",
+    "kind": -53,
+    "theme": "grain",
+    "layout": "routes",
+    "streets": {
+      "road": "grain_road",
+      "lamp": "grain_lamp",
+      "lampSpacing": 14,
+      "innerRadius": 24,
+      "outerRadius": 51,
+      "branches": 5,
+      "counterSite": "grain_wheat"
+    },
+    "spread": 0.34,
+    "landmark": "grain_mill",
+    "marketBlock": "minecraft:composter",
+    "outposts": [
+      "grain_workshop",
+      "grain_wheat",
+      "grain_miller",
+      "grain_reapers",
+      "grain_harvest",
+      "grain_orchard",
+      "grain_shepherd",
+      "grain_pen"
+    ],
+    "trade": [
+      "wheat",
+      "6",
+      "bread",
+      "4",
+      "wheat_seeds",
+      "12",
+      "hay_block",
+      "2"
+    ]
+  },
+  {
+    "id": "bioma_lavender_field",
+    "kind": -54,
+    "theme": "lavender",
+    "habitat": {
+      "stride": 10,
+      "shore": 100,
+      "coastal": "picnic",
+      "loot": "tpirateswg:chests/lavender"
+    },
+    "layout": "repeat",
+    "landmark": "apiary",
+    "outposts": [
+      "apiary",
+      "picnic"
+    ],
+    "trade": []
+  },
+  {
+    "id": "bioma_clover_plains",
+    "kind": -55,
+    "theme": "clover",
+    "habitat": {"stride": 7, "shore": 145, "coastal": "hut", "loot": "tpirateswg:chests/clover",
+      "canopy": ["clover_standard", "clover_bent", "clover_bush", "clover_giant", "clover_spiral", "clover_hat"], "cover": 29, "inland": 29},
+    "layout": "repeat",
+    "landmark": "hut",
+    "outposts": [
+      "coop",
+      "hut"
+    ],
+    "trade": []
+  },
+  {
+    "id": "bioma_rose_fields",
+    "kind": -56,
+    "theme": "rose",
+    "habitat": {
+      "stride": 9,
+      "shore": 170,
+      "coastal": "rose_dyer",
+      "loot": "tpirateswg:chests/rose"
+    },
+    "layout": "repeat",
+    "landmark": "rose_dyer",
+    "outposts": [
+      "rose_bed",
+      "rose_dyer"
+    ],
+    "trade": []
+  },
+  {
+    "id": "bioma_woodland",
+    "kind": -57,
+    "theme": "woodland",
+    "searchClearing": true,
+    "habitat": {
+      "stride": 5,
+      "shore": 180,
+      "reserveLandmark": true,
+      "coastal": "fox_lodge",
+      "loot": "tpirateswg:chests/woodland"
+    },
+    "layout": "repeat",
+    "landmark": "fox_lodge",
+    "outposts": [
+      "fox_lodge",
+      "fox_fire"
+    ],
+    "trade": []
+  },
+  {
+    "id": "bioma_marsh",
+    "kind": -58,
+    "theme": "marsh",
+    "outpostSoils": ["minecraft:moss_block", "minecraft:mud", "minecraft:rooted_dirt"],
+    "searchClearing": true,
+    "habitat": {
+      "stride": 4,
+      "shore": 95,
+      "coastal": "fishing",
+      "loot": "tpirateswg:chests/marsh"
+    },
+    "layout": "repeat",
+    "landmark": "fishing",
+    "outposts": [
+      "fishing",
+      "marsh_chart"
+    ],
+    "trade": []
+  },
+  {
+    "id": "bioma_baobab_savanna",
+    "kind": -59,
+    "theme": "baobab",
+    "searchClearing": true,
+    "habitat": {
+      "stride": 6,
+      "shore": 165,
+      "coastal": "savanna_shelter",
+      "loot": "tpirateswg:chests/baobab"
+    },
+    "layout": "repeat",
+    "landmark": "savanna_shelter",
+    "outposts": [
+      "savanna_shelter",
+      "savanna_fold"
+    ],
+    "trade": []
+  }
+]

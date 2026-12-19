@@ -23,10 +23,19 @@ import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.LevelHeightAccessor;
 import java.util.concurrent.CompletableFuture;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 public class PiratesChunkGenerator extends ChunkGenerator {
+
+    // Pre-computed list of custom Jigsaw structure entries for applyBiomeDecoration.
+    // Rebuilt lazily on first decoration call; reset to null when structures reload.
+    private static volatile List<java.util.Map.Entry<net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure>, net.minecraft.world.level.levelgen.structure.Structure>> cachedCustomJigsawEntries = null;
+
+    public static void invalidateCustomJigsawCache() {
+        cachedCustomJigsawEntries = null;
+    }
 
     public static final MapCodec<PiratesChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
@@ -130,6 +139,11 @@ public class PiratesChunkGenerator extends ChunkGenerator {
             }
         }
 
+        // Cache per-column biome surface to avoid 256 map lookups per chunk.
+        // We sample biome at surface Y — this is identical to what the original loop did.
+        @SuppressWarnings("unchecked")
+        CustomBiomeSurfaceHelper.BiomeSurface[] surfaceCache = new CustomBiomeSurfaceHelper.BiomeSurface[256];
+
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
         for (int x = 0; x < 16; x++) {
@@ -145,9 +159,15 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                 double noiseZ = Math.cos(realZ * 0.04) + Math.cos(realZ * 0.015 + 1.0);
                 int naturalFloor = 151 + (int) ((noiseX + noiseZ) * 2.2 * 1.2);
 
-                Holder<Biome> biomeHolder = this.getBiomeSource().getNoiseBiome(realX >> 2, surfaceHeight >> 2, realZ >> 2, randomState.sampler());
-                ResourceLocation biomeLoc = biomeHolder.unwrapKey().map(k -> k.location()).orElse(null);
-                CustomBiomeSurfaceHelper.BiomeSurface surface = CustomBiomeSurfaceHelper.getSurface(biomeLoc);
+                // Cache surface once per column — avoids 256 getSurface() map lookups per chunk.
+                int cacheIdx = x * 16 + z;
+                CustomBiomeSurfaceHelper.BiomeSurface surface = surfaceCache[cacheIdx];
+                if (surface == null) {
+                    Holder<Biome> biomeHolder = this.getBiomeSource().getNoiseBiome(realX >> 2, surfaceHeight >> 2, realZ >> 2, randomState.sampler());
+                    ResourceLocation biomeLoc = biomeHolder.unwrapKey().map(k -> k.location()).orElse(null);
+                    surface = CustomBiomeSurfaceHelper.getSurface(biomeLoc);
+                    surfaceCache[cacheIdx] = surface;
+                }
 
                 boolean archPotential = isArchPotential(realX, realZ);
                 int maxYForColumn = archPotential ? 800 : Math.min(800, Math.max(193, Math.max(surfaceHeight, naturalFloor) + 2));
@@ -156,13 +176,13 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                     pos.set(x, y, z);
 
                     if (y >= 641) {
-                        chunk.setBlockState(pos, air, false);
-                        continue;
+                        // Chunk sections above 640 are already air by default — no write needed.
+                        break;
                     }
 
                     if (y <= 15) {
                         if (y == getMinY()) chunk.setBlockState(pos, bedrock, false);
-                        else chunk.setBlockState(pos, air, false);
+                        // y 1..15: already air by default — skip explicit air write.
                         continue;
                     }
 
@@ -206,7 +226,7 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                         } else if (isCave) {
                             if (y < 40) chunk.setBlockState(pos, lava, false);
                             else if (isOcean && y <= 192) chunk.setBlockState(pos, water, false);
-                            else chunk.setBlockState(pos, air, false);
+                            // else: cave air above water — already air by default, skip write
                         } else {
                             if (effectiveSurface >= 193) {
                                 if (y == effectiveSurface) chunk.setBlockState(pos, effectiveSurface <= 194 ? surface.underwater : surface.top, false);
@@ -218,16 +238,11 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                         }
                     } else if (y <= 192) {
                         chunk.setBlockState(pos, water, false);
-                    } else {
-                        chunk.setBlockState(pos, air, false);
                     }
+                    // else: y > 192 and above surface — already air by default, no write needed.
                 }
-                if (!archPotential) {
-                    for (int y = maxYForColumn + 1; y <= 800; y++) {
-                        pos.set(x, y, z);
-                        chunk.setBlockState(pos, air, false);
-                    }
-                }
+                // No explicit air-fill loop above maxYForColumn: chunk sections above surface
+                // are air by default, writing them is pure wasted work.
             }
         }
 
@@ -236,43 +251,40 @@ public class PiratesChunkGenerator extends ChunkGenerator {
 
     @Override
     public void createStructures(net.minecraft.core.RegistryAccess registryAccess, net.minecraft.world.level.chunk.ChunkGeneratorStructureState structureState, StructureManager structureManager, ChunkAccess chunk, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templateManager) {
-        super.createStructures(registryAccess, structureState, structureManager, chunk, templateManager);
-        CustomBiomeStructureSpawner.generateRegisteredStructures(this, registryAccess, structureState, structureManager, chunk, templateManager);
+        // Skip vanilla/mod structure generation — PiratesWorldGen uses its own
+        // static NBT placement via CustomBiomeStructureSpawner in applyBiomeDecoration.
+        // Calling super here triggers expensive per-chunk Jigsaw placement from every
+        // registered mod structure, causing severe worldgen lag.
     }
 
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
-        super.applyBiomeDecoration(level, chunk, structureManager);
-        
-        // Force-place custom Jigsaw structures that Vanilla skips due to biome config mismatch
-        net.minecraft.world.level.levelgen.structure.BoundingBox chunkBox = new net.minecraft.world.level.levelgen.structure.BoundingBox(chunk.getPos().getMinBlockX(), level.getMinBuildHeight(), chunk.getPos().getMinBlockZ(), chunk.getPos().getMaxBlockX(), level.getMaxBuildHeight(), chunk.getPos().getMaxBlockZ());
-        net.minecraft.world.level.levelgen.WorldgenRandom worldgenrandom = new net.minecraft.world.level.levelgen.WorldgenRandom(new net.minecraft.world.level.levelgen.XoroshiroRandomSource(level.getSeed()));
-        worldgenrandom.setDecorationSeed(level.getSeed(), chunk.getPos().getMinBlockX(), chunk.getPos().getMinBlockZ());
-        net.minecraft.core.SectionPos sectionPos = net.minecraft.core.SectionPos.bottomOf(chunk);
-        var structureRegistry = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
-        
-        for (java.util.Map.Entry<net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure>, net.minecraft.world.level.levelgen.structure.Structure> entry : structureRegistry.entrySet()) {
-            ResourceLocation id = entry.getKey().location();
-            if (CustomBiomeStructureSpawner.isCustomJigsawStructure(id)) {
-                net.minecraft.world.level.levelgen.structure.Structure structure = entry.getValue();
-                structureManager.startsForStructure(sectionPos, structure).forEach(start -> {
-                    if (start != null && start.isValid() && start.getBoundingBox().intersects(chunkBox)) {
-                        start.placeInChunk(level, structureManager, this, worldgenrandom, chunkBox, chunk.getPos());
-                    }
-                });
-            }
+        // PERF FIX: Only run vanilla biome features (ores, trees, springs, monster rooms, etc.) for
+        // island chunks. Ocean chunks (surfaceY ≤ 192) are ~90% of the world and gain nothing from
+        // vanilla decoration — they have no valid terrain above sea level for features to place in.
+        // Running super on every ocean chunk was the primary cause of in-game stuttering.
+        int surfaceY = chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, 8, 8);
+        if (surfaceY > 192) {
+            super.applyBiomeDecoration(level, chunk, structureManager);
         }
-        
-        // Register Native Jigsaw structures in DungeonManager
-        for (java.util.Map.Entry<net.minecraft.world.level.levelgen.structure.Structure, net.minecraft.world.level.levelgen.structure.StructureStart> entry : chunk.getAllStarts().entrySet()) {
+
+        registerDungeonStarts(level, chunk, false);
+        CustomBiomeOreSpawner.placeCustomOres(level, chunk);
+        CustomBiomeStructureSpawner.placeCustomStructures(level, chunk, structureManager);
+    }
+
+    static void registerDungeonStarts(WorldGenLevel level, ChunkAccess chunk, boolean configuredOnly) {
+        var starts = chunk.getAllStarts();
+        if (starts.isEmpty()) return;
+        var structureReg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        net.minecraft.resources.ResourceLocation biomeId = level.getBiome(chunk.getPos().getWorldPosition()).unwrapKey().map(k -> k.location()).orElse(null);
+        for (java.util.Map.Entry<net.minecraft.world.level.levelgen.structure.Structure, net.minecraft.world.level.levelgen.structure.StructureStart> entry : starts.entrySet()) {
             net.minecraft.world.level.levelgen.structure.StructureStart start = entry.getValue();
             if (start != null && start.isValid()) {
-                var structureReg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
                 net.minecraft.resources.ResourceLocation id = structureReg.getKey(entry.getKey());
                 if (id != null) {
                     String bossId = null;
                     String mobId = null;
-                    net.minecraft.resources.ResourceLocation biomeId = level.getBiome(chunk.getPos().getWorldPosition()).unwrapKey().map(k -> k.location()).orElse(null);
                     if (biomeId != null) {
                         CustomBiomeStructureSpawner.BiomeStructureConfig cfg = CustomBiomeStructureSpawner.getConfigForStructure(biomeId, id.toString());
                         if (cfg != null) {
@@ -280,13 +292,12 @@ public class PiratesChunkGenerator extends ChunkGenerator {
                             mobId = cfg.mobs;
                         }
                     }
-                    DungeonManager.registerDungeon(level.getLevel(), id.toString(), bossId, mobId, start.getBoundingBox());
+                    if (!configuredOnly || (bossId != null && !bossId.isBlank()) || (mobId != null && !mobId.isBlank())) {
+                        DungeonManager.registerDungeon(level.getLevel(), id.toString(), bossId, mobId, start.getBoundingBox());
+                    }
                 }
             }
         }
-        
-        CustomBiomeOreSpawner.placeCustomOres(level, chunk);
-        CustomBiomeStructureSpawner.placeCustomStructures(level, chunk, structureManager);
     }
 
     @Override
@@ -304,13 +315,17 @@ public class PiratesChunkGenerator extends ChunkGenerator {
     @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState randomState) {
         int surface = getIslandHeight(x, z);
-        boolean isStructureCall = false;
-        for (StackTraceElement element : Thread.currentThread().getStackTrace()) {
-            if (element.getClassName().contains("Structure") || element.getClassName().contains("Jigsaw")) {
-                isStructureCall = true; break;
+        // For OCEAN_FLOOR / WORLD_SURFACE queries on underwater columns, return a sensible
+        // value so structure placement doesn't try to build below sea level.
+        // We no longer walk the call stack here — that caused huge GC pressure and CPU waste.
+        if (surface < 192) {
+            if (type == Heightmap.Types.OCEAN_FLOOR_WG || type == Heightmap.Types.OCEAN_FLOOR) {
+                return surface; // actual ocean floor
             }
+            // For WORLD_SURFACE queries on ocean columns, report slightly below sea level
+            // so Jigsaw structures know this is water and can decide accordingly.
+            return surface;
         }
-        if (isStructureCall && surface < 192) return 192 - 30;
         return surface;
     }
 

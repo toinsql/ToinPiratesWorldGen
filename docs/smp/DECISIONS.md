@@ -1,0 +1,220 @@
+
+**Prioridade do autor · 19/12/2026 · Todas as ilhas primeiro.** Concluir a construção e o acabamento cinematográfico e agradável de TODAS as ilhas antes de retomar pequenas funcionalidades e seus testes de sobrevivência. A construção completa inclui geração de estruturas, interiores, acessos, segredos, descobertas, atividades próprias e motivos para explorar e voltar. Tudo isso é prioridade agora. Adiar só extras como a recompensa da luneta e os detalhes da moagem. O autor exige que as ilhas fiquem EXATAMENTE iguais às referências. Conferir lado a lado no jogo, com ângulo e luz correspondentes, a composição, a silhueta, as proporções, o relevo, a arquitetura, a vegetação e a água. Registrar divergências e manter a aprovação visual pendente enquanto houver diferenças. Preservar o entorno natural. Implementar a identidade de jogo definida na ficha. Consultar a fila adiada em docs/smp/qa/reports/QA_SALMOURA_ATIVIDADES.md.
+
+**Lote conduzido pelo agente principal · 18/12/2026.** Por padrão trabalhar sozinho para preservar a cota Plus, sem convocar subagentes automaticamente. Preparar referências e implementar várias ilhas por rodada, avançando nas próximas enquanto o cliente descartável executa o QA. O principal reúne todas as ilhas com mudanças elegíveis no mesmo lote, faz pessoalmente a conferência no jogo, compara cada captura com as referências e corrige as diferenças. Só usar subagentes se o autor voltar a solicitá-los. Nesse caso, preferir Terra quando disponível, atribuir uma ilha inteira por responsável, da pesquisa à implementação e às correções, e reservar imagens, integração, QA em lote e avaliação visual ao principal. Devolver os achados a todos os responsáveis de uma vez, separados por ID. Nenhum subagente deve iniciar testes no jogo. Não estimar consumo de cota sem dados. **Critério de entrega dos subagentes.** Definir antes do início o resultado observável, arquivos permitidos, evidência exigida e verificação mínima. Cada subagente deve executar, inspecionar a própria mudança, verificar, corrigir falhas e prosseguir até completar a tarefa. Não encerrar apenas com plano, diagnóstico preliminar, decisão técnica pendente ou sugestão de pesquisa que possa executar. Em bloqueio concreto, avisar o principal durante a execução, indicar tentativas e evidência e avançar a parte independente. O principal confere o resultado nos arquivos e nos testes, devolve pendências com critérios precisos e assume a correção se necessário. Uma resposta de encerramento do agente não comprova entrega.
+
+**Identidade obrigatória.** Antes de selecionar peças, definir para cada ilha uma experiência que dependa do lugar, com pista, escolha, ação, consequência e motivo para voltar. Se trocar o nome ou o monumento e a experiência continuar servindo para outra ilha, refazer. Preservar as ilhas selvagens.
+
+**GPT Image e ocupação · 18/12/2026.** Gerar agora referências em paralelo para as demais ilhas, inclusive enquanto Marés está em andamento. Em Marés usar as imagens do autor `porto.png` e `caveira.png`. Antes de cada geração, consultar ficha, caderno, habitantes e história. Incluir literalmente no prompt enviado ao GPT Image, preenchendo os colchetes com a decisão específica da ilha, “Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é [selvagem, de ocupação pontual ou povoada]. Mostre apenas [elementos previstos na ficha].” Para ilha selvagem, excluir cidade, vila, ruas, praça, casas e porto urbano. Destacar relevo, vegetação, fauna, grutas, água e descobertas naturais. Se houver ocupação pontual, listar somente as peças autorizadas, sem povoação ao redor. Nas povoadas indicar escala e funções próprias. Rejeitar e refazer qualquer imagem que invente urbanização. Registrar o prompt preenchido e a decisão na ficha.
+
+**Regra prioritária do autor · 18/12/2026 · Preservar o entorno natural.** Em todas as ilhas, usar posições específicas só excepcionalmente. Preferir locais naturalmente compatíveis com a peça. Limpar apenas as posições tridimensionais dos blocos efetivos da construção. Preservar relevo, solo, água, árvores, raízes, vegetação e decoração nos vãos e ao redor. Não raspar, nivelar nem suprimir a geração no retângulo do modelo, no chunk, nos vizinhos ou numa faixa de segurança. Se houver conflito de acesso ou sustentação, procurar outro encaixe. Verificar no jogo o contato com o terreno e a continuidade da vegetação em cada lado.
+
+> Quando for colocar alguma construção em local especifico (que nao era pra acontecer muito em todas as ilhas, mas tudo bem), não limpe todo o local em volta pra colocar aquela construção. Deixe tudo natural, apenas com o local dos blocos da construção limpos.
+
+# Decisões confirmadas
+
+**Ordem obrigatória por peça · autor, 18/12/2026 · prevalece sobre orientações anteriores.** 1) Mods instalados no modpack → 2) biblioteca dos oito acervos de estruturas de mods → 3) biblioteca de schematics baixados pelo autor em `F:/Structure Pack` → 4) somente schematics gratuitos, nesta ordem, Phantom Node → Minecraft Schematics → Shulkr → Bloxelizer → 5) pedir ao autor uma imagem de referência específica da peça. A cada etapa comparar em 3D com a referência, função, escala, acabamento, interior e terreno. Se nada for suficientemente parecido e bom, avançar à próxima fonte, sem aceitar uma peça inferior só porque existe. Registrar buscas e descartes na ficha. Esgotados os quatro sites, informar ao autor a ilha, a peça, a função, as dimensões e o que faltou. Aguardar a imagem e então replicar exatamente a peça mostrada, apenas para esse pedido. Avançar nas demais enquanto aguarda. GPT Image não substitui a imagem enviada pelo autor. Sem compra, improviso ou dispensa de QA.
+
+**Regra prioritária do autor · 18/12/2026** — “Nunca repetir testes de ilhas anteriores se você não tiver mudado nada nelas.”
+
+Antes de iniciar um teste, consultar PROGRESS.md, a ficha e as evidências por ID. Reaproveitar os resultados existentes e retirar do lote toda ilha sem mudança efetiva. Trocar de IA, de seed ou de rodada, editar documentação, galeria, câmera ou verificador não é uma alteração da ilha. Se uma mudança compartilhada afetar o jogo naquela ilha, registrar o efeito concreto por ID. Testar apenas o que mudou e as verificações inéditas necessárias para essa mudança, sem repetir as já cobertas. Registrar a mudança e o resultado. Usar o tempo poupado nas próximas ilhas, com meta mínima de 10 por hora, sem contar retestes como entregas.
+
+**Retomada de 18/12.** O autor reiterou todas as ilhas antes do LOD e a continuidade pela seção 20, começando pelo ensaio pendente. Os dois compartilhamentos cx_6b25402e… e cx_6b2540aa… têm o mesmo texto. Manter a foto do destino e avaliar a povoação pela linguagem da estrutura. Aberturas locais para passagem e o tempo pessoal da corrida são escolhas de implementação em teste, sem aprovação do autor.
+
+**Biblioteca do autor · 18/12/2026.** Antes de cada ilha, inclusive ao retomá-la, conferir recursivamente `F:\Structure Pack`. O autor acrescenta arquivos continuamente. Atualizar com `python tools/smp_structure_pack.py`, abrir o filtro Structure Pack no [catálogo local](file:///F:/Minecraft/PiratesWorldGen/smp-qa/estruturas/index.html) e comparar as novidades em 3D com a ficha e o destino. Procurar primeiro nos mods instalados, depois nos oito acervos, nas construções prontas da pasta e nos sites gratuitos conforme ESTRUTURAS.md. Incluir [Bloxelizer](https://bloxelizer.com/schematics) na pesquisa de schematics gratuitos após Phantom Node, Minecraft Schematics e Shulkr. Conferir também a página original dos arquivos do Bloxelizer que já estiverem na pasta. Registrar na ficha os caminhos relativos, origem e permissões conhecidas, adequação e descartes. Preservar os arquivos do autor. Não ativar pacotes, carregar mundos da pasta, construir substitutos ou presumir licença de redistribuição. Havendo lacunas, registrá-las e prosseguir a pesquisa.
+
+**Tema e criatividade · 17/12/2026.** O autor pede que a seleção considere todas as estruturas disponíveis. Interpretar as pistas da ilha, comparar propostas de composição e de exploração e deixar descobertas do acervo influírem na escolha. O destino continua obrigatório e orienta toda civilização presente. Ver [método da skill](../../.agents/skills/pirates-islands/references/tema.md).
+
+**Geração natural obrigatória.** A direção visual é um mundo cinematográfico de piratas inspirado em One Piece, com silhuetas reconhecíveis do convés, paisagens em camadas e surpresas pelo caminho. Nunca repetir praças, mesmo que pertençam a mod. A exceção para peças de vila de mod não autoriza copiar o conjunto. Escolher entre TODAS as estruturas do modpack após inspeção 3D. Ruínas, placas apontando para vilas reais e mansões são exemplos, não um catálogo fechado. Respeitar a proibição de abandono na capital. Definir em dados a seleção e os critérios de terreno de cada ilha. Variar por seed, costa, vegetação, relevo, distâncias e acesso, sem coordenadas fixas. Em cada única deve aparecer uma ocorrência de cada estrutura escolhida. Procurar alternativas de posição até obter implantação válida. Reprovar qualquer ausência ou duplicata. Verificar no mundo, pois uma reserva ou um registro isolado não prova que a estrutura ficou inteira.
+
+**Reutilização e identidade.** Seguir a ordem obrigatória por peça acima. A única exceção à proibição de reutilizar estruturas é uma peça de vila já existente em mod. Não repetir a planta da vila, nem disfarçar cópias por rotação, cor ou troca de bioma.
+
+Pesquisar e abrir referências cinematográficas de Minecraft específicas antes de cada ilha. Registrar fonte e decisões na ficha. Comparar a chegada pelo mar, a silhueta, a paisagem a pé e à noite com as referências e com outras ilhas da galeria. Variar por seed a posição dos núcleos conforme encostas, água e acessos, inclusive fora do centro. Distribuir muitas estruturas, flora, espécies e atividades próprias por habitat. Uma vila repetida com um monumento diferente reprova. Baratiê exige o restaurante flutuante em forma de peixe, cercado de mar aberto, sem ilha de terra. Circo, Palhaços e Coliseu exigem conjuntos prontos distintos.
+
+## Ordem de produção · 17/12/2026
+
+O autor pediu que o trabalho de LOD (representação de terreno distante) fique para **depois de concluir todas as ilhas**. Preservar o protótipo e as evidências da etapa 09. Não fazer novas rodadas de ajuste do horizonte nem usar a visibilidade distante como condição para avançar na produção das ilhas. Continuar a verificar litoral, acessos, construções e vistas normais em 3D.
+
+## Continuidade e MQDK · 17/12/2026
+
+Consultar PROGRESS.md antes de iniciar cada tarefa. Reaproveitar as evidências existentes. Não refazer entregas nem repetir testes concluídos sem uma alteração, falha ou hipótese nova que justifique a rodada. Atualizar o diário a cada ação de trabalho.
+
+O autor reafirmou o uso das [skills do MQDK](https://github.com/toinsql/mqdk-agent-skills) na implementação e nos testes. Ler integralmente as conversas indicadas e conferir o trabalho já executado no disco antes de retomar o último passo. Prosseguir pela seção 20 do plano. O [prompt reutilizável](PROMPT_RETOMADA.md) aceita vários links. O [guia técnico](NEXT_AGENT_PROMPT.md) registra a etapa em curso.
+
+## Direção cinematográfica de todas as ilhas · 17/12/2026
+
+Antes de fazer cada ilha, pesquisar imagens cinematográficas de Minecraft específicas para o tema, o relevo e o bioma dela. Abrir as imagens e registrar na ficha os links e o que cada referência ajudou a decidir. O autor acrescentou as falésias floridas com arcos naturais e o vale de coníferas com rio sinuoso como exemplos de composições diferentes.
+
+O autor quer geração cinematográfica em cada ilha, das menores praias aos grandes reinos. Montanhas gigantes são uma possibilidade onde combinarem com a identidade da ilha. Trabalhar silhueta, profundidade, contraste, vegetação e a descoberta gradual do cenário ao navegar e caminhar. Usar os biomas dos mods para enriquecer a composição dentro das restrições locais. Conferir as [seis imagens e os critérios de inspeção](qa/reports/QA_MONTANHAS.md) a cada retomada.
+
+## Biblioteca comum de todas as ilhas · 17/12/2026
+
+O autor escolheu YUNG’s Bridges, YUNG’s Extras, Trek, Explorify, Structory, Structures e ATi Structures Vanilla como fontes de peças. Usar também ChoiceTheorem’s Overhauled Village (CTOV) e suas imagens para compor povoações conforme o relevo. Vale para todo o atlas, inclusive os próximos reinos. Cada ilha recebe apenas o que fizer sentido para ela. Preferir os dados dos modelos e preservar o controle da geração pelo SMP. Usar Just Enough Structures para análise se a inspeção local não bastar. Ver [guia comum](islands/ESTRUTURAS.md).
+
+Se a sessão anterior não tiver concluído a coleta, conferir as oito fontes, baixar os arquivos ausentes e revisar o que ficou de fora. Só se faltar uma construção adequada no modpack e nas bibliotecas, consultar as opções gratuitas de [Phantom Node Marketplace](https://market.phantom-node.com/explore?q=lobby), [Minecraft Schematics](https://www.minecraft-schematics.com), [Shulkr](https://www.shulkr.com/en) e [Bloxelizer](https://bloxelizer.com/schematics). Essa ordem vale para todas as ilhas.
+
+Ilha Central e Reino Central são o mesmo lugar. É um reino habitado. Excluir ruínas, destroços, imóveis abandonados e variantes degradadas, inclusive no porto. Manter os interiores utilizáveis, a iluminação, os caminhos e a aparência de lugar cuidado. A seção 8.1 prevê cidadãos personalizados numa fase posterior.
+
+## Demais decisões do SMP
+
+- Preset adicional somente para mundos novos. Mar em Y=63, grade base de 750 e passos de 1.500/2.250. Preservar Natural e Clássico.
+- Até nove jogadores, várias semanas sem datas de liberação. Restringir origem de recursos, liberar trocas, transporte e processamento.
+- Quatro Angel Pieces únicas. Portadores diferentes podem reuni-las. Devolver as perdidas ao santuário de origem. A duração de 72 horas é proposta do plano.
+- Priorizar a continuidade dos navios Sable. Regiões isoladas no mesmo mundo com altitude virtual são aceitáveis.
+- Três mares celestes. Cinco anéis infernais. Excluir Ice and Fire.
+
+### Ocorrência e distância entre ilhas
+
+- Cada marco com identidade própria ocupa uma posição exclusiva no mapa inteiro por seed. A Rosquinha e a Árvore da Vida são exemplos. O Reino Central é fixo. O grupo dos Náufragos reserva exatamente quatro praias.
+- Ilhas definidas apenas por biomas dos mods são repetíveis. Cada perfil deve aparecer pelo menos duas vezes no mar permitido, com suas próprias listas explícitas de minérios, criaturas de superfície e criaturas de caverna. Lista vazia proíbe a origem local. Continuam livres o transporte, o processamento e o comércio.
+- Reservar os marcos antes de preencher as vagas. Distribuir cópias por frequência e distância, evitando vizinhas iguais e considerando também o bioma usado por marcos próximos. Se faltar espaço para as ocorrências obrigatórias, apontar o mar e a capacidade.
+- Validar em 100 seeds a contagem de cada identidade, as exceções fixas, a distância mínima observada entre cópias, a estabilidade da carta e as permissões locais. Conferir a geração real com o modpack em etapa separada.
+
+
+### Orientações de 17/12
+
+- Após cada compactação de contexto, reler novamente o plano mestre inteiro, o diário e os documentos da tarefa antes de retomar. Conferir o ponto real no código e nas evidências. Ao mostrar o Reino ao autor, distinguir fotos do jogo, referências e versões anteriores.
+
+- Em cada retomada, ler o plano inteiro. Manter o diário após cada tarefa, as decisões do autor, a ficha do que mudou, os resultados e o próximo passo em Markdown. Registrar falhas e diferenciar verificações automáticas de inspeção visual.
+- Inspecionar a ilha por inteiro. Verificar encaixes, bordas de chunks, desníveis, árvores, caminhos e costa, junto das vistas em 3D. Priorizar uma paisagem natural, com relevo irregular e vegetação entre as edificações.
+
+- Deixar Wakes de fora.
+- Entregar a jangada física sem vela apoiada na areia da ilha. O lançamento requer a ação do dono no convés, agachado com o remo. Evitar deriva, entrega duplicada e perda ao reconectar.
+- Reabrir o plano e as imagens do caderno por ilha. Preservar todos os nomes e separar conceitos semelhantes. Consultar [referências por nome](islands/REFERENCIAS.md).
+- Dar vida a todas as ilhas, inclusive às criadas do zero, usando elementos observados nos biomas naturais de BWG, RU, BOP e outros mods. Manter a exclusividade de fauna e minérios. Lugares sem animais podem ganhar vida com vegetação, sinais de atividade, luz e ambiente.
+- Usar construções prontas em todas as ilhas, de mods e mapas existentes ou dos sites indicados. Escolher zonas, orientação e limites de implantação. O relevo e a flora acompanham a seed. Não traçar quarteirões regulares ou construir casas, castelos e bancas bloco a bloco no código. Ver [seleção do Reino](islands/surface/REINO_CONSTRUCOES.md).
+- Em todos os reinos, reabrir a [referência visual enviada](references/reino-central.png). Posicionar as construções existentes em cotas diferentes, seguindo enseadas e encostas. Conferir em 3D vistas a pé, marítimas e aéreas. Os mods gratuitos selecionados entram como bibliotecas privadas de estruturas sem ativar seus geradores. Não comprar mapas.
+
+### Retomada das ruas · 17/12/2026
+O autor reiterou a prioridade das ilhas e a continuidade a partir da [última sessão](https://chatgpt.com/s/cx_6b2448bddba081918f086f23fb94bf82). Aproveitar inclusive execuções já encerradas e retomar o desvio a pé no Reino antes de avançar pela seção 20, respeitando as dependências.
+
+### Serviços da capital · 17/12/2026
+
+O autor ainda vai criar o mod do banco e deixou a funcionalidade do estaleiro para depois. Manter os prédios, as passagens e a atracação. Esses dois sistemas não bloqueiam a etapa 09. O autor autorizou implementar o comércio já, independente do novo sistema de NPCs, que ainda não foi iniciado.
+
+### Retomada de 17/12/2026
+
+O autor reiterou que se deve concluir primeiro os ensaios iniciados, seguir a seção 20 pelas dependências e finalizar todas as ilhas antes dos ajustes de LOD. Manter os presets e usar somente mundos descartáveis.
+
+### Revisão de interiores · 17/12/2026
+
+O autor dispensou caminhadas longas para cada construção importada. Conferir se a geração acrescentou blocos dentro dos modelos originais, usando teleporte pontual quando necessário. Reservar os testes detalhados aos interiores modificados.
+
+### Mods por ilha · 17/12/2026
+
+Por orientação do autor, para as próximas ilhas usar todos os mods necessários à ilha e suas dependências ou o modpack inteiro. Antes de implementar, identificar nos JARs os provedores de blocos, entidades, biomas, estruturas e mecânicas. No cliente descartável, registrar as versões efetivamente carregadas e conferir o conteúdo na geração. Uma execução com substitutos vanilla não comprova a presença dos recursos dos mods.
+
+No ambiente anterior de desenvolvimento com NeoForge 21.1.248, os JARs locais de Better Lib e Quark declaram mínimo 21.1.252, Music Regions 21.1.255, Let Me Despawn e Almanac 21.1.262, Curios 21.1.265. Os requisitos foram lidos nos seis META-INF/neoforge.mods.toml. Verificar as versões novamente se o pacote ou o ambiente mudar. Isso não descreve a instalação externa do jogador.
+
+### NeoForge do projeto · 17/12/2026
+
+O autor pediu atualizar o NeoForge após conferir os requisitos dos seis JARs acima. A versão ativa passa de 21.1.248 para [21.1.265](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.265/), mínimo comum declarado. Mantidos Minecraft 1.21.1, Java 21, os presets e os JARs instalados. Registros anteriores na 21.1.248 continuam históricos.
+
+### Pacote e chegada · 17/12/2026
+
+O autor pediu testar juntos os 223 JARs do inventário antes de continuar até o fim da etapa 10. Nas demais ilhas, carregar o conjunto necessário com dependências ou o pacote completo. Manter LOD adiado.
+
+Após este ensaio completo, o autor prefere somente os mods necessários em cada ilha e as respectivas dependências, incluindo estruturas, geração, biomas, blocos e fauna pertinentes. Não repetir os 223 por padrão.
+
+### Mar de Salmoura · 17/12/2026
+
+Continuar até terminar todas as ilhas de Salmoura. O autor confirmou que a Ilha do Vulcão pertence a Heliotrópio. Seção 6 do plano e preset já a colocam em Heliotrópio. A ordem de produção da etapa 12 não muda sua região.
+
+O autor pediu lotes de dez ilhas antes dos testes, mínimo de fotos e arquivos no disco F. Guardar mundos, logs, material de inspeção e entregas em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura. Manter código e diário no repositório e replicar os arquivos da entrega em F.
+
+O autor pediu comparar modelos e nomes no Studio, criar galeria e instalar Naturalist e Critters and Companions. Instalação local dos dois em run/mods, sem substituir os 223 JARs. Reservar rato à Ilha do Queijo e panda-vermelho à ilha correspondente, sem liberar outras espécies por automatismo.
+
+### Continuidade do lote 01 · 17/12/2026
+
+O autor reiterou a leitura integral do plano, do diário, da conversa e da documentação antes de continuar. Consultar também as 110 notas do pedido. As notas 73 e 74 separam Violão e Música. Manter os dois IDs enquanto se confere a atribuição da silhueta na seção 10.
+
+### Biomas vivos como base · 17/12/2026
+
+O autor quer partir dos biomas existentes de Oh The Biomes We've Gone, Regions Unexplored e Biomes O' Plenty, com apenas os acréscimos essenciais para cada tema. Preservar a decoração natural, as permissões locais e a identidade do caderno. O compartilhamento cx_6b246e5cd2ac8191b53d332c95b344ab confirma a instalação de Naturalist e Critters and Companions. O quarto provedor de biomas não está identificado nesse histórico.
+
+O autor dispensou procurar ou instalar um quarto pacote se não existir outro no modpack. A inspeção local encontrou uma opção terrestre adicional, luminousworld:auburn_forest, do Luminous Overworld. Incluída no índice para ilhas compatíveis. Conservar os biomas que já correspondem às dez fichas.
+
+### Identidade e utilidade das ilhas · 17/12/2026
+
+O autor rejeitou os espaços vazios, caminhos sem destino e trios de construções pequenas isoladas. Conservar o ambiente vivo do bioma instalado, distribuir peças compatíveis com a paisagem e dar um motivo jogável a cada marco. Conferir o interior do Coco e do Queijo e usar materiais colhíveis próprios.
+Atualização do autor em 17/12/2026. Manter os materiais provisórios, inclusive o concreto. Adiar Coco e Queijo, incluindo as vistorias internas. Essa decisão substitui a proposta de novos blocos.
+O autor exige vila completa quando houver ocupação central. Eliminar trios de casas isoladas. Preservar ambientes naturais quando não couber vila.
+Toda ilha deve incentivar a navegação. Marcos únicos preservam identidade, função e beleza próprias sobre terreno natural. Nas repetíveis, variar o cenário por seed e por cópia, mantendo em todas as ocorrências o diferencial daquele bioma.
+
+Por solicitação do autor, atualizar [a lista de ilhas a revisitar](islands/REPAGINACOES.md) após cada lote. Coco e Queijo adiados. Na Música, reservar efeitos especiais para uma fase futura.
+
+## 17/12 · Fauna, exploração e capturas
+Escolher os animais pelo interesse em permanecer em cada ilha. Prever estruturas próprias do ambiente também fora das vilas, distribuídas conforme o terreno e a seed em todas as ilhas, respeitando exceções explícitas como o bloco único da Preguiça. Manter capturas de todas as ilhas e produzir as seguintes enquanto o cliente trabalha. Registrar separadamente evidência antiga, atual e pendente.
+- Escala desejada pelo autor para novas ilhas de 600 a 2.500 blocos de diâmetro conforme o perfil, com exceções pequenas. Ampliar os mares junto. Medidas sugeridas em WORLD_ARCHITECTURE ainda não aprovadas nem aplicadas. Preservar saves e presets.
+- SUBSTITUI A ESCALA ANTERIOR · Somar 400 a todos os limites. Diâmetros de 1.000–1.400, 1.400–2.000 e 2.000–2.900. Ampliar mares proporcionalmente. Fator adotado de 1,4 sobre a proposta. Usar mapa superior e fotos de perto em vez de exigir uma captura aérea distante.
+- O autor pediu uma skill contínua para todas as ilhas. Manter .agents/skills/pirates-islands com os aprendizados das visitas. As únicas precisam ser reconhecíveis pelo conjunto de habitats, estruturas, variedade de fauna e flora e atividades distribuídas na ilha inteira.
+
+
+### Diversidade por habitat · 17/12/2026
+
+Em todas as ilhas, distribuir várias estruturas, flora, espécies compatíveis e atividades que sustentem a visita. Separar de fato os mobs da superfície e das cavernas. Nas únicas, o autor pede 5× mais conteúdo. Como critério de trabalho, comparar a diversidade de descobertas jogáveis com uma repetível de escala semelhante. Registrar a referência, a contagem e a diferença na ficha. Não multiplicar automaticamente a população simultânea. Consulte a skill pirates-islands e suas referências de decisões e revisão.
+
+O mapa superior deve vir dos blocos reais do mundo em jogo. Mostrar copas, vegetação, telhados, caminhos, água e relevo. Identificar seed, rodada e cobertura. Deixar lacunas transparentes e marcar mapas parciais. Contornos matemáticos servem apenas ao diagnóstico e ficam fora da galeria.
+
+O autor adiou o acabamento dos mapas completos e dos cortes na galeria. Priorizar agora todas as ilhas de Salmoura, sem retomar --whole-map nem LOD. Preservar mapas reais e capturas existentes.
+
+## Identidade da ilha inteira · decisão vigente de 17/12/2026
+
+**Destino obrigatório e direção da civilização.** Manter a estrutura de destino, a foto `-destino` e sua validação no executor. Antes de selecionar a primeira casa, abrir o modelo de destino em 3D. Extrair dele a escala dos moradores, proporções de fachada, paleta, telhados, portas, janelas, iluminação e relação com o relevo. Registrar esses elementos na ficha. Se houver civilização, aplicar essa linguagem a TODA a povoação, incluindo cada moradia, oficina, comércio, rua, porto e serviço. Variar planta, volume e detalhes conforme a função. Comparar a foto do destino lado a lado com a rua, a vila e as fachadas individuais. Se o destino parecer um anexo temático de uma vila genérica, reprovar a ilha. Essa regra não obriga a urbanizar ilhas selvagens.
+
+- Antes de escolher modelos, traduzir nome, caderno, habitantes e escala em critérios visuais e de jogo. Justificar cada casa pelo morador, atividade, porte, silhueta, entrada e interior. Todas as casas devem ser diferentes e combinarem com o tema. A exceção para peças de vila de mod nunca autoriza clonar casas, praças ou conjuntos. Comparar fachadas e planta com a galeria antes de implementar.
+- Nos Pequeninos, a foto de 17/12 reprova casas normais em duas fileiras, praça plana, árvore artificial e pomar isolado. Procurar moradias baixas, portas utilizáveis na encosta, desníveis, vegetação abundante e árvores gigantes acima delas, conforme foto 1732. No Coliseu, o edifício gigante deve constituir quase toda a ilha. Medir o vão entre arquibancada e costa. Uma arena de 64 blocos no interior de uma ilha de 1.570 reprova. Baratiê é o próprio restaurante em forma de peixe em mar aberto.
+- Mapear explorações diferentes desde o desembarque. Para cada percurso, registrar o que chama atenção, o que o jogador decide e faz, como descobre outro lugar e o que ganha ou pode fazer ao voltar. Misturar descobertas pequenas e grandes com interação entre habitats. Procurar outras estruturas do modpack além dos exemplos citados. Não contar casas repetidas, tempo ocioso nem caminhada vazia como conteúdo.
+- Cronometrar uma visita real de muitos minutos em sobrevivência, com liberdade de percurso, sem teleporte ou esperas de carregamento na medição. Anotar escolhas, desvios, duração ativa, atividades, recompensas realmente obtidas e trechos sem interesse. Uma sequência de fotos, três estruturas e um teste automatizado não aprovam a experiência.
+
+## Retomada · 18/12/2026
+
+Autor reiterou a prioridade de terminar as ilhas antes de LOD e aproveitar rodadas concluídas. As sete capturas documentam a sessão interrompida na conferência de Salmoura. Preservar os originais e os presets.
+
+### Ordem reafirmada em 18/12
+
+Concluir todas as ilhas de Salmoura antes das etapas seguintes da seção 20. Adiar o LOD até concluir todas as ilhas de todos os mares.
+
+### 18/12 · Reforço do autor sobre as vilas
+
+O autor rejeitou novamente a combinação de uma vila genérica repetida com um destino de estilo diferente. Aplique a linguagem do destino a toda a povoação antes de avançar nas atividades periféricas. A Ilha Real com SQUARE está reprovada, independentemente dos testes de frota, tesouro ou acesso.
+
+## Identidade por ilha · 18/12/2026
+
+O autor reiterou que rejeita ilhas genéricas e a mesma vila em vários destinos. Comparar o conjunto completo com os mods instalados e os oito acervos. Se faltar construção adequada, conferir a biblioteca do autor e prosseguir nos sites gratuitos na ordem de ESTRUTURAS. A verificação de coordenadas é apenas uma proteção mínima. Uma vila com a mesma linguagem, os mesmos quarteirões e casas deslocadas continua reprovada.
+
+## Lote máximo e padrão dos Pequeninos · 18/12/2026
+
+O autor exige sempre o maior número possível de ilhas por vez, com meta mínima de 10 ilhas por hora, sem limitar o lote a dez. Cada ilha deve receber a mesma qualidade e o mesmo esforço criativo dos Pequeninos. Cenário bonito, vivo e cheio de estruturas prontas personalizadas para o tema. Pesquisar construções individualmente nos sites gratuitos, inclusive para funções secundárias e descobertas fora da vila. Manter a prioridade dos mods e a ordem dos acervos. Comparar no jogo a silhueta, paisagem, habitantes, serviços, interiores, iluminação e percursos. Proibido repetir a mesma vila ou trocar apenas o monumento. Avançar as demais ilhas durante o QA. Registrar por hora os IDs implementados, testados e aprovados separadamente, com evidências e déficit real. Nunca sacrificar a qualidade ou contar fichas, revisões e rodadas como novas ilhas.
+
+## 18/12/2026 · As três coroas e a antiga corte
+
+Salmoura tem um único reino ativo, o Reino Central. O autor esclareceu que a Ilha Real Dominada é a antiga Ilha Real de Salmoura, muito distante do centro e muito difícil. Larimar e Heliotrópio recebem uma Ilha Real cada. Ambas exigem civilizações gigantes, completas e distintas, de acordo com clima, povo e navegação de cada mar. O antigo bairro de doze prédios não atende à escala desses reinos. Não mexer em LOD antes de terminar as ilhas.
+
+## 18/12 · Veto à vila genérica
+
+Ver fala literal e critérios em docs/smp/PROMPT_RETOMADA.md e docs/smp/NEXT_AGENT_PROMPT.md. Exemplo reprovado em docs/smp/qa/reports/DOMINADA_REPROVADA.png. A rua, cada casa, o porto e os serviços devem pertencer ao lugar mesmo sem ver o destino. Caminhos acompanham relevo e blocos da ilha. Exigir descobertas e encontros inesperados também fora do núcleo. Identificar placeholders antes do QA.
+
+## 18/12 · Campos de trevo
+
+O autor quer trevos gigantes como árvores, de tamanhos e formatos variados quando possível, preservando a forma do trevo. Buscar modelos prontos nos mods, acervos e sites permitidos. A decisão veio da conversa, sem atribuição ao caderno.
+
+Autor autorizou ampliar o modelo original de Biomes O’ Plenty em blocos naturais por conversão, sem desenhar outro trevo. Continuar a busca de modelos prontos. Exceção específica para essa conversão.
+18/12/2026 · Campos de Trevo. O autor achou feio o trevo ampliado de BOP. Preservar as quatro escalas atuais provisoriamente. Apresentar schematics prontos de trevos gigantes para aprovação antes de qualquer troca.
+
+### 18/12/2026 · Folhas dos Campos de Trevo
+O autor forneceu [prancha 1](references/trevos-1.png) e [prancha 2](references/trevos-2.png) e pediu diretamente os seis trevos em blocos. Exceção específica para reproduzir essas referências, mantendo a biblioteca anterior. Em seguida reprovou a leitura visual e restringiu a revisão a “APENAS AS FOLHAS”. Preservar troncos, raízes, galhos, flores independentes, musgo, correntes, luzes e trepadeiras. Não extrapolar esta autorização para outras construções.
+
+
+**Referências de qualidade do autor · 18/12/2026.** Ilha dos Pequeninos e Campos de Trevo são os dois favoritos do autor. TODAS as ilhas devem alcançar o nível de beleza e acabamento de ambas e das referências cinematográficas. Comparar escala dos habitantes, acessos e integração ao relevo com Pequeninos, silhueta, variedade e ritmo da vegetação com Campos de Trevo e profundidade, luz e chegada pelo mar com as imagens do tema. Registrar na ficha, com capturas lado a lado, o que ainda fica abaixo dessas referências. Preservar a identidade de cada ilha. A preferência não equivale a aprovação de QA. Meta mínima de 10 ilhas novas por hora, sem teto e sem contar retestes.
+
+### 18/12 · Marés
+
+O autor reprovou a versão anterior. Exige ilha grande com vários segredos e reprodução das duas vistas enviadas, adaptadas ao jogo. Preservar a gruta das marés. Referências em [porto](references/mares/porto.png) e [caveira](references/mares/caveira.png). Depois continuar Salmoura com as duas referências de qualidade e ao menos dez ilhas novas por hora, sem repetir ilhas inalteradas.
+18/12 · O autor reiterou que Marés deve ficar EXATAMENTE igual à referência. Manter a comparação explícita de caveira.png e porto.png com as capturas reais, sem aceitar uma aproximação como conclusão.
+
+18/12 · As capturas de retomada confirmam a preferência vigente pelo principal sozinho, com várias ilhas por rodada. A segunda entrega postal é escolha de implementação em avaliação.
+
+19/12 · O autor reiterou a continuidade do plano completo após compactação, prioridade de Marés, Correios e Moinhos, avanço das demais durante o QA, mínimo de dez ilhas por hora, registro contínuo e veto ao reteste de ilha sem alteração.
+
+**19/12 · Caminhos automáticos.** Nas ilhas compatíveis, gerar a implantação das estruturas e as ligações entre acessos a partir do terreno e da seed. Usar o módulo compartilhado para evitar posicionamento manual. Preservar os perfis próprios, a natureza e a verificação das rotas no jogo.

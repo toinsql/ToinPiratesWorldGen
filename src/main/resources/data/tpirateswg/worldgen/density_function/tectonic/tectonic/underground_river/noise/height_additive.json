@@ -1,0 +1,7 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": -0.05
+  }
+}}

@@ -1,0 +1,4 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:abs",
+  "argument": "tpirateswg:tectonic/tectonic/noise/continent/ridges"
+}}

@@ -1,0 +1,19 @@
+{
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:compass"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "tpirateswg:logue_pose",
+    "count": 1
+  }
+}

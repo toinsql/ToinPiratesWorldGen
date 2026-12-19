@@ -1,0 +1,9 @@
+{
+  "id": "ilha_dos_moinhos",
+  "kind": -53,
+  "theme": "grain",
+  "layout": "grain",
+  "landmark": "grain_mill",
+  "outposts": ["grain_workshop", "grain_wheat", "grain_orchard", "grain_pen", "grain_harvest", "grain_home_1", "grain_home_2", "grain_home_3"],
+  "trade": ["wheat", "6", "bread", "4", "wheat_seeds", "12", "hay_block", "2"]
+}

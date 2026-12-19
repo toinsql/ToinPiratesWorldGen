@@ -1,0 +1,154 @@
+{
+  "hobbit-hill-village": {
+    "title": "Lios Hobbit Hill Village",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "BvNDnIwh",
+    "file": "hobbit_hill_village-0.0.6.jar",
+    "url": "https://cdn.modrinth.com/data/zI84EmO0/versions/BvNDnIwh/hobbit_hill_village-0.0.6.jar",
+    "sha512": "71456b39bf8fcd8e44d52e5b18751a4e1e678540d68456d075408839723681b92d57846335c3c1cb6c2c0259763d294cb568aef9e37a1a1aff0fa45ace7dab37"
+  },
+  "adorabuild-structures": {
+    "title": "AdoraBuild: Structures",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "l7GS6bZj",
+    "file": "adorabuild-structures-2.11.0-neoforge-1.21.3.jar",
+    "url": "https://cdn.modrinth.com/data/rYlnn25U/versions/l7GS6bZj/adorabuild-structures-2.11.0-neoforge-1.21.3.jar",
+    "sha512": "9e7e3f65dce3cf9216939bd81ca44412ddb7992ddfda33b8fdc444eda6c0b86b2072d5fc93c26ac399e961a15d07b35d290214b92abcda7721676c4cb87e5864"
+  },
+  "ati-structures-vanilla-edition": {
+    "title": "ATi Structures - Vanilla Edition",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "ivErXrfo",
+    "file": "ATi Structures Vanilla V1.4.7.jar",
+    "url": "https://cdn.modrinth.com/data/YWVAO3wq/versions/ivErXrfo/ATi%20Structures%20Vanilla%20V1.4.7.jar",
+    "sha512": "e27e8b112521e3686e2afeb9e62f3c311add924142afadf60bda026005a164f0bdb6c1b932d79802ffff938f26b9422a2a3beb9be24c8e7690d53710a94b9533"
+  },
+  "better-village": {
+    "title": "Better Villages",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "1IEc4yoG",
+    "file": "bettervillage-neoforge-1.21.1-3.3.1.jar",
+    "url": "https://cdn.modrinth.com/data/dGVX5JbJ/versions/1IEc4yoG/bettervillage-neoforge-1.21.1-3.3.1.jar",
+    "sha512": "db440863f2fd6823c3e10bb4f082b978dddbb59bb8525b1459358a46d4a5d10e92929b6bbc9033d8787467b99c2f98fa7d6685ec5e06a364eb15017e5eabd46b"
+  },
+  "castles-castles": {
+    "title": "Castles & Castles",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "rYMLUo7Z",
+    "file": "castles_1.21-.1.zip",
+    "url": "https://cdn.modrinth.com/data/6YTaQHoz/versions/rYMLUo7Z/castles_1.21-.1.zip",
+    "sha512": "f9b7fe2ad5d13940ea29d77880855e2d03742807d17663d54bfed52e9d310907b4f8259339970465345b397a81325a4666561abc0c13b811becc0197d584ff79"
+  },
+  "ct-overhaul-village": {
+    "title": "ChoiceTheorem's Overhauled Village",
+    "license": "CC-BY-NC-ND-4.0",
+    "version": "hJfyJvWt",
+    "file": "[neoforge]ctov-1.21.1-3.6.4.jar",
+    "url": "https://cdn.modrinth.com/data/fgmhI8kH/versions/hJfyJvWt/%5Bneoforge%5Dctov-1.21.1-3.6.4.jar",
+    "sha512": "5e8666e25e280d619a1a8c74d35918fcfe9642416bf7c4d546284467d6ba080bd026893e9e4761ce98a1fb8395b2dcfdbdc51412263d069f6db1a3ec76bbfaa8"
+  },
+  "embers-castles-and-keeps": {
+    "title": "Ember's Castles And Keeps",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "A01sUZQR",
+    "file": "castles_and_keeps-1.0.9.1-1.21.1-neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/KDxWV2ac/versions/A01sUZQR/castles_and_keeps-1.0.9.1-1.21.1-neoforge.jar",
+    "sha512": "636ef0339d19e0e95908b6b5221ba8b09371a5e759d2b728d243a5e0756993b2d83dcb8a328b10c75ea0add5b34e4703c24d6051860537385444457f0f6c1900"
+  },
+  "epic-structures-villages": {
+    "title": "Epic Structures: Villages",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "K0ZGj4xI",
+    "file": "epic-structures-villages-2.0.1.jar",
+    "url": "https://cdn.modrinth.com/data/4OeMBkiG/versions/K0ZGj4xI/epic-structures-villages-2.0.1.jar",
+    "sha512": "eed39e8b6fdbbee82159fc7a7da18466161c4d7210122440318897b3dbb9bf4f2ed83ed9c88ec6e66233e2d6f22b86da781f3e2fa64ee887224784de6d2a9e98"
+  },
+  "grim-kingdoms-lost-structures-ruins-vanilla-edition": {
+    "title": "Grim kingdoms: Lost structures & ruins Vanilla Edition",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "T4upTmhA",
+    "file": "grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.2.jar",
+    "url": "https://cdn.modrinth.com/data/yclIRcrN/versions/T4upTmhA/grim-kingdoms-lost-structures-ruins-vanilla-edition-2.0.2.jar",
+    "sha512": "7965b68d6fb34fd347138192953f3af4bb6f8f2b4fdb7791c652753ac0d7ac7f80aa27bf62ed48f3921cbab0ea34ef20097c55068ef8eb9a382b058a3c245869"
+  },
+  "immersive-structures": {
+    "title": "Immersive structures",
+    "license": "CC-BY-NC-SA-4.0",
+    "version": "1fkB1mdT",
+    "file": "[neoforge]imst-2.2.1c.jar",
+    "url": "https://cdn.modrinth.com/data/CVBAErky/versions/1fkB1mdT/%5Bneoforge%5Dimst-2.2.1c.jar",
+    "sha512": "b1affee3278a7e1c0dbd792e0b325513f2fa9f7253a12c41120b063d170223b861591f7e8af0b11e97525f1fa684a8697d1a2cede5984ba38f23fd382cff53db"
+  },
+  "katters-structures": {
+    "title": "Katters Structures",
+    "license": "LicenseRef-Katters-Structures",
+    "version": "5D49Bbzv",
+    "file": "katters-structures-2.1.jar",
+    "url": "https://cdn.modrinth.com/data/V6LLU8Gf/versions/5D49Bbzv/katters-structures-2.1.jar",
+    "sha512": "1562bf6d760955a3f192995d6f8bdab92bcad9ffb402ea5a13ca914188320f4d53f42fa8277fd96d6e51c7c38810d828a32278676bcdd89edb84879518272158"
+  },
+  "medieval-buildings": {
+    "title": "Medieval Buildings",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "kZ7HAN7p",
+    "file": "medieval_buildings-1.21.1-1.1.1-neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/sc9lpPiU/versions/kZ7HAN7p/medieval_buildings-1.21.1-1.1.1-neoforge.jar",
+    "sha512": "b0b54ae7288cc133bf16b8a9182bf6c9045d8b99e8ffd744658559c12176e62ad813177f455c7e30c2cd0ca97c216c4ae7c7b2d9a8f353585fcff3e87b94ab39"
+  },
+  "medieval-craft-structures": {
+    "title": "MEDIEVAL CRAFT",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "eJsMpCSe",
+    "file": "MedievalCraft(Structures)-1.21.1-1.0.0.jar",
+    "url": "https://cdn.modrinth.com/data/3c2KVWQ6/versions/eJsMpCSe/MedievalCraft%28Structures%29-1.21.1-1.0.0.jar",
+    "sha512": "93369cd14c1299dd6aad576c5e140ad6b4444f10db07ff2c19f54f0fc28924c10c3eb1d6bf1b1fc358dc7889917e59572932169d708d0d2cfd1fb79c7cf72f81"
+  },
+  "qraftyfied": {
+    "title": "qraftyfied: STRUCTURES",
+    "license": "CC-BY-NC-4.0",
+    "version": "Jsozd95o",
+    "file": "qraftyfied-9.1.1.jar",
+    "url": "https://cdn.modrinth.com/data/ibnDR6oc/versions/Jsozd95o/qraftyfied-9.1.1.jar",
+    "sha512": "8d5a38481fe502d5e888dfe63aabbe49f3e44b9aa2ed532f0b408f548acbff33fe2113f99acef28b10ae1c7ef768a47439ddeba5dfda1e1dd0ce134999212396"
+  },
+  "sky-villages": {
+    "title": "Sky Villages",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "3InSHTOp",
+    "file": "SkyVillages-1.0.6-1.21.x-neoforge-release.jar",
+    "url": "https://cdn.modrinth.com/data/mb68eIfx/versions/3InSHTOp/SkyVillages-1.0.6-1.21.x-neoforge-release.jar",
+    "sha512": "e5c1c2030714b2dfb2349edd1c2666df1b3d6b7644708089f6fda89cede3aa0390c357b912adc7a92adc33db0dcc272a7256af2a2299e159570791c8854666b4"
+  },
+  "the-ancient-towns": {
+    "title": "The Ancient Towns",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "PWS6KstU",
+    "file": "the-ancient-towns-1.2.1.jar",
+    "url": "https://cdn.modrinth.com/data/unlSRCag/versions/PWS6KstU/the-ancient-towns-1.2.1.jar",
+    "sha512": "28832a77e8f2ca91bb977f832161c53c731d9e1be5cbb81d9b059c2ff0aa90bb580481f36e657d3b0b4de0c3d9852b4de3f96e5a3e0c63871362b198a7e6a437"
+  },
+  "the-lost-castle": {
+    "title": "The Lost Castle",
+    "license": "LGPL-3.0-only",
+    "version": "1SIEERGM",
+    "file": "tlc-neoforge-1.21.1-2.1.0.jar",
+    "url": "https://cdn.modrinth.com/data/FGlHZl7X/versions/1SIEERGM/tlc-neoforge-1.21.1-2.1.0.jar",
+    "sha512": "82aff13c96edf9d114e1640c547bc60da7ed3ff3e414ac126cd9875e04173731f944fdf16c459c8c72acb9200686090da9e996ebcd39ad50394fd2e0ebb2b0ab"
+  },
+  "tidal-towns": {
+    "title": "Tidal Towns",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "ahvrY85Y",
+    "file": "tidal-towns-2.0.jar",
+    "url": "https://cdn.modrinth.com/data/EEIwvQVo/versions/ahvrY85Y/tidal-towns-2.0.jar",
+    "sha512": "05381c776c16a535cb2500ad062b2acd4261a0069a84c654fe2257f08adf549db198b7fe9d9cc9cf8a375e32f48108d5e3bb5691f80c57be1384f9b3d368e013"
+  },
+  "village-taverns": {
+    "title": "Village Taverns (RPG Series)",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "version": "qhOcjQ6u",
+    "file": "village_taverns-neoforge-1.3.0+1.21.1.jar",
+    "url": "https://cdn.modrinth.com/data/bj4a8NjJ/versions/qhOcjQ6u/village_taverns-neoforge-1.3.0%2B1.21.1.jar",
+    "sha512": "b61a3746a56982ad6f1f7ba164317c83c8842e4881a95ba26526aa14db207305473d45ad5fd278b789dafb626b2bf32778cb096377214698429762586126a301"
+  }
+}

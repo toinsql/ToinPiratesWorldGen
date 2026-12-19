@@ -1,0 +1,88 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "tpirateswg:tectonic/tectonic/noise/continent/erosion",
+        "points": [
+          {
+            "location": -0.02,
+            "derivative": 0,
+            "value": {
+              "coordinate": "tpirateswg:tectonic/tectonic/noise/region_selector",
+              "points": [
+                {
+                  "location": -0.04,
+                  "derivative": 0,
+                  "value": {
+                    "coordinate": "tpirateswg:tectonic/tectonic/region/club",
+                    "points": [
+                      {
+                        "location": 0,
+                        "derivative": 1,
+                        "value": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "location": 0.04,
+                  "derivative": 0,
+                  "value": {
+                    "coordinate": "tpirateswg:tectonic/tectonic/region/heart",
+                    "points": [
+                      {
+                        "location": 0,
+                        "derivative": 1,
+                        "value": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "location": 0.04,
+            "derivative": 0,
+            "value": {
+              "coordinate": "tpirateswg:tectonic/tectonic/noise/region_selector",
+              "points": [
+                {
+                  "location": -0.02,
+                  "derivative": 0,
+                  "value": {
+                    "coordinate": "tpirateswg:tectonic/tectonic/region/spade",
+                    "points": [
+                      {
+                        "location": 0,
+                        "derivative": 1,
+                        "value": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "location": 0.04,
+                  "derivative": 0,
+                  "value": {
+                    "coordinate": "tpirateswg:tectonic/tectonic/region/diamond",
+                    "points": [
+                      {
+                        "location": 0,
+                        "derivative": 1,
+                        "value": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}}

@@ -1,0 +1,579 @@
+package com.com.toin.tpirateswg.tpirateswg;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.random.WeightedRandomList;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeGenerationSettings;
+import net.minecraft.world.level.biome.FeatureSorter;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.chunk.ProtoChunk;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.blending.Blender;
+import net.neoforged.neoforge.event.level.LevelEvent;
+
+public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
+    public static final MapCodec<NaturalChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            NaturalBiomeSource.CODEC.fieldOf("biome_source").forGetter(generator -> generator.source),
+            NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(generator -> generator.baseSettings),
+            Codec.BOOL.optionalFieldOf("sea_barriers", false).forGetter(generator -> generator.seaBarriers)
+    ).apply(instance, NaturalChunkGenerator::new));
+
+    final SmpRoutes routes=new SmpRoutes();
+    final SmpClearings clearings=new SmpClearings();
+    final SmpFleet fleet=new SmpFleet();
+    final SmpEncounters encounters = new SmpEncounters();
+    private final SmpEcology ecology = new SmpEcology();
+    private final NaturalBiomeSource source;
+    private final Holder<NoiseGeneratorSettings> baseSettings;
+    private final boolean seaBarriers;
+    private final net.neoforged.neoforge.common.util.Lazy<java.util.Map<Holder<Biome>, BiomeGenerationSettings>> decoration;
+
+    NaturalChunkGenerator(NaturalBiomeSource source, Holder<NoiseGeneratorSettings> settings) {
+        this(source, settings, false);
+    }
+
+    NaturalChunkGenerator(NaturalBiomeSource source, Holder<NoiseGeneratorSettings> settings, boolean seaBarriers) {
+        super(source, NaturalNoise.settings(settings.value(), source, seaBarriers));
+        this.source = source;
+        this.baseSettings = settings;
+        this.seaBarriers = seaBarriers;
+        decoration = net.neoforged.neoforge.common.util.Lazy.of(() -> decorationSettings(orderedBiomes(source),source.chart()!=null));
+        generationSettingsGetter = biome -> decoration.get().getOrDefault(biome, biome.value().getGenerationSettings());
+        featuresPerStep = net.neoforged.neoforge.common.util.Lazy.of(() -> FeatureSorter.buildFeaturesPerStep(
+                orderedBiomes(source), biome -> generationSettingsGetter.apply(biome).features(), true));
+    }
+
+    @Override
+    public void refreshFeaturesPerStep() {
+        if (decoration != null) decoration.invalidate();
+        super.refreshFeaturesPerStep();
+    }
+
+    private static java.util.List<Holder<Biome>> orderedBiomes(NaturalBiomeSource source) {
+        return source.possibleBiomes().stream().sorted(java.util.Comparator.comparing(
+                biome -> biome.unwrapKey().map(key -> key.location().toString()).orElse(""))).toList();
+    }
+
+    static java.util.Map<Holder<Biome>, BiomeGenerationSettings> decorationSettings(java.util.List<Holder<Biome>> biomes) {
+        return decorationSettings(biomes,false);
+    }
+
+    private static java.util.Map<Holder<Biome>, BiomeGenerationSettings> decorationSettings(
+            java.util.List<Holder<Biome>> biomes, boolean smp) {
+        if (!smp) try {
+            FeatureSorter.buildFeaturesPerStep(biomes, biome -> biome.value().getGenerationSettings().features(), true);
+            return java.util.Map.of();
+        } catch (IllegalStateException conflict) {
+            com.mojang.logging.LogUtils.getLogger().info("Resolving incompatible feature orders in the island biome pools");
+        }
+        // A common order preserves every feature and step when different biome packs impose conflicting orders.
+        var fixed = new java.util.HashMap<Holder<Biome>, BiomeGenerationSettings>();
+        var anonymous = new java.util.IdentityHashMap<net.minecraft.world.level.levelgen.placement.PlacedFeature, Integer>();
+        for (var biome : biomes) {
+            var original = biome.value().getGenerationSettings();
+            var builder = new BiomeGenerationSettings.PlainBuilder();
+            for (var step : original.getCarvingStages()) {
+                original.getCarvers(step).forEach(carver -> builder.addCarver(step, carver));
+            }
+            for (int index = 0; index < original.features().size(); index++) {
+                var step = original.features().get(index).stream().distinct().toList();
+                for (var feature : step) anonymous.computeIfAbsent(feature.value(), ignored -> anonymous.size());
+                int destination = index;
+                step.stream().filter(f -> !smp || SmpEcology.keep(destination,f)).sorted(java.util.Comparator
+                        .comparing((Holder<net.minecraft.world.level.levelgen.placement.PlacedFeature> feature) ->
+                                feature.unwrapKey().map(key -> key.location().toString()).orElse(""))
+                        .thenComparingInt(feature -> anonymous.get(feature.value())))
+                        .forEach(feature -> builder.addFeature(destination, feature));
+            }
+            fixed.put(biome, builder.build());
+        }
+        return java.util.Map.copyOf(fixed);
+    }
+
+    @Override
+    protected MapCodec<? extends ChunkGenerator> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structures, RandomState random, long seed) {
+        source.initialize(seed);
+        return super.createState(structures, random, seed);
+    }
+
+    private boolean custom(ChunkAccess chunk) {
+        return SmpTerrain.custom(source,chunk.getPos().getMiddleBlockX(),chunk.getPos().getMiddleBlockZ());
+    }
+
+    @Override
+    public java.util.concurrent.CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random,
+            StructureManager structures, ChunkAccess chunk) {
+        if (!custom(chunk)) return super.fillFromNoise(blender,random,structures,chunk);
+        SmpTerrain.fill(source,chunk);
+        return java.util.concurrent.CompletableFuture.completedFuture(chunk);
+    }
+
+    @Override
+    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
+        if (!SmpTerrain.custom(source,x,z)) return super.getBaseHeight(x,z,type,level,random);
+        var c=SmpTerrain.column(source,x,z);
+        for (int y=Math.min(level.getMaxBuildHeight()-1,Math.max(62,c.top()));y>=level.getMinBuildHeight();y--)
+            if (type.isOpaque().test(c.state(y).defaultBlockState())) return y+1;
+        return level.getMinBuildHeight();
+    }
+
+    @Override
+    public net.minecraft.world.level.NoiseColumn getBaseColumn(int x,int z,LevelHeightAccessor level,RandomState random) {
+        if (!SmpTerrain.custom(source,x,z)) return super.getBaseColumn(x,z,level,random);
+        return SmpTerrain.column(source,x,z).sample(level);
+    }
+
+    @Override
+    public void applyCarvers(WorldGenRegion region, long seed, RandomState random, BiomeManager biomes,
+                             StructureManager structures, ChunkAccess chunk, GenerationStep.Carving step) {
+        if (custom(chunk)) return;
+        if (seaBarriers && chunk instanceof ProtoChunk proto) {
+            for (int z = 0; z < 16; z++) {
+                int worldZ = chunk.getPos().getBlockZ(z);
+                if (!SeaBarriers.contains(worldZ,source.barrier())) continue;
+                var mask = proto.getOrCreateCarvingMask(step);
+                for (int x = 0; x < 16; x++) {
+                    for (int y = getSeaLevel() - SeaBarriers.PASSAGE_DEPTH; y <= SeaBarriers.top(worldZ, getSeaLevel(),source.barrier()); y++) {
+                        mask.set(x, y, z);
+                    }
+                }
+            }
+        }
+        if (chunk instanceof ProtoChunk proto && !source.sculpted().isEmpty()) {
+            var mask = proto.getOrCreateCarvingMask(step);
+            for (int x = 0; x < 16; x++) {
+                for (int z = 0; z < 16; z++) {
+                    int worldX = chunk.getPos().getBlockX(x);
+                    int worldZ = chunk.getPos().getBlockZ(z);
+                    var edited = source.sculptureAt(worldX, worldZ);
+                    if (edited != null && NaturalIslands.editable(Math.floorMod(worldX, NaturalIslands.CELL_SIZE),
+                            Math.floorMod(worldZ, NaturalIslands.CELL_SIZE))) {
+                        int top = edited.height(worldX, worldZ);
+                        for (int y = Math.max(chunk.getMinBuildHeight(), top - 4); y <= top; y++) mask.set(x, y, z);
+                    }
+                }
+            }
+        }
+        if (source.chart()!=null && chunk instanceof ProtoChunk proto) {
+            var cp=chunk.getPos();
+            var island=source.layout().cellAt(cp.getMiddleBlockX(), cp.getMiddleBlockZ());
+            var district=SmpPorts.get(island.biomeIndex());
+            if (district!=null && district.uniqueClearings()) {
+                if(source.chart().atlas.version()==2 && district.quarter()!=null
+                        && SmpSalmoura.margin(island,cp.getMiddleBlockX(),cp.getMiddleBlockZ())<130) {
+                    var mask=proto.getOrCreateCarvingMask(step);
+                    for(int x=0;x<16;x++) for(int z=0;z<16;z++) {
+                        int bottom=terraceBase(island,district,cp.getBlockX(x),cp.getBlockZ(z));
+                        for(int y=bottom;y<TERRACE_TOP;y++) mask.set(x,y,z);
+                    }
+                }
+                for (var site:clearings.plan(this,island,region,random)) {
+                    if (!cp.equals(site.chunk())) continue;
+                    // Protect the roof only below the selected footprint. Leave deep caves intact.
+                    var model=SmpModels.coastal(site.model(),site.turn());
+                    var mask=proto.getOrCreateCarvingMask(step);
+                    int left=8-model.width()/2, north=8-model.length()/2;
+                    for (int x=left;x<left+model.width();x++) {
+                        for (int z=north;z<north+model.length();z++) {
+                            for (int y=site.y()-4;y<=site.y()+1;y++) mask.set(x,y,z);
+                        }
+                    }
+                }
+            }
+        }
+        super.applyCarvers(region, seed, random, biomes, structures, chunk, step);
+    }
+
+    private static final int TERRACE_TOP=160;
+
+    private static int terraceBase(NaturalIslands.Island island,SmpPorts district,int x,int z) {
+        int margin=SmpSalmoura.margin(island,x,z);
+        if(margin>120 || z>district.centerZ(island)+20 || island.interior(x,z)<35) return TERRACE_TOP;
+        // Feather the support into the inland hillside. Keep caves below sea level.
+        return 64+Math.max(0,margin-88)*3;
+    }
+
+    @Override
+    public void buildSurface(WorldGenRegion region, StructureManager structures, RandomState random, ChunkAccess chunk) {
+        if (custom(chunk)) return;
+        if(source.chart()!=null && source.chart().atlas.version()==2) {
+            var cp=chunk.getPos();
+            var island=source.layout().cellAt(cp.getMiddleBlockX(),cp.getMiddleBlockZ());
+            var district=SmpPorts.get(island.biomeIndex());
+            if(district!=null && district.quarter()!=null && SmpSalmoura.margin(island,cp.getMiddleBlockX(),cp.getMiddleBlockZ())<130) {
+                var pos=new BlockPos.MutableBlockPos();
+                for(int x=0;x<16;x++) for(int z=0;z<16;z++) {
+                    int u=cp.getBlockX(x),v=cp.getBlockZ(z);
+                    int bottom=terraceBase(island,district,u,v);
+                    int top=Math.min(TERRACE_TOP,chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,u,v));
+                    for(int y=bottom;y<top;y++) {
+                        if(chunk.getBlockState(pos.set(u,y,v)).isAir()) chunk.setBlockState(pos,Blocks.STONE.defaultBlockState(),false);
+                    }
+                }
+            }
+        }
+        super.buildSurface(region, structures, random, chunk);
+        if(source.chart()!=null) {
+            var cp=chunk.getPos();
+            var site=source.layout().cellAt(cp.getMiddleBlockX(),cp.getMiddleBlockZ());
+            var port=SmpPorts.get(site.biomeIndex());
+            if(port!=null && port.theme().equals("mangrove")) {
+                // Inland aquifers can leave the creek dry. Match only the tidal
+                // surface to the ocean, leaving the caves below the bed alone.
+                var at=new BlockPos.MutableBlockPos();
+                for(int x=cp.getMinBlockX();x<=cp.getMaxBlockX();x++)
+                    for(int z=cp.getMinBlockZ();z<=cp.getMaxBlockZ();z++) {
+                        int dz=z-port.centerZ(site);
+                        if(dz< -14 || dz>port.coastSetback()+26
+                                || Math.abs(x-port.centerX(site))>16+Math.max(0,dz)*.15)continue;
+                        for(int y=getSeaLevel()-1;y>=port.floor()-5;y--) {
+                            var block=chunk.getBlockState(at.set(x,y,z));
+                            if(!block.isAir() && !block.is(Blocks.WATER))break;
+                            if(block.isAir())chunk.setBlockState(at,Blocks.WATER.defaultBlockState(),false);
+                        }
+                    }
+            }
+        }
+        if (!seaBarriers) return;
+        int sea = getSeaLevel();
+        var water = Blocks.WATER.defaultBlockState();
+        var archStone = Blocks.COBBLESTONE.defaultBlockState();
+        var pos = new BlockPos.MutableBlockPos();
+        for (int dz = 0; dz < 16; dz++) {
+            int z = chunk.getPos().getBlockZ(dz);
+            if (!SeaBarriers.contains(z,source.barrier())) continue;
+            int top = SeaBarriers.top(z, sea,source.barrier());
+            for (int dx = 0; dx < 16; dx++) {
+                int x = chunk.getPos().getBlockX(dx);
+                for (int y = Math.max(sea - 2, top - 6); y <= top; y++) {
+                    pos.set(x, y, z);
+                    if (!chunk.getBlockState(pos).blocksMotion()) continue;
+                    double grain = NaturalIslands.noise(371L, x / 27.0 + y / 54.0, z / 18.0 - y / 21.0);
+                    var rock = grain > .37 ? Blocks.ANDESITE : grain < -.45 ? Blocks.TUFF : Blocks.STONE;
+                    chunk.setBlockState(pos, rock.defaultBlockState(), false);
+                }
+                if (x < -SeaBarriers.ARCH_HALF_WIDTH || x > SeaBarriers.ARCH_HALF_WIDTH) continue;
+                double crown = SeaBarriers.crown(x, sea);
+                if (SeaBarriers.passage(x)) {
+                    // Give the passage the same water as the ocean, independent of local aquifer levels.
+                    for (int y = sea - SeaBarriers.PASSAGE_DEPTH + 1; y < sea; y++) {
+                        chunk.setBlockState(pos.set(x, y, z), water, false);
+                    }
+                }
+                int start = SeaBarriers.passage(x) ? (int) Math.ceil(crown) : sea - 1;
+                for (int y = start; y < crown + 6 && y <= top; y++) {
+                    pos.set(x, y, z);
+                    if (chunk.getBlockState(pos).blocksMotion()) chunk.setBlockState(pos, archStone, false);
+                }
+            }
+        }
+    }
+
+    @Override
+    public WeightedRandomList<SpawnerData> getMobsAt(Holder<Biome> biome, StructureManager structures,
+                                                       MobCategory category, BlockPos pos) {
+        if (source.chart()!=null) {
+            var ids = SmpEcology.species(source,pos);
+            if (ids!=null) return ecology.spawns(ids,category,biome.value().getMobSettings());
+        }
+        return super.getMobsAt(biome,structures,category,pos);
+    }
+
+    @Override
+    public void spawnOriginalMobs(WorldGenRegion region) {
+        if (source.chart()==null) super.spawnOriginalMobs(region);
+    }
+
+    record CloverSample(String name, BlockPos foot, int turn, int height) {}
+    static final java.util.Queue<CloverSample> CLOVER_SAMPLES = new java.util.concurrent.ConcurrentLinkedQueue<>();
+    private static final boolean RECORD_CLOVERS = System.getProperty("tpirateswg.islandsQa","").contains("bioma_clover_plains");
+
+    // Use the six approved reference silhouettes. Read only the active
+    // feature region. Never request a chunk or plant a partial crown.
+    private static void clover(WorldGenLevel level, ChunkAccess chunk, NaturalIslands.Island island,
+                               SmpPorts.Habitat habitat) {
+        var cp=chunk.getPos();
+        var random=new net.minecraft.world.level.levelgen.XoroshiroRandomSource(
+                island.salt() ^ net.minecraft.util.Mth.getSeed(cp.x,71,cp.z));
+        if(random.nextInt(100)>=habitat.cover())return;
+        var key=habitat.canopy().get(random.nextInt(habitat.canopy().size()));
+        int turn=random.nextInt(4);
+        var model=SmpModels.coastal(key,turn);
+        if(model==null || model.width()>32 || model.length()>32)return;
+        var pos=new BlockPos.MutableBlockPos();
+        for(int attempt=0;attempt<4;attempt++) {
+            int x=cp.getMinBlockX()+2+random.nextInt(13), z=cp.getMinBlockZ()+2+random.nextInt(13);
+            if(island.interior(x,z)<habitat.inland())continue;
+            int y=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,x,z)+1;
+            if(y<65)continue;
+            // Follow small variations under exposed roots. Keep every support
+            // within this chunk and never bridge a stream or uproot a native tree.
+            int low=320, high=0;
+            var roots=new java.util.ArrayList<BlockPos>();
+            for(var cell:model.cells()) {
+                if(cell.y()!=0)continue;
+                int u=x+cell.x()-model.width()/2, v=z+cell.z()-model.length()/2;
+                if((u>>4)!=cp.x || (v>>4)!=cp.z) {high=320;break;}
+                int h=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,u,v);
+                if(h<64 || !chunk.getBlockState(pos.set(u,h,v)).is(net.minecraft.tags.BlockTags.DIRT)) {
+                    high=320;break;
+                }
+                roots.add(new BlockPos(u,h,v));
+                low=Math.min(low,h);
+                high=Math.max(high,h);
+            }
+            if(high==320 || high-low>3 || roots.isEmpty())continue;
+            y=high+1;
+            var at=new SmpModels.Placement(model,x,y,z);
+            boolean clear=true;
+            for(var c:model.cells()) {
+                pos.set(at.x+c.x(),y+c.y(),at.z+c.z());
+                if(!level.ensureCanWrite(pos)) {
+                    clear=false;
+                    break;
+                }
+                var state=level.getBlockState(pos);
+                if(!state.getFluidState().isEmpty() || !(state.canBeReplaced()
+                        || state.getBlock() instanceof net.minecraft.world.level.block.BushBlock)) {
+                    clear=false;
+                    break;
+                }
+            }
+            if(!clear)continue;
+            for(var root:roots) for(int h=root.getY()+1;h<y;h++) {
+                var state=chunk.getBlockState(pos.set(root.getX(),h,root.getZ()));
+                if(!state.getFluidState().isEmpty() || !state.canBeReplaced())clear=false;
+            }
+            if(!clear)continue;
+            for(var root:roots) for(int h=root.getY()+1;h<y;h++)
+                level.setBlock(pos.set(root.getX(),h,root.getZ()),Blocks.OAK_WOOD.defaultBlockState(),2);
+            int height=0;
+            for(var c:model.cells()) {
+                height=Math.max(height,c.y()+1);
+                level.setBlock(pos.set(at.x+c.x(),y+c.y(),at.z+c.z()),c.state(),2);
+            }
+            if(RECORD_CLOVERS) {
+                CLOVER_SAMPLES.add(new CloverSample(key,new BlockPos(x,y,z),turn,height));
+                com.mojang.logging.LogUtils.getLogger().warn("SMP clover {} {} {} {} turn={}",key,x,y,z,turn);
+            }
+            return;
+        }
+    }
+
+    @Override
+    public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
+        if (custom(chunk)) {
+            SmpLandmarks.decorate(source,chunk);
+            SmpEcology.ores(source,chunk);
+            return;
+        }
+        if (source.chart()!=null) {
+            var cp=chunk.getPos();
+            int x=cp.getMiddleBlockX(),z=cp.getMiddleBlockZ();
+            var island=source.layout().cellAt(x,z);
+            if (SmpSalmoura.natural(island.biomeIndex())) {
+                // Leave the imported interiors and farm beds clear of nearby tree origins.
+                int margin=SmpSalmoura.margin(island,x,z);
+                int reach=SmpSalmoura.chunkReach(island);
+                var district=SmpPorts.get(island.biomeIndex());
+                if(district!=null && district.routes() && source.chart().atlas.version()==2) {
+                    super.applyBiomeDecoration(level,chunk,structures);
+                    SmpEcology.ores(source,chunk);
+                    routes.draw(this,island,level,level.getLevel().getChunkSource().randomState(),chunk);
+                    return;
+                }
+                boolean planned=district!=null && district.uniqueClearings();
+                boolean swamp=planned && district.theme().equals("mangrove");
+                boolean tide=planned && district.theme().equals("tide");
+                if(tide && source.chart().atlas.version()==2 && SmpTideCoast.near(island,district,x,z,8)) {
+                    SmpTideCoast.decorate(chunk,island,district);
+                    SmpEcology.ores(source,chunk);
+                    return;
+                }
+                boolean buffer=swamp && margin<28;
+                SmpClearings.Site clearing=null;
+                if(planned) {
+                    for(var site:clearings.plan(this,island,level,level.getLevel().getChunkSource().randomState()))
+                        if(cp.equals(site.chunk()))clearing=site;
+                }
+                java.util.List<SmpFleet.Mooring> nearby=java.util.List.of();
+                if (district!=null && district.fleet()!=null && Math.abs(x-district.centerX(island))<110
+                        && z>district.centerZ(island) && z-district.centerZ(island)<240)
+                    nearby=fleet.plan(this,island,level,level.getLevel().getChunkSource().randomState());
+                // Prevent neighbouring vegetation patches from planting sprouts inside cabins.
+                boolean occupiedCourt=district!=null && district.id().equals("ilha_real_dominada")
+                        && district.quarter()!=null;
+                boolean landing=occupiedCourt && district.landing(island,x,z)
+                        || district!=null && district.theme().equals("light") && district.landing(island,x,z);
+                // Grow the biome before choosing an outpost anchor, including its own chunk.
+                if (!landing && nearby.stream().noneMatch(ship->ship.near(x,z))) {
+                    if (margin>reach && !buffer) super.applyBiomeDecoration(level,chunk,structures);
+                    else if (buffer && margin>reach || occupiedCourt && (margin>=16 || district.outsideCourt(island,x,z))) {
+                        // Keep the full buffer against lakes. Only vegetation can start
+                        // on the outer shoulder, with eight blocks clear around buildings.
+                        var steps=generationSettingsGetter.apply(source.islandBiome(island)).features();
+                        int plants=GenerationStep.Decoration.VEGETAL_DECORATION.ordinal();
+                        if (plants<steps.size()) {
+                            var origin=new BlockPos(cp.getMinBlockX(),level.getMinBuildHeight(),cp.getMinBlockZ());
+                            var random=new net.minecraft.world.level.levelgen.XoroshiroRandomSource(island.salt() ^ cp.toLong());
+                            for (var feature:steps.get(plants)) {
+                                if(swamp && feature.unwrapKey().map(key->key.location().getPath()
+                                        .equals("swamp_grass_block_delta")).orElse(false))continue;
+                                feature.value().placeWithBiomeCheck(level,this,random,origin);
+                            }
+                        }
+                    }
+                }
+                for(var ship:nearby) ship.draw(chunk);
+                if (clearing!=null && !SmpSalmoura.placeClearing(chunk,island,clearing))
+                    com.mojang.logging.LogUtils.getLogger().error("SMP rejected clearing {} {}",district.id(),clearing);
+                if(margin>8 && island.biomeIndex()==SmpPorts.kind("ilha_dos_homens")
+                        && Math.abs(x-island.x())<28 && z-island.z()<=200 && z-island.z()>80)
+                    SmpPorts.get(island.biomeIndex()).draw(chunk,island);
+                if (!planned && margin>16 && (source.chart().atlas.version()==2 || island.biomeIndex()==SmpTerrain.EGG))
+                    if(!SmpSalmoura.outpost(chunk,island,false) && district!=null && district.habitat()!=null
+                            && district.habitat().canopy()!=null && source.chart().atlas.version()==2)
+                        clover(level,chunk,island,district.habitat());
+                if (margin<=reach) {
+                    SmpLandmarks.decorate(source,chunk);
+                    if(source.chart().atlas.version()==2 && island.biomeIndex()==SmpTerrain.MUSIC)
+                        SmpSalmoura.lavenderEdge(chunk,island);
+                }
+                SmpEcology.ores(source,chunk);
+                return;
+            }
+        }
+        super.applyBiomeDecoration(level, chunk, structures);
+        PiratesChunkGenerator.registerDungeonStarts(level, chunk, true);
+        if (source.chart()!=null) {
+            SmpEcology.ores(source,chunk);
+            return;
+        }
+        CustomBiomeOreSpawner.placeCustomOres(level, chunk);
+        CustomBiomeStructureSpawner.placeCustomStructures(level, chunk, structures);
+    }
+
+    @Override
+    public void createStructures(net.minecraft.core.RegistryAccess registries, ChunkGeneratorStructureState state,
+                                 StructureManager manager, ChunkAccess chunk,
+                                 net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates) {
+        if (custom(chunk)) return;
+        if (source.chart()!=null) {
+            var site=source.layout().cellAt(chunk.getPos().getMiddleBlockX(),chunk.getPos().getMiddleBlockZ());
+            // Reserve the royal coasts for individually selected structures. Native
+            // biome features still run, but default villages must not supply a town.
+            var profile = source.chart().definition(site);
+            if (profile!=null && profile.regionalKingdom()) return;
+            if (SmpSalmoura.natural(site.biomeIndex())) {
+                if (source.chart().atlas.version()==2)
+                    encounters.start(this, site, registries, state, chunk, templates);
+                return;
+            }
+        }
+        super.createStructures(registries, state, manager, chunk, templates);
+        var structures = registries.registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        for (var entry : chunk.getAllStarts().entrySet()) {
+            var key = structures.getKey(entry.getKey());
+            if (source.chart()!=null && key!=null && key.getNamespace().equals("skyarena")
+                    && source.chart().atlas.realm(chunk.getPos().getMiddleBlockX())!=SmpAtlas.SKY) {
+                chunk.setStartForStructure(entry.getKey(), net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
+                continue;
+            }
+            if (key != null && isVillage(key.getPath()) && entry.getValue().isValid()
+                    && !safeVillageFootprint(chunk, state.randomState(), entry.getValue().getBoundingBox())) {
+                chunk.setStartForStructure(entry.getKey(), net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
+            }
+        }
+    }
+
+    static boolean isVillage(String id) {
+        return java.util.Arrays.stream(id.toLowerCase(java.util.Locale.ROOT).split("[:/_]"))
+                .anyMatch(part -> part.equals("village") || part.equals("villages"));
+    }
+
+    boolean safeVillageFootprint(LevelHeightAccessor level, RandomState random,
+                                 net.minecraft.world.level.levelgen.structure.BoundingBox footprint) {
+        for (int z = footprint.minZ(); ; z = Math.min(z + 8, footprint.maxZ())) {
+            for (int x = footprint.minX(); ; x = Math.min(x + 8, footprint.maxX())) {
+                if (seaBarriers && SeaBarriers.contains(z,source.barrier()) || source.coastDistance(x, z) < 32
+                        || getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, random) < getSeaLevel() + 4) return false;
+                if (x == footprint.maxX()) break;
+            }
+            if (z == footprint.maxZ()) return true;
+        }
+    }
+
+    boolean usesTectonic() {
+        return baseSettings.is(NaturalNoise.TECTONIC_SETTINGS);
+    }
+
+    boolean usesCoastalSettings() {
+        return baseSettings.is(NaturalNoise.COASTAL_SETTINGS);
+    }
+
+    boolean hasSeaBarriers() {
+        return seaBarriers;
+    }
+
+    NaturalBiomeSource naturalBiomes() {
+        return source;
+    }
+
+    static void setInitialSpawn(LevelEvent.CreateSpawnPosition event) {
+        if (!(event.getLevel() instanceof ServerLevel level)
+                || !(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator generator)) return;
+        BlockPos spawn = generator.findSpawn(level, level.getChunkSource().randomState());
+        if (spawn != null) {
+            event.getSettings().setSpawn(spawn, 0);
+            event.setCanceled(true);
+        }
+    }
+
+    BlockPos findSpawn(LevelHeightAccessor level, RandomState random) {
+        if (source.chart()!=null) return new BlockPos(SmpAtlas.STRAND,67,0);
+        var origin = source.layout().cell(0, 0);
+        for (int distance = 0; distance <= 2000; distance += 40) {
+            for (int dz = -distance; dz <= distance; dz += 40) {
+                for (int dx = -distance; dx <= distance; dx += 40) {
+                    if (Math.abs(dx) != distance && Math.abs(dz) != distance) continue;
+                    int x = origin.x() + dx;
+                    int z = origin.z() + dz;
+                    if (seaBarriers && SeaBarriers.contains(z,source.barrier())) continue;
+                    if (source.coastDistance(x, z) < -15 && source.sculptureAt(x, z) == null) continue;
+                    int y = getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, random);
+                    if (y <= getSeaLevel() || y >= level.getMaxBuildHeight() - 1) continue;
+                    var column = getBaseColumn(x, z, level, random);
+                    if (!column.getBlock(y - 1).blocksMotion() || !column.getBlock(y).isAir()) continue;
+                    return new BlockPos(x, y, z);
+                }
+            }
+        }
+        return null;
+    }
+}

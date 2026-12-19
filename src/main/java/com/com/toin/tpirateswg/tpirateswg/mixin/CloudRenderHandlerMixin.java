@@ -1,5 +1,8 @@
+// Disabled: Distant Horizons is not present in runtime dependencies
+// Uncomment and add Distant Horizons to dependencies if needed in the future.
 package com.com.toin.tpirateswg.tpirateswg.mixin;
 
+/*
 import com.seibel.distanthorizons.core.wrapperInterfaces.world.ILevelWrapper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,3 +25,4 @@ public class CloudRenderHandlerMixin {
         return 441;
     }
 }
+*/

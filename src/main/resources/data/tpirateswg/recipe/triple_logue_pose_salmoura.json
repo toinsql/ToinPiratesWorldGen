@@ -1,0 +1,19 @@
+{
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "tpirateswg:logue_pose"
+    },
+    {
+      "item": "tpirateswg:logue_pose"
+    },
+    {
+      "item": "tpirateswg:logue_pose"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "tpirateswg:triple_logue_pose_salmoura",
+    "count": 1
+  }
+}

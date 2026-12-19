@@ -1,0 +1,5 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:add",
+  "argument1": "tpirateswg:tectonic/tectonic/biome_parameter/ridges",
+  "argument2": 0
+}}

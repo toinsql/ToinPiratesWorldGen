@@ -1,0 +1,37 @@
+# Ilha das Estações
+
+Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
+
+Perfil `ilha_das_estacoes` · [L684](../../MASTER_PLAN.md#L684) · [Índice das referências](../REFERENCIAS.md) · Anotação 61
+
+[1732](../../references/notebook/20261216_181732.jpg) Quatro estações na mesma ilha. Carvão, ferro e cobre anotados.
+
+## Composição e atividade
+
+Percorrer quatro setores sazonais e reunir culturas de climas distintos. [Pesquisa de composição](https://x.com/CoastlineCrew). Cruzar o centro e comparar as copas em quatro direções e a transição entre elas. Comparar a linha do horizonte, profundidade e agrupamento da vegetação com as [seis imagens](../../qa/reports/QA_MONTANHAS.md).
+
+Modelo de referência local `picnic`. Fora do núcleo, procurar apiary, wood_camp, picnic em terreno compatível. Modelos filtrados pela biblioteca privada [dos acervos](../ESTRUTURAS.md). Origem por peça em tools/smp_salmoura.py. Conferir apoios, portas, interiores, rotação e iluminação.
+
+## Permissões
+
+- Bioma biomesoplenty:seasonal_forest, alternativa minecraft:plains. Minérios — minecraft:coal_ore, minecraft:iron_ore, minecraft:copper_ore.
+- Superfície — minecraft:fox, minecraft:rabbit, naturalist:deer, naturalist:butterfly.
+- Subsolo — minecraft:lush_caves com minecraft:bat, minecraft:glow_squid, minecraft:spider.
+- Mesa de flechas com mão vazia — 12 `sweet_berries` → 12 `snowball` e 2 `pumpkin` → 8 `melon_slice`.
+
+## Verificação
+
+[QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Medir variedade real contra uma repetível semelhante para verificar a meta 5×.
+
+
+### 18/12 · Salmoura · seed 2235 · avaliação aberta
+
+Distinguir coníferas brancas, sakuras, campina e mata outonal. O barril do piquenique CTOV orienta a coleta com tesoura nas folhas, samambaias ou gramíneas dos quatro biomas. Escolher a ordem e voltar ao barril com a mão vazia por seis cenouras douradas. Preferir as transições naturais a uma praça dividida em quadrantes. Em g7cqe767 o gramado central e o espaço ao redor dos postos ainda parecem vazios. Falta jogar o ciclo da coleta.
+
+
+
+Destinos e postos herdados nesta revisão, em ordem de função — picnic, apiary, wood_camp. Ver [procedências e restrições](../../qa/reports/QA_ESTRUTURAS.md#salmoura--18-de-dezembro--acesso-e-habitats). A reutilização de peças fora de vila de mod continua bloqueando o aceite.
+
+Triagem das alternativas externas em ordem de consulta — [market.phantom-node.com](https://market.phantom-node.com/post/flower-farm-l29wtt20) · [minecraft-schematics.com](https://www.minecraft-schematics.com/schematic/16079/) · [shulkr.com](https://www.shulkr.com/es/schematics/YfkPMKy4Fdj7/pumpkin-melon-farms) · [bloxelizer.com](https://bloxelizer.com/schematics/macherberry-4x4-v1-1). Nenhum arquivo externo novo foi incorporado. Autoria, gratuidade, versão e licença não confirmadas para adoção. Manter a pesquisa de descobertas secundárias. A comparação de diversidade e a visita livre continuam abertas.
+
+[Referência de composição para comparação](https://www.planetminecraft.com/project/four-seasons-2729088/).

@@ -1,0 +1,5 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:add",
+  "argument1": "tpirateswg:tectonic/tectonic/noise/full_continents",
+  "argument2": 0
+}}

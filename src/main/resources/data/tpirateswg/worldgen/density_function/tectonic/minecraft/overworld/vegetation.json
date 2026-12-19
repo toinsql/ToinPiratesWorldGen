@@ -1,0 +1,5 @@
+{"type":"tpirateswg:shared_terrain_density","input":{
+  "type": "minecraft:add",
+  "argument1": 0,
+  "argument2": "tpirateswg:tectonic/tectonic/__constants/noise/vegetation"
+}}

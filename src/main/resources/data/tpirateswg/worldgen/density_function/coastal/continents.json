@@ -1,0 +1,11 @@
+{
+  "type": "tpirateswg:shared_terrain_density",
+  "input": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "tpirateswg:tectonic_input",
+      "role": "coast",
+      "input": "minecraft:overworld/continents"
+    }
+  }
+}

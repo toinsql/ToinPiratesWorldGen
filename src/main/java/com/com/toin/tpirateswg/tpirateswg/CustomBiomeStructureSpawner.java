@@ -3,7 +3,6 @@ package com.com.toin.tpirateswg.tpirateswg;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -51,8 +50,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import java.io.File;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
+import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -68,17 +66,67 @@ public class CustomBiomeStructureSpawner {
         public int max_count; // 0 = unlimited
         public String boss; // Boss entity ID
         public String mobs; // Mob entity ID
+        boolean villagePiece;
     }
+
+    // ====================================================================
+    // VILLAGE CONFIG — in-game procedural village generator from Studio
+    // ====================================================================
+    public static class VillageConfig {
+        public String centerPiece;          // Center .nbt structure ID
+        public List<String> buildingIds;    // List of building piece IDs
+        public int[] buildingWeights;       // Weights parallel to buildingIds
+        public int[] buildingMaxCounts;     // Max counts per island, 0 = unlimited
+        public String pathBlock;            // Block ID for roads ("" = no path)
+        public int pathWidth;               // Road width in blocks
+        public int spawnChance;             // 1-100, per-island spawn probability %
+        public int minBuildings;            // Minimum buildings per village
+        public int maxBuildings;            // Maximum buildings per village
+        public String zone;                 // center/borders/peaks/uniform
+        public long seed;                   // RNG seed
+    }
+
+    private static final Map<String, VillageConfig> VILLAGE_CONFIGS = new ConcurrentHashMap<>();
 
     private static final Map<String, List<BiomeStructureConfig>> STRUCTURES_PER_BIOME = new ConcurrentHashMap<>();
     private static final Map<String, StructureTemplate> TEMPLATE_CACHE = new ConcurrentHashMap<>();
-    private static final Map<String, CachedJigsawParams> JIGSAW_PARAMS_CACHE = new ConcurrentHashMap<>();
+
+    // Pre-indexed structure registry cache: avoids repeated entrySet() scans on hot worldgen paths.
+    private static final Map<String, net.minecraft.world.level.levelgen.structure.Structure> STRUCTURE_REGISTRY_CACHE = new ConcurrentHashMap<>();
+    // Pre-computed set of custom jigsaw structure IDs for O(1) isCustomJigsawStructure() lookup.
+    private static final Set<String> CUSTOM_JIGSAW_IDS = Collections.newSetFromMap(new ConcurrentHashMap<>());
     private static boolean initialized = false;
 
-    // Set of AABB regions [minX, minZ, maxX, maxZ] where mob spawn restrictions are relaxed
+    // Set of chunk positions (encoded longs) where structures have been spawned — used to whitelist mob spawning.
+    // BOUNDED: automatically trimmed to prevent OOM as the world is explored.
     public static final Set<Long> STRUCTURE_CHUNK_WHITELIST = Collections.newSetFromMap(new ConcurrentHashMap<>());
-    // Tracks structures successfully generated natively to avoid duplicate NBT placement
+    private static final int WHITELIST_MAX = 50_000;
+
+    // Tracks structures successfully generated natively to avoid duplicate NBT placement.
+    // BOUNDED: automatically trimmed to prevent OOM.
     public static final Set<String> SPAWNED_NATIVE_STRUCTURES = Collections.newSetFromMap(new ConcurrentHashMap<>());
+    private static final int SPAWNED_MAX = 10_000;
+
+    /** Add a chunk position to the whitelist, trimming the oldest entries if over the cap. */
+    public static void addToWhitelist(long chunkKey) {
+        if (STRUCTURE_CHUNK_WHITELIST.size() >= WHITELIST_MAX) {
+            // Remove ~10% of entries to make room (fast clear rather than one-by-one)
+            java.util.Iterator<Long> it = STRUCTURE_CHUNK_WHITELIST.iterator();
+            int toRemove = WHITELIST_MAX / 10;
+            while (it.hasNext() && toRemove-- > 0) { it.next(); it.remove(); }
+        }
+        STRUCTURE_CHUNK_WHITELIST.add(chunkKey);
+    }
+
+    /** Record a spawned native structure key, trimming if over cap. */
+    public static void addSpawnedNative(String key) {
+        if (SPAWNED_NATIVE_STRUCTURES.size() >= SPAWNED_MAX) {
+            java.util.Iterator<String> it = SPAWNED_NATIVE_STRUCTURES.iterator();
+            int toRemove = SPAWNED_MAX / 10;
+            while (it.hasNext() && toRemove-- > 0) { it.next(); it.remove(); }
+        }
+        SPAWNED_NATIVE_STRUCTURES.add(key);
+    }
 
     // Thread-safe chunk generation context: set in generateRegisteredStructures and read in placeCustomStructures.
     // This avoids relying on worker-thread ThreadLocals, which may not be shared across pipeline stages.
@@ -145,11 +193,13 @@ public class CustomBiomeStructureSpawner {
             }
         }
 
-        // Suffix/Fuzzy match within the same namespace
+        // Suffix/Fuzzy match within the same namespace — cache result to avoid repeat scans.
         for (var entry : registry.entrySet()) {
             ResourceLocation regId = entry.getKey().location();
             if (regId.getNamespace().equals(rl.getNamespace())) {
                 if (regId.getPath().equals(rl.getPath()) || regId.getPath().endsWith("/" + rl.getPath()) || regId.getPath().contains(rl.getPath())) {
+                    // Cache the fuzzy match so subsequent calls skip this scan.
+                    STRUCTURE_REGISTRY_CACHE.put(name, entry.getValue());
                     return Map.entry(regId, entry.getValue());
                 }
             }
@@ -159,22 +209,8 @@ public class CustomBiomeStructureSpawner {
 
     public static boolean isCustomJigsawStructure(ResourceLocation id) {
         if (id == null) return false;
-        String fullId = id.toString();
-        String path = id.getPath();
-        for (List<BiomeStructureConfig> list : STRUCTURES_PER_BIOME.values()) {
-            for (BiomeStructureConfig cfg : list) {
-                if (cfg.name == null || cfg.name.isBlank()) continue;
-                String clean = cfg.name.endsWith(".nbt") ? cfg.name.substring(0, cfg.name.length() - 4) : cfg.name;
-                if (fullId.equals(clean)) return true;
-                ResourceLocation cfgRl = ResourceLocation.tryParse(clean);
-                if (cfgRl != null && id.getNamespace().equals(cfgRl.getNamespace())) {
-                    if (path.equals(cfgRl.getPath()) || path.endsWith("/" + cfgRl.getPath())) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+        // O(1) lookup using pre-built set — avoids nested loop over all biome configs every chunk.
+        return CUSTOM_JIGSAW_IDS.contains(id.toString()) || CUSTOM_JIGSAW_IDS.contains(id.getPath());
     }
 
     public static Map.Entry<ResourceLocation, StructureTemplatePool> findTemplatePool(net.minecraft.core.Registry<StructureTemplatePool> registry, String name) {
@@ -188,7 +224,6 @@ public class CustomBiomeStructureSpawner {
             if (townCenter != null) {
                 var townOpt = registry.getOptional(ResourceKey.create(Registries.TEMPLATE_POOL, townCenter));
                 if (townOpt.isPresent()) {
-                    LOGGER.info("[PiratesWG Debug] Found tpirateswg gingerbread_town start pool: {}", townCenter);
                     return Map.entry(townCenter, townOpt.get());
                 }
             }
@@ -196,7 +231,6 @@ public class CustomBiomeStructureSpawner {
 
         var opt = registry.getOptional(ResourceKey.create(Registries.TEMPLATE_POOL, rl));
         if (opt.isPresent()) {
-            LOGGER.info("[PiratesWG Debug] Found exact template pool: {}", rl);
             return Map.entry(rl, opt.get());
         }
 
@@ -207,7 +241,6 @@ public class CustomBiomeStructureSpawner {
             if (subRl != null) {
                 var subOpt = registry.getOptional(ResourceKey.create(Registries.TEMPLATE_POOL, subRl));
                 if (subOpt.isPresent()) {
-                    LOGGER.info("[PiratesWG Debug] Found template pool in subfolder: {}", subRl);
                     return Map.entry(subRl, subOpt.get());
                 }
             }
@@ -216,7 +249,6 @@ public class CustomBiomeStructureSpawner {
                 if (poolRl != null) {
                     var poolOpt = registry.getOptional(ResourceKey.create(Registries.TEMPLATE_POOL, poolRl));
                     if (poolOpt.isPresent()) {
-                        LOGGER.info("[PiratesWG Debug] Found template pool with suffix: {}", poolRl);
                         return Map.entry(poolRl, poolOpt.get());
                     }
                 }
@@ -229,12 +261,10 @@ public class CustomBiomeStructureSpawner {
             if (regId.getNamespace().equals(rl.getNamespace())) {
                 String path = regId.getPath();
                 if (path.equals(rl.getPath()) || path.endsWith("/" + rl.getPath()) || path.contains(rl.getPath())) {
-                    LOGGER.info("[PiratesWG Debug] Found template pool via fuzzy search: {}", regId);
                     return Map.entry(regId, entry.getValue());
                 }
             }
         }
-        LOGGER.warn("[PiratesWG Debug] No template pool found matching '{}'", name);
         return null;
     }
 
@@ -251,12 +281,10 @@ public class CustomBiomeStructureSpawner {
                         m.setAccessible(true);
                         Object val = m.invoke(structure);
                         if (val instanceof StructureTemplatePool pool) {
-                            LOGGER.info("[PiratesWG Debug] Found StructureTemplatePool via method {}: {}", m.getName(), pool);
                             return pool;
                         }
                         if (val instanceof net.minecraft.core.Holder<?> holder) {
                             if (holder.isBound() && holder.value() instanceof StructureTemplatePool pool) {
-                                LOGGER.info("[PiratesWG Debug] Found bound Holder<StructureTemplatePool> via method {}: {}", m.getName(), pool);
                                 return pool;
                             }
                             if (holder.unwrapKey().isPresent() && poolReg != null) {
@@ -277,23 +305,19 @@ public class CustomBiomeStructureSpawner {
 
                     // Direct StructureTemplatePool
                     if (val instanceof StructureTemplatePool pool) {
-                        LOGGER.info("[PiratesWG Debug] Found direct StructureTemplatePool in field {}: {}", f.getName(), pool);
                         return pool;
                     }
 
                     // Holder<StructureTemplatePool>
                     if (val instanceof net.minecraft.core.Holder<?> holder) {
                         if (holder.isBound() && holder.value() instanceof StructureTemplatePool pool) {
-                            LOGGER.info("[PiratesWG Debug] Found bound Holder<StructureTemplatePool> in field {}: {}", f.getName(), pool);
                             return pool;
                         }
                         if (holder.unwrapKey().isPresent()) {
                             ResourceLocation poolLoc = holder.unwrapKey().get().location();
-                            LOGGER.info("[PiratesWG Debug] Holder in field {} unwrapped key: {}", f.getName(), poolLoc);
                             if (poolReg != null) {
                                 var opt = poolReg.getOptional(poolLoc);
                                 if (opt.isPresent()) {
-                                    LOGGER.info("[PiratesWG Debug] Resolved StructureTemplatePool from poolReg: {}", poolLoc);
                                     return opt.get();
                                 }
                             }
@@ -302,10 +326,8 @@ public class CustomBiomeStructureSpawner {
 
                     // ResourceLocation pointing directly to a registered TemplatePool
                     if (val instanceof ResourceLocation poolLoc && poolReg != null) {
-                        LOGGER.info("[PiratesWG Debug] Field {} contained ResourceLocation: {}", f.getName(), poolLoc);
                         var opt = poolReg.getOptional(poolLoc);
                         if (opt.isPresent()) {
-                            LOGGER.info("[PiratesWG Debug] Resolved StructureTemplatePool from ResourceLocation field {}: {}", f.getName(), poolLoc);
                             return opt.get();
                         }
                     }
@@ -315,10 +337,8 @@ public class CustomBiomeStructureSpawner {
                         net.minecraft.core.registries.Registries.TEMPLATE_POOL.equals(key.registryKey()) &&
                         poolReg != null) {
                         ResourceLocation poolLoc = key.location();
-                        LOGGER.info("[PiratesWG Debug] Field {} contained ResourceKey<StructureTemplatePool>: {}", f.getName(), poolLoc);
                         var opt = poolReg.getOptional(poolLoc);
                         if (opt.isPresent()) {
-                            LOGGER.info("[PiratesWG Debug] Resolved StructureTemplatePool from ResourceKey field {}: {}", f.getName(), poolLoc);
                             return opt.get();
                         }
                     }
@@ -340,9 +360,7 @@ public class CustomBiomeStructureSpawner {
                             } catch (Throwable ignored) {}
                         }
                     }
-                } catch (Throwable t) {
-                    LOGGER.warn("[PiratesWG Debug] Error inspecting structure field {}: {}", f.getName(), t.getMessage());
-                }
+                } catch (Throwable ignored) {}
             }
             curr = curr.getSuperclass();
         }
@@ -358,15 +376,10 @@ public class CustomBiomeStructureSpawner {
         try {
             // Use safeRandom - NEVER use level.getRandom() on worldgen threads (crashes LegacyRandomSource)
             var templates = pool.getShuffledTemplates(safeRandom);
-            if (templates.isEmpty()) {
-                LOGGER.warn("[PiratesWG Debug] TemplatePool has no templates!");
-                return null;
-            }
+            if (templates.isEmpty()) return null;
             var structManager = level.getServer().getStructureManager();
 
             for (StructurePoolElement element : templates) {
-                LOGGER.info("[PiratesWG Debug] Inspecting pool element: {} -> toString: {}", element.getClass().getName(), element);
-
                 List<StructurePoolElement> elementsToInspect = new ArrayList<>();
                 elementsToInspect.add(element);
                 try {
@@ -394,16 +407,10 @@ public class CustomBiomeStructureSpawner {
                                 m.setAccessible(true);
                                 if (m.getParameterCount() == 0) {
                                     StructureTemplate st = (StructureTemplate) m.invoke(subEl);
-                                    if (st != null) {
-                                        LOGGER.info("[PiratesWG Debug] Extracted template via method {}: size={}", m.getName(), st.getSize());
-                                        return st;
-                                    }
+                                    if (st != null) return st;
                                 } else if (m.getParameterCount() == 1 && m.getParameterTypes()[0].isAssignableFrom(structManager.getClass())) {
                                     StructureTemplate st = (StructureTemplate) m.invoke(subEl, structManager);
-                                    if (st != null) {
-                                        LOGGER.info("[PiratesWG Debug] Extracted template via method {}(manager): size={}", m.getName(), st.getSize());
-                                        return st;
-                                    }
+                                    if (st != null) return st;
                                 }
                             } catch (Throwable ignored) {}
                         }
@@ -418,38 +425,21 @@ public class CustomBiomeStructureSpawner {
                                 Object val = f.get(subEl);
                                 if (val == null) continue;
 
-                                // Direct StructureTemplate
-                                if (val instanceof StructureTemplate st) {
-                                    LOGGER.info("[PiratesWG Debug] Extracted direct StructureTemplate from field {}: size={}", f.getName(), st.getSize());
-                                    return st;
-                                }
+                                if (val instanceof StructureTemplate st) return st;
 
-                                // Holder<?>
                                 if (val instanceof net.minecraft.core.Holder<?> holder) {
-                                    if (holder.isBound() && holder.value() instanceof StructureTemplate st) {
-                                        LOGGER.info("[PiratesWG Debug] Extracted StructureTemplate from bound Holder field {}: size={}", f.getName(), st.getSize());
-                                        return st;
-                                    }
+                                    if (holder.isBound() && holder.value() instanceof StructureTemplate st) return st;
                                     if (holder.unwrapKey().isPresent()) {
-                                        ResourceLocation rl = holder.unwrapKey().get().location();
-                                        var opt = structManager.get(rl);
-                                        if (opt.isPresent()) {
-                                            LOGGER.info("[PiratesWG Debug] Extracted StructureTemplate via unbound Holder key {}: {}", f.getName(), rl);
-                                            return opt.get();
-                                        }
+                                        var opt = structManager.get(holder.unwrapKey().get().location());
+                                        if (opt.isPresent()) return opt.get();
                                     }
                                 }
 
-                                // ResourceLocation
                                 if (val instanceof ResourceLocation rl) {
                                     var opt = structManager.get(rl);
-                                    if (opt.isPresent()) {
-                                        LOGGER.info("[PiratesWG Debug] Extracted StructureTemplate via ResourceLocation field {}: {}", f.getName(), rl);
-                                        return opt.get();
-                                    }
+                                    if (opt.isPresent()) return opt.get();
                                 }
 
-                                // com.mojang.datafixers.util.Either
                                 if (val instanceof com.mojang.datafixers.util.Either<?, ?> either) {
                                     Object right = either.right().orElse(null);
                                     if (right instanceof StructureTemplate st) return st;
@@ -460,14 +450,10 @@ public class CustomBiomeStructureSpawner {
                                             if (opt.isPresent()) return opt.get();
                                         }
                                     }
-
                                     Object left = either.left().orElse(null);
                                     if (left instanceof ResourceLocation rl) {
                                         var opt = structManager.get(rl);
-                                        if (opt.isPresent()) {
-                                            LOGGER.info("[PiratesWG Debug] Extracted StructureTemplate via Either left ResourceLocation {}: {}", f.getName(), rl);
-                                            return opt.get();
-                                        }
+                                        if (opt.isPresent()) return opt.get();
                                     }
                                     if (left instanceof net.minecraft.core.Holder<?> holder) {
                                         if (holder.isBound() && holder.value() instanceof StructureTemplate st) return st;
@@ -490,16 +476,13 @@ public class CustomBiomeStructureSpawner {
                         ResourceLocation candRl = ResourceLocation.tryParse(candidate);
                         if (candRl != null) {
                             var opt = structManager.get(candRl);
-                            if (opt.isPresent()) {
-                                LOGGER.info("[PiratesWG Debug] Successfully extracted StructureTemplate from element.toString() regex: {}", candRl);
-                                return opt.get();
-                            }
+                            if (opt.isPresent()) return opt.get();
                         }
                     }
                 }
             }
         } catch (Exception e) {
-            LOGGER.warn("[PiratesWG Debug] Could not extract template from pool: {}", e.getMessage(), e);
+            LOGGER.error("[PiratesWG] Could not extract template from pool: {}", e.getMessage(), e);
         }
         return null;
     }
@@ -533,6 +516,35 @@ public class CustomBiomeStructureSpawner {
         }
     }
 
+    private record PlacementIsland(int cx, int cz, int centerX, int centerZ, double islandRadius) {
+    }
+
+    private static PlacementIsland placementIsland(ChunkGenerator generator, int x, int z) {
+        if (generator instanceof NaturalChunkGenerator natural) {
+            NaturalBiomeSource source = natural.naturalBiomes();
+            int cx = Math.floorDiv(x, NaturalIslands.CELL_SIZE);
+            int cz = Math.floorDiv(z, NaturalIslands.CELL_SIZE);
+            if (source.sculptureAt(x, z) != null) {
+                return new PlacementIsland(cx, cz, cx * NaturalIslands.CELL_SIZE + NaturalIslands.CELL_SIZE / 2,
+                        cz * NaturalIslands.CELL_SIZE + NaturalIslands.CELL_SIZE / 2, NaturalIslands.CELL_SIZE * .43);
+            }
+            var island = source.layout().cellAt(x, z);
+            return source.coastDistance(x, z) > -25
+                    ? new PlacementIsland(island.cellX(), island.cellZ(), island.x(), island.z(), island.radius()) : null;
+        }
+        int cellX = Math.floorDiv(x, IslandMath.CELL_SIZE);
+        int cellZ = Math.floorDiv(z, IslandMath.CELL_SIZE);
+        for (int cx = cellX - 2; cx <= cellX + 2; cx++) {
+            for (int cz = cellZ - 2; cz <= cellZ + 2; cz++) {
+                IslandMath.IslandData island = IslandMath.getCachedIslandData(cx, cz);
+                if (island.isValid && Math.hypot(x - island.centerX, z - island.centerZ) <= island.islandRadius * 1.35) {
+                    return new PlacementIsland(cx, cz, island.centerX, island.centerZ, island.islandRadius);
+                }
+            }
+        }
+        return null;
+    }
+
     public static void generateRegisteredStructures(ChunkGenerator chunkGenerator, net.minecraft.core.RegistryAccess registryAccess, net.minecraft.world.level.chunk.ChunkGeneratorStructureState structureState, StructureManager structureManager, ChunkAccess chunk, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templateManager) {
         if (!initialized) reloadStructures();
 
@@ -545,8 +557,9 @@ public class CustomBiomeStructureSpawner {
         int minZ = cPos.getMinBlockZ();
         int sampleX = minX + 8;
         int sampleZ = minZ + 8;
+        int seaLevel = chunkGenerator.getSeaLevel();
         int surfaceY = chunkGenerator.getBaseHeight(sampleX, sampleZ, Heightmap.Types.WORLD_SURFACE_WG, chunk, structureState.randomState());
-        if (surfaceY < 191) return;
+        if (surfaceY < seaLevel - 1) return;
 
         net.minecraft.world.level.biome.BiomeSource biomeSource = chunkGenerator.getBiomeSource();
         net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biomeHolder = biomeSource.getNoiseBiome(sampleX >> 2, surfaceY >> 2, sampleZ >> 2, structureState.randomState().sampler());
@@ -557,18 +570,7 @@ public class CustomBiomeStructureSpawner {
         if (list == null || list.isEmpty()) return;
 
         RandomSource random = RandomSource.create(structureState.getLevelSeed() + cPos.toLong());
-        IslandMath.IslandData island = null;
-        int cellX = Math.floorDiv(sampleX, IslandMath.CELL_SIZE);
-        int cellZ = Math.floorDiv(sampleZ, IslandMath.CELL_SIZE);
-        for (int cx = cellX - 2; cx <= cellX + 2; cx++) {
-            for (int cz = cellZ - 2; cz <= cellZ + 2; cz++) {
-                IslandMath.IslandData cand = new IslandMath.IslandData(cx, cz);
-                if (cand.isValid && Math.hypot(sampleX - cand.centerX, sampleZ - cand.centerZ) <= cand.islandRadius * 1.35) {
-                    island = cand; break;
-                }
-            }
-            if (island != null) break;
-        }
+        PlacementIsland island = placementIsland(chunkGenerator, sampleX, sampleZ);
 
         var structureReg = registryAccess.registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
 
@@ -608,7 +610,6 @@ public class CustomBiomeStructureSpawner {
             }
 
             if (shouldSpawn) {
-                LOGGER.info("[PiratesWG Debug] Attempting native spawn for {} (resolved: {}) at {}", cfg.name, structId, cPos);
                 
                 // MOCK CHUNK GENERATOR TRICK: Provide a fake chunk generator to bypass custom hardcoded biome checks in other mods
                 net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> targetBiome = structure.biomes().stream().findFirst().orElse(null);
@@ -649,11 +650,13 @@ public class CustomBiomeStructureSpawner {
                     }
 
                     net.minecraft.world.level.levelgen.structure.BoundingBox bb = shiftedStart.getBoundingBox();
+                    if (NaturalChunkGenerator.isVillage(cfg.name) && chunkGenerator instanceof NaturalChunkGenerator natural
+                            && !natural.safeVillageFootprint(chunk, structureState.randomState(), bb)) continue;
 
                     chunk.setStartForStructure(structure, shiftedStart);
                     chunk.addReferenceForStructure(structure, cPos.toLong());
                     structureManager.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, shiftedStart, chunk);
-                    STRUCTURE_CHUNK_WHITELIST.add(cPos.toLong());
+                    addToWhitelist(cPos.toLong());
 
                     // Multi-chunk reference registration for advancements and /locate.
                     long originChunkLong = cPos.toLong();
@@ -664,7 +667,7 @@ public class CustomBiomeStructureSpawner {
                     for (int refCx = minRefCX; refCx <= maxRefCX; refCx++) {
                         for (int refCz = minRefCZ; refCz <= maxRefCZ; refCz++) {
                             long refChunkLong = ChunkPos.asLong(refCx, refCz);
-                            STRUCTURE_CHUNK_WHITELIST.add(refChunkLong);
+                            addToWhitelist(refChunkLong);
                             if (structureManager != null) {
                                 try {
                                     structureManager.addReferenceForStructure(net.minecraft.core.SectionPos.of(refCx, 0, refCz), structure, originChunkLong, chunk);
@@ -674,11 +677,7 @@ public class CustomBiomeStructureSpawner {
                     }
 
                     String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
-                    SPAWNED_NATIVE_STRUCTURES.add(spawnedKey);
-
-                    LOGGER.info("[PiratesWG Debug] Native Jigsaw structure {} ({}) successfully generated natively at {}, box: {}", cfg.name, structId, cPos, shiftedStart.getBoundingBox());
-                } else {
-                    LOGGER.warn("[PiratesWG Debug] Native Jigsaw structure {} ({}) returned invalid start at {}, will fall back to surface placement", cfg.name, structId, cPos);
+                    addSpawnedNative(spawnedKey);
                 }
 
             }
@@ -698,20 +697,6 @@ public class CustomBiomeStructureSpawner {
         public void postProcess(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.StructureManager structureManager, net.minecraft.world.level.chunk.ChunkGenerator chunkGenerator, net.minecraft.util.RandomSource random, net.minecraft.world.level.levelgen.structure.BoundingBox box, net.minecraft.world.level.ChunkPos chunkPos, net.minecraft.core.BlockPos pos) {}
     }
 
-    private static class CachedJigsawParams {
-        final net.minecraft.core.Holder<StructureTemplatePool> startPoolHolder;
-        final int maxDepth;
-        final int maxDistFromCenter;
-        final boolean useExpansionHack;
-
-        CachedJigsawParams(net.minecraft.core.Holder<StructureTemplatePool> startPoolHolder, int maxDepth, int maxDistFromCenter, boolean useExpansionHack) {
-            this.startPoolHolder = startPoolHolder;
-            this.maxDepth = maxDepth;
-            this.maxDistFromCenter = maxDistFromCenter;
-            this.useExpansionHack = useExpansionHack;
-        }
-    }
-
     public static void placeCustomStructures(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         if (!initialized) reloadStructures();
 
@@ -722,8 +707,9 @@ public class CustomBiomeStructureSpawner {
         int minZ = cPos.getMinBlockZ();
         int sampleX = minX + 8;
         int sampleZ = minZ + 8;
+        int seaLevel = level.getSeaLevel();
         int surfaceY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, 8, 8);
-        if (surfaceY < 191) return;
+        if (surfaceY < seaLevel - 1) return;
 
         ResourceLocation biomeId = level.getBiome(new BlockPos(sampleX, surfaceY, sampleZ))
                 .unwrapKey().map(k -> k.location()).orElse(null);
@@ -734,22 +720,11 @@ public class CustomBiomeStructureSpawner {
 
         // Create a thread-safe, chunk-deterministic random - NEVER use level.getRandom() on worldgen threads
         RandomSource random = RandomSource.create(cPos.toLong() * 0x9e3779b97f4a7c15L ^ level.getSeed());
-        IslandMath.IslandData island = null;
-        int cellX = Math.floorDiv(sampleX, IslandMath.CELL_SIZE);
-        int cellZ = Math.floorDiv(sampleZ, IslandMath.CELL_SIZE);
-        for (int cx = cellX - 2; cx <= cellX + 2; cx++) {
-            for (int cz = cellZ - 2; cz <= cellZ + 2; cz++) {
-                IslandMath.IslandData cand = new IslandMath.IslandData(cx, cz);
-                if (cand.isValid && Math.hypot(sampleX - cand.centerX, sampleZ - cand.centerZ) <= cand.islandRadius * 1.35) {
-                    island = cand; break;
-                }
-            }
-            if (island != null) break;
-        }
+        PlacementIsland island = placementIsland(level.getLevel().getChunkSource().getGenerator(), sampleX, sampleZ);
 
         for (BiomeStructureConfig cfg : list) {
             if (cfg.name == null || cfg.name.isBlank()) continue;
-            
+
             // Check if already placed natively on this island/chunk to avoid double-placement
             String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
             if (SPAWNED_NATIVE_STRUCTURES.contains(spawnedKey)) {
@@ -779,18 +754,11 @@ public class CustomBiomeStructureSpawner {
                         int localZ = targetWorldZ - minZ;
                         int groundY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, localX, localZ);
                         boolean isSurfacePlacement = !"underground".equalsIgnoreCase(cfg.placement);
-                        if (isSurfacePlacement && groundY <= 192) {
+                        if (isSurfacePlacement && groundY <= seaLevel) {
                             continue; // In the ocean/water (sea level is 192). Skip!
                         }
-                        int placeY = "underground".equalsIgnoreCase(cfg.placement) ? (140 + rand.nextInt(50)) : (groundY + 1);
-                        // Try Jigsaw surface assembly first (for multi-piece structures like gingerbread_town, donut_arch)
-                        boolean jigsawPlaced = false;
-                        if (ctx != null) {
-                            jigsawPlaced = tryJigsawAssemblyAtSurface(level, level.registryAccess(), ctx.structureState, ctx.templateManager, ctx.chunkGenerator, cfg, cPos, groundY, island, chunk);
-                        }
-                        if (!jigsawPlaced) {
-                            placeStructure(level, chunk, structureManager, cfg, new BlockPos(targetWorldX, placeY, targetWorldZ), random, minX, minZ);
-                        }
+                        int placeY = "underground".equalsIgnoreCase(cfg.placement) ? (seaLevel - 52 + rand.nextInt(50)) : (groundY + 1);
+                        placeStructure(level, chunk, structureManager, cfg, new BlockPos(targetWorldX, placeY, targetWorldZ), random, minX, minZ);
                     }
                 }
                 continue;
@@ -804,25 +772,196 @@ public class CustomBiomeStructureSpawner {
             int worldZ = minZ + localZ;
             int groundY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, localX, localZ);
             boolean isSurfacePlacement = !"underground".equalsIgnoreCase(cfg.placement);
-            if (isSurfacePlacement && groundY <= 192) {
+            if (isSurfacePlacement && groundY <= seaLevel) {
                 continue; // In the ocean/water (sea level is 192). Skip!
             }
-            int placeY = "underground".equalsIgnoreCase(cfg.placement) ? (140 + random.nextInt(Math.max(1, groundY - 160))) : (groundY + 1);
-            // Try Jigsaw surface assembly first (for multi-piece structures like gingerbread_town, donut_arch)
-            boolean jigsawPlaced = false;
-            if (ctx != null) {
-                jigsawPlaced = tryJigsawAssemblyAtSurface(level, level.registryAccess(), ctx.structureState, ctx.templateManager, ctx.chunkGenerator, cfg, cPos, groundY, island, chunk);
-            }
-            if (!jigsawPlaced) {
-                placeStructure(level, chunk, structureManager, cfg, new BlockPos(worldX, placeY, worldZ), random, minX, minZ);
+            int placeY = "underground".equalsIgnoreCase(cfg.placement) ? (seaLevel - 52 + random.nextInt(Math.max(1, groundY - seaLevel + 32))) : (groundY + 1);
+            placeStructure(level, chunk, structureManager, cfg, new BlockPos(worldX, placeY, worldZ), random, minX, minZ);
+        }
+        // =========================================================
+        // VILLAGE GENERATOR — placeVillage hook (TASK-27)
+        // Each chunk evaluates the same seeded plan and places only its own pieces.
+        // =========================================================
+        if (island != null) {
+            String biomePath = biomeId.getPath();
+            VillageConfig vc = VILLAGE_CONFIGS.get(biomePath);
+            if (vc == null) vc = VILLAGE_CONFIGS.get(biomeId.toString());
+            if (vc != null) {
+                double reach = Math.max(30.0, island.islandRadius * 0.45) + island.islandRadius * 0.10 + 16;
+                if (Math.abs(cPos.getMiddleBlockX() - island.centerX) <= reach
+                        && Math.abs(cPos.getMiddleBlockZ() - island.centerZ) <= reach) {
+                    placeVillage(level, chunk, structureManager, island, vc, random);
+                }
             }
         }
     }
 
     // ====================================================================
-    // ZONE POSITION CALCULATOR
+    // VILLAGE PLACEMENT ENGINE — TASK-26
+    // Procedurally generates a village on the island surface using seeded RNG.
+    // RULES: never call level.getRandom(), never call getChunk() on worldgen
+    //        threads, never call addFreshEntity() without server.execute().
     // ====================================================================
-    private static int[] computeZonePosition(IslandMath.IslandData island, BiomeStructureConfig cfg, Random rand) {
+    private static void placeVillage(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager,
+                                     PlacementIsland island, VillageConfig vc, RandomSource baseRandom) {
+        // --- Seeded RNG: mulberry32-equivalent using XoroshiroRandomSource ---
+        long villageSeed = (island.cx * 0x6C62272E07BB0142L) ^ (island.cz * 0x517CC1B727220A95L) ^ vc.seed;
+        RandomSource rng = new XoroshiroRandomSource(villageSeed, villageSeed ^ 0xdeadbeefcafeL);
+
+        // --- Spawn chance roll ---
+        int spawnRoll = (int)(Math.abs(rng.nextLong()) % 100);
+        if (spawnRoll >= vc.spawnChance) return;
+
+        // --- Village center position: near island center, on surface ---
+        int centerX = island.centerX + (int)((rng.nextFloat() - 0.5f) * island.islandRadius * 0.2);
+        int centerZ = island.centerZ + (int)((rng.nextFloat() - 0.5f) * island.islandRadius * 0.2);
+        int minX = chunk.getPos().getMinBlockX();
+        int minZ = chunk.getPos().getMinBlockZ();
+
+        // --- Place center structure ---
+        if (vc.centerPiece != null && !vc.centerPiece.isBlank()) {
+            BiomeStructureConfig centerCfg = new BiomeStructureConfig();
+            centerCfg.name = vc.centerPiece;
+            centerCfg.placement = "island_surface";
+            centerCfg.zone = "center";
+            centerCfg.weight = 100;
+            centerCfg.max_count = 1;
+            centerCfg.boss = "";
+            centerCfg.mobs = "";
+            centerCfg.villagePiece = true;
+            // Only place if center is within this chunk
+            if (centerX >= minX && centerX < minX + 16 && centerZ >= minZ && centerZ < minZ + 16) {
+                int localCx = centerX - minX;
+                int localCz = centerZ - minZ;
+                int groundY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, localCx, localCz);
+                if (groundY >= level.getSeaLevel() + 4) {
+                    placeStructure(level, chunk, structureManager, centerCfg,
+                            new BlockPos(centerX, groundY + 1, centerZ), baseRandom, minX, minZ);
+                    LOGGER.info("[PiratesWG] Village center '{}' placed at {},{},{}", vc.centerPiece, centerX, groundY + 1, centerZ);
+                }
+            }
+        }
+
+        // --- Determine building count for this island ---
+        if (vc.buildingIds == null || vc.buildingIds.isEmpty()) return;
+        int range = Math.max(1, vc.maxBuildings - vc.minBuildings);
+        int buildingCount = vc.minBuildings + (int)(Math.abs(rng.nextLong()) % range);
+
+        // --- Total weight for weighted random selection ---
+        int totalWeight = 0;
+        for (int w : vc.buildingWeights) totalWeight += w;
+        if (totalWeight <= 0) totalWeight = 1;
+
+        // --- Per-building per-island usage counts for maxCount ---
+        int[] usageCounts = new int[vc.buildingIds.size()];
+
+        // --- Radius for building scatter around the center ---
+        double villageRadius = Math.max(30.0, island.islandRadius * 0.45);
+
+        int placed = 0;
+        int attempts = 0;
+        int maxAttempts = buildingCount * 8;
+
+        while (placed < buildingCount && attempts < maxAttempts) {
+            attempts++;
+
+            // Weighted selection of a building type
+            int r = (int)(Math.abs(rng.nextLong()) % totalWeight);
+            int selIdx = 0;
+            for (int i = 0; i < vc.buildingWeights.length; i++) {
+                r -= vc.buildingWeights[i];
+                if (r <= 0) { selIdx = i; break; }
+            }
+            String buildingId = vc.buildingIds.get(selIdx);
+            int maxCount = vc.buildingMaxCounts[selIdx];
+            if (maxCount > 0 && usageCounts[selIdx] >= maxCount) continue;
+
+            // Place building radially around village center
+            double angle = (rng.nextFloat() * 2.0 * Math.PI);
+            double dist = villageRadius * (0.35 + rng.nextFloat() * 0.65);
+            int bx = centerX + (int)(Math.cos(angle) * dist);
+            int bz = centerZ + (int)(Math.sin(angle) * dist);
+
+            // Zone constraint
+            if (!"uniform".equalsIgnoreCase(vc.zone)) {
+                double distFromIslandCenter = Math.hypot(bx - island.centerX, bz - island.centerZ);
+                double ratio = distFromIslandCenter / island.islandRadius;
+                if ("center".equalsIgnoreCase(vc.zone) && ratio > 0.60) continue;
+                if ("borders".equalsIgnoreCase(vc.zone) && (ratio < 0.55 || ratio > 1.05)) continue;
+                if ("peaks".equalsIgnoreCase(vc.zone) && ratio > 0.25) continue;
+            }
+
+            // The same candidates and limits apply no matter which chunk is generated first.
+            usageCounts[selIdx]++;
+            placed++;
+            if (bx < minX || bx >= minX + 16 || bz < minZ || bz >= minZ + 16) continue;
+
+            int lx = bx - minX;
+            int lz = bz - minZ;
+            int groundY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, lx, lz);
+            if (groundY < level.getSeaLevel() + 4) continue;
+
+            BiomeStructureConfig buildingCfg = new BiomeStructureConfig();
+            buildingCfg.name = buildingId;
+            buildingCfg.placement = "island_surface";
+            buildingCfg.zone = vc.zone;
+            buildingCfg.weight = vc.buildingWeights[selIdx];
+            buildingCfg.max_count = maxCount;
+            buildingCfg.boss = "";
+            buildingCfg.mobs = "";
+            buildingCfg.villagePiece = true;
+
+            placeStructure(level, chunk, structureManager, buildingCfg,
+                    new BlockPos(bx, groundY + 1, bz), baseRandom, minX, minZ);
+
+            // --- Road from building toward village center (if pathBlock set) ---
+            if (vc.pathBlock != null && !vc.pathBlock.isBlank()) {
+                try {
+                    ResourceLocation pathRl = ResourceLocation.tryParse(vc.pathBlock);
+                    if (pathRl != null) {
+                        BlockState pathState = BuiltInRegistries.BLOCK.getOptional(pathRl)
+                                .map(net.minecraft.world.level.block.Block::defaultBlockState)
+                                .orElse(Blocks.DIRT_PATH.defaultBlockState());
+
+                        // Simple Bresenham line from building to center
+                        int dx = centerX - bx;
+                        int dz = centerZ - bz;
+                        int steps = Math.max(Math.abs(dx), Math.abs(dz));
+                        if (steps > 0) {
+                            for (int step = 0; step < steps; step++) {
+                                int rx = bx + (int)((dx * step) / (double)steps);
+                                int rz = bz + (int)((dz * step) / (double)steps);
+                                // Only place road blocks within this chunk
+                                if (rx < minX || rx >= minX + 16 || rz < minZ || rz >= minZ + 16) break;
+                                int rlx = rx - minX;
+                                int rlz = rz - minZ;
+                                int roadY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, rlx, rlz);
+                                if (roadY >= level.getSeaLevel() + 4 && safeVillageFootprint(level, chunk,
+                                        new net.minecraft.world.level.levelgen.structure.BoundingBox(rx, roadY, rz, rx, roadY, rz))) {
+                                    RandomSource roadRandom = RandomSource.create(villageSeed ^ BlockPos.asLong(rx, roadY, rz));
+                                    for (int pw = 0; pw < Math.max(1, vc.pathWidth); pw++) {
+                                        // Offset perpendicular to road direction for width
+                                        int px = rx + (int)((roadRandom.nextFloat() - 0.5f) * pw * 2);
+                                        int pz = rz + (int)((roadRandom.nextFloat() - 0.5f) * pw * 2);
+                                        if (px >= minX && px < minX + 16 && pz >= minZ && pz < minZ + 16) {
+                                            BlockPos roadPos = new BlockPos(px, roadY, pz);
+                                            level.setBlock(roadPos, pathState, Block.UPDATE_CLIENTS);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } catch (Throwable t) {
+                    LOGGER.warn("[PiratesWG] Village road placement failed: {}", t.getMessage());
+                }
+            }
+
+            LOGGER.debug("[PiratesWG] Village building '{}' placed at {},{},{}", buildingId, bx, groundY + 1, bz);
+        }
+    }
+
+    private static int[] computeZonePosition(PlacementIsland island, BiomeStructureConfig cfg, Random rand) {
         String zoneType = (cfg.zone != null && !cfg.zone.isBlank()) ? cfg.zone : cfg.placement;
         double angle = rand.nextDouble() * Math.PI * 2;
         double distFactor;
@@ -855,321 +994,6 @@ public class CustomBiomeStructureSpawner {
     }
 
     // ====================================================================
-    // JIGSAW SURFACE ASSEMBLY — Force-assemble multi-piece Jigsaw structures
-    // at island surface Y by bypassing the underground height provider.
-    // ====================================================================
-    private static boolean tryJigsawAssemblyAtSurface(
-            WorldGenLevel level,
-            net.minecraft.core.RegistryAccess registryAccess,
-            net.minecraft.world.level.chunk.ChunkGeneratorStructureState structureState,
-            net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templateManager,
-            ChunkGenerator chunkGenerator,
-            BiomeStructureConfig cfg,
-            ChunkPos cPos,
-            int groundY,
-            IslandMath.IslandData island,
-            ChunkAccess chunk) {
-
-        if (level.getServer() == null) return false;
-
-        try {
-            var structureReg = registryAccess.registry(Registries.STRUCTURE).orElse(null);
-            var poolReg = registryAccess.registry(Registries.TEMPLATE_POOL).orElse(null);
-            if (structureReg == null || poolReg == null) return false;
-
-            // Lookup structure by ResourceLocation from registry
-            net.minecraft.world.level.levelgen.structure.Structure structure = null;
-            {
-                ResourceLocation structRl = ResourceLocation.tryParse(cfg.name);
-                if (structRl != null) {
-                    var opt = structureReg.getOptional(structRl);
-                    if (opt.isPresent()) structure = opt.get();
-                }
-                if (structure == null) {
-                    // Fuzzy match: look for a structure whose path equals cfg.name (ignoring namespace)
-                    String namePath = cfg.name.contains(":") ? cfg.name.substring(cfg.name.indexOf(':') + 1) : cfg.name;
-                    for (var e : structureReg.entrySet()) {
-                        if (e.getKey().location().getPath().equals(namePath) ||
-                            e.getKey().location().toString().equals(cfg.name)) {
-                            structure = e.getValue();
-                            break;
-                        }
-                    }
-                }
-            }
-            if (structure == null) return false;
-
-
-            // Try cached reflection results to avoid re-inspecting JigsawStructure fields on every chunk.
-            CachedJigsawParams cachedParams = JIGSAW_PARAMS_CACHE.get(cfg.name);
-
-            net.minecraft.core.Holder<StructureTemplatePool> startPoolHolder;
-            int maxDepth;
-            int maxDistFromCenter;
-            boolean useExpansionHack;
-
-            if (cachedParams != null) {
-                startPoolHolder = cachedParams.startPoolHolder;
-                maxDepth = cachedParams.maxDepth;
-                maxDistFromCenter = cachedParams.maxDistFromCenter;
-                useExpansionHack = cachedParams.useExpansionHack;
-            } else {
-                // Extract start pool and parameters from the JigsawStructure via reflection
-                startPoolHolder = null;
-                maxDepth = 10;
-                maxDistFromCenter = 120;
-                useExpansionHack = true;
-
-                Class<?> curr = structure.getClass();
-                while (curr != null && curr != Object.class) {
-                    for (java.lang.reflect.Field f : curr.getDeclaredFields()) {
-                        try {
-                            f.setAccessible(true);
-                            Object val = f.get(structure);
-                            if (val instanceof net.minecraft.core.Holder<?> h && h.isBound() && h.value() instanceof StructureTemplatePool) {
-                                @SuppressWarnings("unchecked")
-                                net.minecraft.core.Holder<StructureTemplatePool> cast = (net.minecraft.core.Holder<StructureTemplatePool>) h;
-                                startPoolHolder = cast;
-                            } else if (val instanceof net.minecraft.core.Holder<?> h && h.unwrapKey().isPresent()) {
-                                var poolOpt = poolReg.getOptional(h.unwrapKey().get().location());
-                                if (poolOpt.isPresent()) {
-                                    // Wrap in a direct holder
-                                    startPoolHolder = net.minecraft.core.Holder.direct(poolOpt.get());
-                                }
-                            }
-                            // Try to get maxDepth / size
-                            if (f.getType() == int.class && f.getName().toLowerCase().contains("depth")) {
-                                int v = (int) val; if (v > 0 && v < 20) maxDepth = v;
-                            }
-                            if (f.getType() == int.class && (f.getName().toLowerCase().contains("dist") || f.getName().toLowerCase().contains("size") || f.getName().toLowerCase().contains("radius"))) {
-                                int v = (int) val; if (v > 0 && v < 500) maxDistFromCenter = v;
-                            }
-                            if (f.getType() == boolean.class && f.getName().toLowerCase().contains("expand")) {
-                                useExpansionHack = (boolean) val;
-                            }
-                        } catch (Throwable ignored) {}
-                    }
-                    curr = curr.getSuperclass();
-                }
-            }
-
-            if (startPoolHolder == null) {
-                var poolEntry = findTemplatePool(poolReg, cfg.name);
-                if (poolEntry != null) {
-                    startPoolHolder = net.minecraft.core.Holder.direct(poolEntry.getValue());
-                }
-            }
-
-            if (cachedParams == null && startPoolHolder != null) {
-                JIGSAW_PARAMS_CACHE.put(cfg.name, new CachedJigsawParams(startPoolHolder, maxDepth, maxDistFromCenter, useExpansionHack));
-            }
-
-            if (startPoolHolder == null) {
-                LOGGER.warn("[PiratesWG Jigsaw] Could not find start pool for '{}', cannot assemble", cfg.name);
-                return false;
-            }
-
-            // Determine a deterministic target position on the island surface
-            int targetX, targetZ;
-            if (island != null && cfg.max_count > 0) {
-                long seed = (((long) island.cx * 3128911L) ^ ((long) island.cz * 9871147L) ^ cfg.name.hashCode() ^ 7777777L) & 0xFFFFFFFFL;
-                Random rand = new Random(seed);
-                int[] pos = computeZonePosition(island, cfg, rand);
-                targetX = pos[0];
-                targetZ = pos[1];
-            } else {
-                targetX = cPos.getMiddleBlockX();
-                targetZ = cPos.getMiddleBlockZ();
-            }
-
-            // Only place in the current chunk
-            if (targetX < cPos.getMinBlockX() || targetX > cPos.getMaxBlockX() ||
-                targetZ < cPos.getMinBlockZ() || targetZ > cPos.getMaxBlockZ()) {
-                return false;
-            }
-
-            BlockPos startPos = new BlockPos(targetX, groundY + 1, targetZ);
-            LOGGER.info("[PiratesWG Jigsaw] Attempting surface Jigsaw assembly for '{}' at {}", cfg.name, startPos);
-
-            // Build a Structure.GenerationContext for JigsawPlacement.addPieces
-            WorldgenRandom assemblyRandom = new WorldgenRandom(new XoroshiroRandomSource(
-                    structureState.getLevelSeed() ^ (long) cfg.name.hashCode() ^ cPos.toLong()));
-            // Note: setDecoratorSeed does not exist in this version; XoroshiroRandomSource seed is sufficient
-
-            net.minecraft.world.level.levelgen.structure.Structure.GenerationContext genCtx =
-                    new net.minecraft.world.level.levelgen.structure.Structure.GenerationContext(
-                            registryAccess,
-                            chunkGenerator,
-                            chunkGenerator.getBiomeSource(),
-                            structureState.randomState(),
-                            templateManager,
-                            structureState.getLevelSeed(),
-                            cPos,
-                            level,
-                            holder -> true // all biomes allowed — forcing surface placement
-                    );
-
-            // Call JigsawPlacement.addPieces with the full 1.21.1 signature:
-            // (GenerationContext, Holder<Pool>, Optional<ResourceLocation>, int depth, BlockPos,
-            //  boolean keepJigsaws, Optional<Heightmap.Types>, int maxDist,
-            //  PoolAliasLookup, DimensionPadding, LiquidSettings)
-            var stubOpt = JigsawPlacement.addPieces(
-                    genCtx,
-                    startPoolHolder,
-                    java.util.Optional.empty(),           // no start jigsaw name override
-                    maxDepth,
-                    startPos,
-                    useExpansionHack,
-                    java.util.Optional.of(Heightmap.Types.WORLD_SURFACE_WG), // natural island surface heightmap
-                    maxDistFromCenter,
-                    net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup.EMPTY,
-                    net.minecraft.world.level.levelgen.structure.pools.DimensionPadding.ZERO,
-                    net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings.APPLY_WATERLOGGING
-            );
-
-            if (stubOpt.isEmpty()) {
-                LOGGER.warn("[PiratesWG Jigsaw] JigsawPlacement.addPieces returned empty for '{}' (pool: {})", cfg.name, startPoolHolder.value());
-                return false;
-            }
-
-            net.minecraft.world.level.levelgen.structure.Structure.GenerationStub stub = stubOpt.get();
-
-            // stub.generator() returns Either<Consumer<StructurePiecesBuilder>, StructurePiecesBuilder>
-            // Use var to avoid full generic type declaration
-            var either = stub.generator();
-            net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder piecesBuilder;
-            if (either.right().isPresent()) {
-                // Right side: the builder is already fully assembled
-                piecesBuilder = either.right().get();
-            } else {
-                // Left side: a consumer that populates a fresh builder
-                piecesBuilder = new net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder();
-                either.left().ifPresent(consumer -> consumer.accept(piecesBuilder));
-            }
-
-            net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer container = piecesBuilder.build();
-            java.util.List<net.minecraft.world.level.levelgen.structure.StructurePiece> pieces = container.pieces();
-
-            if (pieces.isEmpty()) {
-                LOGGER.warn("[PiratesWG Jigsaw] Built 0 pieces for '{}' (pool: {})", cfg.name, startPoolHolder.value());
-                return false;
-            }
-
-            LOGGER.info("[PiratesWG Jigsaw] Assembled {} pieces for '{}'", pieces.size(), cfg.name);
-
-            // Build the bounding box from all pieces
-            net.minecraft.world.level.levelgen.structure.BoundingBox totalBox = pieces.get(0).getBoundingBox();
-            for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : pieces) {
-                totalBox = net.minecraft.world.level.levelgen.structure.BoundingBox.encapsulatingBoxes(
-                        java.util.Arrays.asList(totalBox, piece.getBoundingBox())).orElse(totalBox);
-            }
-
-            // Create and register the StructureStart
-            net.minecraft.world.level.levelgen.structure.StructureStart start =
-                    new net.minecraft.world.level.levelgen.structure.StructureStart(structure, cPos, 0, container);
-
-            if (!start.isValid()) {
-                LOGGER.warn("[PiratesWG Jigsaw] StructureStart not valid for '{}'", cfg.name);
-                return false;
-            }
-
-            // Use non-blocking chunk access for registration to avoid deadlock
-            long startChunkPosLong = cPos.toLong();
-            net.minecraft.world.level.StructureManager sm = (level.getLevel() != null) ? level.getLevel().structureManager() : null;
-
-            // Origin chunk → use the current chunk that is being decorated (provided directly)
-            chunk.setStartForStructure(structure, start);
-            chunk.addReferenceForStructure(structure, startChunkPosLong);
-            if (sm != null) {
-                try {
-                    sm.setStartForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, start, chunk);
-                } catch (Throwable ignored) {}
-                try {
-                    sm.addReferenceForStructure(net.minecraft.core.SectionPos.bottomOf(chunk), structure, startChunkPosLong, chunk);
-                } catch (Throwable ignored) {}
-            }
-
-            // Iterate over every chunk the bounding box touches and register references
-            int boxMinCX = totalBox.minX() >> 4;
-            int boxMaxCX = totalBox.maxX() >> 4;
-            int boxMinCZ = totalBox.minZ() >> 4;
-            int boxMaxCZ = totalBox.maxZ() >> 4;
-            for (int cx = boxMinCX; cx <= boxMaxCX; cx++) {
-                for (int cz = boxMinCZ; cz <= boxMaxCZ; cz++) {
-                    long chunkId = ChunkPos.asLong(cx, cz);
-                    STRUCTURE_CHUNK_WHITELIST.add(chunkId);
-
-                    // Always register a reference for every chunk in the bounding box,
-                    // regardless of whether the neighbor chunk is loaded.
-                    if (sm != null) {
-                        try {
-                            sm.addReferenceForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, startChunkPosLong, chunk);
-                        } catch (Throwable ignored) {}
-                    }
-
-                    if (cx == cPos.x && cz == cPos.z) {
-                        continue; // origin chunk already handled
-                    }
-
-                    try {
-                        ChunkAccess neighbour = getChunkIfLoaded(level, cx, cz);
-                        if (neighbour != null) {
-                            neighbour.addReferenceForStructure(structure, startChunkPosLong);
-                            if (sm != null) {
-                                try {
-                                    sm.setStartForStructure(net.minecraft.core.SectionPos.of(cx, 0, cz), structure, start, neighbour);
-                                } catch (Throwable ignored) {}
-                            }
-                        }
-                    } catch (Throwable ignored) {}
-                }
-            }
-
-            STRUCTURE_CHUNK_WHITELIST.add(cPos.toLong());
-            String spawnedKey = (island != null ? (island.cx + "," + island.cz) : (cPos.x + "," + cPos.z)) + "#" + cfg.name;
-            SPAWNED_NATIVE_STRUCTURES.add(spawnedKey);
-
-            // Place all pieces into every chunk they overlap, using a proper chunk bounding box
-            // derived from the chunk coordinate rather than the piece's own bounding box.
-            for (int cx = boxMinCX; cx <= boxMaxCX; cx++) {
-                for (int cz = boxMinCZ; cz <= boxMaxCZ; cz++) {
-                    int chunkMinX = cx * 16;
-                    int chunkMinZ = cz * 16;
-                    int chunkMaxX = cx * 16 + 15;
-                    int chunkMaxZ = cz * 16 + 15;
-                    net.minecraft.world.level.levelgen.structure.BoundingBox chunkBox =
-                            new net.minecraft.world.level.levelgen.structure.BoundingBox(
-                                    chunkMinX, level.getMinBuildHeight(), chunkMinZ,
-                                    chunkMaxX, level.getMaxBuildHeight(), chunkMaxZ);
-
-                    ChunkPos chunkPos = new ChunkPos(cx, cz);
-                    for (net.minecraft.world.level.levelgen.structure.StructurePiece piece : pieces) {
-                        if (sm != null && piece.getBoundingBox().intersects(chunkBox)) {
-                            piece.postProcess(level, sm, chunkGenerator, assemblyRandom, chunkBox, chunkPos, startPos);
-                        }
-                    }
-                }
-            }
-
-            // Register with DungeonManager (deferred to server thread to avoid deadlock)
-            final net.minecraft.world.level.levelgen.structure.BoundingBox dungeonBox = totalBox;
-            final String structName = cfg.name;
-            final String bossId = cfg.boss;
-            final String mobId = cfg.mobs;
-            if (level.getServer() != null) {
-                level.getServer().execute(() -> DungeonManager.registerDungeon(level.getLevel(), structName, bossId, mobId, dungeonBox));
-            }
-
-            LOGGER.info("[PiratesWG Jigsaw] ✅ Surface Jigsaw assembly succeeded for '{}' at {}, bbox={}", cfg.name, startPos, totalBox);
-            return true;
-
-        } catch (Throwable e) {
-            LOGGER.error("[PiratesWG Jigsaw] Error during surface Jigsaw assembly for '{}': {}", cfg.name, e.getMessage(), e);
-            return false;
-        }
-    }
-
-    // ====================================================================
     // STRUCTURE PLACEMENT — with precise foundation fill and loot processing
     // ====================================================================
     private static void placeStructure(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager, BiomeStructureConfig cfg, BlockPos placePos, RandomSource random, int chunkMinX, int chunkMinZ) {
@@ -1186,6 +1010,8 @@ public class CustomBiomeStructureSpawner {
                 .setRotation(rot)
                 .setMirror(mirror)
                 .setIgnoreEntities(false);
+        var bb = template.getBoundingBox(settings, placePos);
+        if ((cfg.villagePiece || NaturalChunkGenerator.isVillage(name)) && !safeVillageFootprint(level, chunk, bb)) return;
 
         // Place structure in the world
         template.placeInWorld(level, placePos, placePos, settings, random, Block.UPDATE_CLIENTS);
@@ -1298,7 +1124,6 @@ public class CustomBiomeStructureSpawner {
         }
 
         // Get the structure's exact bounding box after rotation
-        net.minecraft.world.level.levelgen.structure.BoundingBox bb = template.getBoundingBox(settings, placePos);
         int bbMinX = bb.minX();
         int bbMinY = bb.minY();
         int bbMinZ = bb.minZ();
@@ -1366,7 +1191,7 @@ public class CustomBiomeStructureSpawner {
                 for (int cx = minChunkX; cx <= maxChunkX; cx++) {
                     for (int cz = minChunkZ; cz <= maxChunkZ; cz++) {
                         long chunkId = ChunkPos.asLong(cx, cz);
-                        STRUCTURE_CHUNK_WHITELIST.add(chunkId);
+                        addToWhitelist(chunkId);
 
                         // Ensure a reference exists in the structure manager for every chunk the structure touches.
                         if (structureManager != null) {
@@ -1406,11 +1231,11 @@ public class CustomBiomeStructureSpawner {
                 }
             }
         } catch (Exception e) {
-            LOGGER.error("[PiratesWG Debug] Failed to inject Dummy StructureStart for {}", name, e);
+            LOGGER.error("[PiratesWG] Failed to inject StructureStart for {}", name, e);
         }
 
         // Also ensure origin chunk is in whitelist
-        STRUCTURE_CHUNK_WHITELIST.add(ChunkPos.asLong(chunkMinX >> 4, chunkMinZ >> 4));
+        addToWhitelist(ChunkPos.asLong(chunkMinX >> 4, chunkMinZ >> 4));
 
         // Guaranteed Boss & Mob Spawning for Licowitch Tower
         if (name.contains("licowitch_tower")) {
@@ -1522,6 +1347,20 @@ public class CustomBiomeStructureSpawner {
         }
     }
 
+    private static boolean safeVillageFootprint(WorldGenLevel level, ChunkAccess chunk,
+                                                net.minecraft.world.level.levelgen.structure.BoundingBox footprint) {
+        var chunks = level.getLevel().getChunkSource();
+        if (chunks.getGenerator() instanceof NaturalChunkGenerator natural) {
+            return natural.safeVillageFootprint(chunk, chunks.randomState(), footprint);
+        }
+        int x = footprint.getCenter().getX();
+        int z = footprint.getCenter().getZ();
+        var island = IslandMath.getCachedIslandData(Math.floorDiv(x, IslandMath.CELL_SIZE), Math.floorDiv(z, IslandMath.CELL_SIZE));
+        return island.isValid && Math.hypot(x - island.centerX, z - island.centerZ) < island.islandDiameter / 2.0 - 32
+                && chunks.getGenerator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, chunk, chunks.randomState())
+                        >= level.getSeaLevel() + 4;
+    }
+
     private static String getLootTableFromMetadata(String metadata, BiomeStructureConfig cfg) {
         String m = metadata != null ? metadata.toLowerCase().trim() : "";
         String structName = (cfg != null && cfg.name != null) ? cfg.name.toLowerCase() : "";
@@ -1568,10 +1407,25 @@ public class CustomBiomeStructureSpawner {
                     CompoundTag tag = NbtIo.readCompressed(f.toPath(), NbtAccounter.unlimitedHeap());
                     StructureTemplate template = new StructureTemplate();
                     template.load(BuiltInRegistries.BLOCK.asLookup(), tag);
-                    LOGGER.info("[PiratesWG] Loaded custom structure template from file: {}", f.getName());
                     return template;
                 } catch (Exception e) {
                     LOGGER.error("[PiratesWG] Failed to load StructureTemplate from file {}", n, e);
+                }
+            }
+
+            String bundledName = n.endsWith(".nbt") ? n : n + ".nbt";
+            ResourceLocation bundledId = ResourceLocation.tryParse(n.contains(":") ? bundledName : tpirateswg.MODID + ":" + bundledName);
+            if (bundledId != null) {
+                for (String folder : List.of("structures/", "structures/trees/")) {
+                    String asset = "/data/" + bundledId.getNamespace() + "/" + folder + bundledId.getPath();
+                    try (var in = CustomBiomeStructureSpawner.class.getResourceAsStream(asset)) {
+                        if (in == null) continue;
+                        StructureTemplate template = new StructureTemplate();
+                        template.load(BuiltInRegistries.BLOCK.asLookup(), NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()));
+                        return template;
+                    } catch (IOException e) {
+                        LOGGER.warn("[PiratesWG] Could not read bundled structure {}", bundledId, e);
+                    }
                 }
             }
 
@@ -1582,19 +1436,13 @@ public class CustomBiomeStructureSpawner {
                     ResourceLocation rl = ResourceLocation.tryParse(clean);
                     if (rl != null) {
                         var opt = level.getServer().getStructureManager().get(rl);
-                        if (opt.isPresent()) {
-                            LOGGER.info("[PiratesWG] Loaded modded structure template via StructureManager: {}", rl);
-                            return opt.get();
-                        }
+                        if (opt.isPresent()) return opt.get();
                     }
                     // Try with original string if different
                     ResourceLocation origRl = ResourceLocation.tryParse(n);
                     if (origRl != null && !origRl.equals(rl)) {
                         var opt2 = level.getServer().getStructureManager().get(origRl);
-                        if (opt2.isPresent()) {
-                            LOGGER.info("[PiratesWG] Loaded modded structure template via StructureManager: {}", origRl);
-                            return opt2.get();
-                        }
+                        if (opt2.isPresent()) return opt2.get();
                     }
                     
                     // Known exact Alex's Caves template resource paths (these are how their templates are registered)
@@ -1622,10 +1470,30 @@ public class CustomBiomeStructureSpawner {
                                     ResourceLocation candRl = ResourceLocation.tryParse(candidatePath);
                                     if (candRl != null) {
                                         var optKnown = level.getServer().getStructureManager().get(candRl);
-                                        if (optKnown.isPresent()) {
-                                            LOGGER.info("[PiratesWG] Loaded Alex's Caves template via known path '{}' for '{}'", candRl, n);
-                                            return optKnown.get();
-                                        }
+                                        if (optKnown.isPresent()) return optKnown.get();
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Known tpirateswg structure paths — map structure IDs to their actual NBT resource locations.
+                    // Required because the structure ID (e.g. tpirateswg:gingerbread_town) differs from the
+                    // NBT path (tpirateswg:gingerbread_town/gingerbread_town_center).
+                    if (rl != null && rl.getNamespace().equals("tpirateswg")) {
+                        Map<String, List<String>> tpKnownPaths = new java.util.LinkedHashMap<>();
+                        tpKnownPaths.put("gingerbread_town", List.of(
+                            "tpirateswg:gingerbread_town/gingerbread_town_center",
+                            "tpirateswg:gingerbread_town/town_center"
+                        ));
+                        String path = rl.getPath();
+                        for (var kv : tpKnownPaths.entrySet()) {
+                            if (path.equals(kv.getKey()) || path.endsWith("/" + kv.getKey())) {
+                                for (String candidatePath : kv.getValue()) {
+                                    ResourceLocation candRl = ResourceLocation.tryParse(candidatePath);
+                                    if (candRl != null) {
+                                        var optKnown = level.getServer().getStructureManager().get(candRl);
+                                        if (optKnown.isPresent()) return optKnown.get();
                                     }
                                 }
                             }
@@ -1639,19 +1507,13 @@ public class CustomBiomeStructureSpawner {
                             ResourceLocation subRl = ResourceLocation.tryParse(rl.getNamespace() + ":" + sub + rl.getPath());
                             if (subRl != null) {
                                 var optSub = level.getServer().getStructureManager().get(subRl);
-                                if (optSub.isPresent()) {
-                                    LOGGER.info("[PiratesWG Debug] Found structure in subfolder fallback: {}", subRl);
-                                    return optSub.get();
-                                }
+                                if (optSub.isPresent()) return optSub.get();
                             }
                             for (String variant : List.of("_1", "_2", "_3", "/start", "/start_pool", "/root", "/center", "/town_center", "/donut_arch_1", "/donut_arch_2", "/donut_arch_3")) {
                                 ResourceLocation varRl = ResourceLocation.tryParse(rl.getNamespace() + ":" + sub + rl.getPath() + variant);
                                 if (varRl != null) {
                                     var optVar = level.getServer().getStructureManager().get(varRl);
-                                    if (optVar.isPresent()) {
-                                        LOGGER.info("[PiratesWG Debug] Found structure variant in subfolder: {}", varRl);
-                                        return optVar.get();
-                                    }
+                                    if (optVar.isPresent()) return optVar.get();
                                 }
                             }
                         }
@@ -1661,79 +1523,16 @@ public class CustomBiomeStructureSpawner {
                             ResourceLocation directVarRl = ResourceLocation.tryParse(rl.getNamespace() + ":" + rl.getPath() + variant);
                             if (directVarRl != null) {
                                 var optDirect = level.getServer().getStructureManager().get(directVarRl);
-                                if (optDirect.isPresent()) {
-                                    LOGGER.info("[PiratesWG Debug] Found structure variant directly: {}", directVarRl);
-                                    return optDirect.get();
-                                }
-                            }
-                        }
-                    }
-
-                    LOGGER.warn("[PiratesWG Debug] StructureManager failed to find structure: '{}' (parsed as {})", n, rl);
-                }
-            } catch (Exception e) {
-                LOGGER.warn("[PiratesWG Debug] Exception while loading structure {} via StructureManager: {}", n, e.getMessage());
-            }
-
-            // 3. Try getting Start Template Pool directly from registered Structure
-            try {
-                if (level != null) {
-                    var structReg = level.registryAccess().registry(Registries.STRUCTURE).orElse(null);
-                    var poolReg = level.registryAccess().registry(Registries.TEMPLATE_POOL).orElse(null);
-                    if (structReg != null) {
-                        var structureEntry = findRegisteredStructure(structReg, n);
-                        if (structureEntry != null) {
-                            StructureTemplatePool pool = getStartPoolFromStructure(structureEntry.getValue(), poolReg);
-                            if (pool != null) {
-                                LOGGER.info("[PiratesWG Debug] Found start pool directly from registered structure {}: {}", structureEntry.getKey(), pool);
-                                StructureTemplate poolTemplate = extractTemplateFromPool(level, pool);
-                                if (poolTemplate != null) {
-                                    LOGGER.info("[PiratesWG] Successfully extracted StructureTemplate from structure's start pool for {}", n);
-                                    return poolTemplate;
-                                }
+                                if (optDirect.isPresent()) return optDirect.get();
                             }
                         }
                     }
                 }
             } catch (Exception e) {
-                LOGGER.warn("[PiratesWG Debug] Exception while checking registered structure start pool for {}: {}", n, e.getMessage());
+                LOGGER.error("[PiratesWG] Exception loading structure {} via StructureManager: {}", n, e.getMessage());
             }
 
-            // 4. Try Minecraft Template Pool Registry (Jigsaw structures like gingerbread_town, donut_arch)
-            try {
-                if (level != null) {
-                    var poolReg = level.registryAccess().registry(Registries.TEMPLATE_POOL).orElse(null);
-                    if (poolReg != null) {
-                        var poolEntry = findTemplatePool(poolReg, n);
-                        if (poolEntry != null) {
-                            StructureTemplate poolTemplate = extractTemplateFromPool(level, poolEntry.getValue());
-                            if (poolTemplate != null) {
-                                LOGGER.info("[PiratesWG] Loaded structure template from TemplatePool {}: {}", poolEntry.getKey(), n);
-                                return poolTemplate;
-                            }
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                LOGGER.warn("[PiratesWG Debug] Exception while checking TemplatePool for {}: {}", n, e.getMessage());
-            }
-
-            // 5. Diagnostic Dump if structure cannot be loaded
-            try {
-                if (level != null) {
-                    var poolReg = level.registryAccess().registry(Registries.TEMPLATE_POOL).orElse(null);
-                    if (poolReg != null) {
-                        LOGGER.warn("[PiratesWG Diagnostic] Failed to load '{}'. Available alexscaves/candy/donut/ginger pools in registry:", n);
-                        for (var k : poolReg.keySet()) {
-                            if (k.getNamespace().equals("alexscaves") || k.getPath().contains("candy") || k.getPath().contains("donut") || k.getPath().contains("ginger") || k.getPath().contains("cake")) {
-                                LOGGER.warn("   -> Pool: {}", k);
-                            }
-                        }
-                    }
-                }
-            } catch (Throwable ignored) {}
-
-            LOGGER.warn("[PiratesWG Debug] FATAL: Structure '{}' could not be loaded at all!", n);
+            LOGGER.warn("[PiratesWG] Structure '{}' could not be loaded.", n);
             return null;
         });
     }
@@ -1783,55 +1582,109 @@ public class CustomBiomeStructureSpawner {
 
     public static synchronized void reloadStructures() {
         STRUCTURES_PER_BIOME.clear();
+        VILLAGE_CONFIGS.clear();
         TEMPLATE_CACHE.clear();
-        JIGSAW_PARAMS_CACHE.clear();
+        STRUCTURE_REGISTRY_CACHE.clear();
         STRUCTURE_CHUNK_WHITELIST.clear();
-        File biomeDir = resolveBiomeDir();
-        if (biomeDir != null && biomeDir.exists()) {
-            File[] files = biomeDir.listFiles((d, name) -> name.endsWith(".json"));
-            if (files != null) {
-                for (File f : files) {
-                    try {
-                        String id = f.getName().replace(".json", "");
-                        String content = Files.readString(f.toPath(), StandardCharsets.UTF_8);
-                        JsonObject obj = JsonParser.parseString(content).getAsJsonObject();
+        BiomeConfigDocuments.read(resolveBiomeDir()).forEach((biome, obj) -> {
+            try {
+                String id = biome.getPath();
 
-                        if (obj.has("structures") && obj.get("structures").isJsonArray()) {
-                            JsonArray arr = obj.getAsJsonArray("structures");
-                            List<BiomeStructureConfig> list = new ArrayList<>();
-                            for (JsonElement el : arr) {
-                                if (el.isJsonObject()) {
-                                    JsonObject sObj = el.getAsJsonObject();
-                                    BiomeStructureConfig cfg = new BiomeStructureConfig();
-                                    cfg.name = sObj.has("name") ? sObj.get("name").getAsString() : "";
-                                    cfg.placement = sObj.has("placement") ? sObj.get("placement").getAsString() : "surface";
-                                    cfg.zone = sObj.has("zone") ? sObj.get("zone").getAsString() : "uniform";
-                                    cfg.weight = sObj.has("weight") ? sObj.get("weight").getAsInt() : 50;
-                                    cfg.max_count = sObj.has("max_count") ? sObj.get("max_count").getAsInt() : (sObj.has("max") ? sObj.get("max").getAsInt() : 0);
-                                    cfg.boss = sObj.has("boss") ? sObj.get("boss").getAsString() : "";
-                                    cfg.mobs = sObj.has("mobs") ? sObj.get("mobs").getAsString() : "";
-                                    list.add(cfg);
-                                } else if (el.isJsonPrimitive()) {
-                                    BiomeStructureConfig cfg = new BiomeStructureConfig();
-                                    cfg.name = el.getAsString();
-                                    cfg.placement = "surface";
-                                    cfg.zone = "uniform";
-                                    cfg.weight = 50;
-                                    cfg.max_count = 0;
-                                    cfg.boss = "";
-                                    cfg.mobs = "";
-                                    list.add(cfg);
+                if (obj.has("structures") && obj.get("structures").isJsonArray()) {
+                    JsonArray arr = obj.getAsJsonArray("structures");
+                    List<BiomeStructureConfig> list = new ArrayList<>();
+                    for (JsonElement el : arr) {
+                        if (el.isJsonObject()) {
+                            JsonObject sObj = el.getAsJsonObject();
+
+                            // ---- village_config special entry (TASK-25) ----
+                            if (sObj.has("_type") && "village_config".equals(sObj.get("_type").getAsString())) {
+                                try {
+                                    VillageConfig vc = new VillageConfig();
+                                    vc.centerPiece = sObj.has("centerPiece") ? sObj.get("centerPiece").getAsString() : "";
+                                    vc.pathBlock = sObj.has("pathBlock") ? sObj.get("pathBlock").getAsString() : "";
+                                    vc.pathWidth = sObj.has("pathWidth") ? sObj.get("pathWidth").getAsInt() : 2;
+                                    vc.spawnChance = sObj.has("spawnChance") ? sObj.get("spawnChance").getAsInt() : 60;
+                                    vc.minBuildings = sObj.has("minBuildings") ? sObj.get("minBuildings").getAsInt() : 3;
+                                    vc.maxBuildings = sObj.has("maxBuildings") ? sObj.get("maxBuildings").getAsInt() : 8;
+                                    vc.zone = sObj.has("zone") ? sObj.get("zone").getAsString() : "center";
+                                    vc.seed = sObj.has("seed") ? sObj.get("seed").getAsLong() : 42L;
+
+                                    // Parse buildings array
+                                    if (sObj.has("buildings") && sObj.get("buildings").isJsonArray()) {
+                                        JsonArray buildings = sObj.getAsJsonArray("buildings");
+                                        List<String> ids = new ArrayList<>();
+                                        int[] weights = new int[buildings.size()];
+                                        int[] maxCounts = new int[buildings.size()];
+                                        for (int bi = 0; bi < buildings.size(); bi++) {
+                                            JsonObject b = buildings.get(bi).getAsJsonObject();
+                                            ids.add(b.has("id") ? b.get("id").getAsString() : "");
+                                            weights[bi] = b.has("weight") ? b.get("weight").getAsInt() : 1;
+                                            maxCounts[bi] = b.has("maxCount") ? b.get("maxCount").getAsInt() : 0;
+                                        }
+                                        vc.buildingIds = ids;
+                                        vc.buildingWeights = weights;
+                                        vc.buildingMaxCounts = maxCounts;
+                                    } else {
+                                        vc.buildingIds = new ArrayList<>();
+                                        vc.buildingWeights = new int[0];
+                                        vc.buildingMaxCounts = new int[0];
+                                    }
+
+                                    VILLAGE_CONFIGS.put(id, vc);
+                                    VILLAGE_CONFIGS.put(biome.toString(), vc);
+                                    LOGGER.info("[PiratesWG] Loaded village_config for biome '{}': {} buildings, {}% spawn chance",
+                                            id, vc.buildingIds.size(), vc.spawnChance);
+                                } catch (Exception vcEx) {
+                                    LOGGER.error("[PiratesWG] Failed to parse village_config in biome {}: {}", id, vcEx.getMessage());
                                 }
+                                continue; // Do NOT add to STRUCTURES_PER_BIOME
                             }
-                            STRUCTURES_PER_BIOME.put(id, list);
-                            STRUCTURES_PER_BIOME.put("tpirateswg:" + id, list);
+
+                            // ---- Normal structure config ----
+                            BiomeStructureConfig cfg = new BiomeStructureConfig();
+                            cfg.name = sObj.has("name") ? sObj.get("name").getAsString() : "";
+                            cfg.placement = sObj.has("placement") ? sObj.get("placement").getAsString() : "surface";
+                            cfg.zone = sObj.has("zone") ? sObj.get("zone").getAsString() : "uniform";
+                            cfg.weight = sObj.has("weight") ? sObj.get("weight").getAsInt() : 50;
+                            cfg.max_count = sObj.has("max_count") ? sObj.get("max_count").getAsInt() : (sObj.has("max") ? sObj.get("max").getAsInt() : 0);
+                            cfg.boss = sObj.has("boss") ? sObj.get("boss").getAsString() : "";
+                            cfg.mobs = sObj.has("mobs") ? sObj.get("mobs").getAsString() : "";
+                            list.add(cfg);
+                        } else if (el.isJsonPrimitive()) {
+                            BiomeStructureConfig cfg = new BiomeStructureConfig();
+                            cfg.name = el.getAsString();
+                            cfg.placement = "surface";
+                            cfg.zone = "uniform";
+                            cfg.weight = 50;
+                            cfg.max_count = 0;
+                            cfg.boss = "";
+                            cfg.mobs = "";
+                            list.add(cfg);
                         }
-                    } catch (Exception e) {
-                        LOGGER.error("[PiratesWG] Error reading structures in biome {}", f.getName(), e);
                     }
+                    STRUCTURES_PER_BIOME.put(id, list);
+                    STRUCTURES_PER_BIOME.put(biome.toString(), list);
+                }
+            } catch (Exception e) {
+                LOGGER.error("[PiratesWG] Error reading structures in biome {}", biome, e);
+            }
+        });
+        // Rebuild the pre-computed custom jigsaw ID set for O(1) isCustomJigsawStructure() lookup.
+        CUSTOM_JIGSAW_IDS.clear();
+        for (List<BiomeStructureConfig> list : STRUCTURES_PER_BIOME.values()) {
+            for (BiomeStructureConfig cfg : list) {
+                if (cfg.name == null || cfg.name.isBlank()) continue;
+                String clean = cfg.name.endsWith(".nbt") ? cfg.name.substring(0, cfg.name.length() - 4) : cfg.name;
+                CUSTOM_JIGSAW_IDS.add(clean);
+                ResourceLocation cfgRl = ResourceLocation.tryParse(clean);
+                if (cfgRl != null) {
+                    CUSTOM_JIGSAW_IDS.add(cfgRl.getPath()); // also index by path alone
                 }
             }
         }
+        // Invalidate the pre-built jigsaw entry list in PiratesChunkGenerator so it rebuilds.
+        PiratesChunkGenerator.invalidateCustomJigsawCache();
         initialized = true;
     }
 

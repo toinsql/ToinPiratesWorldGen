@@ -1,0 +1,550 @@
+package com.com.toin.tpirateswg.tpirateswg;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import static net.minecraft.world.level.block.Blocks.*;
+import static com.com.toin.tpirateswg.tpirateswg.SmpTerrain.*;
+import static com.com.toin.tpirateswg.tpirateswg.SmpTerrain.BAMBOO;
+
+/** Salmoura's coastal settlements and food islands. All offsets are local to the site. */
+final class SmpSalmoura {
+    private record Lot(String model,int x,int z,int turns,int depth) {}
+    // Rows face a winding high street. The entrance is at local -Z on beach models,
+    // +Z on plains houses. Each lane ends at the last occupied lot.
+    private static final Lot[] BEACH_HOUSES={
+            new Lot("beach_center",0,29,0,0),new Lot("sea_loft",-42,24,2,0),new Lot("sea_books",-24,18,2,1),
+            new Lot("villa",-12,17,2,0),new Lot("sea_pair",12,18,2,0),
+            new Lot("sea_orchard",25,19,2,1),new Lot("sea_hut",37,15,2,0),
+            new Lot("fishing",-38,41,0,0),new Lot("sea_hut",-23,38,0,0),
+            new Lot("sea_inn",-10,42,0,0),new Lot("sea_loft",12,43,0,0),
+            new Lot("villa",25,39,0,0),new Lot("sea_pair",38,34,0,0)};
+    private static final Lot[] SQUARE={
+            new Lot("plains_center",0,0,0,0),new Lot("hut",-42,-9,0,0),new Lot("books",-28,-15,0,0),
+            new Lot("loft",-13,-14,0,0),new Lot("bandstand",0,-18,0,0),
+            new Lot("duplex",15,-11,0,0),new Lot("cottage",30,-9,0,0),
+            new Lot("hut",42,-14,0,0),new Lot("maps",-41,11,2,0),
+            new Lot("cottage",-26,8,2,0),new Lot("hut",-14,9,2,0),
+            new Lot("alehouse",16,15,0,0),new Lot("loft",31,13,2,0),
+            new Lot("cottage",43,9,2,0)};
+    private static final Lot[] BOWYERS={
+            new Lot("plains_center",0,0,0,0),new Lot("archery",0,-16,2,0),
+            new Lot("cottage",-14,-11,0,0),new Lot("hut",-26,-10,0,0),
+            new Lot("books",-39,-14,0,0),new Lot("loft",14,-12,0,0),
+            new Lot("cottage",27,-8,0,0),new Lot("hut",39,-12,0,0),
+            new Lot("duplex",-29,12,2,0),new Lot("hut",-15,11,2,0),
+            new Lot("maps",19,12,2,0),new Lot("cottage",35,10,2,0)};
+    private static final Lot[] WORKSHOP={new Lot("bard",0,-39,0,0)};
+    private static final Lot[] GROVE={new Lot("orchard",0,-18,0,0)};
+    private static final Lot[] HILLS={new Lot("lodge",0,-16,2,0)};
+    private static final Lot[] EMPTY={};
+    private static final Lot[] HARBOR={
+            new Lot("beach_center",0,0,0,0), new Lot("sea_pair",-39,-14,2,0),
+            new Lot("sea_books",-23,-12,2,1),new Lot("villa",-10,-11,2,0),
+            new Lot("kitchen",12,-13,2,0),new Lot("sea_orchard",26,-10,2,1),
+            new Lot("sea_hut",40,-12,2,0),new Lot("saw",-38,12,0,0),
+            new Lot("sea_hut",-24,9,0,0),new Lot("sea_loft",-10,12,0,0),
+            new Lot("sea_inn",13,12,0,0),new Lot("villa",29,10,0,0),
+            new Lot("fishing",41,14,0,0)};
+    private static final Lot[] BLOSSOM={
+            new Lot("plains_center",0,0,0,0),new Lot("sakura",-40,-12,2,0),
+            new Lot("sakura",-25,-13,2,0),new Lot("books",-12,-12,0,0),
+            new Lot("sakura",14,-10,2,0),new Lot("sakura",30,-14,2,0),
+            new Lot("sakura",42,-9,2,0),new Lot("maps",-39,12,2,0),
+            new Lot("sakura",-26,10,0,0),new Lot("loft",-13,12,2,0),
+            new Lot("cottage",13,11,2,0),new Lot("sakura",27,11,0,0),
+            new Lot("sakura",41,9,0,0)};
+    private static Lot[] lots(int kind) {
+        var region=SmpPorts.get(kind);
+        if(region!=null) {
+            if(region.port())return HARBOR;
+            if(region.theme().equals("sakura") || region.theme().equals("dojo"))return BLOSSOM;
+            return region.town() && region.quarter()==null?SQUARE:EMPTY;
+        }
+        return switch(kind) {
+            case RESORT -> BEACH_HOUSES;
+            case BIRDS -> GROVE;
+            case MAPLES -> HILLS;
+            case GUITAR -> WORKSHOP;
+            case ARCHERY -> BOWYERS;
+            case MUSIC -> SQUARE;
+            default -> EMPTY;
+        };
+    }
+
+    // Signed distance from the area occupied by the actual imported models.
+    // Keep natural hills, carvers and biome features outside the landing.
+    static int margin(int kind,int x,int z) {
+        var region=SmpPorts.get(kind);
+        if(region!=null)return region.margin(x,z);
+        return switch(kind) {
+            case ARCHERY -> Math.min(Math.max(Math.abs(x)-46,Math.abs(z+2)-22),
+                    Math.max(Math.abs(x)-9,Math.abs(z-30)-21));
+            case GUITAR -> Math.min(Math.max(Math.abs(x)-8,Math.abs(z+32)-6),
+                    Math.max(Math.abs(x)-4,Math.abs(z+39)-4));
+            case FIELDS -> Math.max(Math.abs(x)-52,Math.abs(z-11)-50);
+            case RESORT -> Math.max(Math.abs(x)-48,Math.abs(z-29)-20);
+            case MUSIC -> Math.max(Math.abs(x)-49,Math.abs(z)-24);
+            case MAPLES -> Math.max(Math.abs(x)-8,Math.abs(z+16)-9);
+            case BIRDS -> Math.max(Math.abs(x)-11,Math.abs(z+18)-10);
+            default -> Integer.MAX_VALUE;
+        };
+    }
+
+    static int floor(int kind,int x,int z) {
+        var region=SmpPorts.get(kind);
+        if(region!=null)return region.floor();
+        return switch(kind) {
+            case FIELDS -> SmpFields.floor(x,z);
+            case RESORT -> 80;
+            case MAPLES -> 91;
+            default -> 81;
+        };
+    }
+
+    static boolean natural(int kind) {
+        return SmpPorts.get(kind)!=null || kind==EGG || kind==BAMBOO || kind==ROSES || kind==MEADOW || kind==GUITAR || margin(kind,0,0)!=Integer.MAX_VALUE;
+    }
+
+    static int chunkReach(NaturalIslands.Island island) {
+        // A chunk corner is sqrt(8²+8²) from its sampled center. The elliptical
+        // distance is 1-Lipschitz because its minor axis is the unit scale.
+        var district=SmpPorts.get(island.biomeIndex());
+        // A surface lake originating just outside a protected chunk can carve
+        // through the mason's house. Keep one more chunk of low meadow around the lots.
+        if(district!=null && district.quarter()!=null) return 24;
+        return district!=null && district.amphitheatre()?12:8;
+    }
+
+    static int margin(NaturalIslands.Island i,int wx,int wz) {
+        var region=SmpPorts.get(i.biomeIndex());
+        if(region!=null) return region.margin(wx-region.centerX(i),wz-region.centerZ(i));
+        return margin(i.biomeIndex(),wx-i.x(),wz-i.z());
+    }
+
+    static double foundation(NaturalIslands.Island i,int wx,int y,int wz,double density,boolean preliminary,boolean expanded) {
+        int distance=margin(i,wx,wz);
+        if(distance>=(expanded?92:36) || y<50) return density;
+        var district=SmpPorts.get(i.biomeIndex());
+        double h=district==null?floor(i.biomeIndex(),wx-i.x(),wz-i.z()):district.bed(wx-i.x(),wz-i.z());
+        if(district!=null && district.theme().equals("mangrove")) {
+            // Keep the piles on the mudflat. The creek widens towards the sea.
+            int dx=wx-district.centerX(i), dz=wz-district.centerZ(i);
+            double bank=Math.abs(dx)-10.-Math.max(0,dz)*.14
+                    +3*NaturalIslands.noise(i.salt(),wx/17.,wz/19.);
+            double edge=Math.max(bank,Math.max(-dz-10,dz-district.coastSetback()-26));
+            double channel=(h+.5-y-Mth.clamp((dz-9.)/7.,0.,6.))/8.+(preliminary?.4:0);
+            double fade=NaturalIslands.fade(Mth.clamp(edge/28.,0.,1.));
+            double outer=NaturalIslands.fade(Mth.clamp((distance-4.)/56.,0.,1.));
+            double rise=Math.min(22.,Math.max(0,edge)*.41);
+            double hill=(h+.5+rise-y)/8.+(preliminary?.4:0);
+            return Mth.lerp(fade,channel,Mth.lerp(outer,hill,density));
+        }
+        if(district!=null && district.amphitheatre()) {
+            // Keep the original floor at the arches. A narrow seeded strand then drops
+            // below sea level and blends into the submerged shelf.
+            double beach=4+2*NaturalIslands.noise(i.salt(),wx/16.,wz/16.);
+            double drop=Math.max(0,distance-beach);
+            double shore=(h+.5-y-Math.min(32,drop*.78))/8+(preliminary?.4:0);
+            if(distance<=32)return shore;
+            return Mth.lerp(NaturalIslands.fade(Math.min(1,(distance-32)/32.)),shore,density);
+        }
+        if(district!=null && district.halfLength()>0) {
+            var map=SmpModels.coastal(district.landmark(),0);
+            if(map!=null && map.terrain()!=null) {
+                int dx=wx-district.centerX(i),dz=wz-district.centerZ(i);
+                h=district.floor()-district.depth();
+                if(distance<=0) h+=map.heightAt(dx,dz);
+                else h+=map.edgeHeight(dx,dz,distance)
+                        +Math.min(3.,distance*.24)*NaturalIslands.noise(i.salt(),wx/13.,wz/13.);
+            }
+        }
+        double target=(h+.5-y)/8+(preliminary?.4:0);
+        if(distance<=0) return target;
+        // Fade the height constraint into the existing terrain without a vertical wall.
+        int x=wx-i.x(), z=wz-i.z();
+        // The new scale leaves room for a wooded apron on the uphill side.
+        double reach=expanded?76+15*NaturalIslands.noise(i.salt(),x/32.,z/32.)
+                :28+7*NaturalIslands.noise(i.salt(),x/19.,z/19.);
+        if(district!=null && (district.port() || district.layout().equals("water")) && z>80)
+            reach=Math.max(24,reach-(z-80)*2);
+        double curved=Math.min(1.,distance/reach);
+        double blend=NaturalIslands.fade(curved);
+        if(expanded) {
+            double normal=Mth.lerp(blend,target/(1+blend*6),density);
+            if(district!=null && district.coastSetback()>0) {
+                int dx=Math.abs(wx-district.centerX(i)), dz=wz-district.centerZ(i);
+                int setback=district.coastSetback();
+                if(district.quarter()!=null && dz<8 && distance<92) {
+                    // Blending 3-D cave noise straight into a level terrace can expose
+                    // the roof of a cavern as a vertical escarpment. Shape the lower
+                    // hillside first, then yield to the native ridge away from the lots.
+                    double inland=NaturalIslands.fade(Mth.clamp((8.-dz)/58.,0.,1.));
+                    double outer=NaturalIslands.fade(Mth.clamp((92.-distance)/38.,0.,1.));
+                    double rise=.34+.10*NaturalIslands.noise(i.salt()^211L,wx/32.,wz/32.);
+                    double shoulder=distance*rise+Math.min(3.,distance*.13)
+                            *NaturalIslands.noise(i.salt()^311L,wx/12.,wz/12.);
+                    double hill=(h+.5+shoulder-y)/8.+(preliminary?.4:0);
+                    normal=Mth.lerp(inland*outer,normal,hill);
+                }
+                // The reef rises again offshore. Keep a narrow navigable channel
+                // through it, tapering back into native density on both flanks.
+                boolean beacon=district.theme().equals("light");
+                int extension=beacon?54:28;
+                if(dz>24 && dx<74 && dz<setback+extension) {
+                    // Descend only in front of the settlement, retaining the adjacent headlands.
+                    // Break up contours between the last house and the beach. The displacement
+                    // vanishes at both ends so doors, the water line and adjoining chunks agree.
+                    // Vary the lip of the slope, leaving the central approach gentle.
+                    double flank=NaturalIslands.fade(Math.min(1.,dx/22.));
+                    double lip=24.+flank*7.*(1.+NaturalIslands.noise(i.salt()^853L,wx/13.,i.z()/32.));
+                    double t=Mth.clamp((dz-lip)/(setback-lip),0.,1.);
+                    double bend=.19*NaturalIslands.noise(i.salt()^137L,wx/21.,wz/29.)
+                            +.055*NaturalIslands.noise(i.salt()^719L,wx/7.,wz/11.);
+                    double slope=NaturalIslands.fade(t+4*t*(1-t)*bend*(.28+.72*flank));
+                    double depth=beacon?Math.min(8.,Math.max(0.,(dz-setback)*.42)):0.;
+                    double shore=(h+.5-y-19*slope-depth)/8.+(preliminary?.4:0);
+                    double edge=beacon?Math.max((dx-15.)/31.,(dz-setback-35.)/19.)
+                            :Math.max((dx-46.)/28.,(dz-setback)/28.);
+                    edge=Math.max(edge,Math.min(1.,(36.-dz)/12.));
+                    return Mth.lerp(NaturalIslands.fade(Math.max(0.,edge)),shore,normal);
+                }
+            }
+            return normal;
+        }
+        return Mth.lerp(blend,target,(8-7*blend)*density);
+    }
+
+    static Column terrain(NaturalIslands.Island i,int x,int z,double d) {
+        long s=i.salt();
+        int kind=i.biomeIndex();
+        if(d<0) {
+            int bed=(int)Math.max(33+NaturalIslands.noise(s,x/29.,z/29.)*2,Math.floor(62+d*.58));
+            return new Column(-64,bed,STONE,bed<49?GRAVEL:SAND,WATER,false);
+        }
+        double n=NaturalIslands.noise(s,x/36.,z/36.);
+        double detail=NaturalIslands.noise(s+71,x/13.,z/13.);
+        if(kind==COCONUT) {
+            double r=Math.min(92,i.radius()*.53);
+            double arc=Math.sqrt(Math.max(0,1-Math.pow(1-d/r,2)));
+            int top=63+(int)(arc*r*.77);
+            // The tunnel meets the southern beach. The inner flesh is harvestable.
+            boolean door=Math.abs(x)<=3 && z>0;
+            int roof=door ? Math.max(69,top-6) : top-6;
+            return new Column(-64,top,BROWN_TERRACOTTA,COARSE_DIRT,
+                    WATER,false,63,roof,roof>65 ? MELON:null);
+        }
+        if(kind==CHEESE) {
+            int top=64+(int)Math.min(31,d*1.9);
+            int u=Math.floorMod(x+15,31)-15,v=Math.floorMod(z+18,37)-18;
+            double hole=Math.hypot(u+3*n,v+3*detail);
+            if(hole<6 && d>13) top-= (int)((6-hole)*1.6);
+            boolean tunnel=Math.abs(x+5*n)<5 && z<0 || Math.abs(z+32+4*n)<5;
+            int roof=tunnel?Math.max(70,top-9):top-9;
+            return new Column(-64,top,STONE,YELLOW_CONCRETE,WATER,false,64,roof,
+                    roof>66 && (tunnel || hole<10) ? YELLOW_TERRACOTTA:null);
+        }
+        throw new IllegalArgumentException("Expected a food island");
+    }
+
+    private final ChunkAccess chunk;
+    private final NaturalIslands.Island island;
+    private final BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
+    private final int originX,originZ;
+    private SmpSalmoura(ChunkAccess c,NaturalIslands.Island i) {
+        chunk=c;
+        island=i;
+        var district=SmpPorts.get(i.biomeIndex());
+        originX=district!=null && district.town()?district.centerX(i):i.x();
+        originZ=district!=null && district.town()?district.centerZ(i):i.z();
+    }
+    private void put(int x,int y,int z,BlockState state) {
+        pos.set(x+originX,y,z+originZ);
+        if(chunk.getPos().x==(pos.getX()>>4) && chunk.getPos().z==(pos.getZ()>>4))
+            chunk.setBlockState(pos,state,false);
+    }
+    private Column ground(int x,int z) {
+        return terrain(island,x,z,island.interior(x+island.x(),z+island.z()));
+    }
+    static void decorate(ChunkAccess c,NaturalIslands.Island i) {
+        new SmpSalmoura(c,i).paint();
+    }
+    static int street(int k,int x) {
+        return (k==RESORT ? 29:0)+(int)Math.round(2.6*Math.sin(x/8.));
+    }
+
+    // Restore the low meadow where tree origins were suppressed near the houses.
+    static void lavenderEdge(ChunkAccess chunk,NaturalIslands.Island island) {
+        var lavender=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(
+                net.minecraft.resources.ResourceLocation.parse("biomesoplenty:lavender"));
+        if(lavender.isEmpty()) return;
+        var p=new BlockPos.MutableBlockPos();
+        for(int u=0;u<16;u++) for(int v=0;v<16;v++) {
+            int x=chunk.getPos().getBlockX(u),z=chunk.getPos().getBlockZ(v);
+            int edge=margin(island,x,z);
+            if(edge < -11 || Math.abs(z-island.z()-street(MUSIC,x-island.x()))<=3) continue;
+            double patch=NaturalIslands.noise(island.salt(),x/6.,z/6.);
+            if(edge+patch*8< -5 || Math.floorMod(Mth.getSeed(x,3,z),100)>45+patch*31) continue;
+            int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x,z);
+            if(y<63 || !chunk.getBlockState(p.set(x,y,z)).is(GRASS_BLOCK)) continue;
+            if(chunk.getBlockState(p.set(x,y+1,z)).isAir())
+                chunk.setBlockState(p,lavender.get().defaultBlockState(),false);
+        }
+    }
+
+    private void village(int k,int x0,int z0) {
+        boolean beach=k==RESORT || SmpPorts.get(k)!=null && SmpPorts.get(k).port();
+        int y=floor(k,0,0);
+        for(int x=x0;x<x0+16;x++) for(int z=z0;z<z0+16;z++) {
+            if(margin(k,x,z)>0) continue;
+            var district=SmpPorts.get(k);
+            if(district!=null && (district.port()?z>22:z<-24))continue;
+            int offset=z-street(k,x);
+            long seed=Mth.getSeed(x,0,z)^island.salt();
+            boolean lane=Math.abs(x)<=(beach?42:44) && Math.abs(offset)<=1;
+            if(Math.abs(x)<=1 && !beach && z>=-15 && z<=15) lane=true;
+            boolean square=Math.abs(x)<=6 && Math.abs(offset)<=(beach?4:5);
+            boolean plot=false;
+            for(var lot:lots(k)) {
+                var m=SmpModels.coastal(lot.model,lot.turns);
+                if(m==null) continue;
+                int dx=x-lot.x+m.width()/2, dz=z-lot.z+m.length()/2;
+                if(dx>=0 && dx<m.width() && dz>=0 && dz<m.length()) {
+                    plot=true;
+                    break;
+                }
+                if(Math.abs(x-lot.x)<=1 && (z-lot.z)*offset<=0) lane=true;
+            }
+            if(plot) continue;
+            if(square || lane) {
+                put(x,y,z,(beach ? (seed%4==0?SMOOTH_SANDSTONE:SANDSTONE) :
+                        square ? (seed%5==0?ANDESITE:COBBLESTONE) : seed%6==0?COARSE_DIRT:DIRT_PATH).defaultBlockState());
+            } else if(Math.abs(offset)==2 && Math.floorMod(x+5,15)==0 && Math.abs(x)>6) {
+                put(x,y+1,z,OAK_FENCE.defaultBlockState());
+                put(x,y+2,z,OAK_FENCE.defaultBlockState());
+                put(x,y+3,z,LANTERN.defaultBlockState());
+            } else if(Math.abs(offset)>2 && (beach && district!=null ?
+                    Math.abs(x)>7 && NaturalIslands.noise(island.salt(),x/4.,z/4.)>.44 : seed%3==0)) {
+                var plant=(beach ? JUNGLE_LEAVES : seed%7==0?ALLIUM:SHORT_GRASS).defaultBlockState();
+                if(beach) plant=plant.setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true);
+                if(beach || chunk.getBlockState(pos.set(originX+x,y,originZ+z)).is(GRASS_BLOCK))
+                    put(x,y+1,z,plant);
+            }
+        }
+    }
+
+    // One deterministic candidate per patch. Inspect the rotated footprint after
+    // native features, without touching adjacent chunks, trees or water.
+    private static final boolean SURVEY = !System.getProperty("tpirateswg.islandsQa","").isBlank();
+
+    static boolean outpost(ChunkAccess c,NaturalIslands.Island i,boolean landmarkOnly) {
+        var cp=c.getPos();
+        int k=i.biomeIndex(), x=cp.getMiddleBlockX(), z=cp.getMiddleBlockZ();
+        double inland=i.interior(x,z);
+        if(inland<18) return false;
+        var district=SmpPorts.get(k);
+        int stride=district!=null && district.habitat()!=null?district.habitat().stride():k==EGG ? 4 : 6;
+        long pick=Mth.getSeed(Math.floorDiv(cp.x,stride),0,Math.floorDiv(cp.z,stride))^i.salt();
+        if(Math.floorMod(cp.x,stride)!=Math.floorMod(pick,stride)
+                || Math.floorMod(cp.z,stride)!=Math.floorMod(pick>>12,stride)) return false;
+        int variant=Math.floorMod(pick>>24,3);
+        String name=switch(k) {
+            case FIELDS -> variant==0 ? "coop" : variant==1 ? "apiary" : "hut";
+            case RESORT -> inland<90 ? "fishing" : variant==0 ? "sea_hut" : "bungalow";
+            case MUSIC -> variant==0 ? "bandstand" : variant==1 ? "bard" : "apiary";
+            case BIRDS -> variant==0 ? "wood_camp" : "sea_orchard";
+            case BAMBOO -> variant==0 ? "garden_ruin" : "wood_camp";
+            case MAPLES -> variant==0 ? "lodge" : "wood_camp";
+            case EGG -> variant==0 ? "picnic" : "coop";
+            case ARCHERY -> variant==0 ? "archery" : variant==1 ? "wood_camp" : "coop";
+            case GUITAR -> variant==0 ? "bard" : "wood_camp";
+            case ROSES -> variant==0 ? "bandstand" : variant==1 ? "apiary" : "picnic";
+            case MEADOW -> variant==0 ? "picnic" : "garden_ruin";
+            default -> SmpPorts.get(k)==null ? null : SmpPorts.get(k).post(pick,inland);
+        };
+        if(name==null || landmarkOnly && (district==null || !name.equals(district.landmark()))) return false;
+        if(district!=null && district.searchClearing())
+            return placeClearing(c,i,new SmpClearings.Site(name,cp,0,Math.floorMod((int)(pick>>32),4)));
+        var m=SmpModels.coastal(name,(int)(pick>>32));
+        if(m==null || m.width()>14 || m.length()>14) return false;
+        // Search within this chunk only. A tree at the chosen centre need not
+        // exclude a neighbouring opening, but never cut its trunk or canopy.
+        for(int n=0;n<5;n++) {
+            int u=x+(n==0?0:n%2==1?-2:2);
+            int v=z+(n==0?0:n<3?-2:2);
+            int left=u-m.width()/2,north=v-m.length()/2;
+            if(left<=cp.getMinBlockX() || north<=cp.getMinBlockZ()
+                    || left+m.width()>cp.getMaxBlockX() || north+m.length()>cp.getMaxBlockZ()) continue;
+            if(tryOutpost(c,i,k,u,v,name,variant,m)) return true;
+        }
+        return false;
+    }
+
+    static boolean placeClearing(ChunkAccess c,NaturalIslands.Island i,SmpClearings.Site site) {
+        var cp=c.getPos();
+        if(!cp.equals(site.chunk()))return false;
+        for(int turn=0;turn<4;turn++) {
+            int rotation=(turn+site.turn())%4;
+            var m=SmpModels.coastal(site.model(),rotation);
+            if(m==null)continue;
+            for(int r=0;r<=6;r++)for(int dx=-r;dx<=r;dx++)for(int dz=-r;dz<=r;dz++) {
+                if(Math.max(Math.abs(dx),Math.abs(dz))!=r)continue;
+                int x=cp.getMiddleBlockX()+dx,z=cp.getMiddleBlockZ()+dz;
+                int left=x-m.width()/2,north=z-m.length()/2;
+                if(left<=cp.getMinBlockX() || north<=cp.getMinBlockZ()
+                        || left+m.width()>cp.getMaxBlockX() || north+m.length()>cp.getMaxBlockZ())continue;
+                if(tryOutpost(c,i,i.biomeIndex(),x,z,site.model(),0,m)) {
+                    if(SURVEY)com.mojang.logging.LogUtils.getLogger().warn(
+                            "SMP clearing {} {} turn={} x={} z={}",SmpPorts.get(i.biomeIndex()).id(),site.model(),rotation,x,z);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean tryOutpost(ChunkAccess c,NaturalIslands.Island i,int k,int x,int z,
+                                      String name,int variant,SmpModels.Model m) {
+        int left=x-m.width()/2, north=z-m.length()/2;
+        var p=new BlockPos.MutableBlockPos();
+        int lo=320,hi=-64;
+        var columns=new java.util.BitSet(m.width()*m.length());
+        for(var cell:m.cells())if(!cell.state().isAir())columns.set(cell.z()*m.width()+cell.x());
+        if(columns.isEmpty())return false;
+        for(int a=columns.nextSetBit(0);a>=0;a=columns.nextSetBit(a+1)) {
+            int u=left+a%m.width(),v=north+a/m.width();
+            int h=c.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,u,v);
+            while(h>62) {
+                var cover=c.getBlockState(p.set(u,h,v));
+                if(!cover.getFluidState().isEmpty() || cover.is(net.minecraft.tags.BlockTags.LEAVES)
+                        || cover.is(net.minecraft.tags.BlockTags.LOGS)) return false;
+                if(!(cover.canBeReplaced() || cover.is(net.minecraft.tags.BlockTags.FLOWERS)
+                        || cover.getBlock() instanceof net.minecraft.world.level.block.BushBlock)) break;
+                h--;
+            }
+            var soil=c.getBlockState(p.set(u,h,v));
+            var profile=SmpPorts.get(k);
+            boolean local=profile!=null && profile.outpostSoils()!=null && profile.outpostSoils().contains(
+                    net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(soil.getBlock()).toString());
+            if(h<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || k==RESORT && soil.is(SAND) || local))return false;
+            lo=Math.min(lo,h);
+            hi=Math.max(hi,h);
+            if(hi-lo>1) return false;
+        }
+        // A foundation can rest on a one-block step. Never level the site.
+        int floor=hi;
+        // Match the turf in the imported CTOV profiles, including the pond bed.
+        int buried=switch(name) {
+            case "tide_fisher", "sea_orchard" -> 1;
+            default -> 0;
+        };
+        var placed=new SmpModels.Placement(m,x,floor-buried,z);
+        for(var cell:m.cells()) {
+            if(cell.state().isAir())continue;
+            c.setBlockState(p.set(placed.x+cell.x(),placed.y+cell.y(),placed.z+cell.z()),cell.state(),false);
+        }
+        var region=SmpPorts.get(k);
+        if(region!=null && region.habitat()!=null && c instanceof net.minecraft.world.level.chunk.ProtoChunk) {
+            // Only existing storage, one rolled cache per structure.
+            for(var cell:m.cells()) {
+                if(!cell.state().is(CHEST) && !cell.state().is(BARREL))continue;
+                var at=new BlockPos(placed.x+cell.x(),placed.y+cell.y(),placed.z+cell.z());
+                if(!c.getPos().equals(new net.minecraft.world.level.ChunkPos(at)))continue;
+                var tag=new net.minecraft.nbt.CompoundTag();
+                tag.putString("id",cell.state().is(CHEST)?"minecraft:chest":"minecraft:barrel");
+                tag.putInt("x",at.getX());
+                tag.putInt("y",at.getY());
+                tag.putInt("z",at.getZ());
+                tag.putString("LootTable",region.habitat().loot());
+                tag.putLong("LootTableSeed",i.salt()^at.asLong());
+                c.setBlockEntityNbt(tag);
+                break;
+            }
+        }
+        if(SURVEY) com.mojang.logging.LogUtils.getLogger().warn(
+                "SMP outpost center={},{} piece={} pos={},{},{} rise={}",i.x(),i.z(),name,x,placed.y,z,hi-lo);
+        // Rare, recoverable flower treasure hidden beneath the smallest ruin.
+        if(k==MEADOW && name.equals("garden_ruin") && variant==2)
+            c.setBlockState(p.set(x,floor-1,z),OCHRE_FROGLIGHT.defaultBlockState(),false);
+        return true;
+    }
+
+    private void paint() {
+        int k=island.biomeIndex();
+        int x0=chunk.getPos().getMinBlockX()-originX,z0=chunk.getPos().getMinBlockZ()-originZ;
+        if(k==COCONUT || k==CHEESE) {
+            int floor=k==CHEESE?64:63;
+            for(int x=x0;x<x0+16;x++) for(int z=z0;z<z0+16;z++) {
+                var g=ground(x,z);
+                if(g.lining()==null) continue;
+                if(x%12==0 && z%12==0) put(x,floor,z,SHROOMLIGHT.defaultBlockState());
+                else if(k==COCONUT && Math.hypot(x,z)<9) put(x,floor,z,SMOOTH_SANDSTONE.defaultBlockState());
+                else if(k==CHEESE && x%7==0 && z%7==0) put(x,floor+1,z,CAKE.defaultBlockState());
+            }
+            if(k==COCONUT) put(0,64,0,CAKE.defaultBlockState());
+            return;
+        }
+        if(margin(island,chunk.getPos().getMiddleBlockX(),chunk.getPos().getMiddleBlockZ())>chunkReach(island)) return;
+        if(k==GUITAR) {
+            int y=floor(k,0,-32);
+            // The CTOV bard stall opens south. Keep both approaches free to play notes.
+            for(int x=-7;x<=7;x++) for(int z=-35;z<=-27;z++) {
+                int dz=z+32;
+                if(Math.abs(x)>7-Math.max(0,Math.abs(dz)-2)*2) continue;
+                boolean line=Math.abs(x)%2==1 && Math.abs(x)<=5 && dz<=2;
+                put(x,y,z,(line ? BIRCH_PLANKS : SPRUCE_PLANKS).defaultBlockState());
+            }
+            for(int side:new int[]{-1,1}) {
+                for(int z:new int[]{-34,-30}) {
+                    int x=side*7;
+                    put(x,y+1,z,OAK_LOG.defaultBlockState());
+                    put(x,y+2,z,LANTERN.defaultBlockState());
+                }
+                put(side*2,y+1,-28,OAK_LOG.defaultBlockState());
+                put(side*2,y+2,-28,LANTERN.defaultBlockState());
+            }
+            for (int n=0;n<6;n++) {
+                int x=n*2-5;
+                put(x,y,-32,WHITE_WOOL.defaultBlockState());
+                put(x,y+1,-32,NOTE_BLOCK.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.NoteBlock.INSTRUMENT,
+                                net.minecraft.world.level.block.state.properties.NoteBlockInstrument.GUITAR)
+                        .setValue(net.minecraft.world.level.block.NoteBlock.NOTE,SmpMarket.pitch(n)-1-n%3));
+            }
+        }
+        var region=SmpPorts.get(k);
+        if(region!=null && region.quarter()!=null) {
+            region.draw(chunk,island);
+            return;
+        }
+        if(k==MUSIC || k==RESORT || k==ARCHERY || region!=null && region.town()) village(k,x0,z0);
+        if(region!=null)region.draw(chunk,island);
+        if(k==ARCHERY) {
+            // Three sightlines from a shared firing line, with a wool backstop and hit light.
+            int y=floor(k,0,0);
+            for(int lane=0;lane<3;lane++) {
+                int x=(lane-1)*6,z=28+lane*10;
+                for(int dx=-1;dx<=1;dx++) {
+                    put(x+dx,y,16,WHITE_WOOL.defaultBlockState());
+                    for(int h=1;h<=3;h++) {
+                        put(x+dx,y+h,z,dx==0 && h==2 ? TARGET.defaultBlockState() : HAY_BLOCK.defaultBlockState());
+                        put(x+dx,y+h,z+1,RED_WOOL.defaultBlockState());
+                    }
+                }
+                put(x,y+3,z,REDSTONE_LAMP.defaultBlockState());
+                for(int u=17;u<z;u++) put(x,y+1,u,AIR.defaultBlockState());
+            }
+        }
+        for(var lot:lots(k)) {
+            var m=SmpModels.coastal(lot.model,lot.turns);
+            if(m!=null) new SmpModels.Placement(m,originX+lot.x,floor(k,lot.x,lot.z)-lot.depth,
+                    originZ+lot.z).draw(chunk,pos);
+        }
+        if(k==MUSIC) {
+            for(int x:new int[]{-4,4}) for(int z=10;z<=17;z++)
+                put(x, floor(k,x,z)+1,z,NOTE_BLOCK.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.NoteBlock.NOTE,(x<0?0:12)+z-10));
+        }
+    }
+}

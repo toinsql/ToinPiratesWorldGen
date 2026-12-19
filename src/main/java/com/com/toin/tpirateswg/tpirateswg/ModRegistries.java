@@ -17,6 +17,13 @@ public class ModRegistries {
 
     // AQUI ESTÁ A LINHA QUE FALTAVA: A "gaveta" de itens do mod!
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("tpirateswg");
+    public static final DeferredRegister<MapCodec<? extends net.minecraft.world.level.levelgen.DensityFunction>> DENSITY_TYPES =
+            DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, tpirateswg.MODID);
+
+    static {
+        DENSITY_TYPES.register("tectonic_input", TectonicInput.CODEC::codec);
+        DENSITY_TYPES.register("shared_terrain_density", SharedTerrainDensity.CODEC::codec);
+    }
 
     public static final Supplier<MapCodec<PiratesBiomeSource>> PIRATES_SOURCE =
             BIOME_SOURCES.register("gerador_de_fronteira", () -> PiratesBiomeSource.CODEC);
@@ -24,7 +31,29 @@ public class ModRegistries {
     public static final Supplier<MapCodec<PiratesChunkGenerator>> PIRATES_GENERATOR =
             CHUNK_GENERATORS.register("pirates_generator", () -> PiratesChunkGenerator.CODEC);
 
-    // Registrando o Logue Pose
-    public static final Supplier<Item> LOGUE_POSE = ITEMS.register("logue_pose",
-            () -> new LoguePoseItem(new Item.Properties().stacksTo(1)));
+    public static final Supplier<MapCodec<NaturalBiomeSource>> NATURAL_SOURCE =
+            BIOME_SOURCES.register("natural_islands", () -> NaturalBiomeSource.CODEC);
+    public static final Supplier<MapCodec<NaturalChunkGenerator>> NATURAL_GENERATOR =
+            CHUNK_GENERATORS.register("natural_islands", () -> NaturalChunkGenerator.CODEC);
+
+    public static final Supplier<LoguePoseItem> LOGUE_POSE = pose("logue_pose", LogPoseSea.SALMOURA, 1);
+    public static final Supplier<LoguePoseItem> LOGUE_POSE_LARIMAR = pose("logue_pose_larimar", LogPoseSea.LARIMAR, 1);
+    public static final Supplier<LoguePoseItem> LOGUE_POSE_HELIOTROPIO = pose("logue_pose_heliotropio", LogPoseSea.HELIOTROPIO, 1);
+    public static final Supplier<LoguePoseItem> TRIPLE_POSE_SALMOURA = pose("triple_logue_pose_salmoura", LogPoseSea.SALMOURA, 3);
+    public static final Supplier<LoguePoseItem> TRIPLE_POSE_LARIMAR = pose("triple_logue_pose_larimar", LogPoseSea.LARIMAR, 3);
+    public static final Supplier<LoguePoseItem> TRIPLE_POSE_HELIOTROPIO = pose("triple_logue_pose_heliotropio", LogPoseSea.HELIOTROPIO, 3);
+    static final java.util.List<Supplier<LoguePoseItem>> LOG_POSES = java.util.List.of(LOGUE_POSE,
+            LOGUE_POSE_LARIMAR, LOGUE_POSE_HELIOTROPIO, TRIPLE_POSE_SALMOURA, TRIPLE_POSE_LARIMAR, TRIPLE_POSE_HELIOTROPIO);
+
+    private static Supplier<LoguePoseItem> pose(String id, LogPoseSea sea, int heads) {
+        return ITEMS.register(id, () -> new LoguePoseItem(new Item.Properties().stacksTo(1), sea, heads));
+    }
+
+    // Registrando o Pirate Studio Item (Configurador de Biomas In-Game)
+    public static final Supplier<Item> STUDIO_ITEM = ITEMS.register("pirate_studio",
+            () -> new StudioItem(new Item.Properties().stacksTo(1)));
+
+    // Registrando o Detector de Estruturas
+    public static final Supplier<Item> STRUCTURE_DETECTOR = ITEMS.register("structure_detector",
+            () -> new StructureDetectorItem(new Item.Properties().stacksTo(1)));
 }

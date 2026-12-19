@@ -1,14 +1,11 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.client.renderer.item.ItemPropertyFunction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.neoforged.api.distmarker.Dist;
@@ -16,102 +13,87 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
-@EventBusSubscriber(modid = ExampleMod.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
 public class LogPoseHUD {
+    private static final int TEXTURE_SIZE = 81;
+    private static final int TRIPLE_WIDTH = 148;
+    private static final int TRIPLE_HEIGHT = 67;
+    private static final int NEEDLE_SIZE = 36;
 
     @SubscribeEvent
     public static void onRenderHUD(RenderGuiEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        Player player = mc.player;
-        if (player == null) return;
+        var client = Minecraft.getInstance();
+        var player = client.player;
+        if (player == null || client.level == null || client.options.hideGui) return;
+        ItemStack stack = equipped(player);
+        if (!(stack.getItem() instanceof LoguePoseItem pose)) return;
 
-        boolean inHotbar = false;
-        ItemStack logPoseStack = ItemStack.EMPTY;
+        var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        var graphics = event.getGuiGraphics();
+        int visited = data.getLongArray("Visited").length;
+        var targets = data.getList(LoguePoseItem.DESTINATIONS, Tag.TAG_COMPOUND);
+        var sea = pose.sea();
+        int x = 10;
+        int y = 10;
+        int center;
+        int labels;
+        if (pose.heads() == 1) {
+            int frame = ExampleModClient.frame(stack, client.level, player, 0);
+            var texture = sprite("gui/hud/" + sea.spritePrefix + ExampleModClient.frameName(frame));
+            graphics.blit(texture, x, y, 0, 0, TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE);
+            center = x + TEXTURE_SIZE / 2;
+            labels = y + TEXTURE_SIZE + 5;
+        } else {
+            var housing = sprite("gui/hud/" + sea.spritePrefix + "triple");
+            graphics.blit(housing, x, y, 0, 0, TRIPLE_WIDTH, TRIPLE_HEIGHT, TRIPLE_WIDTH, TRIPLE_HEIGHT);
+            for (int i = 0; i < 3; i++) {
+                int frame = ExampleModClient.frame(stack, client.level, player, i);
+                var needle = sprite("item/triple_needle_" + ExampleModClient.frameName(frame));
+                graphics.blit(needle, x + 29 + i * 45 - NEEDLE_SIZE / 2, y + 34 - NEEDLE_SIZE / 2,
+                        NEEDLE_SIZE, NEEDLE_SIZE, 0, 0, 32, 32, 32, 32);
+            }
+            center = x + TRIPLE_WIDTH / 2;
+            labels = y + TRIPLE_HEIGHT + 4;
+        }
 
+        Component status;
+        int color;
+        long seconds = (LoguePoseItem.remaining(data, client.level.getGameTime()) + 19) / 20;
+        if (data.contains("RechargeStart")) {
+            status = Component.translatable("logpose.hud.recording", seconds);
+            color = 0xffff55;
+        } else if (data.contains("RechargeDuration")) {
+            status = Component.translatable("logpose.hud.paused", seconds);
+            color = 0xff7777;
+        } else if (!targets.isEmpty()) {
+            status = Component.translatable("logpose.hud.targets", targets.size());
+            color = 0x55ff55;
+        } else {
+            status = Component.translatable("logpose.hud.searching");
+            color = 0xdddddd;
+        }
+        drawLabel(graphics, client, Component.translatable(pose.getDescriptionId()), center, labels, sea.labelColor);
+        drawLabel(graphics, client, status, center, labels + 12, color);
+        drawLabel(graphics, client, Component.translatable("logpose.hud.visited", visited), center, labels + 24, 0xffffff);
+    }
+
+    private static void drawLabel(GuiGraphics graphics, Minecraft client, Component text, int center, int y, int color) {
+        int left = Math.max(4, center - client.font.width(text) / 2);
+        graphics.drawString(client.font, text, left, y, color, true);
+    }
+
+    private static ItemStack equipped(net.minecraft.world.entity.player.Player player) {
+        if (player.getMainHandItem().getItem() instanceof LoguePoseItem) return player.getMainHandItem();
+        if (player.getOffhandItem().getItem() instanceof LoguePoseItem) return player.getOffhandItem();
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = player.getInventory().getItem(i);
-            if (stack.getItem() instanceof LoguePoseItem) {
-                inHotbar = true;
-                logPoseStack = stack;
-                break;
-            }
+            var candidate = player.getInventory().getItem(i);
+            if (candidate.getItem() instanceof LoguePoseItem) return candidate;
         }
+        return ItemStack.EMPTY;
+    }
 
-        boolean inMainHand = player.getMainHandItem().getItem() instanceof LoguePoseItem;
-        boolean inOffHand = player.getOffhandItem().getItem() instanceof LoguePoseItem;
-
-        if (inHotbar && !inMainHand && !inOffHand) {
-
-            ItemPropertyFunction angleProp = ItemProperties.getProperty(logPoseStack, ResourceLocation.withDefaultNamespace("angle"));
-
-            if (angleProp != null) {
-                float angle = angleProp.call(logPoseStack, mc.level, player, 0);
-
-                int frame = (int) Math.round(angle * 32.0f) % 32;
-                if (frame < 0) frame += 32;
-
-                String frameStr = String.format("%02d", frame);
-                ResourceLocation texture = ResourceLocation.fromNamespaceAndPath("tpirateswg", "textures/gui/hud/log_pose_" + frameStr + ".png");
-
-                GuiGraphics graphics = event.getGuiGraphics();
-                Font font = mc.font;
-
-                int size = 100;
-                int x = 10;
-                int y = 10;
-
-                graphics.blit(texture, x, y, 0, 0, size, size, size, size);
-
-                CustomData customData = logPoseStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-                CompoundTag tag = customData.copyTag();
-
-                long[] visited = tag.contains("Visited") ? tag.getLongArray("Visited") : new long[0];
-                String visitedText = "Ilhas Visitadas: " + visited.length;
-
-                String statusText;
-                int statusColor;
-
-                // =========================================================
-                // EXIBIÇÃO DA DETECÇÃO NO HUD (TEXTO LARANJA)
-                // =========================================================
-                if (tag.contains("DetectionStart")) {
-                    long startTick = tag.getLong("DetectionStart");
-                    long elapsed = mc.level.getGameTime() - startTick;
-                    long secondsLeft = 5 - (elapsed / 20);
-                    if (secondsLeft < 0) secondsLeft = 0;
-
-                    statusText = "Detectando: " + secondsLeft + "s";
-                    statusColor = 0xFFAA00; // Laranja/Gold
-                } else if (tag.contains("RechargeStart")) {
-                    long startTick = tag.getLong("RechargeStart");
-                    long duration = tag.getLong("RechargeDuration");
-                    long elapsed = mc.level.getGameTime() - startTick;
-                    long remainingTicks = duration - elapsed;
-                    if (remainingTicks < 0) remainingTicks = 0;
-                    long minutes = remainingTicks / 1200;
-
-                    statusText = "Gravando: " + minutes + "m";
-                    statusColor = 0xFFFF55;
-                } else if (tag.contains("RechargeDuration")) {
-                    long duration = tag.getLong("RechargeDuration");
-                    long minutes = duration / 1200;
-
-                    statusText = "Pausado: " + minutes + "m";
-                    statusColor = 0xFF5555;
-                } else if (tag.contains("TargetCellX")) {
-                    statusText = "Log Pose Fixado";
-                    statusColor = 0x55FF55;
-                } else {
-                    statusText = "Buscando...";
-                    statusColor = 0xAAAAAA;
-                }
-
-                int centerX = x + (size / 2);
-                int textY = y + size + 5;
-
-                graphics.drawCenteredString(font, visitedText, centerX, textY, 0xFFFFFF);
-                graphics.drawCenteredString(font, statusText, centerX, textY + 12, statusColor);
-            }
-        }
+    private static ResourceLocation sprite(String name) {
+        return ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "textures/" + name + ".png");
     }
 }
+

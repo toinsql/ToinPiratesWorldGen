@@ -1,0 +1,19 @@
+{
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "tpirateswg:logue_pose_heliotropio"
+    },
+    {
+      "item": "tpirateswg:logue_pose_heliotropio"
+    },
+    {
+      "item": "tpirateswg:logue_pose_heliotropio"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "tpirateswg:triple_logue_pose_heliotropio",
+    "count": 1
+  }
+}

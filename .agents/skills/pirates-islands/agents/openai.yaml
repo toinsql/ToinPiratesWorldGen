@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ilhas do PiratesWorldGen"
+  short_description: "Projetar e validar ilhas naturais do SMP"
+  default_prompt: "Use $pirates-islands para criar ou revisar uma ilha do PiratesWorldGen."

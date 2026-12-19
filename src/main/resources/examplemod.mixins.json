@@ -4,8 +4,7 @@
   "package": "com.com.toin.tpirateswg.tpirateswg.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "OverworldEffectsMixin",
-    "CloudRenderHandlerMixin"
+    "OverworldEffectsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

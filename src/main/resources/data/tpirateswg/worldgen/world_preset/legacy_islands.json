@@ -1,0 +1,61 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "tpirateswg:pirates_generator",
+        "biome_source": {
+          "type": "tpirateswg:gerador_de_fronteira",
+          "mar_salmoura": "tpirateswg:mar_salmoura",
+          "larimar": "tpirateswg:larimar",
+          "mar_heliotropio": "tpirateswg:mar_heliotropio",
+          "polo_americio": "tpirateswg:polo_americio",
+          "polo_selenio": "tpirateswg:polo_selenio",
+          "warm_ocean": "minecraft:warm_ocean",
+          "salmoura_islands": [
+            "tpirateswg:plainsnew",
+            "tpirateswg:forestnew",
+            "tpirateswg:candy_land"
+          ],
+          "larimar_islands": [
+            "tpirateswg:birchnew",
+            "tpirateswg:snowytaiganew"
+          ],
+          "heliotropio_islands": [
+            "tpirateswg:mar_radioativo",
+            "tpirateswg:plainsnew"
+          ],
+          "americio_islands": [
+            "tpirateswg:cat_island",
+            "tpirateswg:birchnew"
+          ],
+          "selenio_islands": [
+            "tpirateswg:mar_radioativo",
+            "tpirateswg:forestnew"
+          ]
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:nether",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:end",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        }
+      }
+    }
+  }
+}
