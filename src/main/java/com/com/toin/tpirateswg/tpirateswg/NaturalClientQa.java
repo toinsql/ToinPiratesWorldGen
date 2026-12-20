@@ -1254,7 +1254,9 @@ public final class NaturalClientQa {
                .sites()
                .filter(
                   site -> site.definition().id().equals(id)
-                        && (site.definition().sea().equals("salmoura") || site.definition().regionalKingdom())
+                        && (site.definition().sea().equals("salmoura")
+                            || SmpOuterSeas.isOuterSurface(site.definition())
+                            || site.definition().regionalKingdom())
                )
                .findFirst()
                .orElseThrow()
@@ -1277,6 +1279,26 @@ public final class NaturalClientQa {
 
             LogUtils.getLogger().warn("SMP native biome {} {}", id, actual);
             SmpPorts district = SmpPorts.get(island.biomeIndex());
+            var outerDef = source.chart().definition(island);
+            java.util.List<SmpOuterSeas.Placed> outerPlaced = SmpOuterSeas.isOuterSurface(outerDef)
+                    ? generator.outerSeas.plan(generator, island, outerDef, level, random) : java.util.List.of();
+            if (!outerPlaced.isEmpty()) {
+               var first = outerPlaced.getFirst().site();
+               x = first.x();
+               z = first.z();
+               int ly = first.y();
+               views.add(new Shot(id + "-destino",
+                       new Vec3(x + 28, ly + 22, z + 38),
+                       new Vec3(x + 0.5, ly + 6, z + 0.5), false));
+               int extraShots = 0;
+               for (int oi = 1; oi < outerPlaced.size() && extraShots < 6; oi++) {
+                  var os = outerPlaced.get(oi).site();
+                  views.add(new Shot(id + "-posto-" + os.name(),
+                          new Vec3(os.x() + 18, os.y() + 14, os.z() + 24),
+                          new Vec3(os.x() + 0.5, os.y() + 4, os.z() + 0.5), false));
+                  extraShots++;
+               }
+            }
             if(SmpClownPlacement.active(source,island)) {
                var arena=generator.clownPlacement.plan(generator,island,level,random);
                if(arena.isEmpty()) {

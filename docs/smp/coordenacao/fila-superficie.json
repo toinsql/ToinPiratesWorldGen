@@ -1,0 +1,777 @@
+{
+  "ilha_real_larimar": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": null,
+    "estado": "Desconsiderada pelo autor na Operação Flash (reino demorado)"
+  },
+  "ilha_de_gelo": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_iceberg": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "montanhas_de_gelo": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_nevada": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_de_neve": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_de_natal": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_nevoa": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_escalada": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_tempestade": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_eletrica": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_relogio": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_opalina": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_magos": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_estrela": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_fonte": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_cachoeira": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_de_poseidon": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_sereias": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_submersa": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_fosseis_subaquaticos": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "fortaleza_subaquatica": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_redemoinhos": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_tornado": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_torres_gigantes": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "cemiterio_das_baleias": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_agulhas_magneticas": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "observatorio_boreal": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_geleira_partida": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "porto_dos_quebra_gelos": {
+    "mar": "larimar",
+    "tipo": "destino",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_real_heliotropio": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": null,
+    "estado": "Desconsiderada pelo autor na Operação Flash (reino demorado)"
+  },
+  "ilha_do_vulcao": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_cobras": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_macacos": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "selva_exotica": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "little_garden": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_jurassica": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_insetos": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_aranhas": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_flores_gigantes": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "massive_garden": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_arvore_da_vida": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_arvore_gigante": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_elefante": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "jaya": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_indigena": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_folclore": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_miragens": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_de_cabeca_para_baixo": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_doce": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_egito": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "deserto_infinito": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "cactos_finados": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_redemoinho_de_areia": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_oeste": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_velho_oeste": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_queimada": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_de_fogo": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_lixao": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_laboratorio": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_ouro": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "cidade_de_ouro": {
+    "mar": "heliotropio",
+    "tipo": "destino",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_mao": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_movel": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_fontes_termais": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_raizes_afogadas": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_camaleoes": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "refinaria_perdida": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_frutos_proibidos": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_warden": {
+    "mar": "americio",
+    "tipo": "destino",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_fantasma": {
+    "mar": "americio",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_noite_impossivel": {
+    "mar": "americio",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_vampiros": {
+    "mar": "americio",
+    "tipo": "destino",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_monocromatica": {
+    "mar": "americio",
+    "tipo": "encaixe",
+    "conta": "ilha-02",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_inverno_eterno": {
+    "mar": "americio",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_ultimo_farol": {
+    "mar": "americio",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_navios_congelados": {
+    "mar": "americio",
+    "tipo": "encaixe",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_eclipse": {
+    "mar": "americio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "biblioteca_sob_o_gelo": {
+    "mar": "americio",
+    "tipo": "destino",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_da_aurora_morta": {
+    "mar": "americio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "santuario_da_asa_norte": {
+    "mar": "americio",
+    "tipo": "destino",
+    "conta": "ilha-01",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_radioativa": {
+    "mar": "selenio",
+    "tipo": "destino",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_zumbificada": {
+    "mar": "selenio",
+    "tipo": "destino",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_morta": {
+    "mar": "selenio",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "castelo_negro": {
+    "mar": "selenio",
+    "tipo": "destino",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_halloween": {
+    "mar": "selenio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_mar_infinito": {
+    "mar": "selenio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_profundezas": {
+    "mar": "selenio",
+    "tipo": "encaixe",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_das_cinzas_verdes": {
+    "mar": "selenio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_dos_olhos": {
+    "mar": "selenio",
+    "tipo": "encaixe",
+    "conta": "ilha-03",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "ilha_do_hospital_abandonado": {
+    "mar": "selenio",
+    "tipo": "destino",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "far_islands": {
+    "mar": "selenio",
+    "tipo": "encaixe",
+    "conta": "ilha-05",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "santuario_da_asa_sul": {
+    "mar": "selenio",
+    "tipo": "destino",
+    "conta": "ilha-04",
+    "estado": "em construção",
+    "repetivel": false
+  },
+  "bioma_snowy_coniferous_forest": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_frozen_tundra": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_frosted_taiga": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_cold_boreal_taiga": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_snowblossom_grove": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_canadian_shield": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_pine_slopes": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_snowy_maple_woods": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_eroded_borealis": {
+    "mar": "larimar",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_fungal_jungle": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_eucalyptus_forest": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_tropical_rainforest": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_rocky_rainforest": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_rainforest": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_white_mangrove_marshes": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_bayou": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_dry_bushland": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  },
+  "bioma_mojave_desert": {
+    "mar": "heliotropio",
+    "tipo": "encaixe",
+    "conta": "ilha-06",
+    "estado": "em construção",
+    "repetivel": true
+  }
+}

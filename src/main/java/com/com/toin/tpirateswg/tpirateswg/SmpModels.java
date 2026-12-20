@@ -104,6 +104,13 @@ final class SmpModels {
     }
 
     private static final Map<String,Map<String,Model[]>> FLASH = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<String,Map<String,Model[]>> OUTER = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static Model outer(String library,String name,int turn) {
+        if(library==null || name==null)return null;
+        var variants=OUTER.computeIfAbsent(library,SmpModels::load).get(name);
+        return variants==null?null:variants[Math.floorMod(turn,4)];
+    }
 
     static Model flash(String id,String name,int turn) {
         var ilha01=Descobertas01.MODELS.get(id+"_descoberta_"+name);

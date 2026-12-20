@@ -250,8 +250,8 @@ def main():
             parser.error("Choose valid island IDs without --beaches")
         preset = ROOT / "src/main/resources/data/tpirateswg/worldgen/world_preset/smp.json"
         source = json.loads(preset.read_text("utf-8"))["dimensions"]["minecraft:overworld"]["generator"]["biome_source"]
-        known = {site["id"] for site in source["smp"]["catalog"] if site["sea"] == "salmoura"
-                 or site["id"] in ("ilha_real_larimar", "ilha_real_heliotropio")}
+        known = {site["id"] for site in source["smp"]["catalog"]
+                 if site["sea"] in ("salmoura", "larimar", "heliotropio", "americio", "selenio")}
         unknown = sorted(set(args.island) - known)
         if unknown:
             parser.error(f"Unknown island QA sites: {unknown}")
@@ -577,6 +577,9 @@ def main():
         else:
             from smp_escopo import fila, vistas
         scopes = fila()
+        sup_path = ROOT / "docs/smp/coordenacao/fila-superficie.json"
+        if sup_path.is_file():
+            scopes = {**scopes, **json.loads(sup_path.read_text("utf8"))}
         missing = [f"{key}-{view}" for key in args.island
                    for view in vistas(scopes.get(key, {}).get("tipo", "destino"), key in towns)
                    if not any((game / "screenshots").glob(f"*-{key}-{view}.png"))]

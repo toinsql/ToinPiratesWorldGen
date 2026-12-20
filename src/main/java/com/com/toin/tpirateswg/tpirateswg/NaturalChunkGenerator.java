@@ -52,6 +52,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     private final SmpBaratie baratie = new SmpBaratie();
     final SmpMangroveLanding mangrove = new SmpMangroveLanding();
     private final SmpFlashDiscoveries flashDiscoveries = new SmpFlashDiscoveries();
+    final SmpOuterSeas outerSeas = new SmpOuterSeas();
     private final boolean seaBarriers;
     private final SmpCasinoShore casinoShore=new SmpCasinoShore();
     private final SmpPirateCove.Paths piratePaths=new SmpPirateCove.Paths();
@@ -317,6 +318,11 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
             }
             if(source.chart().atlas.version()==2 && SmpFlashIslands02.active(island))
                 SmpFlashIslands02.beforeVegetation(this,island,region,random,chunk);
+            if(source.chart().atlas.version()==2) {
+                var outerDef=source.chart().definition(island);
+                if(SmpOuterSeas.isOuterSurface(outerDef))
+                    outerSeas.beforeVegetation(this,island,outerDef,region,random,chunk);
+            }
         }
     }
 

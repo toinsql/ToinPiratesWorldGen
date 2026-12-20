@@ -12,6 +12,7 @@ import static net.minecraft.world.level.block.Blocks.*;
 
 final class SmpTerrain {
     static final int GUITAR=-18, ROSES=-19, MEADOW=-20, ARCHERY=-21;
+    static final int WHIRLPOOL=-22, HAND=-23, SPLIT=-24, ARCHIPELAGO=-25, COVE=-26;
     static final int FIELDS = -10;
     static final int RESORT=-11, BIRDS=-12, BAMBOO=-13, MAPLES=-14, CHEESE=-15, COCONUT=-16, MUSIC=-17;
     static final int BEACH=-1, RING=-2, STAR=-3, EGG=-4, SKULL=-5, TINY=-6, HUB=-7, VOLCANO=-8, TREE=-9;
@@ -22,6 +23,8 @@ final class SmpTerrain {
         if (def.beach()) return BEACH;
         if (def.id().equals("ilha_dos_campos")) return FIELDS;
         if (def.id().equals("ilha_da_arvore_da_vida")) return TREE;
+        int outerShape = SmpOuterSeas.contourCode(def.id());
+        if (outerShape != 0) return outerShape;
         return switch (def.shape()) {
             case "rosquinha" -> RING;
             case "estrela" -> STAR;
@@ -29,6 +32,8 @@ final class SmpTerrain {
             case "jaya" -> SKULL;
             case "preguica" -> TINY;
             case "vulcao" -> VOLCANO;
+            case "redemoinhos" -> WHIRLPOOL;
+            case "mao" -> HAND;
             default -> switch (def.id()) {
                 case "ilha_das_mulheres" -> SmpWomenOrchard.KIND;
                 case "ilha_violao" -> GUITAR;
@@ -81,6 +86,37 @@ final class SmpTerrain {
                     Math.min(radius*.46-Math.abs(x), radius*.94-Math.abs(z))),
                     Math.hypot(Math.abs(x)-.32*radius,z+.07*radius)-.18*radius)+4*n;
             case TINY -> .5-distance;
+            case WHIRLPOOL -> {
+                double a = Math.atan2(z, x);
+                double arm = Math.sin(2 * a + distance / (radius * 0.17));
+                double outer = radius * (0.86 + 0.12 * arm) - distance;
+                double vortex = distance - radius * (0.28 + 0.06 * Math.cos(a * 3));
+                yield Math.min(outer, vortex) + 7 * n;
+            }
+            case HAND -> {
+                double palm = radius * 0.44 - Math.hypot(x * 1.05, z - radius * 0.24);
+                double f1 = radius * 0.14 - Math.hypot((x + radius * 0.50) * 1.1, (z - radius * 0.02) * 0.65);
+                double f2 = radius * 0.13 - Math.hypot((x + radius * 0.26) * 1.5, (z + radius * 0.40) * 0.42);
+                double f3 = radius * 0.13 - Math.hypot(x * 1.5, (z + radius * 0.50) * 0.38);
+                double f4 = radius * 0.13 - Math.hypot((x - radius * 0.26) * 1.5, (z + radius * 0.42) * 0.42);
+                double f5 = radius * 0.12 - Math.hypot((x - radius * 0.48) * 1.4, (z + radius * 0.22) * 0.52);
+                yield Math.max(palm, Math.max(Math.max(f1, f2), Math.max(f3, Math.max(f4, f5)))) + 6 * n;
+            }
+            case SPLIT -> Math.min(radius - distance + 14 * n,
+                    Math.abs(x - 24 * Math.sin(z / (radius * 0.25))) - radius * 0.095);
+            case ARCHIPELAGO -> {
+                double main = radius * 0.50 - Math.hypot(x, z + radius * 0.10);
+                double best = main;
+                for (int k = 0; k < 5; k++) {
+                    double ang = k * Math.TAU / 5.0 + (salt & 15) * 0.4;
+                    double ox = radius * 0.60 * Math.cos(ang);
+                    double oz = radius * 0.60 * Math.sin(ang);
+                    best = Math.max(best, radius * 0.27 - Math.hypot(x - ox, z - oz));
+                }
+                yield best + 10 * n;
+            }
+            case COVE -> Math.min(radius - distance + 15 * n,
+                    Math.hypot(x * 0.90, z - radius * 0.82) - radius * 0.42 + 6 * n);
             default -> SmpPorts.get(shape)!=null ? SmpPorts.get(shape).edge(x,z,radius,distance,n) : radius-distance+12*n;
         };
     }

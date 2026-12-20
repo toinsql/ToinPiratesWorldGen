@@ -122,7 +122,10 @@ final class SmpEcology {
         int x=cp.getMiddleBlockX(), z=cp.getMiddleBlockZ();
         var island=source.layout().cellAt(x,z);
         int k=island.biomeIndex();
-        if(!SmpSalmoura.natural(k)) return;
+        var outerDef=source.chart().definition(island);
+        boolean outerSurface=source.chart().atlas.version()==2 && SmpOuterSeas.isOuterSurface(outerDef);
+        if(!SmpSalmoura.natural(k) && !outerSurface) return;
+        if(outerSurface) SmpOuterSeas.spawnVillagers(level,generator,island,outerDef,cp);
         if (k == SmpTerrain.ARCHERY && source.chart().atlas.version() == 2)
             SmpArcheryVillage.residents(level, cp, island);
         var port=SmpPorts.get(k);
@@ -243,7 +246,12 @@ final class SmpEcology {
                 boolean mapleSoil=k==SmpTerrain.MAPLES && source.chart().atlas.version()==2
                         && key.getNamespace().equals("regions_unexplored")
                         && java.util.Set.of("silt_grass_block","silt_dirt","silt_podzol").contains(key.getPath());
-                if(y<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || mapleSoil)
+                boolean outerSoil=outerSurface && (soil.is(net.minecraft.tags.BlockTags.SAND)
+                        || soil.is(net.minecraft.tags.BlockTags.SNOW)
+                        || soil.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
+                        || soil.is(net.minecraft.tags.BlockTags.ICE)
+                        || soil.is(Blocks.MOSS_BLOCK) || soil.is(Blocks.SCULK));
+                if(y<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || mapleSoil || outerSoil)
                         || !chunk.getBlockState(feet).getFluidState().isEmpty()
                         || !species(source,feet).contains(id)) continue;
                 var box=type.getDimensions().makeBoundingBox(u+.5,y+1,v+.5);

@@ -85,7 +85,11 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
             case "ilha_tropical", "ilha_da_musica", "ilha_dos_campos", "ilha_das_mulheres",
                     "ilha_dos_homens", "ilha_pirata", "ilha_do_japao", "ilha_da_grecia",
                     "ilha_dos_espadachins", "ilha_do_coliseu", "ilha_dos_peixes", "porto_celeste" -> rng.nextInt(700,1001);
-            default -> rng.nextInt(500,701);
+            default -> switch (def.sea) {
+                case "americio", "selenio" -> rng.nextInt(1000,1351);
+                case "larimar", "heliotropio" -> rng.nextInt(750,1051);
+                default -> rng.nextInt(500,701);
+            };
         };
     }
 
