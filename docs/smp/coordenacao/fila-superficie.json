@@ -107,28 +107,28 @@
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-03",
-    "estado": "Integrada (ilha-03 fazendo upgrade de marco cinemático antes do QA)",
+    "estado": "Integrada 100% com marcos próprios 9bbf6d2 (pronta para QA Flash)",
     "repetivel": false
   },
   "ilha_da_cachoeira": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-03",
-    "estado": "Integrada (ilha-03 fazendo upgrade de marco cinemático antes do QA)",
+    "estado": "Integrada 100% com marcos próprios 9bbf6d2 (pronta para QA Flash)",
     "repetivel": false
   },
   "ilha_de_poseidon": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-03",
-    "estado": "Integrada (ilha-03 fazendo upgrade de marco cinemático antes do QA)",
+    "estado": "Integrada 100% com marcos próprios 9bbf6d2 (pronta para QA Flash)",
     "repetivel": false
   },
   "ilha_das_sereias": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-03",
-    "estado": "Integrada (ilha-03 fazendo upgrade de marco cinemático antes do QA)",
+    "estado": "Integrada 100% com marcos próprios 9bbf6d2 (pronta para QA Flash)",
     "repetivel": false
   },
   "ilha_submersa": {

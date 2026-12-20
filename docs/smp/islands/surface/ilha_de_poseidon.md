@@ -1,13 +1,13 @@
 # ilha_de_poseidon
 
 - **Ilha** · Ocupação pontual. Santuário costeiro de prismarinho com ruínas de mergulho.
-- **Peças** · Marco e descobertas abaixo, com implantação por seed e proteção do motor antes da vegetação.
+- **Peças** · Templo colunado, tridente com três pontas no patamar lateral e seis descobertas de mergulho.
 - **Vistas** · Do mar, ver escadaria, templo ao alto e tridente erguido ao lado. Também ver anel e ossada submersos. Conceito em `docs/smp/references/conceitos/ilha_de_poseidon.jpg`.
-- **Prova de conclusão** · Subir do ancoradouro até o templo, mergulhar até o anel e achar a cripta. Conferir escadaria, apoio costeiro, visibilidade e oxigênio. Tridente monumental pendente.
+- **Prova de conclusão** · Subir do ancoradouro até o templo, mergulhar até o anel e achar a cripta. Conferir escadaria, apoio costeiro, visibilidade e oxigênio. Conferir o tridente inteiro no mesmo enquadramento do templo, o apoio do plinto e o acesso lateral.
 
 ## Seleção
 
-O Parthenon do YUNG's Better Ocean Monuments é colunado e tem planta de 50×25. Preferido ao início de 105×113 do mesmo mod, que inclui conectores e base muito larga. Atlantis e Kingdom of Poseidon eram pagos.
+O Parthenon do YUNG's Better Ocean Monuments é colunado e tem planta de 50×25. Preferido ao início de 105×113 do mesmo mod, que inclui conectores e base muito larga. Atlantis e Kingdom of Poseidon eram pagos. O tridente próprio de prismarinho, ouro e lanternas marinhas foi incorporado ao mesmo modelo para preservar sua posição ao lado do templo a cada seed.
 
 Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 prévias). Modelos do modpack e da biblioteca permanecem em NBT local. A disponibilidade local não autoriza redistribuir os arquivos. A prova em jogo e a aprovação cabem à principal.
 
@@ -18,3 +18,7 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 - `poseidon_anel_do_conduite` · sunken-spires-1.0.jar · `data/joshie/structure/conduit_ruins_3.nbt` · 27×20×35 · prévia `3205c36a`.
 - `poseidon_ossada` · sunken-spires-1.0.jar · `data/joshie/structure/prismarine_fossil_large.nbt` · 21×19×31 · prévia `b9638bbd`.
 - `poseidon_fossil` · sunken-spires-1.0.jar · `data/joshie/structure/prismarine_fossil_1.nbt` · 18×7×11 · prévia `268a37ed`.
+
+## FLASH-SUP-UPGRADE-03
+
+`poseidon_templo` · Parthenon ampliado com tridente e patamar próprios, `tools/outer_ilha_03.py` · os dois volumes giram como um conjunto.

@@ -1297,11 +1297,11 @@ public final class NaturalClientQa {
                   span = Math.max(first.model().width(), first.model().length());
                   mh = 8;
                   for (var c : first.model().cells()) if (c.y() > mh) mh = c.y();
-                  double dDist = Math.max(30.0, span * 0.72 + 18.0);
-                  double dEyeY = Math.min(312.0, ly + Math.max(18.0, mh * 0.65 + 10.0));
-                  double dLookY = Math.min(310.0, ly + Math.max(5.0, mh * 0.38));
+                  double dDist = Math.min(64.0, Math.max(28.0, span * 0.68 + 16.0));
+                  double dEyeY = Math.min(308.0, ly + Math.max(18.0, mh * 0.65 + 10.0));
+                  double dLookY = Math.min(306.0, ly + Math.max(5.0, mh * 0.38));
                   views.add(new Shot(id + "-destino",
-                          new Vec3(lx + dDist * 0.68, dEyeY, lz + dDist),
+                          new Vec3(lx + dDist * 0.62, dEyeY, lz + dDist),
                           new Vec3(lx + 0.5, dLookY, lz + 0.5), false));
                   int extraShots = 0;
                   int step = Math.max(1, (outerPlaced.size() - 1) / 4);
@@ -1310,35 +1310,35 @@ public final class NaturalClientQa {
                      int oSpan = Math.max(os.model().width(), os.model().length());
                      int oH = 6;
                      for (var c : os.model().cells()) if (c.y() > oH) oH = c.y();
-                     double oDist = Math.max(18.0, oSpan * 0.72 + 10.0);
+                     double oDist = Math.min(58.0, Math.max(18.0, oSpan * 0.72 + 10.0));
                      views.add(new Shot(id + "-posto-" + os.name(),
-                             new Vec3(os.x() + oDist * 0.65, Math.min(312.0, os.y() + Math.max(12.0, oH * 0.65 + 7.0)), os.z() + oDist),
+                             new Vec3(os.x() + oDist * 0.58, Math.min(308.0, os.y() + Math.max(12.0, oH * 0.65 + 7.0)), os.z() + oDist),
                              new Vec3(os.x() + 0.5, os.y() + Math.max(3.0, oH * 0.35), os.z() + 0.5), false));
                      extraShots++;
                   }
                }
-               double pDist = Math.max(68.0, span * 1.15 + 46.0);
+               double pDist = Math.min(62.0, Math.max(42.0, span * 0.72 + 20.0));
                views.add(new Shot(id + "-panorama",
-                       new Vec3(lx + pDist * 0.62, Math.min(316.0, ly + Math.max(58.0, mh + 42.0)), lz + pDist),
-                       new Vec3(lx + 0.5, Math.min(300.0, ly + Math.max(8.0, mh * 0.3)), lz + 0.5), false));
-               int gOff = span / 2 + 18;
+                       new Vec3(lx + pDist * 0.55, Math.min(306.0, ly + Math.max(52.0, mh + 34.0)), lz + pDist),
+                       new Vec3(lx + 0.5, Math.min(295.0, ly + Math.max(8.0, mh * 0.3)), lz + 0.5), false));
+               int gOff = Math.min(54, span / 2 + 16);
                int gy = Math.max(65, generator.getBaseHeight(lx, lz + gOff, Types.WORLD_SURFACE_WG, level, random) + 2);
                views.add(new Shot(id + "-chao",
-                       new Vec3(lx + 0.5, Math.min(312.0, gy), lz + gOff + 0.5),
-                       new Vec3(lx + 0.5, Math.min(308.0, ly + Math.max(6.0, mh * 0.36)), lz + 0.5), false));
+                       new Vec3(lx + 0.5, Math.min(308.0, gy), lz + gOff + 0.5),
+                       new Vec3(lx + 0.5, Math.min(304.0, ly + Math.max(6.0, mh * 0.36)), lz + 0.5), false));
                int coastOff = (int) r + 150 + Math.abs(lz - island.z());
                while (coastOff > 0 && island.interior(lx, lz + coastOff) < 0.0) coastOff--;
-               int seaOff = coastOff + 42;
+               int seaOff = coastOff + 38;
                int seaZ = lz + seaOff;
-               double seaLookZ = seaOff > 190 ? (lz + Math.max(0, coastOff - 36)) : (lz + 0.5);
+               double seaLookZ = seaOff > 82 ? (seaZ - 76.0) : (lz + 0.5);
                int shoreY = Math.max(70, generator.getBaseHeight(lx, (int) seaLookZ, Types.WORLD_SURFACE_WG, level, random) + 12);
                views.add(new Shot(id + "-mar",
                        new Vec3(lx + 0.5, 72.0, seaZ + 0.5),
-                       new Vec3(lx + 0.5, seaOff > 190 ? shoreY : Math.min(300.0, Math.max(72.0, ly + mh * 0.38)), seaLookZ), false));
-               double nDist = Math.max(32.0, span * 0.78 + 18.0);
+                       new Vec3(lx + 0.5, seaOff > 82 ? shoreY : Math.min(298.0, Math.max(72.0, ly + mh * 0.38)), seaLookZ), false));
+               double nDist = Math.min(64.0, Math.max(30.0, span * 0.72 + 16.0));
                views.add(new Shot(id + "-noite",
-                       new Vec3(lx + nDist * 0.72, Math.min(312.0, ly + Math.max(20.0, mh * 0.58 + 10.0)), lz + nDist * 0.92),
-                       new Vec3(lx + 0.5, Math.min(308.0, ly + Math.max(6.0, mh * 0.38)), lz + 0.5), false));
+                       new Vec3(lx + nDist * 0.65, Math.min(308.0, ly + Math.max(20.0, mh * 0.58 + 10.0)), lz + nDist * 0.90),
+                       new Vec3(lx + 0.5, Math.min(304.0, ly + Math.max(6.0, mh * 0.38)), lz + 0.5), false));
                continue;
             }
             if(SmpClownPlacement.active(source,island)) {

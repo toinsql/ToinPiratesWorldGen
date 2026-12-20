@@ -61,7 +61,7 @@ SOURCES = {
     "estrela_ruina": (VOYAGER, "data/mvs/structure/ruins/statue_ruins.nbt"),
 
     # ilha_da_fonte
-    "fonte_bacia_de_pedra": (None, "grand-deepslate-fountain.nbt"),
+    "fonte_fonte_de_cobre": (None, "grand-deepslate-fountain.nbt"),
     "fonte_pavilhao": (CREATE_SETTLEMENTS, "data/create_ltab/structure/plains/watermill.nbt"),
     "fonte_gruta_mineral": (CREATE_SETTLEMENTS, "data/create_ltab/structure/cave_ruins/cave_ruin1.nbt"),
     "fonte_fissura": (VOYAGER, "data/mvs/structure/other_decoration/mine_with_campsite.nbt"),
@@ -419,6 +419,20 @@ def convert(template, model, known, substitutions):
     if model == "magos_dormitorio":
         furnish_magos_dormitory(positions, palette)
 
+    if model == "poseidon_templo":
+        if bounds != (50, 24, 25):
+            raise ValueError(f"{model}: review trident layout for new temple bounds {bounds}")
+        trident = poseidon_trident()
+        for x in range(-17, -7):
+            for z in range(-2, 3):
+                trident.setdefault((x, 0, z), "dark_prismarine")
+                trident.setdefault((x, 1, z), "prismarine_brick_slab")
+        for (x, y, z), block in trident.items():
+            point = (x + 67, y, z + 12)
+            if point in positions:
+                raise ValueError(f"{model}: trident overlaps the temple at {point}")
+            positions[point] = generated_palette_entry(block, palette, known)
+
     axes = list(zip(*positions, strict=True))
     x0, y0, z0 = map(min, axes)
     width, height, length = [max(values) - min(values) + 1 for values in axes]
@@ -492,6 +506,278 @@ def carved_pumpkin():
     })
 
 
+WATERFALL = ("water", {"level": "8"})
+WATER_SOURCE = "water"
+
+
+def generated_palette_entry(block, palette, known):
+    name, properties = (block, {}) if isinstance(block, str) else block
+    name = f"minecraft:{name}"
+    if name not in known:
+        raise ValueError(f"Unknown generated block {name}")
+    state = nbt.Compound({"Name": nbt.String(name)})
+    if properties:
+        state["Properties"] = nbt.Compound({
+            key: nbt.String(value) for key, value in properties.items()
+        })
+    key = state.snbt()
+    if key not in palette:
+        palette[key] = (len(palette), state)
+    return palette[key][0]
+
+
+def generated_template(cells, known):
+    axes = list(zip(*cells, strict=True))
+    origin = tuple(map(min, axes))
+    size = [max(values) - low + 1 for values, low in zip(axes, origin, strict=True)]
+    palette = {}
+    blocks = []
+    for point, block in cells.items():
+        position = [v - low for v, low in zip(point, origin, strict=True)]
+        state = generated_palette_entry(block, palette, known)
+        blocks.append(nbt.Compound({
+            "pos": nbt.List[nbt.Int](position),
+            "state": nbt.Int(state),
+        }))
+    return nbt.Compound({
+        "size": nbt.List[nbt.Int](size),
+        "palette": nbt.List[nbt.Compound](state for _, state in palette.values()),
+        "blocks": nbt.List[nbt.Compound](blocks),
+    })
+
+
+def mineral_terraces():
+    cells = {}
+    terraces = (
+        (-2, 12, 2, 18, 9),
+        (1, 0, 7, 15, 9),
+        (-2, -12, 12, 12, 8),
+    )
+    for cx, cz, floor, rx, rz in terraces:
+        for z in range(cz - rz - 2, cz + rz + 3):
+            for x in range(cx - rx - 2, cx + rx + 3):
+                edge = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2
+                variation = 0.07 * math.sin(x * 0.64 + z * 0.51)
+                if edge > 1.29 + variation:
+                    continue
+                inner = edge < 0.72 + variation
+                if edge > 0.98 + variation:
+                    top = min(floor + 1, max(0, round((1.29 + variation - edge) * 21)))
+                else:
+                    top = floor if inner else floor + 2 + (x + z) % 2
+                for y in range(top + 1):
+                    if y == top and not inner:
+                        cells[x, y, z] = "smooth_quartz" if (x - z) % 5 == 0 else "calcite"
+                    else:
+                        cells[x, y, z] = "calcite" if (x + 2 * z + y) % 5 else "white_terracotta"
+    for cx, cz, floor, rx, rz in terraces:
+        for z in range(cz - rz, cz + rz + 1):
+            for x in range(cx - rx, cx + rx + 1):
+                edge = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2
+                if edge < 0.68 + 0.07 * math.sin(x * 0.64 + z * 0.51):
+                    if (x, floor + 2, z) not in cells:
+                        cells[x, floor + 1, z] = WATER_SOURCE
+    # Join the three basins in series through short stone-lined spillways.
+    for cx, cz, top, bottom in ((-2, -12, 13, 8), (0, 0, 8, 3)):
+        for offset in range(5, 11):
+            z = cz + offset
+            for x in range(cx - 2, cx + 3):
+                for y in range(bottom - 1, top + 2):
+                    if x in (cx - 2, cx + 2) or y == bottom - 1:
+                        cells[x, y, z] = "calcite"
+                    elif y == top and offset <= 8:
+                        cells[x, y, z] = WATER_SOURCE
+                    elif y < top and offset >= 8:
+                        cells[x, y, z] = WATERFALL
+    # A continuous dry ledge and stair approach runs up the eastern bank.
+    for z in range(-20, 23):
+        y = min(16, max(0, (23 - z) // 2))
+        ridge = 18 - max(0, (7 - z) // 6) + round(1.3 * math.sin(z * 0.23))
+        for x in range(ridge - 1, ridge + 3):
+            for support_y in range(y):
+                # Step the approach into the rock with a thinner outer edge.
+                inner_edge = ridge - 1
+                if x <= inner_edge + (y - support_y) // 3:
+                    cells[x, support_y, z] = "calcite"
+            cells[x, y, z] = "smooth_quartz"
+        if z % 7 == 0:
+            cells[ridge + 2, y + 1, z] = "sea_lantern"
+    return cells
+
+
+def coastal_waterfall():
+    cells = {}
+    for y in range(46):
+        for z in range(-23, 10):
+            for x in range(-24, 25):
+                tapered_x = 24 - y * 0.21 + 2 * math.sin(z * 0.35)
+                tapered_z = 17 - y * 0.14
+                mass = (x / tapered_x) ** 2 + ((z + 7) / tapered_z) ** 2
+                rough = 0.11 * math.sin(x * 0.63 + y * 0.31) + 0.07 * math.cos(z * 0.85)
+                crown = 39 + round(5 * math.sin(x * 0.22) * math.cos(z * 0.19) + 3 * math.sin(z * 0.31))
+                if y > crown and z < 5:
+                    continue
+                if mass > 1 + rough:
+                    continue
+                if abs(x) <= 4 and z >= 6 and y < 41:
+                    continue
+                if abs(x) <= 7 and 0 <= z <= 8 and 5 <= y <= 10:
+                    continue
+                wet = abs(x) <= 7 and z >= 3
+                if (y in (16, 27, 39) or y == crown) and not wet:
+                    material = "moss_block"
+                elif wet:
+                    material = "tuff" if (x - z + y) % 4 else "mossy_cobblestone"
+                else:
+                    material = ("stone", "andesite", "tuff", "mossy_cobblestone")[(x + 3*z + y//4) % 4]
+                cells[x, y, z] = material
+    # Put the water in the open so the upper lip and sea contact remain visible.
+    for x in range(-4, 5):
+        for z in range(1, 10):
+            cells[x, 41, z] = "tuff"
+            cells[x, 42, z] = WATER_SOURCE
+        for y in range(42):
+            cells[x, y, 10] = WATERFALL
+            if abs(x) <= 2:
+                cells[x, y, 11] = WATERFALL
+        cells[x, 42, 10] = WATER_SOURCE
+
+    for z in range(0, 10):
+        for x in (-5, 5):
+            for y in (41, 42, 43):
+                cells[x, y, z] = "mossy_cobblestone"
+    for x in range(-5, 6):
+        cells[x, 42, 0] = "tuff"
+    for x, z in ((-10, -12), (8, -13), (13, -6)):
+        base = max((y for xx, y, zz in cells if xx == x and zz == z), default=0)
+        for y in range(base + 1, base + 4):
+            cells[x, y, z] = "oak_log"
+        for dx in range(-2, 3):
+            for dz in range(-2, 3):
+                if dx * dx + dz * dz <= 5:
+                    cells[x + dx, base + 4, z + dz] = ("oak_leaves", {"persistent": "true"})
+        cells[x, base + 5, z] = ("oak_leaves", {"persistent": "true"})
+
+    for x in range(-6, 12):
+        for z in range(7, 10):
+            cells[x, 4, z] = "mossy_cobblestone"
+    for x in range(8, 11):
+        cells[x, 3, 10] = ("spruce_stairs", {"facing": "north"})
+    cells[-4, 5, 2] = "barrel"
+    cells[-3, 6, 2] = "sea_lantern"
+
+    for x in range(9, 23):
+        for z in range(10, 24):
+            cells[x, 2, z] = "spruce_planks"
+    for x, z in ((9, 10), (22, 10), (9, 22), (22, 22), (15, 22)):
+        for y in range(3):
+            cells[x, y, z] = "stripped_spruce_log"
+    for x in range(13, 18):
+        cells[x, 1, 23] = ("spruce_stairs", {"facing": "north"})
+        cells[x, 0, 24] = ("spruce_stairs", {"facing": "north"})
+    # Climb past two observation landings to a ledge beside the source pool.
+    for y in range(3, 43):
+        cells[14, y, 8] = "stripped_spruce_log"
+        if y not in (15, 29):
+            cells[14, y, 9] = ("ladder", {"facing": "south"})
+    for y in (15, 29, 42):
+        for x in range(14, 20):
+            for z in range(9, 13):
+                if x != 14 or z != 9:
+                    cells[x, y, z] = "spruce_planks"
+            cells[x, y + 1, 12] = "spruce_fence"
+        cells[19, y + 1, 10] = "lantern"
+        if y < 42:
+            cells[14, y, 9] = ("ladder", {"facing": "south"})
+    for x in range(5, 15):
+        cells[x, 42, 9] = "spruce_planks"
+    return cells
+
+
+def poseidon_trident():
+    cells = {}
+    for x in range(-10, 11):
+        for z in range(-5, 6):
+            border = abs(x) >= 9 or abs(z) >= 4
+            if (x / 11) ** 2 + (z / 6) ** 2 <= 1:
+                for y in range(3 if border else 5):
+                    cells[x, y, z] = "dark_prismarine" if border else "prismarine_bricks"
+    for x in range(-3, 4):
+        for z in range(-1, 2):
+            for y in range(5, 7):
+                cells[x, y, z] = "gold_block"
+    for y in range(7, 59):
+        lean = (y - 6) // 15
+        radius = 1 if y < 55 else 0
+        for x in range(lean - radius, lean + radius + 1):
+            for z in range(-radius, radius + 1):
+                cells[x, y, z] = "prismarine_bricks" if z <= 0 else "dark_prismarine"
+        if y in (10, 31, 40, 54, 57):
+            cells[lean, y, 1 if radius else 0] = "gold_block"
+    for direction in (-1, 1):
+        # The curved shoulders rise into two tapered outer prongs.
+        for y in range(32, 56):
+            t = (y - 32) / 23
+            bend = math.sin(t * math.pi / 2)
+            x0 = 2 + direction * round(13 * bend)
+            for x in range(x0 - (1 if y < 53 else 0), x0 + (2 if y < 53 else 1)):
+                for z in range(-1, 2):
+                    cells[x, y, z] = "prismarine" if z <= 0 else "dark_prismarine"
+            if y in (41, 50, 54):
+                cells[x0, y, 1] = "gold_block"
+            if y in (40, 48):
+                cells[x0, y, 0] = "sea_lantern"
+    for x in range(-8, 13):
+        y = 35 + abs(x - 2) // 4
+        cells[x, y, 0] = "prismarine_bricks"
+        cells[x, y, 1] = "dark_prismarine"
+    return cells
+
+
+def coral_arch(outer_radius, crown, warm):
+    cells = {}
+    colors = (
+        ("pink_terracotta", "magenta_concrete", "orange_terracotta", "pink_concrete", "red_terracotta")
+        if warm else
+        ("cyan_terracotta", "light_blue_concrete", "purple_terracotta", "magenta_terracotta", "blue_concrete")
+    )
+    # Real coral grows in small wet pockets at the springings. Solid colored blocks form the dry crown.
+    wet_coral = ("brain_coral_block", "fire_coral_block") if warm else ("tube_coral_block", "bubble_coral_block")
+    for base_x in (-outer_radius, outer_radius):
+        for z in range(-7, 8):
+            for x in range(base_x - 4, base_x + 5):
+                if ((x - base_x) / 5) ** 2 + (z / 7) ** 2 > 1:
+                    continue
+                cells[x, 0, z] = "calcite"
+                if abs(z) <= 4 and abs(x - base_x) <= 3:
+                    cells[x, 1, z] = (wet_coral[(x + z) % 2] if (x - z) % 4 == 0
+                                      else WATER_SOURCE)
+                else:
+                    cells[x, 1, z] = "prismarine" if (x + z) % 3 == 0 else "calcite"
+        for x in (base_x - 1, base_x + 1):
+            cells[x, 2, 3] = "sea_lantern"
+
+    for x in range(-outer_radius - 4, outer_radius + 5):
+        for y in range(2, crown + 6):
+            for z in range(-6, 7):
+                curve = math.sqrt((x / outer_radius) ** 2 + ((y - 2) / crown) ** 2)
+                taper = 0.16 + 0.035 * math.sin(y + x * 0.8 + z)
+                if abs(curve - 1) >= taper or abs(z) > 5 - y * 0.08 + math.sin(x * 0.52):
+                    continue
+                cells[x, y, z] = colors[(x // 4 + y // 4 + z // 3) % len(colors)]
+    for branch, x0 in enumerate((-outer_radius, -outer_radius + 6, outer_radius - 6, outer_radius)):
+        start = 6 if branch in (0, 3) else crown - 7
+        direction = -1 if x0 < 0 else 1
+        for step in range(7):
+            y = start + step
+            x = x0 + direction * step // 2
+            for spread in range(-1, 2):
+                cells[x + spread, y, 4] = colors[(branch + step // 2) % len(colors)]
+            if step == 5:
+                cells[x, y, 5] = "sea_lantern"
+    return cells
+
+
 def find_jar(mods, name):
     for folder in mods:
         path = folder / name
@@ -511,7 +797,13 @@ def build(mods, pack, vanilla, output):
     if len(ids) != len(profiles) or len(set(wanted)) != len(wanted):
         raise ValueError("Duplicate surface island or structure")
     generated = {"halloween_abobora_do_caderno": carved_pumpkin}
-    expected_models = SOURCES.keys() | generated.keys()
+    built = {
+        "fonte_terracos_minerais": mineral_terraces,
+        "cachoeira_falesia_da_queda": coastal_waterfall,
+        "sereias_arco_de_coral_quente": lambda: coral_arch(17, 24, True),
+        "sereias_arco_de_coral_frio": lambda: coral_arch(16, 22, False),
+    }
+    expected_models = SOURCES.keys() | generated.keys() | built.keys()
     if set(wanted) != expected_models:
         raise ValueError(f"Profile and source mismatch: {set(wanted) ^ expected_models}")
 
@@ -526,6 +818,9 @@ def build(mods, pack, vanilla, output):
         library = nbt.File()
         substitutions = set()
         for name in wanted:
+            if name in built:
+                library[name] = convert(generated_template(built[name](), known), name, known, substitutions)
+                continue
             if name in generated:
                 library[name] = convert(generated[name](), name, known, substitutions)
                 continue

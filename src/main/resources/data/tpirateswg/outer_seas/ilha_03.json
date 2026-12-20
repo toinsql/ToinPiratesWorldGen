@@ -217,13 +217,13 @@
     "library": "outer_ilha_03",
     "contour": "natural",
     "landmark": {
-      "model": "fonte_bacia_de_pedra",
+      "model": "fonte_terracos_minerais",
       "ground": "land",
       "minRadius": 28,
       "maxRadius": 425,
-      "maxSlope": 5,
-      "supportDepth": 9,
-      "supportBlock": "minecraft:tuff",
+      "maxSlope": 7,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:calcite",
       "turn": -1
     },
     "cluster": [],
@@ -287,6 +287,16 @@
         "supportDepth": 7,
         "supportBlock": "minecraft:tuff",
         "turn": -1
+      },
+      {
+        "model": "fonte_fonte_de_cobre",
+        "ground": "land",
+        "minRadius": 220,
+        "maxRadius": 570,
+        "maxSlope": 5,
+        "supportDepth": 9,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
       }
     ],
     "pickDiscoveries": 0,
@@ -298,14 +308,14 @@
     "library": "outer_ilha_03",
     "contour": "cove",
     "landmark": {
-      "model": "cachoeira_rochedo",
+      "model": "cachoeira_falesia_da_queda",
       "ground": "tidal",
       "minRadius": 28,
       "maxRadius": 425,
-      "maxSlope": 4,
+      "maxSlope": 7,
       "supportDepth": 9,
-      "supportBlock": "minecraft:cobblestone",
-      "turn": -1
+      "supportBlock": "minecraft:tuff",
+      "turn": 0
     },
     "cluster": [],
     "discoveries": [
@@ -358,6 +368,16 @@
         "supportDepth": 7,
         "supportBlock": "minecraft:cobblestone",
         "turn": -1
+      },
+      {
+        "model": "cachoeira_rochedo",
+        "ground": "tidal",
+        "minRadius": 180,
+        "maxRadius": 570,
+        "maxSlope": 6,
+        "supportDepth": 9,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
       }
     ],
     "pickDiscoveries": 0,
@@ -373,12 +393,12 @@
       "ground": "coast",
       "minRadius": 28,
       "maxRadius": 425,
-      "maxSlope": 4,
-      "supportDepth": 9,
+      "maxSlope": 9,
+      "supportDepth": 12,
       "supportBlock": "minecraft:prismarine",
-      "minInland": 34,
-      "maxInland": 130,
-      "turn": -1
+      "minInland": 48,
+      "maxInland": 144,
+      "turn": 0
     },
     "cluster": [],
     "discoveries": [
@@ -499,6 +519,26 @@
         "maxRadius": 167,
         "maxSlope": 4,
         "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_arco_de_coral_quente",
+        "ground": "tidal",
+        "minRadius": 62,
+        "maxRadius": 175,
+        "maxSlope": 5,
+        "supportDepth": 9,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_arco_de_coral_frio",
+        "ground": "tidal",
+        "minRadius": 90,
+        "maxRadius": 200,
+        "maxSlope": 5,
+        "supportDepth": 9,
         "supportBlock": "minecraft:calcite",
         "turn": -1
       }
