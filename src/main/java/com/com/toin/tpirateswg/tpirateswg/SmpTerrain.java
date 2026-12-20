@@ -82,9 +82,18 @@ final class SmpTerrain {
             case RING -> Math.min(radius-distance+8*n,distance-radius*.41+4*n);
             case STAR -> radius*(.72+.26*Math.sin(5*Math.atan2(x,z)))-distance+5*n;
             case EGG -> radius-Math.hypot(x*(1.25-.2*z/radius),z)+4*n;
-            case SKULL -> Math.min(Math.max(radius*.83-Math.hypot(x,z+radius*.16),
-                    Math.min(radius*.46-Math.abs(x), radius*.94-Math.abs(z))),
-                    Math.hypot(Math.abs(x)-.32*radius,z+.07*radius)-.18*radius)+4*n;
+            case SKULL -> {
+                double cranium = radius * 0.84 - Math.hypot(x * 0.96, z + radius * 0.16);
+                double jaw = Math.min(radius * 0.44 - Math.abs(x), radius * 0.93 - z);
+                double teethCut = z > radius * 0.70
+                        ? (radius * 0.93 - z) - radius * 0.085 * Math.pow(Math.sin(x / (radius * 0.11) * Math.PI), 2)
+                        : jaw;
+                double lowerJaw = Math.min(jaw, teethCut);
+                double body = Math.max(cranium, z > 0 ? lowerJaw : -radius);
+                double eyes = Math.hypot(Math.abs(x) - 0.30 * radius, z + 0.06 * radius) - 0.16 * radius;
+                double nose = Math.hypot(x * 1.45, z - 0.22 * radius) - 0.095 * radius;
+                yield Math.min(body, Math.min(eyes, nose)) + 4 * n;
+            }
             case TINY -> .5-distance;
             case WHIRLPOOL -> {
                 double a = Math.atan2(z, x);

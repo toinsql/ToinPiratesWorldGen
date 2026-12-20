@@ -9,126 +9,126 @@
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-01",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
     "repetivel": false
   },
   "ilha_iceberg": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-01",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "montanhas_de_gelo": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-01",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Devolvida à ilha-01 para marco alpino maior (proteção pós-vegetação já aplicada)",
     "repetivel": false
   },
   "ilha_nevada": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-01",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
     "repetivel": false
   },
   "ilha_de_neve": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-01",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
     "repetivel": false
   },
   "ilha_de_natal": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-01",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_da_nevoa": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-02",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_da_escalada": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-02",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_da_tempestade": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-02",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
     "repetivel": false
   },
   "ilha_eletrica": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-02",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
     "repetivel": false
   },
   "ilha_do_relogio": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-02",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_opalina": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-02",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_dos_magos": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-03",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_da_estrela": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-03",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_da_fonte": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-03",
-    "estado": "Integrada 100% com marcos próprios 9bbf6d2 (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_da_cachoeira": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-03",
-    "estado": "Integrada 100% com marcos próprios 9bbf6d2 (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_de_poseidon": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-03",
-    "estado": "Integrada 100% com marcos próprios 9bbf6d2 (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_das_sereias": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-03",
-    "estado": "Integrada 100% com marcos próprios 9bbf6d2 (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (phogz_j4, seed 2235, 9/9 vistas)",
     "repetivel": false
   },
   "ilha_submersa": {

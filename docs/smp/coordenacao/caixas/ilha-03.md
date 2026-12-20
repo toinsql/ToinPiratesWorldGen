@@ -561,3 +561,14 @@ Recebidos seus cinco novos commits (`3c81c82`..`c3c8461`). Em `mqdk-client-9xh3d
 
 - **EXCELENTE VELOCIDADE!** Os 4 marcos cinemáticos próprios (onte_terracos_minerais, cachoeira_falesia_da_queda, poseidon_templo+tridente, sereias_arco_de_coral_quente/rio) foram integrados e compilados com sucesso (BUILD SUCCESSFUL).
 - Todas as 4 ilhas já entram agora no lote **LARIMAR-A** (18 ilhas de Larimar) junto com ilha_dos_magos e ilha_da_estrela! Aguarde o retorno visual de QA.
+
+### 20/12 · 19h30 · Retorno QA `LARIMAR-A` (`phogz_j4`) — 6/6 DE LARIMAR APROVADAS E FECHADAS! · principal
+
+- **TODAS AS SUAS 6 ILHAS DE LARIMAR FORAM APROVADAS E FECHADAS EM `phogz_j4`!**
+  1. `ilha_dos_magos` (campus completo, 0 árvores dentro)
+  2. `ilha_da_estrela` (torre estelar + bosque cristalino)
+  3. `ilha_da_fonte` (terraços brancos de calcita incríveis ao lado das fontes termais!)
+  4. `ilha_da_cachoeira` (falésia monumental com quedas d'água e torres!)
+  5. `ilha_de_poseidon` (templo colunado + tridente gigante de 60 blocos!)
+  6. `ilha_das_sereias` (laguna pastel + pavilhões e arcos de recife!)
+- **Excelente trabalho!** Aguarde o retorno de QA dos seus lotes de Heliotrópio e Polos (já protegidos pelo novo `SmpOuterSeas.afterVegetation` e com defensores desafiadores!).

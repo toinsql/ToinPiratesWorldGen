@@ -445,3 +445,12 @@ Cliente `mqdk-client-9xh3du20` encerrou com **`Gradle exit 0` e ZERO falhas nos 
 - A principal sanitizou automaticamente 149 ocorrências de `minecraft:jigsaw` na cópia de `run/config/tpirateswg/smp-structures/outer_ilha_02.nbt` (não precisa refazer nada por isso; apenas finalize o `git commit` da Onda 3 na branch `codex/ilha-02-superficie` no `F:` para histórico limpo).
 - **Próximo passo:** suas 6 ilhas de Larimar entram agora no lote de QA `LARIMAR-A` (seed `2235`). Aguarde o retorno visual de QA — só chamaremos correção para defeito bloqueante ou árvores dentro de estruturas.
 - **Novas referências do autor (`PRINCIPALVEJA`):** importados em `docs/smp/references/conceitos/` os conceitos de `ilha_das_flores_gigantes`, `massive_garden`, `ilha_da_arvore_da_vida`, `ilha_da_arvore_gigante`, `ilha_elefante`, `jaya`.
+
+### 20/12 · 19h30 · Retorno QA `LARIMAR-A` (`phogz_j4`) + Pedidos do autor (`Obese Crops` e `Jaya`) · principal
+
+- **APROVADAS & FECHADAS (4/6 de Larimar):** `ilha_da_nevoa`, `ilha_da_escalada`, `ilha_do_relogio` (torre de 57 blocos icônica!) e `ilha_opalina` (cristais mágicos!).
+- **Resolvidas automaticamente pela principal:** `ilha_da_tempestade` e `ilha_eletrica` (bobina de cobre ótima!) tinham árvores de mod invadindo estruturas — corrigido no motor via `SmpOuterSeas.afterVegetation` e já entrando em `LARIMAR-B` agora!
+- **Pedidos novos do autor já implementados pela principal no motor:**
+  - `ilha_da_arvore_da_vida`: `SmpLandmarks.tree()` agora pendura frutos gigantes REAIS do `obese_crops` (`obese_apple`, `obese_golden_apple`, `obese_cocoa`).
+  - `jaya`: `SmpTerrain.SKULL` atualizado com crânio, mandíbula com dentes, duas órbitas oculares e cavidade nasal marcantes (estilo `ilha_violao`!).
+  - **Dica opcional rápida antes do QA de Heliotrópio:** se quiser, acrescente alguns frutos `obese_crops:obese_apple`/`obese_golden_apple` também nos modelos da `ilha_da_arvore_gigante` e `ilha_dos_frutos_proibidos` (sem atrasar — o QA de Heliotrópio entra após `LARIMAR-B`).

@@ -1,6 +1,8 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -54,7 +56,18 @@ final class SmpLandmarks {
         chunk.setBlockState(pos.set(chunk.getPos().getBlockX(x-left),y,chunk.getPos().getBlockZ(z-north)),state,false);
     }
 
+    private static Block optionalBlock(String id, Block fallback) {
+        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).orElse(fallback);
+    }
+
     private void tree() {
+        Block obeseApple = optionalBlock("obese_crops:obese_apple", RED_STAINED_GLASS);
+        Block obeseGoldenApple = optionalBlock("obese_crops:obese_golden_apple", GOLD_BLOCK);
+        Block obeseCocoa = optionalBlock("obese_crops:obese_cocoa", ORANGE_STAINED_GLASS);
+        Block appleFoliage = optionalBlock("obese_crops:obese_apple_foliage", AZALEA_LEAVES);
+        Block goldenFoliage = optionalBlock("obese_crops:obese_golden_apple_foliage", FLOWERING_AZALEA_LEAVES);
+        Block floweringLeaves = optionalBlock("obese_crops:flowering_oak_leaves_with_flowers", FLOWERING_AZALEA_LEAVES);
+
         for(int x=left;x<left+16;x++) for(int z=north;z<north+16;z++) {
             double r=Math.hypot(x,z), angle=Math.atan2(z,x);
             if (r>108) continue;
@@ -69,16 +82,38 @@ final class SmpLandmarks {
             if (r>lobe) continue;
             int low=(int)(182+r*.26+7*n);
             int high=(int)(205+42*Math.sqrt(1-r*r/(lobe*lobe))+6*n);
-            for (int y=low;y<=high;y++) put(x,y,z,y<low+4 && r<65?DARK_OAK_LOG:AZALEA_LEAVES);
+            for (int y=low;y<=high;y++) {
+                Block canopy = y < low + 4 && r < 65 ? DARK_OAK_LOG
+                        : ((x + z + y) % 9 == 0 ? floweringLeaves : AZALEA_LEAVES);
+                put(x,y,z,canopy);
+            }
+            // Hang giant Obese Crops fruits directly from branches under the colossal canopy.
+            if (r >= 24 && r <= lobe - 6 && Math.floorMod(x, 7) == 0 && Math.floorMod(z, 7) == 0) {
+                int h = Math.abs(x * 31 + z * 17);
+                int drop = 4 + (h % 9);
+                int fruitY = low - drop;
+                for (int y = fruitY + 2; y <= low; y++) put(x, y, z, OAK_FENCE);
+                boolean golden = (h % 5) == 0;
+                boolean cocoa = (h % 5) == 3;
+                put(x, fruitY + 1, z, golden ? goldenFoliage : appleFoliage);
+                put(x, fruitY, z, golden ? obeseGoldenApple : (cocoa ? obeseCocoa : obeseApple));
+            }
+            // Twelve monumental glowing fruit-lantern clusters ringed beneath the outer crown.
             for(int i=0;i<12;i++) {
                 double a=i*Math.PI/6;
-                double d=Math.hypot(x-Math.round(65*Math.cos(a)),z-Math.round(65*Math.sin(a)));
-                if (d>7) continue;
-                int mid=151+13*(i%3);
-                if (d<1.5) for(int y=mid;y<=low;y++) put(x,y,z,OAK_LOG);
-                int dy=(int)Math.sqrt(49-d*d);
-                for(int y=mid-dy;y<=mid+dy;y++)
-                    put(x,y,z,d<4?SHROOMLIGHT:i%2==0?ORANGE_STAINED_GLASS:RED_STAINED_GLASS);
+                int cx=(int)Math.round(65*Math.cos(a)), cz=(int)Math.round(65*Math.sin(a));
+                double d=Math.hypot(x-cx,z-cz);
+                if (d>5) continue;
+                int mid=158+10*(i%3);
+                if (d<1.2) for(int y=mid+2;y<=low;y++) put(x,y,z,DARK_OAK_LOG);
+                if (x == cx && z == cz) {
+                    put(x, mid + 1, z, i % 3 == 0 ? goldenFoliage : appleFoliage);
+                    put(x, mid, z, i % 3 == 0 ? obeseGoldenApple : obeseApple);
+                    put(x, mid - 1, z, SHROOMLIGHT);
+                } else if (d <= 2.2) {
+                    put(x, mid, z, i % 2 == 0 ? obeseGoldenApple : obeseApple);
+                    put(x, mid + 1, z, i % 2 == 0 ? goldenFoliage : appleFoliage);
+                }
             }
         }
     }

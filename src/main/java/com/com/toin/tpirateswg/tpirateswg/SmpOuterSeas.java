@@ -20,8 +20,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.BedBlock;
@@ -142,9 +148,186 @@ final class SmpOuterSeas {
             }
             site.draw(chunk);
             if (placed.ground().equals("floating")) moorFloating(chunk, site);
-            stockContainers(chunk, site, placed.lootTable(), island.salt());
+            stockContainers(chunk, site, effectiveLoot(def, placed.lootTable()), island.salt());
             SmpFlashDiscoveries.protectModel(chunk, model,
                     site.x() - model.width() / 2, site.y(), site.z() - model.length() / 2, site.y() + 1);
+        }
+    }
+
+    /** Post-vegetation tree & foliage shield: clears mod trees invading any outer-surface structure and restores blocks. */
+    void afterVegetation(NaturalChunkGenerator gen, NaturalIslands.Island island, SmpAtlas.Definition def,
+                         LevelHeightAccessor level, RandomState random, ChunkAccess chunk) {
+        var profile = PROFILES.get(def.id());
+        if (profile == null) return;
+        var cp = chunk.getPos();
+        if (Math.abs(cp.getMiddleBlockX() - island.x()) > island.radius() + 260
+                || Math.abs(cp.getMiddleBlockZ() - island.z()) > island.radius() + 260) return;
+        var pos = new BlockPos.MutableBlockPos();
+        int cMinX = cp.getMinBlockX(), cMaxX = cp.getMaxBlockX();
+        int cMinZ = cp.getMinBlockZ(), cMaxZ = cp.getMaxBlockZ();
+        for (var placed : plan(gen, island, def, level, random)) {
+            var site = placed.site();
+            var model = site.model();
+            int ox = site.x() - model.width() / 2;
+            int oz = site.z() - model.length() / 2;
+            int pad = 2;
+            int x0 = Math.max(cMinX, ox - pad);
+            int x1 = Math.min(cMaxX, ox + model.width() - 1 + pad);
+            int z0 = Math.max(cMinZ, oz - pad);
+            int z1 = Math.min(cMaxZ, oz + model.length() - 1 + pad);
+            if (x0 > x1 || z0 > z1) continue;
+            int mh = 8;
+            for (var c : model.cells()) if (c.y() > mh) mh = c.y();
+            int y0 = Math.max(chunk.getMinBuildHeight() + 1, site.y());
+            int y1 = Math.min(chunk.getMaxBuildHeight() - 1, site.y() + mh + 4);
+            for (int bx = x0; bx <= x1; bx++) {
+                for (int bz = z0; bz <= z1; bz++) {
+                    for (int by = y0; by <= y1; by++) {
+                        var st = chunk.getBlockState(pos.set(bx, by, bz));
+                        if (isIntrudingVegetation(st)) {
+                            chunk.setBlockState(pos, Blocks.AIR.defaultBlockState(), false);
+                        }
+                    }
+                }
+            }
+            site.draw(chunk);
+        }
+    }
+
+    private static boolean isIntrudingVegetation(BlockState state) {
+        if (state.isAir()) return false;
+        return state.is(BlockTags.LOGS)
+                || state.is(BlockTags.LEAVES)
+                || state.is(BlockTags.SAPLINGS)
+                || state.is(BlockTags.WART_BLOCKS)
+                || state.is(Blocks.MANGROVE_ROOTS)
+                || state.is(Blocks.MUDDY_MANGROVE_ROOTS)
+                || state.is(Blocks.BAMBOO)
+                || state.is(Blocks.BAMBOO_SAPLING)
+                || state.is(Blocks.VINE)
+                || state.is(Blocks.SNOW);
+    }
+
+    private static String effectiveLoot(SmpAtlas.Definition def, String configured) {
+        if (configured != null && !configured.equals("minecraft:chests/shipwreck_supply")) return configured;
+        return switch (def.sea()) {
+            case "americio", "selenio" -> "minecraft:chests/ancient_city";
+            case "heliotropio" -> "minecraft:chests/bastion_treasure";
+            default -> "minecraft:chests/igloo_chest";
+        };
+    }
+
+    /** Spawns persistent, escalating hostile defenders around outer-surface landmarks and discoveries. */
+    static void spawnDefenders(ServerLevel level, NaturalChunkGenerator gen, NaturalIslands.Island island,
+                               SmpAtlas.Definition def, ChunkPos cp) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL) return;
+        var profile = PROFILES.get(def.id());
+        if (profile == null) return;
+        int tier = switch (def.sea()) {
+            case "americio", "selenio" -> 3;
+            case "heliotropio" -> 2;
+            default -> 1;
+        };
+        var sites = gen.outerSeas.plan(gen, island, def, level, level.getChunkSource().randomState());
+        for (var placed : sites) {
+            var site = placed.site();
+            var centerChunk = new ChunkPos(site.x() >> 4, site.z() >> 4);
+            if (!cp.equals(centerChunk)) continue;
+            int count = placed.isLandmark() ? (tier == 3 ? 6 : tier == 2 ? 5 : 4) : (tier >= 2 ? 2 : 1);
+            var server = level.getServer();
+            server.tell(new net.minecraft.server.TickTask(server.getTickCount() + 2, () -> {
+                var active = level.getChunkSource().getChunkNow(cp.x, cp.z);
+                if (active == null) return;
+                var rng = new SplittableRandom(island.salt() ^ cp.toLong() ^ site.name().hashCode());
+                int span = Math.max(8, Math.max(site.model().width(), site.model().length()) / 2 + 3);
+                for (int i = 0; i < count; i++) {
+                    double ang = (Math.TAU * i / count) + rng.nextDouble(-0.3, 0.3);
+                    int dist = Math.min(7, span);
+                    int sx = site.x() + (int) Math.round(Math.cos(ang) * dist);
+                    int sz = site.z() + (int) Math.round(Math.sin(ang) * dist);
+                    if ((sx >> 4) != cp.x || (sz >> 4) != cp.z) {
+                        sx = cp.getBlockX(3 + rng.nextInt(10));
+                        sz = cp.getBlockZ(3 + rng.nextInt(10));
+                    }
+                    int sy = active.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sx & 15, sz & 15) + 1;
+                    if (sy < 63 && !placed.ground().equals("submerged")) continue;
+                    var feet = new BlockPos(sx, Math.max(sy, site.y() + 1), sz);
+                    var type = pickDefender(def.id(), def.sea(), placed.ground(), tier, i, rng);
+                    var entity = type.spawn(level, feet, MobSpawnType.STRUCTURE);
+                    if (entity instanceof Mob mob) {
+                        equipDefender(mob, tier, i);
+                        mob.addTag("tpirateswg_defender");
+                        mob.addTag("tpirateswg_" + def.id());
+                        mob.setPersistenceRequired();
+                    }
+                }
+            }));
+        }
+    }
+
+    private static EntityType<? extends Mob> pickDefender(String id, String sea, String ground, int tier,
+                                                          int idx, SplittableRandom rng) {
+        if (id.equals("ilha_do_warden") && idx == 0) return EntityType.WARDEN;
+        if (ground.equals("submerged") || id.contains("submers") || id.contains("subaquat")
+                || id.equals("ilha_de_poseidon") || id.equals("ilha_das_profundezas")) {
+            return idx == 0 && tier >= 2 ? EntityType.ELDER_GUARDIAN : (idx % 2 == 0 ? EntityType.GUARDIAN : EntityType.DROWNED);
+        }
+        if (id.contains("aranha") || id.contains("inseto")) return idx % 2 == 0 ? EntityType.CAVE_SPIDER : EntityType.SPIDER;
+        if (id.contains("vulcao") || id.contains("fogo") || id.contains("queimada")) {
+            return idx % 3 == 0 ? EntityType.WITHER_SKELETON : (idx % 3 == 1 ? EntityType.BLAZE : EntityType.PIGLIN_BRUTE);
+        }
+        if (id.contains("deserto") || id.contains("egito") || id.contains("cactos") || id.contains("oeste") || id.contains("areia")) {
+            return idx % 3 == 0 ? EntityType.HUSK : (idx % 3 == 1 ? EntityType.PILLAGER : EntityType.VINDICATOR);
+        }
+        if (id.contains("zumbi") || id.contains("morta") || id.contains("hospital") || id.contains("fantasma")) {
+            return idx % 3 == 0 ? EntityType.WITHER_SKELETON : (idx % 3 == 1 ? EntityType.WITCH : EntityType.ZOMBIE);
+        }
+        if (id.contains("vampiro") || id.contains("castelo_negro") || id.contains("halloween") || id.contains("olhos") || id.contains("eclipse")) {
+            return idx == 0 ? EntityType.EVOKER : (idx % 2 == 0 ? EntityType.VINDICATOR : EntityType.WITHER_SKELETON);
+        }
+        if (tier == 3) {
+            return switch (idx % 4) {
+                case 0 -> EntityType.EVOKER;
+                case 1 -> EntityType.WITHER_SKELETON;
+                case 2 -> EntityType.VINDICATOR;
+                default -> EntityType.STRAY;
+            };
+        }
+        if (tier == 2) {
+            return switch (idx % 4) {
+                case 0 -> EntityType.EVOKER;
+                case 1 -> EntityType.VINDICATOR;
+                case 2 -> EntityType.WITCH;
+                default -> EntityType.BOGGED;
+            };
+        }
+        return switch (idx % 4) {
+            case 0 -> EntityType.VINDICATOR;
+            case 1 -> EntityType.STRAY;
+            case 2 -> EntityType.PILLAGER;
+            default -> EntityType.WITCH;
+        };
+    }
+
+    private static void equipDefender(Mob mob, int tier, int idx) {
+        if (mob.getType() == EntityType.WARDEN || mob.getType() == EntityType.ELDER_GUARDIAN
+                || mob.getType() == EntityType.GUARDIAN || mob.getType() == EntityType.BLAZE
+                || mob.getType() == EntityType.CAVE_SPIDER || mob.getType() == EntityType.SPIDER) return;
+        if (tier >= 3) {
+            mob.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
+            mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
+            if (mob.getType() == EntityType.WITHER_SKELETON || mob.getType() == EntityType.ZOMBIE) {
+                mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_SWORD));
+            }
+        } else if (tier == 2) {
+            mob.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+            mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+            if (mob.getType() == EntityType.ZOMBIE || mob.getType() == EntityType.HUSK) {
+                mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_AXE));
+            }
+        } else if (idx == 0) {
+            mob.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.CHAINMAIL_HELMET));
+            mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.CHAINMAIL_CHESTPLATE));
         }
     }
 

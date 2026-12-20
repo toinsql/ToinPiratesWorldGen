@@ -739,6 +739,15 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
             }
         }
         super.applyBiomeDecoration(level, chunk, structures);
+        if (source.chart()!=null && source.chart().atlas.version()==2) {
+            var cp=chunk.getPos();
+            var island=source.layout().cellAt(cp.getMiddleBlockX(),cp.getMiddleBlockZ());
+            var outerDef=source.chart().definition(island);
+            if (SmpOuterSeas.isOuterSurface(outerDef)) {
+                outerSeas.afterVegetation(this,island,outerDef,level,
+                        level.getLevel().getChunkSource().randomState(),chunk);
+            }
+        }
         PiratesChunkGenerator.registerDungeonStarts(level, chunk, true);
         if (source.chart()!=null) {
             SmpEcology.ores(source,chunk);

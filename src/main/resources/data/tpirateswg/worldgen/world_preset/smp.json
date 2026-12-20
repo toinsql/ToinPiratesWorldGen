@@ -950,7 +950,7 @@
                 "id": "ilha_de_gelo",
                 "name": "Ilha de Gelo",
                 "sea": "larimar",
-                "preferred": "regions_unexplored:frozen_tundra",
+                "preferred": "minecraft:ice_spikes",
                 "base": "minecraft:snowy_taiga",
                 "cave": "minecraft:dripstone_caves",
                 "ores": [

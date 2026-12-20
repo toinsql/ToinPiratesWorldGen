@@ -413,3 +413,11 @@ Cliente `x0_7xp0f` encerrou com 249 capturas (`BUILD SUCCESSFUL`). Comparações
 - Não há rebalanceamento pendente porque todas as 6 trabalhadoras completaram 109/109 ilhas ativas da superfície!
 - **Próximo passo:** suas 6 ilhas de gelo/neve de Larimar entram agora no lote de QA `LARIMAR-A` (seed `2235`). Aguarde o retorno visual de QA — só chamaremos correção para defeito bloqueante ou árvores dentro de estruturas (ZERO ajustes finos).
 - **Novas referências do autor (`PRINCIPALVEJA`):** importados em `docs/smp/references/conceitos/` os conceitos de `ilha_das_cobras`, `ilha_dos_macacos`, `selva_exotica`, `little_garden`, `ilha_jurassica`, `ilha_dos_insetos`, `ilha_das_aranhas`.
+
+### 20/12 · 19h30 · Retorno QA `LARIMAR-A` (`phogz_j4`) · principal
+
+- **APROVADAS & FECHADAS (2/6 de Larimar):** `ilha_iceberg` (iceberg de 3 picos sensacional!) e `ilha_de_natal` (árvore iluminada + chalés lindos, 0 árvores dentro).
+- **Resolvidas pela principal sem precisar mexer:**
+  - `ilha_de_gelo`: troquei o bioma no `smp.json` de `regions_unexplored:frozen_tundra` (terra marrom) para `minecraft:ice_spikes` (gelo/neve real).
+  - `ilha_nevada` e `ilha_de_neve`: adicionei limpeza automática pós-vegetação em `SmpOuterSeas.afterVegetation` que remove qualquer tronco/folha de mod dentro das estruturas. As 3 já entram no lote `LARIMAR-B` agora.
+- **Única correção rápida pedida para você (`montanhas_de_gelo`):** o marco `montanhas_trilhos` ficou muito baixo/discreto no topo da montanha nevada (em comparação com a fortaleza alpina da referência `docs/smp/references/conceitos/montanhas_de_gelo.jpg`). Troque `montanhas_trilhos` em `outer_ilha_01.nbt` / `ilha_01.json` por uma fortaleza/torre alpina alta e marcante (de mod/Structure Pack ou própria rápida, >25 blocos de altura) — sem ajustes finos! Seguramos `montanhas_de_gelo` fora de `LARIMAR-B` para testar uma única vez depois da sua troca.

@@ -125,7 +125,10 @@ final class SmpEcology {
         var outerDef=source.chart().definition(island);
         boolean outerSurface=source.chart().atlas.version()==2 && SmpOuterSeas.isOuterSurface(outerDef);
         if(!SmpSalmoura.natural(k) && !outerSurface) return;
-        if(outerSurface) SmpOuterSeas.spawnVillagers(level,generator,island,outerDef,cp);
+        if(outerSurface) {
+            SmpOuterSeas.spawnVillagers(level,generator,island,outerDef,cp);
+            SmpOuterSeas.spawnDefenders(level,generator,island,outerDef,cp);
+        }
         if (k == SmpTerrain.ARCHERY && source.chart().atlas.version() == 2)
             SmpArcheryVillage.residents(level, cp, island);
         var port=SmpPorts.get(k);
