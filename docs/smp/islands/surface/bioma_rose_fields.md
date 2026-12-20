@@ -62,3 +62,15 @@ Em i7fgten2, seed 2235, a captura de chão mostra roseiras agrupadas, intervalo 
 - [Postos e recipientes](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-i7fgten2/evidence/habitat-loot.txt)
 
 - Principal · 19/12 · i7fgten2 · seed 2235 · bioma_rose_fields · Revistas costa, chão, noite, panorama e mapa parcial. Manchas de cores e flores ao alcance. A ligação da costa às duas manchas e a colheita não estão documentadas. Preservar, sem ordem de obra ou reteste. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-i7fgten2/evidence/gradle.log).
+
+
+## FLASH-2012-06 · Ampliação autorizada às 10h27 · Encaixe de estruturas e segredos
+
+- **Ilha**. Campo selvagem de rosas em grupos naturais. Das manchas azul e Osiria, escolher entre recolher flores perto da costa ou usar a lanterna como pista para a descoberta no interior. O outro caminho revela materiais de tingimento na paleta do campo.
+- **Peças**. Manter `rose_dyer` e `rose_bed` com a ecologia e os caminhos entre flores. Em cada ocorrência, procurar três encaixes entre tenda rosa do tintureiro, cache da lanterna, poço baixo (Moog’s Voyager Structures) e ruína de tijolo ajardinada (Dungeons and Taverns).
+- **Vistas**. Campo aberto, abetos coloridos espaçados e flores abaixo da linha do horizonte vista do mar. Ao nível das roseiras, usar a lanterna, o tijolo com vegetação rasteira e o tecido baixo como sinais à distância. [Referência de composição floral](https://www.planetminecraft.com/project/flower-fields-5757252/). [Rose Fields em jogo](https://www.youtube.com/watch?v=oO_znFACwxA&t=889s).
+- **Prova de conclusão**. Preservar as capturas e a prova de polinizadores e encaixes existentes de `i7fgten2`. As descobertas novas passaram por verificação estática e compilação. A avaliação em jogo da ampliação fica pendente sob a restrição do autor de nenhum reteste de Roseirais.
+
+Os novos candidatos usam a seed e a ocorrência, espaçamento entre descobertas e apoio em solo seco, deixando as posições candidatas dos dois postos existentes disponíveis. A implantação ocorre antes da vegetação. O módulo protege os blocos efetivos e as passagens cobertas que identifica. Não há intervenção em floresta, solo ou flores fora do volume efetivo, nem mudança no perfil de criaturas, minérios e cavernas.
+
+Comparei os dois ângulos no catálogo do modpack. A tenda vermelha repete a planta da tenda rosa e foi descartada. A estátua de fungo destoava da linguagem de roseiras e da escala baixa. A ruína de tijolo e a lanterna foram preferidas por orientar a exploração sem criar povoação. [Arquivos exatos nos mods locais](../../../../tools/bioma_salmoura_flash.py). A biblioteca privada usa somente blocos e não pressupõe licença para redistribuição. As outras fontes da ordem de pesquisa não foram necessárias.

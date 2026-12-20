@@ -16,8 +16,19 @@ public abstract class SmpOutpostGuardMixin implements SmpOutpostGuard.Access {
     @Unique private volatile Map<Long,BlockState> tpirateswg$outpostCells;
 
     @Override
-    public void tpirateswg$protectOutpost(Map<Long,BlockState> cells) {
-        tpirateswg$outpostCells=cells;
+    public synchronized void tpirateswg$protectOutpost(Map<Long,BlockState> cells) {
+        tpirateswg$extendOutpost(cells);
+    }
+
+    @Override
+    public synchronized void tpirateswg$extendOutpost(Map<Long,BlockState> cells) {
+        var previous=tpirateswg$outpostCells;
+        if(previous==null)tpirateswg$outpostCells=cells;
+        else {
+            var merged=new java.util.HashMap<>(previous);
+            cells.forEach(merged::putIfAbsent);
+            tpirateswg$outpostCells=Map.copyOf(merged);
+        }
     }
 
     @Inject(method="setBlockState",at=@At("HEAD"),cancellable=true)

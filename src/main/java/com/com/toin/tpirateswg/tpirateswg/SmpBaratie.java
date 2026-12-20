@@ -29,9 +29,10 @@ final class SmpBaratie {
     private static final int KEEL = 55;
     private static final int WATERLINE = 63;
     private static final int LENGTH_RADIUS = 70;
-    private static final int WIDTH_RADIUS = 38;
+    private static final int WIDTH_RADIUS = 44;
     private final ConcurrentHashMap<NaturalIslands.Island, Optional<SmpModels.Placement>> plans =
             new ConcurrentHashMap<>();
+    private final SmpFlashDiscoveries harbor = new SmpFlashDiscoveries();
 
     private static int turn(NaturalIslands.Island island) {
         return Math.floorMod(island.salt(), 4);
@@ -60,15 +61,21 @@ final class SmpBaratie {
         return BlockPos.containing(point(island, 0, 5, 19));
     }
 
-    void draw(NaturalChunkGenerator generator, NaturalIslands.Island island, WorldGenLevel level,
-              RandomState random, ChunkAccess chunk) {
+    void beforeVegetation(NaturalChunkGenerator generator,NaturalIslands.Island island,SmpPorts district,
+                          WorldGenLevel level,RandomState random,ChunkAccess chunk) {
         ChunkPos cp = chunk.getPos();
-        if (Math.abs(cp.getMiddleBlockX() - centerX(island)) > LENGTH_RADIUS + 8
-                || Math.abs(cp.getMiddleBlockZ() - centerZ(island)) > LENGTH_RADIUS + 8) return;
+        if (Math.abs(cp.getMiddleBlockX()-centerX(island))>151
+                || Math.abs(cp.getMiddleBlockZ()-centerZ(island))>151) return;
         var result = plans.computeIfAbsent(island, key -> plan(generator, key, level, random));
         if (result.isEmpty()) return;
         var placement = result.get();
-        placement.draw(chunk, new BlockPos.MutableBlockPos());
+        var hull=new SmpRoutes.Site(ID,centerX(island),KEEL,centerZ(island),turn(island),placement.model);
+        harbor.beforeVegetation(generator,island,district,level,random,chunk,
+                centerX(island),centerZ(island),java.util.List.of(hull));
+        if (Math.abs(cp.getMiddleBlockX()-centerX(island))>LENGTH_RADIUS+8
+                || Math.abs(cp.getMiddleBlockZ()-centerZ(island))>LENGTH_RADIUS+8) return;
+        placement.draw(chunk,new BlockPos.MutableBlockPos());
+        SmpFlashDiscoveries.protectModel(chunk,placement.model,placement.x,placement.y,placement.z,placement.y+1);
         if (!(chunk instanceof ProtoChunk)) return;
         int u = cp.getMinBlockX() - placement.x, v = cp.getMinBlockZ() - placement.z;
         var stores = BlockPos.containing(point(island, 12, 1, 9));

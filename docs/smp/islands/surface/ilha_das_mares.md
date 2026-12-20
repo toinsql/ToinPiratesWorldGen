@@ -1,12 +1,5 @@
 # Ilha das Marés
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Porto das marés (vila ou destino com atividade central).
-- **Peças** — porto, canal, recifes, gruta, cascata e casas da encosta.
-- **Vistas** — porto.png e caveira.png do autor, canal e luzes noturnas.
-- **Prova de conclusão** — navegar da entrada à passagem oculta e acessar os serviços da encosta.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_das_mares` · [L694](../../MASTER_PLAN.md#L694) · [Índice das referências](../REFERENCIAS.md)
@@ -138,12 +131,6 @@ A gruta passou na conferência do salvo. O arco parecia uma caverna fechada pela
 
 Seed 2235. O arco emoldura a água e a cascata esconde uma galeria lateral. A caveira ainda domina a fachada. Faltam a água turquesa, as encostas iluminadas e o conjunto de telhados e trapiches da referência. O ponto de vista do navio e o sentido da luz diferem do original. A galeria atrás da cascata liga o arco e a segunda boca por 78 passos de grade com água em Y62 e três blocos livres de largura e altura. Evidência em galeria-cascata.txt. A vegetação e a iluminação estão abaixo das referências de acabamento, sobretudo entre os dois acessos. Aprovação pendente.
 
-### 19/12 · Conferência da principal · seed 2235
-
-c34zz_iv mostra casas esparsas na água escura e encosta vazia sob a caveira. Aproximar telhados, trapiches, cor da água e luz de porto.png, preservando a passagem verificada. Conferir conjunto do mar, apoios e noite quando mudar. Só rever galeria se afetada. [Comparativo parcial](file:///F:/Minecraft/PiratesWorldGen/smp-qa/base1912-s4g5qhs_/comparacao.jpg). Sem novo cliente ou aceite.
-
-
-
 ## 19/12 · S11-1912-03B · Conectar os sete trapiches e reduzir a máscara de calcário
 
 Comparação com porto.png, caveira.png e base1912-s4g5qhs_/comparacao.jpg. Inspeção nos dois ângulos de smp_structure_views.render dos modelos privados de salmoura.nbt, incluindo tide_grotto (ATi), cais, mapa, pesca, bazar e garagem. Descartei tide_jetty por descontinuidades no piso. Sem nova importação nem permissão de redistribuição inferida.
@@ -160,21 +147,22 @@ Nos dois ângulos privados CTOV, escolhi kitchen pela cozinha com duas luzes, se
 
 Nos postos de f22_ynrn, as fotos não demonstram todos os pés. tide_chemist tem quatro troncos de apoio em Y local 0 e primeiro degrau no mesmo nível. tide_fisher tem quatro troncos em Y1 sobre 70 células de terra em Y0, enterradas um bloco. A diferença permitida pelo encaixe é de um bloco. Não alterar nem repetir esses postos com base apenas na câmera. Conferir contato em dados salvos se disponível. compileJava e seis patches juntos passaram. Conferir exclusivamente a cor, telhados, portas e iluminação alterados.
 
-### Principal · 19/12 · f22_ynrn · seed 2235
-
-Trapiches conectados visualmente no porto, porém a água continua escura e há poucas fachadas iluminadas na encosta. Conferidas 79.710 células da gruta, 383 do pescador e 362 do químico. Galeria oeste sem mudança. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_das_mares). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
-
-
-
 ## 19/12 · S11-1912-03B · Contato dos oito apoios no salvo f22_ynrn
 
 Inspeção somente leitura das paletas e dos índices dos blocos já salvos em leve/saves/qa-smp-naval/region na seed 2235. Conferidos os quatro cantos após as rotações registradas no log. Em tide_fisher, rotação 2, X −22394 e −22390 combinados com Z 4117 e 4121, há spruce_log em Y97 e Y96 e dirt em Y95. Em tide_chemist, rotação 3, X −22090 e −22084 combinados com Z 3906 e 3910, spruce_log em Y92 toca dirt em Y91 e Y90. Oito apoios com contato contínuo, nenhum vão nesses pés. Não extrapolar a outras seeds nem à galeria. Nenhuma alteração de jogo ou reteste.
-
-
-### Histórico da entrega até f70a6fd · preservar o escopo vigente
 
 ## 19/12 · Luzes de chegada nos postes do cais
 
 A rodada ik5b46rx, seed 2235, mostra água turquesa e a segunda linha de telhados iluminada. As luminárias novas marcam a chegada no cais e a roda d’água. Entre os sete módulos aquáticos do acervo local, só tide_quay e tide_wheel têm postes de cerca originais com topo livre e altura adequada. Seleção determinística pelo poste mais ao sul com topo exposto. Vistoria de suporte e ar no chunk ativo antes de colocar. A galeria de 78 passos e o piso dos trapiches ficam preservados. Conferir o cais à noite e a aproximação pelo canal. A luz da passagem oculta continua coberta pela evidência anterior.
 
-- 19/12 · f8g6gtfz · seed 2235 · ilha_das_mares · [15 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_das_mares.jpg) · Arco, caveira e cascata reconhecíveis. A enseada ainda tem poucos volumes e a iluminação do cais não acompanha os telhados da referência porto.png. Integrar serviços à frente portuária e conferir do barco e à noite. Preservar a passagem comprovada.
+## 19/12 · Serviços e iluminação na frente portuária
+
+A comparação f8g6gtfz e porto.png mostra menos volumes e pontos de luz na primeira linha. Aproximei a pilotagem e a forja em três blocos e a vigia em dois, na direção dos trapiches. São os mesmos três volumes já selecionados do acervo privado e o mesmo terreno por seed. A máscara dos volumes deslocados não colidiu com as demais peças nas 13 posições do eixo portuário. Os pontos de luz dos beirais agora favorecem andares baixos sobre os serviços. Mantive o suporte acima e duas células livres abaixo da lanterna. Conferir da água e à noite, subir aos serviços e preservar a evidência dos 78 passos da passagem oculta. compileJava passou.
+
+## 20/12 · Sobrado e beirais iluminados na encosta
+
+A principal confirmou os serviços, a água turquesa, os três caches e a leitura da caveira em x0_7xp0f. Mantive água, navegação e gruta. Escolhi a peça de vila sea_loft já disponível no acervo CTOV local e conferi suas duas vistas 3D. O sobrado fica na segunda linha leste, no patamar Y75, sem repetir uma planta da vila. A máscara de 280 células não encontrou colisões nos 13 deslocamentos do porto. A rouparia, a estalagem, a vigia e o sobrado também passam a pedir luz no terreno. Mais pontos nos beirais preservam altura livre de passagem. compileJava, compilação conjunta e dados JSON passaram. Prova pendente pelo barco, noite e acesso ao sobrado e serviços da encosta.
+
+## 20/12 · FLASH-2012-03 · Postos costeiros fora do porto
+
+O núcleo confirmado, a caveira e a gruta ficaram intactos. Fora do núcleo, a lista de clareiras passa a incluir pesca fishing, serraria saw, abrigo sea_hut e cartografia maps junto dos dois postos anteriores. Conferi as duas vistas dos modelos CTOV. A busca da costa mantém a exclusão em torno do porto e reserva os postos antes da vegetação. Provar chegada, serviços, peças e apoio natural sem repetir a gruta preservada. Compilação conjunta passou.

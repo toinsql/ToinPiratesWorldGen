@@ -141,13 +141,18 @@ final class SmpEcology {
                         var active=level.getChunkSource().getChunkNow(cp.x,cp.z);
                         if(active==null || !active.getBlockState(bed).is(cell.state().getBlock()))return;
                         var type=net.minecraft.world.entity.EntityType.VILLAGER;
-                        for(var dir:net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                            var feet=bed.relative(dir);
+                        boolean lavender=port.id().equals("ilha_da_musica");
+                        var candidates=lavender?SmpLavenderDuet.residentSpots(site,bed)
+                                :net.minecraft.core.Direction.Plane.HORIZONTAL.stream()
+                                        .map(bed::relative).toList();
+                        for(var feet:candidates) {
                             if(!cp.equals(new net.minecraft.world.level.ChunkPos(feet)))continue;
                             var floor=feet.below();
                             var box=type.getDimensions().makeBoundingBox(feet.getX()+.5,feet.getY(),feet.getZ()+.5);
                             if(!active.getBlockState(floor).isFaceSturdy(active,floor,net.minecraft.core.Direction.UP)
-                                    || !active.getBlockState(feet).isAir() || !active.getBlockState(feet.above()).isAir()
+                                    || !lavender && (!active.getBlockState(feet).isAir() || !active.getBlockState(feet.above()).isAir())
+                                    || !active.getBlockState(feet).getFluidState().isEmpty()
+                                    || !active.getBlockState(feet.above()).getFluidState().isEmpty()
                                     || !level.noCollision(box) || !level.getEntities(null,box).isEmpty())continue;
                             var mob=type.spawn(level,feet,MobSpawnType.STRUCTURE);
                             if(mob!=null) {
@@ -207,7 +212,9 @@ final class SmpEcology {
             }
         }
         long salt=island.salt()^net.minecraft.util.Mth.getSeed(cp.x,1,cp.z);
-        if(Math.floorMod(salt, k==SmpTerrain.EGG && source.chart().atlas.version()==2?54:k==SmpTerrain.EGG?18:35)!=0) return;
+        int frequency=k==SmpTerrain.MAPLES && source.chart().atlas.version()==2?25:
+                k==SmpTerrain.EGG && source.chart().atlas.version()==2?54:k==SmpTerrain.EGG?18:35;
+        if(Math.floorMod(salt,frequency)!=0) return;
         var candidates=source.chart().definition(island).surfaceMobs();
         if(candidates.isEmpty()) return;
         var id=switch(k) {
@@ -231,7 +238,12 @@ final class SmpEcology {
                 int u=x+rng.nextInt(12)-6,v=z+rng.nextInt(12)-6;
                 int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,u,v);
                 var feet=new BlockPos(u,y+1,v);
-                if(y<63 || !chunk.getBlockState(feet.below()).is(net.minecraft.tags.BlockTags.DIRT)
+                var soil=chunk.getBlockState(feet.below());
+                var key=BuiltInRegistries.BLOCK.getKey(soil.getBlock());
+                boolean mapleSoil=k==SmpTerrain.MAPLES && source.chart().atlas.version()==2
+                        && key.getNamespace().equals("regions_unexplored")
+                        && java.util.Set.of("silt_grass_block","silt_dirt","silt_podzol").contains(key.getPath());
+                if(y<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || mapleSoil)
                         || !chunk.getBlockState(feet).getFluidState().isEmpty()
                         || !species(source,feet).contains(id)) continue;
                 var box=type.getDimensions().makeBoundingBox(u+.5,y+1,v+.5);

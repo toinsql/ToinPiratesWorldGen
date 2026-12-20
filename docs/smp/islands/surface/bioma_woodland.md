@@ -108,3 +108,15 @@ A busca da cabana e fogueira agora prioriza terrenos baixos a cerca de 55 blocos
   - `tools/swarm_bioma_woodland.patch` (contra estado em disco pós-rodada 1, 3/3 hunks exatos em `SmpClearings.java`, `SmpOutpostGuard.java`, `NaturalChunkGenerator.java`): ativa `beforeVegetation` + `SmpOutpostGuard` e o callback `onPlacement` em `applyCarvers` para `fox_lodge` e `fox_fire`.
 - `--mudanca`: `bioma_woodland=Busca costeira rapida em dois estagios incluindo praias Y63, encaixe pre-vegetacao protegido para fox_lodge e fox_fire com fumaca alta, riacho selado nas divisas, trilha e bagas doces`.
 - **Estado:** aguardando integração, compilação e novo QA pela conta principal.
+
+
+## FLASH-2012-06 · Encaixe de estruturas e segredos · 20/12
+
+- **Ilha**. Bosque fechado onde o riacho aponta a chegada e as clareiras revelam cabanas e vestígios ao caminhar.
+- **Peças**. fox_lodge, fox_fire e riacho existentes, mais 3 encaixes dentre a cabana do bosque e o vestígio de pedra (Dungeons and Taverns), o abrigo coberto e a fonte de pedra (Moog’s Voyager Structures).
+- **Vistas**. Conferir a chegada pelo riacho antes das vistas das descobertas no interior. A folhagem continua dominante. [Conceito da ilha](../../references/conceitos/bioma_woodland.png). [Galeria de Biomes O’ Plenty, vista Woodland](https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty/gallery).
+- **Prova de conclusão**. Confirmar que a chegada e as duas peças de 9xh3du20 se mantêm íntegras. Conferir os novos encaixes, desníveis, acesso e copas em duas ocorrências. Implantação e aprovação visual pendentes no jogo.
+
+A ordem e as posições dos candidatos derivam da ocorrência e da seed, com procura de solo estável e sem nivelamento. O posicionamento acontece antes da vegetação; a proteção atua sobre os blocos da construção e os vãos cobertos de passagem identificados pelo módulo. Permanecem os perfis de minério, superfície e caverna de Salmoura.
+
+Os dois ângulos do catálogo dos mods instalados foram comparados com o conceito local. As origens exatas e os identificadores dos modelos estão em [bioma_salmoura_flash.py](../../../../tools/bioma_salmoura_flash.py). A importação usa os JARs locais conferidos contra o inventário, sem copiar entidades, inventário de origem ou regras de geração. Os modelos resultantes ficam numa biblioteca privada e sem licença de redistribuição presumida. Os oito acervos e a biblioteca do autor não forneceram as peças desta rodada porque a seleção foi atendida no modpack. O monte de toras de pinheiro repete a planta do monte de acácia e saiu da seleção. O raio de separação poupa a vizinhança do acampamento original.

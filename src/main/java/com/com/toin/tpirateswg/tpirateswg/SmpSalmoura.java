@@ -135,11 +135,16 @@ final class SmpSalmoura {
     }
 
     static double foundation(NaturalIslands.Island i,int wx,int y,int wz,double density,boolean preliminary,boolean expanded) {
-        if(expanded && i.biomeIndex()==BIRDS)return density;
+        if(expanded && (i.biomeIndex()==BIRDS || i.biomeIndex()==SmpPorts.kind("ilha_do_farol")
+                && SmpLighthouseTower.available()))return density;
         int distance=margin(i,wx,wz);
         if(distance>=(expanded?92:36) || y<50) return density;
         var district=SmpPorts.get(i.biomeIndex());
         double h=district==null?floor(i.biomeIndex(),wx-i.x(),wz-i.z()):district.bed(wx-i.x(),wz-i.z());
+        if(expanded && district!=null && district.theme().equals("park")) {
+            // Keep the slope. The ride builder puts support only under the blocks it installs.
+            return density;
+        }
         if(expanded && district!=null && district.id().equals("ilha_pirata")) {
             int dx=wx-district.centerX(i),dz=wz-district.centerZ(i);
             if(dz>=34)return SmpPirateCove.berthDensity(i,dx,y,dz,density,preliminary);
@@ -189,7 +194,7 @@ final class SmpSalmoura {
         double blend=NaturalIslands.fade(curved);
         if(expanded) {
             double normal=Mth.lerp(blend,target/(1+blend*6),density);
-            if(district!=null && district.coastSetback()>0) {
+            if(district!=null && district.coastSetback()>0 && !district.theme().equals("casino")) {
                 int dx=Math.abs(wx-district.centerX(i)), dz=wz-district.centerZ(i);
                 int setback=district.coastSetback();
                 if(district.quarter()!=null && dz<8 && distance<92) {
@@ -433,7 +438,7 @@ final class SmpSalmoura {
                 if(left<cp.getMinBlockX()+rim || north<cp.getMinBlockZ()+rim
                         || left+m.width()+rim>cp.getMaxBlockX()+1 || north+m.length()+rim>cp.getMaxBlockZ()+1)continue;
                 if(i.biomeIndex()==MEADOW) {
-                    if(tryOutpost(c,i,MEADOW,x,z,site.model(),2,m))return true;
+                    if(tryOutpost(c,i,MEADOW,x,z,site.model(),2,m,rotation,onPlacement))return true;
                     continue;
                 }
                 if(tryOutpost(c,i,i.biomeIndex(),x,z,site.model(),0,m,rotation,onPlacement)) {
@@ -461,7 +466,8 @@ final class SmpSalmoura {
         boolean checkVoxels=k==GUITAR && name.equals("wood_camp");
         int lo=320,hi=-64;
         boolean fishing=k==SmpPorts.kind("ilha_pirata") && name.equals("fishing");
-        boolean exactCanopy=checkVoxels || fishing || k==SmpPorts.kind("bioma_marsh")
+        boolean extraDiscovery=SmpRepeatBiomes.extra(name);
+        boolean exactCanopy=extraDiscovery || checkVoxels || fishing || k==SmpPorts.kind("bioma_marsh")
                 || k==SmpPorts.kind("ilha_do_cassino") && (name.equals("bard") || name.equals("bandstand"));
         var columns=new java.util.BitSet(m.width()*m.length());
         for(var cell:m.cells())if(!cell.state().isAir())columns.set(cell.z()*m.width()+cell.x());
@@ -488,7 +494,8 @@ final class SmpSalmoura {
             var soilKey=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(soil.getBlock());
             boolean mapleSoil=k==MAPLES && soilKey.getNamespace().equals("regions_unexplored")
                     && java.util.Set.of("silt_dirt","silt_grass_block","silt_podzol").contains(soilKey.getPath());
-            boolean beach=(fishing || k==SmpPorts.kind("ilha_pirata") && name.equals("tent"))
+            boolean beach=(fishing || k==SmpPorts.kind("ilha_pirata")
+                    && (name.equals("tent") || name.equals("pirata_bote") || name.equals("pirata_facho")))
                     && soil.is(net.minecraft.tags.BlockTags.SAND);
             boolean rock=k==SmpPorts.kind("ilha_do_cassino") && name.equals("bard")
                     && soil.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD);
@@ -528,7 +535,7 @@ final class SmpSalmoura {
         }
         // A foundation can rest on a one-block step. Never level the site.
         int floor=hi;
-        if(k==SmpPorts.kind("bioma_marsh") && !SmpMarshFishing.touchesChannel(c,left,north,m,floor))
+        if(k==SmpPorts.kind("bioma_marsh") && !extraDiscovery && !SmpMarshFishing.touchesChannel(c,left,north,m,floor))
             return false;
         // Match the turf in the imported CTOV profiles, including the pond bed.
         int buried=switch(name) {
@@ -570,7 +577,7 @@ final class SmpSalmoura {
                     return false;
             }
         }
-        if(checkVoxels) {
+        if(checkVoxels || extraDiscovery) {
             for(var cell:m.cells()) {
                 if(cell.state().isAir())continue;
                 var old=c.getBlockState(p.set(placed.x+cell.x(),placed.y+cell.y(),placed.z+cell.z()));
@@ -703,6 +710,16 @@ final class SmpSalmoura {
                 put(side*2,y+1,-28,OAK_LOG.defaultBlockState());
                 put(side*2,y+2,-28,LANTERN.defaultBlockState());
             }
+            // A low veranda faces the sound hole while keeping access to all six notes.
+            for(int x=-5;x<=5;x++)put(x,y,-27,SPRUCE_PLANKS.defaultBlockState());
+            for(int x=-3;x<=3;x++)put(x,y,-26,SPRUCE_PLANKS.defaultBlockState());
+            for(int side:new int[]{-1,1}) {
+                int x=side*5;
+                put(x,y+1,-27,SPRUCE_STAIRS.defaultBlockState().setValue(
+                        net.minecraft.world.level.block.StairBlock.FACING,net.minecraft.core.Direction.NORTH));
+                put(x,y+1,-28,STRIPPED_SPRUCE_LOG.defaultBlockState());
+                put(x,y+2,-28,LANTERN.defaultBlockState());
+            }
             for (int n=0;n<6;n++) {
                 int x=n*2-5;
                 put(x,y,-32,WHITE_WOOL.defaultBlockState());
@@ -735,6 +752,8 @@ final class SmpSalmoura {
                 for(int u=17;u<z;u++) put(x,y+1,u,AIR.defaultBlockState());
             }
         }
+        if(naturalCove && region!=null
+                && region.theme().equals("pirate"))return;
         for(var lot:lots(k)) {
             var m=SmpModels.coastal(lot.model,lot.turns);
             if(m!=null) new SmpModels.Placement(m,originX+lot.x,floor(k,lot.x,lot.z)-lot.depth,

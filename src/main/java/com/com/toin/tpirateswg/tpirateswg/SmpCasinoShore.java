@@ -10,28 +10,74 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 
 /** Links the existing forecourt to a naturally navigable landing without grading the slope. */
 final class SmpCasinoShore {
-    private final Map<NaturalIslands.Island,Map<Long,List<BlockPos>>> plans=new ConcurrentHashMap<>();
+    private record Landing(Map<Long,List<BlockPos>> path,Map<Long,List<BlockPos>> pier) {}
+    private final Map<NaturalIslands.Island,Landing> plans=new ConcurrentHashMap<>();
 
     void draw(NaturalChunkGenerator gen,NaturalIslands.Island island,SmpPorts district,
               LevelHeightAccessor level,RandomState random,ChunkAccess chunk) {
         var plan=plans.computeIfAbsent(island,i->route(gen,i,district,level,random));
-        for(var foot:plan.getOrDefault(chunk.getPos().toLong(),List.of())) {
+        long key=chunk.getPos().toLong();
+        for(var foot:plan.path().getOrDefault(key,List.of())) {
             var ground=chunk.getBlockState(foot);
             if(!(ground.is(BlockTags.DIRT) || ground.is(BlockTags.SAND) || ground.is(BlockTags.BASE_STONE_OVERWORLD)))continue;
             if(!chunk.getBlockState(foot.above()).isAir() || !chunk.getBlockState(foot.above(2)).isAir())continue;
             chunk.setBlockState(foot,Blocks.MOSSY_STONE_BRICKS.defaultBlockState(),false);
         }
+        for(var board:plan.pier().getOrDefault(key,List.of())) {
+            var old=chunk.getBlockState(board);
+            if(!(old.isAir() || old.is(Blocks.WATER) || old.is(BlockTags.SAND))
+                    || !(chunk.getBlockState(board.above()).isAir()
+                         || chunk.getBlockState(board.above()).is(Blocks.WATER)))continue;
+            chunk.setBlockState(board,Blocks.DARK_OAK_PLANKS.defaultBlockState(),false);
+            for(int depth=1;depth<=10;depth++) {
+                var below=board.below(depth);
+                if(!chunk.getBlockState(below).is(Blocks.WATER))break;
+                chunk.setBlockState(below,Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState(),false);
+            }
+        }
     }
 
-    private static Map<Long,List<BlockPos>> route(NaturalChunkGenerator gen,NaturalIslands.Island island,
+    static void protectHall(ChunkAccess chunk,SmpPorts district,NaturalIslands.Island island) {
+        if(!(chunk instanceof SmpOutpostGuard.Access guard))return;
+        var model=SmpModels.coastal(district.landmark(),0);
+        if(model==null)return;
+        var placement=new SmpModels.Placement(model,district.centerX(island),district.floor(),
+                district.centerZ(island)-49);
+        var cp=chunk.getPos();
+        if(cp.getMaxBlockX()<placement.x || cp.getMinBlockX()>=placement.x+model.width()
+                || cp.getMaxBlockZ()<placement.z || cp.getMinBlockZ()>=placement.z+model.length())return;
+        var protectedCells=new HashMap<Long,BlockState>();
+        var roof=new HashMap<BlockPos,Integer>();
+        for(var cell:model.cells()) {
+            var pos=new BlockPos(placement.x+cell.x(),placement.y+cell.y(),placement.z+cell.z());
+            if(!cp.equals(new ChunkPos(pos)) || cell.state().isAir()
+                    || !chunk.getBlockState(pos).equals(cell.state()))continue;
+            protectedCells.put(pos.asLong(),cell.state());
+            if(cell.y()>=5)roof.merge(pos.atY(placement.y),pos.getY(),Math::max);
+        }
+        for(var entry:roof.entrySet()) {
+            var floor=entry.getKey();
+            if(!protectedCells.containsKey(floor.asLong()))continue;
+            for(int y=floor.getY()+1;y<entry.getValue();y++) {
+                var cell=floor.atY(y);
+                var state=chunk.getBlockState(cell);
+                if(state.isAir())protectedCells.putIfAbsent(cell.asLong(),state);
+            }
+        }
+        if(!protectedCells.isEmpty())guard.tpirateswg$protectOutpost(Map.copyOf(protectedCells));
+    }
+
+    private static Landing route(NaturalChunkGenerator gen,NaturalIslands.Island island,
                                                 SmpPorts district,LevelHeightAccessor level,RandomState random) {
         var heights=new SmpRouteHeights(gen,level,random);
         int cx=district.centerX(island),cz=district.centerZ(island);
@@ -49,6 +95,7 @@ final class SmpCasinoShore {
             return y>=sea-1?y:SmpPathfinder.BLOCKED;
         };
         var bank=new LinkedHashSet<Point>();
+        var waterDirections=new HashMap<Point,Point>();
         var byDistance=java.util.Comparator.comparingInt(start::distance).thenComparingInt(Point::x).thenComparingInt(Point::z);
         double heading=Math.atan2(cz-island.z(),cx-island.x());
         for(int n=0;n<16;n++) {
@@ -59,7 +106,11 @@ final class SmpCasinoShore {
                 if(island.interior(x,z)>4) {previousX=x;previousZ=z;continue;}
                 var sector=new ArrayList<Point>();
                 collectBank(ground,bed,sea,previousX,previousZ,Integer.signum(x-previousX),Integer.signum(z-previousZ),sector);
-                sector.stream().sorted(byDistance).limit(2).forEach(bank::add);
+                int dx=Integer.signum(x-previousX),dz=Integer.signum(z-previousZ);
+                sector.stream().sorted(byDistance).limit(2).forEach(p->{
+                    bank.add(p);
+                    waterDirections.putIfAbsent(p,new Point(dx,dz));
+                });
                 break;
             }
         }
@@ -73,11 +124,36 @@ final class SmpCasinoShore {
             var landing=path.getLast();
             com.mojang.logging.LogUtils.getLogger().info("SMP ilha_do_cassino desembarque {},{} extensão {}",
                     landing.x(),landing.z(),path.size());
-            return Map.copyOf(cells);
+            return new Landing(Map.copyOf(cells), pier(landing,waterDirections.get(landing),ground,bed,sea));
         }
         com.mojang.logging.LogUtils.getLogger().warn("No walkable natural landing for ilha_do_cassino {} across {} bank candidates",
                 island.salt(),bank.size());
-        return Map.of();
+        return new Landing(Map.of(),Map.of());
+    }
+
+    private static Map<Long,List<BlockPos>> pier(Point landing,Point direction,
+                                                 java.util.function.ToIntFunction<Point> ground,
+                                                 java.util.function.ToIntFunction<Point> bed,int sea) {
+        if(direction==null || direction.x()==0 && direction.z()==0)return Map.of();
+        int y=Math.max(sea,ground.applyAsInt(landing));
+        var boards=new HashMap<Long,List<BlockPos>>();
+        int dx=direction.x(),dz=direction.z();
+        for(int step=1;step<=12;step++) {
+            var center=landing.move(dx*step,dz*step);
+            if(bed.applyAsInt(center)>y)return Map.of();
+            for(int across=-1;across<=1;across++) {
+                var p=center.move(-dz*across,dx*across);
+                if(bed.applyAsInt(p)>y)continue;
+                boards.computeIfAbsent(p.chunk(),key->new ArrayList<>()).add(new BlockPos(p.x(),y,p.z()));
+                if(dx!=0 && dz!=0) {
+                    var joint=p.move(-dx,0);
+                    if(bed.applyAsInt(joint)<=y)boards.computeIfAbsent(joint.chunk(),key->new ArrayList<>())
+                            .add(new BlockPos(joint.x(),y,joint.z()));
+                }
+            }
+            if(step>=4 && bed.applyAsInt(center)<=sea-3)break;
+        }
+        return Map.copyOf(boards);
     }
 
     private static void collectBank(java.util.function.ToIntFunction<Point> ground,

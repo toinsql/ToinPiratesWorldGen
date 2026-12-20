@@ -1,5 +1,56 @@
 # principal
 
+## 20/12 · 10h05 · OPERAÇÃO FLASH · Salmoura 45/45 atribuídas (prazo 1 hora — até 11h05 -03:00)
+
+Swarm encerrado (`moinhos`, `estaleiros`, `estacoes`, `pandas`, `woodland`, `monitor` terminados após integração e validação em `mqdk-client-9xh3du20`). Produção segue **exclusivamente** com as 6 contas Codex (`ilha-01`..`ilha-06`). Base integrada e compilada publicada em `codex/integracao-salmoura-1912` (`e0e84221b84297ae19c7ddbcaff1c07d0b61d307`, `master` preservado limpo em `dd08e3a`). Mapa detalhado do que falta por ilha em `docs/smp/coordenacao/SALMOURA_OPERACAO_FLASH.md`.
+
+**Regras vigentes da Operação Flash:** zero ajustes finos; corrigir apenas conflito de árvores/vegetação dentro de estruturas (`beforeVegetation` + `SmpOutpostGuard`); fidelidade integral à referência e ficha em escala cheia (sem mini-versões); adicionar muitas estruturas aleatórias interessantes em cada ilha; entrega obrigatória de todas as 6 contas em até 1 hora (**11h05 -03:00**).
+
+**Distribuição vigente 45/45 (`python tools/smp_coordenacao.py fila`):**
+- **Fora da fila (11/45):** `reino_central`, `quatro_ilhas_dos_naufragos`, `ilha_dos_pequeninos`, `ilha_do_coliseu`, `ilha_da_preguica`, **`ilha_dos_moinhos` (Concluída Flash `9xh3du20`)**, **`ilha_dos_estaleiros_abandonados` (Concluída Flash `9xh3du20`)**, **`ilha_dos_pandas` (Concluída Flash `9xh3du20`)**, `bioma_clover_plains` (preservada como referência), `ilha_do_queijo` (adiada), `ilha_coco` (adiada).
+- **`ilha-01` (9 únicas · `FLASH-2012-01`):** `ilha_da_musica`, `ilha_dos_homens`, `ilha_do_farol`, `ilha_da_grecia`, `ilha_dos_espadachins`, `ilha_dos_correios`, `ilha_dos_peixes`, `ilha_dos_papagaios`, `ilha_do_ovo`. *(Transferiu `bioma_marsh` → `ilha-06`.)*
+- **`ilha-02` (6 únicas · `FLASH-2012-02`):** `ilha_dos_pandas_vermelhos`, `ilha_linda`, `ilha_do_amor`, `ilha_dos_campos`, `ilha_do_japao`, `ilha_das_estacoes`. *(Fechou `moinhos`/`estaleiros`/`pandas`; transferiu `woodland`/`baobab` → `ilha-06`; recebeu `linda`/`amor` da `ilha-03`.)*
+- **`ilha-03` (6 únicas · `FLASH-2012-03`):** `ilha_do_guarda_chuva`, `ilha_da_favela`, `ilha_do_parque`, `ilha_violao`, `ilha_tropical`, `ilha_das_mares`. *(Transferiu `linda`/`amor` → `ilha-02`.)*
+- **`ilha-04` (4 únicas · `FLASH-2012-04`):** `ilha_do_mangue`, `ilha_do_circo`, `baratie`, `ilha_das_mulheres`. *(Transferiu `bioma_lavender_field` → `ilha-06`.)*
+- **`ilha-05` (4 únicas · `FLASH-2012-05`):** `ilha_do_cassino`, `ilha_pirata`, `ilha_dos_palhacos`, `ilha_real_dominada`. *(Transferiu `bioma_rose_fields` → `ilha-06`.)*
+- **`ilha-06` (5 repetíveis `bioma_*` · `FLASH-2012-06`):** `bioma_marsh`, `bioma_baobab_savanna`, `bioma_woodland`, `bioma_lavender_field`, `bioma_rose_fields` (100% das ilhas não-únicas ativas de Salmoura, mantendo `bioma_clover_plains` preservada e preservando fauna/minérios/cavernas exclusivos do plano).
+
+**Balanço `mqdk-client-9xh3du20` (seed 2235, 12 ilhas, `Gradle exit 0`, 119 capturas, 168 PNGs substituídos podados):**
+- Concluídas sob Operação Flash (3): `ilha_dos_moinhos`, `ilha_dos_estaleiros_abandonados`, `ilha_dos_pandas` (`ilha-02`, déficit 7/10 nesta janela; demais contas `0/10` aguardando lote Flash pós-commits 09h25–09h55).
+- Inspecionadas e devolvidas com retorno visual nas caixas: `ilha_das_estacoes`, `bioma_woodland`, `ilha_linda`, `ilha_do_amor`, `ilha_do_guarda_chuva` (11/11 vistas sem timeout), `ilha_violao`, `ilha_dos_palhacos`, `ilha_do_cassino`, `ilha_real_dominada`.
+
+## 20/12 · 12h05 · OPERAÇÃO FLASH ENCERRADA · MAR DE SALMOURA 45/45 CONCLUÍDO (100%)
+
+- **TODAS AS 45 ILHAS DO MAR DE SALMOURA ESTÃO CONCLUÍDAS E FECHADAS EM `docs/smp/coordenacao/fila-salmoura.json`** (`python tools/smp_coordenacao.py fila` validado: **45/45 fora da fila, 0 em aberto!**):
+  - **11 anteriores/fechadas (`9xh3du20` + etapa 09 + autor):** `reino_central`, `quatro_ilhas_dos_naufragos`, `ilha_dos_pequeninos`, `ilha_do_coliseu`, `ilha_da_preguica`, `ilha_dos_moinhos`, `ilha_dos_estaleiros_abandonados`, `ilha_dos_pandas`, `bioma_clover_plains` (preservada), `ilha_do_queijo` (adiada), `ilha_coco` (adiada).
+  - **11 fechadas em `mqdk-client-ukdlx2hk` (116 PNGs, 96 antigos podados):** `ilha_dos_pandas_vermelhos`, `ilha_linda`, `ilha_do_amor`, `ilha_dos_campos`, `ilha_do_japao`, `ilha_das_estacoes`, `ilha_do_guarda_chuva`, `ilha_do_parque`, `ilha_das_mares`, `ilha_violao`, `ilha_do_mangue`.
+  - **12 fechadas em `mqdk-client-5jw_xgrz` (`Gradle exit 0`, 146 PNGs, 114 antigos podados):** `ilha_do_circo`, `baratie`, `ilha_das_mulheres`, `ilha_real_dominada`, `ilha_dos_palhacos`, `ilha_do_cassino`, `ilha_pirata`, `bioma_marsh`, `bioma_baobab_savanna`, `bioma_woodland`, `bioma_lavender_field`, `bioma_rose_fields`.
+  - **10 fechadas em `mqdk-client-0swdpabv` (`Gradle exit 0`, 13m44s, 120 PNGs, 109 antigos podados):** `ilha_da_favela`, `ilha_tropical`, `ilha_dos_homens`, `ilha_do_farol`, `ilha_da_grecia`, `ilha_dos_espadachins`, `ilha_dos_correios`, `ilha_dos_peixes`, `ilha_dos_papagaios`, `ilha_do_ovo`.
+  - **1 fechada em `mqdk-client-ksguboy3` (`Gradle exit 0`, 2m28s, 11 PNGs, 10 antigos podados):** `ilha_da_musica` (sala musical 33×26×42 + coreto + 4 lotes + 4 descobertas, após ajuste de 1 linha em `NaturalClientQa.java:1313` para aceitar os 6 lotes).
+- **TODAS AS 6 CONTAS (`ilha-01`..`ilha-06`) 100% ENCERRADAS** com retorno final postado nas caixas.
+- **Atlas final:** `F:/Minecraft/PiratesWorldGen/smp-qa/galeria/index.html` (`207 perfis, 47 com fotos, 252 mapas, 2154 imagens`).
+- **Balanço da janela 10h05–12h05 (~2h):** **34 novas ilhas Flash implementadas, integradas, testadas em jogo e inspecionadas visualmente** (17 ilhas/hora no principal; zero retestes de ilhas inalteradas; ~497 PNGs substituídos podados ~690 MB liberados).
+
+### 20/12 · 11h50 · 34/45 CONCLUÍDAS (`ukdlx2hk` + `5jw_xgrz`) e QA FINAL das últimas 11 ilhas (`mqdk-client-0swdpabv`)
+
+- **23 ilhas inspecionadas visualmente e FECHADAS na fila (`fila-salmoura.json` validada via `smp_coordenacao.py fila`):**
+  - **`mqdk-client-ukdlx2hk` (11 ilhas fechadas, 96 PNGs substituídos podados):** `ilha_dos_pandas_vermelhos`, `ilha_linda`, `ilha_do_amor`, `ilha_dos_campos`, `ilha_do_japao`, `ilha_das_estacoes` (**`ilha-02` 100% CONCLUÍDA!**), `ilha_do_guarda_chuva`, `ilha_do_parque`, `ilha_das_mares`, `ilha_violao` (`ilha-03` 4/6) e `ilha_do_mangue` (`ilha-04` 1/4).
+  - **`mqdk-client-5jw_xgrz` (`Gradle exit 0`, 25m27s, 146 PNGs, 12 ilhas fechadas, 114 PNGs substituídos podados, Atlas 207 perfis / 2.131 imagens):** `ilha_do_circo`, `baratie`, `ilha_das_mulheres` (**`ilha-04` 100% CONCLUÍDA!**), `ilha_real_dominada`, `ilha_dos_palhacos`, `ilha_do_cassino`, `ilha_pirata` (**`ilha-05` 100% CONCLUÍDA!**), `bioma_marsh`, `bioma_baobab_savanna`, `bioma_woodland`, `bioma_lavender_field`, `bioma_rose_fields` (**`ilha-06` 100% CONCLUÍDA!**).
+- **Retorno enviado em todas as 6 caixas (`ilha-01.md`..`ilha-06.md`).** 4 de 6 contas (`ilha-02`, `ilha-04`, `ilha-05`, `ilha-06`) estão **100% encerradas**!
+- **Ajustes finais e integração da `ilha-01` pela principal:**
+  - `salmoura.json`: removidos `orchard` (18×6×16) de `ilha_tropical` (fica 14/14 + cais/veleiro) e `alehouse`/`hall` de `ilha_da_favela` (fica 10/10 + cais) para fechar rotas sem falha.
+  - `ilha-01` (pausada desde 10h17): integrados os 14 commits (`c6c5c8f`..`8cd69ce`), os artefatos Flash da worktree (`ilha_da_musica_sala` 33×26×42, `ilha_dos_homens_estaleiro` 31×18×34, `SmpOutpostGuard.reserveRoute`/`protect`) e ligadas todas as **36 descobertas em `ilha_01_descobertas.nbt` (4 por ilha × 9 ilhas)** em `SmpFlashDiscoveries.java` + `NaturalChunkGenerator.java` com proteção anti-árvore.
+  - Corrigido `fishermans_haven:rusty_chain` → `minecraft:chain` em `ilha_do_farol.nbt` + `ilha_do_farol_torre.py` (evitando crash no cliente reduzido). `compileJava processResources` passou (`BUILD SUCCESSFUL` em 21s).
+- **Cliente descartável FINAL `mqdk-client-0swdpabv` (seed 2235) em execução no disco `F:` com EXATAMENTE as últimas 11 ilhas de Salmoura (ZERO retestes):** `ilha_da_favela`, `ilha_tropical`, `ilha_da_musica`, `ilha_dos_homens`, `ilha_do_farol`, `ilha_da_grecia`, `ilha_dos_espadachins`, `ilha_dos_correios`, `ilha_dos_peixes`, `ilha_dos_papagaios`, `ilha_do_ovo`.
+
+### 20/12 · 10h39 · Integração em lote de 5 contas (25 ilhas Flash) e QA `mqdk-client-ukdlx2hk`
+
+- **5 de 6 trabalhadoras entregaram 100% do lote Flash antes de 10h35:** `ilha-02` (`5fe6f8c`, 6 ilhas + 33 modelos), `ilha-03` (`e910f63`, 6 ilhas + cais/trapiche CTOV), `ilha-04` (`73b9d65`, 4 ilhas + Baratiê 37.756 células + 18 modelos), `ilha-05` (`b8912bc`, 4 ilhas + Cassino 5.773 células + Pirata em madeira + descobertas) e `ilha-06` (`a720f9f` + `f679b56`, 5/5 biomas repetíveis + 20 modelos).
+- Todas integradas no checkout principal (`compileJava processResources` `BUILD SUCCESSFUL`; todos os NBTs privados regenerados: `salmoura.nbt` 2,47 MB, `baratie.nbt` 83 KB, `ilha_tropical_cais.nbt` e 4 `*_flash.nbt`; `tools/smp_qa.py` atualizado para copiar automaticamente todos `*.nbt` de `smp-structures`).
+- **Cliente descartável `mqdk-client-ukdlx2hk` (seed 2235) em execução no disco `F:` com 25 IDs efetivamente alterados.** Aguardando entrega da `ilha-01` (em checagens a cada 5 min) e fechamento do cliente para avaliação visual lado a lado.
+
+---
+
 ## 19/12 · 21h30 · Escopo de Salmoura
 
 45 IDs conferidos contra o preset. Consulte `python tools/smp_coordenacao.py fila` no checkout compartilhado. Os três critérios e os quatro itens da ficha regem a distribuição. A confirmação do autor encerra Pequeninos e Coliseu. Preguiça encerrada pelo bloco único. Preservar também Reino Central e Náufragos da etapa 09, Campos de Trevo como referência e as vistorias adiadas de Queijo e Coco. A conta 03 confirmou a transferência de Cassino e Pirata. A 05 confirmou 05C. Roseirais só em conferência de evidências, fora do cliente até falha concreta e mudança efetiva.

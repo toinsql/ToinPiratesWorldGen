@@ -1,0 +1,20 @@
+[
+  {
+    "name": "escuna",
+    "jar": "MoogsVoyagerStructures-universal-1.21-5.2.1.jar",
+    "path": "data/mvs/structure/1_21_0/small_ship.nbt",
+    "sha256": "1b3db6a35a7214cadf973c36ffc33297858d2d24317db1293f28f36331ec9eb5"
+  },
+  {
+    "name": "balsa_de_suprimentos",
+    "jar": "u_sea-1.2.5+mc1.19-1.21.11.jar",
+    "path": "data/u_sea/structure/raft/temperate/beam.nbt",
+    "sha256": "bd8ebfa365df01b550db2d25d7e02f5d18af72d45845c1e601f0408b57db3b7c"
+  },
+  {
+    "name": "balsa_de_pesca",
+    "jar": "u_sea-1.2.5+mc1.19-1.21.11.jar",
+    "path": "data/u_sea/structure/raft/warm/skipper.nbt",
+    "sha256": "91620af9588f57ae1e5211f43826d1fd629a88948a659ae430b2e5d66c6a3eaa"
+  }
+]

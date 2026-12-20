@@ -1,12 +1,5 @@
 # Ilha do Mangue
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Encaixe de pesca no mangue.
-- **Peças** — palafita, estacas, mirante e canais entre raízes.
-- **Vistas** — chegada de barco, água sob o piso e acesso.
-- **Prova de conclusão** — passar sob a casa, desembarcar e pescar no mirante.
-
 ## Revisão do autor · bloqueia o aceite
 
 A foto de chão em 1oox07p9 ficou atrás de um tronco. Procurar palafita pronta com estacas visíveis e água passando sob a casa, como na [referência de pântano](https://www.planetminecraft.com/project/swamp-house-full-interior-world-download-included/). Retirado o desenho manual do posto. Não aprovar pela lista de fauna.
@@ -45,9 +38,6 @@ Destinos e postos herdados nesta revisão, em ordem de função — reeds, fishi
 
 Triagem das alternativas externas em ordem de consulta — [market.phantom-node.com](https://market.phantom-node.com/post/barco-con-velas-9i2juxfx) · [minecraft-schematics.com](https://www.minecraft-schematics.com/schematic/8789/) · [shulkr.com](https://www.shulkr.com/en/schematics/MzfyyntwOEci/pond-stash) · [bloxelizer.com](https://bloxelizer.com/schematics/fishing-hut-on-stilts-2). Nenhum arquivo externo novo foi incorporado. Autoria, gratuidade, versão e licença não confirmadas para adoção. Manter a pesquisa de descobertas secundárias. A comparação de diversidade e a visita livre continuam abertas.
 
-
-### Histórico da entrega até a5e134f · preservar o escopo vigente
-
 ## Triagem · S11-1912-04A
 
 A triagem desta ordem comparou em duas vistas as cabanas fisher_1 e fisher_2 do Oh The Biomes We’ve Gone 2.6.4, 15 × 12 × 14 e 17 × 14 × 14. As duas têm solo e água de demonstração presos na base. A alternativa da pasta do autor fishing-hut-on-stilts.nbt, 48 × 30 × 48, inclui 11.409 blocos de água e 7.652 de areia. O arquivo integral substituiria o canal. Para aceitar uma peça, provar quais blocos são da palafita, onde as estacas encostam no fundo e como um barco chega à escada sem cortes de raízes.
@@ -60,10 +50,24 @@ Mantida a torre Trek de 12 × 12 × 11 no canal que já registrou água embaixo 
 
 A conferência dos dados localizou os oito pés, o vazio do acesso e a bancada na célula 9,4,5. No mundo, entrar de barco pelo lado sul, passar sob a torre entre as estacas, parar junto à nova escada, subir ao balcão e ao mirante e pescar sobre o canal. Conferir continuidade de água e vegetação fora dos blocos da torre, a sustentação das estacas e a leitura da chegada entre as raízes.
 
-### 19/12 · [Conceito de composição](../../references/conceitos/ilha_do_mangue.png)
+## Correção de f8g6gtfz · seed 2235
 
-GPT Image. Orienta as vistas da ficha e mantém a ordem das fontes por peça.
+A rodada mostrou água entre as estacas, mas a torre ficou atrás das copas. O log recusou o tecelão em Y91 e o abrigo em Y94. A torre Trek de 12 × 12 × 11 avançou 24 blocos em direção à boca do mesmo canal, com bancada, escada e mirante preservados. Assim a aproximação passa pelo lado de água da torre, sem remover a cortina de copas. Os apoios continuam nas posições dos próprios postes.
 
-> Prancha cinematográfica Minecraft de duas vistas paisagem empilhadas da Ilha do Mangue, sem texto ou interface. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas uma palafita de pesca em madeira com pequeno mirante, escada de desembarque, estacas, canais navegáveis entre raízes de mangues brancos, samambaias, sapos e caranguejos. Sem povoação ao redor. Em cima, chegada na altura de um barco em canal de água esverdeada e transparente até a palafita esguia de madeira envelhecida, telhado inclinado, janelas iluminadas, vão amplo e visível entre estacas sob o assoalho elevado. Embaixo, vista de perto ao nível da água na outra margem do mesmo canal olhando lateralmente através do vão livre entre as estacas, até a escada acessível que leva ao mirante de pesca. Nenhum tronco na frente da vista. Luz diurna filtrada pela mata úmida em camadas, blocos cúbicos e texturas pixeladas à escala jogável, não realista.
+O tecelão 10 × 12 × 11 e o abrigo 7 × 12 × 10 usam os modelos CTOV de pântano já selecionados. A busca troca as clareiras altas por margens baixas, junto ao canal, e procura alternar os lados. Cada peça tem um único chunk candidato por seed e procura localmente quatro orientações. Preserva o solo de apresentação do mundo, usando só os blocos arquitetônicos. A entrada exige espaço à frente da escada inferior e aproximação por água ou solo firme. Quando o primeiro degrau é elevado, recebe um pouso apoiado de um bloco. Logs e folhagem existentes continuam a bloquear encaixes incompatíveis.
 
-- 19/12 · f8g6gtfz · seed 2235 · ilha_do_mangue · [7 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_do_mangue.jpg) · Água visível entre estacas. Torre isolada atrás das copas. mangrove_weaver e mangrove_shelter recusados. Buscar margens naturais para os dois e conferir passagem, escada e mirante. Separar aviso de flora BWG de defeito do modelo.
+Foram conferidas nos NBTs as escadas inferiores e os espaços de aproximação de ambas as variantes. Na seed 2235, conferir uma torre na boca do canal, uma ocorrência de cada posto, água entre as estacas, chegada por barco, escada, bancada e mirante. Registrar posição, giro e apoio. O aviso de escrita distante da flora BWG continua separado de recusas de peças e de erros de acesso.
+
+### 20/12 · Retorno x0_7xp0f
+
+A amostragem de terreno seco devolvia Y63 para colunas submersas comuns. Os dois postos exigiam leito abaixo dessa altura e eram recusados. Agora a busca usa a altura do leito sem o limite de terreno seco. A torre Trek e a bancada avançam 62 blocos rumo à boca do canal a partir da origem do distrito. Tecelão e abrigo procuram encaixes rasos nas duas margens. Estacas e escadas chegam ao leito ou ao desembarque sem nivelar os arredores. A proteção acompanha as células instaladas e os vãos mínimos de acesso durante a decoração de árvores.
+
+Na seed 2235, conferir os três modelos completos, leito e água entre estacas, acesso de barco e escadas, bancada, pesca e mirante. Comparar as palafitas abertas e a vegetação entre elas com o conceito da ficha e registrar qualquer recusa residual.
+
+### 20/12 · Operação Flash
+
+O leito guia a busca da torre Trek e da bancada. O encaixe amostra a base e três linhas do canal voltadas à água. Os dois postos CTOV procuram margens em torno do mesmo ponto. A torre e os postos são instalados no fim da escavação, antes das plantas. Estacas, escadas, vãos sob telhado e o corredor de barco recebem proteção pontual.
+
+O Dungeons and Taverns instalado fornece cinco descobertas isoladas em posições sorteadas pelo terreno. A palafita de pesca tem 5 × 7 × 7 blocos, o posto de mapas 11 × 13 × 7, a cabana de ervas 10 × 8 × 7, o defumador 9 × 9 × 9 e o refúgio 8 × 7 × 9. Foram comparadas as duas vistas do catálogo. O segmento de caminho do mod foi descartado porque a geometria exportada era um piso de terra. A extração local registra os caminhos e hashes em `tools/ilha_do_mangue_flash.json`.
+
+Na rodada da principal, conferir a passagem da água, a bancada e o mirante, os dois postos CTOV, as cinco descobertas e seus acessos. Comparar o número de palafitas e o contato com a água com a referência. Verificar a integridade das células nas quais o QA anterior achou troncos, folhas e vinhas.

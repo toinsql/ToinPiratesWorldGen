@@ -57,3 +57,15 @@ Correção do encaixe de ik5b46rx. A seleção do acampamento avalia candidatos 
 
 ### 20/12 · Ordem D · Apoio e implantação antes da flora
 A rodada f8g6gtfz rejeitou tenda e cercado em [-1660,-306] e [-1661,-306], Y68. A nova seleção mede cada coluna ocupada e exige cota comum sob os pés, com relevo de até um bloco nas demais colunas. Procura o cercado em chunks vizinhos, com cota próxima à tenda; só retorna o par completo. Usa a implantação antes da vegetação e proteção dos blocos efetivos da construção. Mantidos os modelos privados Towns and Towers (9 × 6 × 9, 79 células) e Create LTAB (5 × 2 × 6, 21 células, três porteiras). Compilação no F: aprovada. Confirmar ambos os modelos completos, apoio, acesso entre peças, baobás e silhueta da enseada.
+
+
+## FLASH-2012-06 · Encaixe de estruturas e segredos · 20/12
+
+- **Ilha**. Savana aberta com baobás dominando a silhueta e parada pequena de tropeiros.
+- **Peças**. savanna_shelter e savanna_fold, mais 3 encaixes dentre poço de acácia, parada de cavalaria, tenda de troca e depósito de acácia (Moog’s Voyager Structures).
+- **Vistas**. Conferir os baobás acima do acampamento na chegada e o poço ou a parada de cavalaria pelo chão seco. [Conceito da ilha](../../references/conceitos/bioma_baobab_savanna.png). [Baobab Savanna em jogo](https://www.youtube.com/watch?v=oO_znFACwxA&t=138s).
+- **Prova de conclusão**. Percorrer o acampamento e procurar os trechos protegidos pelas copas entre os novos pontos. Em duas ocorrências, conferir apoios, acessos, preservação das árvores e variação do conjunto. Implantação e aprovação visual pendentes no jogo.
+
+A ordem e as posições dos candidatos derivam da ocorrência e da seed, com procura de solo estável e sem nivelamento. O posicionamento acontece antes da vegetação; a proteção atua sobre os blocos da construção e os vãos cobertos de passagem identificados pelo módulo. Permanecem os perfis de minério, superfície e caverna de Salmoura.
+
+Os dois ângulos do catálogo dos mods instalados foram comparados com o conceito local. As origens exatas e os identificadores dos modelos estão em [bioma_salmoura_flash.py](../../../../tools/bioma_salmoura_flash.py). A importação usa os JARs locais conferidos contra o inventário, sem copiar entidades, inventário de origem ou regras de geração. Os modelos resultantes ficam numa biblioteca privada e sem licença de redistribuição presumida. Os oito acervos e a biblioteca do autor não forneceram as peças desta rodada porque a seleção foi atendida no modpack. A casa desértica de telhado florido ficou fora. A torre Savanna tem parentesco de planta com a do brejo e ficou fora para manter silhuetas distintas.

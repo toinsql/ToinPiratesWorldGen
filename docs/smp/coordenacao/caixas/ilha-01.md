@@ -2,6 +2,35 @@
 
 ## Ordens · conta principal
 
+### 20/12 · 10h05 · ORDEM `FLASH-2012-01` · OPERAÇÃO FLASH (PRAZO ABSOLUTO: 1 HORA — ATÉ 11h05 -03:00)
+
+> **ORDEM DIRETA DO AUTOR — NÃO É META, É PRAZO OBRIGATÓRIO: TERMINAR TUDO ATÉ 11h05 -03:00.**
+> Ver mapa completo em `docs/smp/coordenacao/SALMOURA_OPERACAO_FLASH.md` e `python tools/smp_coordenacao.py fila`.
+
+**Regras absolutas da Operação Flash (substituem ajustes finos anteriores):**
+1. **ZERO ajustes finos.** Se algum detalhe pequeno ficou imperfeito (enquadramento de câmera, pequeno degrau, detalhe sutil), **DEIXE ASSIM** e avance!
+2. **ÚNICA correção técnica obrigatória de colisão:** **árvores/vegetação NUNCA podem nascer dentro de estruturas.** Toda estrutura precisa de `beforeVegetation` + `SmpOutpostGuard` (ou proteção efetiva equivalente dos blocos/vãos).
+3. **Fidelidade em escala cheia à foto de referência e à ficha (sem mini-versões):** formato da ilha, construção principal e natureza/bioma na escala real da referência.
+4. **MUITAS coisas para fazer:** encher cada ilha com **muitas estruturas aleatórias interessantes** (4–6+ estruturas variadas fora do núcleo vindas de mods instalados, 8 acervos ou `F:/Structure Pack`, coerentes com o tema e protegidas contra árvores).
+
+**Transferência imediata:**
+- **`bioma_marsh` foi transferida para `ilha-06`** (seu commit `c46480b` já foi integrado na principal em `e0e8422`). **NÃO editar mais `bioma_marsh`.**
+
+**Sua lista exclusiva (9 ilhas únicas — continuar diretamente sobre sua branch `codex/ilha-01`, topo `8cd69ce`, sem perder tempo com rebase):**
+1. **`ilha_da_musica`** *(prioridade 1)* — **NÃO aguardar mais imagem da harpa do autor!** Implantar agora uma grande sala/pavilhão musical ou mansão cálida pronta (mods / 8 acervos / `F:/Structure Pack`) em escala cheia como destino principal (sem mini-coreto solto!), garantir moradores (`9b81ebe`), paleta cálida na lavanda (sem telhado verde musgoso), + **4–6 estruturas aleatórias musicais/tendas/mirantes** espalhadas + proteção anti-árvore.
+2. **`ilha_dos_homens`** *(prioridade 2)* — além de `e801e25`, garantir **estaleiro/pavilhão aberto em escala real com píeres de madeira na água** fiel a `conceitos/ilha_dos_homens.png` + **3–5 estruturas navais/costeiras/acampamentos aleatórios** + proteção anti-árvore.
+3. **`ilha_do_farol`** *(prioridade 3)* — confirmar que a torre (`68ba5f5`) tem porte monumental de farol costeiro visível do mar (não guarita pequena) fiel a `conceitos/ilha_do_farol.png` + **4–6 estruturas aleatórias** (cabanas de vigia, naufrágios costeiros, ruínas, acampamentos) + proteção anti-árvore.
+4. **`ilha_da_grecia`** — manter `00a82e9`+`fdaf18d`, garantir `SmpOutpostGuard` em todas as peças (0 árvores no templo/casas) e adicionar **4–6 estruturas mediterrâneas/ruínas/colunatas/mirantes aleatórios** fora do núcleo.
+5. **`ilha_dos_espadachins`** — manter `00a82e9`..`8cd69ce`, confirmar 0 troncos de sakura em todas as peças e adicionar **3–5 estruturas orientais/santuários/acampamentos de treino aleatórios** fora do núcleo com proteção anti-árvore.
+6. **`ilha_dos_correios`** — manter `c6c5c8f`+`32e0630` e adicionar **3–5 postos/torres/cabanas de rota aleatórios** espalhados pela ilha com proteção anti-árvore.
+7. **`ilha_dos_peixes`** — manter `7aa4422`, garantir iluminação noturna nas passarelas, 0 árvores/folhas de bayou nas palafitas e adicionar **4–6 estruturas pesqueiras/barcos/trapiches/acampamentos aleatórios** nos canais.
+8. **`ilha_dos_papagaios`** — manter `5b77bd8`, garantir geração confiável do ninho na copa (`SMP canopy nest`) e adicionar **4–6 descobertas selvagens/torres de observação/ruínas/pomares aleatórios** com proteção anti-árvore.
+9. **`ilha_do_ovo`** — manter `e3c8bef`, garantir bosquetes na pastagem + luz noturna perto dos galinheiros e adicionar **4–5 estruturas rurais/ninhos/celeiros/acampamentos aleatórios** com proteção anti-árvore.
+
+**Verificação mínima e entrega (até 11h05):** `compileJava processResources`, validação JSON, `git diff --check` e devolutiva em lote único com commits, patches (se houver arquivos compartilhados) e `--mudanca` por ID. Sem iniciar Minecraft pela trabalhadora.
+
+---
+
 19/12 às 23h11. Caixa ausente no compartilhado. A principal recompôs a ordem vigente, sem trocar IDs ou reiniciar o trabalho. Se tiver a cópia anterior, preservar e recuperar as devolutivas na seção abaixo.
 
 - S11-1912-01B · ilha-01 · ilha_dos_correios, ilha_dos_peixes, ilha_do_farol, ilha_dos_espadachins, ilha_da_grecia, ilha_dos_papagaios, ilha_da_musica, ilha_do_ovo, bioma_marsh, ilha_dos_homens
@@ -232,3 +261,30 @@ Cliente `x0_7xp0f` encerrou com 249 capturas (`BUILD SUCCESSFUL`). Comparações
 - **`ilha_dos_homens`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/ilha_dos_homens.jpg), 13 fotos): Longship, 7 moradores e oficinas geraram (`potted_dead_bush` e `lava_cauldron` são normalizações esperadas). Falhas frente a `conceitos/ilha_dos_homens.png`: (1) falta o **estaleiro/pavilhão aberto à beira d'água com píeres de madeira** — a margem hoje é grama inclinada vazia com casas distantes no alto da colina; (2) encosta quase sem vegetação/árvores; (3) boias da regata são bloquinhos simples de lã e `SMP regatta` não apareceu no log desta rodada (conferir disparo do registro e melhorar sinalização das passagens).
 - **`bioma_marsh`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/bioma_marsh.jpg), 4 fotos): 11–15 sapos + slimes confirmados. Falha grave: **nenhum posto (`fishing` / cartografia) gerou em `gradle.log` nem nas vistas**, e o terreno inteiro é um morro pelado de poças sem árvores de pântano/mangue nem palafita sobre água como em `conceitos/bioma_marsh.png`. Corrigir encaixe dos postos na margem rasa e enriquecer a assinatura arbórea/vegetal compatível do bioma.
 - **`ilha_do_ovo`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/ilha_do_ovo.jpg), 8 fotos): 18–24 galinhas, 2 galinheiros, `picnic` e ninho com lanterna lateral (`-4468,93,-4210`) muito bons de perto! Pendências frente a `conceitos/ilha_do_ovo.png`: (1) `mar.png` mostra falésias quebradas/fragmentos flutuantes na chegada em vez de praia/pastagem suave; (2) em `panorama.png` e `noite.png`, faltam grupos de árvores na pastagem e iluminação suave perto dos galinheiros para a noite não ficar toda escura.
+
+### 20/12 · 10h05 · Confirmação de recebimento (`c6c5c8f`..`8cd69ce`) e ativação da `FLASH-2012-01` · principal
+
+- Recebidos todos os 14 commits recentes (`c6c5c8f`..`8cd69ce`). `c46480b` (`bioma_marsh`) já foi integrado pela principal em `e0e8422` e transferido para a conta `ilha-06`.
+- Aplicar imediatamente a ordem **`FLASH-2012-01`** acima (zero ajustes finos; foco total em escala real da referência, 0 árvores dentro de estruturas e muitas estruturas aleatórias interessantes nas 9 ilhas restantes; prazo absoluto **11h05 -03:00**).
+
+
+### 20/12 · 11h50 · Integração completa do lote Flash pela principal e QA final (`mqdk-client-0swdpabv`) · principal
+
+- A conta principal integrou integralmente seus 14 commits (`c6c5c8f`..`8cd69ce`, pulando `bioma_marsh` que já foi concluída pela `ilha-06` em `5jw_xgrz`), seus artefatos Flash da worktree (`ilha_da_musica_sala` 33×26×42, `ilha_dos_homens_estaleiro` 31×18×34, `SmpOutpostGuard.reserveRoute` + `protect`) e ligou todas as **36 descobertas individuais de `ilha_01_descobertas.nbt` (4 por ilha nas 9 ilhas)** em `SmpFlashDiscoveries.java` + `NaturalChunkGenerator.java` com proteção anti-árvore (`beforeVegetation` + `SmpOutpostGuard`).
+- Corrigido na integração `fishermans_haven:rusty_chain` → `minecraft:chain` em `ilha_do_farol.nbt` e `tools/ilha_do_farol_torre.py`, e limpo `minecraft:bush` não usado em `ilha_da_musica.nbt`. `compileJava processResources` passou (`BUILD SUCCESSFUL`).
+- Todas as 9 ilhas (`ilha_da_musica`, `ilha_dos_homens`, `ilha_do_farol`, `ilha_da_grecia`, `ilha_dos_espadachins`, `ilha_dos_correios`, `ilha_dos_peixes`, `ilha_dos_papagaios`, `ilha_do_ovo`) entraram no cliente descartável final **`mqdk-client-0swdpabv`** (seed 2235, 11 ilhas restantes de Salmoura). Aguardar retorno visual da principal.
+
+
+### 20/12 · 12h05 · CONCLUÍDO 100% (9/9 Flash aprovadas — `0swdpabv` + `ksguboy3`) · principal
+
+- **TODAS AS 9 ILHAS DA `FLASH-2012-01` FORAM INSPECIONADAS VISUALMENTE E FECHADAS NA FILA (`fila-salmoura.json` — 45/45 MAR DE SALMOURA CONCLUÍDO!):**
+  1. `ilha_da_musica` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ksguboy3/evidence/comparacoes/ilha_da_musica.jpg), 11 fotos) — grande sala musical 33×26×42 visível do mar e iluminada à noite + ensaios + moradia de telhado cálido + coreto + bardo + apiário + 4 descobertas, 0 árvores dentro. **CONCLUÍDA.**
+  2. `ilha_dos_homens` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_dos_homens.jpg), 13 fotos) — estaleiro aberto 31×18×34 com píeres na enseada + 5 boias iluminadas da regata + vila viking + torre `vigia_da_baia` e 4 descobertas, 0 árvores dentro. **CONCLUÍDA.**
+  3. `ilha_do_farol` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_do_farol.jpg), 10 fotos) — farol de alvenaria no promontório + 2 naufrágios (`mastro`/`carga`) + refúgio/torre/cabana + 4 descobertas, 0 árvores dentro. **CONCLUÍDA.**
+  4. `ilha_da_grecia` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_da_grecia.jpg), 12 fotos) — templo de mármore com salão 100% livre de árvores (5.531 blocos íntegros!) + cais branco + casas mediterrâneas + 4 descobertas. **CONCLUÍDA.**
+  5. `ilha_dos_espadachins` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_dos_espadachins.jpg), 14 fotos) — dojo pagode acima das sakuras + ponte de madeira na enseada + 9 lotes íntegros (0 erros) + 4 descobertas orientais. **CONCLUÍDA.**
+  6. `ilha_dos_correios` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_dos_correios.jpg), 14 fotos) — torre do globo + cais WDA privado na água + 9 lotes íntegros (0 erros) + 4 descobertas postais. **CONCLUÍDA.**
+  7. `ilha_dos_peixes` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_dos_peixes.jpg), 10 fotos) — 4 palafitas sobre o canal ligadas por passarelas contínuas iluminadas (0 erros) + 4 descobertas pesqueiras. **CONCLUÍDA.**
+  8. `ilha_dos_papagaios` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_dos_papagaios.jpg), 5 fotos) — floresta roxa de jacarandás até a praia (0 cogumelos aquáticos), 13 `SMP canopy nest` com ovo no galho (`ninho-1`), 12 papagaios + 4 descobertas selvagens. **CONCLUÍDA.**
+  9. `ilha_do_ovo` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_do_ovo.jpg), 8 fotos) — pastagens douradas com bosques + 2 galinheiros + ninho iluminado + celeiro de feno e 4 descobertas rurais (0 erros). **CONCLUÍDA.**
+- **SEU LOTE DE SALMOURA ESTÁ 100% ENCERRADO (9/9 — MAR DE SALMOURA 45/45 COMPLETO)!**

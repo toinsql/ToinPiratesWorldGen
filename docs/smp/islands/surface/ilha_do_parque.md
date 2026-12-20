@@ -1,12 +1,5 @@
 # Ilha do Parque
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Parque abandonado (vila ou destino com atividade central).
-- **Peças** — roda única, circuito de madeira, tenda, ruína, piquenique e esconderijo.
-- **Vistas** — frente da roda, lateral da pista, embarque e estação.
-- **Prova de conclusão** — completar uma volta e localizar o ouro sob a gôndola.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_do_parque` · [L676](../../MASTER_PLAN.md#L676) · [Índice das referências](../REFERENCIAS.md) · Anotação 44
@@ -62,16 +55,6 @@ A inspeção cruzada encontrou tent e picnic tanto no conjunto da roda quanto na
 
 Na nova busca, o [Phantom Node](https://market.phantom-node.com/post/my-little-pony-2nyvuxqd) retornou uma montagem temática incompatível. Minecraft Schematics exigiu login nos downloads das rodas de [dus2ia](https://www.minecraft-schematics.com/schematic/23990/) e [SuperNovaXIII](https://www.minecraft-schematics.com/schematic/11179/) e da [montanha-russa de madeira](https://www.minecraft-schematics.com/schematic/13383/). [Shulkr](https://www.shulkr.com/en) e [Bloxelizer](https://bloxelizer.com/schematics) não revelaram modelo gratuito acessível compatível com a mata morta e a cabine de saque. Sem licença verificada, descarga ou avaliação 3D desses arquivos. Solicitação à principal de referências específicas para a roda oxidada com gôndolas e para a volta de madeira.
 
-### Referência específica do autor · 19/12 · roda-gigante
-
-[Original recebido](../../references/autor-1912/roda-gigante.png). Uma roda de cobre envelhecido 25 × 29 × 5 com sol central, luzes, gôndola acessível por rampa sobre o esconderijo e bilheteria. Restrita a esta peça. Pendente de implementação e comparação no cliente.
-
-### Referência específica do autor · 19/12 · montanha-russa
-
-[Original recebido](../../references/autor-1912/montanha-russa.png). Montanha-russa de madeira 33 × 9 × 33, treliças e estação, circuito fechado com subida e descida passando pela mesma roda de cobre. Não duplicar a roda. Restrita a esta peça. Pendente de implementação e comparação no cliente.
-
-
-
 ## 19/12 · S11-1912-03B · Roda de cobre e circuito de madeira do autor
 
 Complemento S11-1912-03C. Fontes diretas docs/smp/references/autor-1912/roda-gigante.png e montanha-russa.png, abertas no compartilhado. A roda do primeiro desenho prevalece sobre a branca da vista de conjunto. Uma roda de 25 × 29 × 5, 12 gôndolas, aro e nervuras de cobre em diferentes estágios, sol central, luminárias, bilheteria e rampa externa. A gôndola vermelha fica sobre o ouro em (0,−1,−3). O caminho com marcas de cobre liga a rampa ao embarque. Substitui a indicação antiga da reta sul e topo de sete blocos.
@@ -80,4 +63,14 @@ Conforme planta 33 × 9 e frente 33 × 33 do segundo desenho, a montanha-russa s
 
 Extraí as posições do construtor Java local com saídas de bloco simuladas. Revisei duas vistas 3D por peça e do conjunto. 2.092 posições, 80 trilhos, 71 energizados com fonte a até oito ligações, 5 marcos, três blocos livres acima dos trilhos e dois sobre a rampa. Corrigidas interferências da treliça e luz, e a curva nordeste. compileJava, 16 patches compilados juntos e git apply --check na principal passaram. Aplicar tools/ilha_do_parque_autor.patch após a primeira versão do Parque. Verificar impulso real, curvas, embarque, pista, alcance do ouro e escala na chegada. A treliça e o perfil da descida ainda diferem da perspectiva artística. Sem aprovação visual.
 
-- 19/12 · f8g6gtfz · seed 2235 · ilha_do_parque · [11 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_do_parque.jpg) · Roda e embarque legíveis no chão. Mar mostra só encosta e a clareira parece vazia. Aproximar a silhueta da enseada e integrar a estação à pista. Preservar o circuito de 80 trilhos, 71 energizados, altura máxima 32, verificado em park-continuidade.log. Conferir chegada e esconderijo.
+## 19/12 · Estação ligada ao embarque da enseada
+
+A prova f8g6gtfz mostrou a roda legível no chão e escondida pela encosta a partir do mar. O conjunto passa a procurar a faixa costeira sul com recuo nominal de 56 blocos e ganha plataforma de madeira no acesso ao primeiro trilho, com cobertura e luz junto à estação. A plataforma fica ao lado da linha, no mesmo nível do apoio do trilho, e recebe o caminho existente da bilheteria. A geometria de todos os trilhos, os cinco marcos e a posição relativa do esconderijo continuam iguais. A prova anterior contou 80 trilhos, 71 energizados, altura 32 e nenhuma quebra. Conferir visada da enseada, embarque no primeiro trilho, volta e ouro sob a gôndola no novo encaixe. compileJava e compilação conjunta passaram.
+
+## 20/12 · Relevo nativo sob as atrações
+
+O comparativo x0_7xp0f mostra o platô raspado e as duas atrações quase sobrepostas. Removi a fundação nivelada e deixei o bioma decorar os vãos. Os apoios descem sob os próprios blocos de piso e de treliça até o terreno, sem raspar o entorno. A pista passa sete blocos a leste e sete para o interior. A varanda e o caminho da estação acompanham esse deslocamento, e a roda e o ouro conservam sua posição relativa. As regras de altura, formas e potência dos 80 trilhos ficaram iguais em inspeção do código. Os cinco marcos acompanham a pista. O desafio reconhece a posição antiga quando ela já está gerada. compileJava e compilação dos patches passaram. A remoção do platô exige verificar de novo contato dos apoios, vãos livres, chegada, volta e ouro. A altura da estação continua fixa no encaixe e pode exigir escolher outro ponto se a encosta real bloquear o percurso.
+
+## 20/12 · FLASH-2012-03 · Estações de visita fora do circuito
+
+Mantidos roda, circuito, relevo e ouro da revisão anterior. Acrescentados o campo de alvos archery, o espaço musical bard, o apiário, cottage e hut como paradas de visita e apoio do parque. São peças CTOV previamente disponíveis, conferidas em duas vistas. A única ruína continua no plano. SmpClearings busca por seed e reserva as peças antes da vegetação com SmpOutpostGuard. Provar a volta, o ouro, a visada e o acesso às paradas. As duas atrações principais e seus apoios ainda precisam de prova no novo relevo. Compilação conjunta passou.

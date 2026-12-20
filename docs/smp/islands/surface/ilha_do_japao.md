@@ -52,3 +52,9 @@ Comparação adicional com os dois ângulos em F:/Structure Pack. casita-sakura.
 ### 19/12 · Verificação do acesso ao sino (dados)
 
 Modelo shrine da biblioteca privada. Escada de mão em (6,1–6,5), sustentada pelas seis células de calcita em (6,1–6,4). Alçapão de abeto em (6,7,5), adjacente ao patamar em (7,7,5). As células (7,8,5) e (7,9,5) são livres. Sino em (7,11,7), com vão central (7,10,7). As medidas permitem alcançar o sino a partir do patamar superior. Conferir abertura do alçapão e alcance real em jogo na primeira prova do novo conjunto. Sem mudança de jogo.
+
+### 20/12 · FLASH-2012-02
+
+Mantida correção 3cff755 de enseada e portal sul ligados por terreno natural. Implantar os oito lotes antes da vegetação, guardar células construídas e vãos verticais efetivos contra troncos em todos os pisos. Mais cinco encontros Towns and Towers japoneses: templo 9 × 13 × 9, novo torii, casa alta 9 × 12 × 9, oficina de pedreiro e residência grande 14 × 14 × 13. Distantes do núcleo para conservar a leitura do santuário e oferecer exploração. Conferir oito lotes íntegros, torii, sino, acesso e cinco descobertas.
+
+Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.1, Towns and Towers 1.13.11 e Create LTAB 4.1.1, conforme tools/ilha02_flash_assets.py). Hash de cada NBT conferido com o catálogo local e 33 modelos inspecionados nos dois ângulos; prévias e medidas em F:/Minecraft/PiratesWorldGen/ilha-02-flash-build/build/flash-views-*.jpg e flash-assets-final.log, além de amor-alternativas.jpg. Extração privada apenas de estados de blocos, sem NBT de inventários ou entidade, sem ativar pools. A biblioteca do autor (755 arquivos) foi conferida recursivamente. Verificações Java e recursos no F: concluídas. Implantação no mundo, integridade e aprovação visual cabem à principal.

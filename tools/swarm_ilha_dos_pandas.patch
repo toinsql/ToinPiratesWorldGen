@@ -1,0 +1,24 @@
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalChunkGenerator.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalChunkGenerator.java
+@@ -501,6 +501,21 @@
+                     SmpEcology.ores(source,chunk);
+                     return;
+                 }
++                if(island.biomeIndex()==SmpTerrain.BAMBOO && source.chart().atlas.version()==2) {
++                    var steps=generationSettingsGetter.apply(source.islandBiome(island)).features();
++                    var origin=new BlockPos(cp.getMinBlockX(),level.getMinBuildHeight(),cp.getMinBlockZ());
++                    var random=new net.minecraft.world.level.levelgen.XoroshiroRandomSource(island.salt()^cp.toLong());
++                    for(int s=0;s<steps.size();s++) {
++                        for(var feature:steps.get(s)) {
++                            if(s==GenerationStep.Decoration.VEGETAL_DECORATION.ordinal()
++                                    && SmpBambooNursery.replacesFeature(feature))continue;
++                            feature.value().placeWithBiomeCheck(level,this,random,origin);
++                        }
++                    }
++                    SmpBambooNursery.decorate(level,this,chunk,island);
++                    SmpEcology.ores(source,chunk);
++                    return;
++                }
+                 boolean planned=district!=null && district.uniqueClearings();
+                 boolean swamp=planned && district.theme().equals("mangrove");
+                 boolean tide=planned && district.theme().equals("tide");

@@ -16,7 +16,11 @@
       "sea_loft",
       "kitchen",
       "sea_orchard",
-      "sea_books"
+      "sea_books",
+      "cottage",
+      "hall",
+      "apiary",
+      "coop"
     ],
     "marketBlock": "minecraft:barrel",
     "trade": [
@@ -34,7 +38,7 @@
       "lamp": "tide_reed_light",
       "lampSpacing": 9,
       "innerRadius": 14,
-      "outerRadius": 44,
+      "outerRadius": 62,
       "branches": 4,
       "counterSite": "fishing",
       "faceNetwork": true,
@@ -127,7 +131,11 @@
     "outposts": [
       "rt_shepherd_1",
       "archery",
-      "apiary"
+      "apiary",
+      "dominada_vigia",
+      "dominada_forja",
+      "dominada_acampamento",
+      "dominada_memorial"
     ],
     "trade": [
       "rotten_flesh",
@@ -149,7 +157,19 @@
     "outposts": [
       "tent",
       "fishing",
-      "saw"
+      "saw",
+      "pirata_porto_taberna",
+      "pirata_porto_armaria",
+      "pirata_porto_cartas",
+      "pirata_porto_oficina",
+      "pirata_porto_longhouse",
+      "pirata_porto_moradia",
+      "pirata_porto_alojamento",
+      "pirata_facho",
+      "pirata_vigia",
+      "pirata_deposito",
+      "pirata_fogueira",
+      "pirata_bote"
     ],
     "trade": [
       "string",
@@ -212,11 +232,17 @@
     "kind": -35,
     "theme": "casino",
     "layout": "town",
-    "landmark": "inn",
+    "coastSetback": 42,
+    "landmark": "cassino_salao",
     "outposts": [
       "picnic",
       "bard",
-      "bandstand"
+      "bandstand",
+      "cassino_banca",
+      "cassino_fonte",
+      "cassino_jardim",
+      "cassino_poco",
+      "cassino_refugio"
     ],
     "trade": [
       "gold_nugget",
@@ -245,7 +271,12 @@
     "landmark": "tent",
     "uniqueClearings": true,
     "outposts": [
-      "garden_ruin"
+      "garden_ruin",
+      "archery",
+      "bard",
+      "apiary",
+      "cottage",
+      "hut"
     ],
     "trade": [
       "redstone",
@@ -341,7 +372,7 @@
     "market": [
       3,
       6,
-      24
+      62
     ],
     "marketBlock": "minecraft:crafting_table",
     "uniqueClearings": true
@@ -381,8 +412,11 @@
       "maps",
       "bard",
       "duplex",
-      "alehouse",
-      "books"
+      "books",
+      "cottage",
+      "kitchen",
+      "coop",
+      "sea_books"
     ],
     "trade": [
       "clay_ball",
@@ -400,9 +434,9 @@
     "streets": {
       "road": "mail_road",
       "lamp": "tide_oak_light",
-      "lampSpacing": 7,
+      "lampSpacing": 6,
       "innerRadius": 14,
-      "outerRadius": 45,
+      "outerRadius": 62,
       "branches": 2,
       "counterSite": "maps",
       "faceNetwork": true,
@@ -494,6 +528,7 @@
     "id": "ilha_do_japao",
     "kind": -45,
     "theme": "sakura",
+    "coastSetback": 120,
     "layout": "routes",
     "streets": {
       "road": "sakura_road",
@@ -584,7 +619,7 @@
     "landmark": "beacon",
     "outposts": [
       "reef_chart",
-      "sea_pair",
+      "ilha_do_farol_refugio",
       "sea_hut"
     ],
     "trade": [
@@ -640,7 +675,12 @@
       "apiary",
       "picnic",
       "sea_pair",
-      "bungalow"
+      "bungalow",
+      "sea_loft",
+      "kitchen",
+      "sea_books",
+      "cottage",
+      "sea_orchard"
     ],
     "trade": [
       "bamboo",
@@ -659,7 +699,7 @@
       "lamp": "tide_reed_light",
       "lampSpacing": 6,
       "innerRadius": 12,
-      "outerRadius": 23,
+      "outerRadius": 56,
       "branches": 5,
       "counterSite": "picnic",
       "faceNetwork": true,
@@ -711,7 +751,14 @@
     "marketBlock": "minecraft:barrel",
     "uniqueClearings": true,
     "outpostSoils": ["minecraft:mud", "minecraft:moss_block"],
-    "outposts": ["tide_fisher", "tide_chemist"],
+    "outposts": [
+      "tide_fisher",
+      "tide_chemist",
+      "fishing",
+      "saw",
+      "sea_hut",
+      "maps"
+    ],
     "trade": [
       "kelp",
       "16",

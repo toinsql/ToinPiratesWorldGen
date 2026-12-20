@@ -1,53 +1,53 @@
 {
   "ilha_dos_correios": {
     "tipo": "destino",
-    "conta": "ilha-01",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "ilha_dos_peixes": {
     "tipo": "destino",
-    "conta": "ilha-01",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "ilha_do_farol": {
     "tipo": "encaixe",
-    "conta": "ilha-01",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "ilha_dos_espadachins": {
     "tipo": "destino",
-    "conta": "ilha-01",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "ilha_da_grecia": {
     "tipo": "destino",
-    "conta": "ilha-01",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "ilha_dos_papagaios": {
     "tipo": "encaixe",
-    "conta": "ilha-01",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "ilha_da_musica": {
     "tipo": "destino",
-    "conta": "ilha-01",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ksguboy3)"
   },
   "ilha_do_ovo": {
     "tipo": "encaixe",
-    "conta": "ilha-01",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "bioma_marsh": {
     "tipo": "encaixe",
-    "conta": "ilha-06",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "ilha_dos_homens": {
     "tipo": "destino",
-    "conta": "ilha-01",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "ilha_dos_moinhos": {
     "tipo": "destino",
@@ -61,18 +61,18 @@
   },
   "ilha_dos_campos": {
     "tipo": "destino",
-    "conta": "ilha-02",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "ilha_das_estacoes": {
     "tipo": "encaixe",
-    "conta": "ilha-02",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "ilha_do_japao": {
     "tipo": "destino",
-    "conta": "ilha-02",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "ilha_dos_pandas": {
     "tipo": "encaixe",
@@ -81,108 +81,108 @@
   },
   "ilha_dos_pandas_vermelhos": {
     "tipo": "encaixe",
-    "conta": "ilha-02",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "bioma_baobab_savanna": {
     "tipo": "encaixe",
-    "conta": "ilha-06",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "bioma_woodland": {
     "tipo": "encaixe",
-    "conta": "ilha-06",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "ilha_das_mares": {
     "tipo": "destino",
-    "conta": "ilha-03",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "ilha_do_guarda_chuva": {
     "tipo": "destino",
-    "conta": "ilha-03",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "ilha_do_parque": {
     "tipo": "destino",
-    "conta": "ilha-03",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "ilha_da_favela": {
     "tipo": "destino",
-    "conta": "ilha-03",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "ilha_tropical": {
     "tipo": "destino",
-    "conta": "ilha-03",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (0swdpabv)"
   },
   "ilha_violao": {
     "tipo": "destino",
-    "conta": "ilha-03",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "ilha_linda": {
     "tipo": "encaixe",
-    "conta": "ilha-02",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "ilha_do_amor": {
     "tipo": "encaixe",
-    "conta": "ilha-02",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "bioma_lavender_field": {
     "tipo": "encaixe",
-    "conta": "ilha-06",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "ilha_do_mangue": {
     "tipo": "encaixe",
-    "conta": "ilha-04",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (ukdlx2hk)"
   },
   "ilha_das_mulheres": {
     "tipo": "destino",
-    "conta": "ilha-04",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "baratie": {
     "tipo": "destino",
-    "conta": "ilha-04",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "ilha_do_circo": {
     "tipo": "destino",
-    "conta": "ilha-04",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "bioma_rose_fields": {
     "tipo": "encaixe",
-    "conta": "ilha-06",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "ilha_do_cassino": {
     "tipo": "destino",
-    "conta": "ilha-05",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "ilha_pirata": {
     "tipo": "destino",
-    "conta": "ilha-05",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "ilha_real_dominada": {
     "tipo": "destino",
-    "conta": "ilha-05",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "ilha_dos_palhacos": {
     "tipo": "destino",
-    "conta": "ilha-05",
-    "estado": "em construção"
+    "conta": null,
+    "estado": "Concluída na Operação Flash (5jw_xgrz)"
   },
   "ilha_dos_pequeninos": {
     "tipo": "destino",

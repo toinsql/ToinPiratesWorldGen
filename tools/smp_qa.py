@@ -357,6 +357,10 @@ def main():
         dojo = coast_library.with_name("ilha_dos_espadachins.nbt")
         if "ilha_dos_espadachins" in args.island or (ROOT/"run"/dojo).is_file():
             shutil.copyfile(ROOT/"run"/dojo, game/dojo)
+        for extra_nbt in (ROOT/"run"/library.parent).glob("*.nbt"):
+            target_nbt = game / library.parent / extra_nbt.name
+            if not target_nbt.is_file():
+                shutil.copyfile(extra_nbt, target_nbt)
         if "ilha_do_ovo" in args.island or "ilha_real_dominada" in args.island:
             coops = library.parent / "ilhas/ct-overhaul-village.zip"
             (game/coops).parent.mkdir(parents=True, exist_ok=True)

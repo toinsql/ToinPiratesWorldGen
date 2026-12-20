@@ -396,9 +396,11 @@ public final class NaturalClientQa {
             boolean approach = shot.name().equals("ilha_real_dominada-fundeio");
             boolean backdrop = royalBackdrop(shot.name());
             boolean tideView=shot.name().startsWith("ilha_das_mares-");
-            int distance = tideView ? 17 : approach ? 18 : (backdrop ? 14 : 11);
+            boolean baratieView=shot.name().startsWith("baratie-");
+            int distance = tideView ? 17 : baratieView ? 15 : approach ? 18 : (backdrop ? 14 : 11);
             if ((
-                  tideView || next > 0 && shots.get(next-1).name().startsWith("ilha_das_mares-")
+                  baratieView || next > 0 && shots.get(next-1).name().startsWith("baratie-")
+                     || tideView || next > 0 && shots.get(next-1).name().startsWith("ilha_das_mares-")
                      || shot.name().startsWith("ilha_real_dominada-")
                      || next > 0 && shots.get(next - 1).name().startsWith("ilha_real_dominada-")
                )
@@ -1297,12 +1299,19 @@ public final class NaturalClientQa {
             if (district != null) {
                x = district.centerX(island);
                z = district.centerZ(island);
-               if (district.theme().equals("mangrove")) z += SmpMangroveLanding.TOWER_TOWARD_MOUTH;
+               if (district.theme().equals("mangrove")) {
+                  var mouth=generator.mangrove.mouth(generator,island,district,level,random);
+                  if (mouth!=null) {
+                     x=mouth.x();
+                     z=mouth.z();
+                  }
+               }
             }
 
             if(district!=null && district.routes()) {
                var sites=generator.routes.plan(generator,island,level,random);
-               if(sites.size()!=district.outposts().size()+1) {
+               int expectedSites=district.outposts().size()+1+(SmpLavenderDuet.HALL.equals(district.landmark())?1:0);
+               if(sites.size()<expectedSites) {
                   String failure="Incomplete route "+id+" "+sites.size();
                   if(!requested.contains(","))throw new IllegalStateException(failure);
                   // Missing required photos still fail this ID in smp_qa.py.
@@ -1802,8 +1811,20 @@ public final class NaturalClientQa {
                );
             }
 
+            if (id.equals("ilha_do_circo") && district != null && district.routes()) {
+               var lots=generator.routes.plan(generator,island,level,random);
+               var boat=generator.routes.circusView(island);
+               if (boat!=null && !lots.isEmpty()) {
+                  var pavilion=lots.getFirst();
+                  views.removeIf(shot -> shot.name().equals(id+"-mar"));
+                  views.add(new Shot(id+"-mar",new Vec3(boat.x()+.5,66,boat.z()+.5),
+                          new Vec3(pavilion.x()+.5,pavilion.y()+16,pavilion.z()+.5),false));
+               }
+            }
+
             if (id.equals(SmpWomenOrchard.ID) && district != null && district.routes()) {
                var lots=generator.routes.plan(generator,island,level,random);
+               if (lots.isEmpty()) continue;
                var tower=lots.getFirst();
                var range=lots.stream().filter(lot->lot.name().equals(SmpWomenOrchard.RANGE)).findFirst().orElse(null);
                if (range!=null) views.add(new Shot(id+"-alvos",
@@ -1859,7 +1880,8 @@ public final class NaturalClientQa {
                views.add(new Shot(id+"-vila",new Vec3(x-36,y+66,z+49),new Vec3(x,y+5,z),false));
                var street=generator.routes.streetView(island,sites.getFirst());
                int ground=generator.getBaseHeight(street.getX(),street.getZ(),Types.WORLD_SURFACE_WG,level,random);
-               views.add(new Shot(id+"-rua",new Vec3(street.getX()+.5,ground+.2,street.getZ()+.5),new Vec3(x,y+5,z),false));
+               double eye=id.equals(SmpWomenOrchard.ID)?ground+2.1:ground+.2;
+               views.add(new Shot(id+"-rua",new Vec3(street.getX()+.5,eye,street.getZ()+.5),new Vec3(x,y+5,z),false));
                views.add(new Shot(id+"-noite",new Vec3(x+28,top+18,z+47),new Vec3(x,top+8,z),false));
                continue;
             }

@@ -24,7 +24,21 @@ final class SmpFleet {
                 return;
             }
             var model=SmpModels.coastal(vessel.model,turn);
-            new SmpModels.Placement(model,x,y,z).draw(chunk,new BlockPos.MutableBlockPos());
+            var placement=new SmpModels.Placement(model,x,y,z);
+            if(vessel.model.equals("royal_escort") || vessel.model.equals("royal_cutter")) {
+                var pos=new BlockPos.MutableBlockPos();
+                for(var cell:model.cells()) {
+                    pos.set(placement.x+cell.x(),placement.y+cell.y(),placement.z+cell.z());
+                    if(!chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(pos)))continue;
+                    var state=cell.state();
+                    if(state.is(net.minecraft.world.level.block.Blocks.WHITE_WOOL)) {
+                        boolean hem=Math.floorMod(cell.y()+2*(turn%2==0?cell.x():cell.z()),9)==0;
+                        state=(hem?net.minecraft.world.level.block.Blocks.RED_WOOL:
+                                net.minecraft.world.level.block.Blocks.BLACK_WOOL).defaultBlockState();
+                    }
+                    chunk.setBlockState(pos,state,false);
+                }
+            } else placement.draw(chunk,new BlockPos.MutableBlockPos());
         }
     }
     private final ConcurrentHashMap<NaturalIslands.Island,List<Mooring>> plans=new ConcurrentHashMap<>();

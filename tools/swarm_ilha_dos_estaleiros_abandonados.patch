@@ -1,0 +1,20 @@
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpOutpostGuard.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpOutpostGuard.java
+@@ -41,6 +41,7 @@
+                 if(chunk.getBlockState(air).isAir())cells.putIfAbsent(air.asLong(),Blocks.AIR.defaultBlockState());
+             }
+         }
++        SmpShipyardSite.protectOutpostApproach(chunk,kind,name,placed,cells);
+         if(!cells.isEmpty())guard.tpirateswg$protectOutpost(Map.copyOf(cells));
+     }
+ 
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalChunkGenerator.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalChunkGenerator.java
+@@ -532,6 +532,7 @@
+                         district.draw(chunk,island,district.id().equals("ilha_pirata"));
+                         SmpShipyardSite.extendFoundation(chunk,island,district);
+                     }
++                    SmpShipyardSite.drawMooringPiers(chunk,island,district);
+                     super.applyBiomeDecoration(level,chunk,structures);
+                     if(Math.abs(x-district.centerX(island))<120 && Math.abs(z-district.centerZ(island))<220)
+                         for(var ship:fleet.plan(this,island,level,level.getLevel().getChunkSource().randomState()))

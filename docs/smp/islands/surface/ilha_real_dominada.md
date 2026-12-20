@@ -68,3 +68,14 @@ A rodada preservou a guarnição, os dois navios, o apiário e os acessos da cor
 ## Revisão de x0_7xp0f · seed 2235
 
 Os três postos foram conferidos no salvo. O verificador aceitou 556 blocos do campo de tiro, 15 do apiário e 491 do pastor. Em `archery`, uma das duas linhas ficou bloqueada em frente ao alvo de `(-34971, 5309)`. O teste de encaixe agora confere quatro posições vazias na altura de cada alvo e a posição vazia do jogador, seguindo a rotação da peça. Um encaixe obstruído é descartado. As dez posições de ar entram na proteção pontual durante a geração para impedir sobrescrita depois do encaixe. Mantidos a peça, a corte e os outros postos. Em QA, contabilizar as duas linhas livres no verificador de blocos salvos.
+
+
+## Complemento visual · x0_7xp0f · 20/12
+
+Mantidos o cais do acervo, o castelo sem neve e os postos. Nos segmentos externos longos, a rota passa a tentar um ponto intermediário deslocado pela seed onde a cota permitir. Mantém os mesmos extremos e usa a ligação anterior quando o desvio não for caminhável. O cais ganhou postes mais visíveis, lanternas e pendões escuros. As embarcações já confirmadas mantêm a geometria, com as velas brancas substituídas por tecido escuro e barras vermelhas. A verificação de blocos salvos usa a cor intencional na posição rotacionada. O cais conserva os 5 × 5 blocos da peça de origem. Conferir se a leitura ao nível da água cessou de parecer uma pequena entrada sob um gramado, sem refazer o que já foi aprovado da corte. Aplicar depois da revisão das linhas do campo de tiro `a6f8418`.
+
+## FLASH-2012-05 · descobertas na floresta negra
+
+Quatro peças de mods instalados, comparadas nos dois ângulos do catálogo local. MVS 1.21.0 fornece a torre de vigia de 13 × 27 × 13, o acampamento de 9 × 3 × 6 e o memorial de 9 × 7 × 9. Dungeons and Taverns fornece a forja em ruínas de 13 × 15 × 14. A alternativa Stonewatch do Structure Pack ficou fora, pois a torre instalada já oferece vigia e escala compatíveis. Os caminhos e o núcleo da corte conservam os destinos anteriores. O sorteio procura terreno de apoio de até um bloco de desnível nas encostas a 112–238 blocos do centro da corte e mantém distância dos outros postos. Cada peça entra antes da vegetação, com proteção pontual dos blocos e da passagem sob cobertura.
+
+O importador local confere as quatro fontes e acrescenta os modelos a uma cópia privada da biblioteca de Salmoura. Nenhum binário do mod externo entra no commit. 'compileJava processResources' passou em fonte extraída de e0e8422 com o patch. JSON e importação passaram. No QA, confirmar quatro implantações únicas, apoio, entradas livres e conservação dos espaços florestais entre elas. Reaproveitar as provas das duas linhas de tiro, da vila e do castelo.

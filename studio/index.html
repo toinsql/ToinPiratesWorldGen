@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pirate Biome Creator Studio | Live Minecraft Registry Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Three.js for 3D Voxel / Biome / Tree / Structure / Mob Preview -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- JSZip for 1-click Datapack Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body class="dark-theme">
+  <div class="app-container">
+    <!-- Top Navigation Bar -->
+    <header class="studio-header">
+      <div class="brand">
+        <div class="brand-badge">⚓ 1.21.1</div>
+        <div class="brand-text">
+          <h1>Pirate Biome Studio</h1>
+          <span class="sub">Toin's Pirates World Gen Engine</span>
+        </div>
+      </div>
+
+      <!-- Live Server Connection Status -->
+      <div class="connection-status" id="connection-pill" title="Checking connection to Minecraft Mod Server (http://localhost:25599)...">
+        <span class="status-indicator-dot connecting"></span>
+        <span class="status-text" id="connection-text">Connecting to Mod...</span>
+      </div>
+
+      <div class="header-presets">
+        <label for="preset-selector" class="preset-label">Preset / Biome:</label>
+        <div class="select-wrapper">
+          <select id="preset-selector">
+            <optgroup label="🏴‍☠️ Pirate Special Biomes">
+              <option value="tropical_lagoon">🌴 Tropical Pirate Lagoon</option>
+              <option value="cursed_fog_ocean">👻 Cursed Fog Ocean</option>
+              <option value="volcanic_haven">🌋 Volcanic Pirate Haven</option>
+              <option value="crystal_grotto">💎 Crystal Coral Grotto</option>
+            </optgroup>
+            <optgroup label="🗺️ Existing Mod Island Biomes">
+              <option value="forestnew" selected>🌲 Forest Island (forestnew)</option>
+              <option value="birchnew">🍂 Birch Island (birchnew)</option>
+              <option value="plainsnew">🌾 Plains Island (plainsnew)</option>
+              <option value="snowytaiganew">❄️ Snowy Taiga Island (snowytaiganew)</option>
+              <option value="cat_island">🐱 Cat Island (cat_island)</option>
+            </optgroup>
+            <optgroup label="🌊 Mod Ocean Bands">
+              <option value="mar_salmoura">🌊 Brine Sea (mar_salmoura)</option>
+              <option value="larimar">💠 Larimar Sea (larimar)</option>
+              <option value="mar_heliotropio">🌺 Heliotrope Sea (mar_heliotropio)</option>
+              <option value="mar_radioativo">☢️ Radioactive Sea (mar_radioativo)</option>
+              <option value="polo_americio">❄️ Americium Pole (polo_americio)</option>
+              <option value="polo_selenio">⚡ Selenium Pole (polo_selenio)</option>
+            </optgroup>
+            <optgroup id="bwg-presets" label="Oh The Biomes We’ve Gone · Tectonic" hidden></optgroup>
+            <optgroup id="regions-presets" label="Regions Unexplored · Tectonic" hidden></optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-secondary" id="sculpt-studio-link" href="terrain.html">Esculpir ilha</a>
+        <a class="btn btn-secondary" href="chart.html">Carta das ilhas</a>
+        <button id="btn-biome-book" class="btn btn-secondary" type="button">Gerar livro</button>
+        <button id="btn-biome-code" class="btn btn-secondary" type="button">Importar código</button>
+        <button id="btn-save-to-mod" class="btn btn-save-direct" title="Salvar o bioma no datapack do perfil">
+          <span class="icon">⚡</span> Save to Mod
+        </button>
+        <button id="btn-import-json" class="btn btn-secondary" title="Import existing JSON file">
+          <span class="icon">📂</span> Import
+        </button>
+        <button id="btn-download-json" class="btn btn-secondary" title="Download biome.json file">
+          <span class="icon">💾</span> JSON
+        </button>
+        <button id="btn-export-datapack" class="btn btn-primary" title="Export as complete Ready-to-use Data Pack">
+          <span class="icon">📦</span> Datapack .ZIP
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="studio-main">
+      <!-- Left Config Sidebar / Tabs -->
+      <section class="config-panel">
+        <nav class="config-nav">
+          <button class="nav-tab active" data-tab="tab-general">
+            <span class="tab-icon">🏝️</span> General & Surface
+          </button>
+          <button class="nav-tab" data-tab="tab-explorer">
+            <span class="tab-icon">📚</span> In-Game Biomes (<span id="explorer-badge-count">…</span> geram ilhas)
+          </button>
+          <button class="nav-tab" data-tab="tab-analytics" title="Inspect duplicate mobs, ores and trees across biomes and remove with 1 click">
+            <span class="tab-icon">🔁</span> Repetições & Análise
+          </button>
+          <button class="nav-tab" data-tab="tab-colors">
+            <span class="tab-icon">🎨</span> Atmosphere & Sky
+          </button>
+          <button class="nav-tab" data-tab="tab-island-shapes">
+            <span class="tab-icon">📐</span> Island Formats
+          </button>
+          <button class="nav-tab" data-tab="tab-mobs">
+            <span class="tab-icon">🦜</span> Mobs & Spawns (<span id="reg-mob-count">All</span>)
+          </button>
+          <button class="nav-tab" data-tab="tab-trees">
+            <span class="tab-icon">🌳</span> Tree Designer
+          </button>
+          <button class="nav-tab" data-tab="tab-features">
+            <span class="tab-icon">💎</span> Ores & Flora
+          </button>
+          <button class="nav-tab" data-tab="tab-ocean">
+            <span class="tab-icon">🌊</span> Ocean & Marine
+          </button>
+          <button class="nav-tab" data-tab="tab-caves">
+            <span class="tab-icon">🕳️</span> Caves & Carvers
+          </button>
+          <button class="nav-tab" data-tab="tab-structures">
+            <span class="tab-icon">⛵</span> Ships & Structures
+          </button>
+        </nav>
+
+        <div class="tab-contents">
+          <!-- TAB 1: General Settings & Surface Rules (Full Misode Spec) -->
+          <div id="tab-general" class="tab-pane active">
+            <div class="section-title">
+              <h3>Biome Identity, Climate & Surface Blocks</h3>
+              <p>Full Minecraft 1.21.1 Misode-compatible biome codec with configurable surface ground layers.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="biome-id">Biome Registry ID <span class="badge">Namespace: tpirateswg</span></label>
+                <div class="input-prefix-group">
+                  <span class="prefix">tpirateswg:</span>
+                  <input type="text" id="biome-id" value="tropical_lagoon" placeholder="e.g. pirate_island_lagoon">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="biome-category">World Gen Zone Classification</label>
+                <select id="biome-category">
+                  <option value="island_land">🏝️ Island Land (Spawns on Island Surfaces via IslandMath)</option>
+                  <option value="ocean_band">🌊 Ocean Sea Band (Spawns in High Seas coordinates)</option>
+                  <option value="special_event">⭐ Special Secret Island / Dimension (e.g. Cat Island / Sky Isles)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="target-sea">🌊 Target Sea Spawn Region (Exclusive Sea Zone)</label>
+                <select id="target-sea">
+                  <option value="larimar">💎 Larimar (Z: -13,000 to -2,000)</option>
+                  <option value="mar_heliotropio">🌿 Mar Heliotrópio (Z: 2,000 to 13,000)</option>
+                  <option value="mar_salmoura" selected>🧂 Mar Salmoura / Central (Z: -2,000 to 2,000)</option>
+                  <option value="polo_americio">❄️ Polo Amerício / North (Z &lt; -13,000)</option>
+                  <option value="polo_selenio">🔮 Polo Selênio / South (Z &gt; 13,000)</option>
+                </select>
+              </div>
+
+              <!-- Surface Ground Blocks Builder (Misode Spec) -->
+              <div class="surface-blocks-card">
+                <h4>🧱 Surface Ground Blocks (Terrain Layers)</h4>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="surface-top-block">Top Surface Block (Search all blocks)</label>
+                    <div class="searchable-select-box">
+                      <input type="text" id="surface-top-search" placeholder="🔍 Search block (e.g. grass_block, sand, podzol, coral...)" class="input-search">
+                      <select id="surface-top-block" size="3"></select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="surface-under-block">Subsurface Under Block</label>
+                    <div class="searchable-select-box">
+                      <input type="text" id="surface-under-search" placeholder="🔍 Search block (e.g. dirt, coarse_dirt, terracotta...)" class="input-search">
+                      <select id="surface-under-block" size="3"></select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="surface-underwater-block">Underwater Sea Floor Bed Block</label>
+                    <div class="searchable-select-box">
+                      <input type="text" id="surface-underwater-search" placeholder="🔍 Search block (e.g. sand, gravel, clay, soul_sand...)" class="input-search">
+                      <select id="surface-underwater-block" size="3"></select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="surface-stone-block">Deep Stone Bedrock Block</label>
+                    <div class="searchable-select-box">
+                      <input type="text" id="surface-stone-search" placeholder="🔍 Search block (e.g. stone, deepslate, tuff, basalt...)" class="input-search">
+                      <select id="surface-stone-block" size="3"></select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Climate Sliders -->
+              <div class="form-group">
+                <label for="biome-temp">Temperature: <span id="temp-val" class="val-pill">0.85</span></label>
+                <input type="range" id="biome-temp" min="-0.7" max="2.0" step="0.05" value="0.85">
+                <div class="range-labels">
+                  <span>❄️ Freezing (-0.7)</span>
+                  <span>🌿 Temperate (0.7)</span>
+                  <span>🔥 Desert (2.0)</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="temperature-modifier">Temperature Modifier</label>
+                <select id="temperature-modifier">
+                  <option value="none">none (Standard)</option>
+                  <option value="frozen">frozen (Ice & Frost)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="biome-downfall">Downfall / Humidity: <span id="downfall-val" class="val-pill">0.90</span></label>
+                <input type="range" id="biome-downfall" min="0.0" max="1.0" step="0.05" value="0.90">
+                <div class="range-labels">
+                  <span>Arid (0.0)</span>
+                  <span>Moderate (0.5)</span>
+                  <span>Rainforest (1.0)</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="creature-spawn-prob">Creature Spawn Probability: <span id="creature-prob-val" class="val-pill">0.12</span></label>
+                <input type="range" id="creature-spawn-prob" min="0.0" max="1.0" step="0.01" value="0.12">
+              </div>
+
+              <div class="form-group checkbox-group">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="has-precipitation" checked>
+                  <span class="checkmark"></span>
+                  <span class="label-text">Has Precipitation (Rain or Snow enabled)</span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="grass-color-modifier">Grass Color Modifier</label>
+                <select id="grass-color-modifier">
+                  <option value="none">none (Standard)</option>
+                  <option value="dark_forest">dark_forest (Darker Rich Foliage)</option>
+                  <option value="swamp">swamp (Murky Swamp Green)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="music-track">Ambient Music Sound Event (Live from Game)</label>
+                <div class="searchable-select-box">
+                  <input type="text" id="music-search" placeholder="🔍 Search all registered music..." class="input-search">
+                  <select id="music-track" size="4"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: IN-GAME BIOMES EXPLORER & OCCURRENCE INSPECTOR -->
+          <div id="tab-explorer" class="tab-pane">
+            <div class="section-title">
+              <h3>In-Game Biomes Explorer</h3>
+              <p>Scanned directly from your mod files (<code>data/tpirateswg/worldgen/biome/</code>) and Minecraft archives.</p>
+            </div>
+
+            <div class="explorer-toolbar">
+              <input type="text" id="explorer-search" placeholder="🔍 Search existing biomes by ID or name..." class="input-search">
+              <button id="btn-global-occurrence" class="btn btn-secondary btn-tiny" title="Inspect mob and ore occurrence quantities across all biomes">
+                📊 Global Occurrence
+              </button>
+              <button id="btn-refresh-explorer" class="btn btn-secondary btn-tiny">🔄 Refresh</button>
+            </div>
+
+            <div id="explorer-grid" class="explorer-grid">
+              <!-- Dynamically populated biome cards -->
+            </div>
+          </div>
+
+          <!-- TAB 2.5: REPETITION & DUPLICATES ANALYTICS -->
+          <div id="tab-analytics" class="tab-pane">
+            <div class="section-title">
+              <h3>🔁 Inspetor de Repetições & Duplicatas Entre Biomas</h3>
+              <p>Analisa todos os biomas do projeto e mostra exatamente quantas vezes cada Mob, Minério e Árvore se repete, com botão direto para remover.</p>
+            </div>
+
+            <div class="analytics-stat-bar">
+              <div class="stat-pill"><span class="stat-num" id="stat-total-biomes">0</span> Biomas Analisados</div>
+              <div class="stat-pill"><span class="stat-num" id="stat-dup-mobs">0</span> Mobs Repetidos</div>
+              <div class="stat-pill"><span class="stat-num" id="stat-dup-ores">0</span> Minérios Repetidos</div>
+              <div class="stat-pill"><span class="stat-num" id="stat-dup-wood">0</span> Árvores Repetidas</div>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="analytics-subnav">
+              <button class="analytics-filter-btn active" data-filter="mobs">🦜 Mobs (<span id="count-analytics-mobs">0</span>)</button>
+              <button class="analytics-filter-btn" data-filter="ores">💎 Minérios (<span id="count-analytics-ores">0</span>)</button>
+              <button class="analytics-filter-btn" data-filter="wood">🌳 Árvores & Madeiras (<span id="count-analytics-wood">0</span>)</button>
+            </div>
+
+            <div class="analytics-search-row">
+              <input type="text" id="analytics-search" placeholder="🔍 Filtrar repetições por nome de mob, bloco ou bioma..." class="input-search">
+            </div>
+
+            <!-- Dynamic Lists -->
+            <div id="analytics-mobs-section" class="analytics-section">
+              <div id="analytics-mobs-list" class="analytics-card-grid"></div>
+            </div>
+
+            <div id="analytics-ores-section" class="analytics-section" style="display:none;">
+              <div id="analytics-ores-list" class="analytics-card-grid"></div>
+            </div>
+
+            <div id="analytics-wood-section" class="analytics-section" style="display:none;">
+              <div id="analytics-wood-list" class="analytics-card-grid"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Atmosphere & Color Palette -->
+          <div id="tab-colors" class="tab-pane">
+            <div class="section-title">
+              <h3>Atmosphere & Visual Palette</h3>
+              <p>Custom colors for water, fog, sky, and foliage with automatic Minecraft packed integer conversion.</p>
+            </div>
+
+            <div class="palette-grid">
+              <div class="color-card">
+                <div class="color-preview" id="preview-sky"></div>
+                <div class="color-info">
+                  <label for="color-sky">Sky Color</label>
+                  <div class="color-input-row">
+                    <input type="color" id="color-sky" value="#79A6FF">
+                    <input type="text" class="hex-text" id="hex-sky" value="#79A6FF">
+                  </div>
+                  <span class="dec-code" id="dec-sky">Decimal: 7972607</span>
+                </div>
+              </div>
+
+              <div class="color-card">
+                <div class="color-preview" id="preview-fog"></div>
+                <div class="color-info">
+                  <label for="color-fog">Fog Color</label>
+                  <div class="color-input-row">
+                    <input type="color" id="color-fog" value="#C0D8FF">
+                    <input type="text" class="hex-text" id="hex-fog" value="#C0D8FF">
+                  </div>
+                  <span class="dec-code" id="dec-fog">Decimal: 12638463</span>
+                </div>
+              </div>
+
+              <div class="color-card">
+                <div class="color-preview" id="preview-water"></div>
+                <div class="color-info">
+                  <label for="color-water">Water Color</label>
+                  <div class="color-input-row">
+                    <input type="color" id="color-water" value="#3F76E4">
+                    <input type="text" class="hex-text" id="hex-water" value="#3F76E4">
+                  </div>
+                  <span class="dec-code" id="dec-water">Decimal: 4159204</span>
+                </div>
+              </div>
+
+              <div class="color-card">
+                <div class="color-preview" id="preview-water-fog"></div>
+                <div class="color-info">
+                  <label for="color-water-fog">Water Fog Color</label>
+                  <div class="color-input-row">
+                    <input type="color" id="color-water-fog" value="#050533">
+                    <input type="text" class="hex-text" id="hex-water-fog" value="#050533">
+                  </div>
+                  <span class="dec-code" id="dec-water-fog">Decimal: 329011</span>
+                </div>
+              </div>
+
+              <div class="color-card">
+                <div class="color-preview" id="preview-foliage"></div>
+                <div class="color-info">
+                  <label for="color-foliage">Foliage Color</label>
+                  <div class="color-input-row">
+                    <input type="color" id="color-foliage" value="#59C93C">
+                    <input type="text" class="hex-text" id="hex-foliage" value="#59C93C">
+                  </div>
+                  <span class="dec-code" id="dec-foliage">Decimal: 5884220</span>
+                </div>
+              </div>
+
+              <div class="color-card">
+                <div class="color-preview" id="preview-grass"></div>
+                <div class="color-info">
+                  <label for="color-grass">Grass Color</label>
+                  <div class="color-input-row">
+                    <input type="color" id="color-grass" value="#59C93C">
+                    <input type="text" class="hex-text" id="hex-grass" value="#59C93C">
+                  </div>
+                  <span class="dec-code" id="dec-grass">Decimal: 5884220</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="particle-config-card">
+              <h4>Ambient Particle Effect (Live from Game Registry)</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="particle-type">Particle Spawner Type</label>
+                  <div class="searchable-select-box">
+                    <input type="text" id="particle-search" placeholder="🔍 Search all registered particles..." class="input-search">
+                    <select id="particle-type" size="4"></select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="particle-probability">Particle Density: <span id="particle-prob-val" class="val-pill">0.014</span></label>
+                  <input type="range" id="particle-probability" min="0.001" max="0.1" step="0.002" value="0.014">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Island Formats & Shape Distribution (WORKING SLIDERS) -->
+          <div id="tab-island-shapes" class="tab-pane">
+            <div class="section-title">
+              <h3>Island Format & Shape Randomizer</h3>
+              <p>Configure spawn percentage weights for predefined island shapes in <code>IslandMath</code> or create custom mathematical formulas.</p>
+            </div>
+
+            <div class="island-shapes-container">
+              <div class="shape-weights-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <h4 style="margin-bottom: 0;">Predefined Island Shape Distribution (Percentages)</h4>
+                  <span class="val-pill" id="total-shape-pct">Total: 100%</span>
+                </div>
+                <div class="shape-distribution-grid">
+                  <div class="shape-item">
+                    <div class="shape-header">
+                      <span class="shape-name">🟢 Round / Organic (Template 0)</span>
+                      <span class="shape-pct" id="pct-round">35%</span>
+                    </div>
+                    <input type="range" class="shape-slider" id="slider-shape-round" min="0" max="100" value="35">
+                  </div>
+
+                  <div class="shape-item">
+                    <div class="shape-header">
+                      <span class="shape-name">⭐ Celestial Star (8-Point)</span>
+                      <span class="shape-pct" id="pct-star">10%</span>
+                    </div>
+                    <input type="range" class="shape-slider" id="slider-shape-star" min="0" max="100" value="10">
+                  </div>
+
+                  <div class="shape-item">
+                    <div class="shape-header">
+                      <span class="shape-name">☘️ Tri-Lobe / Clover (Template 1)</span>
+                      <span class="shape-pct" id="pct-trilobe">20%</span>
+                    </div>
+                    <input type="range" class="shape-slider" id="slider-shape-trilobe" min="0" max="100" value="20">
+                  </div>
+
+                  <div class="shape-item">
+                    <div class="shape-header">
+                      <span class="shape-name">🌟 Starfish (5-Point Pentagonal)</span>
+                      <span class="shape-pct" id="pct-pentagon">15%</span>
+                    </div>
+                    <input type="range" class="shape-slider" id="slider-shape-pentagon" min="0" max="100" value="15">
+                  </div>
+
+                  <div class="shape-item">
+                    <div class="shape-header">
+                      <span class="shape-name">❄️ Hexagonal / Fractal (Template 3)</span>
+                      <span class="shape-pct" id="pct-hexagon">10%</span>
+                    </div>
+                    <input type="range" class="shape-slider" id="slider-shape-hexagon" min="0" max="100" value="10">
+                  </div>
+
+                  <div class="shape-item">
+                    <div class="shape-header">
+                      <span class="shape-name">🍩 Atoll / Lagoon Ring (Donut Isle)</span>
+                      <span class="shape-pct" id="pct-atoll">10%</span>
+                    </div>
+                    <input type="range" class="shape-slider" id="slider-shape-atoll" min="0" max="100" value="10">
+                  </div>
+                </div>
+              </div>
+
+              <div class="custom-shape-card">
+                <h4>🛠️ Custom Island Shape Formula Creator</h4>
+                <p class="desc">Design harmonic wave formulas in real-time to generate new unique island shapes for <code>IslandMath.java</code>.</p>
+                
+                <div class="custom-shape-layout">
+                  <div class="shape-canvas-box">
+                    <canvas id="shape-curve-canvas" width="280" height="280"></canvas>
+                    <span class="canvas-caption">2D Mathematical Perimeter Curve</span>
+                  </div>
+
+                  <div class="shape-controls">
+                    <div class="form-group">
+                      <label for="shape-lobes">Main Lobe Count ($F_1$): <span id="lobes-val" class="val-pill">5</span></label>
+                      <input type="range" id="shape-lobes" min="1" max="12" step="1" value="5">
+                    </div>
+
+                    <div class="form-group">
+                      <label for="shape-amplitude">Wave Amplitude (Lobe Depth): <span id="amp-val" class="val-pill">0.25</span></label>
+                      <input type="range" id="shape-amplitude" min="0.0" max="0.6" step="0.02" value="0.25">
+                    </div>
+
+                    <div class="form-group">
+                      <label for="shape-micro-freq">Harmonic Distortion ($F_2$): <span id="micro-freq-val" class="val-pill">9</span></label>
+                      <input type="range" id="shape-micro-freq" min="2" max="18" step="1" value="9">
+                    </div>
+
+                    <div class="form-group">
+                      <label for="shape-atoll-hole">Inner Lagoon Hole (Atoll Center): <span id="atoll-val" class="val-pill">0.0</span></label>
+                      <input type="range" id="shape-atoll-hole" min="0.0" max="0.7" step="0.05" value="0.0">
+                    </div>
+
+                    <button id="btn-apply-custom-shape" class="btn btn-secondary btn-full">
+                      ✨ Apply Custom Shape to Preview
+                    </button>
+                  </div>
+                </div>
+
+                <div class="code-export-box">
+                  <div class="code-header">
+                    <span>Generated Java Formula for <code>IslandMath.java</code></span>
+                    <button id="btn-copy-java-code" class="btn-tiny">Copy Java</button>
+                  </div>
+                  <pre><code id="island-java-snippet">double baseWave = Math.sin(angle * 5.0 + phase1) * (islandRadius * 0.25);</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: Mobs & Spawners (ALL 8 CATEGORIES + 3D MOB VIEWER BUTTONS) -->
+          <div id="tab-mobs" class="tab-pane">
+            <div class="section-title">
+              <h3>Mob Rosters & Spawners (Full 8 Categories)</h3>
+              <p>Configure spawns for all 8 Minecraft spawner categories and view animated 3D mob models.</p>
+            </div>
+
+            <div class="mob-category-selector">
+              <button class="mob-cat-btn active" data-cat="monster">Monsters (<span id="count-monster">0</span>)</button>
+              <button class="mob-cat-btn" data-cat="creature">Creatures (<span id="count-creature">0</span>)</button>
+              <button class="mob-cat-btn" data-cat="ambient">Ambient (<span id="count-ambient">0</span>)</button>
+              <button class="mob-cat-btn" data-cat="water_creature">Water Creatures (<span id="count-water_creature">0</span>)</button>
+              <button class="mob-cat-btn" data-cat="underground_water_creature">Underground Water (<span id="count-underground_water_creature">0</span>)</button>
+              <button class="mob-cat-btn" data-cat="water_ambient">Water Ambient (<span id="count-water_ambient">0</span>)</button>
+              <button class="mob-cat-btn" data-cat="axolotls">Axolotls (<span id="count-axolotls">0</span>)</button>
+              <button class="mob-cat-btn" data-cat="misc">Misc (<span id="count-misc">0</span>)</button>
+            </div>
+
+            <div class="mob-add-bar-dynamic">
+              <input type="text" id="mob-search-input" placeholder="🔍 Search any entity (e.g. drowned, parrot, create:...)" class="input-search">
+              <div class="select-wrapper flex-1">
+                <select id="dynamic-mob-select"></select>
+              </div>
+              <button id="btn-add-mob" class="btn btn-primary">+ Add Mob</button>
+            </div>
+
+            <a href="fauna.html" target="_blank" rel="noopener" class="btn btn-secondary">Galeria de modelos 3D</a>
+            <div id="mob-list-container" class="mob-list">
+              <!-- Dynamically populated mob entries with 3D model view button -->
+            </div>
+          </div>
+
+          <!-- TAB 6: ADVANCED TREE DESIGNER -->
+          <div id="tab-trees" class="tab-pane">
+            <div class="section-title">
+              <h3>Advanced Tree & Flora Designer</h3>
+              <p>Craft custom procedural trees with thickness, curves, and 6 foliage styles, or select custom <code>.nbt</code> schematic trees.</p>
+            </div>
+
+            <div class="tree-mode-toggle-bar">
+              <button id="tree-mode-procedural" class="btn-tree-mode active">
+                <span class="icon">🌿</span> Procedural Tree Generator
+              </button>
+              <button id="tree-mode-schematic" class="btn-tree-mode">
+                <span class="icon">📂</span> Custom Schematic Tree (.nbt)
+              </button>
+            </div>
+
+            <!-- Procedural Tree Config Container -->
+            <div id="procedural-tree-controls" class="form-grid">
+              <div class="form-group">
+                <label>Trunk Thickness & Base</label>
+                <div class="thickness-selector">
+                  <label class="thickness-option">
+                    <input type="radio" name="tree-thickness" value="1" checked>
+                    <span class="thickness-card">
+                      <strong>1x1</strong>
+                      <span>Slender</span>
+                    </span>
+                  </label>
+                  <label class="thickness-option">
+                    <input type="radio" name="tree-thickness" value="2">
+                    <span class="thickness-card">
+                      <strong>2x2</strong>
+                      <span>Thick / Jungle</span>
+                    </span>
+                  </label>
+                  <label class="thickness-option">
+                    <input type="radio" name="tree-thickness" value="3">
+                    <span class="thickness-card">
+                      <strong>3x3</strong>
+                      <span>Colossal Baobab</span>
+                    </span>
+                  </label>
+                </div>
+                <label class="custom-checkbox" style="margin-top: 6px;">
+                  <input type="checkbox" id="tree-taper-base" checked>
+                  <span class="checkmark"></span>
+                  <span class="label-text">Taper Base (Flared roots that narrow towards canopy)</span>
+                </label>
+              </div>
+
+              <!-- Curvature & Bends -->
+              <div class="tree-curve-card">
+                <h4>📐 Trunk Curvature & Leaning</h4>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="tree-bend-angle">Trunk Bend / Lean Angle: <span id="tree-bend-val" class="val-pill">15°</span></label>
+                    <input type="range" id="tree-bend-angle" min="0" max="60" step="2" value="15">
+                    <div class="range-labels">
+                      <span>Straight (0°)</span>
+                      <span>Tropical Palm Lean (30°)</span>
+                      <span>Heavy Windswept (60°)</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="tree-curve-dir">Lean Direction (Compass): <span id="tree-dir-val" class="val-pill">45°</span></label>
+                    <input type="range" id="tree-curve-dir" min="0" max="360" step="15" value="45">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="tree-wavy-factor">S-Curve / Wavy Distortion: <span id="tree-wavy-val" class="val-pill">0.2</span></label>
+                    <input type="range" id="tree-wavy-factor" min="0.0" max="1.0" step="0.05" value="0.2">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="tree-branch-splits">Secondary Branch Splits: <span id="tree-branches-val" class="val-pill">1 Split</span></label>
+                    <input type="range" id="tree-branch-splits" min="0" max="4" step="1" value="1">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6 Foliage Patterns -->
+              <div class="foliage-patterns-card">
+                <h4>🍃 Foliage & Leaf Canopy Pattern</h4>
+                <div class="foliage-pattern-grid">
+                  <label class="pattern-card-item">
+                    <input type="radio" name="foliage-pattern" value="palm" checked>
+                    <div class="pattern-box">
+                      <span class="pattern-icon">🌴</span>
+                      <span class="pattern-title">Tropical Palm</span>
+                      <span class="pattern-desc">Curved drooping fronds radiating outward</span>
+                    </div>
+                  </label>
+
+                  <label class="pattern-card-item">
+                    <input type="radio" name="foliage-pattern" value="sphere">
+                    <div class="pattern-box">
+                      <span class="pattern-icon">🌳</span>
+                      <span class="pattern-title">Round Sphere</span>
+                      <span class="pattern-desc">Dense classic oak & birch lush canopy</span>
+                    </div>
+                  </label>
+
+                  <label class="pattern-card-item">
+                    <input type="radio" name="foliage-pattern" value="conical">
+                    <div class="pattern-box">
+                      <span class="pattern-icon">🌲</span>
+                      <span class="pattern-title">Tiered Conical</span>
+                      <span class="pattern-desc">Spruce / Taiga pyramid layered rings</span>
+                    </div>
+                  </label>
+
+                  <label class="pattern-card-item">
+                    <input type="radio" name="foliage-pattern" value="cloud">
+                    <div class="pattern-box">
+                      <span class="pattern-icon">🌾</span>
+                      <span class="pattern-title">Cloud Disks</span>
+                      <span class="pattern-desc">Acacia / Savanna flat canopy disks</span>
+                    </div>
+                  </label>
+
+                  <label class="pattern-card-item">
+                    <input type="radio" name="foliage-pattern" value="weeping">
+                    <div class="pattern-box">
+                      <span class="pattern-icon">🌿</span>
+                      <span class="pattern-title">Weeping Willow</span>
+                      <span class="pattern-desc">Cascading vines & drooping foliage</span>
+                    </div>
+                  </label>
+
+                  <label class="pattern-card-item">
+                    <input type="radio" name="foliage-pattern" value="organic">
+                    <div class="pattern-box">
+                      <span class="pattern-icon">🫧</span>
+                      <span class="pattern-title">Organic Clusters</span>
+                      <span class="pattern-desc">Natural asymmetric clump spheres</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Blocks & Dimensions -->
+              <div class="form-group">
+                <label for="tree-trunk-block">Trunk Wood Block (Search All Blocks)</label>
+                <div class="searchable-select-box">
+                  <input type="text" id="trunk-search" placeholder="🔍 Search blocks (e.g. jungle_log, oak_log, stem...)" class="input-search">
+                  <select id="tree-trunk-block" size="4"></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="tree-leaf-block">Foliage / Leaf Block (Search All Blocks)</label>
+                <div class="searchable-select-box">
+                  <input type="text" id="leaf-search" placeholder="🔍 Search blocks (e.g. jungle_leaves, cherry_leaves...)" class="input-search">
+                  <select id="tree-leaf-block" size="4"></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="tree-height">Tree Trunk Height: <span id="tree-height-val" class="val-pill">8 blocks</span></label>
+                <input type="range" id="tree-height" min="3" max="24" step="1" value="8">
+              </div>
+
+              <div class="form-group">
+                <label for="tree-radius">Canopy Radius: <span id="tree-radius-val" class="val-pill">4 blocks</span></label>
+                <input type="range" id="tree-radius" min="1" max="8" step="1" value="4">
+              </div>
+
+              <div class="form-group">
+                <label for="tree-density">Island Tree Density: <span id="tree-density-val" class="val-pill">Dense (8)</span></label>
+                <input type="range" id="tree-density" min="0" max="20" step="1" value="8">
+              </div>
+
+              <!-- Misode Tree Decorators: Bees, Vines, Cocoa, Placers -->
+              <div class="tree-curve-card" style="grid-column: 1 / -1;">
+                <h4>🐝 Decoradores Misode da Árvore</h4>
+                <div class="form-grid">
+                  <div class="form-group" title="Chance de gerar uma colmeia com abelhas presas ao tronco da árvore (0% a 100%)">
+                    <label for="tree-beehives-chance">Chance de Colmeia com Abelhas: <span id="tree-beehives-val" class="val-pill">5%</span></label>
+                    <input type="range" id="tree-beehives-chance" min="0.0" max="1.0" step="0.01" value="0.05">
+                  </div>
+
+                  <div class="form-group checkbox-group" title="Gera cipós pendurados nas folhas e subindo pelo tronco">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" id="tree-vines-toggle" checked>
+                      <span class="checkmark"></span>
+                      <span class="label-text">🌿 Cipós / Vines no Tronco e Folhas</span>
+                    </label>
+                  </div>
+
+                  <div class="form-group checkbox-group" title="Gera frutos de cacau crescendo nas laterais do tronco">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" id="tree-cocoa-toggle">
+                      <span class="checkmark"></span>
+                      <span class="label-text">🍫 Frutos de Cacau no Tronco</span>
+                    </label>
+                  </div>
+
+                  <div class="form-group" title="Tipo de Trunk Placer do Misode para algoritmo de crescimento do tronco">
+                    <label for="tree-trunk-placer">Trunk Placer (Misode Codec)</label>
+                    <select id="tree-trunk-placer">
+                      <option value="minecraft:straight_trunk_placer">straight_trunk_placer (Tronco Reto Padrão)</option>
+                      <option value="minecraft:forking_trunk_placer">forking_trunk_placer (Tronco Bifurcado)</option>
+                      <option value="minecraft:bending_trunk_placer">bending_trunk_placer (Tronco Inclinado / Curvado)</option>
+                      <option value="minecraft:fancy_trunk_placer">fancy_trunk_placer (Tronco Ramificado Complexo)</option>
+                      <option value="minecraft:upwards_branching_trunk_placer">upwards_branching_trunk_placer (Ramificação Vertical)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group" title="Tipo de Foliage Placer do Misode para algoritmo de distribuição das folhas">
+                    <label for="tree-foliage-placer">Foliage Placer (Misode Codec)</label>
+                    <select id="tree-foliage-placer">
+                      <option value="minecraft:blob_foliage_placer">blob_foliage_placer (Copa Esférica Clássica)</option>
+                      <option value="minecraft:spruce_foliage_placer">spruce_foliage_placer (Copa Cônica / Pinheiro)</option>
+                      <option value="minecraft:pine_foliage_placer">pine_foliage_placer (Copa Estreita Alta)</option>
+                      <option value="minecraft:acacia_foliage_placer">acacia_foliage_placer (Copa em Pratos de Savana)</option>
+                      <option value="minecraft:fancy_foliage_placer">fancy_foliage_placer (Copa Orgânica Densa)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Schematic (.nbt) Tree Container -->
+            <div id="schematic-tree-controls" class="form-grid" style="display: none;">
+              <div class="schematic-upload-box">
+                <h4>📂 Select or Upload Custom .NBT Tree</h4>
+                <p class="desc">Place handmade pirate trees (custom palm builds, giant mangrove roots, crystal trees) directly from <code>.nbt</code> or <code>.litematic</code> files.</p>
+
+                <div class="form-group">
+                  <label for="select-nbt-tree">Available Tree Schematics:</label>
+                  <select id="select-nbt-tree" class="select-full"></select>
+                </div>
+
+                <div class="upload-dropzone" id="tree-dropzone">
+                  <span class="upload-icon">🌲</span>
+                  <span class="upload-text">Drag & drop <strong>.nbt</strong> or <strong>.litematic</strong> tree file here</span>
+                  <span class="upload-hint">or click to browse from computer</span>
+                  <input type="file" id="tree-file-input" accept=".nbt,.litematic" style="display: none;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 7: Ores & Features (FIXED CUSTOM ORES BUILDER) -->
+          <div id="tab-features" class="tab-pane">
+            <div class="section-title">
+              <h3>Ores & Custom Mineral Deposits</h3>
+              <p>Configure mineral distribution, vein cluster sizes, target base stones, and Y-level bounds.</p>
+            </div>
+
+            <div class="feature-section">
+              <h4>⛏️ Active Ore Deposits in this Biome</h4>
+              <div class="ore-grid" id="dynamic-ores-container">
+                <!-- Ore items dynamically rendered as full cards with bounds -->
+              </div>
+
+              <div class="add-ore-box" style="display: flex; flex-direction: column; gap: 10px; background: rgba(0,0,0,0.25); padding: 14px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <div class="searchable-select-box flex-1">
+                    <input type="text" id="ore-search-input" placeholder="🔍 Search ANY block in game/mods to add as Ore (e.g. emerald_block, glowstone, mod:ore...)" class="input-search">
+                    <select id="ore-select-dropdown" size="4"></select>
+                  </div>
+                  <button id="btn-open-ore-block-explorer" class="btn btn-secondary" style="height: 100%; min-height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 16px;">
+                    <span style="font-size: 1.3rem;">🧱</span>
+                    <span>Browse All Blocks</span>
+                  </button>
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                  <div class="form-group" style="margin: 0; flex: 1; min-width: 180px;">
+                    <label for="ore-target-stone" style="font-size: 0.75rem;">Target Base Stone (Replaces):</label>
+                    <select id="ore-target-stone" style="padding: 6px 10px; font-size: 0.8rem;">
+                      <option value="minecraft:stone">🪨 Stone (Default)</option>
+                      <option value="minecraft:deepslate">⬛ Deepslate</option>
+                      <option value="minecraft:netherrack">🔥 Netherrack</option>
+                      <option value="minecraft:end_stone">🌕 End Stone</option>
+                      <option value="any">🌐 Any Solid Ground</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group" style="margin: 0; flex: 1; min-width: 180px;">
+                    <label for="ore-pattern-type" style="font-size: 0.75rem;">Generation Pattern:</label>
+                    <select id="ore-pattern-type" style="padding: 6px 10px; font-size: 0.8rem;">
+                      <option value="uniform">📊 Uniform (Equal spread across Y-levels)</option>
+                      <option value="triangle">🔺 Triangle (Peak density in middle Y-levels)</option>
+                      <option value="buried">🕳️ Buried (Dense at deep layers)</option>
+                    </select>
+                  </div>
+
+                  <button id="btn-add-custom-ore" class="btn btn-primary" style="height: fit-content; align-self: flex-end; padding: 8px 18px; margin-top: 14px;">
+                    + Add Custom Ore Deposit
+                  </button>
+                </div>
+              </div>
+
+              <!-- Universal Block Explorer Modal for Ores & Surface -->
+              <div id="modal-block-explorer" class="modal-overlay" style="display: none;">
+                <div class="modal-card" style="max-width: 680px;">
+                  <div class="modal-header">
+                    <h3 style="margin: 0; color: var(--accent-gold); font-size: 1.15rem;">🧱 Complete Minecraft & Mod Block Explorer</h3>
+                    <button id="btn-close-block-explorer" class="btn-close-modal">✕</button>
+                  </div>
+                  <div class="modal-body" style="margin-top: 12px;">
+                    <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                      <input type="text" id="block-explorer-filter" class="input-search" placeholder="🔍 Search any block ID (e.g. raw_iron, amethyst, alexscaves, cataclysm...)" style="flex: 1;">
+                      <select id="block-explorer-mod-filter" style="width: 180px; padding: 6px 10px;">
+                        <option value="all">All Mods & Vanilla</option>
+                        <option value="minecraft">Minecraft (Vanilla)</option>
+                      </select>
+                    </div>
+                    <div id="block-explorer-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; max-height: 380px; overflow-y: auto; padding: 4px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="feature-section">
+              <h4>🏖️ Surface Patches & Ocean Floor</h4>
+              <div class="patches-grid">
+                <label class="patch-item">
+                  <input type="checkbox" id="patch-sugar-cane" checked>
+                  <span>🎋 Sugar Cane</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="patch-pumpkins" checked>
+                  <span>🎃 Pumpkins</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="patch-flowers" checked>
+                  <span>🌻 Island Wildflowers</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="patch-seagrass" checked>
+                  <span>🪸 Seagrass & Kelp</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="patch-clay-sand" checked>
+                  <span>🏖️ Sand & Clay Disks</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 7.5: Ocean, Corals, Seaweed, Events & Marine Modding -->
+          <div id="tab-ocean" class="tab-pane">
+            <div class="section-title">
+              <h3>🌊 Ocean, Corals, Seaweed & Marine Events</h3>
+              <p>Customize vibrant coral reefs, kelp forests, ocean trenches, hydrothermal vents, storms, whirlpools, and modded sea events.</p>
+            </div>
+
+            <!-- Coral Reefs Designer -->
+            <div class="feature-section">
+              <h4>🪸 Coral Reefs & Marine Colonies (Vanilla & Mods)</h4>
+              <div class="form-grid">
+                <div class="form-group checkbox-group">
+                  <label class="custom-checkbox">
+                    <input type="checkbox" id="ocean-corals-toggle" checked>
+                    <span class="checkmark"></span>
+                    <span class="label-text">Enable Coral Reef Formations (warm_ocean_vegetation)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label for="ocean-coral-type">Reef Coral Type / Pattern:</label>
+                  <select id="ocean-coral-type">
+                    <option value="warm_ocean_vegetation">🌺 Warm Ocean Multi-Colored Coral Reefs</option>
+                    <option value="coral_tree">🌲 Branching Coral Trees</option>
+                    <option value="coral_claw">🦅 Coral Claws & Arches</option>
+                    <option value="coral_mushroom">🍄 Massive Coral Mushroom Plateaus</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="ocean-coral-density">Coral Reef Density: <span id="ocean-coral-density-val" class="slider-val">8</span></label>
+                  <input type="range" id="ocean-coral-density" min="1" max="25" value="8" step="1">
+                </div>
+              </div>
+            </div>
+
+            <!-- Kelp, Seaweed & Flora -->
+            <div class="feature-section">
+              <h4>🌿 Kelp Forests, Seaweed & Flora</h4>
+              <div class="patches-grid">
+                <label class="patch-item">
+                  <input type="checkbox" id="ocean-kelp-toggle" checked>
+                  <span>🌿 Kelp Forest Columns</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="ocean-seagrass-toggle" checked>
+                  <span>🌱 Seagrass & Tall Grass</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="ocean-pickles-toggle" checked>
+                  <span>🥒 Sea Pickles (Glowing Flora)</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="ocean-magma-toggle" checked>
+                  <span>🌋 Hydrothermal Magma Vents</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Ocean Floor & Deep Seabed Customization -->
+            <div class="feature-section">
+              <h4>🏖️ Ocean Bed & Deep Trench Blocks (Universal Block Picker)</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ocean-floor-block">Ocean Floor Bed:</label>
+                  <select id="ocean-floor-block">
+                    <option value="minecraft:sand">Sand (minecraft:sand)</option>
+                    <option value="minecraft:gravel">Gravel (minecraft:gravel)</option>
+                    <option value="minecraft:dirt">Ocean Dirt (minecraft:dirt)</option>
+                    <option value="minecraft:clay">Clay Bed (minecraft:clay)</option>
+                    <option value="minecraft:prismarine">Prismarine (minecraft:prismarine)</option>
+                    <option value="minecraft:mud">Mud (minecraft:mud)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="ocean-deep-bed-block">Deep Trench / Abyssal Bed:</label>
+                  <select id="ocean-deep-bed-block">
+                    <option value="minecraft:gravel">Gravel (minecraft:gravel)</option>
+                    <option value="minecraft:deepslate">Deepslate (minecraft:deepslate)</option>
+                    <option value="minecraft:magma_block">Magma Blocks (minecraft:magma_block)</option>
+                    <option value="minecraft:obsidian">Obsidian (minecraft:obsidian)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ocean Events, Weather & Atmospheric Hazards -->
+            <div class="feature-section">
+              <h4>⚡ Ocean Events, Phenomena & Hazards (Mod Support)</h4>
+              <div class="patches-grid">
+                <label class="patch-item">
+                  <input type="checkbox" id="ocean-storms-event" checked>
+                  <span>⛈️ Tempestades & Névoa Densa (Sea Storms)</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="ocean-whirlpools-event" checked>
+                  <span>🌀 Redemoinhos & Correntes (Whirlpools)</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="ocean-biolum-event" checked>
+                  <span>✨ Bioluminescência Noturna (Glow Squids & Plankton)</span>
+                </label>
+                <label class="patch-item">
+                  <input type="checkbox" id="ocean-ghost-ship-event">
+                  <span>👻 Frotas Piratas Fantasma (Ghost Ships / Sirens)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 8: Caves & Carvers -->
+          <div id="tab-caves" class="tab-pane">
+            <div class="section-title">
+              <h3>Caves & Underground Carvers</h3>
+              <p>Tune underground cave generation, subterranean lakes, and cavern carvers.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group checkbox-group">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="carver-cave" checked>
+                  <span class="checkmark"></span>
+                  <span class="label-text">Enable Standard Caves (minecraft:cave)</span>
+                </label>
+              </div>
+
+              <div class="form-group checkbox-group">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="carver-canyon" checked>
+                  <span class="checkmark"></span>
+                  <span class="label-text">Enable Sea Canyons & Ravines (minecraft:canyon)</span>
+                </label>
+              </div>
+
+              <div class="form-group checkbox-group">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="carver-dungeon" checked>
+                  <span class="checkmark"></span>
+                  <span class="label-text">Monster Spawner Dungeons (minecraft:monster_room)</span>
+                </label>
+              </div>
+
+              <div class="form-group checkbox-group">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="carver-lava-lakes" checked>
+                  <span class="checkmark"></span>
+                  <span class="label-text">Underground Lava & Water Springs</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 9: SHIPS & STRUCTURES (VANILLA CATALOG + ZONE POSITIONING) -->
+          <div id="tab-structures" class="tab-pane">
+            <div class="section-title">
+              <h3>Ships & Structures (.nbt, .litematic & Vanilla)</h3>
+              <p>Place custom pirate ships or built-in Minecraft structures with configurable Island Zone positioning.</p>
+            </div>
+
+            <!-- Upload Dropzone -->
+            <div class="upload-dropzone" id="structure-dropzone">
+              <span class="upload-icon">⛵</span>
+              <span class="upload-text">Drag & drop <strong>.nbt</strong> or <strong>.litematic</strong> structure file here</span>
+              <span class="upload-hint">Saves directly to <code>data/tpirateswg/structures/</code></span>
+              <input type="file" id="structure-file-input" accept=".nbt,.litematic,.schem,.schematic" style="display: none;">
+            </div>
+
+            <!-- Add Structure Form -->
+            <div class="structure-add-card">
+              <h4>+ Add Structure to Biome</h4>
+              <div class="form-grid">
+                <!-- Structure Source Toggle (Custom NBT vs Modded vs Vanilla) -->
+                <div class="structure-source-toggle">
+                  <label class="custom-radio">
+                    <input type="radio" name="struct-source" value="custom" checked>
+                    <span>📁 Custom .NBT File</span>
+                  </label>
+                  <label class="custom-radio">
+                    <input type="radio" name="struct-source" value="modded">
+                    <span>⚡ Modded Structure (Alex's Caves, Cataclysm, etc.)</span>
+                  </label>
+                  <label class="custom-radio">
+                    <input type="radio" name="struct-source" value="vanilla">
+                    <span>🏛️ Vanilla Structure (Village, Outpost, etc.)</span>
+                  </label>
+                </div>
+
+                <!-- Custom NBT Select -->
+                <div class="form-group" id="group-custom-struct">
+                  <label for="struct-file-select">Custom Structure File (.nbt):</label>
+                  <div class="searchable-select-box">
+                    <input type="text" id="custom-struct-search" placeholder="🔍 Filter .nbt files..." class="input-search">
+                    <select id="struct-file-select" class="select-full"></select>
+                  </div>
+                </div>
+
+                <!-- Modded Structure Select & Input -->
+                <div class="form-group" id="group-modded-struct" style="display: none;">
+                  <label for="modded-struct-search">Modded Structure ID / Search:</label>
+                  <div class="searchable-select-box">
+                    <input type="text" id="modded-struct-search" placeholder="🔍 e.g. alexscaves:cake_cave, cataclysm:sunken_city..." class="input-search">
+                    <select id="struct-modded-select" size="4"></select>
+                  </div>
+                  <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 4px; display: block;">
+                    💡 You can also type any custom mod structure ID (e.g. <code>modid:structure_name</code>) into the box above.
+                  </small>
+                </div>
+
+                <!-- Vanilla Structure Select -->
+                <div class="form-group" id="group-vanilla-struct" style="display: none;">
+                  <label for="struct-vanilla-select">Vanilla Structure Set:</label>
+                  <div class="searchable-select-box">
+                    <input type="text" id="vanilla-struct-search" placeholder="🔍 Search vanilla structure (e.g. village_plains, pillager_outpost...)" class="input-search">
+                    <select id="struct-vanilla-select" size="4"></select>
+                  </div>
+                </div>
+
+                <!-- Placement Location (Existing feature preserved) -->
+                <div class="form-group">
+                  <label for="struct-placement-type">Placement Location:</label>
+                  <select id="struct-placement-type">
+                    <option value="island_surface">🏝️ Island Surface (Beached / Inland)</option>
+                    <option value="ocean_surface">🌊 Ocean Surface (Floating Ship / Buoy)</option>
+                    <option value="ocean_floor">🪸 Ocean Floor (Sunken Shipwreck / Reef Ruins)</option>
+                    <option value="underground">🕳️ Underground Caverns / Vault</option>
+                    <option value="sky_air">☁️ Floating Sky Isle</option>
+                  </select>
+                </div>
+
+                <!-- Island Zone Positioning (New Feature) -->
+                <div class="zone-positioning-card">
+                  <div class="zone-toggle-header">
+                    <label class="custom-checkbox">
+                      <input type="checkbox" id="enable-zone-restriction">
+                      <span class="checkmark"></span>
+                      <strong style="color: var(--accent-gold);">Island Zone Positioning (Position on Island)</strong>
+                    </label>
+                  </div>
+
+                  <div id="zone-options-container" class="zone-options-grid" style="display: none; margin-top: 10px;">
+                    <label class="zone-option-item">
+                      <input type="radio" name="struct-zone" value="center" checked>
+                      <div class="zone-box">
+                        <span class="zone-icon">🎯</span>
+                        <span class="zone-title">Center / Heart</span>
+                        <span class="zone-desc">Middle core of the island</span>
+                      </div>
+                    </label>
+                    <label class="zone-option-item">
+                      <input type="radio" name="struct-zone" value="borders">
+                      <div class="zone-box">
+                        <span class="zone-icon">🏖️</span>
+                        <span class="zone-title">Borders / Beaches</span>
+                        <span class="zone-desc">Coastline & outer beaches</span>
+                      </div>
+                    </label>
+                    <label class="zone-option-item">
+                      <input type="radio" name="struct-zone" value="peaks">
+                      <div class="zone-box">
+                        <span class="zone-icon">⛰️</span>
+                        <span class="zone-title">Mountain Peaks</span>
+                        <span class="zone-desc">High central elevations</span>
+                      </div>
+                    </label>
+                    <label class="zone-option-item">
+                      <input type="radio" name="struct-zone" value="outer_ring">
+                      <div class="zone-box">
+                        <span class="zone-icon">🌊</span>
+                        <span class="zone-title">Outer Waters</span>
+                        <span class="zone-desc">Just off the coast</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Max Per Island / Biome -->
+                <div class="form-group" style="display: flex; gap: 10px; align-items: center;">
+                  <div style="flex: 1;">
+                    <label for="struct-max-count">Max Per Island / Biome: <span id="struct-max-val" class="val-pill">Unlimited</span></label>
+                    <input type="range" id="struct-max-count" min="0" max="10" step="1" value="0">
+                  </div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted); width: 140px; margin-top: 14px;">
+                    0 = Unlimited (standard weight spawning). 1 = Exactly max 1 per island!
+                  </div>
+                </div>
+
+                <!-- Spawn Weight -->
+                <div class="form-group">
+                  <label for="struct-spawn-weight">Spawn Weight / Chance: <span id="struct-weight-val" class="val-pill">40</span></label>
+                  <input type="range" id="struct-spawn-weight" min="1" max="100" step="1" value="40">
+                </div>
+
+                <!-- Dungeon Manager Settings -->
+                <div class="zone-positioning-card" style="margin-top: 10px;">
+                  <div class="zone-toggle-header" style="margin-bottom: 8px;">
+                    <strong style="color: var(--accent-gold);">⚔️ Dungeon Boss & Mob Spawns</strong>
+                  </div>
+                  <div class="form-group">
+                    <label for="struct-boss-id">Boss Entity IDs (Comma-separated):</label>
+                    <div class="searchable-select-box">
+                      <input type="text" id="struct-boss-id" class="input-search" list="common-entities" placeholder="🔍 Search or choose boss entity (e.g. minecraft:witch)...">
+                      <select id="struct-boss-select" class="select-full"></select>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-top: 8px;">
+                    <label for="struct-mob-id">Dungeon Mob IDs (Comma-separated, Spawns until Boss dies):</label>
+                    <div class="searchable-select-box">
+                      <input type="text" id="struct-mob-id" class="input-search" list="common-entities" placeholder="🔍 Search or click mob from dropdown to append...">
+                      <select id="struct-mob-select" class="select-full"></select>
+                    </div>
+                  </div>
+                </div>
+
+                <button id="btn-add-structure-to-biome" class="btn btn-primary btn-full" style="margin-top: 15px;">
+                  + Add Structure to Biome Placements
+                </button>
+              </div>
+            </div>
+
+            <!-- Edit Structure Modal / Floating Card -->
+            <div id="modal-edit-structure" class="modal-overlay" style="display: none;">
+              <div class="modal-card" style="max-width: 520px;">
+                <div class="modal-header">
+                  <h3 id="edit-struct-title" style="margin: 0; color: var(--accent-gold); font-size: 1.1rem;">⚙️ Edit Structure</h3>
+                  <button id="btn-close-edit-struct" class="btn-close-modal">✕</button>
+                </div>
+                <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px;">
+                  <input type="hidden" id="edit-struct-idx" value="-1">
+                  
+                  <div class="form-group">
+                    <label for="edit-struct-id">Structure ID:</label>
+                    <div class="searchable-select-box">
+                      <input type="text" id="edit-struct-id" class="input-search" placeholder="🔍 Search structure or .nbt...">
+                      <select id="edit-struct-select" class="select-full"></select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="edit-struct-placement">Placement Location:</label>
+                    <select id="edit-struct-placement">
+                      <option value="island_surface">🏝️ Island Surface (Beached / Inland)</option>
+                      <option value="ocean_surface">🌊 Ocean Surface (Floating Ship / Buoy)</option>
+                      <option value="ocean_floor">🪸 Ocean Floor (Sunken Shipwreck / Reef Ruins)</option>
+                      <option value="underground">🕳️ Underground Caverns / Vault</option>
+                      <option value="sky_air">☁️ Floating Sky Isle</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="edit-struct-zone">Island Zone Position:</label>
+                    <select id="edit-struct-zone">
+                      <option value="uniform">🌐 Any / Uniform (Whole Island)</option>
+                      <option value="center">🎯 Center / Heart (Middle of Island)</option>
+                      <option value="borders">🏖️ Borders / Coastline Beaches</option>
+                      <option value="peaks">⛰️ Mountain Peaks & High Elevation</option>
+                      <option value="outer_ring">🌊 Outer Waters (Near Coast)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="edit-struct-max">Max Per Island / Biome: <span id="edit-struct-max-val" class="val-pill">Unlimited</span></label>
+                    <input type="range" id="edit-struct-max" min="0" max="10" step="1" value="0">
+                    <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">
+                      Set to 1 so only 1 spawns per island. Set to 0 for unlimited.
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="edit-struct-weight">Spawn Weight / Chance: <span id="edit-struct-weight-val" class="val-pill">40</span></label>
+                    <input type="range" id="edit-struct-weight" min="1" max="100" step="1" value="40">
+                  </div>
+
+                  <div class="form-group" style="margin-top: 10px; border-top: 1px solid var(--border-subtle); padding-top: 10px;">
+                    <label for="edit-struct-boss-id" style="color: var(--accent-gold);">⚔️ Boss Entity ID:</label>
+                    <div class="searchable-select-box">
+                      <input type="text" id="edit-struct-boss-id" class="input-search" list="common-entities" placeholder="🔍 Search or choose boss entity...">
+                      <select id="edit-struct-boss-select" class="select-full"></select>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="edit-struct-mob-id" style="color: var(--accent-gold);">⚔️ Dungeon Mob IDs (Comma-separated):</label>
+                    <div class="searchable-select-box">
+                      <input type="text" id="edit-struct-mob-id" class="input-search" list="common-entities" placeholder="🔍 Search or click mob to append...">
+                      <select id="edit-struct-mob-select" class="select-full"></select>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+                  <button id="btn-cancel-edit-struct" class="btn btn-secondary">Cancel</button>
+                  <button id="btn-save-edit-struct" class="btn btn-primary">💾 Save Changes</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Placed Structures in Current Biome -->
+            <div class="feature-section" style="margin-top: 20px;">
+              <h4>Active Structures in this Biome</h4>
+              <div id="active-structures-list" class="structure-list"></div>
+            </div>
+
+            <!-- Discovered Structures Library -->
+            <div class="feature-section">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h4 style="margin-bottom: 0;">Discovered Structure Files Library</h4>
+                <button id="btn-refresh-structures" class="btn btn-secondary btn-tiny">🔄 Refresh</button>
+              </div>
+              <div id="discovered-structures-grid" class="structures-library-grid"></div>
+            </div>
+
+            <!-- 🔍 Registry Debug Panel -->
+            <div class="feature-section" style="margin-top: 20px; border: 1px solid rgba(251,191,36,0.25); border-radius: 10px; background: rgba(251,191,36,0.04);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h4 style="margin-bottom: 0; color: var(--accent-gold);">🔍 Registry Debug — All Structures & Template Pools</h4>
+                <button id="btn-load-raw-registry" class="btn btn-secondary" style="font-size:0.8rem; padding: 6px 14px;">⚡ Load from Live Game</button>
+              </div>
+              <p style="font-size:0.78rem; color: var(--text-muted); margin-bottom: 10px;">
+                Shows every registered structure and template pool from the running Minecraft instance (vanilla + all mods). Use this to find exact IDs for Alex's Caves, Cataclysm, Dungeons Arise, etc.
+              </p>
+
+              <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+                <input type="text" id="raw-registry-filter" placeholder="🔍 Filter by ID or mod (e.g. alexscaves, minecraft:village...)" class="input-text" style="flex:1; min-width: 200px; font-size: 0.82rem;">
+                <button id="btn-copy-raw-structures" class="btn btn-secondary btn-tiny" style="padding: 6px 12px;" title="Copy all displayed structure IDs to clipboard">📋 Copy Structures</button>
+                <button id="btn-copy-raw-pools" class="btn btn-secondary btn-tiny" style="padding: 6px 12px;" title="Copy all displayed template pool IDs to clipboard">📋 Copy Pools</button>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div>
+                  <label style="display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">Structures (<span id="raw-struct-count">0</span>)</label>
+                  <textarea id="raw-structure-list" rows="12" readonly placeholder="Click 'Load from Live Game' to populate..." style="width: 100%; background: rgba(0,0,0,0.35); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; resize: vertical; box-sizing: border-box;"></textarea>
+                </div>
+                <div>
+                  <label style="display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">Template Pools (<span id="raw-pool-count">0</span>)</label>
+                  <textarea id="raw-pool-list" rows="12" readonly placeholder="Click 'Load from Live Game' to populate..." style="width: 100%; background: rgba(0,0,0,0.35); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; resize: vertical; box-sizing: border-box;"></textarea>
+                </div>
+              </div>
+              <div id="raw-registry-status" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;"></div>
+            </div>
+
+            <!-- =====================================================
+                 🧩 TEMPLATE POOL STRUCTURE SIMULATOR
+                 ===================================================== -->
+            <div class="sim-section">
+              <div class="sim-section-header" id="sim-toggle-header">
+                <div class="sim-title-row">
+                  <span class="sim-icon">🧩</span>
+                  <div>
+                    <h3 class="sim-title">Template Pool Structure Simulator</h3>
+                    <p class="sim-subtitle">Design and preview Jigsaw / Template Pool structures before using them in-game</p>
+                  </div>
+                </div>
+                <button class="sim-collapse-btn" id="sim-collapse-btn" title="Collapse / Expand">▼</button>
+              </div>
+
+              <div id="sim-body" class="sim-body">
+
+                <!-- MODE TABS -->
+                <div class="sim-mode-tabs">
+                  <button class="sim-mode-tab active" data-sim-mode="village" id="sim-tab-village">
+                    <span>🏘️</span> Village
+                  </button>
+                  <button class="sim-mode-tab" data-sim-mode="jigsaw" id="sim-tab-jigsaw">
+                    <span>🧩</span> Jigsaw / Puzzle
+                  </button>
+                  <button class="sim-mode-tab" data-sim-mode="dungeon" id="sim-tab-dungeon">
+                    <span>🗺️</span> Branching Dungeon
+                  </button>
+                </div>
+
+                <!-- TWO-COLUMN LAYOUT: Left Controls + Right Canvas -->
+                <div class="sim-layout">
+
+                  <!-- LEFT: Control Deck -->
+                  <div class="sim-controls-panel">
+
+                    <!-- === MODE A: VILLAGE === -->
+                    <div id="sim-panel-village" class="sim-mode-panel">
+                      <div class="sim-card">
+                        <h4 class="sim-card-title">⚙️ Village Settings</h4>
+
+                        <div class="form-group">
+                          <label for="sim-village-center">Center / Start Piece <span class="badge">Start Pool</span></label>
+                          <div class="searchable-select-box">
+                            <input type="text" id="sim-village-center" class="input-search" value="minecraft:village/plains/town_centers/plains_fountain_01" placeholder="🔍 Search or choose center piece...">
+                            <select id="sim-village-center-select" class="select-full"></select>
+                          </div>
+                        </div>
+
+                        <div class="form-group">
+                          <label>Generation Area Mode</label>
+                          <select id="sim-village-area-mode">
+                            <option value="fixed">Fixed Size</option>
+                            <option value="random">Random Range</option>
+                          </select>
+                        </div>
+
+                        <div id="sim-village-fixed-area" class="form-group">
+                          <label>Area Radius (blocks): <span id="sim-radius-val" class="val-pill">80</span></label>
+                          <input type="range" id="sim-village-radius" min="20" max="300" step="10" value="80">
+                        </div>
+
+                        <div id="sim-village-random-area" class="form-grid" style="display:none;">
+                          <div class="form-group">
+                            <label>Min Radius: <span id="sim-min-radius-val" class="val-pill">40</span></label>
+                            <input type="range" id="sim-village-min-radius" min="20" max="200" step="10" value="40">
+                          </div>
+                          <div class="form-group">
+                            <label>Max Radius: <span id="sim-max-radius-val" class="val-pill">120</span></label>
+                            <input type="range" id="sim-village-max-radius" min="40" max="300" step="10" value="120">
+                          </div>
+                        </div>
+
+                        <!-- PATH SYSTEM TOGGLE -->
+                        <div class="sim-toggle-row">
+                          <label class="custom-checkbox">
+                            <input type="checkbox" id="sim-village-path-enabled" checked>
+                            <span class="checkmark"></span>
+                            <strong>Enable Path / Roads</strong>
+                          </label>
+                        </div>
+
+                        <div id="sim-path-options" class="sim-sub-card">
+                          <div class="form-group">
+                            <label for="sim-path-block">Path Block <span class="badge">Vanilla or Modded</span></label>
+                            <div class="searchable-select-box">
+                              <input type="text" id="sim-path-block" class="input-search" value="minecraft:dirt_path" placeholder="🔍 Search or type any block (e.g. dirt_path, modid:block)...">
+                              <select id="sim-path-block-select" class="select-full"></select>
+                            </div>
+                          </div>
+                          <div class="form-group">
+                            <label>Path Width: <span id="sim-path-width-val" class="val-pill">2</span></label>
+                            <input type="range" id="sim-path-width" min="1" max="5" step="1" value="2">
+                          </div>
+                          <div class="form-group">
+                            <label>Structure Placement on Path:</label>
+                            <select id="sim-path-placement">
+                              <option value="both">Both (Side + Terminal)</option>
+                              <option value="side">Side of Path</option>
+                              <option value="terminal">End of Path Only</option>
+                              <option value="random">Random</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- === MODE B: JIGSAW === -->
+                    <div id="sim-panel-jigsaw" class="sim-mode-panel" style="display:none;">
+                      <div class="sim-card">
+                        <h4 class="sim-card-title">⚙️ Jigsaw / Puzzle Settings</h4>
+                        <div class="form-group">
+                          <label for="sim-jigsaw-root">Root / Start Piece <span class="badge">Depth 0</span></label>
+                          <div class="searchable-select-box">
+                            <input type="text" id="sim-jigsaw-root" class="input-search" placeholder="🔍 Search or choose root piece (e.g. tpirateswg:pirate_fort/entrance)...">
+                            <select id="sim-jigsaw-root-select" class="select-full"></select>
+                          </div>
+                        </div>
+                        <div class="form-group">
+                          <label>Assembly Depth: <span id="sim-jigsaw-depth-val" class="val-pill">4</span></label>
+                          <input type="range" id="sim-jigsaw-depth" min="1" max="10" step="1" value="4">
+                        </div>
+                        <div class="sim-toggle-row">
+                          <label class="custom-checkbox">
+                            <input type="checkbox" id="sim-jigsaw-aabb" checked>
+                            <span class="checkmark"></span>
+                            <strong>AABB Collision Detection</strong>
+                          </label>
+                        </div>
+                        <div class="sim-toggle-row">
+                          <label class="custom-checkbox">
+                            <input type="checkbox" id="sim-jigsaw-sockets" checked>
+                            <span class="checkmark"></span>
+                            <strong>Show Socket Connectors (N/S/E/W)</strong>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- === MODE C: DUNGEON === -->
+                    <div id="sim-panel-dungeon" class="sim-mode-panel" style="display:none;">
+                      <div class="sim-card">
+                        <h4 class="sim-card-title">⚙️ Branching Dungeon Settings</h4>
+                        <div class="form-group">
+                          <label>Max Rooms: <span id="sim-dungeon-rooms-val" class="val-pill">12</span></label>
+                          <input type="range" id="sim-dungeon-rooms" min="4" max="32" step="1" value="12">
+                        </div>
+                        <div class="form-group">
+                          <label>Branching Factor: <span id="sim-dungeon-branch-val" class="val-pill">2</span></label>
+                          <input type="range" id="sim-dungeon-branch" min="1" max="4" step="1" value="2">
+                        </div>
+                        <div class="form-group">
+                          <label>Max Depth: <span id="sim-dungeon-depth-val" class="val-pill">5</span></label>
+                          <input type="range" id="sim-dungeon-depth" min="2" max="10" step="1" value="5">
+                        </div>
+                        <div class="sim-toggle-row">
+                          <label class="custom-checkbox">
+                            <input type="checkbox" id="sim-dungeon-boss" checked>
+                            <span class="checkmark"></span>
+                            <strong>Place Boss Chamber at Max Depth</strong>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- STRUCTURE POOL (Shared across modes) -->
+                    <div class="sim-card">
+                      <div class="sim-card-header-row">
+                        <h4 class="sim-card-title">📦 Structure Pool</h4>
+                        <span id="sim-piece-count" class="sim-badge">0 pieces</span>
+                      </div>
+
+                      <!-- Add piece form -->
+                      <div class="sim-add-piece-form">
+                        <div class="form-group" style="margin-bottom: 8px;">
+                          <label for="sim-piece-id" style="font-size:0.78rem; font-weight:600; color:var(--text-main); margin-bottom:4px; display:block;">Select Structure or .NBT Piece:</label>
+                          <div class="searchable-select-box">
+                            <input type="text" id="sim-piece-id" class="input-search" placeholder="🔍 Search in-game structure or .nbt name...">
+                            <select id="sim-piece-select" class="select-full"></select>
+                          </div>
+                        </div>
+                        <div class="sim-piece-meta">
+                          <div class="form-group">
+                            <label>Width (X): <span id="sim-pw-val" class="val-pill">16</span></label>
+                            <input type="range" id="sim-piece-w" min="1" max="64" step="1" value="16">
+                          </div>
+                          <div class="form-group">
+                            <label>Length (Z): <span id="sim-pd-val" class="val-pill">16</span></label>
+                            <input type="range" id="sim-piece-d" min="1" max="64" step="1" value="16">
+                          </div>
+                          <div class="form-group">
+                            <label>Weight: <span id="sim-pweight-val" class="val-pill">1</span></label>
+                            <input type="range" id="sim-piece-weight" min="1" max="100" step="1" value="1">
+                          </div>
+                          <div class="form-group">
+                            <label>Max Count (0=∞): <span id="sim-pmax-val" class="val-pill">0</span></label>
+                            <input type="range" id="sim-piece-max" min="0" max="20" step="1" value="0">
+                          </div>
+                        </div>
+                        <div class="form-group" id="sim-piece-placement-group">
+                          <label>Placement Category:</label>
+                          <select id="sim-piece-placement">
+                            <option value="along_path">Along Path</option>
+                            <option value="path_terminal">Path Terminal</option>
+                            <option value="isolated">Isolated (No Path)</option>
+                          </select>
+                        </div>
+                        <!-- Jigsaw sockets (visible in Jigsaw mode) -->
+                        <div id="sim-piece-sockets-group" style="display:none;">
+                          <label>Connector Sockets (check sides):</label>
+                          <div class="sim-socket-grid">
+                            <label class="sim-socket-label"><input type="checkbox" class="sim-socket" value="north" checked> N</label>
+                            <label class="sim-socket-label"><input type="checkbox" class="sim-socket" value="south" checked> S</label>
+                            <label class="sim-socket-label"><input type="checkbox" class="sim-socket" value="east"> E</label>
+                            <label class="sim-socket-label"><input type="checkbox" class="sim-socket" value="west"> W</label>
+                          </div>
+                          <div class="form-group" style="margin-top:6px;">
+                            <label>Socket Type:</label>
+                            <input type="text" id="sim-piece-socket-type" class="input-text" value="corridor_joint" placeholder="e.g. corridor_joint, door_entry">
+                          </div>
+                        </div>
+                        <button id="sim-btn-add-piece" class="btn btn-primary btn-full">+ Add to Pool</button>
+                      </div>
+
+                      <!-- Piece List -->
+                      <div id="sim-piece-list" class="sim-piece-list"></div>
+                    </div>
+
+                  </div><!-- /sim-controls-panel -->
+
+                  <!-- RIGHT: Canvas -->
+                  <div class="sim-canvas-panel">
+
+                    <!-- Playback Controls -->
+                    <div class="sim-playback-bar">
+                      <div class="sim-seed-group">
+                        <span class="sim-seed-label">🎲 Seed:</span>
+                        <input type="number" id="sim-seed" class="input-text sim-seed-input" value="42" min="0" max="999999999">
+                        <button id="sim-btn-randomize-seed" class="btn btn-secondary btn-tiny" title="Randomize seed">🎲</button>
+                      </div>
+                      <div class="sim-playback-btns">
+                        <button id="sim-btn-simulate" class="btn btn-primary sim-btn-icon" title="Simulate Instant">
+                          ▶ Simulate
+                        </button>
+                        <button id="sim-btn-step" class="btn btn-secondary sim-btn-icon" title="Step-by-step animation">
+                          ⏭ Step
+                        </button>
+                        <button id="sim-btn-reset" class="btn btn-secondary sim-btn-icon" title="Clear canvas">
+                          ↺ Reset
+                        </button>
+                      </div>
+                      <div class="sim-zoom-group">
+                        <button id="sim-btn-zoom-in" class="btn btn-secondary btn-tiny">＋</button>
+                        <span class="sim-zoom-label" id="sim-zoom-label">100%</span>
+                        <button id="sim-btn-zoom-out" class="btn btn-secondary btn-tiny">－</button>
+                        <button id="sim-btn-zoom-fit" class="btn btn-secondary btn-tiny" title="Fit to canvas">⊞</button>
+                      </div>
+                    </div>
+
+                    <!-- Canvas Area -->
+                    <div class="sim-canvas-wrap" id="sim-canvas-wrap">
+                      <canvas id="sim-canvas" width="800" height="500"></canvas>
+                      <div id="sim-canvas-overlay" class="sim-canvas-overlay">
+                        <div class="sim-canvas-hint">Add pieces to the pool and click <strong>▶ Simulate</strong></div>
+                      </div>
+                    </div>
+
+                    <!-- Status Bar -->
+                    <div class="sim-status-bar">
+                      <span id="sim-status-text" class="sim-status-text">Ready — add pieces and simulate.</span>
+                      <span id="sim-piece-stats" class="sim-piece-stats"></span>
+                    </div>
+
+                    <!-- Export Bar -->
+                    <div class="sim-export-bar">
+                      <span class="sim-export-label">Export:</span>
+                      <button id="sim-btn-export-datapack" class="btn btn-secondary sim-btn-icon" title="Export as Minecraft Datapack template_pool JSON">
+                        📦 Datapack JSON
+                      </button>
+                      <button id="sim-btn-export-modconfig" class="btn btn-secondary sim-btn-icon" title="Export as tpirateswg biome structure entry">
+                        ⚡ Mod Config
+                      </button>
+                      <button id="sim-btn-save-preset" class="btn btn-secondary sim-btn-icon" title="Save preset to localStorage">
+                        💾 Save Preset
+                      </button>
+                      <button id="sim-btn-load-preset" class="btn btn-secondary sim-btn-icon" title="Load preset from file">
+                        📂 Load Preset
+                      </button>
+                      <input type="file" id="sim-preset-file-input" accept=".json" style="display:none;">
+                    </div>
+
+                  </div><!-- /sim-canvas-panel -->
+
+                </div><!-- /sim-layout -->
+
+                <!-- =====================================================
+                     🏡 APPLY VILLAGE TO BIOME
+                     ===================================================== -->
+                <div class="sim-apply-village-section" id="sim-apply-village-section">
+                  <div class="sim-apply-village-header">
+                    <span class="sim-apply-village-icon">🏡</span>
+                    <div>
+                      <h4 class="sim-apply-village-title">Apply Village to Current Biome</h4>
+                      <p class="sim-apply-village-subtitle">Turn your simulated layout into real in-game world generation. The village will spawn procedurally on islands of this biome.</p>
+                    </div>
+                  </div>
+
+                  <div class="sim-apply-village-body">
+                    <!-- Left: Settings -->
+                    <div class="sim-apply-village-settings">
+                      <div class="form-group">
+                        <label for="sim-village-spawn-chance">Spawn Probability: <span id="sim-village-spawn-chance-val" class="val-pill">60</span>%</label>
+                        <input type="range" id="sim-village-spawn-chance" min="1" max="100" step="1" value="60">
+                        <small style="color:var(--text-muted);font-size:0.72rem;">Chance (per island) that this village spawns at all.</small>
+                      </div>
+                      <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:10px;">
+                        <div class="form-group">
+                          <label for="sim-village-min-buildings">Min Buildings: <span id="sim-village-min-buildings-val" class="val-pill">3</span></label>
+                          <input type="range" id="sim-village-min-buildings" min="1" max="20" step="1" value="3">
+                        </div>
+                        <div class="form-group">
+                          <label for="sim-village-max-buildings">Max Buildings: <span id="sim-village-max-buildings-val" class="val-pill">8</span></label>
+                          <input type="range" id="sim-village-max-buildings" min="1" max="30" step="1" value="8">
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="sim-village-zone">Spawn Zone on Island:</label>
+                        <select id="sim-village-zone">
+                          <option value="uniform">🌐 Uniform (Anywhere on Island)</option>
+                          <option value="center" selected>🎯 Center / Heart</option>
+                          <option value="borders">🏖️ Borders / Coastline</option>
+                          <option value="peaks">⛰️ Mountain Peaks</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Right: Status & Actions -->
+                    <div class="sim-apply-village-actions">
+                      <div id="sim-village-active-status" class="sim-village-active-status">
+                        <span class="sim-village-status-icon">💤</span>
+                        <span id="sim-village-status-text">No village configured for this biome.</span>
+                      </div>
+                      <div class="sim-apply-village-btn-row">
+                        <button id="btn-apply-village-to-biome" class="btn btn-primary sim-apply-village-btn">
+                          <span>🏡</span> Apply Village to Biome
+                        </button>
+                        <button id="btn-remove-village-from-biome" class="btn btn-secondary sim-remove-village-btn" style="display:none;">
+                          <span>🗑️</span> Remove Village
+                        </button>
+                      </div>
+                      <div id="sim-village-pieces-summary" class="sim-village-pieces-summary"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- MODPACK POOL BROWSER -->
+                <div class="sim-pool-browser-section">
+                  <div class="sim-pool-browser-header" id="sim-browser-toggle">
+                    <span>🔍 Browse Modpack Pools</span>
+                    <button class="sim-collapse-btn" id="sim-browser-collapse-btn">▼</button>
+                  </div>
+                  <div id="sim-pool-browser-body" class="sim-pool-browser-body">
+                    <p class="sim-browser-hint">
+                      Discover template pools from all installed mods. When Minecraft is running, pools are loaded live from the registry.
+                      <strong style="color: var(--accent-gold);">Click a pool to import its pieces into the simulator.</strong>
+                    </p>
+                    <div class="sim-browser-toolbar">
+                      <input type="text" id="sim-browser-search" class="input-text" placeholder="🔍 Filter by mod or pool ID...">
+                      <button id="sim-btn-load-pools" class="btn btn-primary btn-tiny">⚡ Load from Live Game</button>
+                    </div>
+                    <div id="sim-pool-catalog" class="sim-pool-catalog">
+                      <div class="sim-browser-empty">Click "Load from Live Game" (requires Minecraft running) or browse the offline catalog below.</div>
+                    </div>
+                  </div>
+                </div>
+
+              </div><!-- /sim-body -->
+            </div><!-- /sim-section -->
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Preview & Code Inspector Panel -->
+      <section class="preview-panel">
+        <!-- Preview Header & View Mode Switcher -->
+        <div class="preview-header">
+          <div class="view-switcher">
+            <button id="view-mode-island" class="btn-mode active">
+              <span class="mode-icon">🏝️</span> 3D Island
+            </button>
+            <button id="view-mode-tree" class="btn-mode">
+              <span class="mode-icon">🌳</span> 3D Tree
+            </button>
+            <button id="view-mode-block" class="btn-mode">3D Bloco</button>
+            <button id="view-mode-ocean" class="btn-mode">
+              <span class="mode-icon">🌊</span> 3D Ocean
+            </button>
+            <button id="view-mode-structure" class="btn-mode">
+              <span class="mode-icon">⛵</span> 3D Structure
+            </button>
+            <button id="view-mode-mob" class="btn-mode">
+              <span class="mode-icon">👾</span> 3D Mob Model
+            </button>
+            <button id="view-mode-map" class="btn-mode">
+              <span class="mode-icon">🗺️</span> 2D Map
+            </button>
+            <button id="view-mode-json" class="btn-mode">
+              <span class="mode-icon">📄</span> JSON Code
+            </button>
+          </div>
+
+          <div class="preview-badge" id="preview-status-badge">
+            <span class="status-dot"></span> Live 3D
+          </div>
+        </div>
+
+        <!-- 3D Canvas Container -->
+        <div id="container-3d" class="preview-canvas-container">
+          <div id="three-canvas-wrapper"></div>
+          <p id="native-preview-status" class="native-preview-note" role="status" hidden></p>
+          <label id="native-tree-picker" class="native-preview-note" hidden>Árvore do jogo
+            <input id="native-tree-feature" type="text" placeholder="minecraft:oak" spellcheck="false">
+          </label>
+          <label id="native-block-picker" class="native-preview-note preview-picker" hidden>Estado do bloco
+            <input id="native-block-state" type="text" value="minecraft:oak_stairs[facing=north,half=top]" spellcheck="false">
+          </label>
+          <div id="native-island-picker" class="native-preview-note preview-picker" hidden>
+            <label>Seed <input id="native-island-seed" value="1" inputmode="numeric"></label>
+            <label>Célula X <input id="native-island-x" type="number" value="0" min="-29999" max="29999"></label>
+            <label>Célula Z <input id="native-island-z" type="number" value="0" min="-29999" max="29999"></label>
+          </div>
+          <div class="canvas-overlay-hud">
+            <div class="hud-item"><span>Left Drag:</span> Rotate 3D</div>
+            <div class="hud-item"><span>Right Drag:</span> Pan</div>
+            <div class="hud-item"><span>Scroll:</span> Zoom</div>
+            <div class="hud-item" id="hud-view-mode-label">Mode: Island</div>
+          </div>
+        </div>
+
+        <!-- 2D Island Map Container -->
+        <div id="container-map" class="preview-map-container" style="display: none;">
+          <canvas id="island-map-canvas" width="600" height="450"></canvas>
+          <div class="map-legend">
+            <span class="legend-item"><span class="color-dot water"></span> Ocean</span>
+            <span class="legend-item"><span class="color-dot beach"></span> Beach</span>
+            <span class="legend-item"><span class="color-dot land"></span> Island Land</span>
+            <span class="legend-item"><span class="color-dot peak"></span> Mountain Hill</span>
+          </div>
+        </div>
+
+        <!-- Live JSON Code Inspector -->
+        <div id="container-json" class="preview-json-container" style="display: none;">
+          <div class="json-actions-bar">
+            <span class="json-path-label">data/tpirateswg/worldgen/biome/<span id="json-filename-display">tropical_lagoon.json</span></span>
+            <div class="json-bar-buttons">
+              <button id="btn-save-to-mod-json" class="btn btn-save-direct btn-tiny">⚡ Save to Mod</button>
+              <button id="btn-copy-json-tab" class="btn-tiny">📋 Copy JSON</button>
+            </div>
+          </div>
+          <pre><code id="json-code-block"></code></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Mob & Ore Occurrence Modal -->
+    <div id="occurrence-modal" class="modal-backdrop" style="display: none;">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>📊 Biome Spawns & Ores Occurrence Matrix</h3>
+          <button id="btn-close-occurrence-modal" class="btn-tiny">✕</button>
+        </div>
+        <div class="modal-body" id="occurrence-modal-content">
+          <!-- Dynamically populated occurrence tables -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Texture Tooltip Hovercard -->
+    <div id="block-hovercard" class="block-hovercard" style="display: none;">
+      <div class="hovercard-preview" id="hovercard-img"></div>
+      <div class="hovercard-info">
+        <strong id="hovercard-title">Block Name</strong>
+        <span id="hovercard-id">minecraft:stone</span>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+    <dialog id="biome-code-dialog" class="biome-code-dialog">
+      <form id="biome-code-form">
+        <label for="biome-code">Cole o código do livro</label>
+        <textarea id="biome-code" rows="5" required spellcheck="false"></textarea>
+        <label><input id="biome-publish-server" type="checkbox"> Publicar no servidor conectado (operador)</label>
+        <p id="biome-code-error" role="alert" hidden></p>
+        <div class="header-actions">
+          <button id="btn-cancel-biome-code" class="btn btn-secondary" type="button">Cancelar</button>
+          <button class="btn btn-save-direct" type="submit">Importar e salvar bioma</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="file-import-input" accept=".json" style="display: none;">
+
+    <datalist id="common-entities">
+      <!-- Options will be populated dynamically from game_entities.js -->
+    </datalist>
+  </div>
+
+  <script src="game_entities.js"></script>
+  <script src="models.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

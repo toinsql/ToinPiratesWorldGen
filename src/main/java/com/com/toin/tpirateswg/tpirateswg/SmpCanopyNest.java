@@ -70,7 +70,7 @@ final class SmpCanopyNest extends Block {
                     if(!supported(chunk,base) || !visible(chunk,base.above()) || !inCrown(chunk,base))continue;
                     if(place(chunk,base.above())) {
                         if(!System.getProperty("tpirateswg.islandsQa","").isBlank())
-                            com.mojang.logging.LogUtils.getLogger().info("SMP canopy nest ilha_dos_papagaios {}",base.above());
+                            com.mojang.logging.LogUtils.getLogger().warn("SMP canopy nest ilha_dos_papagaios {}",base.above());
                         return;
                     }
                 }

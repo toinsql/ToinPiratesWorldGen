@@ -14,10 +14,15 @@ final class SmpClearings {
     record Site(String model, ChunkPos chunk, int y, int turn) {}
 
     static boolean beforeVegetation(SmpPorts district,String model) {
-        if(SmpSavannaCamp.beforeVegetation(district,model))return true;
-        return district.id().equals("ilha_do_cassino") && model.equals("bard")
-                || district.id().equals("ilha_pirata") && (model.equals("tent") || model.equals("fishing"))
-                || district.id().equals("ilha_real_dominada") && (model.equals("rt_shepherd_1") || model.equals("archery"))
+        if(district.id().equals("ilha_do_parque") || district.id().equals("ilha_das_mares")
+                || district.id().equals("ilha_do_farol"))return true;
+        if(SmpRepeatBiomes.beforeVegetation(district,model) || SmpSavannaCamp.beforeVegetation(district,model))return true;
+        return district.id().equals("ilha_do_cassino") && (model.equals("bard")
+                    || model.equals("bandstand") || model.startsWith("cassino_"))
+                || district.id().equals("ilha_pirata") && (model.equals("tent") || model.equals("fishing")
+                    || model.startsWith("pirata_"))
+                || district.id().equals("ilha_real_dominada") && (model.equals("rt_shepherd_1")
+                    || model.equals("archery") || SmpRealDominadaLanding.forestOutpost(model))
                 || SmpShipyardSite.beforeVegetation(district,model)
                 || SmpWoodlandCamp.beforeVegetation(district,model)
                 || SmpSeasonCamp.beforeVegetation(district,model);
@@ -35,6 +40,14 @@ final class SmpClearings {
             return sites.computeIfAbsent(island,i->SmpEggPasture.plan(generator,i,level,random));
         if(island.biomeIndex()==SmpTerrain.ROSES)
             return sites.computeIfAbsent(island,i->SmpLoveGarden.plan(i,new SmpRouteHeights(generator,level,random)));
+        if (generator.naturalBiomes().chart().atlas.version() == 2 && SmpRepeatBiomes.hasDiscoveries(district)) {
+            return sites.computeIfAbsent(island, i -> {
+                var camp = district.id().equals(SmpSavannaCamp.ID) ? SmpSavannaCamp.plan(generator,i,level,random)
+                        : district.id().equals(SmpWoodlandCamp.ID) ? SmpWoodlandCamp.planSites(generator,i,level,random)
+                        : List.<Site>of();
+                return SmpRepeatBiomes.extend(generator,i,district,level,random,camp);
+            });
+        }
         if(district==null || !district.uniqueClearings())return List.of();
         if(district.id().equals(SmpSavannaCamp.ID))
             return sites.computeIfAbsent(island,i->SmpSavannaCamp.plan(generator,i,level,random));
@@ -43,8 +56,14 @@ final class SmpClearings {
         if (district.theme().equals("wreck"))
             return sites.computeIfAbsent(island,i->SmpShipyardSite.planClearings(generator,i,district,level,random));
         if (district.theme().equals("mangrove"))
-            return sites.computeIfAbsent(island,i->SmpMangroveLanding.planBanks(i,district,
-                    new SmpRouteHeights(generator,level,random)));
+            return sites.computeIfAbsent(island,i->{
+                var sampled=new java.util.HashMap<Long,Integer>();
+                var mouth=generator.naturalBiomes().chart().atlas.version()==2
+                        ?generator.mangrove.mouth(generator,i,district,level,random):null;
+                return SmpMangroveLanding.planBanks(i,district,(x,z)->sampled.computeIfAbsent(
+                        ChunkPos.asLong(x,z),key->generator.getBaseHeight(x,z,
+                                net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1),mouth);
+            });
         if(district.theme().equals("seasons"))
             return sites.computeIfAbsent(island,i->SmpSeasonCamp.plan(generator,i,district,level,random));
         return sites.computeIfAbsent(island,i->{
@@ -58,14 +77,29 @@ final class SmpClearings {
             int centerX=crown?district.centerX(i):i.x(),centerZ=crown?district.centerZ(i):i.z();
             int extent=crown?16:reach;
             for(String name:district.outposts()) {
+                boolean forestOutpost=crown && SmpRealDominadaLanding.forestOutpost(name);
+                boolean casinoDiscovery=casino && name.startsWith("cassino_");
+                boolean harbourLot=pirate && name.startsWith("pirata_porto_");
+                boolean pirateDiscovery=pirate && name.startsWith("pirata_") && !harbourLot;
+                boolean pirateTent=pirate && name.equals("tent");
+                boolean coreto=casino && name.equals("bandstand");
                 boolean cabin=district.theme().equals("light") && name.equals("sea_pair");
                 var rng=new SplittableRandom(i.salt()^name.hashCode()^(cabin?0x50414952L:0));
                 Site best=null;
                 int least=3;
                 double bestCampCost=Double.POSITIVE_INFINITY;
-                for(int n=0;n<(cabin?384:crown?320:192);n++) {
+                for(int n=0;n<(forestOutpost || casinoDiscovery || harbourLot || pirateDiscovery?768:
+                        cabin || coreto || pirateTent?384:crown?320:192);n++) {
                     var cp=new ChunkPos((centerX>>4)+rng.nextInt(-extent,extent+1),
                             (centerZ>>4)+rng.nextInt(-extent,extent+1));
+                    if(harbourLot || pirateTent) {
+                        cp=new ChunkPos((district.centerX(i)>>4)+rng.nextInt(-7,8),
+                                (district.centerZ(i)>>4)+rng.nextInt(harbourLot?-8:-7,harbourLot?1:5));
+                    }
+                    if(coreto) {
+                        cp=new ChunkPos((district.centerX(i)>>4)+rng.nextInt(2,6),
+                                ((district.centerZ(i)-27)>>4)+rng.nextInt(-3,4));
+                    }
                     if(district.theme().equals("wreck")) {
                         // Search the natural flanks behind the working dock, close enough
                         // to walk back with salvaged material.
@@ -84,11 +118,20 @@ final class SmpClearings {
                     double inland=i.interior(x,z);
                     var candidate=cp;
                     if(district.repeat() && inland>district.habitat().shore()+32)continue;
-                    if(inland<(district.repeat()?26:district.theme().equals("wreck")?24:55) || inland>i.radius()*.8
-                            || SmpSalmoura.margin(i,x,z)<(district.theme().equals("wreck")?18:crown?24:100)
+                    int minInland=harbourLot || pirateTent || pirateDiscovery ? 24 : district.repeat()?26:
+                            district.theme().equals("wreck")?24:55;
+                    int minMargin=harbourLot || pirateTent?12:pirateDiscovery?65:
+                            district.theme().equals("wreck")?18:crown?24:coreto?12:casinoDiscovery?45:100;
+                    int minSeparation=harbourLot?2:pirateDiscovery?5:district.theme().equals("wreck")?2:
+                            crown?5:coreto?3:casinoDiscovery?5:12;
+                    if(inland<minInland || inland>i.radius()*.8 || SmpSalmoura.margin(i,x,z)<minMargin
                             || district.theme().equals("tide") && SmpTideCoast.near(i,district,x,z,32)
-                            || !district.repeat() && result.stream().anyMatch(s->s.chunk.getChessboardDistance(candidate)<(district.theme().equals("wreck")?2:crown?5:12)))continue;
+                            || !district.repeat() && result.stream().anyMatch(s->s.chunk.getChessboardDistance(candidate)<minSeparation))continue;
+                    if(harbourLot && (Math.abs(x-district.centerX(i))>101 || z>district.centerZ(i)-7))continue;
+                    if(pirateDiscovery && (name.equals("pirata_bote") || name.equals("pirata_facho"))
+                            && inland>150)continue;
                     if(crown && (z>centerZ+37 || Math.hypot(x-centerX,z-centerZ)>238))continue;
+                    if(forestOutpost && Math.hypot(x-centerX,z-centerZ)<112)continue;
                     if(district.theme().equals("light")) {
                         if(name.equals("sea_hut") && inland>i.radius()*.27)continue;
                         if(name.equals("sea_pair") && inland>i.radius()*.34)continue;
@@ -141,7 +184,8 @@ final class SmpClearings {
                         continue;
                     }
                     if(high-low>=least)continue;
-                    if(crown || casino && !name.equals("picnic") || pirate && (name.equals("fishing") || name.equals("tent"))) {
+                    if(crown || casino && !name.equals("picnic") || harbourLot || pirateDiscovery
+                            || pirate && (name.equals("fishing") || pirateTent)) {
                         var columns=new java.util.BitSet(model.width()*model.length());
                         for(var cell:model.cells())if(!cell.state().isAir())columns.set(cell.z()*model.width()+cell.x());
                         for(int column=columns.nextSetBit(0);column>=0;column=columns.nextSetBit(column+1)) {
@@ -155,7 +199,8 @@ final class SmpClearings {
                     }
                     if(district.theme().equals("light") && (name.equals("sea_pair") || name.equals("sea_hut"))
                             && !SmpLighthouseWreck.clearance(generator,level,random,model,x,z,high))continue;
-                    if(crown && (high-low>1 || !SmpRealDominadaLanding.courtReachable(i,district,heights,cp)))continue;
+                    if(crown && (high-low>1 || !forestOutpost
+                            && !SmpRealDominadaLanding.courtReachable(i,district,heights,cp)))continue;
                     least=high-low;
                     best=new Site(name,cp,(low+high)/2-1,turn);
                     if(least==0)break;

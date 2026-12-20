@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escultura de ilhas · Pirate Studio</title>
+  <link rel="stylesheet" href="terrain.css">
+  <script src="terrain.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="/">← Pirate Studio</a>
+    <div class="toolbar">
+      <button id="undo" type="button" disabled>Desfazer</button>
+      <button id="redo" type="button" disabled>Refazer</button>
+      <button id="save" type="button">Salvar rascunho</button>
+      <button id="export" type="button" class="primary">Exportar datapack</button>
+    </div>
+  </header>
+  <main>
+    <aside class="controls" aria-label="Configuração da ilha">
+      <h1>Escultura de ilhas</h1>
+      <section>
+        <h2>Localização</h2>
+        <label>Seed<input id="seed" value="1" inputmode="numeric" spellcheck="false"></label>
+        <form id="cell-form" class="paired">
+          <label>Célula X<input id="cell-x" type="number" min="-29999" max="29999" value="0" required></label>
+          <label>Célula Z<input id="cell-z" type="number" min="-29999" max="29999" value="0" required></label>
+          <button type="submit" id="generate">Carregar terreno</button>
+        </form>
+        <div id="cell-map" aria-label="Mapa de células próximas"></div>
+        <div class="legend"><i></i> Ilha procedural <i></i> Oceano</div>
+      </section>
+      <section>
+        <h2>Rascunho</h2>
+        <label>Nome do projeto<input id="project" value="minha_ilha" maxlength="48" spellcheck="false"></label>
+        <div class="paired">
+          <label>Rascunhos<select id="drafts"><option value="">Escolher…</option></select></label>
+          <button id="open-draft" type="button">Abrir</button>
+        </div>
+      </section>
+      <section>
+        <h2>Relevo</h2>
+        <label>Editar<select id="scope">
+          <option value="island">Ilha selecionada</option>
+          <option value="biome">Todas as ilhas do bioma</option>
+        </select></label>
+        <label>Bioma<select id="assigned-biome"><option value="">Automático pela seed</option></select></label>
+        <label>Preset<select id="style-preset">
+          <option value="inherit">Herdar o relevo</option>
+          <option value="tectonic">Tectonic</option>
+          <option value="mountains">Cordilheira</option>
+          <option value="hills">Colinas</option>
+          <option value="plains">Planície</option>
+          <option value="valleys">Vales profundos</option>
+          <option value="custom">Personalizado</option>
+        </select></label>
+        <div class="paired">
+          <label>Relevo<input id="relief" type="number" min=".25" max="2.5" step=".05" value="1"></label>
+          <label>Rugosidade<input id="roughness" type="number" min="0" max="2.5" step=".05" value="1"></label>
+        </div>
+        <label>Elevação média (blocos)<input id="elevation" type="number" min="-64" max="64" step="1" value="0"></label>
+      </section>
+      <section>
+        <h2>Cavernas de Alex’s Caves</h2>
+        <label>Bioma subterrâneo<select id="cave-biome">
+          <option value="">Herdar</option>
+          <option value="none">Manter bioma da superfície</option>
+        </select></label>
+        <div class="paired">
+          <label>Y mínimo<input id="cave-min-y" type="number" min="-64" max="39" value="-56"></label>
+          <label>Y máximo<input id="cave-max-y" type="number" min="-63" max="40" value="16"></label>
+        </div>
+        <label>Distância mínima da costa<input id="cave-shore" type="number" min="16" max="192" value="48"></label>
+        <p id="cave-availability" hidden>Instale Alex’s Caves para escolher seus biomas.</p>
+      </section>
+      <section>
+        <h2>Criar bioma</h2>
+        <label>Modelo<select id="biome"><option value="minecraft:plains">minecraft:plains</option></select></label>
+        <button type="button" id="clone">Criar bioma a partir do modelo</button>
+        <fieldset id="biome-form" hidden>
+          <label>ID do bioma<input id="biome-id" value="minha_ilha" maxlength="48" spellcheck="false"></label>
+          <div class="paired">
+            <label>Temperatura<input id="temperature" type="number" step=".05" value=".8"></label>
+            <label>Precipitação<input id="downfall" type="number" min="0" max="1" step=".05" value=".4"></label>
+          </div>
+          <label class="check"><input id="rain" type="checkbox" checked> Chuva ou neve</label>
+          <div class="palette">
+            <label>Céu<input id="sky-color" type="color"></label>
+            <label>Água<input id="water-color" type="color"></label>
+            <label>Névoa<input id="fog-color" type="color"></label>
+          </div>
+          <label>Topo<input id="surface-top" value="minecraft:grass_block" spellcheck="false"></label>
+          <label>Subsolo<input id="surface-under" value="minecraft:dirt" spellcheck="false"></label>
+          <label>Fundo raso<input id="surface-underwater" value="minecraft:sand" spellcheck="false"></label>
+          <details>
+            <summary>Vegetação e criaturas</summary>
+            <label>Vegetação <code>placed_feature</code><textarea id="plants" rows="4" spellcheck="false"></textarea></label>
+            <label>Criaturas <code>spawners</code><textarea id="spawners" rows="5" spellcheck="false"></textarea></label>
+          </details>
+          <button type="button" id="apply-biome">Aplicar bioma</button>
+          <button type="button" id="discard-biome">Cancelar</button>
+        </fieldset>
+        <button type="button" id="book-biome">Gerar livro do bioma</button>
+      </section>
+    </aside>
+    <div class="workspace">
+      <section class="panel">
+        <header class="panel-head">
+          <div><h2>Vista superior</h2><p>Role para aproximar. Arraste com o botão direito para mover.</p></div>
+          <button id="reset-view" type="button">Centralizar</button>
+        </header>
+        <div class="brush-tools">
+          <div id="brushes" class="brushes" aria-label="Pincéis">
+            <button type="button" data-tool="raise" aria-pressed="true">Montanha</button>
+            <button type="button" data-tool="lower" aria-pressed="false">Depressão</button>
+            <button type="button" data-tool="smooth" aria-pressed="false">Suavizar influência</button>
+            <button type="button" data-tool="erase" aria-pressed="false">Apagar influência</button>
+          </div>
+          <div class="brush-values">
+            <label for="radius">Raio <output id="radius-value">25</output></label>
+            <input id="radius" type="range" min="8" max="160" value="25">
+            <label for="strength">Força <output id="strength-value">45%</output></label>
+            <input id="strength" type="range" min="1" max="100" value="45">
+
+          </div>
+        </div>
+        <canvas id="map" aria-label="Mapa editável do relevo de 1.000 por 1.000 blocos"></canvas>
+        <footer class="panel-foot"><span id="coordinates">Passe o cursor sobre o terreno</span><span>Mar em Y 62 · Pincel em grade de 8 blocos</span></footer>
+      </section>
+      <section class="panel preview-panel">
+        <header class="panel-head"><div><h2>Prévia 3D</h2><p>Arraste para girar. Role para aproximar.</p></div></header>
+        <canvas id="preview" aria-label="Prévia tridimensional do relevo"></canvas>
+        <footer class="panel-foot"><span>Relevo da seed antes da decoração</span><span id="range"></span></footer>
+      </section>
+      <p id="status" role="status">Carregando o terreno do Studio…</p>
+    </div>
+  </main>
+</body>
+</html>

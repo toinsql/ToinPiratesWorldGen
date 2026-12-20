@@ -107,6 +107,12 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
             }
         } catch(java.io.IOException e) {throw new ExceptionInInitializerError(e);}
     }
+    @Override
+    public String landmark() {
+        return id.equals("ilha_da_musica") && SmpModels.coastal(SmpLavenderDuet.HALL,0)!=null
+                ? SmpLavenderDuet.HALL : landmark;
+    }
+
     static int kind(String id){return IDS.getOrDefault(id,0);}
     static SmpPorts get(int k){return k<=-30?INDEX.get(k):null;}
     Block counterBlock() {
@@ -202,6 +208,8 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
         }
         if(quarter!=null) return Math.min(Math.max(Math.abs(x)-50,Math.abs(z+5)-29),
                 Math.max(Math.abs(x)-26,Math.abs(z+49)-25));
+        if(theme.equals("casino"))return Math.min(Math.max(Math.abs(x)-17,Math.abs(z+49)-22),
+                Math.max(Math.abs(x-9)-12,Math.abs(z+20)-13));
         if(town()) return Math.min(Math.max(Math.abs(x)-50,Math.abs(z)-24),
                 Math.max(Math.abs(x)-26,Math.abs(z+49)-25));
         int radius=switch(theme) {
@@ -446,6 +454,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
             if(!p.layout.equals("town"))return;
             int depth=theme.equals("dojo")?2:0;
             model(p.landmark,0,-depth,-49,0);
+            if(p.theme.equals("casino"))SmpCasinoShore.protectHall(chunk,p,site);
             if(p.quarter!=null) {
                 for (var lot:p.quarter) model(lot.model,lot.x,0,lot.z,lot.turn);
                 if(p.theme.equals("crown")) forestField();

@@ -1,12 +1,5 @@
 # Ilha dos Peixes
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Vila de pesca (vila ou destino com atividade central).
-- **Peças** — palafitas, trapiches, defumador, cozinha e cabanas.
-- **Vistas** — canal, escadas, oficina e balizas à noite.
-- **Prova de conclusão** — navegar entre as escadas, acessar a bancada e demonstrar a pesca.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_dos_peixes` · [L688](../../MASTER_PLAN.md#L688) · [Índice das referências](../REFERENCIAS.md)
@@ -60,24 +53,13 @@ Aplicar tools/ilha_dos_peixes.patch. O canal usa o recuo de 40, inverte margens 
 
 Leitura do arquivo privado gerado e compileJava conjunto com Correios passaram. A principal deve atualizar o teste do balcão fixo de Moinhos. Conferir em jogo as duas casas únicas, contato de cada estaca, plantas, água, circulação de barco, camas e residentes, escadas, trocas, dois pesqueiros e silhueta. A densidade de casas ainda é inferior ao conceito. Sem aceite.
 
-- 19/12 · S11-1912-01B/C · ilha_dos_peixes · cskslo5g · 2235 · Mar mostra a palafita e a segunda estrutura fica atrás da vegetação. Em vila há água aberta entre defumador e trapiche, sem ligação legível nem iluminação da rota. Rua obstruída pela escada não serve como evidência de interior. Mapa parcial 510/9310. Tornar legível o percurso de pesca e defumação, conferir apoios e acesso. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps e evidence/gradle.log). Pendente. Retestar apenas o que mudar.
-
-- 19/12 · S11-1912-01B/C · ilha_dos_peixes · cskslo5g · 2235 · routes passou com três moradores no salvo anterior a 6dcea69. Manter palafitas e conferir somente mudança de balizas e acessos, incluindo interior inédito. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
-
-
-
 ### 19/12 · S11-1912-01B/C · Sinalizar a passagem de barco entre as escadas
 
 cskslo5g, seed 2235. O salvo confirma escadas nos extremos X −22227 e −22208, com musgo e salgueiro no eixo Z679. Sinalizar o lado norte a partir dos degraus usando os mesmos troncos de carvalho escuro e lanternas da palafita do autor. Em Z677 há solo para apoios em X −22225, −22219 e −22210. O do meio desvia do capim alto submerso em −22218. Buscar até duas colunas ao lado no mesmo chunk. A visada da rua recua da escada. compileJava conjunto passou. Conferir navegação real junto aos postes, luz à noite, apoios e interior desde a bancada do defumador. Musgo em −22212 pede desvio local. Vista externa não prova o interior.
 
-
-### Histórico da entrega até 164f9f4 · preservar o escopo vigente
-
 ### 19/12 · S11-1912-01D · Sondar a chegada às escadas das palafitas
 
 A escada do defumador e as duas do trapiche têm cinco posições de água até o acesso no salvo cskslo5g 2235. Conferi o defumador, bancada, fornalha, fogueiras e caldeirão nos dois NBT privados. Os dois modelos continuam distintos e voltados ao canal. Aprovar encaixe apenas se houver cinco blocos de aproximação sem fundo raso na frente do degrau. Ajustar a água dos blocos abaixo de Y63. compileJava conjunto passou. Construção parcial até provar percurso de barco, interior, pesca e vistas.
-
-- 19/12 · ilha_dos_peixes · f8g6gtfz seed 2235 · F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log · 21:53:04 Incomplete fish channel e Incomplete route 0. Correção na mesma conta, base integrada ccb4502 como referência para compartilhados. identificar qual palafita falhou e ajustar a busca pelo canal sem cortar margens. Conferir canal, apoios e escadas. Só novo QA após mudança efetiva. Manter ordem e arquivos vigentes.
 
 ### 19/12 · S11-1912-01D · Acrescentar duas cabanas habitáveis nas margens do canal
 
@@ -87,12 +69,14 @@ Conceito de palafitas com habitações menores ao lado do defumador e do trapich
 
 Na base integrada ccb4502, SmpRouteHeights retorna 63 para toda coluna do oceano que não tem sólido a partir de Y64. A checagem exigia até 61, por isso rejeitava as duas palafitas antes de completar a rota em f8g6gtfz. Substituir pela altura de OCEAN_FLOOR_WG. Dar preferência à escada com cinco posições de água e manter o primeiro encaixe de casco como alternativa. O mesmo fundo real serve à aproximação das cabanas. compileJava conjunto passou. Conferir as quatro peças da versão com cabanas, o canal e a atividade. O salvamento anterior mostrava cinco colunas de água na frente das escadas das duas peças principais.
 
-- 19/12 · f8g6gtfz · seed 2235 · ilha_dos_peixes · [0 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log) · Canal incompleto às 21h53m04, zero lotes. Conferir profundidade das escadas, ambas as palafitas e passagem por barco após correção.
-
 ### 19/12 · S11-1912-01D · Preparar a integração das cabanas no cliente revisado
 
 O delta da base ccb4502 atualiza os dois lotes de cabana e o carregamento de sua biblioteca privada junto às palafitas originais. Passou em git apply --check contra os três arquivos da base integrada. Usar com as classes e fontes de a29304b e 780c521. Nenhuma mudança adicional de jogo além dessas entregas.
 
-- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_peixes · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_dos_peixes.jpg) · Quatro peças sobre a água, 10 fotos. O defumador aparece da água. A rua está sob folhas, o trapiche fica atrás de uma árvore e as palafitas têm pouca luz. Ajustar rota de barco e aproximação das escadas mantendo o mangue. Conferir apoios, interior e acesso com a mudança. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+### 19/12 · S11-1912-01D · Abrir a aproximação de barco e iluminar as palafitas
 
-- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_peixes · Em routes-lib-ilha_dos_peixes.log, os quatro modelos passaram na conferência no salvo. Preservar os blocos e corrigir só o acesso e leitura da chegada. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+A rodada ofn5fnog seed 2235 registrou quatro palafitas e dez vistas, com folhagem na rua e pouca luz. Todos os encaixes procuram primeiro água mais aberta. As amostras de fundo cobrem a curva de aproximação de três blocos da escada e o setor de manobra, sem escavar. Lampiões suspensos usam vigas que deixam altura livre e o balizamento marca a borda interna do canal, abrindo o lado do mar. No trapiche a montagem usa o topo livre do suporte. Conferi as posições possíveis nas duas rotações com os dois NBTs no cliente da principal. compileJava passou no lote. Confirmar no jogo manobra, acesso às escadas, apoios, interiores e vista noturna.
+
+### 20/12 · Ligar as quatro palafitas por passarelas sobre o canal
+
+x0_7xp0f aprovou os quatro modelos em blocos. Mantive seus lotes, degraus e interiores. A passarela de dois blocos de largura em Y66 liga quatro ramais de madeira próximos aos embarques. A navegação passa por baixo. Lampiões e pilares ficam só ao lado da passarela. As posições de madeira e o espaço de caminhar são reservados antes da decoração sem excluir vegetação do bayou. Verificação geométrica com os quatro NBT e âncoras do salvo encontrou os quatro ramais sem interseção com blocos do modelo. compileJava passou em e2e5adf. Conferir chegada por barco e caminho contínuo a pé, navegação sob a ponte e visada noturna.

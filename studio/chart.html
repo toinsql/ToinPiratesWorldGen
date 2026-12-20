@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta das ilhas · PiratesWorldGen</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: #ebf1ee; background: #101c23; font: 15px/1.45 system-ui, sans-serif; }
+    header, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 14px clamp(15px,3vw,40px); }
+    h1 { margin: 0; font-size: 23px; }
+    p { margin: 0; }
+    #world, footer, small { color: #afc5cc; }
+    button, input { color: inherit; background: #203744; border: 1px solid #4f7081; border-radius: 6px; font: inherit; padding: 6px 10px; }
+    button:not(:disabled) { cursor: pointer; }
+    button:disabled { opacity: .55; }
+    .tools, .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .tools input { width: min(210px, 55vw); }
+    main { position: relative; }
+    canvas { display: block; width: 100%; height: min(73vh, 1000px); min-height: 360px; cursor: grab; touch-action: none; background: #193544; }
+    canvas:active { cursor: grabbing; }
+    #detail { position: absolute; z-index: 1; top: 14px; right: 14px; background: #101c23ed; border: 1px solid #4f7081; border-radius: 7px; padding: 12px; max-width: calc(100% - 28px); pointer-events: none; }
+    #detail strong { display: block; }
+    .legend span { border-left: 9px solid var(--sea); padding: 2px 6px; background: #243742; }
+    @media (max-width: 600px) { header, footer { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>Carta das ilhas</h1><p id="world">Carregando mundo…</p></div>
+    <div class="tools">
+      <input id="search" placeholder="Buscar bioma" aria-label="Buscar bioma">
+      <button id="home" type="button">Mapa inteiro</button>
+      <button id="zoom-in" type="button" aria-label="Ampliar">+</button>
+      <button id="zoom-out" type="button" aria-label="Diminuir">−</button>
+      <button id="save" type="button" disabled>Baixar mapa</button>
+    </div>
+  </header>
+  <main>
+    <canvas id="chart" aria-label="Mapa explorável das ilhas" tabindex="0"></canvas>
+    <div id="detail" hidden role="status"><strong id="biome"></strong><span id="position"></span><br><small id="status"></small></div>
+  </main>
+  <footer>
+    <div class="legend" id="legend"></div>
+    <p id="coords">Arraste para navegar. Use a roda para dar zoom e clique em uma ilha.</p>
+  </footer>
+  <script type="application/json" id="snapshot"></script>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const canvas = $('chart'), ctx = canvas.getContext('2d');
+    const seas = [
+      { end: -13001, name: 'Polo de Amerício', color: '#304758' },
+      { end: -2001, name: 'Larimar', color: '#244966' },
+      { end: 2000, name: 'Salmoura', color: '#254e50' },
+      { end: 13000, name: 'Heliotrópio', color: '#275946' },
+      { end: Infinity, name: 'Polo de Selênio', color: '#363c55' }
+    ];
+    const stored = $('snapshot').textContent.trim();
+    const bundled = stored ? JSON.parse(stored) : null;
+    const view = { x: 0, z: 0, scale: 1 };
+    const details = new Map(Object.entries(bundled?.details || {}));
+    let data, width, height, selected, drag, drawnTerrain;
+    const key = island => island.cellX + ',' + island.cellZ;
+    const sea = z => seas.find(entry => z <= entry.end);
+    const px = x => (x - view.x) * view.scale + width / 2;
+    const py = z => (z - view.z) * view.scale + height / 2;
+    const worldX = x => (x - width / 2) / view.scale + view.x;
+    const worldZ = y => (y - height / 2) / view.scale + view.z;
+    const shade = id => {
+      const hash = [...id].reduce((value, c) => Math.imul(31, value) + c.charCodeAt(0) | 0, 0);
+      return (hash >>> 0) % 360;
+    };
+    const matches = island => island.biome.toLowerCase().includes($('search').value.trim().toLowerCase());
+    const number = n => Math.round(n).toLocaleString('pt-BR');
+    const label = id => id.split(':').pop().replaceAll('_', ' ');
+
+    function size() {
+      const ratio = window.devicePixelRatio || 1;
+      width = canvas.clientWidth; height = canvas.clientHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      render();
+    }
+    function home() {
+      if (!data) return;
+      view.x = 0; view.z = 0;
+      view.scale = Math.min(width / (data.xLimit * 2.1), height / (data.zLimit * 2.1));
+      render();
+    }
+    function zoom(factor, cursorX = width / 2, cursorY = height / 2) {
+      const x = worldX(cursorX), z = worldZ(cursorY);
+      view.scale = Math.max(.007, Math.min(3, view.scale * factor));
+      view.x += x - worldX(cursorX);
+      view.z += z - worldZ(cursorY);
+      render();
+    }
+    function render() {
+      if (!data) return;
+      let from = -Infinity;
+      for (const band of seas) {
+        const y = Math.max(0, py(from)), bottom = Math.min(height, py(band.end));
+        if (bottom > y) { ctx.fillStyle = band.color; ctx.fillRect(0, y, width, bottom - y); }
+        from = band.end;
+      }
+      const lineStep = view.scale > .2 ? 256 : view.scale > .055 ? 1024 : 4096;
+      ctx.strokeStyle = '#ffffff20';
+      ctx.beginPath();
+      for (let x = Math.floor(worldX(0) / lineStep) * lineStep; px(x) <= width; x += lineStep) {
+        ctx.moveTo(px(x), 0); ctx.lineTo(px(x), height);
+      }
+      for (let z = Math.floor(worldZ(0) / lineStep) * lineStep; py(z) <= height; z += lineStep) {
+        ctx.moveTo(0, py(z)); ctx.lineTo(width, py(z));
+      }
+      ctx.stroke();
+      for (const island of data.islands) {
+        const x = px(island.x), y = py(island.z), radius = island.radius * view.scale;
+        if (x < -radius || x > width + radius || y < -radius || y > height + radius) continue;
+        const active = island === selected;
+        ctx.globalAlpha = matches(island) ? 1 : .17;
+        ctx.beginPath();
+        island.outline.forEach(([dx, dz], i) => ctx[i ? 'lineTo' : 'moveTo'](x + dx * view.scale, y + dz * view.scale));
+        ctx.closePath();
+        ctx.fillStyle = 'hsl(' + shade(island.biome) + ' 47% 65%)';
+        ctx.fill();
+        ctx.lineWidth = active ? 2 : 1;
+        ctx.strokeStyle = active ? '#ffdc80' : '#ffffff55';
+        ctx.stroke();
+        if (active && drawnTerrain && view.scale >= .20) {
+          const terrain = drawnTerrain;
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(terrain.image, px(terrain.left) - terrain.step * view.scale / 2,
+            py(terrain.top) - terrain.step * view.scale / 2,
+            terrain.step * terrain.side * view.scale, terrain.step * terrain.side * view.scale);
+        }
+        if (view.scale > .21 && matches(island)) {
+          ctx.font = '600 13px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#0c1a22';
+          ctx.fillText(label(island.biome), x + 1, y + 1);
+          ctx.fillStyle = '#f7f4e0';
+          ctx.fillText(label(island.biome), x, y);
+        }
+      }
+      ctx.globalAlpha = 1;
+      const walls = data.barriers;
+      if (walls) {
+        ctx.fillStyle = '#9a9688';
+        for (const z of walls.coordinates) {
+          const height = Math.max(2, 2 * walls.halfWidth * view.scale);
+          const left = px(-walls.passageHalfWidth), right = px(walls.passageHalfWidth);
+          ctx.fillRect(0, py(z) - height / 2, Math.max(0, left), height);
+          ctx.fillRect(Math.max(0, right), py(z) - height / 2, Math.max(0, width - right), height);
+          ctx.fillStyle = '#d7ccab';
+          ctx.fillRect(left - 1, py(z) - height / 2, 2, height);
+          ctx.fillRect(right - 1, py(z) - height / 2, 2, height);
+          ctx.fillStyle = '#9a9688';
+        }
+      }
+      ctx.beginPath();
+      ctx.arc(px(data.spawn[0]), py(data.spawn[1]), 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffdd8c';
+      ctx.fill();
+      ctx.strokeStyle = '#101c23'; ctx.stroke();
+    }
+    function useTerrain(island, terrain) {
+      const image = document.createElement('canvas');
+      image.width = image.height = terrain.side;
+      const painter = image.getContext('2d');
+      const h = shade(island.biome);
+      terrain.heights.forEach((y, i) => {
+        if (y < data.seaLevel) painter.fillStyle = 'hsl(201 38% ' + Math.max(20, 38 + (y - data.seaLevel) * .4) + '%)';
+        else if (y < data.seaLevel + 4) painter.fillStyle = '#e9d6a0';
+        else painter.fillStyle = 'hsl(' + h + ' 42% ' + Math.min(92, 55 + (y - data.seaLevel) * .36) + '%)';
+        painter.fillRect(i % terrain.side, Math.floor(i / terrain.side), 1, 1);
+      });
+      drawnTerrain = { ...terrain, image };
+      const biomes = terrain.surfaceBiomes ?? [];
+      $('status').textContent = 'Altitudes a cada ' + terrain.step + ' blocos'
+        + (biomes.length ? ' · ' + biomes.length + (biomes.length === 1 ? ' bioma amostrado' : ' biomas amostrados') : '') + '.';
+      $('status').title = biomes.join(', ');
+      render();
+    }
+    async function choose(island, center = false) {
+      selected = island;
+      drawnTerrain = null;
+      $('detail').hidden = !island;
+      if (!island) { render(); return; }
+      $('biome').textContent = island.biome;
+      $('position').textContent = sea(island.z).name + ' · X ' + number(island.x) + ' · Z ' + number(island.z);
+      $('status').textContent = bundled ? 'Contorno da carta.' : 'Carregando altitudes…';
+      const x = px(island.x), y = py(island.z);
+      if (center || view.scale < .24 || x < 0 || x > width || y < 0 || y > height) {
+        view.x = island.x; view.z = island.z; view.scale = Math.max(view.scale, .34);
+      }
+      render();
+      if (details.has(key(island))) { useTerrain(island, details.get(key(island))); return; }
+      if (bundled) return;
+      try {
+        const response = await fetch('/api/navigation/detail?' + new URLSearchParams({ x: island.cellX, z: island.cellZ }));
+        if (!response.ok) throw Error();
+        const terrain = await response.json();
+        details.set(key(island), terrain);
+        if (selected === island) useTerrain(island, terrain);
+      } catch {
+        if (selected === island) $('status').textContent = 'Altitudes indisponíveis. O contorno continua visível.';
+      }
+    }
+
+    canvas.addEventListener('wheel', event => { event.preventDefault(); if (data) zoom(Math.exp(-event.deltaY / 420), event.offsetX, event.offsetY); }, { passive: false });
+    canvas.addEventListener('pointerdown', event => {
+      if (!data || event.button !== 0) return;
+      canvas.setPointerCapture(event.pointerId);
+      drag = { x: event.offsetX, y: event.offsetY, xx: view.x, zz: view.z, moved: false };
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (!data) return;
+      if (drag) {
+        const dx = event.offsetX - drag.x, dy = event.offsetY - drag.y;
+        if (Math.hypot(dx, dy) > 3) drag.moved = true;
+        if (drag.moved) {
+          view.x = drag.xx - dx / view.scale; view.z = drag.zz - dy / view.scale; render();
+        }
+      }
+      const x = worldX(event.offsetX), z = worldZ(event.offsetY);
+      $('coords').textContent = sea(z).name + ' · X ' + number(x) + ' · Z ' + number(z);
+    });
+    canvas.addEventListener('pointerup', event => {
+      if (!drag) return;
+      if (!drag.moved) {
+        const x = worldX(event.offsetX), z = worldZ(event.offsetY);
+        choose(data.islands.find(island => matches(island)
+          && Math.hypot(island.x - x, island.z - z) < Math.max(6 / view.scale, island.radius)));
+      }
+      drag = null;
+    });
+    canvas.addEventListener('pointercancel', () => { drag = null; });
+    canvas.addEventListener('keydown', event => {
+      if (!data) return;
+      const moves = { ArrowLeft: [-1,0], ArrowRight: [1,0], ArrowUp: [0,-1], ArrowDown: [0,1] };
+      if (moves[event.key]) {
+        event.preventDefault();
+        const [x,z] = moves[event.key];
+        view.x += x * 50 / view.scale; view.z += z * 50 / view.scale; render();
+      } else if (event.key === '+' || event.key === '=') zoom(1.4);
+      else if (event.key === '-') zoom(1 / 1.4);
+    });
+    $('home').onclick = home;
+    $('zoom-in').onclick = () => { if (data) zoom(1.4); };
+    $('zoom-out').onclick = () => { if (data) zoom(1 / 1.4); };
+    $('search').oninput = render;
+    $('search').onkeydown = event => { if (data && event.key === 'Enter') choose(data.islands.find(matches), true); };
+    $('save').onclick = () => {
+      const copy = document.documentElement.cloneNode(true);
+      copy.querySelector('#snapshot').textContent = JSON.stringify({ overview: data, details: Object.fromEntries(details) }).replace(/</g, '\\u003c');
+      const url = URL.createObjectURL(new Blob(['<!doctype html>\n' + copy.outerHTML], { type: 'text/html;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url; link.download = 'carta-das-ilhas-' + data.seed + '.html';
+      link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    $('legend').replaceChildren();
+    seas.forEach(sector => {
+      const entry = document.createElement('span');
+      entry.style.setProperty('--sea', sector.color);
+      entry.textContent = sector.name;
+      $('legend').append(entry);
+    });
+    window.addEventListener('resize', size);
+    size();
+    (async () => {
+      try {
+        if (bundled) data = bundled.overview;
+        else {
+          const response = await fetch('/api/navigation/chart');
+          const json = await response.json();
+          if (!response.ok) throw Error(json.error);
+          data = json;
+        }
+        $('world').textContent = data.world + ' · Seed ' + data.seed + ' · ' + data.islands.length + ' ilhas nesta carta';
+        $('save').disabled = false;
+        $('detail').hidden = true;
+        home();
+      } catch (error) { $('world').textContent = error.message || 'O mapa está indisponível.'; }
+    })();
+  </script>
+</body>
+</html>

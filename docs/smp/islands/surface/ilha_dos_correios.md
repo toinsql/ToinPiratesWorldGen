@@ -1,12 +1,5 @@
 # Ilha dos Correios
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Porto postal (vila ou destino com atividade central).
-- **Peças** — cais, torre do globo, triagem, arquivo, oficina e demais lotes postais.
-- **Vistas** — globo do convés, chegada, rua, interior e noite.
-- **Prova de conclusão** — ir do cais às nove entradas e usar a triagem.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_dos_correios` · [L695](../../MASTER_PLAN.md#L695) · [Índice das referências](../REFERENCIAS.md)
@@ -75,12 +68,6 @@ Correios, m0oyabch. Entrada da torre livre. A análise dos blocos indica rotas d
 
 Seed 2235. As oficinas ficaram mais próximas do globo. A chegada pelo mar continua sem a torre e o cais da referência. As fachadas e a iluminação ainda não apresentam a continuidade do conjunto original. A grade alcançou nove lotes. Os trechos de rua e a vegetação ainda não oferecem a sequência de fachadas e acessos dos Pequeninos nem a silhueta de Campos de Trevo. Aprovação pendente.
 
-### 19/12 · Conferência da principal · seed 2235
-
-od38solq, evidence/ilha_dos_correios-walk_grid.txt 8/9. Conferi no save folhas de carvalho dos dois lados da porta (-22074,91,-4604), em X -22073 e -22075. Buscar outro encaixe sem limpar o entorno. c34zz_iv mostra costa sem torre nem cais. Com implantação nova, verificar triagem, lotes deslocados, fachadas, cais e chegada. [Comparativo parcial](file:///F:/Minecraft/PiratesWorldGen/smp-qa/base1912-s4g5qhs_/comparacao.jpg). Sem novo cliente ou aceite.
-
-
-
 ### 19/12 · S11-1912-01B · implantação em revisão
 
 Aproximar a torre da costa e ligar a margem seca à rede postal.
@@ -93,6 +80,8 @@ Cais ainda pendente. No catálogo, end_castle/dock/dock_house_cross e end_castle
 
 Gradle compileJava com sobreposição temporária do patch passou. Ensaio isolado do A* em margem sintética desviou de obstáculo em 46 pontos, recusou terreno inteiramente bloqueado e preferiu a porta sul. Falta validação em mundo pela principal.
 
+### 19/12 · S11-1912-01B · implantação em revisão
+
 Conservar a torre de f22_ynrn e encaixar o cais coberto na subida.
 
 Conferi as fotos e blocos salvos de f22_ynrn, 2235. O globo já aparece. A oficina tem folhas nos dois lados em Y92. A triagem contém tronco de carvalho a leste da porta. No arquivo, o desnível encontra a copa acima do degrau. O registro mostra 6/9 e 472 pisos em 62 grupos. Manter os critérios da torre. Alterar somente os ramos dos lotes em 60 graus, raios de 17 a 28, distância entre volumes de pelo menos dois blocos e mais sondas próximas. Não remover vegetação nos vãos.
@@ -101,28 +90,13 @@ Revisão da fonte instalada para o serviço de carga. Diferentemente do uso resi
 
 Compilação conjunta passou. Patch cumulativo contra 46d2038. Conferir 9/9, WORKSHOP, continuidade das ruas, contato da prancha com a praia, escada no mar, globo e visada entre telhados. Sem aceite.
 
-### Principal · 19/12 · f22_ynrn · seed 2235
-
-Torre com globo já visível do mar, mas ainda sem cais coberto e quase isolada. Seis de nove acessos confirmados. A grade não alcançou arquivo, triagem ou oficina. 472 pisos em 62 grupos e seis moradores registrados. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_dos_correios). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
-
-- 19/12 · S11-1912-01B/C · ilha_dos_correios · cskslo5g · 2235 · Mar mostra torre e cais. mail_pilot recuperado e nove lotes fotografados. Mapa parcial 803/7308. Rua aponta para flores na base da torre. Poucas fachadas e luzes visíveis do cais à noite. Corrigir composição e ligação do desembarque ao serviço postal, sem nivelar. Grade pendente do salvamento. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps e evidence/gradle.log). Pendente. Retestar apenas o que mudar.
-
-- 19/12 · S11-1912-01B/C · ilha_dos_correios · cskslo5g · 2235 · routes passou com sete moradores, lanes 474 pisos em 47 grupos. walk_grid confirma somente 1/9, 100 posições visitadas, saída da torre em -22001,92,-4014. Corrigir o primeiro desnível da soleira para a rua, sem raspar entorno, e verificar o restante da ligação no plano. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
-
-
-
 ### 19/12 · S11-1912-01B/C · Conferir o trecho entre a porta e a rua e orientar fachadas para o cais
 
 No salvo cskslo5g em Z −4014 há piso Y91 contínuo da saída em −22001 ao andesito em −21995. O girassol em −22000 explica a interrupção inicial da grade. Busca auxiliar em memória com flores atravessáveis e pisos de folhas atingiu oito dos nove acessos, sem provar passagem em jogo. O arquivo tinha folhas nos dois lados da porta em −21991,87,−3989. O planejador agora verifica as alturas entre a porta e a borda do modelo, prolonga o piso importado quando a relva está livre e orienta os lotes laterais para o cais. Postes a cada seis blocos quando couberem. compileJava em lote passou. Pendente nova grade, interior do arquivo, visada da torre, saída do cais e iluminação. Preservar plantas.
 
-
-### Histórico da entrega até 164f9f4 · preservar o escopo vigente
-
 ### 19/12 · S11-1912-01D · Conferir o cais inteiro e a ligação com a margem
 
 Na origem WDA fishing_hut_main, os dois blocos de chegada estão em (0,2,10–11). A rotação mantém as duas tábuas alinhadas com a margem a Y64. O encaixe rejeita terreno acima da primeira célula de cada coluna e verifica o acesso à água. A busca continua por mais margens e os estados que aceitam água são ajustados abaixo de Y63. compileJava com os dez patches passou. Entrega parcial até a principal demonstrar desembarque, nove entradas, triagem e vista noturna.
-
-- 19/12 · ilha_dos_correios · f8g6gtfz seed 2235 · F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log · 21:52:57 SMP missing postal pier. Correção na mesma conta, base integrada ccb4502 como referência para compartilhados. diagnosticar recusa do píer e procurar outro encaixe sem suprimir vegetação. Conferir escada e entrega. Só novo QA após mudança efetiva. Manter ordem e arquivos vigentes.
 
 ### 19/12 · S11-1912-01D · Dar à triagem a orientação da entrega em andamento
 
@@ -132,8 +106,18 @@ Conferi o baú único do modelo privado mail_sorters de 17 × 20 × 15. O papel 
 
 Na rodada f8g6gtfz seed 2235, o log registrou nove lotes e nenhuma reserva para o cais. Conferi a base integrada ccb4502. A altura usada para ruas representa todas as colunas baixas pelo mesmo valor, de modo que agora o encaixe do cais consulta o fundo real para os blocos submersos. A busca percorre margens até 80 blocos para cada lado e margens mais externas, admite uma transição de um bloco na entrada e confere água livre à frente da escada. compileJava conjunto passou. Confirmar reserva, escadas e os nove acessos na próxima execução da principal.
 
-- 19/12 · f8g6gtfz · seed 2235 · ilha_dos_correios · [14 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_dos_correios.jpg) · Torre legível do mar e sete aldeões, lotes íntegros. Píer ausente e casas muito dispersas. Corrigir encaixe costeiro e conferir desembarque até a triagem.
+### 19/12 · S11-1912-01D · Agrupar as fachadas ao longo da subida do cais
 
-- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_correios · 22h51m14, SMP missing postal pier 7030215843175224. Conferir se a revisão posterior a 8e2e18b resolve essa margem. Reteste apenas do novo cais e ligação à triagem quando houver alteração efetiva. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+A rodada f8g6gtfz mostra o globo além da praia e fachadas dispersas. Quando uma ligação costeira é encontrada, os lotes passam a procurar encaixes nos dois lados de trechos sucessivos da subida. Triagem e carroça ficam nos trechos inferiores, arquivo e oficina nos superiores. Preservar a seleção da torre e os limites de apoio. A implantação ainda pode escolher outro lugar se o terreno impedir a proximidade. compileJava conjunto passou. Deltas de Correios, Peixes, Grécia, Música e Farol aplicam nessa ordem em ccb4502. Verificar os nove acessos, o cais e a rua da triagem.
 
-- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_correios · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_dos_correios.jpg) · A torre aparece no mar. Falta o cais confirmado pelo log. Casas ainda dispersas e acesso à torre encoberto por flores na foto de rua. Conferir o trajeto de desembarque à triagem na revisão posterior a 8e2e18b. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+### 19/12 · S11-1912-01D · Reconhecer a areia seca no acesso ao cais
+
+QA ofn5fnog seed 2235 acusou ausência de cais. O planejador postal distingue areia seca em Y63 de água usando o fundo real, preserva os lotes agrupados ao longo da aproximação e permite desembarque por qualquer lado livre da escada. A via segue só terreno seco do mesmo setor e a fundação continua em posições da peça. compileJava passou na base 84fbeb7 com as correções de Grécia. Conferir cais, barco e triagem pela principal.
+
+### 20/12 · Carregar a peça original do cais no cliente reduzido
+
+O QA x0_7xp0f não carregou DungeonsArise-1.21.1-2.1.68-release.jar. Isso pode recusar o cais antes da busca de terreno. O extrator salva os 1056 blocos originais, sem entidades, jigsaws nem inventários, em biblioteca privada. A leitura aceita a biblioteca no config e preserva a fonte direta quando o mod está instalado. compileJava passou na base e2e5adf. Conferir no jogo o encaixe, as escadas e a ligação até a triagem e as fachadas.
+
+### 20/12 · Distribuir triagem e oficinas desde o desembarque
+
+O caminho até a torre no salvo anterior media 84 a 86 passos, enquanto as fachadas eram procuradas só a 8 a 22 passos da torre. A distância agora acompanha o comprimento do acesso. Triagem e carrinho ficam no trecho mais próximo do cais, a cavalariça vem no meio e arquivo e quills ficam no alto. Usa a via real e os volumes existentes, mantendo a porta da torre. compileJava passou em e2e5adf com a biblioteca privada do cais. Testar as nove peças, as fachadas ao desembarcar e o acesso à triagem.

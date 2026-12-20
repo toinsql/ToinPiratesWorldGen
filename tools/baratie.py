@@ -6,7 +6,7 @@ from pathlib import Path
 
 import nbtlib as nb
 
-X, Z, BOTTOM, TOP = 38, 70, -8, 49
+X, Z, BOTTOM, TOP = 44, 70, -8, 49
 OAK, BEAM, RED = "oak_planks", "stripped_spruce_log", "crimson_planks"
 WHITE, GOLD, TEAL = "smooth_quartz", "yellow_terracotta", "waxed_oxidized_cut_copper"
 RAIL = "dark_oak_fence"
@@ -38,7 +38,7 @@ def vessel():
     for y in range(-8,5):
         scale = min(1,max(.38,.45+(y+8)*.055))
         for z in range(-51,52):
-            width=ellipse(z,32*scale,56)
+            width=ellipse(z,37*scale,56)
             for x in range(-width,width+1):
                 if y in (-8,4) or abs(x)>=width-1 or abs(z)==51:
                     rib = abs(z)%7==0 and y<3
@@ -49,23 +49,34 @@ def vessel():
                     put(x,5,z,RAIL)
         if y in (1,2):
             for z in range(-42,43,7):
-                width=ellipse(z,32*scale,56)
+                width=ellipse(z,37*scale,56)
                 for side in (-1,1):
                     put(side*(width+1),y,z,"lantern" if y==1 else BEAM)
     # A side landing for fishing. The bridge rises one block per tread to the promenade.
-    box(31,38,0,0,-4,4,OAK)
-    for x in range(32,38):
-        y=min(4,max(0,37-x))
+    box(36,44,0,0,-4,4,OAK)
+    for x in range(37,43):
+        y=min(4,max(0,42-x))
         box(x,x,min(0,y),y,-2,2,OAK)
         for z in (-3,3):
             put(x,y+1,z,RAIL)
-    for x in (33,37):
+    for x in (38,43):
         for z in (-4,4):
             box(x,x,-2,1,z,z,BEAM)
             put(x,2,z,"lantern")
-    for x in range(36,38):
+    for x in range(41,44):
         put(x,1,-4,RAIL)
         put(x,1,4,RAIL)
+    for side in (-1,1):
+        for z0 in (-32,-24,-16,-8,8,16,24,32):
+            for dz in range(-2,3):
+                for dy in range(-1,2):
+                    r=hypot(dz,dy)
+                    if r>2.15:
+                        continue
+                    y=2+dy
+                    scale=min(1,max(.38,.45+(y+8)*.055))
+                    x=side*ellipse(z0+dz,37*scale,56)
+                    put(x,y,z0+dz,GOLD if r>=1.4 else "brown_stained_glass")
     # Approach through the mouth. The gold lip frames the opening at the waterline.
     for z in range(-64,-43):
         t=(z+64)/21
@@ -125,10 +136,16 @@ def lantern(x,y,z):
 
 
 def table(x,y,z):
-    box(x-1,x+1,y,y,z-1,z+1,"white_wool")
-    lantern(x,y+1,z)
-    put(x-2,y,z,"spruce_stairs",facing="west")
-    put(x+2,y,z,"spruce_stairs",facing="east")
+    for dx in (-1,1):
+        for dz in (-1,1):
+            put(x+dx,y,z+dz,BEAM)
+    box(x-1,x+1,y+1,y+1,z-1,z+1,"white_wool")
+    lantern(x,y+2,z)
+    for side in (-1,1):
+        put(x+2*side,y,z,"spruce_planks")
+        put(x+2*side,y+1,z,"red_carpet")
+        put(x+3*side,y+1,z,"spruce_trapdoor",
+            facing="east" if side>0 else "west",open="true")
 
 
 FONT = [
@@ -167,7 +184,7 @@ def restaurant():
     # The tall, glazed lower room and the smaller gallery follow two oval footprints.
     for y in range(5,27):
         upper=y>=19
-        rx,rz=(17,19) if upper else (24,30)
+        rx,rz=(20,19) if upper else (28,30)
         for z in range(-rz,rz+1):
             width=ellipse(z,rx,rz)
             for x in range(-width,width+1):
@@ -187,7 +204,7 @@ def restaurant():
         put(0,5,z,"red_carpet")
     for z in range(-35,-23):
         box(-3,3,5,9,z,z,None)
-    for x in range(18,31):
+    for x in range(18,35):
         box(x,x,5,8,-2,2,None)
         for z in range(-3,4):
             put(x,9,z,"red_wool" if (z+3)%3!=1 else "white_wool")
@@ -196,9 +213,9 @@ def restaurant():
             box(x,x,5,9,z,z,BEAM)
             lantern(x,8,z-1)
     # Present the glazed wings to the boat, behind the flared white fish cheeks.
-    for x in range(-25,26):
-        z=-34+int(13*(abs(x)/25)**2)
-        arch=min(abs(x-window) for window in (-21,-14,-7,7,14,21))
+    for x in range(-29,30):
+        z=-34+int(13*(abs(x)/29)**2)
+        arch=min(abs(x-window) for window in (-25,-18,-11,11,18,25))
         for y in range(5,16):
             if abs(x)<=4 and y<=9:
                 continue
@@ -231,6 +248,16 @@ def restaurant():
         box(0,0,14,16,z,z,"chain",axis="y")
         for x in (-2,0,2):
             put(x,13,z,"lantern",hanging="true")
+    for z in (-20,-11,0,9):
+        for x in (-12,12):
+            put(x,15,z,"chain",axis="y")
+            put(x,14,z,"lantern",hanging="true")
+    for z in (-15,-1,13):
+        for side in (-1,1):
+            x=side*(ellipse(z,28,30)-2)
+            for dy in (6,7,8):
+                put(x,dy,z,"white_wool" if dy==7 else "red_wool")
+            put(x-side,7,z,"blue_wall_banner",facing="west" if side>0 else "east")
     # The large central chandelier hangs from a rimmed beam, with a lower tier.
     box(-3,3,17,17,-7,-1,BEAM)
     box(0,0,14,16,-4,-4,"chain",axis="y")
@@ -278,29 +305,29 @@ def restaurant():
         box(approach,approach,18,18,20,24,OAK)
     box(-2,2,19,23,13,18,None)
     for z in range(-28,29):
-        width=ellipse(z,24,30)
+        width=ellipse(z,28,30)
         if width<10:
             continue
         for side in (-1,1):
             put(side*width,19,z,RAIL)
     for x in (-1,1):
-        a,b=sorted((13*x,18*x))
+        a,b=sorted((15*x,21*x))
         box(a,b,19,22,-2,2,None)
     for z in range(-16,17,8):
         table(-15,19,z)
         table(15,19,z)
     # Chef's hat crowns the central roof, over the two smaller chimney stacks.
     for y in range(27,43):
-        radius=4 if y<36 else 7 if y<41 else 6
+        radius=6 if y<35 else 9 if y in (35,42) else 11 if y<41 else 10
         for x in range(-radius,radius+1):
             for z in range(-radius,radius+1):
                 r=hypot(x,z)
-                if r<=radius and (r>radius-1.4 or y in (27,36,42)):
+                if r<=radius and (r>radius-1.4 or y in (27,35,36,42)):
                     put(x,y,z,"red_wool" if y in (29,30) else WHITE)
     # Crossed utensils on the cap above the promenade.
     for j in range(-3,4):
-        put(j,33+j,-5,"black_concrete")
-        put(-j,33+j,-5,"black_concrete")
+        put(j,33+j,-7,"black_concrete")
+        put(-j,33+j,-7,"black_concrete")
     for x in (-10,10):
         box(x-1,x+1,26,33,9,11,"bricks")
         box(x-1,x+1,34,34,9,11,"deepslate_bricks")
@@ -339,14 +366,15 @@ def kitchen():
     for x in (-10,-7,-4,4,7,10):
         put(x,5,25,"smoker",facing="north")
         put(x,6,25,"polished_granite_slab")
-        put(x,8,25,"lantern",hanging="true")
+        put(x,9,25,"lantern",hanging="true")
         put(x,5,28,"barrel")
     for side in (-1,1):
         center=side*7
-        box(center-4,center+4,9,9,24,27,"polished_deepslate")
+        box(center-4,center+4,10,10,24,27,"polished_andesite")
+        box(center-3,center+3,11,11,25,26,"polished_deepslate")
         for x in range(center-4,center+5):
-            put(x,9,23,"deepslate_tile_stairs",facing="south")
-            put(x,9,28,"deepslate_tile_stairs",facing="north")
+            put(x,10,23,"deepslate_tile_stairs",facing="south")
+            put(x,10,28,"deepslate_tile_stairs",facing="north")
         box(center-2,center+2,10,11,25,26,"deepslate_bricks")
         box(center-1,center+1,12,15,25,25,"polished_deepslate")
     for x in (-4,-2,2,4):
@@ -357,6 +385,16 @@ def kitchen():
         put(x,5,21,"cauldron")
         put(x,5,22,"barrel")
         put(x,6,22,"flower_pot")
+    for x in (-5,5):
+        put(x,5,26,"campfire",lit="true",facing="south")
+        put(x,5,27,"barrel")
+        put(x,6,27,"copper_trapdoor",half="top")
+    for z in (20,22,25,28):
+        put(2,5,z,"barrel")
+        put(2,6,z,"decorated_pot" if z%2 else "cake")
+        put(-12,7,z,"spruce_slab",type="top")
+        put(-12,8,z,"flower_pot")
+        put(-12,9,z,"chain",axis="y")
     for x in (-13,13):
         box(x,x,5,6,19,26,"barrel")
         put(x,5,18,"water_cauldron",level="3")
@@ -380,9 +418,9 @@ def stern_gallery():
         for side in (-1,1):
             for y in range(-4,5):
                 scale=min(1,max(.38,.45+(y+8)*.055))
-                x=side*(ellipse(z,32*scale,56)+1)
+                x=side*(ellipse(z,37*scale,56)+1)
                 put(x,y,z,BEAM)
-            x=side*ellipse(z,32,56)
+            x=side*ellipse(z,37,56)
             put(x,5,z,RAIL)
             if z<=44:
                 lantern(x-2*side,5,z)
@@ -413,6 +451,13 @@ def cabins():
             for z in range(a+1,b):
                 if abs(z-(a+b)//2)>1:
                     box(inner,inner,1,3,z,z,TEAL)
+            entrance=(a+b)//2
+            for zz in (entrance-2,entrance+2):
+                box(inner,inner,1,3,zz,zz,BEAM)
+                put(inner-side,3,zz,"lantern",hanging="true")
+            put(inner,3,entrance,"white_wool" if role=="blue" else "red_wool")
+            put(inner-side,2,entrance-2,"blue_wall_banner" if role=="blue" else "red_wall_banner",
+                facing="west" if side>0 else "east")
             if role in ("red","blue"):
                 for x in (lo+2,hi-2):
                     bed(x,1,b-3,role)
@@ -546,8 +591,8 @@ def validate():
     start=(0,1,-63)
     seen=reachable(start)
     targets={
-        "pontao": (38,1,0), "salao": (0,5,-16), "cozinha": (0,5,18),
-        "mezanino": (15,12,3), "galeria de popa": (0,13,31), "galeria superior": (0,19,0), "mirante": (20,19,2), "corredor": (0,1,3),
+        "pontao": (44,1,0), "salao": (0,5,-16), "cozinha": (0,5,18),
+        "mezanino": (15,12,3), "galeria de popa": (0,13,31), "galeria superior": (0,19,0), "mirante": (23,19,2), "corredor": (0,1,3),
         "aposentos": (8,1,-26), "tripulacao": (8,1,-15), "hospedes": (8,1,-3),
         "despensa": (8,1,8), "lavanderia": (8,1,18), "servico": (8,1,28),
     }

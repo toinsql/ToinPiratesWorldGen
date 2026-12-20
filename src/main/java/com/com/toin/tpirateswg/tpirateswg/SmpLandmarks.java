@@ -27,6 +27,8 @@ final class SmpLandmarks {
         if(stand!=null && chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(stand)))
             chunk.setBlockState(stand,FLETCHING_TABLE.defaultBlockState(),false);
         if(SmpPorts.get(island.biomeIndex())!=null) {
+            if(src.chart().atlas.version()==2 && district.id().equals("ilha_do_farol")
+                    && SmpLighthouseTower.available())return;
             boolean naturalCove=src.chart().atlas.version()==2 && district.id().equals("ilha_pirata");
             SmpSalmoura.decorate(chunk,island,naturalCove);
             if(stand!=null && chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(stand)))

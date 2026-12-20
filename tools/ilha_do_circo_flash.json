@@ -1,0 +1,32 @@
+[
+  {
+    "name": "carro_de_lona",
+    "jar": "MoogsVoyagerStructures-universal-1.21-5.2.1.jar",
+    "path": "data/mvs/structure/1_21_0/carts/large_cart_1.nbt",
+    "sha256": "2b04fe23d399f8f6b8c152780e9ddb7b351517f55e571e382859e31cec7c5346"
+  },
+  {
+    "name": "carro_de_carga",
+    "jar": "MoogsVoyagerStructures-universal-1.21-5.2.1.jar",
+    "path": "data/mvs/structure/1_21_0/carts/medium_bamboo_cart.nbt",
+    "sha256": "fc66d5cb9359e23bd3b1613c571e3b6abd76c8375731b76f3629f182824feb3e"
+  },
+  {
+    "name": "acampamento",
+    "jar": "MoogsVoyagerStructures-universal-1.21-5.2.1.jar",
+    "path": "data/mvs/structure/1_21_0/other_decoration/campsite.nbt",
+    "sha256": "7daaaa1686424e2d286679991f221cd10472bfb4df0d9aa8c516f9583194b4fd"
+  },
+  {
+    "name": "estacao_dos_cavalos",
+    "jar": "MoogsVoyagerStructures-universal-1.21-5.2.1.jar",
+    "path": "data/mvs/structure/1_21_0/other_decoration/small_horse_campsite.nbt",
+    "sha256": "fc3eed5a073a644530a65d2d2972ef03925a043f581443635c86d70c44af27cb"
+  },
+  {
+    "name": "barraca",
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "path": "data/bountiful/structure/village/common/bounty_gazebo.nbt",
+    "sha256": "80bddb706a398012941a3987117124f61f2437290cd2a2ee163ae4955426ee25"
+  }
+]

@@ -371,9 +371,9 @@ final class SmpTideCoast {
         var cp=chunk.getPos();
         for(var lot:lots) {
             String light=switch(lot.piece.model) {
-                case "tide_fruit", "sea_books" -> "tide_reed_light";
-                case "tide_pilot", "kitchen" -> "tide_oak_light";
-                case "tide_forge", "sea_pair" -> "tide_torch_light";
+                case "tide_fruit", "sea_books", "tide_cloth" -> "tide_reed_light";
+                case "tide_pilot", "kitchen", "tide_inn", "sea_loft" -> "tide_oak_light";
+                case "tide_forge", "sea_pair", "tide_watch" -> "tide_torch_light";
                 default -> null;
             };
             if(light==null)continue;
@@ -430,7 +430,7 @@ final class SmpTideCoast {
         var cp=chunk.getPos();
         for(var c:b.model.cells()) {
             if(c.y()<3 || c.y()>9 || c.state().isAir())continue;
-            if(Math.floorMod(7*c.x()+11*c.z()+c.y(),c.y()<=5?4:7)!=0)continue;
+            if(Math.floorMod(7*c.x()+11*c.z()+c.y(),c.y()<=5?3:6)!=0)continue;
             if(c.z()<b.model.length()/2)continue;
             int u=b.x+c.x(),v=b.z+c.z(),h=b.y+c.y();
             if((u>>4)!=cp.x || (v>>4)!=cp.z)continue;

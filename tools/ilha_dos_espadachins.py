@@ -52,6 +52,24 @@ def extract(jar, role, source):
     return visual
 
 
+def bridge(game):
+    library = game / "config/tpirateswg/smp-structures/ilhas/yungs-bridges.zip"
+    with ZipFile(library) as jar:
+        data = jar.read("data/yungsbridges/structure/bridge/wood/15_0.nbt")
+    source = nb.File.parse(io.BytesIO(gzip.decompress(data) if data.startswith(b"\x1f\x8b") else data))
+    if list(source["size"]) != [3, 4, 15]:
+        raise ValueError("Changed coastal bridge shape")
+    palette, grid = template(source)
+    for i, item in enumerate(palette):
+        name = str(item["Name"])
+        props = {str(k): str(v) for k, v in item.get("Properties", {}).items()}
+        if name in {"minecraft:lime_stained_glass", "minecraft:yellow_stained_glass"}:
+            palette[i] = state("stripped_spruce_log", {"axis": "y"})
+        elif name.startswith("minecraft:oak_"):
+            palette[i] = state(name[10:].replace("oak_", "spruce_", 1), props)
+    return packed(palette, grid)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", type=Path)
@@ -60,5 +78,6 @@ if __name__ == "__main__":
     out = args.output or args.game / "config/tpirateswg/smp-structures/ilha_dos_espadachins.nbt"
     with ZipFile(args.game / "mods/t_and_t-fabric-neoforge-1.13.11.jar") as jar:
         data = {"ilha_dos_espadachins_" + k: extract(jar, k, v) for k, v in PIECES.items()}
+    data["ilha_dos_espadachins_ponte"] = bridge(args.game)
     with out.open("xb") as dest:
         nb.File(data).save(dest, gzipped=True)

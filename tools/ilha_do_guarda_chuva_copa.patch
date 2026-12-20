@@ -1,0 +1,60 @@
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpRoutes.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpRoutes.java
+@@ -280,4 +280,5 @@
+         var district=SmpPorts.get(island.biomeIndex());
+         if(district.theme().equals("naval"))district.draw(chunk,island);
++        if(district.theme().equals("umbrella"))SmpUmbrella.grow(chunk,island);
+         if(!nearby(district,island,chunk.getPos()))return;
+         var sites=plan(gen,island,level,random);
+@@ -293,6 +294,4 @@
+             SmpGrainIsland.sow(chunk,island,sites);
+         }
+-        if(district.theme().equals("umbrella") && !sites.isEmpty() && sites.getFirst().name().equals("bandstand"))
+-            SmpUmbrella.grow(chunk,sites.getFirst(),island.salt());
+     }
+
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpShoreTrips.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpShoreTrips.java
+@@ -153,5 +153,5 @@
+         }
+         if(p==null || !(p.theme().equals("fish") || p.theme().equals("wreck") || p.theme().equals("umbrella"))
+-                || (!p.stilts() && island.interior(at.getX(),at.getZ())<0))return;
++                || (!p.stilts() && !p.theme().equals("umbrella") && island.interior(at.getX(),at.getZ())<0))return;
+         int x=at.getX()-p.centerX(island),z=at.getZ()-p.centerZ(island);
+         if(p.theme().equals("fish") && player.tickCount%120==0 && Math.abs(x)<=32 && z>=12 && z<=86
+@@ -160,5 +160,5 @@
+         if(p.theme().equals("wreck") && player.tickCount%120==0 && Math.abs(x)<=10 && z>=14 && z<=28
+                 && journal(player).getInt("tpirateswg.ribs."+Long.toHexString(island.salt()))!=4095)tell(player,"shears");
+-        if(!p.theme().equals("umbrella") || !level.isRaining() || !player.onGround()
++        if(!p.theme().equals("umbrella") || !level.isRaining()
+                 || !(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen)
+                 || gen.naturalBiomes().chart().atlas.version()!=2
+@@ -169,5 +169,5 @@
+         x=at.getX()-hub.x();
+         z=at.getZ()-hub.z();
+-        if(Math.abs(at.getY()-hub.y())>10 || Math.hypot(x,z)>55)return;
++        if(Math.hypot(x,z)>122)return;
+         var data=journal(player);
+         String key="tpirateswg.rain."+Long.toHexString(island.salt());
+@@ -175,5 +175,6 @@
+         long now=level.getGameTime();
+         double radius=Math.hypot(x,z);
+-        if(radius>30 && level.isRainingAt(at) && x!=0) {
++        if(radius>30 && (player.onGround() || player.isInWater() || player.getVehicle() instanceof net.minecraft.world.entity.vehicle.Boat)
++                && level.isRainingAt(player.isInWater()?at.above():at) && x!=0) {
+             if(data.getLong(key+".until")<=now) {
+                 tell(player,"shelter");
+@@ -181,7 +182,10 @@
+                 data.putInt(key+".side",Integer.signum(x));
+             }
+-        } else if(radius<10 && !level.canSeeSky(at) && data.getLong(key+".until")>now) {
+-            boolean sheltered=false;
+-            for(int h=23;h<=36;h++) {
++        } else if(radius<10 && player.onGround() && Math.abs(at.getY()-hub.y())<=10 && !level.canSeeSky(at) && data.getLong(key+".until")>now) {
++            double inland=island.interior(at.getX(),at.getZ());
++            int roof=SmpUmbrella.roofY(island,at.getX(),at.getZ(),inland);
++            boolean sheltered=SmpUmbrella.covers(inland)
++                    && level.getBlockState(at.atY(roof-2)).is(Blocks.SMOOTH_BASALT);
++            for(int h=23;!sheltered && h<=36;h++) {
+                 var layer=level.getBlockState(new BlockPos(at.getX(),hub.y()+h,at.getZ()));
+                 if(layer.is(Blocks.SMOOTH_BASALT) || layer.is(Blocks.TUFF)) {

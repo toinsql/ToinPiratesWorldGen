@@ -4,9 +4,11 @@ import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.SplittableRandom;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -32,7 +35,7 @@ final class SmpClownPlacement {
         }
         BlockPos at(BlockPos p) {return p.rotate(turn).offset(x,floor,z);}
     }
-    record Plan(Pose pose,BlockPos seaView,Map<Long,List<SmpClownModel.Cell>> cells,Map<Long,List<BlockPos>> piles) {
+    record Plan(Pose pose,BlockPos seaView,Map<Long,List<SmpClownModel.Cell>> cells,Map<Long,List<BlockPos>> piles, Map<Long,SmpClearings.Site> discoveries) {
         BlockPos anchor(BlockPos relative) {return pose.at(relative);}
     }
     private record View(int lateral,int distance,int screened,int dryApproach,boolean openWater) {
@@ -94,7 +97,7 @@ final class SmpClownPlacement {
                     pose.x,pose.floor,pose.z,pose.turn,grade.low,grade.high,
                     c.view.distance,c.view.screened,c.view.dryApproach);
             var sea=pose.at(c.view.lateral,gen.getSeaLevel()+5-pose.floor,c.view.distance);
-            return Optional.of(assemble(pose,sea,model,front.get(),rear.get()));
+            return Optional.of(assemble(pose,sea,model,front.get(),rear.get(), discoveries(island,pose,heights)));
         }
         LogUtils.getLogger().error("No natural site for ilha_dos_palhacos {}",island.salt());
         return Optional.empty();
@@ -212,7 +215,43 @@ final class SmpClownPlacement {
         return Optional.empty();
     }
 
-    private static Plan assemble(Pose pose,BlockPos seaView,SmpClownModel.Model model,List<BlockPos> front,List<BlockPos> rear) {
+    private static Map<Long,SmpClearings.Site> discoveries(NaturalIslands.Island island,Pose pose,
+                                                           SmpRouteHeights heights) {
+        var chosen=new HashMap<Long,SmpClearings.Site>();
+        var names=List.of("palhacos_bilheteria","palhacos_mascara","palhacos_lampeiro","palhacos_cogumelo");
+        for(var name:names) {
+            var random=new SplittableRandom(island.salt()^name.hashCode());
+            boolean found=false;
+            for(int attempt=0;attempt<512;attempt++) {
+                var cp=new ChunkPos((pose.x()>>4)+random.nextInt(-12,13),
+                        (pose.z()>>4)+random.nextInt(-12,13));
+                int x=cp.getMiddleBlockX(),z=cp.getMiddleBlockZ();
+                double distance=Math.hypot(x-pose.x(),z-pose.z());
+                if(distance<88 || distance>190 || island.interior(x,z)<25
+                        || chosen.values().stream().anyMatch(site->site.chunk().getChessboardDistance(cp)<4))continue;
+                int turn=random.nextInt(4);
+                var model=SmpModels.coastal(name,turn);
+                if(model==null || model.width()>14 || model.length()>14)break;
+                int low=320,high=-64;
+                for(var cell:model.cells()) {
+                    if(cell.y()!=0 || cell.state().isAir())continue;
+                    int ground=heights.at(x-model.width()/2+cell.x(),z-model.length()/2+cell.z());
+                    low=Math.min(low,ground);
+                    high=Math.max(high,ground);
+                    if(low<64 || high-low>1)break;
+                }
+                if(low<64 || high<low || high-low>1 || high>130)continue;
+                chosen.put(cp.toLong(),new SmpClearings.Site(name,cp,low,turn));
+                found=true;
+                break;
+            }
+            if(!found)LogUtils.getLogger().warn("SMP ilha_dos_palhacos sem encaixe para {}",name);
+        }
+        return Map.copyOf(chosen);
+    }
+
+    private static Plan assemble(Pose pose,BlockPos seaView,SmpClownModel.Model model,List<BlockPos> front,List<BlockPos> rear,
+                                 Map<Long,SmpClearings.Site> discoveries) {
         Map<Long,List<SmpClownModel.Cell>> cells=new HashMap<>();
         Map<Long,List<BlockPos>> piles=new HashMap<>();
         for(var cell:model.cells()) {
@@ -228,7 +267,7 @@ final class SmpClownPlacement {
                     .add(new SmpClownModel.Cell(p,Blocks.DARK_OAK_PLANKS.defaultBlockState()));
             piles.computeIfAbsent(key,ignored->new ArrayList<>()).add(p);
         }
-        return new Plan(pose,seaView,Map.copyOf(cells),Map.copyOf(piles));
+        return new Plan(pose,seaView,Map.copyOf(cells),Map.copyOf(piles),discoveries);
     }
 
     void build(NaturalChunkGenerator gen,NaturalIslands.Island island,LevelHeightAccessor level,
@@ -237,8 +276,21 @@ final class SmpClownPlacement {
         if(candidate.isEmpty())return;
         var plan=candidate.get();
         long key=chunk.getPos().toLong();
+        var discovery=plan.discoveries.get(key);
+        if(discovery!=null && !SmpSalmoura.placeClearing(chunk,island,discovery))
+            LogUtils.getLogger().warn("SMP ilha_dos_palhacos rejeitou {}",discovery);
+        var cells=plan.cells.getOrDefault(key,List.of());
+        var protectedCells=new HashMap<Long,BlockState>();
+        var arenaFloor=new HashSet<BlockPos>();
+        var canvas=new HashMap<BlockPos,Integer>();
         boolean obstructed=false;
-        for(var cell:plan.cells.getOrDefault(key,List.of())) {
+        for(var cell:cells) {
+            var point=cell.point();
+            int floor=plan.pose.floor();
+            var column=new BlockPos(point.getX(),floor,point.getZ());
+            if(point.getY()==floor)arenaFloor.add(column);
+            if(point.getY()>=floor+13 && (cell.state().is(Blocks.RED_WOOL) || cell.state().is(Blocks.WHITE_WOOL)))
+                canvas.merge(column,point.getY(),Math::max);
             var old=chunk.getBlockState(cell.point());
             if(old.equals(cell.state()))continue;
             if(!old.isAir() && !old.canBeReplaced()) {obstructed=true;continue;}
@@ -261,6 +313,25 @@ final class SmpClownPlacement {
                 if(!chunk.getBlockState(p).isAir())break;
                 chunk.setBlockState(p,Blocks.DEEPSLATE_BRICKS.defaultBlockState(),false);
             }
+        }
+        if(chunk instanceof SmpOutpostGuard.Access guard && !cells.isEmpty()) {
+            for(var cell:cells) {
+                if(chunk.getBlockState(cell.point()).equals(cell.state()))
+                    protectedCells.put(cell.point().asLong(),cell.state());
+            }
+            // Trees may grow beside the lona. Only the built blocks and the space
+            // between a placed arena floor and a placed canvas column are reserved.
+            for(var column:arenaFloor) {
+                Integer roof=canvas.get(column);
+                if(roof==null || !protectedCells.containsKey(column.asLong())
+                        || !protectedCells.containsKey(column.atY(roof).asLong()))continue;
+                for(int y=column.getY()+1;y<roof;y++) {
+                    var point=column.atY(y);
+                    var state=chunk.getBlockState(point);
+                    if(state.isAir())protectedCells.putIfAbsent(point.asLong(),state);
+                }
+            }
+            guard.tpirateswg$protectOutpost(Map.copyOf(protectedCells));
         }
         var chest=plan.anchor(SmpClownModel.get().cache());
         if(chunk instanceof ProtoChunk && key==ChunkPos.asLong(chest) && chunk.getBlockState(chest).is(Blocks.CHEST)) {

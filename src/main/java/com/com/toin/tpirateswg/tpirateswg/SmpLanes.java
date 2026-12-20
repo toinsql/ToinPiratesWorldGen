@@ -21,6 +21,11 @@ final class SmpLanes {
     private Point streetView;
     private static final int[][] DIR={{1,0},{0,1},{-1,0},{0,-1}};
 
+    boolean paved(Point point) {
+        var tiles=paving.get(point.chunk());
+        return tiles!=null && tiles.containsKey(point);
+    }
+
     static boolean inside(SmpRoutes.Site lot,Point p) {
         int x=p.x()-lot.x()+lot.model().width()/2, z=p.z()-lot.z()+lot.model().length()/2;
         return x>=0 && z>=0 && x<lot.model().width() && z<lot.model().length();

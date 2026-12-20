@@ -1,12 +1,5 @@
 # Ilha dos Homens
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Enseada de regata (vila ou destino com atividade central).
-- **Peças** — navio, sete lotes, oficina naval e boias.
-- **Vistas** — ancoragem, margem, serraria e pista.
-- **Prova de conclusão** — entrar na oficina e percorrer a regata.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_dos_homens` · [L670](../../MASTER_PLAN.md#L670) · [Índice das referências](../REFERENCIAS.md) · Anotação 71
@@ -28,12 +21,6 @@ Modelo de referência local `longship`. Fora do núcleo, procurar saw, fishing, 
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Medir variedade real contra uma repetível semelhante para verificar a meta 5×.
 
-### 19/12 · Referência visual da principal · GPT Image
-
-[Chegada e descoberta](../../references/conceitos/ilha_dos_homens.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
-
-> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é povoada. Mostre apenas uma comunidade de carpinteiros navais e competidores de regata, oficina de barcos com serraria aberta, moradias com coberturas inspiradas em cascos, cabana de pesca, um navio longo de madeira e pequenas embarcações disputando corrida entre boias na enseada de encostas gramadas. Arquitetura própria em todas as fachadas, volumes e entradas variados, caminhos locais acompanhando o terreno, nada de vila genérica.Abaixo, enquadramento pela oficina de reparos aberta para o mar com as boias ao fundo.
-
 ### 19/12 · S11-1912-01B · implantação em revisão
 
 Registrar a volta da enseada na oficina do cais.
@@ -41,8 +28,6 @@ Registrar a volta da enseada na oficina do cais.
 A prova de SmpTrials já exige barco e passagem nos pares de boias. Guardar o melhor tempo da ilha por jogador e retornar com tábua de carvalho ao cortador da serraria saw do HARBOR, em (-38,2,12) relativamente à implantação atual. Primeiro registro rende um barco de carga por uma tábua. Os próximos atualizam a marca se houver melhora. A planta do porto continua provisória.
 
 compileJava em lote passou. Pendente em mundo descartável pela principal — volta de barco, retorno ao cortador, entrega única e nova marca. Sem aceite.
-
-
 
 ### 19/12 · S11-1912-01B/C · Ligar a oficina da regata a sete lotes da costa
 
@@ -56,6 +41,18 @@ A sequência da regata original continua com largada e quatro passagens. Em layo
 
 A sondagem de ruas usada antes devolve Y63 para todo leito abaixo de Y64. A regata agora consulta diretamente OCEAN_FLOOR_WG, mede aberturas e passagens e reutiliza leituras durante a escolha. O circuito permanece com cinco pares de boias. compileJava conjunto passou. Conferir traçado, embarque, retorno e oficina no cliente da principal.
 
-- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_homens · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_dos_homens.jpg) · Treze fotos. O barco está isolado da oficina. As casas no alto repetem a mesma silhueta de telhado e o desembarque não apresenta a regata. Diferenciar as fachadas por ofício e ligar o núcleo à enseada. Demonstrar as cinco passagens e retorno. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+### 19/12 · S11-1912-01D · Validar o delta na base integrada
 
-- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_homens · No salvo routes-ilha_dos_homens.log, água no lugar de três tapetes e dois vasos do longship. Conferir a cota no casco e o apoio dessas cinco posições antes de retestar. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+O delta para ccb4502 foi aplicado junto aos demais em cópia temporária e compileJava passou. O patch instrui a integração dos arquivos comuns, com as classes da entrega anterior. A verificação é de código e não acrescenta mudança de jogo.
+
+### 19/12 · S11-1912-01D · Reunir oficina, atracação e regata na enseada
+
+QA ofn5fnog seed 2235 registrou a oficina em Y94, o longship em Y60, cinco adornos sob água e No continuous regatta course. A oficina passa a preferir a margem baixa. A busca considera a areia seca, procura o casco perto da chegada e verifica cinco passagens em circuito curto com saída e retorno dentro do setor. Três tapetes e o vaso de muda passam a Y63 sobre escadas superiores e o segundo vaso a Y64 sobre madeira. As duas vistas do catálogo T&T mostram volumes distintos. Oficina de vela clara 7 × 5 × 7, pesca de cobertura verde 10 × 8 × 7 e forja com chaminé 9 × 9 × 7 vêm de snowy_taiga_viking, com stonecutter, barril e smithing_table confirmados no NBT; as outras quatro peças Polish continuam distintas. JAR original intacto. compileJava passou sobre 84fbeb7. Conferir saída da oficina ao barco, cápsula do casco, manobra pelas cinco passagens e retorno, sem executar testes neste checkout.
+
+### 19/12 · S11-1912-01D · Registrar as cinco passagens da regata no QA
+
+O perfil de QA passa a registrar os cinco centros do circuito escolhido. A leitura de água no salvo anterior encontrou, por exemplo, colunas com dois blocos de água nos cinco trechos em torno de X 13071 e Z 707. O registro permite comparar os centros gerados com as balizas e o percurso real. compileJava passou sobre dc054fb com os artefatos e o cache de projeto temporário em F:. Esta instrumentação não gera um novo --mudanca.
+
+### 20/12 · Iluminar as balizas e recuperar bosques na encosta
+
+As cinco passagens existem no salvo x0_7xp0f, cada uma com seu par completo. Centros X/Y/Z 13095/62/704, 13073/62/726, 13084/62/748, 13106/62/748, 13117/62/726. O log passa a emitir WARN no perfil QA. As balizas recebem luz acima das marcas sem ocupar a faixa de manobra. Na encosta, pequenos bosques de abeto e carvalho crescem só na relva exposta fora das peças. compileJava passou em e2e5adf. Pavilhão do estaleiro ainda pendente. Mods e acervos oferecem cais estreitos e cabanas, e a pasta do autor não tem um estaleiro aberto identificado. A Base Pirata de PhantomMarket tem 220 × 99 × 128. No Minecraft Schematics, Shipyard 24 × 15 × 21 exige autenticação para abrir a peça. SeaPort no Shulkr tem 80 × 87, armazém e farol de pedra. O dockhouse visto na listagem do Bloxelizer é uma moradia. Nenhum deles foi incorporado. Solicitar imagem específica do pavilhão de madeira aberto, aproximadamente 24 × 15 × 21, incluindo rampa e bancada da regata.

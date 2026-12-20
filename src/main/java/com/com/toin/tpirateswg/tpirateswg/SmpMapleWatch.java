@@ -31,30 +31,29 @@ final class SmpMapleWatch {
             var rng=new java.util.SplittableRandom(i.salt());
             SmpClearings.Site best=null;
             int score=Integer.MIN_VALUE;
-            int reach=Math.max(1,(int)(i.radius()*.86/16));
-            for(int n=0;n<224;n++) {
+            int reach=Math.max(1,(int)(i.radius()*1.12/16));
+            for(int n=0;n<1000;n++) {
                 var cp=new net.minecraft.world.level.ChunkPos((i.x()>>4)+rng.nextInt(-reach,reach+1),
                         (i.z()>>4)+rng.nextInt(-reach,reach+1));
                 int x=cp.getMiddleBlockX(),z=cp.getMiddleBlockZ();
                 double inland=i.interior(x,z);
-                if(inland<45 || inland>160 || z<i.z())continue;
+                if(inland<25 || inland>130 || z<i.z())continue;
                 int y=heights.at(x,z);
                 if(y<78 || y>140)continue;
-                int lo=y,hi=y;
-                for(int dx=-4;dx<=4 && hi-lo<=1;dx+=4)for(int dz=-4;dz<=4;dz+=4) {
-                    int h=heights.at(x+dx,z+dz);
-                    lo=Math.min(lo,h);
-                    hi=Math.max(hi,h);
-                }
-                if(hi-lo>1)continue;
-                int rank=90-Math.abs(lo-90)*2-16*(hi-lo)-(int)Math.abs(inland-82);
+                int turn=rng.nextInt(4);
+                var model=SmpModels.coastal("lodge",turn);
+                if(model==null)break;
+                int hi=SmpFlashIslands02.fit(heights,model,x,z);
+                if(hi==Integer.MIN_VALUE)continue;
+                int rank=90-Math.abs(hi-85)*2-(int)Math.abs(inland-48);
                 if(rank>score) {
                     score=rank;
-                    best=new SmpClearings.Site("lodge",cp,hi,rng.nextInt(4));
+                    best=new SmpClearings.Site("lodge",cp,hi,turn);
                 }
-                if(score>=84 && n>=80)break;
+                if(score>=83 && n>=80)break;
             }
             if(best==null)com.mojang.logging.LogUtils.getLogger().error("No maple lodge site {}",i.salt());
+            else com.mojang.logging.LogUtils.getLogger().info("FLASH02 maple lodge {}",best);
             return java.util.Optional.ofNullable(best);
         }).orElse(null);
     }

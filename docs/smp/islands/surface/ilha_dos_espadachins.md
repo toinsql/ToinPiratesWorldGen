@@ -1,12 +1,5 @@
 # Ilha dos Espadachins
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Escola de espadas (vila ou destino com atividade central).
-- **Peças** — dojo, casas, oficinas, loja e alvos.
-- **Vistas** — beirais do mar, entrada, pátio e forja.
-- **Prova de conclusão** — chegar ao mestre, alcançar os alvos e a bancada do dojo.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_dos_espadachins` · [L686](../../MASTER_PLAN.md#L686) · [Índice das referências](../REFERENCIAS.md)
@@ -30,12 +23,6 @@ Modelo de referência local `dojo`. Fora do núcleo, procurar sakura, archery, w
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Medir variedade real contra uma repetível semelhante para verificar a meta 5×.
 
-### 19/12 · Referência visual da principal · GPT Image
-
-[Chegada e descoberta](../../references/conceitos/ilha_dos_espadachins.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
-
-> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas um dojo de telhado largo de telhas grafite com beirais curvos, pátio para mestres espadachins treinando com katanas, alvos de palha, uma oficina de espadas discreta e cerejeiras rosa entre pinheiros na encosta. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Vista inferior do pátio pelos pilares do dojo, lâminas e alvos, mar ao fundo.
-
 ### 19/12 · S11-1912-01B · implantação em revisão
 
 Vincular a forja do dojo ao treino dos dois alvos na clareira.
@@ -43,8 +30,6 @@ Vincular a forja do dojo ao treino dos dois alvos na clareira.
 Caderno 1714, conceito da principal, dojo ATi 35 × 40 × 29 e archery 11 × 20 × 12 da biblioteca privada. A oficina fica na bancada de ferraria do modelo em (-9,3,0) relativa ao centro horizontal. A fundação entra dois blocos no chão. O par de alvos em (3,2,-6) e (3,2,-4) envolve uma cerca de abeto. Só vale o par do chunk de treino escolhido por seed. A busca de clareiras agora planeja uma ocorrência por posto. Não importar modelos novos.
 
 Usar espada de ferro ou lingote na bancada para localizar o treino. Tocar com botão direito e espada de ferro nos dois alvos em qualquer ordem em até cinco segundos e voltar à bancada com três lingotes. Recompensa única simplyswords:iron_katana, confirmada no modelo e receita do JAR 1.70.2. Agachar preserva a bancada. Testar os dois sentidos, expiração, persistência, clareira realmente implantada, acesso à forja e pagamento. Compilação com patch passou. A planta BLOSSOM e a ausência dos mestres impedem aceite.
-
-
 
 ### 19/12 · S11-1912-01B · implantação em revisão
 
@@ -56,10 +41,28 @@ Inspeção em dois ângulos da família flower_forest_japanese em t_and_t-fabric
 
 Gerar com python tools/ilha_dos_espadachins.py run. Levar ilha_dos_espadachins.nbt para config/tpirateswg/smp-structures no cliente descartável. compileJava em conjunto passou. Verificar nove lotes, mestres nas camas da residência, balcão, interior do dojo, desafio, telhados e chegada. A distribuição de sakuras precisa de comprovação visual.
 
-- 19/12 · S11-1912-01B/C · ilha_dos_espadachins · cskslo5g · 2235 · Versão BLOSSOM anterior a 9933b36. Falharam sakura, archery e wood_camp. A rua é uma vila genérica de madeira separada do dojo vermelho. Reprovada. Conferir na próxima implantação por rotas os nove modelos, ligação com alvos e unidade das fachadas com o dojo. Não recuperar a planta antiga. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps e evidence/gradle.log). Pendente. Retestar apenas o que mudar.
-
 ### 19/12 · S11-1912-01D · Ligar a margem ao dojo e favorecer a vista dos beirais
 
 No conceito, a escada de chegada se eleva entre as árvores e revela os beirais acima da água. O planejador penaliza terreno obstruindo a visada e entradas voltadas para longe da margem. Quando a projeção encontra uma borda seca compatível, a via de pedra existente segue até a entrada do dojo pelo terreno. Mantém casas, forja, alvos e atividade. compileJava conjunto passou. Verificar aproximação real, declive do caminho, casas, alvos e a bancada pela principal.
 
-- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_espadachins · 22h51m45, ilha_dos_espadachins_dojo sem lote, Incomplete route 0. Rever escala, orientação e apoio do dojo antes das casas. Revalidar implantação e ligação aos alvos com a correção. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+### 19/12 · S11-1912-01D · Validar o delta na base integrada
+
+O delta para ccb4502 foi aplicado junto aos demais em cópia temporária e compileJava passou. O patch instrui a integração dos arquivos comuns, com as classes da entrega anterior. A verificação é de código e não acrescenta mudança de jogo.
+
+### 19/12 · S11-1912-01D · Usar os acessos externos do dojo na implantação
+
+A rodada ofn5fnog seed 2235 recusou o dojo. Conferi a geometria ATi de 35 × 40 × 29 no salmoura.nbt do cliente. A implantação usa os dois pavimentos de acesso a norte e sul e a escada leste dois blocos abaixo, rotacionados pela seed. Amplia a busca de terreno, admite até cinco blocos de diferença sob a base e coloca apoios somente nos vazios abaixo da fundação de pedra. A bancada de ferraria e os alvos permanecem nas peças originais. compileJava passou no lote da worktree. Verificar cada implantação, rota do barco à entrada, bancada e treino no campo.
+
+O delta em tools/ilha_dos_espadachins_dc054fb.patch inclui apenas a correção pendente na revisão integrada dc054fb. Aplicação e compileJava verificados no conjunto com Homens, Brejos e Ovo.
+
+### 20/12 · Aproximar o dojo e os ofícios da enseada
+
+No QA x0_7xp0f só o teto do dojo emerge do mar. A seleção procura uma faixa mais baixa e costeira, testa mais posições válidas, reduz o recuo mínimo conforme a implantação do dojo e penaliza obstruções ao longo da vista. Os ofícios passam a procurar lados diferentes da entrada, o campo tem faixa própria e as copas continuam nos vãos. Este delta complementa a reserva dos quatro blocos sobrescritos entregue em 00a82e9. compileJava passou em e2e5adf. Conferir vista desde a enseada, campo de alvos, acessos das casas e trajeto do mar ao dojo. Ponte separada ainda em triagem.
+
+### 20/12 · Ligar a enseada ao dojo com passagem de madeira
+
+Inspeção em dois ângulos das variantes completas 13_0, 15_0 e 17_0 do acervo YUNG’s Bridges. A 15_0 de 3 × 4 × 15 tem subida escalonada e detalhes carmesim. Substituídos apenas marcadores de apoio e paleta base em abeto. A passarela é reservada se a via achar margem seca, apoio coerente e água de manobra no outro extremo. Mantém as obras e o terreno ao lado. Regenerar ilha_dos_espadachins.nbt com tools/ilha_dos_espadachins.py e a biblioteca privada dos oito acervos. compileJava passou em e2e5adf. Conferir passo do barco, passagem, percurso e ligação ao campo.
+
+### 20/12 · Distinguir areia seca de água na chegada da ponte
+
+A leitura geométrica de x0_7xp0f mostrou candidatos de ponte que começam em Y63 fora da faixa anterior. A rampa usa a cota da areia seca, limitada a Y64 para o passo vindo da água. A busca segue primeiro perto das entradas e pode alcançar lados mais largos da enseada, dentro do mesmo setor, sem ajustar solo nem vegetação. compileJava passou sobre e2e5adf incluindo os deltas anteriores. Usar a nova biblioteca privada e verificar ligação real ao dojo e aos alvos.

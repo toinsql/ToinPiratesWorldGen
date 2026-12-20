@@ -50,9 +50,9 @@ final class SmpUmbrella {
             int underside=high-thickness;
             int ribDepth=(int)(Math.max(0,rib-.67)*13);
             int roll=Math.floorMod(net.minecraft.util.Mth.getSeed(x,(int)seed,z),997);
-            boolean maritimeGate=dz>0 && Math.abs(x-approachX)<92;
-            boolean spring=inland<0 && !maritimeGate && Math.floorMod(
-                    net.minecraft.util.Mth.getSeed(x,(int)(seed>>>32),z),1297)==0;
+            boolean maritimeGate=dz>0 && Math.abs(x-approachX)<45;
+            boolean spring=inland<0 && !maritimeGate
+                    && Math.floorMod(x+7,47)<2 && Math.floorMod(z-13,47)<2;
             // Read the terrain before placing the canopy in this same column.
             int surface=radius<70 || spring
                     ?chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x,z):0;
@@ -80,8 +80,17 @@ final class SmpUmbrella {
                 }
             } else if(spring && surface==62
                     && chunk.getBlockState(at.set(x,62,z)).is(WATER)) {
-                if(put(chunk,at,x,underside-ribDepth-1,z,WATER.defaultBlockState()))
-                    chunk.markPosForPostprocessing(at.immutable());
+                // Build a thin falling sheet only where its full column reaches open sea.
+                int lip=underside-ribDepth-1;
+                boolean clear=true;
+                for(int y=63;y<=lip && clear;y++)clear=chunk.getBlockState(at.set(x,y,z)).isAir();
+                if(clear) {
+                    var falling=WATER.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL,8);
+                    for(int y=63;y<lip;y++)put(chunk,at,x,y,z,falling);
+                    if(put(chunk,at,x,lip,z,WATER.defaultBlockState()))
+                        chunk.markPosForPostprocessing(at.immutable());
+                }
             } else if(inland>16 && roll%73==0) {
                 int bottom=underside-ribDepth-2-roll%6;
                 for(int y=bottom+1;y<underside-ribDepth;y++)
@@ -89,6 +98,56 @@ final class SmpUmbrella {
                 put(chunk,at,x,bottom,z,SHROOMLIGHT.defaultBlockState());
             }
         }
+    }
+
+    static void lightDistrict(ChunkAccess chunk,SmpRoutes.Site landmark) {
+        var cp=chunk.getPos();
+        for(int x=cp.getMinBlockX();x<=cp.getMaxBlockX();x++)for(int z=cp.getMinBlockZ();z<=cp.getMaxBlockZ();z++) {
+            if(Math.abs(x-landmark.x())>68 || Math.abs(z-landmark.z())>72
+                    || Math.floorMod(x+z,7)!=0 || Math.floorMod(x-z,7)!=0)continue;
+            int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR,x,z);
+            if(y<63 || Math.abs(y-landmark.y())>34)continue;
+            var foot=new BlockPos(x,y,z);
+            var soil=chunk.getBlockState(foot);
+            if(!soil.is(net.minecraft.tags.BlockTags.DIRT) && !soil.is(STONE))continue;
+            var lamp=foot.above();
+            if(!chunk.getBlockState(lamp).isAir() || !chunk.getBlockState(lamp.above()).isAir()
+                    || !chunk.getBlockState(lamp.above(2)).isAir())continue;
+            chunk.setBlockState(lamp,STRIPPED_JUNGLE_LOG.defaultBlockState(),false);
+            chunk.setBlockState(lamp.above(),LANTERN.defaultBlockState(),false);
+        }
+    }
+
+    static java.util.Map<Long,net.minecraft.world.level.block.state.BlockState> protectVillage(
+            ChunkAccess chunk,java.util.List<SmpRoutes.Site> sites) {
+        var cp=chunk.getPos();
+        var preserve=new java.util.HashMap<Long,net.minecraft.world.level.block.state.BlockState>();
+        for(var site:sites) {
+            var model=site.model();
+            var floors=new java.util.HashMap<Long,Integer>();
+            var roofs=new java.util.HashMap<Long,Integer>();
+            site.draw(chunk);
+            for(var cell:model.cells()) {
+                if(cell.state().isAir())continue;
+                var at=site.at(cell);
+                if((at.getX()>>4)!=cp.x || (at.getZ()>>4)!=cp.z)continue;
+                preserve.put(at.asLong(),chunk.getBlockState(at));
+                long key=at.atY(0).asLong();
+                if(cell.y()==0)floors.put(key,at.getY());
+                else if(cell.y()>=3)roofs.merge(key,at.getY(),Math::min);
+            }
+            for(var e:floors.entrySet()) {
+                var roof=roofs.get(e.getKey());
+                if(roof==null)continue;
+                var ground=BlockPos.of(e.getKey()).atY(e.getValue());
+                for(int h=1;h<=2;h++) {
+                    var air=ground.above(h);
+                    if(air.getY()<roof && chunk.getBlockState(air).isAir())
+                        preserve.put(air.asLong(),AIR.defaultBlockState());
+                }
+            }
+        }
+        return java.util.Map.copyOf(preserve);
     }
 
     static void lightPlotApproach(ChunkAccess chunk,SmpRoutes.Site site) {

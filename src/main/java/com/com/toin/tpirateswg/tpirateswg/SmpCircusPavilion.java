@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.ToIntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
@@ -99,6 +100,67 @@ final class SmpCircusPavilion {
         return floor;
     }
 
+    static Point frontage(Point entrance,SmpRoutes.Site pavilion,int index) {
+        int side=entrance.z()>=pavilion.z()?1:-1;
+        int flank=index==1?-20:index==2?20:0;
+        return entrance.move(flank,side*(index==3?22:12));
+    }
+
+    static Point seaView(SmpRoutes.Site site,NaturalIslands.Island island,
+                         SmpRouteHeights heights,ToIntFunction<Point> seabed) {
+        double best=Double.POSITIVE_INFINITY;
+        Point result=null;
+        for (int offset : new int[]{0,-30,30,-60,60}) {
+            int x=site.x()+offset, z=SmpGrainIsland.coastalTarget(island,x)+84+35;
+            int run=z-site.z();
+            if (run<55 || run>225) continue;
+            double clearance=Double.POSITIVE_INFINITY;
+            for (int step=site.model().length()/2+3;step<run;step+=4) {
+                double t=(double)step/run;
+                double ray=(site.y()+20)*(1-t)+66*t;
+                int ridge=heights.at(site.x()+(int)Math.round(offset*t),site.z()+step);
+                clearance=Math.min(clearance,ray-ridge);
+            }
+            if (clearance<2.5 || seabed.applyAsInt(new Point(x,z))>61) continue;
+            double cost=Math.abs(offset)*.35+run*.12-clearance;
+            if (cost<best) {
+                result=new Point(x,z);
+                best=cost;
+            }
+        }
+        return result;
+    }
+
+    static List<Point> landing(Point entrance,Point sea,ToIntFunction<Point> surface,
+                               ToIntFunction<Point> seabed) {
+        for (int dx : new int[]{0,-12,12,-24,24,-36,36}) {
+            int x=sea.x()+dx;
+            for (int z=sea.z()-16;z>entrance.z()+8 && z>=sea.z()-112;z--) {
+                var point=new Point(x,z);
+                int y=surface.applyAsInt(point);
+                if (y<64 || y>65 || seabed.applyAsInt(point.move(0,3))>61) continue;
+                var route=SmpPathfinder.link(point,Set.of(entrance),surface,5200);
+                if (!route.isEmpty()) return route;
+                break;
+            }
+        }
+        return List.of();
+    }
+
+    static void lightEntry(Point entry,ChunkAccess chunk) {
+        if (entry==null) return;
+        for (int dx : new int[]{-2,2}) {
+            var point=entry.move(dx,0);
+            if (point.chunk()!=chunk.getPos().toLong()) continue;
+            int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR,
+                    point.x()&15,point.z()&15);
+            var pos=new BlockPos(point.x(),y+1,point.z());
+            if (!chunk.getBlockState(pos.below()).isSolid() || !open(chunk,pos) || !open(chunk,pos.above())) continue;
+            chunk.setBlockState(pos,Blocks.DARK_OAK_FENCE.defaultBlockState(),false);
+            chunk.setBlockState(pos.above(),Blocks.LANTERN.defaultBlockState(),false);
+        }
+    }
+
     static List<Point> entries(SmpRoutes.Site site, SmpRouteHeights heights, Set<Point> network) {
         return layout(site.model()).entries().stream().filter(entry -> compatible(site,entry,heights))
                 .map(entry -> entry.outside().move(site.x(),site.z()))
@@ -141,6 +203,32 @@ final class SmpCircusPavilion {
         for (var lot : generator.routes.plan(generator, island, level, level.getChunkSource().randomState()))
             if (lot.name().equals(NAME)) return lot;
         return null;
+    }
+
+    static void protectRoutes(SmpRoutes.Site site,ChunkAccess chunk,List<List<Point>> walks) {
+        if (!near(site,chunk.getPos())) return;
+        var cells=new HashMap<Long,net.minecraft.world.level.block.state.BlockState>();
+        for (var walk:walks) for (var point:walk) {
+            var floor=new BlockPos(site.x()+point.x(),site.y(),site.z()+point.z());
+            if (!chunk.getPos().equals(new ChunkPos(floor))) continue;
+            var state=chunk.getBlockState(floor);
+            if (state.is(Blocks.SPRUCE_PLANKS)) cells.put(floor.asLong(),state);
+            SmpFlashDiscoveries.reserveAir(chunk,cells,floor.above());
+            SmpFlashDiscoveries.reserveAir(chunk,cells,floor.above(2));
+        }
+        var gates=SmpTrials.course("circus").gates();
+        for (int n=0;n<gates.size();n++) {
+            var gate=gates.get(n);
+            var pos=new BlockPos(site.x()+gate.x(),site.y()+gate.h(),site.z()+gate.z());
+            if (!chunk.getPos().equals(new ChunkPos(pos)) || !chunk.getBlockState(pos).is(SmpTrials.marker(n))) continue;
+            for (var step=pos;step.getY()>=site.y();step=step.below()) {
+                var state=chunk.getBlockState(step);
+                if (state.is(Blocks.SPRUCE_PLANKS) || state.is(SmpTrials.marker(n))) cells.put(step.asLong(),state);
+            }
+            SmpFlashDiscoveries.reserveAir(chunk,cells,pos.above());
+            SmpFlashDiscoveries.reserveAir(chunk,cells,pos.above(2));
+        }
+        SmpFlashDiscoveries.protect(chunk,cells);
     }
 
     static void stage(SmpRoutes.Site pavilion, ChunkAccess chunk) {

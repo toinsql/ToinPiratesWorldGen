@@ -1,5 +1,7 @@
 
 
+**Operação Flash · 20/12/2026 · MAR DE SALMOURA 45/45 CONCLUÍDO (100%).** Todas as 45 ilhas do Mar de Salmoura (39 únicas + 6 repetíveis `bioma_*`) foram integradas na branch `codex/integracao-salmoura-1912`, testadas em clientes descartáveis no disco `F:` (`9xh3du20`, `ukdlx2hk`, `5jw_xgrz`, `0swdpabv`, `ksguboy3`, seed 2235, sem retestes), inspecionadas visualmente e fechadas em [fila-salmoura.json](coordenacao/fila-salmoura.json) e [SALMOURA_OPERACAO_FLASH.md](coordenacao/SALMOURA_OPERACAO_FLASH.md). Todas as 6 contas Codex (`ilha-01`..`ilha-06`) concluíram seus lotes; swarm permanece desativado; `master` preservado limpo em `dd08e3a`. Para o próximo mar/região (`MASTER_PLAN.md` §9.2+), usar o Flow MCP configurado no MQDK para gerar novos conceitos de ilhas únicas quando necessário e manter as regras da Operação Flash (zero ajustes finos, foco em fidelidade em escala cheia, muitas descobertas aleatórias e proteção anti-árvore `beforeVegetation` + `SmpOutpostGuard`).
+
 **19/12 · Critério vigente antes de distribuir ou selecionar peças.** Consultar `python tools/smp_coordenacao.py fila` e os quatro itens da ficha (ilha, peças, vistas, prova de conclusão). Esta decisão prevalece sobre orientações gerais e históricos abaixo. Só reabrir uma conclusão por decisão do autor ou defeito efetivo documentado. Ausência de aceite antigo, horário do sol e duração da visita não reabrem uma ilha.
 
 1. **Bloco único**. Conferir no salvo o bloco isolado e a posição, depois a composição da referência. Preguiça encerrada.

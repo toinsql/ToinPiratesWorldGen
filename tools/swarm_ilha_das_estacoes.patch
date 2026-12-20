@@ -1,0 +1,75 @@
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpClearings.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpClearings.java
+@@ -18,7 +18,8 @@
+                 || district.id().equals("ilha_pirata") && (model.equals("tent") || model.equals("fishing"))
+                 || district.id().equals("ilha_real_dominada") && (model.equals("rt_shepherd_1") || model.equals("archery"))
+                 || SmpShipyardSite.beforeVegetation(district,model)
+-                || SmpWoodlandCamp.beforeVegetation(district,model);
++                || SmpWoodlandCamp.beforeVegetation(district,model)
++                || SmpSeasonCamp.beforeVegetation(district,model);
+     }
+     private final ConcurrentHashMap<NaturalIslands.Island,List<Site>> sites=new ConcurrentHashMap<>();
+ 
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpOutpostGuard.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpOutpostGuard.java
+@@ -87,6 +87,7 @@
+                 || kind==SmpPorts.kind("ilha_pirata") && (name.equals("tent") || name.equals("fishing"))
+                 || kind==SmpPorts.kind("ilha_real_dominada") && (name.equals("rt_shepherd_1") || name.equals("archery"))
+                 || SmpShipyardSite.appliesGuard(kind,name)
+-                || SmpWoodlandCamp.appliesGuard(kind,name);
++                || SmpWoodlandCamp.appliesGuard(kind,name)
++                || SmpSeasonCamp.appliesGuard(kind,name);
+     }
+ }
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalChunkGenerator.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalChunkGenerator.java
+@@ -227,7 +227,8 @@
+                     && (district.id().equals("ilha_do_cassino") || district.id().equals("ilha_pirata")
+                             || district.id().equals("ilha_real_dominada")
+                             || district.id().equals(SmpShipyardSite.ID)
+-                            || district.id().equals(SmpWoodlandCamp.ID))) {
++                            || district.id().equals(SmpWoodlandCamp.ID)
++                            || district.id().equals(SmpSeasonCamp.ID))) {
+                 var sites=clearings.plan(this,island,region,random);
+                 for(var site:sites) {
+                     if(!site.chunk().equals(cp) || !SmpClearings.beforeVegetation(district,site.model()))continue;
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalClientQa.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalClientQa.java
+@@ -1909,6 +1909,17 @@
+                            false
+                         )
+                      );
++                  } else if (id.equals(SmpSeasonCamp.ID)) {
++                     var focus = SmpSeasonCamp.campFocus(generator, island, level, random);
++                     var groundEye = SmpSeasonCamp.groundEye(generator, island, level, random);
++                     views.add(
++                        new NaturalClientQa.Shot(
++                           id + "-chao",
++                           groundEye != null ? groundEye : new Vec3((double)x + 0.5, (double)(ground + 1), (double)(z + approach)),
++                           focus != null ? focus : new Vec3((double)x + 0.5, (double)(top + 2), (double)z),
++                           false
++                        )
++                     );
+                   } else {
+                      views.add(
+                         new NaturalClientQa.Shot(
+@@ -1921,7 +1932,18 @@
+                   }
+                }
+ 
+-               if(lighthouse) {
++               if (id.equals(SmpSeasonCamp.ID)) {
++                  var focus = SmpSeasonCamp.campFocus(generator, island, level, random);
++                  var nightEye = SmpSeasonCamp.nightEye(generator, island, level, random);
++                  views.add(
++                     new NaturalClientQa.Shot(
++                        id + "-noite",
++                        nightEye != null ? nightEye : new Vec3((double)(x + 18), (double)(top + 17), (double)(z + 16)),
++                        focus != null ? focus : new Vec3((double)x + 0.5, (double)top, (double)z + 0.5),
++                        false
++                     )
++                  );
++               } else if(lighthouse) {
+                   views.add(new NaturalClientQa.Shot(id+"-noite",
+                           new Vec3(x+25,94,z+45),new Vec3(x-2.5,96,z+2.5),false));
+                } else if (source.chart().definition(island).regionalKingdom()) {

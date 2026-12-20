@@ -65,3 +65,16 @@ O modelo revisado mede 75 × 32 × 78 e tem 20.341 células. O verificador repro
 As oito capturas da integração `e2e5adf` mostram a máscara acesa e os bastidores legíveis. Na vista do mar, a encosta arborizada ainda encobre a fachada e parte da esfera. A busca agora amostra mais trechos laterais e compara visadas no eixo e pelos dois lados da fachada, próximas à altura do embarque. A pontuação penaliza a extensão de encosta seca, a cobertura prevista na linha de visão e a água sem continuidade verificável na sondagem. A frente pode ser vista do melhor ponto em água correspondente à implantação. O critério só muda a escolha do local. A mata e a geometria da pista permanecem.
 
 Em QA, comparar a chegada ao nível do mar e a relação entre margem, árvores, fachada e esfera. A altura usada para estimar copa é uma aproximação. A seleção não comprova, por si só, que a fachada ficará visível entre as árvores geradas.
+
+
+## Complemento visual · x0_7xp0f · 20/12
+
+A pista e os bastidores foram preservados. A boca ao fundo ganhou uma máscara em relevo mais larga, olhos iluminados e moldura mais alta. A grade baixa contorna a pista com aberturas nos eixos das passagens. Correntes laterais, lanternas no arco e remates iluminados nos estandartes reforçam a leitura da esfera. Usar junto da busca de encaixe costeiro `32a1372`, ainda sem captura. O modelo tem 20.808 células e a conferência estática manteve os sete pontos e os 121 passos. Conferir o espaço entre os portões da grade, a leitura da face ao fundo e o enquadramento ao nível do mar.
+
+## FLASH-2012-05 · descobertas e proteção da arena
+
+O salvo 9xh3du20 preservou a chegada pela fachada. A nova reserva da arena protege os blocos construídos e o interior entre piso e lona efetivamente colocados. Áreas abertas ao redor e a vegetação nas encostas ficam disponíveis. Sem mexer na pista, na máscara, no apoio ou na escolha da vista marítima.
+
+Quatro peças do MVS instalado, examinadas nos dois ângulos do catálogo local. Bilheteria vermelha (7 × 9 × 7), figura mascarada (4 × 14 × 5), lampião cenográfico (10 × 6 × 13) e cogumelo de feira (4 × 10 × 5). São quatro silhuetas e papéis distintos. O modelo grande da biblioteca do autor continua descartado por repetir Circo. Sorteio por seed em clareiras de encosta entre 88 e 190 blocos da arena, com até um bloco de desnível sob cada peça. As quatro peças passam pela implantação antes da vegetação e recebem proteção dos blocos e da passagem sob cobertura.
+
+Importação privada verificou as quatro fontes. O modelo existente reproduziu 20.808 blocos e 121 passos ordenados no grafo. compileJava processResources e git diff --check passaram. Em QA, conferir posição única, apoio e acessos das quatro peças, troncos e folhas dentro da arena e leitura da fachada nas vistas de chegada e à noite.

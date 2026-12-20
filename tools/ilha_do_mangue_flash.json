@@ -1,0 +1,32 @@
+[
+  {
+    "name": "pesca",
+    "jar": "dungeons-and-taverns-v4.4.4.jar",
+    "path": "data/minecraft/structure/village_swamp/swamp_village_fisher.nbt",
+    "sha256": "628fba98130c2c1c8cd097c9d86075d3be4e2439f13f24024a29c77767d07f5d"
+  },
+  {
+    "name": "mapas",
+    "jar": "dungeons-and-taverns-v4.4.4.jar",
+    "path": "data/minecraft/structure/village_swamp/swamp_village_cartography.nbt",
+    "sha256": "007109fb2dd7f4c87ceb50af12b8cecfa11373b206de2bab4adb2764762710bc"
+  },
+  {
+    "name": "ervas",
+    "jar": "dungeons-and-taverns-v4.4.4.jar",
+    "path": "data/minecraft/structure/village_swamp/swamp_village_cauldron.nbt",
+    "sha256": "21f71208016a1274416d07366cf9bf5a51e6aef6cffa54fa45b1b4de5cbab15c"
+  },
+  {
+    "name": "defumador",
+    "jar": "dungeons-and-taverns-v4.4.4.jar",
+    "path": "data/minecraft/structure/village_swamp/swamp_village_smoker.nbt",
+    "sha256": "fd5244e8071c9ebae0268c6a022cba74679d03c30c57d505d252a59a42054426"
+  },
+  {
+    "name": "refugio",
+    "jar": "dungeons-and-taverns-v4.4.4.jar",
+    "path": "data/minecraft/structure/village_swamp/swamp_village_house4.nbt",
+    "sha256": "b3d71d2677d2199e50e3fb0a2f5e8a263a7888f709612b750af342b83b7a53e1"
+  }
+]

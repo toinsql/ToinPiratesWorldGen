@@ -1,0 +1,42 @@
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpClearings.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpClearings.java
+@@ -17,7 +17,8 @@
+         return district.id().equals("ilha_do_cassino") && model.equals("bard")
+                 || district.id().equals("ilha_pirata") && (model.equals("tent") || model.equals("fishing"))
+                 || district.id().equals("ilha_real_dominada") && (model.equals("rt_shepherd_1") || model.equals("archery"))
+-                || SmpShipyardSite.beforeVegetation(district,model);
++                || SmpShipyardSite.beforeVegetation(district,model)
++                || SmpWoodlandCamp.beforeVegetation(district,model);
+     }
+     private final ConcurrentHashMap<NaturalIslands.Island,List<Site>> sites=new ConcurrentHashMap<>();
+ 
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpOutpostGuard.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpOutpostGuard.java
+@@ -48,6 +48,7 @@
+         return kind==SmpPorts.kind("ilha_do_cassino") && name.equals("bard")
+                 || kind==SmpPorts.kind("ilha_pirata") && (name.equals("tent") || name.equals("fishing"))
+                 || kind==SmpPorts.kind("ilha_real_dominada") && (name.equals("rt_shepherd_1") || name.equals("archery"))
+-                || SmpShipyardSite.appliesGuard(kind,name);
++                || SmpShipyardSite.appliesGuard(kind,name)
++                || SmpWoodlandCamp.appliesGuard(kind,name);
+     }
+ }
+--- a/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalChunkGenerator.java
++++ b/src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalChunkGenerator.java
+@@ -226,13 +226,14 @@
+             if(source.chart().atlas.version()==2 && district!=null && district.uniqueClearings()
+                     && (district.id().equals("ilha_do_cassino") || district.id().equals("ilha_pirata")
+                             || district.id().equals("ilha_real_dominada")
+-                            || district.id().equals(SmpShipyardSite.ID))) {
++                            || district.id().equals(SmpShipyardSite.ID)
++                            || district.id().equals(SmpWoodlandCamp.ID))) {
+                 var sites=clearings.plan(this,island,region,random);
+                 for(var site:sites) {
+                     if(!site.chunk().equals(cp) || !SmpClearings.beforeVegetation(district,site.model()))continue;
+                     java.util.function.Consumer<SmpRoutes.Site> connector=district.id().equals("ilha_real_dominada")
+                             ? model->realDominadaLanding.connect(this,island,district,region,random,chunk,model,sites)
+-                            : null;
++                            : district.id().equals(SmpWoodlandCamp.ID) ? model->SmpWoodlandCamp.onPlacement(chunk,model) : null;
+                     if(!SmpSalmoura.placeClearing(chunk,island,site,connector))
+                         com.mojang.logging.LogUtils.getLogger().error("SMP rejected clearing {} {}",district.id(),site);
+                 }

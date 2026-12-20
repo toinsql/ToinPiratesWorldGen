@@ -531,6 +531,8 @@ def prepare():
     inventory = json.loads((ROOT / "docs/smp/references/mod-research/inventory.json").read_text("utf8"))
     models = nb.File()
     models.update(field_pieces())
+    from ilha02_flash_assets import models as flash02_models
+    models.update(flash02_models(ROOT))
     models.update(rural_models())
     from ilha_do_japao import models as japanese_village
     models.update(japanese_village())

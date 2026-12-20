@@ -74,8 +74,10 @@ final class SmpMarshFishing {
         var model=lot.model();
         var cells=java.util.Arrays.stream(model.cells())
                 .filter(cell->!cell.state().is(blocks)).toArray(SmpModels.Cell[]::new);
-        new SmpRoutes.Site(lot.name(),lot.x(),lot.y(),lot.z(),lot.turn(),
-                new SmpModels.Model(model.width(),model.length(),cells)).draw(chunk);
+        var dryModel = new SmpModels.Model(model.width(),model.length(),cells);
+        new SmpRoutes.Site(lot.name(),lot.x(),lot.y(),lot.z(),lot.turn(),dryModel).draw(chunk);
+        var placement = new SmpModels.Placement(dryModel,lot.x(),lot.y(),lot.z());
+        SmpOutpostGuard.reserve(chunk,SmpPorts.kind(SmpRepeatBiomes.MARSH),lot.name(),placement,lot.turn());
         for(var cell:cells) {
             if(cell.y()!=0 || cell.state().isAir()
                     || pier && !cell.state().is(net.minecraft.tags.BlockTags.LOGS))continue;

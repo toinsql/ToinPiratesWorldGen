@@ -1,12 +1,5 @@
 # Ilha Pirata
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Porto clandestino (vila ou destino com atividade central).
-- **Peças** — navio, cais, mercado, oficinas, moradias e carga.
-- **Vistas** — bandeiras do mar, convés, cais e mercado.
-- **Prova de conclusão** — desembarcar e localizar o baú junto ao púlpito.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_pirata` · [L673](../../MASTER_PLAN.md#L673) · [Índice das referências](../REFERENCIAS.md) · Anotação 33
@@ -42,19 +35,35 @@ O navio passa de Z65 a Z62 local, com amarração lateral 0 ou 1 por seed. O des
 
 Aplicar tools/ilha_pirata.patch. compileJava e compilação conjunta passaram. Validar pela água, passarela, presença hostil, cômodos e trocas. A costa ainda usa a geometria antiga do porto e requer avaliação contra o conceito. Sem aprovação.
 
-
-### Histórico da entrega até 3ed0493 · preservar o escopo vigente
-
 ## 19/12 · S11-1912-05C · Encaixe da casa de pesca
 
 ik5b46rx salvou tenda e serraria e rejeitou a casa de pesca em [2208,235]. Mantida a peça CTOV `beach/jobsite/fishing_hut`, 9 × 9 × 9, com 158 blocos. O patch mede as colunas ocupadas durante a busca, aceita areia natural sob a casa de pesca e permite copa alta somente fora do volume de blocos efetivos. A casa continua sujeita a checagem no terreno real. O navio 21 × 22 × 13 e a passarela que aproximou casco e cais permanecem como na base integrada. O baú junto ao púlpito é a carga a localizar no convés.
 
 Aplicar `tools/ilha_do_cassino.patch` antes de `tools/ilha_pirata.patch`, pois ambos tocam a mesma seleção de clareiras. A compilação conjunta e `git diff --check` passaram. Em QA, conferir o modelo salvando inteiros os três postos, aproximar pela água, cruzar a passarela e abrir o baú junto ao púlpito. O posicionamento em jogo e a travessia permanecem pendentes.
 
-- 19/12 · f8g6gtfz · seed 2235 · ilha_pirata · [9 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_pirata.jpg) · Pesca e serraria visíveis. Tenda recusada [2234,242], porto retangular aberto e casas esparsas. Procurar apoio da tenda e preservar costa natural. Conferir do convés até os serviços.
 
 ## Revisão de f8g6gtfz · seed 2235
 
 A casa de pesca e a serraria foram registradas como implantadas. O modelo `tent` de 9 × 5 × 9 e 139 blocos foi rejeitado em [2234,242]. A tenda passa a validar as colunas efetivas e pode se apoiar em areia natural. A colocação passa para depois dos carvers e antes da decoração vegetal na carta 2. Os demais postos permanecem na fase anterior da 05C.
 
 Este patch assume a integração da 05C, de Palhaços e do complemento do Cassino. A compilação conjunta e a verificação das três peças da biblioteca passaram. Conferir tenda completa, os outros dois postos, a travessia do cais e a carga junto ao púlpito.
+
+
+## Complemento visual de f8g6gtfz · seed 2235
+
+A comparação mostra a enseada como um retângulo de margens retas e pouca vegetação entre os serviços. Na carta 2, o gerador deixa de escavar e preencher a bacia decorativa inteira. A densidade do terreno limita a calha de navegação sob o navio. As margens e o fundo fora da calha voltam ao relevo do bioma. A passarela central mantém a ligação com o casco. A travessa e dois píeres curtos em posições diferentes alcançam a praia e o mercado, com apoios somente sob os pontos construídos. A decoração vegetal volta aos vãos depois da implantação das peças.
+
+O patch desta revisão é incremental sobre 1ace5f4 e o complemento visual do Cassino. Compilação e aplicação da pilha verificadas. Conferir margem e fundo ao redor do cais, tenda, acesso do convés à passarela e aos serviços e abertura da carga.
+
+
+## Revisão de ofn5fnog · seed 2235
+
+A tenda e a serraria foram registradas no mundo. A casa de pesca foi rejeitada em [2208,235], e as folhas da palmeira invadiram a tenda. A casa de pesca entra antes da decoração vegetal e a proteção pontual do patch do Cassino abrange a tenda e a casa de pesca. Preservada a revisão de enseada `10a816c`, que ainda não estava no cliente desta rodada. A densidade visual do casario precisa ser reavaliada junto à enseada integrada antes de deslocar casas que já geraram.
+
+## FLASH-2012-05 · porto de madeira nas encostas
+
+A comparação de x0_7xp0f confirmou os três postos e o navio, com casario de barro genérico e a tenda escondida pela folhagem. Nas cartas v2, o povoado da costa usa sete modelos diferentes em lotes sorteados no relevo atrás do cais. A taverna, a casa comprida, a moradia e a oficina vieram dos módulos de pântano do Dungeons and Taverns. A armaria, a casa de cartas e o alojamento são de Towns and Towers. Cada casario abre em um piso real, tem portas ou entradas próprias e usa os móveis e as bancadas do modelo. Os encaixes projetam os ramais caminháveis sobre o terreno existente. Toldos vermelhos pontuam as entradas que têm espaço. O depósito, o facho, a torre de vigia, a fogueira e o bote de salvamento formam cinco descobertas separadas. O conjunto de barro anterior e os módulos de selva com telhado verde ficaram fora por repetir o problema confirmado em QA.
+
+Modelos revistos nos dois ângulos do catálogo, dimensões e hashes presos no importador privado. O facho do Fisherman's Haven mantém a geometria com corrente vanilla adequada. A tenda procura um trecho aberto junto à encosta e ganha reserva de ar na entrada em direção oeste rotacionada. A madeira, o piso e o acesso de cada novo lote entram na geração anterior à vegetação. O navio, a passarela, a carga e o mercado clandestino do cais preservam a montagem aprovada.
+
+compileJava processResources, JSON, importação e git diff --check passaram. No salvo, conferir as sete construções, o caminho desde o cais e as cinco descobertas únicas. Checar acessos, diferentes alturas, casario de madeira, tenda livre no interior e na entrada e visada à noite. Reaproveitar as provas do navio e da carga em x0_7xp0f até haver mudança efetiva.

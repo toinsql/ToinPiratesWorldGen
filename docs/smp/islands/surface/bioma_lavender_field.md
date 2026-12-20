@@ -55,3 +55,15 @@ GPT Image. Orienta as vistas da ficha e mantém a ordem das fontes por peça.
 - 19/12 · f8g6gtfz · seed 2235 · bioma_lavender_field · [4 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/bioma_lavender_field.jpg) · Lavanda visível. O log registra apiários, mas nenhuma vista comprova a saída da colmeia. Preservar enquanto a principal confere blocos. Só corrigir se houver conflito comprovado.
 
 - Principal · 19/12 · f8g6gtfz · seed 2235 · bioma_lavender_field · Saídas livres nos quatro apiários em chunks completos. Duas posições fora da cobertura. [Blocos salvos](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/saidas-lavanda.json). Preservar, sem reteste ou correção por falta de foto. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log).
+
+
+## FLASH-2012-06 · Encaixe de estruturas e segredos · 20/12
+
+- **Ilha**. Campo de lavanda com ocupação pontual. A lavanda, as abelhas e as formas das encostas continuam sendo o primeiro plano.
+- **Peças**. apiary e picnic, mais 3 encaixes dentre o posto do apicultor (Dungeons and Taverns), o moinho pequeno, o jardim de leitura e o banco (Moog’s Voyager Structures).
+- **Vistas**. Do mar, conferir a continuidade das manchas roxas e uma silhueta baixa. A pé, procurar a área de leitura e o acesso ao apicultor entre os grupos de lavanda. [Conceito da ilha](../../references/conceitos/bioma_lavender_field.png). [Galeria de Biomes O’ Plenty, vista Lavender Field and Dune Beach](https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty/gallery).
+- **Prova de conclusão**. Ver a entrada do apiário e a proximidade das flores. Em duas ocorrências, confirmar o acesso aos três novos encaixes, coexistência com a lavanda e rotação do conjunto de peças. Implantação e aprovação visual pendentes no jogo.
+
+A ordem e as posições dos candidatos derivam da ocorrência e da seed, com procura de solo estável e sem nivelamento. O posicionamento acontece antes da vegetação; a proteção atua sobre os blocos da construção e os vãos cobertos de passagem identificados pelo módulo. Permanecem os perfis de minério, superfície e caverna de Salmoura.
+
+Os dois ângulos do catálogo dos mods instalados foram comparados com o conceito local. As origens exatas e os identificadores dos modelos estão em [bioma_salmoura_flash.py](../../../../tools/bioma_salmoura_flash.py). A importação usa os JARs locais conferidos contra o inventário, sem copiar entidades, inventário de origem ou regras de geração. Os modelos resultantes ficam numa biblioteca privada e sem licença de redistribuição presumida. Os oito acervos e a biblioteca do autor não forneceram as peças desta rodada porque a seleção foi atendida no modpack. O posto de tecido azul ficou de fora para conservar a abertura do campo e diferenciar esta ilha da tenda de savana.

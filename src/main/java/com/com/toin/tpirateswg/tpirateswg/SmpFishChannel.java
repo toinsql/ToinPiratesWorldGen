@@ -200,7 +200,7 @@ final class SmpFishChannel {
         }
     }
 
-    private static BlockPos boarding(SmpRoutes.Site site) {
+    static BlockPos boarding(SmpRoutes.Site site) {
         if(!site.name().startsWith("ilha_dos_peixes_cabana_"))return rung(site);
         return java.util.Arrays.stream(site.model().cells())
                 .filter(c->c.y()==0 && c.state().is(Blocks.SPRUCE_STAIRS))
@@ -216,7 +216,7 @@ final class SmpFishChannel {
 
     // The lamps mark the inland edge of the boat lane on the open-water side.
     static void mark(List<SmpRoutes.Site> sites,ChunkAccess chunk) {
-        if(sites.size()<2)return;
+        if(sites.size()<2 || SmpFishWalkways.draw(sites,chunk))return;
         if(sites.stream().allMatch(s->Math.abs(s.x()-chunk.getPos().getMiddleBlockX())>96
                 || Math.abs(s.z()-chunk.getPos().getMiddleBlockZ())>96))return;
         var a=rung(sites.getFirst());

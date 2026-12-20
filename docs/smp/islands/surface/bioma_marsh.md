@@ -57,3 +57,15 @@ O salvo ofn5fnog seed 2235 contém 911 chunks completos da ilha na amostra. Nele
 ### 20/12 · Apoiar a pescaria na margem com pés de madeira no remanso
 
 x0_7xp0f continuou sem registrar os dois postos. Depois da busca original, o planejador tenta encaixes costeiros no chunk ativo. A pescaria exige chão seco junto a água e estende apenas as colunas de madeira da peça onde há fundo firme. A cartografia exige chão seco e um ponto de arremesso acessível. A procura respeita copa e troncos. Bosques baixos de carvalho de pântano vêm da feature vanilla e crescem só junto a água verdadeira, nos blocos de solo já existentes. compileJava passou em e2e5adf. Conferir geração, pés, passagem entre os postos e remanso de sapos em jogo.
+
+
+## FLASH-2012-06 · Encaixe de estruturas e segredos · 20/12
+
+- **Ilha**. Brejo selvagem com pesca e cartografia de margem. Manter corredores de água, juncos e copas baixas.
+- **Peças**. fishing e marsh_chart, mais 3 encaixes dentre a torre de brejo (Dungeons and Taverns), a cabana de pântano, a ruína de estátua e o poço de cobre (Moog’s Voyager Structures).
+- **Vistas**. Do barco, comparar a torre entre copas, palafitas e as faixas de água com o conceito. A pé, comparar a margem pescável e a chegada à cartografia. [Conceito da ilha](../../references/conceitos/bioma_marsh.png). [Galeria de Regions Unexplored](https://modrinth.com/datapack/regions-unexplored/gallery).
+- **Prova de conclusão**. Ver o local de pesca, a passagem pela margem e os três adicionais intactos em duas ocorrências. Conferir o acesso à água e se as árvores nativas ladeiam a construção sem invadir o interior. A distribuição antiga das duas peças costeiras usa as candidaturas por trecho e foi movida para antes da vegetação. Implantação e aprovação visual pendentes no jogo.
+
+A ordem e as posições dos candidatos derivam da ocorrência e da seed, com procura de solo estável e sem nivelamento. O posicionamento acontece antes da vegetação; a proteção atua sobre os blocos da construção e os vãos cobertos de passagem identificados pelo módulo. Permanecem os perfis de minério, superfície e caverna de Salmoura.
+
+Os dois ângulos do catálogo dos mods instalados foram comparados com o conceito local. As origens exatas e os identificadores dos modelos estão em [bioma_salmoura_flash.py](../../../../tools/bioma_salmoura_flash.py). A importação usa os JARs locais conferidos contra o inventário, sem copiar entidades, inventário de origem ou regras de geração. Os modelos resultantes ficam numa biblioteca privada e sem licença de redistribuição presumida. Os oito acervos e a biblioteca do autor não forneceram as peças desta rodada porque a seleção foi atendida no modpack. A torre de savana e a de floresta da mesma família ficaram fora deste lote. Os modelos além da margem entram apenas em solo seco e baixo. O vão do canal fica reservado à pesca original.

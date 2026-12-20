@@ -82,13 +82,14 @@ final class SmpRealDominadaLanding {
                 var path=SmpPathfinder.link(start,goals,land,6500);
                 if(path.isEmpty())continue;
                 var pier=new SmpRoutes.Site("ilha_real_dominada_cais",x,PIER_Y,z,0,Assets.PIER);
-                Set<Point> network=new HashSet<>(path);
+                Set<Point> network=new HashSet<>(bend(path,land,island.salt()));
                 for(var shoulder:shoulders) {
                     var aroundCourt=SmpPathfinder.link(shoulder,nearest(shoulder,network,6),land,8500);
-                    network.addAll(aroundCourt);
+                    network.addAll(bend(aroundCourt,land,island.salt()));
                 }
                 Map<Long,BlockPos> entrances=new HashMap<>();
                 for(var outpost:outposts) {
+                    if(forestOutpost(outpost.model()))continue;
                     var branch=outpostRoute(outpost,network,land);
                     if(branch.isEmpty()) {
                         LogUtils.getLogger().warn("No Real Dominada path to {} {}",outpost.model(),island.salt());
@@ -96,7 +97,8 @@ final class SmpRealDominadaLanding {
                     }
                     var entry=branch.getFirst();
                     entrances.put(outpost.chunk().toLong(),new BlockPos(entry.x(),land.applyAsInt(entry),entry.z()));
-                    network.addAll(branch);
+                    var lotChunk=outpost.chunk().toLong();
+                    network.addAll(bend(branch,p->p.chunk()==lotChunk?SmpPathfinder.BLOCKED:land.applyAsInt(p),island.salt()));
                 }
                 var byChunk=new HashMap<Long,List<BlockPos>>();
                 for(var point:network) {
@@ -117,6 +119,30 @@ final class SmpRealDominadaLanding {
         }
         LogUtils.getLogger().warn("No supported Real Dominada landing for {}",island.salt());
         return new Plan(null,Map.of(),Map.of());
+    }
+
+    private static List<Point> bend(List<Point> route,ToIntFunction<Point> ground,long salt) {
+        if(route.size()<24)return route;
+        var start=route.getFirst();
+        var end=route.getLast();
+        var midpoint=route.get(route.size()/2);
+        int dx=end.x()-start.x(),dz=end.z()-start.z();
+        double normal=Math.max(1,Math.hypot(dx,dz));
+        int side=((salt^midpoint.chunk())&1L)==0?1:-1;
+        for(int offset:new int[]{8,-8,5,-5}) {
+            var waypoint=midpoint.move((int)Math.round(-dz*offset*side/normal),
+                    (int)Math.round(dx*offset*side/normal));
+            int elevation=ground.applyAsInt(waypoint);
+            if(elevation==SmpPathfinder.BLOCKED || Math.abs(elevation-ground.applyAsInt(midpoint))>3)continue;
+            var first=SmpPathfinder.link(start,Set.of(waypoint),ground,3400);
+            if(first.isEmpty())continue;
+            var last=SmpPathfinder.link(waypoint,Set.of(end),ground,3400);
+            if(last.isEmpty() || first.size()+last.size()>route.size()+18)continue;
+            var joined=new ArrayList<>(first);
+            joined.addAll(last.subList(1,last.size()));
+            return joined;
+        }
+        return route;
     }
 
     static boolean courtReachable(NaturalIslands.Island island,SmpPorts district,SmpRouteHeights heights,ChunkPos chunk) {
@@ -214,6 +240,10 @@ final class SmpRealDominadaLanding {
         if(spur.isEmpty())LogUtils.getLogger().warn("No clear Real Dominada doorstep for {}",lot.name());
     }
 
+    static boolean forestOutpost(String model) {
+        return model.startsWith("dominada_");
+    }
+
     static boolean forestSoil(net.minecraft.world.level.block.state.BlockState state) {
         var key=BuiltInRegistries.BLOCK.getKey(state.getBlock());
         return key.getNamespace().equals("biomeswevegone")
@@ -249,8 +279,18 @@ final class SmpRealDominadaLanding {
         for(int side:new int[]{-2,2}) {
             var foot=new BlockPos(pier.x()+side,PIER_Y,pier.z()-2);
             if(chunk.getBlockState(foot.above()).isAir() && chunk.getBlockState(foot.above(2)).isAir()) {
-                chunk.setBlockState(foot.above(),Blocks.SPRUCE_FENCE.defaultBlockState(),false);
+                chunk.setBlockState(foot.above(),Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState(),false);
                 chunk.setBlockState(foot.above(2),Blocks.LANTERN.defaultBlockState(),false);
+            }
+            var mast=new BlockPos(pier.x()+side,PIER_Y,pier.z()+2);
+            if(!chunk.getBlockState(mast.above()).isAir() || !chunk.getBlockState(mast.above(2)).isAir()
+                    || !chunk.getBlockState(mast.above(3)).isAir())continue;
+            for(int height=1;height<=3;height++)
+                chunk.setBlockState(mast.above(height),Blocks.SPRUCE_FENCE.defaultBlockState(),false);
+            for(int drop=2;drop<=3;drop++) {
+                var cloth=mast.offset(-side,drop,0);
+                if(chunk.getBlockState(cloth).isAir())
+                    chunk.setBlockState(cloth,(drop==2?Blocks.RED_WOOL:Blocks.BLACK_WOOL).defaultBlockState(),false);
             }
         }
         for(var cell:pier.model().cells()) {

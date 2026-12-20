@@ -14,6 +14,8 @@ import static net.minecraft.world.level.block.Blocks.*;
 
 /** Author drawings autor-1912. The lower car, cache and finish clue share one axis. */
 final class SmpParkRides {
+    static final int TRACK_X=7,TRACK_Z=-7;
+
     private final ChunkAccess chunk;
     private final int ox,oy,oz;
     private final BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
@@ -31,15 +33,28 @@ final class SmpParkRides {
 
     private void put(int x,int h,int z,BlockState state) {
         if(((ox+x)>>4)!=chunk.getPos().x || ((oz+z)>>4)!=chunk.getPos().z)return;
-        chunk.setBlockState(pos.set(ox+x,oy+h,oz+z),state,false);
+        int wx=ox+x,wz=oz+z;
+        if(h==0 && state.isSolid()) {
+            // Support actual platforms and frame members from the existing slope.
+            for(int y=oy-1;y>=Math.max(63,oy-18);y--) {
+                pos.set(wx,y,wz);
+                if(!chunk.getBlockState(pos).isAir())break;
+                chunk.setBlockState(pos,STRIPPED_SPRUCE_LOG.defaultBlockState(),false);
+            }
+        }
+        chunk.setBlockState(pos.set(wx,oy+h,wz),state,false);
     }
 
     void build() {
         wheel();
-        coaster();
+        new SmpParkRides(chunk,ox+TRACK_X,oy,oz+TRACK_Z).stationAndTrack();
         // Follow the brass studs from the accessible car to the station's open side.
-        for(int x=1;x<=14;x++)set(x,0,1,x%4==2?CUT_COPPER:STONE_BRICKS);
-        for(int z=0;z>=-6;z--)set(14,0,z,z%4==0?CUT_COPPER:STONE_BRICKS);
+        for(int x=1;x<=14+TRACK_X;x++)set(x,0,1,x%4==2?CUT_COPPER:STONE_BRICKS);
+        for(int z=0;z>=-6+TRACK_Z;z--)set(14+TRACK_X,0,z,z%4==0?CUT_COPPER:STONE_BRICKS);
+    }
+
+    private void stationAndTrack() {
+        coaster();
         // Keep the platform beside the starting rail, at the same level as its support.
         for(int x=11;x<=15;x++)for(int z=-6;z<=-5;z++)set(x,0,z,SPRUCE_PLANKS);
         for(int x:new int[]{11,15}) {
@@ -142,7 +157,8 @@ final class SmpParkRides {
             int column=end?z+15:x+16;
             for(int v=0;v<h;v++) {
                 int u=column%4;
-                if(u==0 || v%6==0 || u==v%6 || 4-u==v%6 || v==h-1)
+                if(u==0 || v%6==0 || u==v%6 && column%8<4
+                        || 4-u==v%6 && column%8>=4 || v==h-1)
                     set(x,v,z,v==0?STONE_BRICKS:u==0?STRIPPED_SPRUCE_LOG:
                             v%6==0 || v==h-1?SPRUCE_PLANKS:OAK_LOG);
             }

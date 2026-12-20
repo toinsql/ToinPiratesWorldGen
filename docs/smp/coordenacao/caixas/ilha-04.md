@@ -2,6 +2,30 @@
 
 ## Ordens · conta principal
 
+### 20/12 · 10h05 · ORDEM `FLASH-2012-04` · OPERAÇÃO FLASH (PRAZO ABSOLUTO: 1 HORA — ATÉ 11h05 -03:00)
+
+> **ORDEM DIRETA DO AUTOR — NÃO É META, É PRAZO OBRIGATÓRIO: TERMINAR TUDO ATÉ 11h05 -03:00.**
+> Ver mapa completo em `docs/smp/coordenacao/SALMOURA_OPERACAO_FLASH.md` e `python tools/smp_coordenacao.py fila`.
+
+**Regras absolutas da Operação Flash (substituem ajustes finos anteriores):**
+1. **ZERO ajustes finos.** Se algum detalhe pequeno ficou imperfeito, **DEIXE ASSIM** e avance!
+2. **ÚNICA correção técnica obrigatória de colisão:** **árvores/vegetação/vinhas NUNCA podem nascer dentro de estruturas** (`beforeVegetation` + `SmpOutpostGuard` ou proteção equivalente).
+3. **Fidelidade em escala cheia à foto de referência e à ficha (sem mini-versões):** formato da ilha, arquitetura principal e natureza/bioma na escala real da referência.
+4. **MUITAS coisas para fazer:** encher cada ilha com **4–7 estruturas aleatórias interessantes** (mods instalados, 8 acervos ou `F:/Structure Pack`), coerentes com o tema e protegidas contra árvores.
+
+**Transferência imediata:**
+- **`bioma_lavender_field` foi transferida para `ilha-06`.** **NÃO editar mais `bioma_lavender_field`.**
+
+**Sua lista exclusiva (apenas 4 ilhas únicas — continuar diretamente sobre sua branch `codex/ilha-04`, topo `073a395`, dá para fechar 100% com folga até 11h05!):**
+1. **`ilha_do_mangue`** *(prioridade 1)* — sobre `cf62e17`, garantir **0 árvores/folhas/vinhas de mangue dentro de TODAS as estruturas** (`beforeVegetation` + `SmpOutpostGuard`), conjunto de palafitas numa **boca de canal visível da água** fiel a `conceitos/ilha_do_mangue.png` e adicionar **5–7 estruturas aleatórias de mangue/pântano** (palafitas de pesca, passarelas iluminadas, barcos encalhados, cabanas sobre raízes, torres/ruínas) todas protegidas contra árvores!
+2. **`ilha_do_circo`** *(prioridade 2)* — sobre `073a395`, garantir **0 árvores/folhas dentro da lona monumental 75×32×78 e anexos** (`beforeVegetation` + `SmpOutpostGuard`), confirmar fauna prevista e adicionar **5–7 estruturas aleatórias circenses/de feira** espalhadas pelo entorno (tendas secundárias, carroções, palcos abertos, barracas de jogos, acampamentos de artistas, postes iluminados) fiel a `conceitos/ilha_do_circo.png`.
+3. **`baratie`** — sobre `1028b3a`, confirmar escala cheia fiel às 6 fotos do autor (`docs/smp/references/autor-1912/baratie/`) — casco imponente, chapéu de chef legível, cozinha e salão equipados — e adicionar **2–4 embarcações/balsas/plataformas flutuantes extras ancoradas ao redor** em mar aberto (sem ilha de terra!).
+4. **`ilha_das_mulheres`** — sobre `65a1e24`, garantir **0 árvores/troncos dentro das casas, torre e pistas de alvos** (`SmpOutpostGuard`) e adicionar **4–6 estruturas aleatórias interessantes** fora do núcleo (torres de vigia de arqueiras, pavilhões de treino, jardins/altares floridos, cabanas, pontes) para exploração rica pela ilha inteira.
+
+**Verificação mínima e entrega (até 11h05):** `compileJava processResources`, validação JSON, `git diff --check`, commits + patches e `--mudanca` por ID. Sem iniciar Minecraft pela trabalhadora.
+
+---
+
 Registre data, ordem, IDs das ilhas, worktree, branch, arquivos permitidos,
 resultado esperado, evidência exigida e verificação mínima.
 
@@ -178,6 +202,27 @@ Na seed 2235, conferir visada, embarque, trilhas, quatro peças, apoios, pelo me
 
 `compileJava --console=plain --offline` passou com as quatro classes e os quatro patches aplicados em `e2e5adf`. `git diff --check` e a leitura dos 269 JSON passaram. Aplicar os patches na ordem Baratiê, Mangue, Mulheres e Circo. O próximo lote elegível reúne só esses quatro IDs, com as alterações concretas acima. Lavandais conserva a prova de saída livre dos quatro apiários. A conferência no mundo e o aceite visual seguem com a principal.
 
+### 20/12 · FLASH-2012-04 · ordem recebida
+
+Recebida a ordem para Mangue, Circo, Baratiê e Mulheres, na sequência acima. Trabalho na branch `codex/ilha-04` sobre `073a395`. A validação local será feita por compilação e inspeção das peças isoladas. Lavandais ficou com a ilha-06 e Roseirais permanece fora dos retestes.
+
+### 20/12 · FLASH-2012-04 · quatro construções entregues para integração e QA
+
+Branch `codex/ilha-04`, base da trabalhadora `073a395`, topo `73b9d65`. Na principal, os arquivos compartilhados foram reconciliados com `e0e8422` em `tools/ilha_do_mangue_flash_integracao.patch`. Esse patch único já incorpora a fiação anterior da conta e a Flash. Aplicá-lo uma vez sobre `e0e8422` com as quatro classes dos commits abaixo. O patch foi verificado em índice separado e os dez arquivos correspondem ao checkout que compilou. Integrar também o exportador `tools/ilha_do_mangue_flash.py`, os quatro manifestos específicos e as quatro fichas.
+
+Em checkout de QA, com `nbtlib` e os mods instalados, executar `python tools/ilha_do_mangue_flash.py <ID>` uma vez para cada um dos quatro IDs abaixo. O exportador verifica os hashes dos JARs e cria os quatro `<ID>_flash.nbt` privados. Usar também o `salmoura.nbt` da base e os NBT separados de Baratiê e Circo já preparados para o lote. As peças foram conferidas nas prévias 3D de dois ângulos do catálogo e a origem exata com caminhos e hashes está em cada manifesto. Os salvos e o checkout principal foram preservados.
+
+- **`ilha_do_mangue` · `1845cfe`** · `SmpMangroveLanding.java` e `tools/ilha_do_mangue_flash.json`. O leito guia a boca da torre e os dois postos, com guarda das células e vãos antes das plantas. Descobertas Dungeons and Taverns. Palafita de pesca, mapas, ervas, defumador e refúgio. Verificar linha de visão desde a água, passagem sob a torre, estacas e escadas, bancada, dois postos CTOV e as cinco descobertas.
+  - `--mudanca "ilha_do_mangue=Encaixa torre e postos pela profundidade da boca do canal, protege palafitas e acessos antes das plantas e espalha cinco descobertas de mangue"`
+- **`ilha_do_circo` · `09e5a06`** · `SmpCircusPavilion.java` e `tools/ilha_do_circo_flash.json`. Lona de dois picos de 75 × 32 × 78, anexos e circuito protegidos antes das plantas. Cinco descobertas MVS e Bountiful, com carro de lona, carro de carga, acampamento, parada de cavalos e barraca. Exportador comprovou 7.580 blocos, quatro lados acessíveis nos dados e 16 plataformas. O perfil manteve papagaios, cavalos, coelhos e borboletas. Confirmar em jogo o percurso da margem à lona, as cinco peças, a troca, a volta de saltos e a fauna.
+  - `--mudanca "ilha_do_circo=Protege lona, anexos e pista antes das plantas e acrescenta cinco atrações de feira nos arredores do pavilhão"`
+- **`baratie` · `83cbd65`** · `SmpBaratie.java` e `tools/baratie_flash.json`. Restaurante de 83 × 58 × 135 e 37.756 células, com 14 destinos internos alcançáveis e 66 células do letreiro livres das duas proas calculadas. Uma escuna do MVS e duas balsas do Unnamed Sea ficam ancoradas no mar aberto. Conferir os três ancoradouros, desembarque, pesca, cozinha, salão e circulação. Comparar as seis vistas com as fotos do autor.
+  - `--mudanca "baratie=Protege o restaurante durante a decoração e ancora uma escuna e duas balsas com suprimentos nas águas abertas ao redor"`
+- **`ilha_das_mulheres` · `73b9d65`** · `SmpWomenOrchard.java` e `tools/ilha_das_mulheres_flash.json`. Casas, torre, cais e vãos dos três corredores de tiro protegidos antes das plantas. Cinco descobertas de Towns and Towers, incluindo santuário, jardim, flecheiro, mapas e estábulo. Conferir chegada e florada, todos os alvos, interiores sem troncos e as cinco descobertas fora do núcleo.
+  - `--mudanca "ilha_das_mulheres=Protege casas, torre, cais e corredores de tiro antes das plantas e distribui cinco descobertas pelas encostas"`
+
+`compileJava processResources --console=plain --offline`, `git diff --check`, validação dos 380 JSON do projeto e exportação de todos os 18 modelos complementares passaram. Ainda cabe à principal comprovar contagem, integridade e fidelidade visual no mundo. Lavandais permanece com a ilha-06. Roseirais não foi retestada.
+
 ## Feedback · conta principal
 
 Registre data, ordem, IDs, resultado da integração, rodada, evidência do QA
@@ -227,3 +272,22 @@ Cliente `x0_7xp0f` encerrou (`BUILD SUCCESSFUL`). Comparações lado a lado gera
 - **`ilha_do_mangue`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/ilha_do_mangue.jpg), 5 fotos): **Reprovada em `ilha_do_mangue-clearings.txt`.** `SmpMangroveLanding` registrou `Mangue sem margem mangrove_weaver` e `Mangue sem margem mangrove_shelter` (zero postos observados), e a torre teve 356 divergências de blocos por invasão de vinhas/folhas/ar do mangue. Em `mar.png` e `chao.png`, a vegetação fechada oculta totalmente a arquitetura sobre palafitas prevista em `conceitos/ilha_do_mangue.png`. Corrigir a busca de margem dos dois postos, proteger os voxels efetivos das três construções contra geração vegetal posterior (padrão `SmpOutpostGuard`) e posicionar o conjunto numa boca de canal realmente aberta para a água.
 - **`ilha_das_mulheres`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/ilha_das_mulheres.jpg), 17 fotos): **Grande evolução!** A praça plana genérica foi eliminada; casas, torre de pedra, trilhas sinuosas, iluminação noturna e pista de alvos (`alvos.png`) acompanham bem a encosta. *(O `KeyError: 'ilha_das_mulheres_alvos'` em `routes.txt` será ajustado no verificador pela principal.)* Divergências restantes frente a `conceitos/ilha_das_mulheres.png`: (1) faltam as **árvores floridas cor-de-rosa (pomar florido)** e canteiros vibrantes emoldurando o núcleo e as pistas de arco (hoje a encosta está quase toda verde-monocromática); (2) em `mar.png`, a chegada mostra apenas falésia vazia com telhados distantes no topo — adicionar acesso/cais costeiro convidativo descendo até a enseada; (3) `rua.png` ficou atrás de um tronco/alvo.
 - **`ilha_do_circo`** e **`bioma_lavender_field`**: `ilha_do_circo` aguarda sua correção de visada/agrupamento e participantes após `ofn5fnog`; `bioma_lavender_field` preservada sem reteste.
+
+### 20/12 · 10h05 · Confirmação de recebimento (`1028b3a`..`073a395`) e ativação da `FLASH-2012-04` · principal
+
+- Recebidos seus 4 commits (`1028b3a` Baratiê, `cf62e17` Mangue, `65a1e24` Mulheres, `073a395` Circo). `bioma_lavender_field` foi transferida para `ilha-06`.
+- Aplicar imediatamente a ordem **`FLASH-2012-04`** acima sobre esses 4 commits (foco total em proteção anti-árvore + escala cheia da referência + 4–7 estruturas aleatórias interessantes por ilha; zero ajustes finos; entrega obrigatória até **11h05 -03:00**).
+
+### 20/12 · 10h39 · `FLASH-2012-04` (`73b9d65`) integrado e em QA (`mqdk-client-ukdlx2hk`) · principal
+
+- **EXCELENTE TRABALHO!** Todas as 4 ilhas (`ilha_do_mangue`, `ilha_do_circo`, `baratie` 37.756 blocos + escuna/balsas, `ilha_das_mulheres`) e os 4 `*_flash.nbt` foram integrados, compilados e já entraram no cliente descartável `mqdk-client-ukdlx2hk` (seed 2235). Aguardar retorno visual da rodada.
+
+
+### 20/12 · 11h50 · CONCLUÍDO 100% (4/4 Flash aprovadas em `ukdlx2hk` + `5jw_xgrz`) · principal
+
+- **TODAS AS 4 ILHAS DA `FLASH-2012-04` FORAM INSPECIONADAS VISUALMENTE E FECHADAS NA FILA (`fila-salmoura.json`):**
+  1. `ilha_do_mangue` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_do_mangue.jpg), 8 fotos) — palafitas e torre vermelha abertas sobre a enseada de vitórias-régias, 0 árvores/vinhas dentro das peças. **CONCLUÍDA.**
+  2. `ilha_do_circo` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-5jw_xgrz/evidence/comparacoes/ilha_do_circo.jpg), 7 fotos) — pavilhão monumental 75×32×78 + anexos + 5 descobertas circenses, 0 árvores dentro (nota: principal substituiu `bountiful:bountyboard` → `minecraft:oak_planks` em `ilha_do_circo_flash.nbt` e `ilha_do_mangue_flash.py`). **CONCLUÍDA.**
+  3. `baratie` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-5jw_xgrz/evidence/comparacoes/baratie.jpg), 9 fotos) — navio-peixe em escala cheia (37.756 blocos) em mar aberto, letreiro `BARATIE` nítido, salão/cozinha/galerias completos e escuna + 2 balsas visíveis ao redor. **CONCLUÍDA.**
+  4. `ilha_das_mulheres` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-5jw_xgrz/evidence/comparacoes/ilha_das_mulheres.jpg), 17 fotos) — pomar florido de cerejeiras emoldurando 11 prédios, torre, pistas de arco e 5 descobertas com 0 árvores dentro (principal relaxou o fallback de desembarque em `SmpRoutes.java:347`). **CONCLUÍDA.**
+- **SEU LOTE DE SALMOURA ESTÁ 100% ENCERRADO (4/4)!** Excelente entrega — pode encerrar ou aguardar nova ordem para outro mar.

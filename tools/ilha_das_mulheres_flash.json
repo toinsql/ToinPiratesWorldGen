@@ -1,0 +1,32 @@
+[
+  {
+    "name": "torre_do_santuario",
+    "jar": "t_and_t-fabric-neoforge-1.13.11.jar",
+    "path": "data/kaisyn/structure/village/flower_forest_japanese/houses/flower_forest_temple_1.nbt",
+    "sha256": "dacdb9dc6fc5de06f686ffcc49edb7e28f5982a0c5d4fb0f8eb15e33c0565443"
+  },
+  {
+    "name": "jardim_da_encosta",
+    "jar": "t_and_t-fabric-neoforge-1.13.11.jar",
+    "path": "data/kaisyn/structure/village/flower_forest_japanese/houses/flower_forest_park_1.nbt",
+    "sha256": "c9a73dcd399e7efa598b0dfcff0192dad3d1906b1a03a19544829aaa6b68e7e5"
+  },
+  {
+    "name": "posto_de_flechas",
+    "jar": "t_and_t-fabric-neoforge-1.13.11.jar",
+    "path": "data/kaisyn/structure/village/flower_forest_japanese/houses/flower_forest_fletcher_1.nbt",
+    "sha256": "75eb7671017ac52d32ae6810386536c3467249a4c5998a9c50a1d212d8be6a26"
+  },
+  {
+    "name": "posto_de_mapas",
+    "jar": "t_and_t-fabric-neoforge-1.13.11.jar",
+    "path": "data/kaisyn/structure/village/flower_forest_japanese/houses/flower_forest_cartographer_1.nbt",
+    "sha256": "1f06d4ffccdfbf05dd52a7355654ca421d04e307863664578b94099501286310"
+  },
+  {
+    "name": "estabulo_da_trilha",
+    "jar": "t_and_t-fabric-neoforge-1.13.11.jar",
+    "path": "data/kaisyn/structure/village/flower_forest_japanese/houses/flower_forest_stable_1.nbt",
+    "sha256": "035bd27b48da35db9393157ca0908130ad55de2e1b4deb64463bc52cbebcf4d6"
+  }
+]

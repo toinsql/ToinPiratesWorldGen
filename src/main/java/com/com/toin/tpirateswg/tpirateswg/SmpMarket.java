@@ -153,6 +153,19 @@ final class SmpMarket implements Merchant {
                 && level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen
                 && gen.naturalBiomes().chart().atlas.version()==2)
             return SmpSeasonCamp.counter(gen,island,level);
+        if(district!=null && district.theme().equals("light")) {
+            var counter=SmpLighthouseTower.part(level,island,Blocks.CRAFTING_TABLE);
+            if(counter!=null && level.hasChunkAt(counter) && level.getBlockState(counter).is(Blocks.CRAFTING_TABLE))
+                return counter;
+        }
+        if (district!=null && district.theme().equals("mangrove")
+                && level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen
+                && gen.naturalBiomes().chart()!=null && gen.naturalBiomes().chart().atlas.version()==2) {
+            var mouth=gen.mangrove.mouth(gen,island,district,level,level.getChunkSource().randomState());
+            if (mouth==null) return null;
+            var stock=district.market();
+            return new BlockPos(mouth.x()+stock.get(0),district.floor()+stock.get(1),mouth.z());
+        }
         return district!=null && district.routes()?SmpRoutes.counter(level,island):localCounter(island);
     }
 

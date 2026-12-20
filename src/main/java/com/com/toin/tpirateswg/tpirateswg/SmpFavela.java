@@ -15,6 +15,11 @@ final class SmpFavela {
             case "hut" -> RED_TERRACOTTA;
             case "books" -> YELLOW_TERRACOTTA;
             case "alehouse" -> LIME_TERRACOTTA;
+            case "cottage" -> PINK_TERRACOTTA;
+            case "hall" -> MAGENTA_TERRACOTTA;
+            case "kitchen" -> WHITE_TERRACOTTA;
+            case "coop" -> BROWN_TERRACOTTA;
+            case "sea_books" -> GREEN_TERRACOTTA;
             default -> null;
         };
         if(plaster==null)return model;

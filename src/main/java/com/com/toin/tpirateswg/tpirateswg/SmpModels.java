@@ -93,8 +93,23 @@ final class SmpModels {
     private static final class Naval {
         static final Map<String, Model[]> MODELS = load("ilha_dos_homens");
     }
+    private static final class Lighthouse {
+        static final Map<String, Model[]> MODELS = load("ilha_do_farol");
+    }
+    private static final class Descobertas01 {
+        static final Map<String, Model[]> MODELS = load("ilha_01_descobertas");
+    }
     private static final class Circus {
         static final Map<String, Model[]> MODELS = load("ilha_do_circo");
+    }
+
+    private static final Map<String,Map<String,Model[]>> FLASH = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static Model flash(String id,String name,int turn) {
+        var ilha01=Descobertas01.MODELS.get(id+"_descoberta_"+name);
+        if(ilha01!=null)return ilha01[Math.floorMod(turn,4)];
+        var variants=FLASH.computeIfAbsent(id,key->load(key+"_flash")).get(name);
+        return variants==null?null:variants[Math.floorMod(turn,4)];
     }
 
     static Model coastal(String name, int turns) {
@@ -102,6 +117,10 @@ final class SmpModels {
         if (SmpCircusPavilion.NAME.equals(name)) {
             var models = Circus.MODELS.get(name);
             return models == null ? null : models[Math.floorMod(turns, 4)];
+        }
+        if(name!=null && (name.equals("ilha_do_farol_torre") || name.equals("ilha_do_farol_refugio"))) {
+            var models=Lighthouse.MODELS.get(name);
+            return models==null ? null : models[Math.floorMod(turns,4)];
         }
         if(name!=null && name.startsWith("ilha_dos_homens_")) {
             var models=Naval.MODELS.get(name);
@@ -175,7 +194,7 @@ final class SmpModels {
                         };
                         if (state.is(Blocks.LAVA_CAULDRON)) state=Blocks.CAULDRON.defaultBlockState();
                         // The abandoned dry dock keeps the weathering shown in the author's reference.
-                        if (!name.equals("wreck_drydock") && (state.is(Blocks.CRACKED_STONE_BRICKS)
+                        if (!name.equals("wreck_drydock") && !name.startsWith("linda_") && (state.is(Blocks.CRACKED_STONE_BRICKS)
                                 || state.is(Blocks.MOSSY_STONE_BRICKS)))
                             state=Blocks.STONE_BRICKS.defaultBlockState();
                         if (state.is(Blocks.POTTED_DEAD_BUSH) || state.is(Blocks.POTTED_WITHER_ROSE))

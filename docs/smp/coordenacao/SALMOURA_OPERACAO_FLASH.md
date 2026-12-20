@@ -20,16 +20,14 @@ No `SmpAtlas` v2 (`layout_version: 2`), Salmoura possui **50 slots livres** alé
 
 | Grupo / Conta | Tipo | Qtd | IDs atribuídos | Situação |
 |---|---|---:|---|---|
-| **Fora da fila (Concluídas)** | Únicas | 8 | `reino_central`, `quatro_ilhas_dos_naufragos`, `ilha_dos_pequeninos`, `ilha_do_coliseu`, `ilha_da_preguica`, `ilha_dos_moinhos`, `ilha_dos_estaleiros_abandonados`, `ilha_dos_pandas` | **Fechadas** (3 últimas encerradas pela Operação Flash após `9xh3du20`) |
-| **Fora da fila (Referência)** | Repetível | 1 | `bioma_clover_plains` | **Preservada** como referência de qualidade do autor (não editar) |
-| **Fora da fila (Adiadas)** | Únicas | 2 | `ilha_do_queijo`, `ilha_coco` | **Vistoria adiada** por decisão do autor |
-| **`ilha-01`** | Únicas | 9 | `ilha_dos_correios`, `ilha_dos_peixes`, `ilha_do_farol`, `ilha_dos_espadachins`, `ilha_da_grecia`, `ilha_dos_papagaios`, `ilha_da_musica`, `ilha_do_ovo`, `ilha_dos_homens` | **Em obra Flash** (`bioma_marsh` transferida para `ilha-06`) |
-| **`ilha-02`** | Únicas | 6 | `ilha_dos_campos`, `ilha_do_japao`, `ilha_dos_pandas_vermelhos`, `ilha_linda`, `ilha_do_amor`, `ilha_das_estacoes` | **Em obra Flash** (`moinhos`/`estaleiros`/`pandas` fechadas; `woodland`/`baobab` → `ilha-06`; recebeu `linda`/`amor` da `ilha-03`) |
-| **`ilha-03`** | Únicas | 6 | `ilha_do_guarda_chuva`, `ilha_da_favela`, `ilha_do_parque`, `ilha_violao`, `ilha_tropical`, `ilha_das_mares` | **Em obra Flash** (`linda`/`amor` transferidas para `ilha-02`) |
-| **`ilha-04`** | Únicas | 4 | `baratie`, `ilha_do_mangue`, `ilha_das_mulheres`, `ilha_do_circo` | **Em obra Flash** (`bioma_lavender_field` transferida para `ilha-06`) |
-| **`ilha-05`** | Únicas | 4 | `ilha_do_cassino`, `ilha_pirata`, `ilha_real_dominada`, `ilha_dos_palhacos` | **Em obra Flash** (`bioma_rose_fields` transferida para `ilha-06`) |
-| **`ilha-06`** | Repetíveis (`bioma_*`) | 5 | `bioma_marsh`, `bioma_baobab_savanna`, `bioma_woodland`, `bioma_lavender_field`, `bioma_rose_fields` | **Em obra Flash** (100% das ilhas não-únicas ativas de Salmoura) |
-| **TOTAL SALMOURA** | **39 únicas + 6 repetíveis** | **45** | **100% cobertas** | **11 fora da fila + 34 ativas** |
+| **Fora da fila (Anteriores + Flash `9xh3du20`)** | Únicas + Ref. | 11 | `reino_central`, `quatro_ilhas_dos_naufragos`, `ilha_dos_pequeninos`, `ilha_do_coliseu`, `ilha_da_preguica`, `ilha_dos_moinhos`, `ilha_dos_estaleiros_abandonados`, `ilha_dos_pandas`, `bioma_clover_plains`, `ilha_do_queijo`, `ilha_coco` | **11/45 FECHADAS / PRESERVADAS** |
+| **`ilha-01`** | Únicas | 9 | `ilha_dos_correios`, `ilha_dos_peixes`, `ilha_do_farol`, `ilha_dos_espadachins`, `ilha_da_grecia`, `ilha_dos_papagaios`, `ilha_da_musica`, `ilha_do_ovo`, `ilha_dos_homens` | **9/9 CONCLUÍDAS (`0swdpabv` + `ksguboy3`)** |
+| **`ilha-02`** | Únicas | 6 | `ilha_dos_campos`, `ilha_do_japao`, `ilha_dos_pandas_vermelhos`, `ilha_linda`, `ilha_do_amor`, `ilha_das_estacoes` | **6/6 CONCLUÍDAS (`ukdlx2hk`)** |
+| **`ilha-03`** | Únicas | 6 | `ilha_do_guarda_chuva`, `ilha_da_favela`, `ilha_do_parque`, `ilha_violao`, `ilha_tropical`, `ilha_das_mares` | **6/6 CONCLUÍDAS (`ukdlx2hk` + `0swdpabv`)** |
+| **`ilha-04`** | Únicas | 4 | `baratie`, `ilha_do_mangue`, `ilha_das_mulheres`, `ilha_do_circo` | **4/4 CONCLUÍDAS (`ukdlx2hk` + `5jw_xgrz`)** |
+| **`ilha-05`** | Únicas | 4 | `ilha_do_cassino`, `ilha_pirata`, `ilha_real_dominada`, `ilha_dos_palhacos` | **4/4 CONCLUÍDAS (`5jw_xgrz`)** |
+| **`ilha-06`** | Repetíveis (`bioma_*`) | 5 | `bioma_marsh`, `bioma_baobab_savanna`, `bioma_woodland`, `bioma_lavender_field`, `bioma_rose_fields` | **5/5 CONCLUÍDAS (`5jw_xgrz`)** |
+| **TOTAL SALMOURA** | **39 únicas + 6 repetíveis** | **45** | **100% COBERTAS E VERIFICADAS** | **45/45 CONCLUÍDAS (100% OPERAÇÃO FLASH!)** |
 
 ---
 

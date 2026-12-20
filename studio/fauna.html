@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fauna · Pirates Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101f27;color:#eef5ee;font:15px system-ui}header,main,footer{max-width:1450px;margin:auto;padding:22px}header{position:sticky;top:0;z-index:1;background:#101f27f7}h1{font:600 31px Georgia;margin:0 0 15px}small,output{color:#b2cdc6}nav,footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}input,select,button{background:#203641;color:inherit;border:1px solid #3a555e;font:inherit;padding:10px 14px;border-radius:8px}input{flex:1;min-width:190px}button{cursor:pointer}button:hover,button:focus{border-color:#ffcf85}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding-top:0}article{border:1px solid #334f56;border-radius:14px;background:#182d36;overflow:hidden}canvas{width:100%;display:block;touch-action:none;cursor:grab;background:radial-gradient(ellipse,#436267,#192d36)}section{padding:14px;display:grid;gap:6px;overflow-wrap:anywhere}strong{color:#ffd79c}small{font:12px monospace}aside{padding:11px 0 0;color:#afc8c9;font-size:13px}footer{justify-content:center}
+</style>
+<header><h1>Fauna e entidades <small> / PIRATES STUDIO</small></h1><nav>
+<input id="query" placeholder="Procure por nome, mod ou ID" aria-label="Busca">
+<select id="mod" aria-label="Mod"><option value="">Todos os mods</option></select>
+<select id="filter" aria-label="Coleção"><option value="">Todas as entidades</option><option value="local">Modelos salvos</option><option value="batch">Salmoura · lote 01</option></select>
+<button id="back">Anterior</button><output id="stats"></output><button id="next">Próxima</button></nav>
+<aside>Arraste para girar. Use a roda sobre o modelo para aproximar. As prévias usam a malha do jogo. Efeitos, projéteis e entidades que exigem dados extras podem ficar sem imagem.</aside></header>
+<main id="grid"></main>
+<script src="game_entities.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="models.js"></script>
+<script>
+const by=id=>document.getElementById(id),local=location.protocol==='file:', find=by('query'),mod=by('mod'),filter=by('filter');
+const batch=['naturalist:rat','crittersandcompanions:red_panda','alexsmobs:jerboa','alexscaves:corrodent','luminousworld:squirrel','hybrid_aquatic:ratfish','minecraft:panda','alexsmobs:toucan','minecraft:parrot','minecraft:chicken','minecraft:sheep','minecraft:cow','minecraft:pig','minecraft:tropical_fish','minecraft:dolphin'];
+const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+window.faunaTextures={};window.cachedFauna={};let renderer,page=0,revision=0,queue=Promise.resolve(),ids;
+async function card(id,canvas,status,rev){
+ if(rev!==revision)return;
+ try{
+ if(local){
+  if(!window.available?.includes(id)){status.textContent='Sem captura neste perfil';return}
+  if(!cachedFauna[id])await script('models/'+id.replace(':','_')+'.js');
+ }
+ if(!window.THREE)throw Error('Three.js indisponível');
+ renderer??=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+ renderer.outputEncoding=THREE.sRGBEncoding; renderer.setSize(420,330,false);
+ const group=await StudioModels.entity(id,cachedFauna[id]);
+ if(rev!==revision)return;
+ const box=new THREE.Box3().setFromObject(group),center=box.getCenter(new THREE.Vector3()),r=box.getSize(new THREE.Vector3()).length()*.5;
+ if(!Number.isFinite(r)||!r)throw Error('Sem geometria');
+ group.position.sub(center);
+ const pivot=new THREE.Group(),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,420/330,.001,10000);
+ pivot.add(group);scene.add(pivot);pivot.rotation.set(.13,-.65,0);cam.position.z=r*3.6;
+ scene.add(new THREE.HemisphereLight(0xffffff,0xb7cbd6,1.15));const sun=new THREE.DirectionalLight(0xfff5df,.85);sun.position.set(4,8,5);scene.add(sun);
+ const ctx=canvas.getContext('2d');
+ function draw(){if(rev!==revision)return;renderer.render(scene,cam);ctx.clearRect(0,0,420,330);ctx.drawImage(renderer.domElement,0,0)}
+ group.traverse(o=>{const tex=o.material?.map;if(tex&&!tex.image)tex.addEventListener('update',draw,{once:true})});
+ canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
+ canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){pivot.rotation.y+=e.movementX*.017;pivot.rotation.x+=e.movementY*.012;draw()}};
+ canvas.onwheel=e=>{e.preventDefault();cam.position.z=Math.max(1.25*r,Math.min(8*r,cam.position.z*Math.exp(e.deltaY*.001)));draw()};
+ status.textContent=local?'Malha salva':'Cliente ativo';draw();setTimeout(draw,400);setTimeout(draw,1500);
+ canvas.dispose=()=>group.traverse(o=>o.geometry?.dispose());
+ }catch(e){status.textContent=e.message||'Prévia indisponível'}
+}
+function show(){
+ const rev=++revision;const list=ids.filter(id=>(!mod.value||id.startsWith(mod.value+':'))&&(!filter.value||(filter.value==='batch'?batch:window.available||[]).includes(id))&&clean(id+' '+Object.values(window.names?.[id]||{}).join(' ')).includes(clean(find.value.trim())));
+ const start=page*12;by('back').disabled=!page;by('next').disabled=start+12>=list.length;
+ by('stats').textContent=(list.length?start+1:0)+'–'+Math.min(start+12,list.length)+' / '+list.length;
+ const grid=by('grid');grid.querySelectorAll('canvas').forEach(c=>c.dispose?.());grid.replaceChildren();
+ for(const id of list.slice(start,start+12)){
+  const el=document.createElement('article');el.innerHTML='<canvas width="420" height="330"></canvas><section><strong></strong><small></small><output>Carregando…</output></section>';
+  el.querySelector('strong').textContent=window.names?.[id]?.pt_br||window.names?.[id]?.en_us||id.split(':')[1].replaceAll('_',' ');
+  el.querySelector('small').textContent=id;grid.append(el);queue=queue.then(()=>card(id,el.firstChild,el.querySelector('output'),rev));
+ }
+}
+(async()=>{
+ if(local)await Promise.allSettled([script('labels.js'),script('available.js')]);
+ const registry=local?[]:await fetch('/api/registry/all').then(r=>r.json()).then(data=>data.mobs).catch(()=>[]);
+ window.names??={};
+ window.names['naturalist:rat']={pt_br:'Rato',en_us:'Rat'};
+ window.names['crittersandcompanions:red_panda']={pt_br:'Panda-vermelho',en_us:'Red Panda'};
+ ids=[...new Set([...GAME_ENTITIES,...registry,...batch,...(window.available||[])])].sort((a,b)=>(batch.includes(a)?batch.indexOf(a):99)-(batch.includes(b)?batch.indexOf(b):99)||a.localeCompare(b));
+ for(const name of [...new Set(ids.map(id=>id.split(':')[0]))].sort())mod.add(new Option(name,name));
+ if(!local)filter.querySelector('[value=local]').remove();
+ for(const e of [find,mod,filter])e.oninput=()=>{page=0;show()};
+ by('back').onclick=()=>{page--;show()};by('next').onclick=()=>{page++;show()};show();
+})();
+</script></html>

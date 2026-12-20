@@ -79,6 +79,52 @@ final class SmpDojoTraining {
         }
     }
 
+    static SmpRoutes.Site bridge(Point shore, int ground, SmpRouteHeights heights, Set<Point> reserved,
+                                java.util.function.ToIntFunction<Point> seabed,
+                                java.util.function.Predicate<Point> owned) {
+        var name="ilha_dos_espadachins_ponte";
+        var model=SmpModels.coastal(name,0);
+        if(model==null || ground<63 || ground>65)return null;
+        int y=Math.min(64,ground);
+        int z=shore.z()+1;
+        for(int dx=-1;dx<=1;dx++) {
+            var launch=new Point(shore.x()+dx,z+model.length());
+            if(seabed.applyAsInt(launch)>61)return null;
+        }
+        for(var cell:model.cells()) {
+            if(cell.state().isAir())continue;
+            var p=new Point(shore.x()-model.width()/2+cell.x(),z+cell.z());
+            if(reserved.contains(p) || !owned.test(p))return null;
+            int surface=heights.at(p.x(),p.z());
+            if(surface<=63)surface=seabed.applyAsInt(p);
+            if(surface>y+cell.y() || surface==y+cell.y() && cell.z()>1)return null;
+        }
+        return new SmpRoutes.Site(name,shore.x(),y,z+model.length()/2,0,model);
+    }
+
+    static void drawBridge(SmpRoutes.Site bridge,ChunkAccess chunk) {
+        if(bridge==null)return;
+        var cp=chunk.getPos();
+        if(Math.abs(cp.getMiddleBlockX()-bridge.x())>10 || Math.abs(cp.getMiddleBlockZ()-bridge.z())>16)return;
+        bridge.draw(chunk);
+        for(var cell:bridge.model().cells()) {
+            if(cell.y()>1 || !cell.state().is(Blocks.STRIPPED_SPRUCE_LOG))continue;
+            var foot=bridge.at(cell);
+            if(!cp.equals(new ChunkPos(foot)))continue;
+            for(var pos=foot.below();pos.getY()>=44;pos=pos.below()) {
+                var block=chunk.getBlockState(pos);
+                if(!block.isAir() && !block.is(Blocks.WATER))break;
+                chunk.setBlockState(pos,Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState(),false);
+            }
+        }
+    }
+
+    static SmpPathfinder.Point coastLot(SmpRoutes.Site dojo,int index,boolean range) {
+        int side=index%2==0?1:-1;
+        int distance=range?32:22+4*(index/2);
+        return new SmpPathfinder.Point(dojo.x()+side*distance,dojo.z()+(range?10:8-3*(index/2)));
+    }
+
     static double approachScore(SmpRoutes.Site site,SmpPathfinder.Point entry,
                                 SmpRouteHeights heights,int coastZ) {
         int span=Math.max(20,coastZ+12-site.z());
@@ -89,7 +135,7 @@ final class SmpDojoTraining {
             for(int side:new int[]{-6,0,6})
                 obstruction=Math.max(obstruction,heights.at(site.x()+side,site.z()+step)-view);
         }
-        return obstruction*5+(entry.z()<site.z()?24:0);
+        return obstruction*8+(entry.z()<site.z()?32:0)+Math.max(0,site.y()-79)*4;
     }
 
     @SubscribeEvent

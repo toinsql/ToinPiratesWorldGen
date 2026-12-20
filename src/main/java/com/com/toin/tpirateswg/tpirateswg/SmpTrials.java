@@ -38,7 +38,13 @@ final class SmpTrials {
     static {
         register("arena",0,0,24, -17,0,12, -17,0,-12, 0,0,-24, 17,0,-12, 17,0,12);
         register("naval",0,-3,87, -12,-3,108, 12,-3,135, -12,-3,162, 12,-3,191);
-        register("park",12,0,-7, 0,9,-7, -16,27,-11, 0,16,-15, 16,3,-11);
+        register("park-legacy",12,0,-7, 0,9,-7, -16,27,-11, 0,16,-15, 16,3,-11);
+        courses.put("park-legacy",new Course("park",courses.get("park-legacy").gates()));
+        register("park",12+SmpParkRides.TRACK_X,0,-7+SmpParkRides.TRACK_Z,
+                SmpParkRides.TRACK_X,9,-7+SmpParkRides.TRACK_Z,
+                -16+SmpParkRides.TRACK_X,27,-11+SmpParkRides.TRACK_Z,
+                SmpParkRides.TRACK_X,16,-15+SmpParkRides.TRACK_Z,
+                16+SmpParkRides.TRACK_X,3,-11+SmpParkRides.TRACK_Z);
         for(String name:List.of("circus","clown")) {
             var gates=new ArrayList<Gate>();
             // Intermediate lit steps keep jump spans below three blocks.
@@ -263,7 +269,9 @@ final class SmpTrials {
     // Sweep outward from the two original, glazed glowstone lamps of the ATi tower.
     private static void signal(ServerPlayer player,NaturalIslands.Island island,SmpPorts region) {
         var level=player.serverLevel();
-        var lamp=new BlockPos(region.centerX(island)-3,region.floor()+27,region.centerZ(island)+2);
+        var lamp=SmpLighthouseTower.part(level,island,GLOWSTONE);
+        if(lamp==null || level.hasChunkAt(lamp) && !level.getBlockState(lamp).is(GLOWSTONE))
+            lamp=new BlockPos(region.centerX(island)-3,region.floor()+27,region.centerZ(island)+2);
         if(!lamp.closerToCenterThan(player.position(),232) || !level.hasChunkAt(lamp)
                 || !level.getBlockState(lamp).is(GLOWSTONE))return;
         if(player.tickCount%100==0 && player.getMainHandItem().is(Items.PAPER)
@@ -367,6 +375,15 @@ final class SmpTrials {
             return;
         }
         var c=p==null?null:course(p.theme());
+        if(c!=null && c.name.equals("park") && player.getVehicle() instanceof AbstractMinecart) {
+            var level=player.serverLevel();
+            var old=new BlockPos(p.centerX(island)+12,p.floor(),p.centerZ(island)-7);
+            var moved=old.offset(SmpParkRides.TRACK_X,0,SmpParkRides.TRACK_Z);
+            if(level.hasChunkAt(old) && level.hasChunkAt(moved)
+                    && level.getBlockState(old).is(REDSTONE_BLOCK)
+                    && !level.getBlockState(moved).is(REDSTONE_BLOCK))
+                c=course("park-legacy");
+        }
         if(p!=null && p.amphitheatre() && player.isCreative()) {
             runs.remove(player);
             return;

@@ -65,11 +65,12 @@ final class SmpMailCoast {
     static Point frontage(List<Point> landing, SmpRoutes.Site tower, String name, int index) {
         // The uphill end of the landing is at the tower. Put the parcel
         // functions along successive sections of the slope towards the quay.
+        int span=landing.size()-1;
         int distance=switch(name) {
-            case "mail_sorters","mail_cart" -> 22;
-            case "mail_rider","mail_stable" -> 17;
-            case "mail_archive","mail_quills" -> 11;
-            default -> 8;
+            case "mail_sorters","mail_cart" -> Math.max(22,span*3/5);
+            case "mail_rider","mail_stable" -> Math.max(17,span*2/5);
+            case "mail_archive","mail_quills" -> Math.max(11,span/4);
+            default -> Math.max(8,span/6);
         };
         int n=Math.max(0,landing.size()-1-distance);
         var point=landing.get(n);
@@ -82,19 +83,27 @@ final class SmpMailCoast {
         return point.move(-dz*offset,dx*offset);
     }
 
+    private static final int[] COAST = {16,-16,8,-8,24,-24,0,32,-32,12,-12,20,-20,28,-28,36,-36,48,-48,56,-56,64,-64,80,-80};
+
     static List<Point> landing(SmpRoutes.Site tower, int coastZ, Set<Point> street,
                                ToIntFunction<Point> surface, SmpRouteHeights heights,
                                java.util.function.Predicate<Point> acceptsPier) {
+        return landing(tower,coastZ,street,surface,heights,acceptsPier,COAST,4000);
+    }
+
+    static List<Point> landing(SmpRoutes.Site tower,int coastZ,Set<Point> street,
+                               ToIntFunction<Point> surface,SmpRouteHeights heights,
+                               java.util.function.Predicate<Point> acceptsPier,int[] offsets,int limit) {
         // The route solver requires dry ground. Start at the last walkable bank,
         // never extend paving across water or force a slope with a retaining wall.
         List<Point> fallback=List.of();
-        for (int offset : new int[]{16,-16,8,-8,24,-24,0,32,-32,12,-12,20,-20,28,-28,36,-36,48,-48,56,-56,64,-64,80,-80}) {
+        for (int offset : offsets) {
             int x = tower.x() + offset;
             for (int z = coastZ + 72; z > tower.z() + 12; z--) {
                 var start = new Point(x, z);
                 int bank=surface.applyAsInt(start);
                 if(bank<63 || bank>65 || heights.at(x,z+1)>65)continue;
-                var path = SmpPathfinder.link(start, street, surface, 4000);
+                var path = SmpPathfinder.link(start, street, surface, limit);
                 if (!path.isEmpty()) {
                     if(acceptsPier.test(start))return path;
                     if(fallback.isEmpty())fallback=path;

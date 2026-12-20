@@ -81,6 +81,19 @@ def arena():
                 if radius <= 4:
                     put(x, roof + (2 if radius <= 1 else 1), z, TRIM)
 
+    # A continuous low rail outlines the arena, with openings at the aisles.
+    rail=set()
+    for n in range(480):
+        a=2*pi*n/480
+        x,z=round(24*cos(a)),round(24*sin(a))-2
+        if abs(x)<4 or abs(z+6)<=3 or abs(z-12)<=3:continue
+        rail.add((x,z))
+    for x,z in sorted(rail):
+        if (x,0,z) not in blocks:continue
+        if (x,1,z) in blocks:continue
+        put(x,1,z,"spruce_fence" if (x+z)%5 else "dark_oak_log")
+        if (x+z)%5==0 and (x,2,z) not in blocks:put(x,2,z,"lantern")
+
     # Side aisles open onto furnished dressing rooms beneath the stands.
     for side in (-1, 1):
         for z in (-18, -11, -4, 3, 10, 17):
@@ -114,6 +127,22 @@ def arena():
             if .71 < radius <= 1 and not (y <= 8 and abs(x) <= 7):
                 put(x, y, -33, "polished_blackstone" if (x+y)%5 else GOLD)
     face(-33, interior=True)
+    # Robe the old opening with a raised face seen over the ring.
+    for x in range(-12, 13):
+        for y in range(8, 23):
+            if (x / 12.5)**2 + ((y-14)/10.5)**2>1:continue
+            if y<=10 and abs(x)<8:continue
+            state="light_gray_concrete" if abs(x)>9 else "white_concrete"
+            if 13<=y<=16 and 3<=abs(x)<=8:
+                state="blackstone" if not (y==14 and abs(x)==5) else "shroomlight"
+            if 12<=y<=15 and abs(x)<=2:state="red_concrete"
+            if y in (17,18) and 4<=abs(x)<=9:state=PURPLE
+            if y>=19:state=PURPLE if y>=21 else GOLD
+            put(x,y,-31,state)
+            if state=="red_concrete":put(x,y,-30,state)
+    for x in range(-8,9):
+        put(x,9,-30,"red_nether_bricks")
+        if x%2!=0:put(x,8,-30,"smooth_quartz")
     for x in (-5, 5):
         put(x, 13, -32, "shroomlight")
         put(x, 14, -32, "red_stained_glass")
@@ -237,6 +266,21 @@ def facade():
                     put(x, y, z, "crying_obsidian" if abs(x) >= 4 and (x+y+z) % 7 == 0
                         else "blackstone" if (x+y+z) % 4 else "polished_blackstone")
     put(0, 31, 31, "chain")
+    for side in (-1,1):
+        for step in range(5):
+            x=side*(4+step)
+            put(x,27+step//2,33,"chain")
+        for x,y in ((side*9,29),(side*12,27),(side*15,24)):
+            put(x,y,33,TRIM)
+            put(x,y-1,33,"lantern;hanging=true")
+        # Each pennant has a gold hem leading into its dark tip.
+        for dy in range(3):
+            put(side*23,4-dy,37,GOLD if dy<2 else PURPLE)
+        for dx in (-2,2):
+            put(side*23+dx,10,38,GOLD)
+        for y in (8,12):
+            put(side*23,y,38,"white_concrete")
+        put(side*23,10,38,"shroomlight")
 
 
 def obstacles():

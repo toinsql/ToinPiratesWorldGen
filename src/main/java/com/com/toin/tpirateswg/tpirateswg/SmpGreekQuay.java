@@ -88,10 +88,13 @@ final class SmpGreekQuay {
             if(deck<0)continue;
             for(int h=0;h<deck;h++)
                 if(u==0 || u==WIDTH-1 || v==17 || v==0 || u%4==2 && v%4==2 || v>=18)
-                    put(blocks,u,h,v,Blocks.QUARTZ_BRICKS);
+                    put(blocks,u,h,v,h==0 && v>=8 ? Blocks.MOSSY_STONE_BRICKS
+                            : (u+v+h)%5==0 ? Blocks.CUT_SANDSTONE : Blocks.QUARTZ_BRICKS);
             var step=deck==0?STAIRS.setValue(StairBlock.WATERLOGGED,true):STAIRS;
             blocks.put(new BlockPos(u,deck,v),v==5 || v==6 || v>=18?step:
-                    (u+v)%9==0?Blocks.CALCITE.defaultBlockState():Blocks.SMOOTH_QUARTZ.defaultBlockState());
+                    (u+v)%9==0?Blocks.CALCITE.defaultBlockState():
+                            u==0 || u==WIDTH-1 || v==17?Blocks.CUT_SANDSTONE.defaultBlockState():
+                                    Blocks.SMOOTH_QUARTZ.defaultBlockState());
         }
         // Side rails flank the cargo platform and leave both stairways open.
         for(int u:new int[]{0,14})for(int v=6;v<=15;v++) {
@@ -116,6 +119,17 @@ final class SmpGreekQuay {
         for(int v:new int[]{9,12}) {
             put(blocks,4,6,v,Blocks.DARK_OAK_SLAB);
             blocks.put(new BlockPos(4,5,v),Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING,true));
+        }
+        // The open central landing stays clear between the two timber moorings.
+        for(int u:new int[]{1,6}) {
+            put(blocks,u,4,16,Blocks.STRIPPED_DARK_OAK_LOG);
+            put(blocks,u,5,16,Blocks.LANTERN);
+            blocks.put(new BlockPos(u,2,18),Blocks.CHAIN.defaultBlockState()
+                    .setValue(ChainBlock.AXIS,Direction.Axis.Y));
+        }
+        for(int v:new int[]{7,14}) {
+            put(blocks,14,4,v,Blocks.CHISELED_QUARTZ_BLOCK);
+            put(blocks,14,5,v,Blocks.SMOOTH_SANDSTONE_SLAB);
         }
         put(blocks,2,4,11,Blocks.BARREL);
         put(blocks,3,4,12,Blocks.CHEST);

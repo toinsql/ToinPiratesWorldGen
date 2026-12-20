@@ -136,7 +136,9 @@ final class SmpLighthouseWreck {
                 || !player.canInteractWithBlock(pos,0))return;
         var level=player.serverLevel();
         var block=level.getBlockState(pos);
-        var desk=pos.equals(SmpMarket.localCounter(island)) && block.is(Blocks.CRAFTING_TABLE);
+        var desk=block.is(Blocks.CRAFTING_TABLE)
+                && (pos.equals(SmpLighthouseTower.part(level,island,Blocks.CRAFTING_TABLE))
+                || pos.equals(SmpMarket.localCounter(island)));
         if(!desk && !block.is(Blocks.BARREL) && !block.is(Blocks.CHEST))return;
         var root=player.getPersistentData();
         var journal=root.getCompound(Player.PERSISTED_NBT_TAG);

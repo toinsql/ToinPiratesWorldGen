@@ -1,12 +1,5 @@
 # Ilha do Circo
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Destino de espetáculo.
-- **Peças** — pavilhão dominante, entradas, atrações menores e plataformas.
-- **Vistas** — horizonte, entrada e picadeiro.
-- **Prova de conclusão** — atravessar a pista de saltos e chegar ao espetáculo.
-
 ## Revisão do autor · bloqueia o aceite
 
 Reprovada a lona isolada de iwyh5pt0. O horizonte deve mostrar o pavilhão dominante com atrações menores e circulação por várias entradas. [Grand Traveling Circus](https://www.planetminecraft.com/project/grand-traveling-circus/) como referência de composição. [Tenda de ggia](https://www.shulkr.com/es/schematics/4N58SCrsGRD1/circus-tent) com dois picos, 75 × 78 no chão e 32 de altura, candidata para inspeção no Java 1.21.1. [p1nkwafflez](https://www.minecraft-schematics.com/schematic/879/) é uma alternativa média antiga. Sem importação, conferir permissões antes de usar.
@@ -36,9 +29,6 @@ Modelo de referência local `bard`. Fora do núcleo, procurar tent, picnic, band
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Medir variedade real contra uma repetível semelhante para verificar a meta 5×.
 
-
-### Histórico da entrega até a5e134f · preservar o escopo vigente
-
 ## Triagem · S11-1912-04A
 
 A tenda da pasta do autor circus-tent.nbt foi conferida em duas vistas e mede 75 × 32 × 78. As duas cumeeiras e as listras rendem a silhueta esperada. O NBT inclui 3.104 blocos de grama, além de solo e caminhos de apresentação. Para avaliar implantação, distinguir a arquitetura e os acessos da base de demonstração e conferir passagens e pista no interior. O [envio de ggia no Shulkr](https://www.shulkr.com/es/schematics/4N58SCrsGRD1/circus-tent) credita [MineServContent no Planet Minecraft](https://www.planetminecraft.com/project/circus-tent-6848587/). Os totais de lã e grama coincidem com o arquivo local. A permissão de integração ainda precisa ser confirmada.
@@ -57,22 +47,22 @@ python tools/ilha_do_circo.py 'F:/Structure Pack/circus-tent.nbt' 'run/config/tp
 
 Conferir em jogo a silhueta na aproximação, as ancoragens do toldo, as entradas, as atrações ligadas, a iluminação e a volta desde a marca verde pelas quinze luzes até o ponto de partida. Registrar seed, posição, apoio e eventuais conflitos com blocos do terreno. A confirmação do mecanismo em jogo e a aprovação visual cabem à principal.
 
-- 19/12 · ilha_do_circo · f8g6gtfz seed 2235 · F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log · 21:52:54 SMP circus setup rejected missing ilha_do_circo_pavilhao e Incomplete route 0. Correção na mesma conta, base integrada ccb4502 como referência para compartilhados. biblioteca privada carregada no cliente. Rever escolha do terreno, rotações, apoios e ligação às atrações. Conferir pavilhão, entradas e pista. Só novo QA após mudança efetiva. Manter ordem e arquivos vigentes.
-
-### 19/12 · [Conceito de composição](../../references/conceitos/ilha_do_circo.png)
-
-GPT Image. Orienta as vistas da ficha e mantém a ordem das fontes por peça.
-
-> Duas vistas panorâmicas empilhadas do mesmo local de Minecraft, Ilha do Circo em Salmoura. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas um grande pavilhão de circo de dois picos, entradas em vários lados, pequenas atrações e tenda de oficina de fogos, plataformas de salto, luzes, papagaios, vegetação natural de ilha tropical. Nada de casas, porto urbano ou vila. Em cima, vista diurna do convés de um barco olhando a ilha: silhueta dominante da lona festiva listrada de vermelho e branco com dois picos, bandeirolas, atrações menores nos desníveis e entradas acessíveis, água azul. Embaixo, vista ao nível de um jogador na entrada, picadeiro festivo coberto e percurso circular de salto sobre pequenas plataformas baixas, luzes quentes e partida marcada por lã verde, no início da noite. Blocos legíveis e texturas vanilla pixeladas, proporção para construção de 75 de frente, 32 de altura e 78 de profundidade. Sem rostos de palhaço, sem esfera, terror ou armadilhas, sem texto ou interface.
-
-- 19/12 · f8g6gtfz · seed 2235 · ilha_do_circo · [0 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log) · Pavilhão recusado às 21h52m54, zero lotes. Conferir apoios, entradas, atrações e pista com a correção 8d23881.
-
 ## Correção após f8g6gtfz · seed 2235
 
 Na rodada f8g6gtfz, o log confirmou a biblioteca carregada e registrou zero peças depois de recusar o pavilhão. O filtro genérico só aceitava um bloco de desnível, mesmo nas amostras dos cantos, antes de conferir as posições efetivas do modelo de 75 × 32 × 78. O encaixe agora pesquisa uma área maior com as quatro rotações. Um plano calcula a cota pelas primeiras células de cada coluna da tenda, verifica o espaço da pista e exige pelo menos dois acessos conectados. Apoios de até cinco blocos só entram sob colunas efetivamente ocupadas, nas passagens estreitas e sob os marcadores necessários. Entre essas posições, o relevo e a vegetação permanecem.
 
 O preparador acrescenta uma fileira vazia ao envelope do NBT para preservar o pivô ao girar. A reconstrução manteve 7.580 blocos, quatro lados acessíveis e espaço livre na altura máxima das 16 plataformas. Nova prova no mundo precisa mostrar as três atrações ligadas, pelo menos duas entradas transitáveis, a tenda inteira com apoios visíveis, a chegada ao primeiro marcador e a volta do circuito. Registrar posição, giro e a cota do encaixe no log da seed 2235.
 
-- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_do_circo · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_do_circo.jpg) · Pavilhão e três atrações implantados, nove vistas. O morro esconde a lona do mar. Coreto e tenda ficam isolados na pradaria. Procurar encosta voltada à água e agrupar atrações perto da entrada iluminada. Conferir embarque, apoios e circuito após mudança. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+### 20/12 · Retorno ofn5fnog
 
-- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_do_circo · Em routes-lib-ilha_do_circo.log, as células do pavilhão e dos postos conferem. Nenhum morador identificado pelo verificador. Confirmar os participantes exigidos na ficha, sem criar vila por causa desta checagem. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+O pavilhão de dois picos conserva o NBT local. A seleção procura uma encosta voltada ao mar, mede a visada de barco para a faixa central da lona e exige rota desde a margem até uma entrada voltada à água. A implantação leva a oficina, o posto de descanso e o coreto para perto dessa entrada. As peças continuam ligadas por trilhas e os lampiões marcam o acesso. A câmera de chegada usa o ponto de visada avaliado pelo planejador.
+
+A ficha prevê papagaios, cavalos, coelhos e borboletas na superfície e a troca de fogos na oficina. Usar esses pontos para verificar participantes e atividade. Na seed 2235, confirmar a lona visível desde a água, chegada e passagem pelos quatro lotes, apoios, entradas, troca e percurso completo até a volta à marca verde. A fonte da lona e a pendência de permissão de redistribuição seguem registradas acima.
+
+### 20/12 · Operação Flash
+
+O pavilhão de 75 × 32 × 78, seus anexos e o circuito são montados antes da vegetação. O guardião reserva os blocos da lona e o ar sob a cobertura, além dos vãos das entradas e das plataformas. O pavilhão preparado conserva 7.580 células, quatro lados acessíveis nos dados e 16 marcadores. A rota de chegada e a oficina de fogos continuam no nível da encosta e da pista.
+
+As cinco descobertas vêm dos mods instalados MVS e Bountiful. Foram comparadas as duas vistas do catálogo. Entraram o carro de lona de 9 × 8 × 10, o carro de carga de 4 × 3 × 6, o acampamento de 19 × 8 × 12, a parada com feno de 8 × 3 × 6 e a barraca com quadro de 5 × 6 × 5. A tenda lateral incompleta de Towns and Towers ficou fora. Origens e hashes em `tools/ilha_do_circo_flash.json`. A distribuição procura pontos fora do núcleo com chegada transitável.
+
+O perfil mantém papagaios, cavalos, coelhos e borboletas na superfície. Em jogo, confirmar a fauna, o pavilhão e anexos sem árvores na lona ou na pista, as cinco descobertas, entrada iluminada, troca e volta de saltos. A permissão de redistribuição do NBT original do pavilhão segue pendente.

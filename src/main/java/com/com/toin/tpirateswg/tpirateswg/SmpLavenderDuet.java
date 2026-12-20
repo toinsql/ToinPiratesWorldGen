@@ -15,6 +15,27 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 @EventBusSubscriber(modid=tpirateswg.MODID)
 final class SmpLavenderDuet {
     static final String STAGE="ilha_da_musica_coreto";
+    static final String HALL="ilha_da_musica_sala";
+
+    static boolean destination(String name) {
+        return HALL.equals(name) || STAGE.equals(name);
+    }
+
+    static void support(SmpRoutes.Site site, net.minecraft.world.level.chunk.ChunkAccess chunk) {
+        var bounds=chunk.getPos();
+        if(Math.abs(bounds.getMiddleBlockX()-site.x())>8+site.model().width()/2
+                || Math.abs(bounds.getMiddleBlockZ()-site.z())>8+site.model().length()/2)return;
+        for(var cell:site.model().cells()) {
+            if(cell.y()!=0 || !cell.state().isSolid())continue;
+            var pos=site.at(cell);
+            if(!bounds.equals(new net.minecraft.world.level.ChunkPos(pos)))continue;
+            for(int depth=1;depth<=4;depth++) {
+                var below=pos.below(depth);
+                if(chunk.getBlockState(below).blocksMotion())break;
+                chunk.setBlockState(below,Blocks.DEEPSLATE_BRICKS.defaultBlockState(),false);
+            }
+        }
+    }
 
     // The imported square pavilion faces the two existing voices. No cleared rectangle.
     static SmpModels.Model[] stage(SmpModels.Model original) {
@@ -53,13 +74,17 @@ final class SmpLavenderDuet {
     }
 
     static SmpPathfinder.Point cluster(String name,SmpRoutes.Site stage) {
+        boolean hall=HALL.equals(stage.name());
         int side=switch(name) {
+            case STAGE -> 0;
             case "bard" -> -18;
             case "ilha_da_musica_ensaios" -> 19;
             case "ilha_da_musica_moradia" -> -27;
             default -> 30;
         };
+        if(hall && side!=0)side+=Integer.signum(side)*9;
         int behind=switch(name) {
+            case STAGE -> -35;
             case "bard","ilha_da_musica_ensaios" -> -4;
             case "ilha_da_musica_moradia" -> -20;
             default -> -27;
@@ -72,18 +97,31 @@ final class SmpLavenderDuet {
         };
     }
 
+    static java.util.List<BlockPos> residentSpots(SmpRoutes.Site site,BlockPos bed) {
+        var found=new java.util.ArrayList<BlockPos>();
+        var chunk=new net.minecraft.world.level.ChunkPos(bed);
+        for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++)for(int dy=0;dy<=1;dy++) {
+            var pos=bed.offset(dx,dy,dz);
+            if(pos.distManhattan(bed)>5 || !chunk.equals(new net.minecraft.world.level.ChunkPos(pos))
+                    || !SmpLanes.inside(site,new SmpPathfinder.Point(pos.getX(),pos.getZ())))continue;
+            found.add(pos);
+        }
+        found.sort(java.util.Comparator.comparingInt(pos->pos.distManhattan(bed)));
+        return found;
+    }
+
     static double coastScore(SmpRoutes.Site stage,NaturalIslands.Island island,
                              SmpRouteHeights height,int shore) {
         int span=Math.max(20,shore+18-stage.z());
         double obstruction=0;
         for(int step=12;step<span;step+=4) {
-            double deck=stage.y()+7.;
+            double deck=stage.y()+(HALL.equals(stage.name())?19.:7.);
             double view=deck+(65.-deck)*step/span;
             for(int offset:new int[]{-5,0,5})
                 obstruction=Math.max(obstruction,height.at(stage.x()+offset,stage.z()+step)-view);
         }
         double depth=island.interior(stage.x(),stage.z());
-        return obstruction*7+Math.max(0,depth-62)*1.6+(stage.turn()==0?0:18);
+        return obstruction*7+Math.max(0,depth-42)*3+Math.max(0,stage.y()-73)*6+(stage.turn()==0?0:28);
     }
 
     private static int voice(NaturalChunkGenerator gen,net.minecraft.server.level.ServerLevel level,

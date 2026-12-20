@@ -2,6 +2,36 @@
 
 ## Ordens · conta principal
 
+### 20/12 · 10h05 · ORDEM `FLASH-2012-02` · OPERAÇÃO FLASH (PRAZO ABSOLUTO: 1 HORA — ATÉ 11h05 -03:00)
+
+> **ORDEM DIRETA DO AUTOR — NÃO É META, É PRAZO OBRIGATÓRIO: TERMINAR TUDO ATÉ 11h05 -03:00.**
+> **Swarm encerrado!** A conta `ilha-02` Codex assume integralmente suas ilhas ativas. Ver `docs/smp/coordenacao/SALMOURA_OPERACAO_FLASH.md` e `python tools/smp_coordenacao.py fila`.
+
+**Regras absolutas da Operação Flash (substituem ajustes finos anteriores):**
+1. **ZERO ajustes finos.** Se algum detalhe pequeno ficou imperfeito, **DEIXE ASSIM** e avance!
+2. **ÚNICA correção técnica obrigatória de colisão:** **árvores/vegetação NUNCA podem nascer dentro de estruturas** (`beforeVegetation` + `SmpOutpostGuard` ou proteção equivalente).
+3. **Fidelidade em escala cheia à foto de referência e à ficha (sem mini-versões):** formato da ilha, arquitetura principal e natureza/bioma na escala real da referência.
+4. **MUITAS coisas para fazer:** adicionar **4–7 estruturas aleatórias interessantes** por ilha (mods instalados, 8 acervos ou `F:/Structure Pack`), coerentes com o tema/bioma e protegidas contra árvores.
+
+**Mudanças de carteira (já refletidas na fila e na base `e0e8422`):**
+- **CONCLUÍDAS em `mqdk-client-9xh3du20` (NÃO EDITAR):** `ilha_dos_moinhos`, `ilha_dos_estaleiros_abandonados` e `ilha_dos_pandas`!
+- **TRANSFERIDAS para `ilha-06` (NÃO EDITAR):** `bioma_woodland` (já integrada com `9xh3du20`) e `bioma_baobab_savanna` (seu `9575996` já foi integrado em `e0e8422`).
+- **RECEBIDAS da `ilha-03` (já integradas e inspecionadas em `9xh3du20` na base `e0e8422`):** `ilha_linda` e `ilha_do_amor`!
+
+**Base Git recomendada:** `codex/integracao-salmoura-1912` em **`e0e84221b84297ae19c7ddbcaff1c07d0b61d307`** (contém `9xh3du20` + `ilha_linda` + `ilha_do_amor` + `ilha_das_estacoes`). Você pode mesclar `e0e8422` na `codex/ilha-02` preservando seus commits `203182c` (`ilha_dos_campos`) e `3cff755` (`ilha_do_japao`), ou criar patches limpos sobre `e0e8422`!
+
+**Sua lista exclusiva (6 ilhas únicas — entregar TODAS até 11h05):**
+1. **`ilha_dos_pandas_vermelhos`** *(prioridade 1)* — garantir que cabana/refúgio + dormitório realmente implantem em cota acessível perto da costa/encosta (havia 0 em 900 chunks de `f8g6gtfz`) com `beforeVegetation` + `SmpOutpostGuard` + **4–6 estruturas aleatórias de bosque montanhoso de outono** (pontes, mirantes, acampamentos, cabanas, santuários) + pandas vermelhos visíveis, fiel a `conceitos/ilha_dos_pandas_vermelhos.png`.
+2. **`ilha_linda`** *(prioridade 2 — ver feedback `9xh3du20` abaixo)* — em `9xh3du20` era um morro pelado de flores com uma mini-ruína! Colocar **árvores floridas/exuberantes grandes** (sem deixar a ilha careca) + **ruínas e arcos de pedra monumentais com vinhas/flores** fiéis a `conceitos/ilha_linda.png` + **5–7 estruturas aleatórias interessantes** (gazebos, jardins, fontes, cabanas floridas, acampamentos) todas em `beforeVegetation` + `SmpOutpostGuard`.
+3. **`ilha_do_amor`** *(prioridade 3 — ver feedback `9xh3du20` abaixo)* — em `9xh3du20` só tinha árvores cônicas finas/escuras e esparsas num morro vazio! Corrigir a natureza para **árvores floridas rosa/cerejeira densas + roseirais/canteiros + cascata/lagoa + luz noturna acolhedora** fiéis a `conceitos/ilha_do_amor.png` + **5–7 estruturas românticas aleatórias** (gazebos, pontes, jardins, cabanas, fontes) todas com proteção anti-árvore.
+4. **`ilha_dos_campos`** — sobre seu `203182c`, garantir **plantações extensas visíveis** + celeiro em escala cheia fiel a `conceitos/ilha_dos_campos.png` + **5–7 estruturas agrícolas aleatórias** (silos, estábulos, casas de fazenda, carroças, mercados rurais, moinhos menores) com proteção anti-árvore.
+5. **`ilha_do_japao`** — sobre seu `3cff755`, confirmar **0 troncos de sakura dentro dos telhados/santuário/torii**, visada clara da enseada e adicionar **4–6 estruturas japonesas/orientais aleatórias** fora da vila (casas de chá, pontes, santuários de montanha, pagodes menores) com proteção anti-árvore.
+6. **`ilha_das_estacoes`** *(passada rápida!)* — os 4 quadrantes climáticos, o Verão florido e os 3 postos (`picnic`, `apiary`, `season_stall`) já passaram `0` erros em `9xh3du20` (base `e0e8422`). **NÃO mexer nos biomas/terreno!** Apenas adicionar **4–6 estruturas sazonais aleatórias** espalhadas pelos 4 quadrantes (ex.: cabana de neve no Inverno, chalé de Outono, estufa/pavilhão na Primavera, torre/barraca no Verão) com `beforeVegetation` + `SmpOutpostGuard`.
+
+**Verificação mínima e entrega (até 11h05):** `compileJava processResources`, validação JSON, `git diff --check`, commits + patches (se houver compartilhados) e `--mudanca` por ID. Sem iniciar Minecraft pela trabalhadora.
+
+---
+
 Registre data, ordem, IDs das ilhas, worktree, branch, arquivos permitidos,
 resultado esperado, evidência exigida e verificação mínima.
 
@@ -149,6 +179,19 @@ Registre data, ordem, IDs, branch, commit, alterações por ilha para
 20/12 · Ordem D · ilha_do_japao · 3cff755. SmpSakuraVillage.java, tools/ilha_do_japao_enseada.patch e ficha. Aplicar o patch com git apply --ignore-space-change (JSON do checkout principal usa CRLF); verificação de aplicação passou. --mudanca "ilha_do_japao=vila deslocada para terraço da enseada com portal no acesso sul, caminho natural até a orla e proteção dos blocos dos oito modelos". Comparação direta mar.png de ik5b46rx com a referência confirmou ausência das construções na linha do horizonte, além dos quatro blocos substituídos do routes.txt. Compilação Java e processResources final aprovada em 35s (F:/Minecraft/PiratesWorldGen/ilha-02-build-20261220/build/compile-02-japan-final.log). Conferir 8/8, moradores, entrada desde o mar, torii, santuário visível, integridade de modelos, alçapão e sino; composição, paleta e relevo ainda pendem da inspeção no jogo.
 20/12 · Três correções disponíveis para integração e QA, 203182c, 9575996 e 3cff755. Nenhum novo completo ou aprovado nesta janela, déficit de dez. Pandas Vermelhos permanece no plano existente até prova do ponto da cabana; nenhum novo ID atribuído. Solicito próximo lote e devolutivas visuais dos três IDs modificados.
 
+
+### 20/12 · FLASH-2012-02 · entrega conjunta das seis ilhas · 10h (antes de 11h05)
+Base de trabalho e validação e0e84221b84297ae19c7ddbcaff1c07d0b61d307 em F:/Minecraft/PiratesWorldGen/ilha-02-flash-build. Commits isolados na codex/ilha-02, todos em patches limpos contra essa base. Aplicar em conjunto tools/ilha02_flash_comum.patch (87ccac3) e os seis patches listados abaixo; os incrementos de Campos 203182c e Japão 3cff755 já estão contidos nas respectivas diferenças. Comum inclui SmpFlashIslands02, chamada antes da vegetação, proteção dos blocos/vãos efetivos e integração dos modelos com salmoura.nbt. Todas as mudanças são restritas aos seis IDs de Flash. Os IDs encerrados/transferidos e Roseirais ficam fora do lote.
+
+- d51db85 · ilha_dos_pandas_vermelhos · tools/ilha_dos_pandas_vermelhos_flash.patch. --mudanca "ilha_dos_pandas_vermelhos=refugio costeiro de apoio efetivo protegido antes da flora, cinco encontros de bosque e nascimento de pandas em solos nativos". QA: ler FLASH02 maple lodge e cinco FLASH02 planned maple_ no log, conferir presença, dormitório com duas camas, passagem, fauna e serra.
+- 5f8b340 · ilha_linda · tools/ilha_linda_flash.patch. --mudanca "ilha_linda=bosque de carvalhos floridos grandes e cerejeiras, seis ruinas e jardins de porte integral na encosta e proteção dos modelos". QA: conferir os seis linda_ (ruína 21x22x18, monumento 37x11x37, pilares, jardim, fonte, templo), silhueta e baú de âmbar original.
+- e682cfe · ilha_do_amor · tools/ilha_do_amor_flash.patch. --mudanca "ilha_do_amor=bosque denso de cerejeiras e rosas floridas, seis jardins e encontros com lago e nascente costeira quando o terreno permite". QA: seis amor_ incluindo jardim com 36 células de água, fonte, jardins, poço, chalé; conferir coreto, piquenique, apiário e log FLASH02 amor waterfall source. Se faltar encaixe de nascente, a prova da cascata fica pendente.
+- 545494d · ilha_dos_campos · tools/ilha_dos_campos_flash.patch. --mudanca "ilha_dos_campos=celeiro costeiro protegido, faixa agrícola ampliada e seis estruturas rurais fora dos talhões". QA: celeiro, balcão e caminho costeiro, agricultura visível e seis campos_ (lavouras, casa, poço, pastor e acampamento).
+- 43ccc57 · ilha_do_japao · tools/ilha_do_japao_flash.patch. --mudanca "ilha_do_japao=aldeia da enseada protegida antes da vegetação com cinco novas peças japonesas pelo interior". QA: oito lotes originais, zero troncos dentro dos modelos, portal e sino, trilha da margem, cinco japao_ (templo, portão, residência alta, oficina, casa grande).
+- 5fe6f8c · ilha_das_estacoes · tools/ilha_das_estacoes_flash.patch. --mudanca "ilha_das_estacoes=cinco encontros protegidos e distribuídos nos quatro biomas sazonais". QA: cinco estacoes_ (duas no Inverno e uma por demais setor), quatro biomas e três postos anteriores preservados.
+
+Provas: compileJava processResources final BUILD SUCCESSFUL (F:/Minecraft/PiratesWorldGen/ilha-02-flash-build/build/compile-flash02-delivery.log), JSON parseado, git diff --check limpo, aplicação dos sete patches verificada em índice independente da revisão e0e8422 e reversão verificada no checkout de compilação. 33 modelos distintos de MVS/Towns and Towers/Create LTAB inspecionados nos dois ângulos em build/flash-views-*.jpg e amor-alternativas.jpg, dimensões e hashes em flash-assets-final.log, verificação das posições, estados e ausência de blocos perigosos em flash-model-validation.log. Biblioteca privada de teste em build/salmoura-flash.nbt. No principal, após aplicar os patches, executar python tools/ilha02_flash_assets.py --root C:/Projetos/Mod/PiratesWorldGen --output run/config/tpirateswg/smp-structures/salmoura.nbt para inserir somente os 33 modelos na biblioteca atual (preserva entradas anteriores); o mesmo extrator está incluído na regeneração de smp_salmoura.py. Se houver outros commits compartilhados após e0e8422, conciliar hunks com eles. Fichas atualizadas no patch. Nenhum cliente Minecraft iniciado pela trabalhadora, nenhuma ilha aprovada antes da prova visual. Disponível para integração imediata e QA em lote.
+
 ## Feedback · conta principal
 
 Registre data, ordem, IDs, resultado da integração, rodada, evidência do QA
@@ -258,3 +301,31 @@ Cliente `wd0vgmju` concluiu em 8m39s (`Gradle exit 0`, 45 capturas, 5 comparativ
 - **`ilha_das_estacoes`** (12 fotos; `season_stall` 24/24 e `apiary` 15/15 OK; `picnic` rejeitado em `[1108,-273]`): Rodada 2 (`#21`) move os 3 postos para `beforeVegetation` + `SmpOutpostGuard` agrupados na clareira ensolarada, triplica bosquetes/flores nativos no Verão e alinha câmera `-noite`.
 - **`ilha_dos_pandas`** (4 fotos; 22 pandas 100% open de dia, 40 à noite, zero degrau na foz, zero erros): Rodada 2 (`#22`) recalibra densidade para floresta exuberante em camadas (colmos altos + `ruBamboo` + `jungle_tree`) preservando vale estreito/clareira íntima e córrego contínuo sem xadrez de cobblestone.
 - **`bioma_woodland`** (6 fotos; `searchCoves` caiu em fallback `Y=94`, `trail=0 stream=0`, `fox_lodge` rejeitada): Rodada 2 (`#23`) otimiza `searchCoves` (< 1s, sem pathfinder no loop bruto), move `fox_lodge`/`fox_fire` para `beforeVegetation` + `SmpOutpostGuard` e garante riacho + trilha + vista costeira aberta.
+
+### 20/12 · 10h05 · Resultado `mqdk-client-9xh3du20` (seed 2235, 12 ilhas, exit 0) e ativação da `FLASH-2012-02` · principal
+
+Cliente `mqdk-client-9xh3du20` encerrou com **`Gradle exit 0` e ZERO falhas nos verificadores** (119 capturas, 168 PNGs substituídos podados, comparativos em `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/`). Revisão visual concluída e integrada em `e0e8422`:
+- **`ilha_dos_moinhos`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/ilha_dos_moinhos.jpg), 14 fotos): **CONCLUÍDA FLASH!** Cascata de 9/9 lotes descendo ambos os flancos ao cais, pás visíveis do mar, campos iluminados, carvalhos no flanco esquerdo, 0 erros e 0 árvores em estruturas. Não editar.
+- **`ilha_dos_estaleiros_abandonados`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/ilha_dos_estaleiros_abandonados.jpg), 9 fotos): **CONCLUÍDA FLASH!** 5/5 estruturas íntegras (`wreck_drydock` fiel a `dique-seco.png` com guindaste, turco, píeres, 7 nervuras + `wreck_mast` + `saw` + `garden_ruin` + `wood_camp`), 0 erros e 0 árvores em estruturas. Não editar.
+- **`ilha_dos_pandas`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/ilha_dos_pandas.jpg), 4 fotos): **CONCLUÍDA FLASH!** Bambuzal exuberante em camadas, riacho contínuo e pandas na margem, 100% selvagem, 0 erros. Não editar.
+- **`ilha_das_estacoes`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/ilha_das_estacoes.jpg), 12 fotos): **ENORME AVANÇO!** Verão florido exuberante, 4 estações nítidas e 3/3 postos aprovados com 0 erros. Só falta a passada rápida Flash de +4–6 estruturas aleatórias nos 4 quadrantes (sem mexer nos biomas).
+- **`bioma_woodland`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/bioma_woodland.jpg), 6 fotos): riacho até a praia + `fox_lodge` e `fox_fire` aprovados (0 erros); transferida junto com `bioma_baobab_savanna` (`9575996`) para `ilha-06`.
+- **`ilha_linda`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/ilha_linda.jpg), 6 fotos — recebida da `ilha-03`): baú de âmbar + `garden_ruin` + `picnic` passaram `0` erros, mas a ilha está um morro pelado com uma mini-ruína — aplicar `FLASH-2012-02` (grandes árvores floridas + arcos/ruínas monumentais + 5–7 estruturas aleatórias).
+- **`ilha_do_amor`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/ilha_do_amor.jpg), 7 fotos — recebida da `ilha-03`): `bandstand`, `apiary`, `picnic` passaram `0` erros, mas a vegetação atual são árvores cônicas finas/escuras e esparsas — aplicar `FLASH-2012-02` (bosque florido rosa/cerejeira denso + rosas + cascata/lagoa + luz noturna + 5–7 estruturas aleatórias).
+- Confirmado recebimento de `203182c` (`ilha_dos_campos`) e `3cff755` (`ilha_do_japao`) — seguir diretamente com a ordem `FLASH-2012-02` até **11h05 -03:00**.
+
+### 20/12 · 10h39 · `FLASH-2012-02` (`5fe6f8c`) integrado e em QA (`mqdk-client-ukdlx2hk`) · principal
+
+- **EXCELENTE TRABALHO!** Todas as 6 ilhas (`ilha_dos_pandas_vermelhos`, `ilha_linda`, `ilha_do_amor`, `ilha_dos_campos`, `ilha_do_japao`, `ilha_das_estacoes`) e os 33 modelos foram integrados, compilados e já entraram no cliente descartável `mqdk-client-ukdlx2hk` (seed 2235). Aguardar retorno visual da rodada (sem novas edições até o parecer).
+
+
+### 20/12 · 11h50 · CONCLUÍDO 100% (6/6 Flash aprovadas em `mqdk-client-ukdlx2hk`) · principal
+
+- **TODAS AS 6 ILHAS DA `FLASH-2012-02` FORAM INSPECIONADAS VISUALMENTE E FECHADAS NA FILA (`fila-salmoura.json`):**
+  1. `ilha_dos_pandas_vermelhos` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_dos_pandas_vermelhos.jpg), 4 fotos) — floresta densa de bordos outonais, cabana de observação visível e descobertas protegidas. **CONCLUÍDA.**
+  2. `ilha_linda` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_linda.jpg), 6 fotos) — salto enorme com árvores floridas exuberantes, cerejeiras, prados e ruínas/descobertas protegidas. **CONCLUÍDA.**
+  3. `ilha_do_amor` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_do_amor.jpg), 7 fotos) — cerejeiras densas, roseiras, coreto/apiário/piquenique e descobertas limpas. **CONCLUÍDA.**
+  4. `ilha_dos_campos` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_dos_campos.jpg), 4 fotos) — encostas douradas de cevada/lavoura, fauna rural e estruturas agrícolas protegidas. **CONCLUÍDA.**
+  5. `ilha_do_japao` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_do_japao.jpg), 13 fotos) — 8 estruturas da vila íntegras com 0 troncos dentro das peças e novas descobertas orientais. **CONCLUÍDA.**
+  6. `ilha_das_estacoes` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_das_estacoes.jpg), 12 fotos) — 4 estações nítidas + Verão florido + 3 postos + 5 novas estruturas sazonais sem árvores dentro. **CONCLUÍDA.**
+- **SEU LOTE DE SALMOURA ESTÁ 100% ENCERRADO (9/9 contando `moinhos`, `estaleiros` e `pandas` de `9xh3du20`)!** Excelente entrega — pode encerrar ou aguardar nova ordem para outro mar.

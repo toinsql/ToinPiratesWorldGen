@@ -54,3 +54,11 @@ A trilha procura chão seco em degraus de até um bloco do lado da oficina até 
 ## 20/12 · Alternativas de acesso entre cordas e acampamento
 
 No reteste x0_7xp0f, seed 2235, o acampamento voltou a gerar em (8776,79,−4664), mas o log às 00h33 registrou no dry camp trail. A oficina e as seis cordas aparecem na nova vista. A busca antiga começava em uma coordenada com duas chegadas possíveis. A nova procura testa os quatro lados do acampamento, até três bordas da oficina e um corredor de até 108 blocos de cada lado do eixo, sempre a seco e com até um bloco de desnível por passo. O aviso inclui o número de entradas válidas e, quando encontra uma rota, o log registra as duas pontas e o comprimento. Preservados o modelo, a vegetação e o barril. compileJava e compilação do patch passaram. Confirmar no próximo mundo a trilha contínua após a vegetação, o acesso ao barril e o percurso de volta para afinar e tocar o disco.
+
+## 20/12 · Varanda iluminada à beira da lagoa
+
+A inspeção de x0_7xp0f mostra as seis cordas e a oficina intactas, mas a chegada se parece com uma praça vazia. A frente do mesmo conjunto ganha varanda baixa de madeira, bancos laterais e luz junto à lagoa. Mantidos o toca-discos do bardo, os seis blocos de nota, o balcão e o ponto do acampamento. Não altera a busca da trilha de f1996f1, que ainda não foi retestada. compileJava e compilação conjunta passaram. Provar a visada e a caminhada desde a margem até o barril, afinação, troca e reprodução do disco.
+
+## 20/12 · FLASH-2012-03 · Oficina maior e descobertas pelo violão
+
+Mantidas as seis cordas, bancada, varanda e troca. A vila costeira villa é o anexo fechado de madeira da oficina e procura encaixe seco perto da lagoa. A ilha recebe também coreto bandstand, loft, apiary, coop e lodge em pontos diferentes do corpo e do braço. Examinei as duas vistas dos seis modelos CTOV locais. A fogueira com barril conserva sua busca original e ainda é o único destino da trilha. As novas peças e o acampamento são colocados antes da vegetação, com proteção de piso, telhado e células efetivas. Provar desenho da oficina, seis linhas, caminhada, afinação, troca e música em jogo. Compilação conjunta passou.

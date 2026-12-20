@@ -1,6 +1,7 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -8,15 +9,22 @@ import net.minecraft.nbt.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLPaths;
 
 /** The roof covers the sorting barrels. Original shore planks at x=0, water stairs at x=19. */
 final class SmpMailPier {
     private static final SmpModels.Model PIER=load();
 
     private static SmpModels.Model load() {
-        var mod=ModList.get().getModFileById("dungeons_arise");
-        if(mod==null)return null;
-        var path=mod.getFile().findResource("data","dungeons_arise","structure","fishing_hut","fishing_hut_main.nbt");
+        var path=FMLPaths.CONFIGDIR.get().resolve("tpirateswg/smp-structures/ilha_dos_correios_cais.nbt");
+        if(!Files.isRegularFile(path)) {
+            var mod=ModList.get().getModFileById("dungeons_arise");
+            if(mod==null) {
+                com.mojang.logging.LogUtils.getLogger().warn("Missing postal quay palette {}",path);
+                return null;
+            }
+            path=mod.getFile().findResource("data","dungeons_arise","structure","fishing_hut","fishing_hut_main.nbt");
+        }
         try {
             var tag=NbtIo.readCompressed(path,NbtAccounter.create(4L<<20));
             var palette=tag.getList("palette",Tag.TAG_COMPOUND);

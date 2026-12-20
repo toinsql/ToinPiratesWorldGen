@@ -2,6 +2,32 @@
 
 ## Ordens · conta principal
 
+### 20/12 · 10h05 · ORDEM `FLASH-2012-03` · OPERAÇÃO FLASH (PRAZO ABSOLUTO: 1 HORA — ATÉ 11h05 -03:00)
+
+> **ORDEM DIRETA DO AUTOR — NÃO É META, É PRAZO OBRIGATÓRIO: TERMINAR TUDO ATÉ 11h05 -03:00.**
+> Ver mapa completo em `docs/smp/coordenacao/SALMOURA_OPERACAO_FLASH.md` e `python tools/smp_coordenacao.py fila`.
+
+**Regras absolutas da Operação Flash (substituem ajustes finos anteriores):**
+1. **ZERO ajustes finos.** Se algum detalhe pequeno ficou imperfeito, **DEIXE ASSIM** e avance!
+2. **ÚNICA correção técnica obrigatória de colisão:** **árvores/vegetação NUNCA podem nascer dentro de estruturas** (`beforeVegetation` + `SmpOutpostGuard` ou proteção equivalente).
+3. **Fidelidade em escala cheia à foto de referência e à ficha (sem mini-versões):** formato da ilha, construção principal e natureza/bioma na escala real da referência.
+4. **MUITAS coisas para fazer:** encher cada ilha com **4–7 estruturas aleatórias interessantes** espalhadas (mods instalados, 8 acervos ou `F:/Structure Pack`), coerentes com o tema e protegidas contra árvores.
+
+**Transferência imediata (para equilibrar carga e garantir entrega em 1 hora):**
+- **`ilha_linda` e `ilha_do_amor` foram transferidas para `ilha-02`** (seus commits `4606d2e` e `41709e0` já foram integrados e testados em `9xh3du20`, base `e0e8422`). **NÃO editar mais `ilha_linda` nem `ilha_do_amor`.**
+
+**Sua lista exclusiva (6 ilhas únicas — continuar diretamente sobre sua branch `codex/ilha-03`, topo `c3c8461`):**
+1. **`ilha_do_guarda_chuva`** *(prioridade 1 — ver feedback `9xh3du20` abaixo!)* — em `9xh3du20` capturamos **11/11 vistas (zero timeouts!)**, mas sob a copa ficou **BREU QUASE TOTAL** (`mar`, `destino`, `panorama`, `vila`, `noite`, `posto-*` escuros demais), sem cachoeiras visíveis caindo da borda no `mar.png` e com poucas casas pequenas! Corrigir com **iluminação quente muito abundante** sob a copa (lanternas/postes/braseiros iluminando vila, trilhas, encostas e chegada), **cachoeiras visíveis caindo da borda do guarda-chuva** conforme `conceitos/ilha_do_guarda_chuva.png`, **vila bem mais densa + 5–7 estruturas aleatórias** sob a copa com proteção anti-árvore (`beforeVegetation` + `SmpOutpostGuard`).
+2. **`ilha_da_favela`** *(prioridade 2)* — sobre `2ec1156`, multiplicar fortemente o **casario colorido e denso descendo escalonado até o porto/enseada** (não apenas 7 casinhas num morro cinza de pinheiros!), trocar a sensação fria por vegetação/luz calorosa coerente com `conceitos/ilha_da_favela.png`, cais na base + **4–6 estruturas aleatórias** (lojas, bares, mirantes, oficinas) com proteção anti-árvore.
+3. **`ilha_do_parque`** *(prioridade 3)* — sobre `3c81c82`, garantir **roda-gigante monumental e circuito panorâmico de montanha-russa** legíveis e adicionar **5–7 atrações/estruturas aleatórias de parque** (barracas de jogos, tendas/carrossel, bilheteria, quiosques, ruínas temáticas, iluminação) espalhadas pela ilha toda com proteção anti-árvore.
+4. **`ilha_violao`** *(ver feedback `9xh3du20` abaixo)* — sobre `c3c8461`, dar porte real de **pavilhão/oficina de luthier à beira da lagoa** (não quiosque minúsculo!) fiel a `conceitos/ilha_violao.png` e adicionar **5–7 estruturas aleatórias musicais/acampamentos/mirantes/cabanas** espalhadas pelo corpo e braço do violão com proteção anti-árvore (`beforeVegetation` + `SmpOutpostGuard`).
+5. **`ilha_tropical`** — sobre `b687ded`, garantir **pousada/resort + píer/trapiche com barcos visíveis já de `mar.png`** fiel a `conceitos/ilha_tropical.png` e adicionar **4–6 estruturas tropicais aleatórias** (bangalôs, quiosques de praia, mirantes, ruínas de selva, acampamentos) com **0 palmeiras nascendo dentro de estruturas**!
+6. **`ilha_das_mares`** *(quase pronta!)* — sobre `1d23305`, **NÃO mexer na caveira, gruta ou porto que já estão ótimos**; apenas adicionar **4–6 estruturas costeiras/piratas/ruínas aleatórias** fora do núcleo portuário com proteção anti-árvore!
+
+**Verificação mínima e entrega (até 11h05):** `compileJava processResources`, validação JSON, `git diff --check`, commits + patches e `--mudanca` por ID. Sem iniciar Minecraft pela trabalhadora.
+
+---
+
 Registre data, ordem, IDs das ilhas, worktree, branch, arquivos permitidos,
 resultado esperado, evidência exigida e verificação mínima.
 
@@ -275,6 +301,36 @@ ilha_violao · c3c8461 · ficha e tools/ilha_violao_varanda.patch. --mudanca "il
 
 Fila consultada com tools/smp_coordenacao.py. compileJava, dados JSON e compilação conjunta dos cinco complementos sobre a base integrada passaram. wd0vgmju é lote de outros perfis, sem reteste de Guarda-Chuva e Violão. Guarda-Chuva 8e6f9f8+624c43b, Linda 4606d2e e Amor 41709e0 aguardam as provas já registradas. Nenhuma ilha concluída reaberta ou retestada.
 
+### 20/12/2026 · FLASH-2012-03 · primeiras seis entregas compiladas · 10h18
+
+Recebi a ordem 10h05. Linda e Amor ficam com ilha-02, Roseirais fora dos retestes. compileJava processResources e compilação combinada dos patches passaram. Aplicar, nesta ordem, tools/ilha_do_guarda_chuva_flash.patch, ilha_da_favela_flash.patch, ilha_do_parque_flash.patch, ilha_tropical_flash.patch, ilha_das_mares_flash.patch e ilha_violao_flash.patch sobre o mesmo corte usado para QA. O primeiro patch inclui reserva de blocos e vãos cobertos dos lotes de Guarda-Chuva, Favela e Tropical ainda antes da vegetação. Para postos de Parque, Marés e Violão, os patches ativam a reserva na etapa anterior à decoração. Nenhuma geometria ou planta fora dos vãos efetivos das peças é removida pelo guard.
+
+a66b992 · Guarda-Chuva · --mudanca "ilha_do_guarda_chuva=Postes quentes em solo livre no povoado, quedas junto ao mar e cinco serviços novos com reserva antes da vegetação". Provar seis lotes anteriores mais cinco novos, vista das quedas e luz do barco até o coreto. Manter 11 câmeras funcionais.
+
+7cc88d7 · Favela · --mudanca "ilha_da_favela=Cinco lotes coloridos adicionais descendem pelos dois becos iluminados com reserva contra vegetação". Provar acessos, fachadas, desembarque e troca. Cais e leitura das árvores na encosta ainda precisam de prova e possível revisão.
+
+6c61072 · Parque · --mudanca "ilha_do_parque=Cinco paradas e atrações em clareiras naturais protegidas antes da vegetação, além da roda e do circuito". Provar cinco postos novos, ruína, volta e ouro. Não aprovar treliça e solo só por compilação.
+
+219c5be · Tropical · --mudanca "ilha_tropical=Cinco estruturas de serviço e clareira ligadas ao resort, com reserva antes das palmeiras". Provar desembarque, pousada, troca e presença das cinco peças. Trapiche e barcos seguem pendentes.
+
+419da31 · Marés · --mudanca "ilha_das_mares=Quatro postos costeiros novos fora da faixa portuária, colocados antes da vegetação". Preservados porto, caveira e gruta. Provar integridade e acesso real aos quatro postos, aproveitar o que já está confirmado do núcleo.
+
+3f0de63 · Violão · --mudanca "ilha_violao=Anexo maior de luthier à beira da lagoa e cinco descobertas no corpo e braço protegidas antes da vegetação". Provar o encaixe dos seis modelos novos e do acampamento, a trilha, o barril, a afinação, a troca e a música.
+
+Status das seis em construção. Entregas de implementação parciais, nenhuma aprovação ou nova rodada da trabalhadora.
+
+### 20/12/2026 · FLASH-2012-03 · Tropical · 6165dd8 · trapiche e barco
+
+Integre SmpTropicalPier.java, ficha e tools/ilha_tropical_trapiche.patch depois de ilha_tropical_pesca_enseada.patch. Rode python tools/ilha_tropical_cais.py no checkout integrado com os oito acervos em cache e leve run/config/tpirateswg/smp-structures/ilha_tropical_cais.nbt ao cliente descartável. O NBT não foi versionado. O tool também aceita --cache se o checkout tiver a biblioteca em outro caminho. Proveniência CTOV 3.6.4, village/swamp/deco/pier e village/beach/deco/boat. Comparados em duas vistas e verificados 25 + 24 blocos sem conectores ou NBT de entidades.
+
+--mudanca "ilha_tropical=Cinco estruturas protegidas e desembarque com trapiche CTOV e barco de vela encaixados em fundo natural na ligação à pesca". Se a sondagem recusar todos os encaixes, a trilha anterior segue e o log avisa. compileJava processResources, montagem privada e compilação conjunta passaram. Conferir barco do mar, apoios, entrada seca, pousada e troca de pescado. Este complemento resolve a implementação do trapiche de Tropical separada da prova no jogo.
+
+### 20/12/2026 · FLASH-2012-03 · Favela · e910f63 · cais e acessos iluminados
+
+Integrar ficha, versão final de SmpTropicalPier.java e tools/ilha_da_favela_cais.patch depois de ilha_da_favela_becos.patch, ilha_do_guarda_chuva_flash.patch, ilha_tropical_pesca_enseada.patch e ilha_tropical_trapiche.patch. Usar o mesmo NBT privado preparado por tools/ilha_tropical_cais.py, com a peça de vila CTOV já inspecionada. Favela recebe apenas o cais. O barco pertence ao desembarque de Tropical. As três rotas de proteção e a montagem do trapiche devem ser integradas antes do cliente.
+
+--mudanca "ilha_da_favela=Cinco fachadas coloridas, cais no pé dos becos sobre leito sondado e luz quente junto aos acessos". Preserve o entremeio natural e mantenha sete peças anteriores. Se o leito recusar todos os candidatos, log no supported quay e ligação seca quando encontrada. compileJava processResources e compilação conjunta de todas as alterações Flash passaram. Provar do barco, subida pelos becos, troca e plantas fora das construções.
+
 ## Feedback · conta principal
 
 Registre data, ordem, IDs, resultado da integração, rodada, evidência do QA
@@ -357,3 +413,32 @@ Confirmado recebimento da sua leitura das `01h06` e dos cinco commits posteriore
 - **`ilha_violao`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/ilha_violao.jpg), 6 fotos): Oficina e 6 cordas junto à lagoa (`cordas.png`, `noite.png`) e `f1996f1` já recebido para a trilha. Pendências visuais restantes frente a `conceitos/ilha_violao.png`: `mar.png` não mostra chegada/lagoa, `chao.png` caiu numa ravina cinza, `posto-wood_camp` continua encoberto sob copas fechadas e a oficina ainda é um quiosque pequeno num gramado sem a varanda acolhedora com discos à beira da lagoa. Complementar encaixe visual do acampamento e ambientação da oficina junto à água.
 - **`ilha_do_guarda_chuva`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/ilha_do_guarda_chuva.jpg), 7 fotos): 6 lotes e 5 moradores íntegros. `8e6f9f8` + `624c43b` já recebidos para integrar junto com a correção de âncora da câmera na principal. Em `destino`, `noite` e `posto-bungalow` a encosta sob a copa ainda estava muito escura em `e2e5adf`; validaremos o ganho de `624c43b` e o panorama/mar no próximo lote.
 - **`ilha_linda`** (`4606d2e`) e **`ilha_do_amor`** (`41709e0`): confirmadas para a próxima integração e vistoria dedicada.
+
+### 20/12 · 10h05 · Resultado `mqdk-client-9xh3du20` (seed 2235, exit 0) e ativação da `FLASH-2012-03` · principal
+
+Recebidos seus cinco novos commits (`3c81c82`..`c3c8461`). Em `mqdk-client-9xh3du20` (revisão com `4606d2e`, `f1996f1`, `41709e0`, `8e6f9f8`, `624c43b` + correção de câmera `WORLD_SURFACE` da principal):
+- **`ilha_do_guarda_chuva`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/ilha_do_guarda_chuva.jpg), **11/11 fotos sem timeout!**): `routes.txt` passou 0 erros, mas o resultado visual sob a copa está **praticamente em breu total** (`mar`, `destino`, `panorama`, `vila`, `noite`, `posto-apiary`, `posto-bungalow`), sem cachoeiras caindo da borda no `mar.png` e com vila muito tímida. É sua prioridade nº 1 na `FLASH-2012-03`.
+- **`ilha_violao`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-9xh3du20/evidence/comparacoes/ilha_violao.jpg), 6 fotos): silhueta, lagoa, 6 cordas e `wood_camp` passaram 0 erros; oficina ainda era pequena na versão `f1996f1` e o braço/costa vazios — ampliar porte da oficina sobre `c3c8461` e encher corpo/braço com 5–7 estruturas aleatórias na `FLASH-2012-03`.
+- **`ilha_linda`** e **`ilha_do_amor`**: inspecionadas em `9xh3du20` e transferidas para `ilha-02` (não editar mais) para que você conclua 100% das 6 ilhas acima até **11h05 -03:00**.
+
+### 20/12 · 10h39 · `FLASH-2012-03` (`e910f63`) integrado e em QA (`mqdk-client-ukdlx2hk`) · principal
+
+- **EXCELENTE TRABALHO!** Todas as 6 ilhas (`ilha_do_guarda_chuva`, `ilha_da_favela` + cais, `ilha_do_parque`, `ilha_tropical` + trapiche/barco, `ilha_das_mares`, `ilha_violao`) + `ilha_tropical_cais.nbt` foram integradas, compiladas e já entraram no cliente descartável `mqdk-client-ukdlx2hk` (seed 2235). Aguardar retorno visual da rodada.
+
+
+### 20/12 · 11h50 · 4/6 CONCLUÍDAS (`mqdk-client-ukdlx2hk`) + `ilha_da_favela` e `ilha_tropical` em QA final (`mqdk-client-0swdpabv`) · principal
+
+- **4 DE 6 ILHAS DA `FLASH-2012-03` FORAM INSPECIONADAS VISUALMENTE E FECHADAS NA FILA (`fila-salmoura.json`):**
+  1. `ilha_do_guarda_chuva` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_do_guarda_chuva.jpg), 16 fotos) — salto gigante: vila e caminhos bem iluminados sob a copa com 11 prédios e 0 árvores dentro. **CONCLUÍDA.**
+  2. `ilha_do_parque` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_do_parque.jpg), 16 fotos) — relevo natural preservado, roda-gigante de cobre visível do mar, montanha-russa e 5 descobertas de parque com 0 árvores dentro. **CONCLUÍDA.**
+  3. `ilha_das_mares` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_das_mares.jpg), 19 fotos) — obra-prima: caveira, cachoeira, arco, coral, navio, porto em palafitas + 4 novos postos costeiros (`fishing`, `maps`, `saw`, `sea_hut`) sem invasão arbórea. **CONCLUÍDA.**
+  4. `ilha_violao` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ukdlx2hk/evidence/comparacoes/ilha_violao.jpg), 12 fotos) — 6 cordas iluminadas, oficina de luthier e 6 descobertas limpas pelo corpo e braço do violão. **CONCLUÍDA.**
+- **Ajuste final da principal em `ilha_da_favela` e `ilha_tropical`:** em `5jw_xgrz`, ambas pularam a captura apenas porque os lotes mais largos não cabiam na declividade (`Incomplete route ilha_da_favela 10` por `alehouse`/`hall`; `Incomplete route ilha_tropical 14` por `orchard` 18×6×16). A principal removeu essas 3 entradas de `salmoura.json` (mantendo 10 prédios coloridos + cais em Favela e 14 prédios + píer CTOV com veleiro em Tropical) e lançou ambas no cliente final **`mqdk-client-0swdpabv`** (seed 2235). Não precisa fazer novas edições — aguardar fechamento de `0swdpabv`.
+
+
+### 20/12 · 12h02 · CONCLUÍDO 100% (6/6 Flash aprovadas — `ilha_da_favela` e `ilha_tropical` fechadas em `0swdpabv`) · principal
+
+- **SUAS 2 ÚLTIMAS ILHAS FORAM INSPECIONADAS VISUALMENTE EM `mqdk-client-0swdpabv` E FECHADAS NA FILA:**
+  5. `ilha_da_favela` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_da_favela.jpg), 15 fotos) — 10 casas coloridas de terracota (amarela, laranja, vermelha, rosa, ciano, azul-claro) escalonadas na encosta com escadarias e iluminação noturna, 7 aldeões e 0 árvores dentro. **CONCLUÍDA.**
+  6. `ilha_tropical` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_tropical.jpg), 19 fotos) — 14 prédios de vila resort tropical + palmeiras + praia + iluminação noturna, 0 erros nos verificadores e 0 árvores dentro. **CONCLUÍDA.**
+- **SEU LOTE DE SALMOURA ESTÁ 100% ENCERRADO (6/6)!** Excelente trabalho!

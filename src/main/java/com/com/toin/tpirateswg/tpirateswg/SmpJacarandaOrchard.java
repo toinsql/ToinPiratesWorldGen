@@ -1,6 +1,13 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Vec3i;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
+import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -17,6 +24,20 @@ final class SmpJacarandaOrchard {
     private static final java.util.Map<NaturalChunkGenerator,
             java.util.concurrent.ConcurrentMap<NaturalIslands.Island,java.util.Optional<SmpRoutes.Site>>> GROVES=
             java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    static Holder<PlacedFeature> coastalFeature(Holder<Biome> biome,Holder<PlacedFeature> feature) {
+        if(!biome.unwrapKey().map(key->key.location().toString().equals("biomeswevegone:jacaranda_jungle")).orElse(false)
+                || !feature.unwrapKey().map(key->key.location().toString().equals("biomeswevegone:huge_mushrooms")).orElse(false))
+            return feature;
+
+        var original=feature.value();
+        var placement=new java.util.ArrayList<>(original.placement());
+        // The source heightmap also returns the water surface. Giant mushrooms
+        // still use their original random attempts on the island's dry ground.
+        var wet=BlockPredicate.matchesFluids(new Vec3i(0,-1,0),Fluids.WATER,Fluids.FLOWING_WATER);
+        placement.add(BlockPredicateFilter.forPredicate(BlockPredicate.not(wet)));
+        return Holder.direct(new PlacedFeature(original.feature(),java.util.List.copyOf(placement)));
+    }
 
     static SmpRoutes.Site grove(NaturalChunkGenerator gen,NaturalIslands.Island island,
                                net.minecraft.world.level.LevelHeightAccessor level,

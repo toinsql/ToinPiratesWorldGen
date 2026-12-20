@@ -507,6 +507,9 @@ def verify(run, island, require_fleet=False):
                     for side in (1,-1):
                         doors.setdefault(name,[]).append((wx+side*dx,cy+y,wz+side*dz))
             checked += 1
+            if island == "ilha_real_dominada" and name in {"royal_escort", "royal_cutter"} and expected == "minecraft:white_wool":
+                sail_axis = u if turn % 2 == 0 else v
+                expected = "minecraft:red_wool" if (y + 2*sail_axis) % 9 == 0 else "minecraft:black_wool"
             if name == "archery" and expected == "minecraft:target":
                 # The two targets look west in the original CTOV archery range.
                 dx, dz = ((-1,0),(0,-1),(1,0),(0,1))[turn]
