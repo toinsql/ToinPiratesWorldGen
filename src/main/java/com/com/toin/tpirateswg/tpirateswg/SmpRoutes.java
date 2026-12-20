@@ -53,6 +53,7 @@ final class SmpRoutes {
         }
     }
     private final Map<NaturalIslands.Island,List<List<Point>>> circusWalks = new ConcurrentHashMap<>();
+    private final Map<NaturalIslands.Island,Point> orchardLandings=new ConcurrentHashMap<>();
     private final Map<NaturalIslands.Island,Site> piers=new ConcurrentHashMap<>();
     private final Map<NaturalIslands.Island,Site> greekQuays=new ConcurrentHashMap<>();
     private final Map<NaturalIslands.Island,List<Site>> plans=new ConcurrentHashMap<>();
@@ -73,6 +74,7 @@ final class SmpRoutes {
 
     private List<Site> solve(NaturalChunkGenerator gen, NaturalIslands.Island i, LevelHeightAccessor level,
                              RandomState random, SmpPorts district, int offset) {
+            boolean orchard=district.id().equals(SmpWomenOrchard.ID);
             boolean coastalMill=offset!=Integer.MIN_VALUE;
             var result=new ArrayList<Site>();
             long begin=System.nanoTime();
@@ -84,6 +86,7 @@ final class SmpRoutes {
             boolean postal=district.id().equals("ilha_dos_correios");
             int coastZ=postal ? district.centerZ(i)+district.coastSetback() : 0;
             var network=new java.util.LinkedHashSet<Point>();
+            List<Point> postalLanding=List.of();
             var plots=new java.util.HashSet<Point>();
             var paths=new ArrayList<List<Point>>();
             java.util.function.ToIntFunction<Point> surface=p->{
@@ -97,6 +100,8 @@ final class SmpRoutes {
                 boolean pavilion = SmpCircusPavilion.NAME.equals(name);
                 var rng=new SplittableRandom(i.salt()^name.hashCode());
                 Site best=null;
+                List<Point> bestLanding=List.of();
+                boolean range=SmpWomenOrchard.RANGE.equals(name);
                 double min=Double.POSITIVE_INFINITY;
                 List<Point> bestPath=List.of();
                 // The island defines the density, not the coordinates of individual buildings.
@@ -117,29 +122,40 @@ final class SmpRoutes {
                     ox+=offset;
                     oz=SmpGrainIsland.coastalTarget(i,ox);
                 }
+                if(postal && index>0 && !postalLanding.isEmpty()) {
+                    var frontage=SmpMailCoast.frontage(postalLanding,result.getFirst(),name,index);
+                    ox=frontage.x();
+                    oz=frontage.z();
+                    radius=0;
+                }
+                if(SmpLavenderDuet.STAGE.equals(name))oz+=31;
                 int tx=ox+(int)(radius*Math.cos(bearing)),tz=oz+(int)(radius*Math.sin(bearing));
                 boolean marbleHall=SmpGreekExchange.NAME.equals(name);
                 if(marbleHall)tz+=46;
+                if (orchard && index==0) tz=SmpGrainIsland.coastalTarget(i,ox);
                 // Only widen the search after the compact postal district fails to fit.
                 int attempts = marbleHall ? 1200 : pavilion ? 820 : district.id().equals("ilha_do_circo") ? 480 : postal && index>0 ? 560 : 240;
+                if (orchard) attempts=index==0?760:range?680:430;
                 for(int n=0;n<attempts;n++) {
                     if(n>(pavilion ? 170 : postal && index>0?120:60) && best!=null)break;
                     int turn=rng.nextInt(4);
-                    if(coastalMill && index==0)turn=0;
+                    if(coastalMill && index==0 || orchard && (index==0 || range))turn=0;
                     boolean hall=SmpGreekExchange.NAME.equals(name);
                     if(hall)turn=0;
                     var source=hall?SmpGreekExchange.model(turn):SmpModels.coastal(name,turn);
                     if(source==null)break;
-                    var model=district.theme().equals("heights")?SmpFavela.facade(name,source):source;
+                    var model=orchard && !range ? SmpWomenOrchard.architecture(source)
+                            : district.theme().equals("heights")?SmpFavela.facade(name,source):source;
                     int span = marbleHall ? Math.min(300,54+n/2) : pavilion ? Math.min(330,54+n/2) : index==0?54+n/2:postal?10+n/6:10+n/3;
                     int lateral=marbleHall?span+30:span;
                     int x=tx+rng.nextInt(-lateral,lateral+1),z=tz+rng.nextInt(-span,span+1);
-                    if(marbleHall && i.interior(x,z)>108)continue;
+                    if(marbleHall && n<120 && i.interior(x,z)>108)continue;
                     if(i.interior(x,z)<Math.max(model.width(),model.length())+16 ||
                             result.stream().anyMatch(site->postal ?
                                     Math.abs(x-site.x())<(model.width()+site.model().width()+1)/2+2 &&
                                     Math.abs(z-site.z())<(model.length()+site.model().length()+1)/2+2 :
                                     site.overlaps(x,z,model)))continue;
+                    if (orchard && index>0 && z>oz && Math.abs(x-ox)<model.width()/2+14)continue;
                     if(coastalMill && index>0 && z>oz && Math.abs(x-ox+5)<model.width()/2+8
                             && !name.equals("grain_wheat") && !name.equals("grain_harvest"))continue;
                     double distance=Math.hypot(x-tx,z-tz);
@@ -154,7 +170,8 @@ final class SmpRoutes {
                         distance+=5*Math.abs(i.interior(x,z)-25);
                         if(i.interior(x,z+38)>0)distance+=90;
                     }
-                    int maxSlope = pavilion ? SmpCircusPavilion.MAX_SUPPORT + 3 : 1;
+                    int maxSlope = marbleHall ? SmpGreekExchange.SUPPORT_DEPTH
+                            : pavilion ? SmpCircusPavilion.MAX_SUPPORT + 3 : range ? 3 : 1;
                     int lo=320,hi=-64;
                     int dx=Math.max(1,model.width()/2-1),dz=Math.max(1,model.length()/2-1);
                     for(int k=0;k<9;k++) {
@@ -165,16 +182,36 @@ final class SmpRoutes {
                         if(lo<64 || hi-lo>maxSlope || index>0 && distance+32*(hi-lo)>=min)break;
                     }
                     if(lo<64 || hi-lo>maxSlope || hi>245 || index>0 && distance+32*(hi-lo)>=min)continue;
-                    if(coastalMill && index==0 && !SmpGrainIsland.visible(heights,x,hi,z,i,gen,level,random))continue;
+                    if((coastalMill || orchard) && index==0 && !SmpGrainIsland.visible(heights,x,hi,z,i,gen,level,random))continue;
                     double score=32*(hi-lo)+distance;
-                    if(index==0)score-=(postal ? .5 : 2)*(lo-64);
-                    else if(downhill) {
+                    if(index==0) {
+                        score-=(postal ? .5 : 2)*(lo-64);
+                        if(district.theme().equals("heights")) {
+                            // Give the lower houses a view corridor through the sea-facing saddle.
+                            int coast=district.centerZ(i)+district.coastSetback();
+                            int run=Math.max(16,coast+24-z);
+                            for(int step=12;step<run;step+=12) {
+                                double view=lo+8+(65-lo-8)*(double)step/run;
+                                score+=Math.max(0,heights.at(x,z+step)-view)*.8;
+                            }
+                        }
+                    } else if(downhill) {
                         int wanted=result.getFirst().y()-2-2*((index-1)/branches);
                         score+=Math.abs(hi-wanted)*4;
                     } else score+=Math.abs(hi-result.getFirst().y())*2;
                     if(district.id().equals("ilha_do_japao")) {
                         if(index==0)score-=3*(lo-64);
                         else score+=Math.max(0,hi+Math.min(index,5)-result.getFirst().y())*4;
+                    }
+                    if(district.theme().equals("resort") && index==0) {
+                        // Prefer a bay-facing roof that can be seen from the tide line.
+                        int coast=district.centerZ(i)+district.coastSetback();
+                        int run=Math.max(16,coast+24-z);
+                        score+=Math.max(0,district.centerZ(i)-z)*1.25;
+                        for(int step=8;step<run;step+=8) {
+                            double view=lo+5+(65-lo-5)*(double)step/run;
+                            score+=Math.max(0,heights.at(x,z+step)-view);
+                        }
                     }
                     if(score<min) {
                         int floor=style.aboveGround().contains(name)?lo+1:lo;
@@ -195,13 +232,14 @@ final class SmpRoutes {
                                     floor=Math.max(floor,h);
                                 }
                             }
-                            if(floor-lo>1)continue;
+                            if(floor-lo>maxSlope)continue;
                         }
                         if (pavilion) {
                             floor = SmpCircusPavilion.floor(model,x,lo,z,heights);
                             if (floor == Integer.MIN_VALUE) continue;
                         }
-                        var site=new Site(name,x,floor,z,turn,model);
+                        var site=new Site(name,x,range?hi:floor,z,turn,model);
+                        if (range && !SmpWomenOrchard.rangeFits(site,heights))continue;
                         if(site.exposedFlowers() || network.stream().anyMatch(p->SmpLanes.inside(site,p)))continue;
                         java.util.function.ToIntFunction<Point> ground=p->
                                 SmpLanes.inside(site,p)?SmpPathfinder.BLOCKED:surface.applyAsInt(p);
@@ -211,7 +249,7 @@ final class SmpRoutes {
                             int lowerBound=network.isEmpty()?0:SmpPathfinder.distance(access,network);
                             if(score+(lowerBound+1)*.18>=min)continue;
                             int entryHeight=ground.applyAsInt(access);
-                            if(entryHeight==SmpPathfinder.BLOCKED || Math.abs(entryHeight-floor)>1)continue;
+                            if(entryHeight==SmpPathfinder.BLOCKED || Math.abs(entryHeight-site.y())>1)continue;
                             var route=network.isEmpty()?List.of(access):SmpPathfinder.link(access,network,ground,6000);
                             if(route.isEmpty())continue;
                             double cost=score+route.size()*.18;
@@ -228,7 +266,17 @@ final class SmpRoutes {
                             if(name.equals("ilha_dos_espadachins_dojo"))
                                 cost+=SmpDojoTraining.approachScore(site,access,heights,
                                         district.centerZ(i)+district.coastSetback());
+                            if(SmpLavenderDuet.STAGE.equals(name))
+                                cost+=SmpLavenderDuet.coastScore(site,i,heights,
+                                        district.centerZ(i)+district.coastSetback());
                             if(cost<min) {
+                                List<Point> landing=List.of();
+                                if (orchard && index==0) {
+                                    landing=SmpWomenOrchard.landing(site,SmpGrainIsland.coastalTarget(i,x)+84,
+                                            access,ground,heights);
+                                    if (landing.isEmpty())continue;
+                                }
+                                bestLanding=landing;
                                 min=cost;
                                 best=site;
                                 bestPath=route;
@@ -257,6 +305,11 @@ final class SmpRoutes {
                     SmpLanes.reserve(best,plots);
                     network.addAll(bestPath);
                     paths.add(bestPath);
+                    if (!bestLanding.isEmpty()) {
+                        orchardLandings.put(i,bestLanding.getFirst());
+                        paths.add(bestLanding);
+                        network.addAll(bestLanding);
+                    }
                     if (pavilion) {
                         var entrances = SmpCircusPavilion.entries(best,heights,Set.of());
                         network.addAll(entrances);
@@ -265,9 +318,18 @@ final class SmpRoutes {
                                 i.salt(),best.x(),best.y(),best.z(),best.turn(),entrances.size());
                     }
                     if(postal && index==0) {
-                        var shore=SmpMailCoast.landing(best,coastZ,network,surface,heights,start->{
-                            var pier=SmpMailPier.fit(start,heights,(u,v)->gen.getBaseHeight(u,v,
-                                    net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1);
+                        var bottom=new HashMap<Point,Integer>();
+                        java.util.function.ToIntFunction<Point> seabed=p->bottom.computeIfAbsent(p,q->gen.getBaseHeight(
+                                q.x(),q.z(),net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1);
+                        java.util.function.ToIntFunction<Point> bank=p->{
+                            if(plots.contains(p) || !gen.naturalBiomes().layout()
+                                    .cellAt((p.x()&~15)+8,(p.z()&~15)+8).equals(i))return SmpPathfinder.BLOCKED;
+                            int y=heights.at(p.x(),p.z());
+                            if(y<=63)y=seabed.applyAsInt(p);
+                            return y>=63 && y<=245 ? y : SmpPathfinder.BLOCKED;
+                        };
+                        var shore=SmpMailCoast.landing(best,coastZ,network,bank,heights,start->{
+                            var pier=SmpMailPier.fit(start,heights,(u,v)->seabed.applyAsInt(new Point(u,v)));
                             if(pier==null || result.stream().anyMatch(l->l.overlaps(pier.x(),pier.z(),pier.model())))return false;
                             piers.put(i,pier);
                             SmpLanes.reserve(pier,plots);
@@ -275,6 +337,7 @@ final class SmpRoutes {
                         });
                         if(!piers.containsKey(i))com.mojang.logging.LogUtils.getLogger().warn("SMP missing postal pier {}",i.salt());
                         if(!shore.isEmpty()) {
+                            postalLanding=shore;
                             network.addAll(shore);
                             paths.add(shore);
                         } else com.mojang.logging.LogUtils.getLogger().warn("SMP no dry postal landing {}",i.salt());
@@ -302,7 +365,7 @@ final class SmpRoutes {
                 var bottom=new HashMap<Point,Integer>();
                 java.util.function.ToIntFunction<Point> seabed=p->bottom.computeIfAbsent(p,q->gen.getBaseHeight(
                         q.x(),q.z(),net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1);
-                var quay=SmpGreekQuay.find(result.getFirst(),district.centerZ(i)+district.coastSetback(),
+                var quay=SmpGreekQuay.find(result.getFirst(),paths.getFirst().getFirst(),district.centerZ(i)+district.coastSetback(),
                         heights,surface,seabed,reserved,p->gen.naturalBiomes().layout()
                                 .cellAt((p.x()&~15)+8,(p.z()&~15)+8).equals(i));
                 if(quay!=null) {
@@ -327,6 +390,17 @@ final class SmpRoutes {
                 network.addAll(path);
                 if(!path.isEmpty())paths.add(path);
                 else com.mojang.logging.LogUtils.getLogger().warn("SMP ilha_do_guarda_chuva no dry landing {}",i.salt());
+            }
+            if(district.theme().equals("lavender") && !result.isEmpty() && !paths.isEmpty()
+                    && SmpLavenderDuet.STAGE.equals(result.getFirst().name())) {
+                var dry=SmpMailCoast.landing(result.getFirst(),district.centerZ(i)+district.coastSetback(),
+                        Set.of(paths.getFirst().getFirst()),surface,heights,start->gen.getBaseHeight(
+                                start.x(),start.z()+2,net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,
+                                level,random)-1<=61);
+                if(!dry.isEmpty()) {
+                    paths.add(dry);
+                    network.addAll(dry);
+                }
             }
             lanes.put(i,new SmpLanes(result,style,paths,plots));
             if("1".equals(System.getenv("PIRATES_QA_PATHS"))) {
@@ -364,14 +438,19 @@ final class SmpRoutes {
             return;
         }
         if(district.theme().equals("marble")) {
-            plan(gen,island,level,random);
+            var greekSites=plan(gen,island,level,random);
             drawGreekQuay(island,chunk);
+            if(!greekSites.isEmpty() && SmpGreekExchange.NAME.equals(greekSites.getFirst().name())) {
+                SmpGreekExchange.support(greekSites.getFirst(),chunk);
+            }
         }
         var sites=plan(gen,island,level,random);
+        if (district.id().equals(SmpWomenOrchard.ID)) SmpWomenOrchard.grow(island,sites,chunk);
         if(!district.stilts())lanes.get(island).draw(chunk);
         else SmpFishChannel.mark(sites,chunk);
         for(var site:sites) {
             if (SmpCircusPavilion.NAME.equals(site.name())) SmpCircusPavilion.footings(site, chunk);
+            if (SmpWomenOrchard.RANGE.equals(site.name())) SmpWomenOrchard.supportTargets(site,chunk);
             site.draw(chunk);
             if (SmpCircusPavilion.NAME.equals(site.name())) {
                 SmpCircusPavilion.access(site,chunk,circusWalks.getOrDefault(island,List.of()));
@@ -390,6 +469,10 @@ final class SmpRoutes {
 
     void drawGreekQuay(NaturalIslands.Island island,ChunkAccess chunk) {
         SmpGreekQuay.draw(greekQuays.get(island),chunk);
+    }
+
+    Point orchardLanding(NaturalIslands.Island island) {
+        return orchardLandings.get(island);
     }
 
     BlockPos streetView(NaturalIslands.Island island,Site landmark) {

@@ -48,7 +48,7 @@ final class SmpMailPier {
         int x=start.x(), z=start.z();
         // The bank shares the level of the two shore planks. Either is usable from the path.
         int bank=heights.at(x-1,z);
-        if(bank<63 || bank>66)return null;
+        if(bank>66)return null;
         int left=x+2-PIER.width()/2, north=z+1;
         int[] floor=new int[PIER.width()*PIER.length()];
         java.util.Arrays.fill(floor,Integer.MIN_VALUE);
@@ -61,7 +61,7 @@ final class SmpMailPier {
             // Reject ground above the first occupied layer instead of importing a buried deck.
             if(floor[i]>=62+cell.y()+1)return null;
         }
-        if(seabed.applyAsInt(x,z+22)>61 || seabed.applyAsInt(x-1,z+22)>61)return null;
+        if(seabed.applyAsInt(x,z+22)>61 && seabed.applyAsInt(x-1,z+22)>61)return null;
         return new SmpRoutes.Site("ilha_dos_correios_cais",x+2,62,z+11,1,PIER);
     }
 

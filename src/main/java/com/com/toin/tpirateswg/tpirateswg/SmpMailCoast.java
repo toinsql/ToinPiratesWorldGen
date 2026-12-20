@@ -57,9 +57,29 @@ final class SmpMailCoast {
         // Keep tall roofs to the sides of the approach. The open cart can face the landing.
         int clearance = Math.abs(site.x() - tower.x()) - site.model().width() / 2;
         double setback=Math.max(0,tower.z()-site.z()-6)*.8;
-        double frontage=Math.max(0,Math.abs(site.x()-tower.x())-30)*.7;
+        double frontage=Math.max(0,Math.abs(site.x()-tower.x())-30)*1.4;
         return setback+frontage+(site.z() > tower.z() && clearance < 6 && !site.name().equals("mail_cart")
                 ? (6 - clearance) * 4 : 0);
+    }
+
+    static Point frontage(List<Point> landing, SmpRoutes.Site tower, String name, int index) {
+        // The uphill end of the landing is at the tower. Put the parcel
+        // functions along successive sections of the slope towards the quay.
+        int distance=switch(name) {
+            case "mail_sorters","mail_cart" -> 22;
+            case "mail_rider","mail_stable" -> 17;
+            case "mail_archive","mail_quills" -> 11;
+            default -> 8;
+        };
+        int n=Math.max(0,landing.size()-1-distance);
+        var point=landing.get(n);
+        var higher=landing.get(Math.min(landing.size()-1,n+4));
+        int dx=Integer.signum(higher.x()-point.x());
+        int dz=Integer.signum(higher.z()-point.z());
+        if(dx==0 && dz==0)dz=-1;
+        int side=index%2==0?1:-1;
+        int offset=(Math.abs(point.z()-tower.z())<9?18:13)*side;
+        return point.move(-dz*offset,dx*offset);
     }
 
     static List<Point> landing(SmpRoutes.Site tower, int coastZ, Set<Point> street,
@@ -73,7 +93,7 @@ final class SmpMailCoast {
             for (int z = coastZ + 72; z > tower.z() + 12; z--) {
                 var start = new Point(x, z);
                 int bank=surface.applyAsInt(start);
-                if(bank<64 || bank>65 || heights.at(x,z+1)>65)continue;
+                if(bank<63 || bank>65 || heights.at(x,z+1)>65)continue;
                 var path = SmpPathfinder.link(start, street, surface, 4000);
                 if (!path.isEmpty()) {
                     if(acceptsPier.test(start))return path;

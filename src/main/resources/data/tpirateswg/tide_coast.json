@@ -92,7 +92,7 @@
     {
       "model": "tide_pilot",
       "x": -16,
-      "z": 14,
+      "z": 17,
       "y": 66,
       "turn": 2,
       "zone": "land"
@@ -100,7 +100,7 @@
     {
       "model": "tide_forge",
       "x": 17,
-      "z": 9,
+      "z": 12,
       "y": 68,
       "turn": 2,
       "zone": "land",
@@ -109,7 +109,7 @@
     {
       "model": "tide_watch",
       "x": 29,
-      "z": 19,
+      "z": 21,
       "y": 70,
       "turn": 1,
       "zone": "land"

@@ -51,6 +51,28 @@ final class SmpGreekExchange {
         return 10*obstruction+Math.max(0,inland-56)*2.4+Math.max(0,hall.y()-82)*1.8;
     }
 
+    static final int SUPPORT_DEPTH=3;
+
+    static void support(SmpRoutes.Site hall,net.minecraft.world.level.chunk.ChunkAccess chunk) {
+        var cp=chunk.getPos();
+        if(Math.abs(cp.getMiddleBlockX()-hall.x())>20 || Math.abs(cp.getMiddleBlockZ()-hall.z())>26)return;
+        for(var cell:hall.model().cells()) {
+            if(cell.y()!=0)continue;
+            var at=hall.at(cell);
+            if(!cp.equals(new net.minecraft.world.level.ChunkPos(at)))continue;
+            for(int depth=1;depth<=SUPPORT_DEPTH;depth++) {
+                var foot=at.below(depth);
+                var found=chunk.getBlockState(foot);
+                if(found.isFaceSturdy(chunk,foot,Direction.UP)) {
+                    for(int step=1;step<depth;step++)
+                        chunk.setBlockState(at.below(step),QUARTZ_BRICKS.defaultBlockState(),false);
+                    break;
+                }
+                if(!found.isAir())break;
+            }
+        }
+    }
+
     private void put(int x,int y,int z,Block b) { put(x,y,z,b.defaultBlockState()); }
     private void put(int x,int y,int z,BlockState s) {
         if(Math.abs(x)>12 || y<0 || y>=18 || z<0 || z>=35)throw new IllegalArgumentException();

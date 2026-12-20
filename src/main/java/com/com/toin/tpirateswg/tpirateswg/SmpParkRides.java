@@ -40,6 +40,15 @@ final class SmpParkRides {
         // Follow the brass studs from the accessible car to the station's open side.
         for(int x=1;x<=14;x++)set(x,0,1,x%4==2?CUT_COPPER:STONE_BRICKS);
         for(int z=0;z>=-6;z--)set(14,0,z,z%4==0?CUT_COPPER:STONE_BRICKS);
+        // Keep the platform beside the starting rail, at the same level as its support.
+        for(int x=11;x<=15;x++)for(int z=-6;z<=-5;z++)set(x,0,z,SPRUCE_PLANKS);
+        for(int x:new int[]{11,15}) {
+            for(int h=1;h<=4;h++)set(x,h,-5,STRIPPED_SPRUCE_LOG);
+            set(x,5,-5,RED_NETHER_BRICKS);
+            set(x,4,-6,SHROOMLIGHT);
+        }
+        for(int x=12;x<=14;x++)set(x,5,-5,RED_NETHER_BRICKS);
+
     }
 
     private void wheel() {

@@ -53,10 +53,10 @@ final class SmpCanopyNest extends Block {
         return path.equals("jacaranda_log") || path.equals("jacaranda_wood");
     }
 
-    static void canopy(ChunkAccess chunk,NaturalIslands.Island island) {
+    static void canopy(ChunkAccess chunk,NaturalIslands.Island island,SmpRoutes.Site orchard) {
         var cp=chunk.getPos();
-        int fromOrchard=Math.abs(cp.getMiddleBlockX()-island.x())+
-                Math.abs(cp.getMiddleBlockZ()-island.z()+18);
+        int fromOrchard=orchard==null?128:Math.abs(cp.getMiddleBlockX()-orchard.x())+
+                Math.abs(cp.getMiddleBlockZ()-orchard.z());
         if(fromOrchard<12)return;
         int rarity=fromOrchard<=72?2:14;
         if(new java.util.SplittableRandom(cp.toLong()^island.salt()).nextInt(rarity)!=0)return;

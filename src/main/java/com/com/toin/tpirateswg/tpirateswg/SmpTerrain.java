@@ -30,7 +30,7 @@ final class SmpTerrain {
             case "preguica" -> TINY;
             case "vulcao" -> VOLCANO;
             default -> switch (def.id()) {
-                case "ilha_das_mulheres" -> ARCHERY;
+                case "ilha_das_mulheres" -> SmpWomenOrchard.KIND;
                 case "ilha_violao" -> GUITAR;
                 case "ilha_do_amor" -> ROSES;
                 case "ilha_linda" -> MEADOW;
@@ -67,7 +67,7 @@ final class SmpTerrain {
                 double body=Math.max(Math.max(lower,upper),Math.max(neck,head));
                 yield Math.min(body,Math.hypot(x,z-.13*radius)-.115*radius)+5*n;
             }
-            case ARCHERY -> radius*(.89+.07*Math.cos(3*Math.atan2(x,z))+.04*Math.sin(5*Math.atan2(x,z)))
+            case ARCHERY, SmpWomenOrchard.KIND -> radius*(.89+.07*Math.cos(3*Math.atan2(x,z))+.04*Math.sin(5*Math.atan2(x,z)))
                     -Math.hypot(x*1.04,z*.97)+19*n;
             case ROSES -> radius-Math.hypot(x*.96,z*1.06)+17*n;
             case MEADOW -> radius*(.90+.07*Math.cos(5*Math.atan2(z,x)))-distance+15*n;

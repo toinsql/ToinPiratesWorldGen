@@ -1,7 +1,7 @@
 """Build the author's six-view Baratiê as a private, verified Salmoura model."""
 import argparse
 from collections import Counter, deque
-from math import hypot, sqrt
+from math import ceil, floor as cell_at, hypot, sqrt
 from pathlib import Path
 
 import nbtlib as nb
@@ -38,7 +38,7 @@ def vessel():
     for y in range(-8,5):
         scale = min(1,max(.38,.45+(y+8)*.055))
         for z in range(-51,52):
-            width=ellipse(z,28*scale,56)
+            width=ellipse(z,32*scale,56)
             for x in range(-width,width+1):
                 if y in (-8,4) or abs(x)>=width-1 or abs(z)==51:
                     rib = abs(z)%7==0 and y<3
@@ -49,51 +49,54 @@ def vessel():
                     put(x,5,z,RAIL)
         if y in (1,2):
             for z in range(-42,43,7):
-                width=ellipse(z,28*scale,56)
+                width=ellipse(z,32*scale,56)
                 for side in (-1,1):
                     put(side*(width+1),y,z,"lantern" if y==1 else BEAM)
     # A side landing for fishing. The bridge rises one block per tread to the promenade.
-    box(27,38,0,0,-4,4,OAK)
-    for x in range(28,34):
-        y=min(4,max(0,33-x))
+    box(31,38,0,0,-4,4,OAK)
+    for x in range(32,38):
+        y=min(4,max(0,37-x))
         box(x,x,min(0,y),y,-2,2,OAK)
         for z in (-3,3):
             put(x,y+1,z,RAIL)
-    for x in (29,37):
+    for x in (33,37):
         for z in (-4,4):
             box(x,x,-2,1,z,z,BEAM)
             put(x,2,z,"lantern")
-    for x in range(34,38):
+    for x in range(36,38):
         put(x,1,-4,RAIL)
         put(x,1,4,RAIL)
     # Approach through the mouth. The gold lip frames the opening at the waterline.
-    for z in range(-70,-43):
-        t=(z+70)/27
-        half=int(7+7*sin_half(t))
-        peak=int(13+7*sin_half(t))
-        floor=min(4,max(0,z+62))
+    for z in range(-64,-43):
+        t=(z+64)/21
+        half=int(11+5*sin_half(t))
+        peak=int(11+4*sin_half(t))
+        floor=min(4,max(0,z+57))
         for x in range(-half,half+1):
             h=int(peak*sqrt(max(0,1-(x/(half+1))**2)))
-            put(x,floor,z,RED if abs(x)<half-1 else GOLD)
+            put(x,floor,z,RED if abs(x)<half-1 else GOLD if z<=-63 else WHITE)
             for y in range(floor+1,h+1):
-                rim=abs(x)>=half-1 or y>=h-1
+                adjacent=int(peak*sqrt(max(0,1-((abs(x)+1)/(half+1))**2)))
+                rim=abs(x)>=half-1 or y>=min(h-1,adjacent+1)
                 if rim:
-                    color=GOLD if z<-66 else "orange_terracotta" if z in (-49,-48) else WHITE
+                    color=GOLD if z<=-63 and (y==h or abs(x)>=half-1) else "orange_terracotta" if z in (-49,-48) else WHITE
                     put(x,y,z,color)
-                elif abs(x)<=4 and floor+1<=y<=floor+3:
+                elif abs(x)<=7 and floor+1<=y<=floor+4:
                     put(x,y,z,None)
-        if z in (-64,-59,-54):
+        if z in (-61,-56,-51):
             for x in (-5,5):
                 put(x,floor+1,z,"lantern")
     # Inlaid eyes on both cheeks with a gold bezel and white glint.
-    for z in range(-63,-52):
+    for z in range(-59,-48):
         for y in range(7,15):
-            r=hypot((z+58)/1.15,y-11)
+            r=hypot((z+54)/1.15,y-11)
             if r>4.2:
                 continue
-            side_x=max(abs(x) for x in range(-17,18) if (x,y,z) in BLOCKS)
+            side_x=max((abs(x) for x in range(-17,18) if (x,y,z) in BLOCKS),default=-1)
+            if side_x<0:
+                continue
             for side in (-1,1):
-                shade=GOLD if r>3.2 else WHITE if r>2.1 or (y==12 and z==-59) else "black_concrete"
+                shade=GOLD if r>3.2 else WHITE if r>2.1 or (y==12 and z==-55) else "black_concrete"
                 put(side*(side_x+1),y,z,shade)
     # A red peduncle carries the two gold-edged white tail lobes.
     for z in range(49,71):
@@ -139,7 +142,7 @@ FONT = [
 def nameplate(y,z):
     box(-15,15,y-1,y+5,z,z,WHITE)
     for x in (-7,7):
-        box(x,x,y-1,y,z,z+4,BEAM)
+        box(x,x,y-1,y,z,z+9,BEAM)
     for letter, rows in enumerate(FONT):
         for j,row in enumerate(rows):
             for i,bit in enumerate(row):
@@ -164,7 +167,7 @@ def restaurant():
     # The tall, glazed lower room and the smaller gallery follow two oval footprints.
     for y in range(5,27):
         upper=y>=19
-        rx,rz=(13,17) if upper else (20,28)
+        rx,rz=(17,19) if upper else (24,30)
         for z in range(-rz,rz+1):
             width=ellipse(z,rx,rz)
             for x in range(-width,width+1):
@@ -182,9 +185,9 @@ def restaurant():
     # Twin entrance and service portals plus the side canopy and red runner.
     for z in range(-30,27):
         put(0,5,z,"red_carpet")
-    for z in range(-28,-23):
+    for z in range(-35,-23):
         box(-3,3,5,9,z,z,None)
-    for x in range(16,24):
+    for x in range(18,31):
         box(x,x,5,8,-2,2,None)
         for z in range(-3,4):
             put(x,9,z,"red_wool" if (z+3)%3!=1 else "white_wool")
@@ -192,21 +195,55 @@ def restaurant():
         for z in (-27,21):
             box(x,x,5,9,z,z,BEAM)
             lantern(x,8,z-1)
-    nameplate(12,-29)
+    # Present the glazed wings to the boat, behind the flared white fish cheeks.
+    for x in range(-25,26):
+        z=-34+int(13*(abs(x)/25)**2)
+        arch=min(abs(x-window) for window in (-21,-14,-7,7,14,21))
+        for y in range(5,16):
+            if abs(x)<=4 and y<=9:
+                continue
+            if arch<=2 and 7<=y<=12-arch:
+                material="glass" if arch<2 else GOLD
+            elif y in (5,15):
+                material=WHITE
+            else:
+                material=BEAM if x%7==0 else TEAL
+            put(x,y,z,material)
+        if x%7==0 and abs(x)>4:
+            put(x,10,z-1,BEAM)
+            put(x,9,z-1,"lantern",hanging="true")
+    nameplate(19,-35)
     flank_sign(12)
     # Banquet tables along the runner, bar, ribs overhead and life rings.
     for x in (-9,9):
         for z in (-17,-8,1,10):
             table(x,5,z)
-    box(-17,-15,5,5,-12,6,BEAM)
+    for x in (-16,16):
+        for z in (-14,-6,2):
+            table(x,5,z)
+    box(-21,-19,5,5,-11,6,BEAM)
     for z in range(-11,7,3):
-        put(-16,6,z,"lantern")
-        put(-17,7,z,"barrel")
+        put(-19,6,z,"lantern")
+        put(-21,6,z,BEAM)
+        put(-21,7,z,"barrel")
     for z in (-17,-8,2,11):
         box(-17,17,17,17,z,z,BEAM)
         box(0,0,14,16,z,z,"chain",axis="y")
         for x in (-2,0,2):
             put(x,13,z,"lantern",hanging="true")
+    # The large central chandelier hangs from a rimmed beam, with a lower tier.
+    box(-3,3,17,17,-7,-1,BEAM)
+    box(0,0,14,16,-4,-4,"chain",axis="y")
+    for x in range(-4,5):
+        for z in range(-8,1):
+            radius=hypot(x,z+4)
+            if 2.7<radius<=4.25 or x==0 or z==-4:
+                put(x,13,z,BEAM if x==0 or z==-4 else GOLD)
+            if 2.8<radius<=4.2 and (x==0 or z==-4 or abs(x)==3 and abs(z+4)==2):
+                put(x,12,z,"lantern",hanging="true")
+    box(-2,2,12,12,-4,-4,GOLD)
+    for x in (-2,0,2):
+        put(x,11,-4,"lantern",hanging="true")
     # Both stair runs climb to a U-shaped mezzanine around the double-height hall.
     for z in range(-17,17):
         for x in (*range(-16,-12),*range(13,17)):
@@ -240,14 +277,14 @@ def restaurant():
         box(min(x-1,approach),max(x+1,approach),18,18,23,24,OAK)
         box(approach,approach,18,18,20,24,OAK)
     box(-2,2,19,23,13,18,None)
-    for z in range(-25,26):
-        width=ellipse(z,20,28)
+    for z in range(-28,29):
+        width=ellipse(z,24,30)
         if width<10:
             continue
         for side in (-1,1):
             put(side*width,19,z,RAIL)
     for x in (-1,1):
-        a,b=sorted((11*x,14*x))
+        a,b=sorted((13*x,18*x))
         box(a,b,19,22,-2,2,None)
     for z in range(-16,17,8):
         table(-15,19,z)
@@ -303,14 +340,52 @@ def kitchen():
         put(x,5,25,"smoker",facing="north")
         put(x,6,25,"polished_granite_slab")
         put(x,8,25,"lantern",hanging="true")
-        box(x,x,9,13,25,25,"polished_deepslate")
         put(x,5,28,"barrel")
+    for side in (-1,1):
+        center=side*7
+        box(center-4,center+4,9,9,24,27,"polished_deepslate")
+        for x in range(center-4,center+5):
+            put(x,9,23,"deepslate_tile_stairs",facing="south")
+            put(x,9,28,"deepslate_tile_stairs",facing="north")
+        box(center-2,center+2,10,11,25,26,"deepslate_bricks")
+        box(center-1,center+1,12,15,25,25,"polished_deepslate")
+    for x in (-4,-2,2,4):
+        put(x,11,20,"chain",axis="y")
+        put(x,10,20,"copper_grate")
+        put(x,6,21,"decorated_pot" if abs(x)==4 else "cake")
+    for x in (-11,11):
+        put(x,5,21,"cauldron")
+        put(x,5,22,"barrel")
+        put(x,6,22,"flower_pot")
     for x in (-13,13):
         box(x,x,5,6,19,26,"barrel")
         put(x,5,18,"water_cauldron",level="3")
     for x in (-8,8):
         put(x,5,19,"crafting_table")
         lantern(x,6,20)
+
+
+def stern_gallery():
+    box(-2,2,12,12,15,15,None)
+    box(-2,2,13,15,29,30,None)
+    for z in range(17,33):
+        for x in (-13,13):
+            put(x,13,z,"warped_fence")
+            if z%5==0:
+                put(x,13,z,BEAM)
+                lantern(x,14,z)
+    for x in range(-13,14):
+        put(x,13,32,WHITE if x%5==0 else "warped_fence")
+    for z in range(20,49,6):
+        for side in (-1,1):
+            for y in range(-4,5):
+                scale=min(1,max(.38,.45+(y+8)*.055))
+                x=side*(ellipse(z,32*scale,56)+1)
+                put(x,y,z,BEAM)
+            x=side*ellipse(z,32,56)
+            put(x,5,z,RAIL)
+            if z<=44:
+                lantern(x-2*side,5,z)
 
 
 def bed(x,y,z,color):
@@ -371,30 +446,32 @@ def cabins():
 
 
 def rigging():
-    for z in (-37,37):
-        box(-1,1,5,45,z-1,z+1,BEAM)
+    # Two lateral mast stations frame the nameplate from the bow and remain
+    # separated in profile. Both sit on their own deck beams.
+    for mast,z in ((-22,-25),(23,25)):
+        box(mast-1,mast+1,5,45,z-1,z+1,BEAM)
         for y in (17,32,43):
-            box(-3,3,y,y,z-3,z+3,GOLD)
-            for x in (-3,3):
+            box(mast-3,mast+3,y,y,z-3,z+3,GOLD)
+            for x in (mast-3,mast+3):
                 lantern(x,y+1,z)
         for y in (24,38):
-            box(-16,16,y,y,z,z,BEAM,axis="x")
-            for x in range(-14,15):
-                drop = 3+int((14-abs(x))*.19)
+            box(mast-14,mast+14,y,y,z,z,BEAM,axis="x")
+            for x in range(-12,13):
+                drop=3+int((12-abs(x))*.20)
                 for h in range(1,drop+1):
-                    put(x,y-h,z+min(2,h//2),"white_wool" if (x//3)%3 else "red_wool")
-            lantern(-16,y-1,z)
-            lantern(16,y-1,z)
-        for n in range(15):
-            x=n
+                    put(mast+x,y-h,z+min(2,h//2),"white_wool" if (x//3)%3 else "red_wool")
+            lantern(mast-14,y-1,z)
+            lantern(mast+14,y-1,z)
+        for n in range(13):
             y=38-n
             for side in (-1,1):
-                put(x*side,y,z,"chain",axis="y")
-                if n<14:
-                    put(x*side,y-1,z,"chain",axis="y")
-        box(0,0,46,49,z,z,BEAM)
-        box(1,5,46,48,z,z,"black_wool")
-        put(3,47,z,"white_wool")
+                put(mast+n*side,y,z,"chain",axis="y")
+                if n<12:
+                    put(mast+n*side,y-1,z,"chain",axis="y")
+        box(mast,mast,46,49,z,z,BEAM)
+        flag_a,flag_b=sorted((mast,mast+(5 if mast<0 else -5)))
+        box(flag_a,flag_b,46,48,z,z,"black_wool")
+        put(mast+(3 if mast<0 else -3),47,z,"white_wool")
     for z in (-42,39):
         for x in (-11,11):
             table(x,5,z)
@@ -444,12 +521,33 @@ def trim_detached_decoration():
         BLOCKS.pop(p)
 
 
+def verify_bow_view():
+    lettering=[p for p,state in BLOCKS.items() if p[2]==-35 and state[0]=="dark_prismarine"]
+    assert len(lettering)==66
+    for eye in ((0,3,-116),(-52,17,-103)):
+        blocked=[]
+        for x,y,z in lettering:
+            target=x+.5,y+.5,z-.01
+            ray=tuple(a-b for a,b in zip(target,eye))
+            samples=ceil(max(map(abs,ray))*5)
+            for i in range(samples):
+                point=tuple(cell_at(origin+delta*i/samples) for origin,delta in zip(eye,ray))
+                if point in BLOCKS:
+                    blocked.append((x,y,z))
+                    break
+        if blocked:
+            raise ValueError(f"Bow sign is obscured from {eye}: {blocked[:8]}")
+    for x,z in ((-22,-25),(23,25)):
+        assert all((x,y,z) in BLOCKS for y in range(5,46)), (x,z)
+    print("All 66 front lettering blocks visible from both bow views")
+
+
 def validate():
-    start=(0,1,-69)
+    start=(0,1,-63)
     seen=reachable(start)
     targets={
-        "pontao": (36,1,0), "salao": (0,5,-16), "cozinha": (0,5,18),
-        "mezanino": (15,12,3), "galeria superior": (0,19,0), "mirante": (16,19,2), "corredor": (0,1,3),
+        "pontao": (38,1,0), "salao": (0,5,-16), "cozinha": (0,5,18),
+        "mezanino": (15,12,3), "galeria de popa": (0,13,31), "galeria superior": (0,19,0), "mirante": (20,19,2), "corredor": (0,1,3),
         "aposentos": (8,1,-26), "tripulacao": (8,1,-15), "hospedes": (8,1,-3),
         "despensa": (8,1,8), "lavanderia": (8,1,18), "servico": (8,1,28),
     }
@@ -496,8 +594,10 @@ if __name__=="__main__":
     vessel()
     restaurant()
     kitchen()
+    stern_gallery()
     cabins()
     rigging()
     trim_detached_decoration()
     validate()
+    verify_bow_view()
     export(args.destination)

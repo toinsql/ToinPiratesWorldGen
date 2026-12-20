@@ -70,6 +70,21 @@ final class SmpLighthouseWreck {
         }
     }
 
+    static double promontory(NaturalIslands.Island island,int x,int z,int shore) {
+        for(int offset:new int[]{-23,0,23})
+            if(island.interior(x+offset,z-16)<18 || island.interior(x+offset,z+13)<8)
+                return Double.POSITIVE_INFINITY;
+
+        double open=0;
+        // Favor an open fan of water off the tower and a point that projects
+        // seaward of the two neighboring shoulders.
+        for(int offset:new int[]{-44,-22,0,22,44})for(int ahead:new int[]{12,28,46})
+            open+=Math.max(0,island.interior(x+offset,shore+ahead));
+        double projection=-Math.max(-24,island.interior(x-65,shore))
+                -Math.max(-24,island.interior(x+65,shore));
+        return 4*open-projection+.015*Math.abs(x-island.x());
+    }
+
     // Verify the whole landing and approaches, not just the centre and corners.
     static boolean clearance(NaturalChunkGenerator generator,net.minecraft.world.level.LevelHeightAccessor level,
                              net.minecraft.world.level.levelgen.RandomState random,SmpModels.Model model,

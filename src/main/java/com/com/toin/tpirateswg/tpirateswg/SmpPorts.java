@@ -75,7 +75,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                             || streets.innerRadius<8 || streets.outerRadius<streets.innerRadius
                             || streets.outerRadius>80 || streets.branches<1 || streets.branches>12
                             || streets.lampSpacing<6 || (!p.outposts.contains(streets.counterSite)
-                            && !(p.theme.equals("marble") && p.landmark.equals(streets.counterSite)))
+                            && !((p.theme.equals("marble") || p.id.equals(SmpWomenOrchard.ID)) && p.landmark.equals(streets.counterSite)))
                             || !p.outposts.containsAll(streets.aboveGround))
                         throw new IllegalArgumentException("Invalid street layout "+p.id);
                 }
@@ -136,7 +136,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
         var last=LAST_COAST.get();
         if(last!=null && last.site.equals(i))return last;
         int span=(int)(i.radius()*spread);
-        Terrace chosen=searchTerrace(i,span,16);
+        Terrace chosen=searchTerrace(i,span,theme.equals("light")?96:16);
         // A narrow cove can fall between the coarse samples. Search along the
         // wider southern arc before falling back to sheltered inland ground.
         if(chosen==null)chosen=searchTerrace(i,(int)(i.radius()*.65),256);
@@ -159,6 +159,14 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                 else high=mid;
             }
             int z=low-coastSetback;
+            if(theme.equals("light")) {
+                double side=SmpLighthouseWreck.promontory(i,x,z,low);
+                if(side<best) {
+                    chosen=new Terrace(i,x,z);
+                    best=side;
+                }
+                continue;
+            }
             // Reject narrow spurs. Both wings must sit on land and the channel must face open sea.
             double score=0;
             for(int dx=-56;dx<=56;dx+=14) {
@@ -273,7 +281,11 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
     }
 
     void draw(ChunkAccess chunk,NaturalIslands.Island island) {
-        if(!offshoreVessel() && !repeat() && !routes()) new District(this,chunk,island).build();
+        draw(chunk,island,false);
+    }
+
+    void draw(ChunkAccess chunk,NaturalIslands.Island island,boolean naturalCove) {
+        if(!offshoreVessel() && !repeat() && !routes()) new District(this,chunk,island,naturalCove).build();
     }
 
     private static final class District {
@@ -283,11 +295,12 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
         private final int x0,z0,y;
         private final BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
         private final BitSet reserved=new BitSet(256);
-        District(SmpPorts p,ChunkAccess chunk,NaturalIslands.Island site) {
-            this.p=p;this.chunk=chunk;this.site=site;
+        private final boolean naturalCove;
+        District(SmpPorts p,ChunkAccess chunk,NaturalIslands.Island site,boolean naturalCove) {
+            this.p=p;this.chunk=chunk;this.site=site;this.naturalCove=naturalCove;
             x0=chunk.getPos().getMinBlockX()-p.centerX(site);
             z0=chunk.getPos().getMinBlockZ()-p.centerZ(site);
-            y=p.theme.equals("naval")?65:p.floor();
+            y=p.floor();
         }
         void set(int x,int h,int z,Block b) {
             if(x<x0 || x>=x0+16 || z<z0 || z>=z0+16) return;
@@ -332,7 +345,9 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                         reserved.set(16*a+b);
             }
             if (p.theme.equals("mangrove") && name.equals(p.landmark)) {
-                SmpMangroveLanding.draw(chunk, placement, m);
+                var channel = new SmpModels.Placement(m, p.centerX(site)+x, y+h,
+                        p.centerZ(site)+z+SmpMangroveLanding.TOWER_TOWARD_MOUTH);
+                SmpMangroveLanding.draw(chunk, channel, m);
                 return;
             }
             if(name.equals("tide_grotto")) {
@@ -345,7 +360,13 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                         chunk.setBlockState(pos,MOSS_BLOCK.defaultBlockState(),false);
                 }
             }
-            placement.draw(chunk,pos);
+            if(naturalCove) {
+                for(var cell:m.cells()) {
+                    if(cell.state().isAir())continue;
+                    pos.set(placement.x+cell.x(),placement.y+cell.y(),placement.z+cell.z());
+                    if(chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(pos)))chunk.setBlockState(pos,cell.state(),false);
+                }
+            } else placement.draw(chunk,pos);
             boolean grotto=name.equals("tide_grotto");
             if((grotto || p.theme.equals("crown") && name.equals("keep"))
                     && chunk instanceof net.minecraft.world.level.chunk.ProtoChunk) {
@@ -542,25 +563,8 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                 return;
             }
             boolean table=p.theme.equals("galley");
-            if(p.port())for(int z=8;z<29;z++)for(int x=-1;x<=1;x++)set(x,0,z,SANDSTONE);
-            for(int x=x0;x<x0+16;x++)for(int z=z0;z<z0+16;z++) {
-                int w=table?24:21;
-                if(Math.abs(x)>w || z<29 || z>80)continue;
-                for(int h=-11;h<=0;h++)set(x,h,z,h<=-3?WATER:AIR);
-                set(x,-12,z,SAND);
-                boolean pier=Math.abs(x)<=2 && z<59 || Math.abs(x)>=w-2 || z<32;
-                if(table) {
-                    if(Math.abs(x)>=w-2 && z>39)pier=false;
-                    if(Math.abs(x)<=12 && z>=42 && z<=63)pier=true;
-                }
-                if(pier) {
-                    set(x,0,z,SPRUCE_PLANKS);
-                    if(z%6==0 && (Math.abs(x)==w-2 || Math.abs(x)==2 && z<42)) {
-                        for(int h=-12;h<=1;h++)set(x,h,z,STRIPPED_SPRUCE_LOG);
-                        set(x,2,z,LANTERN);
-                    }
-                }
-            }
+            if(naturalCove)SmpPirateCove.decks(p,site,chunk);
+            else legacyBasin(table);
             if(table) {
                 restaurant();
                 model("kitchen",0,0,53,0);
@@ -605,8 +609,29 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                     for(int x=-16;x<=-10;x++)for(int h=12;h<=15;h++)
                         set(x,h,42,Math.abs(x+13)==Math.abs(h-13)?WHITE_WOOL:BLACK_WOOL);
                 }
-                for(int x:new int[]{-15,15})for(int z:new int[]{42,58,74}) {
+                if(!naturalCove)for(int x:new int[]{-15,15})for(int z:new int[]{42,58,74}) {
                     set(x,-2,z,RED_WOOL);set(x,-1,z,WHITE_WOOL);set(x,0,z,LANTERN);
+                }
+            }
+        }
+        private void legacyBasin(boolean table) {
+            if(p.port())for(int z=8;z<29;z++)for(int x=-1;x<=1;x++)set(x,0,z,SANDSTONE);
+            for(int x=x0;x<x0+16;x++)for(int z=z0;z<z0+16;z++) {
+                int w=table?24:21;
+                if(Math.abs(x)>w || z<29 || z>80)continue;
+                for(int h=-11;h<=0;h++)set(x,h,z,h<=-3?WATER:AIR);
+                set(x,-12,z,SAND);
+                boolean pier=Math.abs(x)<=2 && z<59 || Math.abs(x)>=w-2 || z<32;
+                if(table) {
+                    if(Math.abs(x)>=w-2 && z>39)pier=false;
+                    if(Math.abs(x)<=12 && z>=42 && z<=63)pier=true;
+                }
+                if(pier) {
+                    set(x,0,z,SPRUCE_PLANKS);
+                    if(z%6==0 && (Math.abs(x)==w-2 || Math.abs(x)==2 && z<42)) {
+                        for(int h=-12;h<=1;h++)set(x,h,z,STRIPPED_SPRUCE_LOG);
+                        set(x,2,z,LANTERN);
+                    }
                 }
             }
         }

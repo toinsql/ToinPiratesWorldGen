@@ -49,6 +49,20 @@ final class SmpLavenderDuet {
         return turns;
     }
 
+    static double coastScore(SmpRoutes.Site stage,NaturalIslands.Island island,
+                             SmpRouteHeights height,int shore) {
+        int span=Math.max(20,shore+18-stage.z());
+        double obstruction=0;
+        for(int step=12;step<span;step+=4) {
+            double deck=stage.y()+7.;
+            double view=deck+(65.-deck)*step/span;
+            for(int offset:new int[]{-5,0,5})
+                obstruction=Math.max(obstruction,height.at(stage.x()+offset,stage.z()+step)-view);
+        }
+        double depth=island.interior(stage.x(),stage.z());
+        return obstruction*7+Math.max(0,depth-62)*1.6+(stage.turn()==0?0:18);
+    }
+
     private static int voice(NaturalChunkGenerator gen,net.minecraft.server.level.ServerLevel level,
                              NaturalIslands.Island island,BlockPos pos) {
         for(var lot:gen.routes.plan(gen,island,level,level.getChunkSource().randomState())) {

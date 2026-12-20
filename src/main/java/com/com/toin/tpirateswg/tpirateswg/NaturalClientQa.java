@@ -1289,13 +1289,14 @@ public final class NaturalClientQa {
                views.add(clownView(id+"-chao",pose,0,2,22,0,5,-27));
                views.add(clownView(id+"-noite",pose,8,5,54,0,10,36));
                views.add(clownView(id+"-pista",pose,-8,3,17,0,3,-27));
-               views.add(clownView(id+"-bastidores",pose,26,2,-6,31,2,-9));
+               views.add(clownView(id+"-bastidores",pose,23,1,-6,28,1,-6));
                views.add(clownView(id+"-saida",pose,0,3,-45,0,6,-33));
                continue;
             }
             if (district != null) {
                x = district.centerX(island);
                z = district.centerZ(island);
+               if (district.theme().equals("mangrove")) z += SmpMangroveLanding.TOWER_TOWARD_MOUTH;
             }
 
             if(district!=null && district.routes()) {
@@ -1788,6 +1789,20 @@ public final class NaturalClientQa {
                );
             }
 
+            if (id.equals(SmpWomenOrchard.ID) && district != null && district.routes()) {
+               var lots=generator.routes.plan(generator,island,level,random);
+               var tower=lots.getFirst();
+               var range=lots.stream().filter(lot->lot.name().equals(SmpWomenOrchard.RANGE)).findFirst().orElse(null);
+               if (range!=null) views.add(new Shot(id+"-alvos",
+                       new Vec3(range.x()-4,range.y()+2.6,range.z()-19),
+                       new Vec3(range.x(),range.y()+2,range.z()+15),false));
+               var approach=generator.routes.orchardLanding(island);
+               if (approach!=null) {
+                  views.removeIf(shot -> shot.name().equals(id+"-mar"));
+                  views.add(new Shot(id+"-mar",new Vec3(approach.x(),66.5,approach.z()+24),
+                          new Vec3(tower.x(),tower.y()+12,tower.z()),false));
+               }
+            }
             if(district!=null && district.routes()) {
                var sites=generator.routes.plan(generator,island,level,random);
                for(var site:sites) {
@@ -1839,9 +1854,11 @@ public final class NaturalClientQa {
                views.removeIf(shot -> shot.name().equals(id+"-destino") || shot.name().equals(id+"-mar")
                    || shot.name().equals(id+"-panorama") || shot.name().equals(id+"-chao")
                    || shot.name().equals(id+"-noite"));
-               views.add(new Shot(id+"-mar", SmpBaratie.point(island, 0, 2, -100),
-                   SmpBaratie.point(island, 0, 13, -38), false));
-               views.add(new Shot(id+"-panorama", SmpBaratie.point(island, 80, 28, -85),
+               views.add(new Shot(id+"-mar", SmpBaratie.point(island, 0, 3, -116),
+                   SmpBaratie.point(island, 0, 17, -36), false));
+               views.add(new Shot(id+"-proa34", SmpBaratie.point(island, -52, 17, -103),
+                   SmpBaratie.point(island, 0, 16, -31), false));
+               views.add(new Shot(id+"-panorama", SmpBaratie.point(island, 56, 35, -55),
                    SmpBaratie.point(island, 0, 9, 0), false));
                views.add(new Shot(id+"-destino", SmpBaratie.point(island, 100, 68, -7),
                    SmpBaratie.point(island, 0, 8, 0), false));
@@ -1851,7 +1868,7 @@ public final class NaturalClientQa {
                    SmpBaratie.point(island, .5, 10, 15), false));
                views.add(new Shot(id+"-cozinha", SmpBaratie.point(island, 11, 6.6, 22),
                    SmpBaratie.point(island, 0, 6.4, 25), false));
-               views.add(new Shot(id+"-interiores", SmpBaratie.point(island, .5, 2.6, -23),
+               views.add(new Shot(id+"-interiores", SmpBaratie.point(island, .5, 1.1, -23),
                    SmpBaratie.point(island, .5, 2.1, 15), false));
                views.add(new Shot(id+"-noite", SmpBaratie.point(island, 88, 22, 19),
                    SmpBaratie.point(island, 0, 11, 0), false));

@@ -130,10 +130,15 @@ final class SmpSalmoura {
     }
 
     static double foundation(NaturalIslands.Island i,int wx,int y,int wz,double density,boolean preliminary,boolean expanded) {
+        if(expanded && i.biomeIndex()==BIRDS)return density;
         int distance=margin(i,wx,wz);
         if(distance>=(expanded?92:36) || y<50) return density;
         var district=SmpPorts.get(i.biomeIndex());
         double h=district==null?floor(i.biomeIndex(),wx-i.x(),wz-i.z()):district.bed(wx-i.x(),wz-i.z());
+        if(expanded && district!=null && district.id().equals("ilha_pirata")) {
+            int dx=wx-district.centerX(i),dz=wz-district.centerZ(i);
+            if(dz>=34)return SmpPirateCove.berthDensity(i,dx,y,dz,density,preliminary);
+        }
         if(district!=null && district.theme().equals("mangrove")) {
             // Keep the piles on the mudflat. The creek widens towards the sea.
             int dx=wx-district.centerX(i), dz=wz-district.centerZ(i);
@@ -274,7 +279,11 @@ final class SmpSalmoura {
         return terrain(island,x,z,island.interior(x+island.x(),z+island.z()));
     }
     static void decorate(ChunkAccess c,NaturalIslands.Island i) {
-        new SmpSalmoura(c,i).paint();
+        decorate(c,i,false);
+    }
+
+    static void decorate(ChunkAccess c,NaturalIslands.Island i,boolean naturalCove) {
+        new SmpSalmoura(c,i).paint(naturalCove);
     }
     static int street(int k,int x) {
         return (k==RESORT ? 29:0)+(int)Math.round(2.6*Math.sin(x/8.));
@@ -400,6 +409,8 @@ final class SmpSalmoura {
                                  java.util.function.Consumer<SmpRoutes.Site> onPlacement) {
         var cp=c.getPos();
         if(!cp.equals(site.chunk()))return false;
+        if (i.biomeIndex() == SmpPorts.kind("ilha_do_mangue"))
+            return SmpMangroveLanding.placeBank(c,site);
         for(int turn=0;turn<4;turn++) {
             int rotation=(turn+site.turn())%4;
             var m=SmpEggPasture.model(site.model(),rotation);
@@ -626,7 +637,7 @@ final class SmpSalmoura {
         return true;
     }
 
-    private void paint() {
+    private void paint(boolean naturalCove) {
         int k=island.biomeIndex();
         int x0=chunk.getPos().getMinBlockX()-originX,z0=chunk.getPos().getMinBlockZ()-originZ;
         if(k==COCONUT || k==CHEESE) {
@@ -675,7 +686,7 @@ final class SmpSalmoura {
             return;
         }
         if(k==MUSIC || k==RESORT || k==ARCHERY || region!=null && region.town()) village(k,x0,z0);
-        if(region!=null)region.draw(chunk,island);
+        if(region!=null)region.draw(chunk,island,naturalCove);
         if(k==ARCHERY) {
             // Three sightlines from a shared firing line, with a wool backstop and hit light.
             int y=floor(k,0,0);

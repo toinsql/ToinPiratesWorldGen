@@ -32,6 +32,9 @@ final class SmpClearings {
         if(island.biomeIndex()==SmpTerrain.ROSES)
             return sites.computeIfAbsent(island,i->SmpLoveGarden.plan(i,new SmpRouteHeights(generator,level,random)));
         if(district==null || !district.uniqueClearings())return List.of();
+        if (district.theme().equals("mangrove"))
+            return sites.computeIfAbsent(island,i->SmpMangroveLanding.planBanks(i,district,
+                    new SmpRouteHeights(generator,level,random)));
         if(district.theme().equals("seasons"))return sites.computeIfAbsent(island,i->{
             // Choose the picnic on native ground near the union of the four seasons.
             var heights=new SmpRouteHeights(generator,level,random);
@@ -83,11 +86,12 @@ final class SmpClearings {
             int centerX=crown?district.centerX(i):i.x(),centerZ=crown?district.centerZ(i):i.z();
             int extent=crown?16:reach;
             for(String name:district.outposts()) {
-                var rng=new SplittableRandom(i.salt()^name.hashCode());
+                boolean cabin=district.theme().equals("light") && name.equals("sea_pair");
+                var rng=new SplittableRandom(i.salt()^name.hashCode()^(cabin?0x50414952L:0));
                 Site best=null;
                 int least=3;
                 double bestCampCost=Double.POSITIVE_INFINITY;
-                for(int n=0;n<(crown?320:192);n++) {
+                for(int n=0;n<(cabin?384:crown?320:192);n++) {
                     var cp=new ChunkPos((centerX>>4)+rng.nextInt(-extent,extent+1),
                             (centerZ>>4)+rng.nextInt(-extent,extent+1));
                     if(district.theme().equals("wreck")) {
@@ -113,7 +117,10 @@ final class SmpClearings {
                             || district.theme().equals("tide") && SmpTideCoast.near(i,district,x,z,32)
                             || !district.repeat() && result.stream().anyMatch(s->s.chunk.getChessboardDistance(candidate)<(district.theme().equals("wreck")?2:crown?5:12)))continue;
                     if(crown && (z>centerZ+37 || Math.hypot(x-centerX,z-centerZ)>238))continue;
-                    if(district.theme().equals("light") && name.equals("sea_hut") && inland>i.radius()*.27)continue;
+                    if(district.theme().equals("light")) {
+                        if(name.equals("sea_hut") && inland>i.radius()*.27)continue;
+                        if(name.equals("sea_pair") && inland>i.radius()*.34)continue;
+                    }
                     int turn=rng.nextInt(4);
                     var model=SmpModels.coastal(name,turn);
                     if(model==null || model.width()>14 || model.length()>14)break;

@@ -40,7 +40,11 @@ final class SmpLanes {
             default -> new Point(lot.x(),lot.z()+9);
         });
         var m=lot.model();
-        if(SmpGreekExchange.NAME.equals(lot.name()))return List.of(new Point(lot.x(),lot.z()+18));
+        if(SmpGreekExchange.NAME.equals(lot.name())) {
+            var stairs=new ArrayList<Point>();
+            for(int side:new int[]{0,-2,2,-4,4})stairs.add(new Point(lot.x()+side,lot.z()+18));
+            return stairs;
+        }
         int x=m.width()/2,z=m.length()/2;
         int dx=0,dz=1,best=Integer.MAX_VALUE;
         // A template may face inward. Follow the door axis towards the nearer exterior.

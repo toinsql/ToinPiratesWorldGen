@@ -14,6 +14,62 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid=tpirateswg.MODID)
 final class SmpJacarandaOrchard {
+    private static final java.util.Map<NaturalChunkGenerator,
+            java.util.concurrent.ConcurrentMap<NaturalIslands.Island,java.util.Optional<SmpRoutes.Site>>> GROVES=
+            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    static SmpRoutes.Site grove(NaturalChunkGenerator gen,NaturalIslands.Island island,
+                               net.minecraft.world.level.LevelHeightAccessor level,
+                               net.minecraft.world.level.levelgen.RandomState random) {
+        var byIsland=GROVES.computeIfAbsent(gen,ignored->new java.util.concurrent.ConcurrentHashMap<>());
+        return byIsland.computeIfAbsent(island,key->java.util.Optional.ofNullable(
+                chooseGrove(gen,key,level,random))).orElse(null);
+    }
+
+    private static SmpRoutes.Site chooseGrove(NaturalChunkGenerator gen,NaturalIslands.Island island,
+                                             net.minecraft.world.level.LevelHeightAccessor level,
+                                             net.minecraft.world.level.levelgen.RandomState random) {
+        var rng=new java.util.SplittableRandom(island.salt() ^ 0x4f524348415244L);
+        var land=new SmpRouteHeights(gen,level,random);
+        SmpRoutes.Site choice=null;
+        double best=Double.POSITIVE_INFINITY;
+        for(int attempt=0;attempt<240;attempt++) {
+            double angle=rng.nextDouble(-1.22,1.22);
+            double radius=island.radius()*rng.nextDouble(.52,.89);
+            int x=island.x()+(int)(Math.sin(angle)*radius);
+            int z=island.z()+(int)(Math.cos(angle)*radius);
+            double inland=island.interior(x,z);
+            if(inland<23 || inland>island.radius()*.42)continue;
+            int turn=rng.nextInt(4);
+            var m=SmpModels.coastal("orchard",turn);
+            if(m==null)return null;
+            int low=320,high=-64;
+            for(int u:new int[]{-m.width()/2,0,(m.width()-1)/2})
+                for(int v:new int[]{-m.length()/2,0,(m.length()-1)/2}) {
+                    int y=land.at(x+u,z+v);
+                    low=Math.min(low,y);
+                    high=Math.max(high,y);
+                }
+            if(low<65 || high-low>1)continue;
+            double cost=Math.abs(inland-58)+.4*Math.abs(high-77)+10*(high-low);
+            if(cost>=best)continue;
+            var site=new SmpRoutes.Site("orchard",x,high,z,turn,m);
+            boolean owns=true;
+            for(var c:m.cells()) {
+                var p=site.at(c);
+                if(!gen.naturalBiomes().layout().cellAt((p.getX()&~15)+8,(p.getZ()&~15)+8).equals(island)) {
+                    owns=false;
+                    break;
+                }
+            }
+            if(!owns)continue;
+            choice=site;
+            best=cost;
+        }
+        if(choice==null)com.mojang.logging.LogUtils.getLogger().warn("No natural orchard fit {}",island.salt());
+        return choice;
+    }
+
     @SubscribeEvent
     static void use(PlayerInteractEvent.RightClickBlock event) {
         if(!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || player.isCreative()
@@ -37,8 +93,10 @@ final class SmpJacarandaOrchard {
         String hint;
         if(block.is(Blocks.COMPOSTER)) {
             var orchard=SmpModels.coastal("orchard",0);
-            boolean store=false;
-            if(orchard!=null) {
+            var planned=grove(gen,island,level,level.getChunkSource().randomState());
+            boolean store=planned!=null && java.util.Arrays.stream(planned.model().cells())
+                    .anyMatch(c->c.state().is(Blocks.COMPOSTER) && planned.at(c).equals(pos));
+            if(!store && orchard!=null) {
                 var grove=new SmpRoutes.Site("orchard",island.x(),SmpSalmoura.floor(SmpTerrain.BIRDS,0,-18),
                         island.z()-18,0,orchard);
                 for(var cell:orchard.cells())

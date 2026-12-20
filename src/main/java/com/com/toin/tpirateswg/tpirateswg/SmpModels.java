@@ -98,6 +98,7 @@ final class SmpModels {
     }
 
     static Model coastal(String name, int turns) {
+        if (SmpWomenOrchard.RANGE.equals(name)) return SmpWomenOrchard.range();
         if (SmpCircusPavilion.NAME.equals(name)) {
             var models = Circus.MODELS.get(name);
             return models == null ? null : models[Math.floorMod(turns, 4)];

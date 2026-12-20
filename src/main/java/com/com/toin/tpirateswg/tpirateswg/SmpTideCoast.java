@@ -429,8 +429,8 @@ final class SmpTideCoast {
     private void lightPorch(SmpModels.Placement b) {
         var cp=chunk.getPos();
         for(var c:b.model.cells()) {
-            if(c.y()<4 || c.y()>9 || c.state().isAir())continue;
-            if(Math.floorMod(7*c.x()+11*c.z()+c.y(),5)!=0)continue;
+            if(c.y()<3 || c.y()>9 || c.state().isAir())continue;
+            if(Math.floorMod(7*c.x()+11*c.z()+c.y(),c.y()<=5?4:7)!=0)continue;
             if(c.z()<b.model.length()/2)continue;
             int u=b.x+c.x(),v=b.z+c.z(),h=b.y+c.y();
             if((u>>4)!=cp.x || (v>>4)!=cp.z)continue;

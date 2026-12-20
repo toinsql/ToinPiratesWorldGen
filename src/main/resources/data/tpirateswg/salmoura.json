@@ -6,7 +6,7 @@
     "layout": "routes",
     "landmark": "sea_inn",
     "spread": 0.16,
-    "coastSetback": 44,
+    "coastSetback": 40,
     "outposts": [
       "fishing",
       "sea_hut",
@@ -164,6 +164,27 @@
     "uniqueClearings": true
   },
   {
+    "id": "ilha_das_mulheres",
+    "kind": -61,
+    "theme": "bowyers",
+    "layout": "routes",
+    "coastSetback": 94,
+    "spread": 0.35,
+    "landmark": "archery",
+    "streets": {
+      "road": "grain_road",
+      "lamp": "tide_oak_light",
+      "lampSpacing": 11,
+      "innerRadius": 27,
+      "outerRadius": 80,
+      "branches": 4,
+      "counterSite": "archery",
+      "faceNetwork": true
+    },
+    "outposts": ["coop", "books", "cottage", "maps", "duplex", "bungalow", "loft", "villa", "hall", "ilha_das_mulheres_alvos"],
+    "trade": ["feather", "4", "arrow", "16", "string", "3", "bow", "1"]
+  },
+  {
     "id": "baratie",
     "kind": -34,
     "theme": "galley",
@@ -236,7 +257,8 @@
       "cookie",
       "12"
     ],
-    "spread": 0.31
+    "spread": 0.23,
+    "coastSetback": 56
   },
   {
     "id": "ilha_do_circo",
@@ -319,7 +341,7 @@
     "market": [
       3,
       6,
-      0
+      24
     ],
     "marketBlock": "minecraft:crafting_table",
     "uniqueClearings": true
@@ -373,14 +395,14 @@
       "8"
     ],
     "spread": 0.26,
-    "coastSetback": 88,
+    "coastSetback": 69,
     "marketBlock": "minecraft:cartography_table",
     "streets": {
       "road": "mail_road",
       "lamp": "tide_oak_light",
       "lampSpacing": 7,
       "innerRadius": 14,
-      "outerRadius": 54,
+      "outerRadius": 45,
       "branches": 2,
       "counterSite": "maps",
       "faceNetwork": true,
@@ -576,7 +598,7 @@
       "2"
     ],
     "spread": 0.42,
-    "coastSetback": 46,
+    "coastSetback": 40,
     "market": [
       -6,
       16,

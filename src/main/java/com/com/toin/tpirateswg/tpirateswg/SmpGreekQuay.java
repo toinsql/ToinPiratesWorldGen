@@ -33,10 +33,9 @@ final class SmpGreekQuay {
         static final SmpModels.Model MODEL=build();
     }
 
-    static Landing find(SmpRoutes.Site temple,int coastZ,SmpRouteHeights heights,
+    static Landing find(SmpRoutes.Site temple,Point entrance,int coastZ,SmpRouteHeights heights,
                         ToIntFunction<Point> ground,ToIntFunction<Point> seabed,
                         Set<Point> plots,Predicate<Point> owns) {
-        var entrance=new Point(temple.x(),temple.z()+18);
         for(int offset:new int[]{-18,18,-26,26,-34,34,-10,10,-42,42,-50,50,-60,60,-74,74,-92,92,-116,116,-140,140,-170,170}) {
             int x=temple.x()+offset;
             for(int z=Math.max(temple.z()+25,coastZ-34);z<=coastZ+184;z++) {

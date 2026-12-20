@@ -103,6 +103,32 @@ final class SmpEggPasture {
                         !=b.getValue(net.minecraft.world.level.block.FenceBlock.SOUTH))
                     chunk.setBlockState(p.above(),Blocks.LANTERN.defaultBlockState(),false);
             }
+        lightEaves(chunk);
+    }
+
+    private static void lightEaves(net.minecraft.world.level.chunk.ChunkAccess chunk) {
+        var cp=chunk.getPos();
+        var selected=new ArrayList<net.minecraft.core.BlockPos>();
+        for(int x=cp.getMinBlockX()+1;x<cp.getMaxBlockX() && selected.size()<2;x++)
+            for(int z=cp.getMinBlockZ()+1;z<cp.getMaxBlockZ() && selected.size()<2;z++) {
+                int top=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x,z);
+                for(int y=top;y>=top-5;y--) {
+                    var beam=new net.minecraft.core.BlockPos(x,y,z);
+                    var state=chunk.getBlockState(beam);
+                    if(!(state.is(Blocks.SPRUCE_STAIRS) || state.is(Blocks.SPRUCE_SLAB)
+                            || state.is(Blocks.DARK_OAK_SLAB) || state.is(Blocks.SPRUCE_PLANKS)))continue;
+                    if(!state.isFaceSturdy(chunk,beam,net.minecraft.core.Direction.DOWN,
+                            net.minecraft.world.level.block.SupportType.CENTER)
+                            || !chunk.getBlockState(beam.below()).isAir()
+                            || !chunk.getBlockState(beam.below(2)).isAir()
+                            || !chunk.getBlockState(beam.below(3)).isAir()
+                            || selected.stream().anyMatch(other->beam.distManhattan(other)<5))continue;
+                    chunk.setBlockState(beam.below(),Blocks.LANTERN.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.LanternBlock.HANGING,true),false);
+                    selected.add(beam);
+                    break;
+                }
+            }
     }
 
     static List<SmpClearings.Site> plan(NaturalChunkGenerator gen,NaturalIslands.Island island,

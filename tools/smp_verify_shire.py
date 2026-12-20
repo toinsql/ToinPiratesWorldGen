@@ -57,6 +57,14 @@ def sample(run,island,model_key,block_entities=None,block_light=None):
         lib[model_key]=lib["dojo"]
     if island=="ilha_dos_homens" and (game/"config/tpirateswg/smp-structures/ilha_dos_homens.nbt").is_file():
         lib.update(nb.load(game/"config/tpirateswg/smp-structures/ilha_dos_homens.nbt"))
+    for library in {
+        "ilha_do_circo": ("ilha_do_circo",),
+        "ilha_dos_peixes": ("ilha_dos_peixes_cabanas",),
+        "ilha_da_musica": ("ilha_da_musica",),
+    }.get(island, ()):
+        path = game / "config/tpirateswg/smp-structures" / (library + ".nbt")
+        if path.is_file():
+            lib.update(nb.load(path))
     model=lib[model_key]
 
     @lru_cache(6)

@@ -50,6 +50,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     private final Holder<NoiseGeneratorSettings> baseSettings;
     private final SmpBaratie baratie = new SmpBaratie();
     private final boolean seaBarriers;
+    private final SmpCasinoShore casinoShore=new SmpCasinoShore();
     final SmpClownPlacement clownPlacement=new SmpClownPlacement();
     private final net.neoforged.neoforge.common.util.Lazy<java.util.Map<Holder<Biome>, BiomeGenerationSettings>> decoration;
 
@@ -218,6 +219,9 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
             if(SmpClownPlacement.active(source,island))
                 clownPlacement.build(this,island,region,random,chunk);
             var district=SmpPorts.get(island.biomeIndex());
+            if(nativeDistrictCover(island) && SmpSalmoura.margin(island,cp.getMiddleBlockX(),cp.getMiddleBlockZ())
+                    <=SmpSalmoura.chunkReach(island))
+                SmpLandmarks.decorate(source,chunk);
             if(source.chart().atlas.version()==2 && district!=null && district.uniqueClearings()
                     && (district.id().equals("ilha_do_cassino") || district.id().equals("ilha_pirata")
                             || district.id().equals("ilha_real_dominada"))) {
@@ -232,6 +236,12 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 }
             }
         }
+    }
+
+    private boolean nativeDistrictCover(NaturalIslands.Island island) {
+        int kind=island.biomeIndex();
+        return source.chart().atlas.version()==2
+                && (kind==SmpPorts.kind("ilha_do_cassino") || kind==SmpPorts.kind("ilha_pirata"));
     }
 
     private static final int TERRACE_TOP=160;
@@ -482,6 +492,14 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                     SmpEcology.ores(source,chunk);
                     return;
                 }
+                if(island.biomeIndex()==SmpTerrain.BIRDS && source.chart().atlas.version()==2) {
+                    var orchard=SmpJacarandaOrchard.grove(this,island,level,level.getLevel().getChunkSource().randomState());
+                    super.applyBiomeDecoration(level,chunk,structures);
+                    if(orchard!=null)orchard.draw(chunk);
+                    SmpCanopyNest.canopy(chunk,island,orchard);
+                    SmpEcology.ores(source,chunk);
+                    return;
+                }
                 boolean planned=district!=null && district.uniqueClearings();
                 boolean swamp=planned && district.theme().equals("mangrove");
                 boolean tide=planned && district.theme().equals("tide");
@@ -493,7 +511,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 if(district!=null && district.theme().equals("wreck")) {
                     // Install the actual masonry cells before native plant features run.
                     // Roots may grow in every remaining natural soil column.
-                    if(margin<=reach)district.draw(chunk,island);
+                    if(margin<=reach)district.draw(chunk,island,district.id().equals("ilha_pirata"));
                     super.applyBiomeDecoration(level,chunk,structures);
                     if(Math.abs(x-district.centerX(island))<120 && Math.abs(z-district.centerZ(island))<220)
                         for(var ship:fleet.plan(this,island,level,level.getLevel().getChunkSource().randomState()))
@@ -521,7 +539,8 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 boolean lighthouse=district!=null && district.theme().equals("light");
                 // Grow the biome before choosing an outpost anchor, including its own chunk.
                 if (!landing && (lighthouse || nearby.stream().noneMatch(ship->ship.near(x,z)))) {
-                    if (lighthouse || margin>reach && !buffer || district!=null && district.theme().equals("seasons")) super.applyBiomeDecoration(level,chunk,structures);
+                    if (lighthouse || nativeDistrictCover(island) || margin>reach && !buffer
+                            || district!=null && district.theme().equals("seasons")) super.applyBiomeDecoration(level,chunk,structures);
                     else if (buffer && margin>reach || occupiedCourt && (margin>=16 || district.outsideCourt(island,x,z))) {
                         // Keep the full buffer against lakes. Only vegetation can start
                         // on the outer shoulder, with eight blocks clear around buildings.
@@ -571,15 +590,19 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                     if(!SmpSalmoura.outpost(chunk,island,false) && district!=null && district.habitat()!=null
                             && district.habitat().canopy()!=null && source.chart().atlas.version()==2)
                         clover(level,chunk,island,district.habitat());
-                if (margin<=reach) {
+                if (district != null && district.theme().equals("mangrove") && margin > reach
+                        && Math.abs(x-district.centerX(island)) <= 16
+                        && Math.abs(z-district.centerZ(island)-SmpMangroveLanding.TOWER_TOWARD_MOUTH) <= 16)
+                    district.draw(chunk,island);
+                if(nativeDistrictCover(island) && district.id().equals("ilha_do_cassino"))
+                    casinoShore.draw(this,island,district,level,level.getLevel().getChunkSource().randomState(),chunk);
+                if (margin<=reach && !nativeDistrictCover(island)) {
                     SmpLandmarks.decorate(source,chunk);
                     if(source.chart().atlas.version()==2 && island.biomeIndex()==SmpTerrain.MUSIC)
                         SmpSalmoura.lavenderEdge(chunk,island);
                 }
                 if (island.biomeIndex() == SmpTerrain.ARCHERY && source.chart().atlas.version() == 2)
                     archeryVillage.markApproach(this, island, level, level.getLevel().getChunkSource().randomState(), chunk);
-                if(island.biomeIndex()==SmpTerrain.BIRDS && source.chart().atlas.version()==2 && margin>reach)
-                    SmpCanopyNest.canopy(chunk,island);
                 SmpEcology.ores(source,chunk);
                 return;
             }

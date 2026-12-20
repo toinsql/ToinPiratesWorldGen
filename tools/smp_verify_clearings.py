@@ -366,7 +366,9 @@ def verify(run, island, require_fleet=False):
     rotations = re.findall(rf"SMP clearing {re.escape(island)} (\w+) turn=([0-3]) x=(-?\d+) z=(-?\d+)", log)
     if Counter(r[0] for r in rotations) != observed:
         raise ValueError("Incomplete placement metadata")
-    if district["layout"]=="wild":
+    moved_picnic = (island == "ilha_das_estacoes" and district["landmark"] == "picnic"
+                    and "picnic" in names and district.get("uniqueClearings"))
+    if district["layout"]=="wild" and not moved_picnic:
         from smp_verify_wild import inspect as check_landmark
         floor=61 if district["theme"]=="mangrove" else 80
         if not check_landmark(run,island,district["landmark"],floor):
@@ -448,7 +450,7 @@ def verify(run, island, require_fleet=False):
     seeds = set()
     doors = {}
     for name, sx, sy, sz in placements:
-        landmark = name == district["landmark"]
+        landmark = name == district["landmark"] and not moved_picnic
         turn = 0 if landmark else next(int(t) for k,t,a,b in rotations if k == name and (a,b)==(sx,sz))
         cx, cy, cz = map(int, (sx,sy,sz))
         model = lib[name]
