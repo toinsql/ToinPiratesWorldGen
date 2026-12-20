@@ -52,3 +52,7 @@ Conceito da principal consultado. A geração natural volta ao centro e os acamp
 ### 19/12 · S11-1912-02D
 
 A rodada ik5b46rx registrou Rejected maple lodge no chunk [278,258], Y95, giro 1. A amostra tinha 7.461 silt_dirt, 2.819 silt_grass_block e 354 silt_podzol. O teste do encaixe passa a aceitar expressamente os três blocos. A busca prioriza o flanco voltado ao mar, entre 45 e 160 blocos da borda e cota próxima de 90, sem substituir a vegetação. Confirmar cabana única, saída e dormitório na próxima geração.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_dos_pandas_vermelhos · [4 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_dos_pandas_vermelhos.jpg) · Cores de outono e encosta legíveis, cabana e dormitório sem comprovação visual. Localizar nos blocos salvos antes de mudar. Só corrigir ausência ou obstrução comprovada e conferir a entrada.
+
+- Principal · 19/12 · f8g6gtfz · seed 2235 · ilha_dos_pandas_vermelhos · [900 chunks completos](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/maples.json) sem cama ou porta entre Y48 e 175. O alcance de 0,86 do raio excede a cobertura. Preservar cabana até localizar o ponto planejado. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log).

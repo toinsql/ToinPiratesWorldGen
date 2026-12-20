@@ -74,3 +74,25 @@ Cais de pedra clara solicitado ao autor pela principal, cerca de 15 × 7 × 22, 
 ### 19/12 · S11-1912-01D · Implantar o cais do autor abaixo do templo
 
 Fonte original autor-1912/cais-grecia.png. Modelei 15 × 7 × 22 acima da base Y62, com degraus a partir da água, patamar, degraus até a rua, balaustradas, amarras, braseiros, luminárias, carga e pérgola florida. A base submersa se prolonga apenas nas colunas estruturais quando encontra apoio firme. Buscar margem ao lado da visada do templo e usar o roteador para ligar a escadaria à entrada, sem escavar terreno. A rua usa quartzo e postes claros. O ensaio sintético do planejador confirmou o enlace, a sequência de 22 posições, o degrau submerso e a rejeição de área fora da ilha. compileJava dos dez patches passou. Pendente comparar com o original na seed 2235 e conferir aproximação, apoios, percurso, frontão e banca. A proa é contextual e não entrou no modelo.
+
+- 19/12 · ilha_da_grecia · f8g6gtfz seed 2235 · F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log · 21:52:49 SMP missing Greek quay. Correção na mesma conta, base integrada ccb4502 como referência para compartilhados. ajustar a busca no perfil costeiro e a ligação entre a escada e a via. Conferir barco até templo e apoios. Só novo QA após mudança efetiva. Manter ordem e arquivos vigentes.
+
+- 19/12 · ilha_da_grecia · f8g6gtfz · seed 2235 · Comparação evidence/comparacoes/ilha_da_grecia.jpg. Vista mar sem templo nem cais. Vista destino confirma colunas e telhado, mas as copas ocultam o frontão e há árvore dentro do salão na vista interior-salao. Procurar outro encaixe com visada costeira e volume interno desimpedido, sem derrubar a mata. Conferir a escadaria até a banca e a vista de dentro do salão. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log e leve/screenshots/*-ilha_da_grecia-*.png. Retestar só o que mudar.
+
+### 19/12 · S11-1912-01D · Buscar outra margem para o cais pelo leito real
+
+Em f8g6gtfz seed 2235, integrada ccb4502, o templo e a residência apareceram sem reserva do cais. A altura de ruas colapsava o leito em 63 e o cais exigia até 61 na aproximação. Substituir pela leitura de OCEAN_FLOOR_WG e ampliar a procura até 170 blocos para os lados e 184 além da costa estimada. A rua continua ligada à escada real do templo. Simulação com altura 63 no oceano e leito medido separadamente confirmou o acesso entre as escadas e o mercado. compileJava conjunto passou. Patch incremental da ccb4502 passou em git apply --check. Sem confirmação em mundo.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_da_grecia · [10 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_da_grecia.jpg) · Templo e casa presentes. Tronco no salão, cais ausente, frontão invisível do mar. Ajustar a implantação sem cortar mata e conferir barco, escadas e bancas.
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_da_grecia · 22h50m58, Incomplete route 0. O templo não encaixou mesmo com 1.200 candidatos. Corrigir busca de encosta com acesso à praia, preservando apoios e árvores. Conferir templo, cais e casas após mudança. Não repetir a exceção do lote vazio já corrigida pela principal. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+
+### 19/12 · S11-1912-01D · Procurar o templo na faixa voltada ao mar
+
+A comparação f8g6gtfz mostrou o frontão atrás da vegetação e uma árvore no salão. A leitura do salvo detectou 165 células de tronco ou folha no recorte interno do salão antigo. A posição agora procura uma faixa mais próxima do mar, com deslocamento de busca de 46 blocos e menor preferência pela plataforma alta. A visada se estende até água aberta e penaliza a altura de encostas secas com uma margem para copas. A regra de encaixe continua preservando as árvores e o terreno nos vãos. A sondagem não prevê cada árvore individual, por isso o interior deve ser inspecionado no novo mundo. compileJava conjunto passou. Verificar frontão, nave, escada, banca e cais no mesmo percurso.
+
+### 19/12 · S11-1912-01D · Moradias distintas de pedra clara
+
+A biblioteca privada agora reúne a residência 29465 e duas casas CTOV Desert Oasis. Comparei em dois ângulos as oito variantes pequenas e médias. Escolhi small_4, com terraço baixo e um quarto, e med_2, com volume de encosta e duas camas. A preparação mantém as plantas e entradas originais, usa quartzo na alvenaria, terracota nas telhas superiores e camas azuis próximas ao vocabulário do templo. As peças medem 10 × 9 × 7 e 11 × 10 × 12, com 244 e 562 células. Verifiquei as duas metades de cada porta, seis células de cama no conjunto e a extração de 3.283 células da casa anterior. Nenhum NBT entrou no Git.
+
+Gerar uma nova ilha_da_grecia.nbt com tools/ilha_da_grecia.py e o CTOV privado. compileJava do lote passou. Verificar chegada pelo cais, frontão e interior do templo, três casas e bancas no mesmo percurso. A entrega permanece parcial até a implantação e a prova em jogo.

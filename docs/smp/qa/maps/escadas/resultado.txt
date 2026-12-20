@@ -1,0 +1,18 @@
+SMP local routes seed=2 overTriple=0/305
+SMP local routes seed=0 overTriple=0/295
+SMP uphill stairs seed=0 count=1262
+SMP market counter seed=0 BlockPos{x=297, y=63, z=10}
+SMP kingdom blocks 1548 chunks, 396288 columns, 11841 paved with headroom
+SMP kingdom pedestrian survey 73/73
+SMP local routes seed=2235 overTriple=0/404
+SMP uphill stairs seed=2235 count=1321
+SMP market counter seed=2235 BlockPos{x=278, y=63, z=10}
+SMP kingdom blocks 1535 chunks, 392960 columns, 12573 paved with headroom
+SMP kingdom pedestrian survey 84/84
+SMP local routes seed=-117 overTriple=0/299
+SMP uphill stairs seed=-117 count=1184
+SMP market counter seed=-117 BlockPos{x=277, y=63, z=10}
+SMP kingdom blocks 1574 chunks, 402944 columns, 11134 paved with headroom
+SMP kingdom pedestrian survey 70/70
+[18:03:36] [Server thread/INFO] [minecraft/GameTestServer]: All 11 required tests passed :)
+BUILD SUCCESSFUL in 1m 34s

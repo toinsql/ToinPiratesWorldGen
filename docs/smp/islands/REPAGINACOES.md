@@ -35,7 +35,7 @@ Falhas de geração, segurança, acesso e falta de motivo para visitar permanece
 | [Ilha dos Papagaios](surface/ilha_dos_papagaios.md) | Reavaliar após QA | Checar se a mata deixa ver clareiras e se o pomar se integra às copas. |
 | [Ilha dos Pandas](surface/ilha_dos_pandas.md) | Reavaliar após QA | Verificar se há clareiras acessíveis para observar pandas sem derrubar o bambuzal. |
 | [Ilha dos Pandas Vermelhos](surface/ilha_dos_pandas_vermelhos.md) | Reavaliar após QA | Rever visibilidade do abrigo entre as árvores e acesso à encosta. |
-| [Ilha da Preguiça](surface/ilha_da_preguica.md) | Preservar escala | Qualquer segredo futuro precisa manter um único bloco emerso. |
+| [Ilha da Preguiça](surface/ilha_da_preguica.md) | Aprovada | Bloco único verificado. Sem pendências. |
 | [Violão](surface/ilha_violao.md) | Em teste | A câmera da seed 2235 perdeu a oficina. Conferir as seis notas e o desbloqueio de discos. |
 | [Amor](surface/ilha_do_amor.md) | Em teste | Checar borboletas, beija-flores e vaga-lumes além das abelhas vistas em 2235. |
 | [Linda](surface/ilha_linda.md) | Em teste | Conferir se a pista nas ruínas permite descobrir e extrair a luz. |

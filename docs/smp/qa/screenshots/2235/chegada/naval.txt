@@ -1,0 +1,26 @@
+SMP crew recovered both passengers and cargo after second teleport failure
+SMP crew cancelled disconnected departure at origin
+[19:48:25] [Server thread/INFO] [minecraft/PlayerList]: SmpDry0[embedded] logged in with entity id 9 at (-4.5, -60.0, 7.5)
+[19:48:25] [Server thread/INFO] [minecraft/PlayerList]: SmpDry1[embedded] logged in with entity id 10 at (9.5, -60.0, 8.5)
+[19:48:25] [Server thread/INFO] [minecraft/PlayerList]: SmpDry2[embedded] logged in with entity id 11 at (6.5, -60.0, 10.5)
+[19:48:25] [Server thread/INFO] [minecraft/PlayerList]: SmpDry3[embedded] logged in with entity id 12 at (1.5, -60.0, -7.5)
+[19:48:25] [Server thread/INFO] [minecraft/PlayerList]: SmpDry4[embedded] logged in with entity id 13 at (7.5, -60.0, 10.5)
+[19:48:25] [Server thread/INFO] [minecraft/PlayerList]: SmpDry5[embedded] logged in with entity id 14 at (-2.5, -60.0, 0.5)
+[19:48:25] [Server thread/INFO] [minecraft/PlayerList]: SmpDry6[embedded] logged in with entity id 15 at (2.5, -60.0, -4.5)
+[19:48:25] [Server thread/INFO] [minecraft/PlayerList]: SmpDry7[embedded] logged in with entity id 16 at (8.5, -60.0, -4.5)
+[19:48:25] [Server thread/INFO] [minecraft/PlayerList]: SmpDry8[embedded] logged in with entity id 17 at (0.5, -60.0, 9.5)
+[19:48:26] [Server thread/INFO] [minecraft/PlayerList]: SmpDry8[embedded] logged in with entity id 18 at (650.5, 67.0, 0.5)
+[19:48:26] [Server thread/INFO] [minecraft/PlayerList]: SmpDry7[embedded] logged in with entity id 19 at (0.5, 67.0, -649.5)
+[19:48:26] [Server thread/INFO] [minecraft/PlayerList]: SmpDry6[embedded] logged in with entity id 20 at (-649.5, 67.0, 0.5)
+[19:48:26] [Server thread/INFO] [minecraft/PlayerList]: SmpDry5[embedded] logged in with entity id 21 at (0.5, 67.0, 650.5)
+[19:48:26] [Server thread/INFO] [minecraft/PlayerList]: SmpDry4[embedded] logged in with entity id 22 at (650.5, 67.0, 0.5)
+[19:48:26] [Server thread/INFO] [minecraft/PlayerList]: SmpDry3[embedded] logged in with entity id 23 at (0.5, 67.0, -649.5)
+[19:48:26] [Server thread/INFO] [minecraft/PlayerList]: SmpDry2[embedded] logged in with entity id 24 at (-649.5, 67.0, 0.5)
+[19:48:26] [Server thread/INFO] [minecraft/PlayerList]: SmpDry1[embedded] logged in with entity id 25 at (0.5, 67.0, 650.5)
+[19:48:26] [Server thread/INFO] [minecraft/PlayerList]: SmpDry0[embedded] logged in with entity id 26 at (650.5, 67.0, 0.5)
+SMP nine simulated logins reconnected with original hulls and one oar each
+SMP nine rafts stable at assigned beaches after 100 ticks, max drift 4.3149382563457E-6
+SMP nine owners launched from four beaches after reconnect
+SMP raft stayed on sand for 100 ticks, drift 0.0
+[19:48:42] [Server thread/INFO] [minecraft/GameTestServer]: All 18 required tests passed :)
+BUILD SUCCESSFUL in 2m 58s

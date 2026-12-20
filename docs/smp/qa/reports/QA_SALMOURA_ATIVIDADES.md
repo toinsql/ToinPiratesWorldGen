@@ -1,5 +1,7 @@
 
 
+**19/12 · Preguiça encerrada.** As menções históricas a bolhas, carta, concha ou visita cronometrada não geram tarefas. Bloco e vista aprovados.
+
 ### 19/12 · 13h01 · Salmoura em andamento
 
 Primeira comparação [asn2tzu1](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-asn2tzu1.html). Em 12hxm3qs o arco de Marés continua fechado visualmente pela encosta do fundo. O porto exige adensamento e luz. Em Correios a torre apareceu inteira, caminhos descontínuos em meio às flores e silhueta distante do mar. Em Moinhos a entidade da mó faltava no salvo asn2tzu1. Preparada inicialização no ProtoChunk para os equipamentos e as estações. Conferir com --activity-only, sem contar como visita em sobrevivência. As cinco atividades adicionais são Peixes, Estaleiros Abandonados, Guarda-Chuva, Parque e Preguiça. Manter todas em revisão.
@@ -26,7 +28,7 @@ Ocupação fora das listas sob observação em 12hxm3qs. O relatório de habitat
 - Marés, kr_u_k2d. O salvo comprova três luminárias apoiadas e espaço para atravessar a abertura até a saída oeste. O log de informação não registrava a colocação. O exame por bloco na mesma rodada substitui essa evidência ausente. Faltam navegação em barco, integração das encostas e aproximação à densidade e à iluminação de porto.png e caveira.png.
 - Correios, m0oyabch. Entrada da torre livre. A análise dos blocos indica rotas da estante até a mesa superior, a carroça e a oficina. O globo ainda não aparece na chegada pelo mar e as ruas têm interrupções. Verificar entregas nas duas ordens, pagamentos e persistência em sobrevivência.
 - Moinhos, ufoa3unk. A porta de serviço foi orientada para a saída, alterando a procura de encaixe. Moinho em (35265,95,-4435), mó em (35239,95,-4466), composteira em (35297,95,-4456). Conferidas quatro portas sem bloqueios, nove modelos e cinco moradores presentes no recorte. A grade encontrou acesso à mó e à composteira. Desnível de um bloco visível na lateral. Contagem atual de 640 blocos de caminho, 39 trechos de pavimento e 13 postes. A medição anterior de 587 e 17 é de outro encaixe. Conferir a colheita, transmissão, retirada, entrega, desconexão e concorrência.
-- Peixes, Estaleiros Abandonados, Guarda-Chuva, Preguiça e Parque, e3u0g_vn. Pré-requisitos conferidos por ID. Recompensas ainda não validadas em sobrevivência. Peixes e Guarda-Chuva mantêm plantas provisórias. Nenhuma aprovação por fotos ou grade. Não contar as rodadas como entregas.
+- Peixes, Estaleiros Abandonados, Guarda-Chuva e Parque, e3u0g_vn. Pré-requisitos conferidos por ID. Recompensas ainda não validadas em sobrevivência. Peixes e Guarda-Chuva mantêm plantas provisórias. Nenhuma aprovação por fotos ou grade. Não contar as rodadas como entregas.
 
 ## 19/12 · Fila para depois da construção de todas as ilhas
 
@@ -36,3 +38,9 @@ Preservar qq2d5vz1, seed 2235, em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura. 
 - Moinhos colheu e moeu, recusou farinha externa e falhou ao retirar a produção. Conferir o crédito extra do Create, retirada, entrega, concorrência e reconexão.
 - Correios completou os dois selos, recusou repetição e pagou quatro esmeraldas com posicionamento entre estações. Preservar o resultado. Faltam percurso livre, ordem inversa e persistência.
 - Adiar também as pequenas interações restantes das demais ilhas. Os ajustes do casco e da farinha anteriores à mudança de prioridade não tiveram validação funcional.
+
+## 19/12 · 21h30 · Escopo de Salmoura
+
+45 IDs conferidos contra o preset. Consulte `python tools/smp_coordenacao.py fila` no checkout compartilhado. Os três critérios e os quatro itens da ficha regem a distribuição. A confirmação do autor encerra Pequeninos e Coliseu. Preguiça encerrada pelo bloco único. Preservar também Reino Central e Náufragos da etapa 09, Campos de Trevo como referência e as vistorias adiadas de Queijo e Coco. A conta 03 confirmou a transferência de Cassino e Pirata. A 05 confirmou 05C. Roseirais só em conferência de evidências, fora do cliente até falha concreta e mudança efetiva.
+
+Parcial de 21h até 21h30 desta revisão, por conta 01, 02, 03, 04 e 05. Nenhum ID novo creditado como implementado, testado completo ou aprovado nesta aplicação de critérios. Faltam 10 por conta para a meta da hora ainda aberta. Sem reteste em jogo.

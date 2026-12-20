@@ -56,17 +56,18 @@ final class SmpUmbrella {
             // Read the terrain before placing the canopy in this same column.
             int surface=radius<70 || spring
                     ?chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x,z):0;
-            for(int y=underside-ribDepth;y<=high;y++) {
-                var layer=y==high?MOSS_BLOCK:y==high-1?TUFF:y<underside?BASALT:SMOOTH_BASALT;
-                put(chunk,at,x,y,z,layer.defaultBlockState());
-            }
             if(grain>.42) {
                 int crown=1+(grain>.72?1:0);
                 var leaves=(roll%11==0?FLOWERING_AZALEA_LEAVES:JUNGLE_LEAVES).defaultBlockState()
                         .setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true);
-                for(int y=high+1;y<=high+crown;y++)put(chunk,at,x,y,z,leaves);
+                for(int y=high+crown;y>high;y--)put(chunk,at,x,y,z,leaves);
             }
 
+            // Install the top first so a new roof column raises each heightmap only once.
+            for(int y=high;y>=underside-ribDepth;y--) {
+                var layer=y==high?MOSS_BLOCK:y==high-1?TUFF:y<underside?BASALT:SMOOTH_BASALT;
+                put(chunk,at,x,y,z,layer.defaultBlockState());
+            }
             if(radius<70) {
                 for(int y=surface+1;y<underside-ribDepth;y++) {
                     double t=Math.clamp((y-68.)/197,0,1);
@@ -86,6 +87,22 @@ final class SmpUmbrella {
                 for(int y=bottom+1;y<underside-ribDepth;y++)
                     put(chunk,at,x,y,z,MANGROVE_ROOTS.defaultBlockState());
                 put(chunk,at,x,bottom,z,SHROOMLIGHT.defaultBlockState());
+            }
+        }
+    }
+
+    static void lightPlotApproach(ChunkAccess chunk,SmpRoutes.Site site) {
+        var model=site.model();
+        int left=site.x()-model.width()/2;
+        int front=site.z()-model.length()/2+model.length();
+        for(int x:new int[]{left-1,left+model.width()}) {
+            for(int z=front;z<=front+2;z++) {
+                if((x>>4)!=chunk.getPos().x || (z>>4)!=chunk.getPos().z)continue;
+                int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR,x,z);
+                if(Math.abs(y-site.y())>2)continue;
+                var foot=new BlockPos(x,y,z);
+                if(!chunk.getBlockState(foot).is(net.minecraft.tags.BlockTags.DIRT))continue;
+                if(lightVerge(chunk,foot))break;
             }
         }
     }

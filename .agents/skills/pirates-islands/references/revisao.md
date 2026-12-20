@@ -7,21 +7,28 @@
 
 # Revisão por ilha
 
+## Definição de pronto por tipo · 19/12/2026
+
+Esta decisão prevalece sobre os critérios gerais anteriores. Antes de escolher peças, abrir a ficha com quatro itens curtos. Registrar o que a ilha é, quais peças entram, quais vistas devem corresponder à referência e qual prova encerra o trabalho.
+
+| Tipo | Conferência no mundo | Encerramento pela principal |
+|---|---|---|
+| Bloco único | Contar no salvo o bloco previsto, verificar posição e isolamento. | Comparar a composição com a referência. Preguiça aprovada. Horário do sol, bolhas, concha, carta e visita cronometrada não são requisitos. |
+| Encaixe de estruturas e segredos | Verificar quantidades, integridade, sustentação, entradas, percursos e segredos previstos. Nas selvagens preservar a ocupação natural. | Percorrer a chegada, os acessos e os segredos e comparar as vistas da ficha. Incluir serviço ou atividade somente se estiver previsto. |
+| Vila ou destino com atividade central | Conferir chegada, silhueta, núcleo, casas e serviços previstos, interiores e descobertas. | Percorrer da chegada ao destino e demonstrar a experiência central. Adiar ajustes de contadores, recompensas e interações extras. |
+
+Aplicar só os itens do tipo escolhido. Comparar enquadramento, escala e luz que afetam a leitura. Um horário diferente por si só não reprova. A exigência visual da referência continua, inclusive a copa do Guarda-Chuva do tamanho da ilha inteira.
+
+Nos encaixes novos e nas falhas comprovadas, preferir templates nativos para peças isoladas e pools jigsaw para conjuntos conectados. Definir na ficha quantidade, conectores, rotação, faixa de relevo e costa. Validar a peça girada nos blocos efetivos, apoio, água, colisão, porta e ligação com o percurso. Procurar outro encaixe em caso de conflito. Preservar os vãos e a geração natural. Registrar seed, posição, rotação e motivo de recusa por peça. Manter os geradores próximos da conclusão.
+
+Fazer duas passagens no mesmo mundo descartável. Primeiro conferir presença, integridade e acessos nos blocos salvos, inclusive nas divisas. Depois comparar somente as vistas necessárias. Peça obrigatória ausente reprova o ID e o lote continua. Em interrupção, preservar provas e retomar só o que ficou descoberto. Não repetir testes sem mudança efetiva. Encerrar cada ID assim que cumprir a ficha. Separar na fila por conta construção entregue, conferida no mundo e aprovada. Meta de dez novas completas por hora por conta, sem duplicar créditos.
+
+
 Em 18/12/2026 o autor acrescentou a biblioteca dinâmica `F:\Structure Pack` e a pesquisa no [Bloxelizer](https://bloxelizer.com/schematics). Conferir as novidades e a procedência. Seguir a ordem do guia ESTRUTURAS.md e comparar somente modelos gratuitos.
 
 Registre o estado, a versão da carta e a evidência de cada item. Diferencie proposta, código, simulação, observação e aprovação.
 
-| Pergunta | Evidência mínima útil |
-|---|---|
-| Qual é a identidade? | Nome e ID, mar, caderno, composição visual, atividade, recompensa, retorno |
-| O que varia? | Compare 0, 2235 e −117 e cópias na mesma seed. Identifique o traço que permanece |
-| O tamanho tem função? | Mapa em jogo com blocos reais, cobertura, norte e escala, dimensões reais, rotas marítimas, pontos separados da costa ao interior |
-| O que muda ao descer? | Listas separadas para superfície, água e caverna. Anotar espécies observadas, altura, luz, cobertura e coordenadas dos encontros. Verificar cavernas altas, entradas, praias e ninhos. |
-| Há variedade suficiente? | Contar descobertas diferentes e acessíveis em cada seed. Comparar única e repetível de porte semelhante, registrar razão e quanto falta para 5×. Casas repetidas e cópias de um animal não somam variedade. |
-| O ambiente funciona? | ID resolvido, blocos nativos, plantas colhíveis, raízes apoiadas, fauna observada por habitat, minérios permitidos e proibidos |
-| As peças se encaixam? | Origem e permissão, orientação, apoio, espaços livres, iluminação, embarque, acesso a portas e serviços |
-| O jogador consegue participar? | Demonstre a atividade na ilha, por exemplo colher e trocar, encontrar ninhos ou resolver o instrumento |
-| O que ainda está aberto? | Seed, coordenada, pasta da rodada, defeito, ajuste e próximo teste. Separe melhorias opcionais de bloqueios |
+Usar a tabela de escopo acima como checklist. Para cada prova guardar o ID, seed, rodada, coordenadas e evidência. Registrar falhas, correção e cobertura restante. Nas ilhas com habitats, conferir espécies, luz, minérios e permissões por camada. Manter as comparações de diversidade e seeds aplicáveis à ficha.
 
 ## Mapas de blocos
 
@@ -45,12 +52,12 @@ Conferir uma linha por estrutura, com origem, exclusividade, seed, posição rea
 
 ## Identidade da ilha inteira · decisão vigente de 17/12/2026
 
-**Destino obrigatório e direção da civilização.** Manter a estrutura de destino, a foto `-destino` e sua validação no executor. Antes de selecionar a primeira casa, abrir o modelo de destino em 3D. Extrair dele a escala dos moradores, proporções de fachada, paleta, telhados, portas, janelas, iluminação e relação com o relevo. Registrar esses elementos na ficha. Se houver civilização, aplicar essa linguagem a TODA a povoação, incluindo cada moradia, oficina, comércio, rua, porto e serviço. Variar planta, volume e detalhes conforme a função. Comparar a foto do destino lado a lado com a rua, a vila e as fachadas individuais. Se o destino parecer um anexo temático de uma vila genérica, reprovar a ilha. Essa regra não obriga a urbanizar ilhas selvagens.
+Para os destinos com núcleo habitado, aplicar os critérios seguintes. **Destino obrigatório e direção da civilização.** Manter a estrutura de destino, a foto `-destino` e sua validação no executor. Antes de selecionar a primeira casa, abrir o modelo de destino em 3D. Extrair dele a escala dos moradores, proporções de fachada, paleta, telhados, portas, janelas, iluminação e relação com o relevo. Registrar esses elementos na ficha. Se houver civilização, aplicar essa linguagem a TODA a povoação, incluindo cada moradia, oficina, comércio, rua, porto e serviço. Variar planta, volume e detalhes conforme a função. Comparar a foto do destino lado a lado com a rua, a vila e as fachadas individuais. Se o destino parecer um anexo temático de uma vila genérica, reprovar a ilha. Essa regra não obriga a urbanizar ilhas selvagens.
 
 - Antes de escolher modelos, traduzir nome, caderno, habitantes e escala em critérios visuais e de jogo. Justificar cada casa pelo morador, atividade, porte, silhueta, entrada e interior. Todas as casas devem ser diferentes e combinarem com o tema. A exceção para peças de vila de mod nunca autoriza clonar casas, praças ou conjuntos. Comparar fachadas e planta com a galeria antes de implementar.
 - Nos Pequeninos, a foto de 17/12 reprova casas normais em duas fileiras, praça plana, árvore artificial e pomar isolado. Procurar moradias baixas, portas utilizáveis na encosta, desníveis, vegetação abundante e árvores gigantes acima delas, conforme foto 1732. No Coliseu, o edifício gigante deve constituir quase toda a ilha. Medir o vão entre arquibancada e costa. Uma arena de 64 blocos no interior de uma ilha de 1.570 reprova. Baratiê é o próprio restaurante em forma de peixe em mar aberto.
 - Mapear explorações diferentes desde o desembarque. Para cada percurso, registrar o que chama atenção, o que o jogador decide e faz, como descobre outro lugar e o que ganha ou pode fazer ao voltar. Misturar descobertas pequenas e grandes com interação entre habitats. Procurar outras estruturas do modpack além dos exemplos citados. Não contar casas repetidas, tempo ocioso nem caminhada vazia como conteúdo.
-- Cronometrar uma visita real de muitos minutos em sobrevivência, com liberdade de percurso, sem teleporte ou esperas de carregamento na medição. Anotar escolhas, desvios, duração ativa, atividades, recompensas realmente obtidas e trechos sem interesse. Uma sequência de fotos, três estruturas e um teste automatizado não aprovam a experiência.
+- Demonstrar o percurso previsto na ficha. Cronometrar somente quando o tempo fizer parte da experiência central exigida.
 
 ### Clareiras e recipientes
 

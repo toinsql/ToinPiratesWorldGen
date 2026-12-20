@@ -1,8 +1,11 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -15,7 +18,7 @@ public final class SmpOutpostGuard {
 
     private SmpOutpostGuard() {}
 
-    static void reserve(ChunkAccess chunk,int kind,String name,SmpModels.Placement placed) {
+    static void reserve(ChunkAccess chunk,int kind,String name,SmpModels.Placement placed,int turn) {
         if(!(chunk instanceof Access guard) || !applies(kind,name))return;
         var model=placed.model;
         int area=model.width()*model.length();
@@ -41,12 +44,51 @@ public final class SmpOutpostGuard {
                 if(chunk.getBlockState(air).isAir())cells.putIfAbsent(air.asLong(),Blocks.AIR.defaultBlockState());
             }
         }
+        if(isDominadaRange(kind,name)) {
+            for(var air:firingLane(placed,turn)) {
+                if(chunk.getBlockState(air).isAir())cells.putIfAbsent(air.asLong(),Blocks.AIR.defaultBlockState());
+            }
+        }
+        SmpShipyardSite.protectOutpostApproach(chunk,kind,name,placed,cells);
         if(!cells.isEmpty())guard.tpirateswg$protectOutpost(Map.copyOf(cells));
     }
 
+    static boolean canFitRange(ChunkAccess chunk,int kind,String name,SmpModels.Placement placed,int turn) {
+        if(!isDominadaRange(kind,name))return true;
+        var lane=firingLane(placed,turn);
+        if(lane.size()!=10)return false;
+        var pos=chunk.getPos();
+        for(var cell:lane) {
+            if((cell.getX()>>4)!=pos.x || (cell.getZ()>>4)!=pos.z || !chunk.getBlockState(cell).isAir())
+                return false;
+        }
+        return true;
+    }
+
+    private static List<BlockPos> firingLane(SmpModels.Placement placed,int turn) {
+        var direction=Direction.WEST;
+        for(int n=0;n<Math.floorMod(turn,4);n++)direction=direction.getClockWise();
+        var lane=new ArrayList<BlockPos>(10);
+        for(var cell:placed.model.cells()) {
+            if(!cell.state().is(Blocks.TARGET))continue;
+            var target=new BlockPos(placed.x+cell.x(),placed.y+cell.y(),placed.z+cell.z());
+            for(int distance=1;distance<=4;distance++)lane.add(target.relative(direction,distance));
+            lane.add(target.relative(direction,4).below());
+        }
+        return lane;
+    }
+
+    private static boolean isDominadaRange(int kind,String name) {
+        return kind==SmpPorts.kind("ilha_real_dominada") && name.equals("archery");
+    }
+
     private static boolean applies(int kind,String name) {
+        if(SmpSavannaCamp.appliesGuard(kind,name))return true;
         return kind==SmpPorts.kind("ilha_do_cassino") && name.equals("bard")
                 || kind==SmpPorts.kind("ilha_pirata") && (name.equals("tent") || name.equals("fishing"))
-                || kind==SmpPorts.kind("ilha_real_dominada") && (name.equals("rt_shepherd_1") || name.equals("archery"));
+                || kind==SmpPorts.kind("ilha_real_dominada") && (name.equals("rt_shepherd_1") || name.equals("archery"))
+                || SmpShipyardSite.appliesGuard(kind,name)
+                || SmpWoodlandCamp.appliesGuard(kind,name)
+                || SmpSeasonCamp.appliesGuard(kind,name);
     }
 }

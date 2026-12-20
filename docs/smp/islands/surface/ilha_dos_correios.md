@@ -121,3 +121,19 @@ No salvo cskslo5g em Z −4014 há piso Y91 contínuo da saída em −22001 ao a
 ### 19/12 · S11-1912-01D · Conferir o cais inteiro e a ligação com a margem
 
 Na origem WDA fishing_hut_main, os dois blocos de chegada estão em (0,2,10–11). A rotação mantém as duas tábuas alinhadas com a margem a Y64. O encaixe rejeita terreno acima da primeira célula de cada coluna e verifica o acesso à água. A busca continua por mais margens e os estados que aceitam água são ajustados abaixo de Y63. compileJava com os dez patches passou. Entrega parcial até a principal demonstrar desembarque, nove entradas, triagem e vista noturna.
+
+- 19/12 · ilha_dos_correios · f8g6gtfz seed 2235 · F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log · 21:52:57 SMP missing postal pier. Correção na mesma conta, base integrada ccb4502 como referência para compartilhados. diagnosticar recusa do píer e procurar outro encaixe sem suprimir vegetação. Conferir escada e entrega. Só novo QA após mudança efetiva. Manter ordem e arquivos vigentes.
+
+### 19/12 · S11-1912-01D · Dar à triagem a orientação da entrega em andamento
+
+Conferi o baú único do modelo privado mail_sorters de 17 × 20 × 15. O papel usado nesse baú, no lote gerado, indica a próxima parada da entrega existente. As duas rotas, critérios e prêmios continuam iguais. O baú abre normalmente sem papel. compileJava conjunto passou. Pendente usar a triagem e demonstrar caminho do cais às nove portas. A triagem não abre um novo percurso.
+
+### 19/12 · S11-1912-01D · Buscar o cais em mais margens e medir o leito do canal
+
+Na rodada f8g6gtfz seed 2235, o log registrou nove lotes e nenhuma reserva para o cais. Conferi a base integrada ccb4502. A altura usada para ruas representa todas as colunas baixas pelo mesmo valor, de modo que agora o encaixe do cais consulta o fundo real para os blocos submersos. A busca percorre margens até 80 blocos para cada lado e margens mais externas, admite uma transição de um bloco na entrada e confere água livre à frente da escada. compileJava conjunto passou. Confirmar reserva, escadas e os nove acessos na próxima execução da principal.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_dos_correios · [14 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_dos_correios.jpg) · Torre legível do mar e sete aldeões, lotes íntegros. Píer ausente e casas muito dispersas. Corrigir encaixe costeiro e conferir desembarque até a triagem.
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_correios · 22h51m14, SMP missing postal pier 7030215843175224. Conferir se a revisão posterior a 8e2e18b resolve essa margem. Reteste apenas do novo cais e ligação à triagem quando houver alteração efetiva. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_correios · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_dos_correios.jpg) · A torre aparece no mar. Falta o cais confirmado pelo log. Casas ainda dispersas e acesso à torre encoberto por flores na foto de rua. Conferir o trajeto de desembarque à triagem na revisão posterior a 8e2e18b. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).

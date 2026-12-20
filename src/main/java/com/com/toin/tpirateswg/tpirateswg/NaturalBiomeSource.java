@@ -162,8 +162,11 @@ public final class NaturalBiomeSource extends BiomeSource {
         if(chart()==null || region==null || !region.theme().equals("seasons")) return base;
         int u=x-island.x(),v=z-island.z();
         if(Math.abs(u)+Math.abs(v)<5) return base;
-        boolean east=u+26*NaturalIslands.noise(island.salt(),v/71.,1)>0;
-        boolean south=v+26*NaturalIslands.noise(island.salt(),u/63.,5)>0;
+        double edge=Math.min(1.0,Math.hypot(u,v)/160.0);
+        boolean east=u+edge*(44*NaturalIslands.noise(island.salt(),v/89.,1)
+                +16*NaturalIslands.noise(island.salt()^17L,v/37.,3))>0;
+        boolean south=v+edge*(44*NaturalIslands.noise(island.salt(),u/83.,5)
+                +16*NaturalIslands.noise(island.salt()^29L,u/31.,7))>0;
         if(south && !east) return base;
         return resolved.getOrDefault(south?SUMMER:east?SPRING:WINTER,base);
     }

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reino Central · Salmoura</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1420px;background:#101e22;color:#fff9e6;padding:3vmin;font:16px/1.4 system-ui}header,nav,footer{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:1em}
+h1,h2{font:normal clamp(28px,4vw,52px) Georgia;margin:.1em 0}small{font:600 12px system-ui;text-transform:uppercase;letter-spacing:.13em;color:#f4c57b}
+button,a{color:inherit;font:inherit}button{background:#20363b;border:1px solid #405459;cursor:pointer;border-radius:5px;padding:7px 12px}
+button:hover,button[aria-pressed=true]{color:#102027;background:#f4c57b}
+main{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(260px,1fr);gap:1em}figure,aside{margin:0;min-width:0}
+#scene{width:100%;aspect-ratio:16/9;object-fit:contain;background:#081215;display:block}
+h2{font-size:28px}#map{position:relative}#map img{width:100%;display:block}#pin{position:absolute;transform:translate(-50%,-50%);background:#ffbe4a;border:3px solid white;width:16px;height:16px;border-radius:50%;box-shadow:0 1px 7px #000}
+p{margin:.5em 0;color:#bed2d0}#strip{display:flex;gap:8px;overflow:auto;padding:1em 0}#strip button{padding:3px;text-align:left;flex:0 0 155px;font-size:13px}#strip img{width:100%;display:block;margin-bottom:5px}footer{border-top:1px solid #405459;padding:1em 0;font-size:14px;color:#bed2d0}
+@media(max-width:850px){main{display:block}aside{display:flex;align-items:center;gap:14px}#map{width:33%;flex:none}nav{gap:5px}button{font-size:14px}body{display:flex;flex-direction:column}}
+#route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#route polyline{stroke:#ffdc70;stroke-width:6;fill:none;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #201907)}
+#route circle{fill:#fff;stroke:#192f33;stroke-width:3}
+#route[hidden]{display:none}
+</style>
+<header><div><small>Salmoura &nbsp; / &nbsp; Seed <span id="seed">0</span> &nbsp; / &nbsp; Em teste</small><h1>Reino Central</h1></div>
+<nav aria-label="Roteiros"><button onclick="show(53)">Atalho</button><button onclick="show(30)">Rota antiga</button><button onclick="show(0)">Sobrevoo</button><button onclick="show(19)">A pé de dia</button><button onclick="show(24)">A pé à noite</button><button onclick="show(36)">Pelo mar</button>
+<button onclick="show(62)">Bairros · 2235</button><button onclick="show(69)">Bairros · −117</button>
+<button onclick="show(76)">Mercado</button><button onclick="show(83)">Escadas</button></nav></header>
+<main><figure><a id="original" target="_blank" title="Abrir imagem original"><img id="scene" alt=""></a>
+<figcaption aria-live="polite"><h2 id="title"></h2><nav><button onclick="show(i-1)" aria-label="Anterior">←</button><small id="count"></small><button onclick="show(i+1)" aria-label="Próxima">→</button><a id="full" target="_blank">Ver original</a></nav></figcaption></figure>
+<aside><div id="map"><a id="mapLink" href="maps/cais/smp-reino-blocos-0.png" target="_blank"><img id="plan" src="maps/cais/smp-reino-blocos-0.png" alt="Mapa do Reino, norte para cima"></a>
+<svg id="route" hidden viewBox="-350.5 -350.5 701 701" aria-label="Percurso entre as casas da praia e da encosta">
+<polyline id="trace"/><circle cx="84" cy="125" r="7"/><circle cx="56" cy="63" r="7"/>
+</svg><span id="pin"></span></div>
+<div><small id="coords"></small><p id="note"></p><button id="compare" hidden></button></div></aside></main>
+<div id="strip" aria-label="Escolher captura"></div>
+<footer>Capturas do Minecraft 1.21.1 · 17/12/2026 · Use ← e → para navegar. <a href="reports/QA_REINO.md">Relatório</a><a href="maps/ruas/smp-reino-cortes-0.png">Cortes do terreno</a>
+<a href="maps/ruas/antes/smp-reino-0.png">Ruas antigas</a><a href="maps/ruas/smp-reino-0.png">Ruas atuais</a>
+<span>Cartografia · Seed −117</span><a href="screenshots/-117/reino_central/cartografia/guia-0.png">Ficha</a><a href="screenshots/-117/reino_central/cartografia/guia-1.png">Acessos</a><a href="screenshots/-117/reino_central/cartografia/guia-2.png">Diário</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+const frames=[
+ ['colina','A fortaleza acima dos bairros',-92,106],['cais','Chegada pela enseada',-254,5],['porto','Porto e armazéns',-283,31],
+ ['castelo','O castelo do banco',-140,36],['ponte','A ponte sobre o fosso',-112,-2],['subsolo','Passagem inferior do banco',-120,-42],
+ ['subida','Rua da encosta',-64,58],['praca','Praça e comércio',27,102],['entrada','Portão leste',55,-40],
+ ['leste','Bairros do leste',153,55],['norte','Torres vistas do norte',47,-166],['sul','Chegada pelo sul',-25,200],
+ ['panorama','Panorama da cidade',-96,117],['noite','Primeira iluminação',-57,90],['ctov_beach','Casa litorânea'],['ctov_plains','Casa da encosta'],
+ ['mercado','Mercado do leste'],['plataforma','Plataforma do sul'],['cartografo','Torre do cartógrafo']
+].map(([id,...rest])=>['encostas/reino-'+id,...rest]);
+for(const time of ['dia','noite']){
+ for(const [id,name,x,z] of [['cais','Guindaste do cais',-198,29],['ponte','Travessia da ponte',-112,-4],
+ ['banco','Pátio do banco',-112,-26],['salao','Salão do banco',-112,-41],['portao','Passarela da fortaleza',51,-40],['fortaleza','Pátio da fortaleza',24,-40]]){
+  if(time==='dia' && id==='salao')continue;
+  frames.push(['caminhada-'+time+'/percurso-'+id,name+(time==='dia'?' · Dia':' · Noite'),x,z]);
+ }
+}
+for(const [style,name,x,z,dx,dz] of [['beach','Casa litorânea',84,125,0,-3],['plains','Casa da encosta',56,63,3,0]]){
+ for(const [id,label] of [['porta','Porta'],['dentro','Interior'],['saida','Saída']]){
+  const inside=id==='dentro';
+  frames.push(['interiores/percurso-ctov_'+style+'-'+id,name+' · '+label,x+(inside?dx:0),z+(inside?dz:0)]);
+ }
+}
+for(const [side,label,x,z] of [['leste','Leste',1,0],['sul','Sul',0,1],['oeste','Oeste',-1,0],['norte','Norte',0,-1]]){
+ for(const [view,title,r] of [['areia','Na praia',650],['partida','Partida',605],['chegada','Chegada',380],['noite','À noite',380]]){
+  frames.push(['aproximacoes/reino-'+side+'-'+view,label+' · '+title,x*r,z*r]);
+ }
+}
+frames.push(['aproximacoes/reino-guindaste-noite','Lanternas do cais',-203,29]);
+const updatedHouse=([key,...rest])=>[key.replace('interiores/','ruas/'),...rest];
+frames.push(...frames.slice(30,33).map(updatedHouse),
+ ['ruas/percurso-rua-1','Saída do bairro da praia',63,129],
+ ['ruas/percurso-rua-2','Subida entre os jardins',54,112],
+ ['ruas/percurso-rua-3','Chegada ao bairro alto',54,87],
+ ...frames.slice(33,36).map(updatedHouse));
+let i=0;
+for(const seed of [2235,-117]){
+ for(const [id,title,x,z] of [['noroeste','Noroeste',-120,-130],['nordeste','Nordeste',120,-130],
+  ['sudoeste','Sudoeste',-120,130],['sudeste','Sudeste',120,130],['enseada','Enseada',-277,16],
+  ['portao','Portão leste',54,-40],['bairro-noite','Encosta à noite',77,135]])
+  frames.push(['bairros/reino-'+id,title+' · '+seed,x,z,seed]);
+}
+frames.push(['mercado/mercado-banca','Mesa de flechas no cais leste',297,10],
+ ['mercado/mercado-ofertas','Trocas de provisões',297,10],
+ ['mercado/mercado-saldo','Depois de duas trocas',297,10]);
+frames.push(...frames.slice(53,62).map(([key,title,...rest])=>[key.replace('ruas/','escadas/'),title+' · Escadas',...rest]));
+for (const [file,title,x,z,note] of [
+ ['smp-0-praia','Praia leste',650,0,'A jangada aguarda na areia. O jogador recebe um remo.'],
+ ['smp-1-conves','A bordo',639,0,'O teste posiciona o jogador no convés antes do lançamento.'],
+ ['smp-2-lancamento','Lançamento',617,0,'O jogador agacha com o remo na mão para lançar a jangada.'],
+ ['smp-3-chegada','Chegada ao mercado',299,0,'O mesmo casco percorreu 317,88 blocos a remo desde o lançamento.'],
+ ['percurso-desembarque','Desembarque',294,0,'O servidor confirmou o jogador em pé no cais, fora da jangada.'],
+ ['percurso-passarela','Passarela entre as bancas',285,3,'A passagem em Z 3 contorna a abertura entre as plataformas.'],
+ ['percurso-oficina','Rua da oficina',65,57,'Passo 346. A vista lateral mostra o acesso público da oficina de alvenaria.'],
+ ['percurso-banco','Pátio do banco',-112,-26,'Passo 642. O jogador atravessou a ponte e parou diante da porta do salão.'],
+]) frames.push(['desembarque/'+file,title,x,z,2235,note]);
+frames.push(...[
+ [
+  "oficinas/percurso-masons_house_1-porta",
+  "Oficina de alvenaria · Entrada",
+  65,
+  57,
+  2235,
+  "Passo 0 de 347 em sobrevivência. As 328 amostras de rua tinham luz de bloco."
+ ],
+ [
+  "oficinas/percurso-masons_house_1-dentro",
+  "Oficina de alvenaria · Interior",
+  69,
+  57,
+  2235,
+  "Passo 4 de 347 em sobrevivência. As 328 amostras de rua tinham luz de bloco."
+ ],
+ [
+  "oficinas/percurso-masons_house_1-saida",
+  "Oficina de alvenaria · Saída",
+  65,
+  57,
+  2235,
+  "Passo 8 de 347 em sobrevivência. As 328 amostras de rua tinham luz de bloco."
+ ],
+ [
+  "oficinas/percurso-rua-1",
+  "Caminho até o açougue · 1",
+  87,
+  6,
+  2235,
+  "Passo 89 de 347 em sobrevivência. As 328 amostras de rua tinham luz de bloco."
+ ],
+ [
+  "oficinas/percurso-rua-2",
+  "Caminho até o açougue · 2",
+  82,
+  -70,
+  2235,
+  "Passo 170 de 347 em sobrevivência. As 328 amostras de rua tinham luz de bloco."
+ ],
+ [
+  "oficinas/percurso-rua-3",
+  "Caminho até o açougue · 3",
+  59,
+  -114,
+  2235,
+  "Passo 251 de 347 em sobrevivência. As 328 amostras de rua tinham luz de bloco."
+ ],
+ [
+  "oficinas/percurso-butcher_shop_1-porta",
+  "Açougue · Entrada",
+  28,
+  -155,
+  2235,
+  "Passo 333 de 347 em sobrevivência. As 328 amostras de rua tinham luz de bloco."
+ ],
+ [
+  "oficinas/percurso-butcher_shop_1-dentro",
+  "Açougue · Interior",
+  28,
+  -148,
+  2235,
+  "Passo 340 de 347 em sobrevivência. As 328 amostras de rua tinham luz de bloco."
+ ],
+ [
+  "oficinas/percurso-butcher_shop_1-saida",
+  "Açougue · Saída",
+  28,
+  -155,
+  2235,
+  "Passo 347 de 347 em sobrevivência. As 328 amostras de rua tinham luz de bloco."
+ ]
+]);
+for (const [key,title,x,z] of [
+ ['masons_house_1-dentro','Entrada à noite',69,57],
+ ['patamar','Escada de madeira',71,57],
+ ['andar','Piso superior',70,53],
+ ['fundos','Área de trabalho',73,57],
+ ['retorno','De volta à porta de entrada',69,57]
+]) frames.push(['andar/percurso-'+key,'Oficina · '+title,x,z,2235,
+ 'À noite, o personagem subiu quatro blocos, desceu e atravessou a porta dos fundos sem saltar.']);
+const url=(key,seed=0)=>'screenshots/'+seed+'/reino_central/'+key+'.png';
+const buttons=frames.map(([key,name,,,seed],index)=>{
+ const b=document.createElement('button'),img=new Image();img.src=url(key,seed);img.alt='';b.append(img,name);b.onclick=()=>show(index);by('strip').append(b);return b;
+});
+function show(n,before=false){
+ i=(n+frames.length)%frames.length;
+ const [key,name,x,z,seed=0]=frames[i];
+ by('seed').textContent=seed;
+ const stairs=key.startsWith('escadas/');
+ const oldStreet=key.startsWith('interiores/'), newStreet=key.startsWith('ruas/')||stairs;
+ by('mapLink').href=by('plan').src=oldStreet?'maps/ruas/antes/smp-reino-0.png':newStreet?'maps/ruas/smp-reino-0.png':'maps/cais/smp-reino-blocos-0.png';
+ by('route').toggleAttribute('hidden',!oldStreet&&!newStreet);
+ // Simplified centre lines through the two surveyed street plans, in world X/Z.
+ by('trace').setAttribute('points',oldStreet?
+  '84,125 82,129 55,129 50,127 42,136 12,138 10,126 -8,120 -8,109 -25,109 -37,99 -54,94 -54,83 -60,78 -61,67 -68,59 -71,41 -51,37 -42,27 -31,27 -24,19 -7,18 6,8 52,8 52,2 71,4 76,22 76,35 56,35 52,42 52,58 56,63':
+  '84,125 82,129 55,129 54,126 54,63 56,63');
+ const compare=by('compare');
+ compare.hidden=!key.startsWith('aproximacoes/')||key.endsWith('-areia');
+ compare.textContent=before?'Voltar à versão atual':'Ver antes da mudança no horizonte';
+ compare.onclick=()=>show(i,!before);
+ by('scene').src=by('original').href=by('full').href=url(before?key.replace('aproximacoes/','antes-horizonte/'):key,seed);
+ by('scene').alt=by('title').textContent=name+(before?' · Antes':'');
+ by('count').textContent=(i+1)+' / '+frames.length;
+ by('pin').hidden=x===undefined||Math.max(Math.abs(x),Math.abs(z))>351;
+ by('coords').textContent=x===undefined?'Câmera variável':'Câmera · X '+x+'  Z '+z;
+ if(!by('pin').hidden){by('pin').style.left=100*(352+x)/704+'%';by('pin').style.top=100*(352+z)/704+'%'}
+ by('note').textContent=i<19?'Vista de inspeção anterior à revisão das lanternas. O mapa mostra a geração da ilha com o norte para cima.':i<24?'Primeira caminhada em sobrevivência, antes do ajuste das lanternas.':'Caminhada em sobrevivência após o ajuste das lanternas. O banco ainda aguarda serviços e cidadãos.';
+ if(i>=30) by('note').textContent=oldStreet?'Antes dos atalhos · 544 passos entre os acessos. A linha no mapa resume a volta pela praça.':
+  newStreet?'Após os atalhos · 102 passos entre os mesmos acessos. A linha indica o caminho pela encosta.':
+  key.endsWith('guindaste-noite')?'Passeio iluminado junto ao porto. O teste percorre 23 pisos de pedra e dois de grama.':
+  'Câmera fora do mapa · 16 chunks de alcance. '+(before?'Primeira inspeção, sem o relevo distante.':'A silhueta distante usa o relevo, as copas e os edifícios planejados para esta seed.');
+ if(newStreet){
+  compare.hidden=false;
+  compare.textContent=stairs?'Mesmo ponto antes das escadas':'Mesmo ponto com escadas';
+  compare.onclick=()=>show(i+(stairs?-26:26));
+  by('note').textContent='102 passos entre os acessos. '+(stairs?
+   'Com escadas de andesito, o cliente pediu 14 saltos. Os primeiros ambientes das duas casas continuaram acessíveis.':
+   'Antes das escadas, o cliente pediu 32 saltos. A linha indica a rota pela encosta.');
+ }
+ if(key.startsWith('mercado/')){
+  by('plan').src=by('mapLink').href='maps/ruas/smp-reino-blocos-0.png';
+  by('note').textContent=[
+   'Use a mesa com a mão principal vazia. A primeira visita ao tablado revela as coordenadas da banca.',
+   'O servidor ofereceu três pães por quatro bacalhaus crus. O jogador trouxe onze peixes para o teste.',
+   'O jogador recebeu seis pães. Os três peixes restantes voltaram à mochila quando ele saiu do alcance da banca.'
+  ][i-76];
+ }
+ if(frames[i][5]){
+  by('mapLink').href=by('plan').src='maps/escadas/smp-reino-blocos-'+seed+'.png';
+  by('note').textContent=frames[i][5];
+  by('coords').textContent='Posição · X '+x+'  Z '+z;
+ } else if(seed){
+  by('mapLink').href=by('plan').src='maps/ruas/smp-reino-blocos-'+seed+'.png';
+  by('note').textContent=seed===2235?'Alcance de 16 chunks. A névoa cobre parte do litoral nas vistas aéreas.':
+   'Alcance de 22 chunks. O mar escurece nas vistas verticais. Confira a enseada ao nível da água.';
+  compare.hidden=false;
+  compare.textContent='Mesmo ângulo · Seed '+(seed===2235?'−117':'2235');
+  compare.onclick=()=>show(i+(seed===2235?7:-7));
+ }
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ by('strip').scrollLeft=buttons[i].offsetLeft-buttons[0].offsetLeft-by('strip').clientWidth/2+75;
+}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+show(91);
+</script>
+</html>

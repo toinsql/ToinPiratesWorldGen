@@ -1,0 +1,17 @@
+MQDK fjgsgt56 · seed 0 · biomes
+SMP approach reino-leste-partida camera=(604.9998212810544, 64.0, 0.46502676501234) target=(497.9998528891985, 63.0, 0.38278236194404186) chunks=16
+SMP approach reino-leste-chegada camera=(379.999887746778, 64.0, 0.2920829267846103) target=(291.5, 71.5, 0.5) chunks=16
+SMP approach reino-leste-noite camera=(379.999887746778, 64.0, 0.2920829267846103) target=(291.5, 71.5, 0.5) chunks=16
+SMP approach reino-sul-partida camera=(0.46502676501234, 64.0, 604.9998212810544) target=(0.38278236194404186, 63.0, 497.9998528891985) chunks=16
+SMP approach reino-sul-chegada camera=(0.2920829267846103, 64.0, 379.999887746778) target=(0.5, 71.5, 259.5) chunks=16
+SMP approach reino-sul-noite camera=(0.2920829267846103, 64.0, 379.999887746778) target=(0.5, 71.5, 259.5) chunks=16
+SMP approach reino-oeste-partida camera=(-604.9998207303032, 64.0, 0.46574274113187314) target=(-497.9998524358529, 63.0, 0.38337171088210387) chunks=16
+SMP approach reino-oeste-chegada camera=(-379.9998874008516, 64.0, 0.2925326307935732) target=(-172.5, 72.5, 29.5) chunks=16
+SMP approach reino-oeste-noite camera=(-379.9998874008516, 64.0, 0.2925326307935732) target=(-172.5, 72.5, 29.5) chunks=16
+SMP approach reino-norte-partida camera=(0.46574274113187314, 64.0, -604.9998207303032) target=(0.38337171088210387, 63.0, -497.9998524358529) chunks=16
+SMP approach reino-norte-chegada camera=(0.2925326307935732, 64.0, -379.9998874008516) target=(0.5, 71.5, -238.5) chunks=16
+SMP approach reino-norte-noite camera=(0.2925326307935732, 64.0, -379.9998874008516) target=(0.5, 71.5, -238.5) chunks=16
+SMP quay lit 23/25 min=2
+SMP approach reino-guindaste-noite camera=(-202.5, 64.0, 28.5) target=(-180.0, 67.0, 30.0) chunks=16
+SMP coast completed
+BUILD SUCCESSFUL in 4m 14s

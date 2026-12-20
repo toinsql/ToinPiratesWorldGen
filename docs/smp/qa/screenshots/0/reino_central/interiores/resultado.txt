@@ -1,0 +1,11 @@
+MQDK n9jfhe17 · seed 0 · biomes
+SMP walk reached ctov_beach-porta feet=(84.5, 77.0, 125.5) step=0
+SMP confirmed structure ctov_beach at BlockPos{x=84, y=76, z=122}
+SMP walk reached ctov_beach-dentro feet=(84.5, 77.0, 122.43844706071253) step=3
+SMP walk reached ctov_beach-saida feet=(84.5, 77.0, 125.5) step=6
+SMP walk reached ctov_plains-porta feet=(56.49874850357733, 103.9375, 63.69700398025933) step=551
+SMP confirmed structure ctov_plains at BlockPos{x=59, y=102, z=63}
+SMP walk reached ctov_plains-dentro feet=(59.6390337458073, 103.0, 63.4991408414888) step=554
+SMP walk reached ctov_plains-saida feet=(56.41900979725657, 103.9375, 63.49997406142486) step=557
+SMP walk completed in survival steps=557 jumps=63 unlitSamples=0 unlitStreet=0/548
+BUILD SUCCESSFUL in 4m 25s

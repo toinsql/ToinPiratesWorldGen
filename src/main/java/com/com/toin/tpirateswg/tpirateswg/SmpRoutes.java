@@ -138,11 +138,18 @@ final class SmpRoutes {
                     radius=0;
                 }
                 int tx=ox+(int)(radius*Math.cos(bearing)),tz=oz+(int)(radius*Math.sin(bearing));
+                if(coastalMill && index>0 && !result.isEmpty()) {
+                    int[] off=SmpGrainIsland.lotOffset(i,name);
+                    if(off!=null) {
+                        tx=result.getFirst().x()+off[0]+rng.nextInt(-3,4);
+                        tz=result.getFirst().z()+off[1]+rng.nextInt(-3,4);
+                    }
+                }
                 boolean marbleHall=SmpGreekExchange.NAME.equals(name);
                 if(marbleHall)tz+=46;
                 if (orchard && index==0) tz=SmpGrainIsland.coastalTarget(i,ox);
                 // Only widen the search after the compact postal district fails to fit.
-                int attempts = marbleHall ? 1200 : dojo ? 840 : pavilion ? 820 : district.id().equals("ilha_do_circo") ? 480 : postal && index>0 ? 560 : 240;
+                int attempts = marbleHall ? 1200 : dojo ? 840 : pavilion ? 820 : district.id().equals("ilha_do_circo") ? 480 : postal && index>0 ? 560 : coastalMill && index>0 ? 420 : 240;
                 if (orchard) attempts=index==0?760:range?680:430;
                 for(int n=0;n<attempts;n++) {
                     if(n>(pavilion ? 170 : postal && index>0?120:60) && best!=null)break;
@@ -179,7 +186,7 @@ final class SmpRoutes {
                         if(i.interior(x,z+38)>0)distance+=90;
                     }
                     int maxSlope = marbleHall ? SmpGreekExchange.SUPPORT_DEPTH
-                            : dojo ? SmpDojoTraining.MAX_SLOPE : pavilion ? SmpCircusPavilion.MAX_SUPPORT + 3 : range ? 3 : 1;
+                            : dojo ? SmpDojoTraining.MAX_SLOPE : pavilion ? SmpCircusPavilion.MAX_SUPPORT + 3 : range ? 3 : coastalMill && index>0 ? 4 : 1;
                     int lo=320,hi=-64;
                     int dx=Math.max(1,model.width()/2-1),dz=Math.max(1,model.length()/2-1);
                     for(int k=0;k<9;k++) {
@@ -191,6 +198,7 @@ final class SmpRoutes {
                     }
                     if(lo<64 || hi-lo>maxSlope || hi>245 || index>0 && distance+32*(hi-lo)>=min)continue;
                     if((coastalMill || orchard) && index==0 && !SmpGrainIsland.visible(heights,x,hi,z,i,gen,level,random))continue;
+                    if(coastalMill && index>0 && SmpGrainIsland.hasCliff(heights,name,x,z,model,lo,hi,n))continue;
                     double score=32*(hi-lo)+distance;
                     if(index==0) {
                         score-=(postal ? .5 : 2)*(lo-64);
@@ -206,7 +214,8 @@ final class SmpRoutes {
                     } else if(downhill) {
                         int wanted=result.getFirst().y()-2-2*((index-1)/branches);
                         score+=Math.abs(hi-wanted)*4;
-                    } else score+=Math.abs(hi-result.getFirst().y())*2;
+                    } else if(coastalMill) score+=SmpGrainIsland.terracePenalty(result.getFirst(),name,x,z,lo,hi,heights,model);
+                    else score+=Math.abs(hi-result.getFirst().y())*2;
                     if(district.id().equals("ilha_do_japao")) {
                         if(index==0)score-=3*(lo-64);
                         else score+=Math.max(0,hi+Math.min(index,5)-result.getFirst().y())*4;
@@ -246,7 +255,7 @@ final class SmpRoutes {
                             floor = SmpCircusPavilion.floor(model,x,lo,z,heights);
                             if (floor == Integer.MIN_VALUE) continue;
                         }
-                        var site=new Site(name,x,range||dojo?hi:floor,z,turn,model);
+                        var site=new Site(name,x,range||dojo||coastalMill&&index>0?hi:floor,z,turn,model);
                         if(dojo && !SmpDojoTraining.fits(site,heights))continue;
                         if (range && !SmpWomenOrchard.rangeFits(site,heights))continue;
                         if(site.exposedFlowers() || network.stream().anyMatch(p->SmpLanes.inside(site,p)))continue;
@@ -465,6 +474,8 @@ final class SmpRoutes {
             if (SmpCircusPavilion.NAME.equals(site.name())) SmpCircusPavilion.footings(site, chunk);
             if (SmpWomenOrchard.RANGE.equals(site.name())) SmpWomenOrchard.supportTargets(site,chunk);
             site.draw(chunk);
+            if(umbrella)SmpUmbrella.lightPlotApproach(chunk,site);
+            if(district.id().equals("ilha_dos_moinhos") && !site.name().equals("grain_mill"))SmpGrainIsland.support(site,chunk);
             if(site.name().equals(SmpDojoTraining.DOJO))SmpDojoTraining.support(site,chunk);
             if (SmpCircusPavilion.NAME.equals(site.name())) {
                 SmpCircusPavilion.access(site,chunk,circusWalks.getOrDefault(island,List.of()));

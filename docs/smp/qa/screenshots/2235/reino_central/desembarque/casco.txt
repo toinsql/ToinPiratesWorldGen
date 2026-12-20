@@ -1,0 +1,3 @@
+9b847524-0a8e-4900-9b46-3e83cf510803
+Compound({'orientation': Compound({'w': Double(-0.29073572158813477), 'x': Double(-0.007124952506273985), 'y': Double(0.9567739367485046), 'z': Double(0.0023672888055443764)}), 'rotation_point': Compound({'x': Double(20481032.5), 'y': Double(128.6231617647059), 'z': Double(20481032.499999996)}), 'position': Compound({'x': Double(296.7727355957031), 'y': Double(63.223602294921875), 'z': Double(-0.8001574873924255)})})
+Compound({'minY': Double(62.57702770450851), 'minX': Double(294.1064096093178), 'maxZ': Double(2.1322466880083084), 'maxY': Double(65.62365564092761), 'maxX': Double(299.41756600514054), 'minZ': Double(-3.71735224314034)})

@@ -1,12 +1,5 @@
 # Ilha do Guarda-Chuva
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Vila sob a copa (vila ou destino com atividade central).
-- **Peças** — copa de costa a costa sobre a ilha inteira, com oito nervuras, quedas, coreto, moradias, apiário e piquenique.
-- **Vistas** — silhueta do mar, água na borda e rua iluminada.
-- **Prova de conclusão** — entrar sob a copa e alcançar casas e serviços.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_do_guarda_chuva` · [L671](../../MASTER_PLAN.md#L671) · [Índice das referências](../REFERENCIAS.md) · Anotação 89
@@ -46,8 +39,6 @@ Dezoito pontos de céu aberto de cada lado e sete sob lã. Planta SQUARE provis�
 
 A imagem de e3u0g_vn mostra a cobertura de lã apoiada num poste sobre um terreno aberto. A referência mostra raízes, copa horizontal, cortina de água e coreto à beira do rio. A formação natural continua obrigatória. Dungeons Arise jungle_tree_house_0_main (31 × 44 × 31) é uma casa suspensa com arcos. Moogs Voyager Structures tree_monument (37 × 11 × 37) é uma ruína baixa. Não servem de cobertura. Triagem nos oito acervos e no Structure Pack de 323 itens. Em F:/Structure Pack, treeshroom.nbt tem perfil de cúpula pétrea, mega-cherry-tree.nbt tem copa rosa e raízes expostas. manepear-s-tree-from-unstable-smp.nbt (115 × 152 × 114) tem copa larga verde, mas inclui moradia, terreno e minérios. Não importar o terreno. Verificar separação da árvore, origem e permissão antes de qualquer uso. Não foi possível confirmar a página original no Bloxelizer. Sem implantação nova.
 
-
-
 ## 19/12 · S11-1912-03B · Abrigo de basalto sobre o coreto das trilhas
 
 Integrar tools/ilha_do_guarda_chuva.patch pela principal. A referência conceitos/ilha_do_guarda_chuva.png pede estratos, raízes e interior seco. A formação é relevo próprio, com raio nominal 36 e quatro apoios nos cantos do coreto. Não importar o terreno, a casa e os minérios de manepear-s-tree-from-unstable-smp.nbt nem a cúpula de treeshroom.nbt, conferidas em duas vistas no catálogo de 323 itens. A chuva ainda precisa parecer uma cortina na borda.
@@ -62,15 +53,36 @@ Em f22_ynrn o coreto 22122 94 4421 ficou no interior. Os seis lotes foram verifi
 
 compileJava e compilação conjunta passaram. Conferir os novos lotes, visada, quedas, luz noturna e atividade com início ao ar livre durante a chuva a leste ou oeste. Nenhuma árvore removida para abrir visada. A proximidade da água depende do encaixe real. Sem aceite.
 
-### Principal · 19/12 · f22_ynrn · seed 2235
-
-Seis modelos conferidos e três moradores registrados. A formação parece um platô do alto, some do mar e deixa as casas escuras entre os troncos. Faltam a borda de água e luz sob a copa. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_do_guarda_chuva). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
-
-S11-1912-03E · ilha_do_guarda_chuva · correção prioritária do autor. A formação superior deve cobrir a ilha inteira de costa a costa como na referência, inclusive longe do coreto. ik5b46rx, seed 2235, centro 22004,4475 raio 669. SmpUmbrella.grow usa raio 36 e corte 52 em torno do coreto 22134,79,4954. Reprovado. Usar a forma real da ilha por seed e margem, não um disco sobre a vila. Gerar por chunk ativo em toda a extensão, fora do filtro local de SmpRoutes.nearby. Manter vão habitável, vegetação e relevo naturais, luz, raízes, nervuras e quedas costeiras. Conferir nesta revisão a exposição à chuva da atividade. Escopo SmpUmbrella.java, ficha e patch individual dos pontos compartilhados. Provar dimensões e continuidade nos quatro quadrantes. Ver docs/smp/references/conceitos/ilha_do_guarda_chuva.png e references/autor-1912/guarda-chuva-reprovada.png. Devolver commit, medidas, compileJava e mudança. QA exclusivo da principal.
-
-
 ## 19/12 · Copa contínua de costa a costa
 
 Ordem E. Conferidos guarda-chuva-reprovada.png, o conceito do autor e ik5b46rx na seed 2235. A copa acompanha o contorno da ilha até nove blocos além da margem. Estratos de basalto e tufo, oito nervuras sob o teto, raízes centrais e luzes suspensas. Nascentes apenas sobre água com coluna livre. Cada chunk gera sua parte antes do filtro local das ruas e escreve apenas em ar, preservando árvores e relevo. O coreto continua no ponto costeiro.
 
 Amostragem da fórmula em malha de quatro blocos na seed 2235. Cobertura de 73.600 pontos conectados, incluindo os 71.650 pontos de terra. Limites relativos amostrados X −672 a +664 e Z −624 a +628. O ponto mais próximo de borda sul exposta apareceu a 54 blocos do coreto. Na chuva, a prova agora começa em solo, água ou barco na faixa exposta, com a janela de 30 segundos até o abrigo. A validação procura basalto acima do coreto. compileJava e compilação dos arquivos do patch contra a integração passaram. Conferir no mundo distância real de chegada, continuidade, altura, luz em terra e a cortina de água em condições de chuva.
+
+## 19/12 · Desembarque aberto e trilha iluminada sob a copa
+
+Revisão de f8g6gtfz, seed 2235. O destino estava encoberto por água e a foto de sea_hut estava escura. A geração de caminhos e postes passa a ler o relevo antes de levantar a copa no chunk ativo. A rede busca uma trilha da enseada ao coreto e usa espaçamento de cinco blocos entre candidatos a luminárias. Os encaixes continuam sujeitos a terreno, plantas e desnível. Se não houver ligação seca, o planejador registra aviso.
+
+A copa continua acompanhando todo o contorno. No setor sul, uma abertura de 184 blocos fica livre de nascentes no rumo do desembarque. Na seed 2235, a reprodução do contorno e da seleção determinística em 31.252 colunas de perímetro encontrou 22 candidatos a nascente contra 750 na regra anterior, antes da inspeção de água livre no chunk. A medida é de candidatos e não do fluxo observado no jogo.
+
+compileJava, compilação dos arquivos integrados com os patches e validação JSON passaram. Conferir do barco a visada da vila, o piso e a luz da trilha até o coreto, casas e serviços, e a travessia no prazo de 30 segundos com chuva real. A ligação seca e a aparência das quedas dependem dessa prova.
+
+## 19/12 · Intervalo válido entre lanternas
+
+A inicialização de 67i_i1zf expôs o mínimo de seis blocos do validador SmpPorts. A principal já corrigiu no checkout integrado antes de iniciar bx3dsuaf. Atualizei o patch de origem para seis blocos e mantive a nota anterior como registro da primeira entrega. A nova execução ultrapassou a inicialização. A prova de visada, caminho e chuva ainda depende das capturas e da visita.
+
+## 19/12 · Copa mais leve e luz ao nível da trilha
+
+Em ofn5fnog, a principal confirmou seis lotes íntegros e cinco moradores. Quatro câmeras expiraram e as cenas sob a copa continuaram escuras. A cobertura conserva exatamente o mesmo contorno. Reduzi as camadas internas do teto, a profundidade das oito nervuras e a cobertura de folhas. Mantive tronco, raízes e as nascentes sobre água. A reprodução da seleção na seed 2235 conservou 73.600 colunas em malha de quatro blocos e contou 291.930 posições de teto e folhas contra 601.366 anteriores, queda de 51,5%. A medição exclui raízes, nascentes e luzes e não mede tempo de renderização.
+
+Ao lado dos postes previstos, as trilhas podem receber uma lanterna baixa em solo firme. Cada encaixe usa somente o chunk ativo e evita plantas, paredes e piso da via. compileJava e compilação dos arquivos integrados passaram. Conferir panorama e mar, mapa parcial identificado, visão da copa nas quatro margens e a travessia da água ao coreto sob chuva, incluindo o caminho iluminado às casas e serviços.
+
+## 20/12 · Menos atualizações de altura na copa
+
+No x0_7xp0f, a câmera de panorama posicionou às 00h40m22 e expirou às 00h42m52. O executor exige a seção no topo de WORLD_SURFACE mesmo nas vistas cujo assunto é a vila por baixo da copa. Encaminhei à principal a adaptação do alvo de validação e o panorama dedicado acima da copa. Ainda falta medir o tempo de renderização com essas câmeras.
+
+Para reduzir o custo real da geração, a copa passa a gravar a coluna de cima para baixo. Assim, o primeiro bloco aceito de cada tipo de altura já é o mais alto e os seguintes não elevam de novo aquele mapa. A amostra anterior mede 291.930 escritas candidatas em 73.600 colunas para teto e folhas. O número de elevações por mapa fica limitado pelo número de colunas, antes de considerar blocos preexistentes. O cálculo de densidade também evita procurar a costa quando o perfil de Guarda-Chuva não tem fundação. A mudança preserva forma, nervuras, mata, trilhas e quedas. compileJava e compilação conjunta sobre cópias das fontes integradas passaram. Conferir o efeito no cliente e depois provar visada, quatro margens e trajeto até o coreto sob chuva.
+
+## 20/12 · Luz quente nos acessos das construções
+
+As vistas destino e posto-sea_hut de x0_7xp0f mostram o desembarque sem cortina na frente da lente, mas os acessos das construções ainda somem na sombra. Antes de erguer a copa, o gerador procura solo firme à frente dos dois cantos de cada peça e encaixa luz quente no chão até dois blocos acima ou abaixo da base do lote. Planta, água, paver e bloco de construção ficam preservados. Não há mudança na cobertura ou nas quedas. compileJava e compilação conjunta passaram. Provar se as luzes realmente nascem nas entradas e deixam a caminhada legível do barco ao coreto e aos serviços.

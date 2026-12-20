@@ -47,3 +47,15 @@ compileJava em lote passou. Pendente em mundo descartável pela principal — vo
 ### 19/12 · S11-1912-01B/C · Ligar a oficina da regata a sete lotes da costa
 
 Substitui HARBOR. Navio privado longship 21 × 22 × 13 com 539 células, escadas, carvalho escuro e abeto. Oficina, cordoaria, pesca, cartografia, ferreiro e moradias do piloto e remadores no mod instalado T&T 1.13.11, old_growth_taiga_polish. Via de cascalho do conjunto e poste meadow_swiss. Inspeção em dois ângulos. Telhados altos de abeto, descartados salão e tendas nórdicas de porte e solo incompatíveis. Extrair apenas para uso local com tools/ilha_dos_homens.py sobre run, sem redistribuir os modelos. Confirmadas nove peças, bancada, cortador e camas no arquivo privado. A regata usa as boias e o cortador do lote real, com caminho de retorno buscado na margem. compileJava em lote passou. Conferir as oito implantações, calado, aproximação à margem, largada verde, zigue-zague, volta e registro, fachadas, interiores e acessos. Sem aprovação visual.
+
+### 19/12 · S11-1912-01D · Sondar a água entre as boias da regata e na volta
+
+A sequência da regata original continua com largada e quatro passagens. Em layout de rotas, testar deslocamentos costeiros e exigir água acima do fundo nas aberturas, nas ligações e no retorno. Boias e contador usam as mesmas cinco coordenadas registradas por ilha. Somente as posições efetivas das boias são desenhadas na água do chunk ativo. compileJava conjunto passou. Pendente confirmar o percurso, número de boias completas, retorno ao verde e oficina no mundo descartável.
+
+### 19/12 · S11-1912-01D · Medir o fundo de cada trecho da regata
+
+A sondagem de ruas usada antes devolve Y63 para todo leito abaixo de Y64. A regata agora consulta diretamente OCEAN_FLOOR_WG, mede aberturas e passagens e reutiliza leituras durante a escolha. O circuito permanece com cinco pares de boias. compileJava conjunto passou. Conferir traçado, embarque, retorno e oficina no cliente da principal.
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_homens · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_dos_homens.jpg) · Treze fotos. O barco está isolado da oficina. As casas no alto repetem a mesma silhueta de telhado e o desembarque não apresenta a regata. Diferenciar as fachadas por ofício e ligar o núcleo à enseada. Demonstrar as cinco passagens e retorno. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_homens · No salvo routes-ilha_dos_homens.log, água no lugar de três tapetes e dois vasos do longship. Conferir a cota no casco e o apoio dessas cinco posições antes de retestar. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).

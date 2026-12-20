@@ -1,7 +1,9 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
+import com.com.toin.tpirateswg.tpirateswg.SmpPathfinder.Point;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.SplittableRandom;
 import net.minecraft.world.level.ChunkPos;
 
@@ -24,6 +26,7 @@ final class SmpLoveGarden {
             int tz=cz+(core?0:name.equals("apiary")?8:21);
             double best=Double.POSITIVE_INFINITY;
             SmpClearings.Site choice=null;
+            boolean walkable=core;
             var tried=new java.util.HashSet<ChunkPos>();
             for(int n=0;n<128;n++) {
                 int extent=12+n/2;
@@ -44,7 +47,17 @@ final class SmpLoveGarden {
                 if(bottom<64 || top-bottom>1)continue;
                 double score=Math.hypot(x-tx,z-tz)+10*(top-bottom);
                 if(!garden.isEmpty())score+=4*Math.abs(top-garden.getFirst().y()+2);
+                if(score>=best)continue;
+                boolean connected=core;
+                if(!core && !garden.isEmpty()) {
+                    int approach=name.equals("apiary")?side:-side;
+                    connected=(x-cx)*approach>=8
+                            && dryApproach(i,heights,garden.getFirst(),cp,top,approach);
+                    // A safe placement remains available for inspection when the slope has no linked pair.
+                    if(!connected)score+=320;
+                }
                 if(score<best) {
+                    walkable=connected;
                     choice=new SmpClearings.Site(name,cp,top,rng.nextInt(4));
                     best=score;
                 }
@@ -54,6 +67,8 @@ final class SmpLoveGarden {
                 com.mojang.logging.LogUtils.getLogger().error("SMP ilha_do_amor missing {}",name);
                 continue;
             }
+            if(!walkable)com.mojang.logging.LogUtils.getLogger().warn(
+                    "SMP ilha_do_amor no dry approach {} {}",name,choice.chunk());
             garden.add(choice);
             if(core) {
                 cx=choice.chunk().getMiddleBlockX();
@@ -61,5 +76,27 @@ final class SmpLoveGarden {
             }
         }
         return List.copyOf(garden);
+    }
+
+    private static boolean dryApproach(NaturalIslands.Island island,SmpRouteHeights heights,
+                                       SmpClearings.Site core,ChunkPos plot,int top,int side) {
+        int bx=core.chunk().getMiddleBlockX(),bz=core.chunk().getMiddleBlockZ();
+        int x=plot.getMiddleBlockX(),z=plot.getMiddleBlockZ();
+        var target=new Point(x-5*side,z);
+        if(Math.abs(heights.at(target.x(),target.z())-top)>1)return false;
+        for(int offset:new int[]{0,-2,2}) {
+            var from=new Point(bx+5*side,bz+offset);
+            if(Math.abs(heights.at(from.x(),from.z())-core.y())>1)continue;
+            var path=SmpPathfinder.link(from,Set.of(target),point->{
+                if(Math.abs(point.x()-bx)>96 || Math.abs(point.z()-bz)>96
+                        || island.interior(point.x(),point.z())<6)return SmpPathfinder.BLOCKED;
+                if(Math.abs(point.x()-bx)<=4 && Math.abs(point.z()-bz)<=4
+                        || Math.abs(point.x()-x)<=3 && Math.abs(point.z()-z)<=3)return SmpPathfinder.BLOCKED;
+                int y=heights.at(point.x(),point.z());
+                return y>=64?y:SmpPathfinder.BLOCKED;
+            },550);
+            if(!path.isEmpty())return true;
+        }
+        return false;
     }
 }

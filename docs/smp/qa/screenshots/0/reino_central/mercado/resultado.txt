@@ -1,0 +1,15 @@
+MQDK client 5ah65b4g · seed 0 · biomes · mercado
+SMP market fixture 11 cod at BlockPos{x=297, y=63, z=10}
+SMP market step 0
+SMP market step 1
+SMP market step 2
+SMP market step 3
+SMP market step 4
+SMP market step 5
+SMP market step 6
+SMP market step 7
+SMP market step 8
+SMP market step 9
+SMP market completed in survival: 5 offers, click + shift, 6 bread, 3 cod returned on departure
+SMP market step 10
+BUILD SUCCESSFUL in 1m 24s

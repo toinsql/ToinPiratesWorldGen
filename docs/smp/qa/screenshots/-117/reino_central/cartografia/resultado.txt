@@ -1,0 +1,7 @@
+SMP client synchronized smp-0-praia.png hull bfbc7532-b11f-493a-a53e-f224a407b2ee at (639.5, 66.62316131591797, 0.5000015497207642) feet (650.5, 67.0, 0.5) fps 38
+SMP oar moved raft 5.054443359375 blocks toward kingdom with player aboard
+SMP guide coastline 517 x 510
+SMP guide used table BlockPos{x=-3, y=63, z=241}
+SMP chart layout checked 405 pages, max lines 14
+SMP guide completed
+BUILD SUCCESSFUL in 1m 49s

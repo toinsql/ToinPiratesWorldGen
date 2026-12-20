@@ -1,10 +1,36 @@
 # Produzir o máximo de ilhas por vez
 
+**19/12 · Critério vigente antes de distribuir ou selecionar peças.** Consultar `python tools/smp_coordenacao.py fila` e os quatro itens da ficha (ilha, peças, vistas, prova de conclusão). Esta decisão prevalece sobre orientações gerais e históricos abaixo. Só reabrir uma conclusão por decisão do autor ou defeito efetivo documentado. Ausência de aceite antigo, horário do sol e duração da visita não reabrem uma ilha.
+
+1. **Bloco único**. Conferir no salvo o bloco isolado e a posição, depois a composição da referência. Preguiça encerrada.
+2. **Encaixe de estruturas e segredos**. Verificar peças inteiras, apoios e acessos. Percorrer a chegada, entradas e segredos previstos e comparar com a referência. Exigir apenas serviços e atividades da ficha.
+3. **Vila ou destino com atividade central**. Conferir silhueta, chegada, núcleo, interiores, serviços previstos e descobertas. Percorrer a rota e demonstrar a atividade central. Adiar extras de recompensa e contagem.
+
+Pequeninos e Coliseu estão concluídas por confirmação do autor. Em Roseirais, conferir as provas existentes antes de liberar qualquer intervenção. Meta de 10 novas completas por hora por conta, sem crédito por revisão ou reteste.
+
+
+## Definição de pronto por tipo · 19/12/2026
+
+Esta decisão prevalece sobre os critérios gerais anteriores. Antes de escolher peças, abrir a ficha com quatro itens curtos. Registrar o que a ilha é, quais peças entram, quais vistas devem corresponder à referência e qual prova encerra o trabalho.
+
+| Tipo | Conferência no mundo | Encerramento pela principal |
+|---|---|---|
+| Bloco único | Contar no salvo o bloco previsto, verificar posição e isolamento. | Comparar a composição com a referência. Preguiça aprovada. Horário do sol, bolhas, concha, carta e visita cronometrada não são requisitos. |
+| Encaixe de estruturas e segredos | Verificar quantidades, integridade, sustentação, entradas, percursos e segredos previstos. Nas selvagens preservar a ocupação natural. | Percorrer a chegada, os acessos e os segredos e comparar as vistas da ficha. Incluir serviço ou atividade somente se estiver previsto. |
+| Vila ou destino com atividade central | Conferir chegada, silhueta, núcleo, casas e serviços previstos, interiores e descobertas. | Percorrer da chegada ao destino e demonstrar a experiência central. Adiar ajustes de contadores, recompensas e interações extras. |
+
+Aplicar só os itens do tipo escolhido. Comparar enquadramento, escala e luz que afetam a leitura. Um horário diferente por si só não reprova. A exigência visual da referência continua, inclusive a copa do Guarda-Chuva do tamanho da ilha inteira.
+
+Nos encaixes novos e nas falhas comprovadas, preferir templates nativos para peças isoladas e pools jigsaw para conjuntos conectados. Definir na ficha quantidade, conectores, rotação, faixa de relevo e costa. Validar a peça girada nos blocos efetivos, apoio, água, colisão, porta e ligação com o percurso. Procurar outro encaixe em caso de conflito. Preservar os vãos e a geração natural. Registrar seed, posição, rotação e motivo de recusa por peça. Manter os geradores próximos da conclusão.
+
+Fazer duas passagens no mesmo mundo descartável. Primeiro conferir presença, integridade e acessos nos blocos salvos, inclusive nas divisas. Depois comparar somente as vistas necessárias. Peça obrigatória ausente reprova o ID e o lote continua. Em interrupção, preservar provas e retomar só o que ficou descoberto. Não repetir testes sem mudança efetiva. Encerrar cada ID assim que cumprir a ficha. Separar na fila por conta construção entregue, conferida no mundo e aprovada. Meta de dez novas completas por hora por conta, sem duplicar créditos.
+
+
 ## GPT Image e produção em paralelo · 18/12/2026
 
 **Lote conduzido pelo agente principal · 18/12/2026.** Por padrão trabalhar sozinho para preservar a cota Plus, sem convocar subagentes automaticamente. Preparar referências e implementar várias ilhas por rodada, avançando nas próximas enquanto o cliente descartável executa o QA. O principal reúne todas as ilhas com mudanças elegíveis no mesmo lote, faz pessoalmente a conferência no jogo, compara cada captura com as referências e corrige as diferenças. Só usar subagentes se o autor voltar a solicitá-los. Nesse caso, preferir Terra quando disponível, atribuir uma ilha inteira por responsável, da pesquisa à implementação e às correções, e reservar imagens, integração, QA em lote e avaliação visual ao principal. Devolver os achados a todos os responsáveis de uma vez, separados por ID. Nenhum subagente deve iniciar testes no jogo. Não estimar consumo de cota sem dados. **Critério de entrega dos subagentes.** Definir antes do início o resultado observável, arquivos permitidos, evidência exigida e verificação mínima. Cada subagente deve executar, inspecionar a própria mudança, verificar, corrigir falhas e prosseguir até completar a tarefa. Não encerrar apenas com plano, diagnóstico preliminar, decisão técnica pendente ou sugestão de pesquisa que possa executar. Em bloqueio concreto, avisar o principal durante a execução, indicar tentativas e evidência e avançar a parte independente. O principal confere o resultado nos arquivos e nos testes, devolve pendências com critérios precisos e assume a correção se necessário. Uma resposta de encerramento do agente não comprova entrega.
 
-**Identidade obrigatória.** Antes de selecionar peças, definir para cada ilha uma experiência que dependa do lugar, com pista, escolha, ação, consequência e motivo para voltar. Se trocar o nome ou o monumento e a experiência continuar servindo para outra ilha, refazer. Preservar as ilhas selvagens.
+**Identidade.** Em destinos com atividade central, definir pista, escolha, ação, consequência e motivo para voltar. Nos demais, respeitar os limites da ficha.
 
 **GPT Image e ocupação · 18/12/2026.** Gerar agora referências em paralelo para as demais ilhas, inclusive enquanto Marés está em andamento. Em Marés usar as imagens do autor `porto.png` e `caveira.png`. Antes de cada geração, consultar ficha, caderno, habitantes e história. Incluir literalmente no prompt enviado ao GPT Image, preenchendo os colchetes com a decisão específica da ilha, “Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é [selvagem, de ocupação pontual ou povoada]. Mostre apenas [elementos previstos na ficha].” Para ilha selvagem, excluir cidade, vila, ruas, praça, casas e porto urbano. Destacar relevo, vegetação, fauna, grutas, água e descobertas naturais. Se houver ocupação pontual, listar somente as peças autorizadas, sem povoação ao redor. Nas povoadas indicar escala e funções próprias. Rejeitar e refazer qualquer imagem que invente urbanização. Registrar o prompt preenchido e a decisão na ficha.
 
@@ -38,7 +64,7 @@ Abra [a ficha](../../../../docs/smp/islands/surface/ilha_dos_pequeninos.md), [a 
 |---|---|
 | A escala dos moradores determina a entrada na encosta. As seis passagens externas ocupam cinco alturas. | Explicar como o nome, os habitantes e o destino determinam silhueta, volumes, acesso e relação com água e terreno. Não impor seis portas ou cinco alturas a outro tema. |
 | Oito plantas foram analisadas. Baús e lajes podiam bloquear portas completas. | Comparar fachadas e interiores um a um. Verificar piso, altura livre, abertura, caminho de entrada, uso e saída. Confirmar o acesso desde o desembarque no mundo salvo e em jogo. |
-| A cozinha integra obtenção de ingredientes, troca, fabricação normal e recompensa salva. | Dar a cada ilha motivos de retorno e escolhas jogáveis próprias. Testar interação, custo, falha, recompensa, persistência e uso normal do bloco. Uma decoração ou uma casa repetida não soma atividade. |
+| A cozinha integra obtenção de ingredientes, troca, fabricação normal e recompensa salva. | Dar a cada vila ou destino central motivos de retorno e escolhas jogáveis próprias. Testar interação, custo, falha, recompensa, persistência e uso normal do bloco. Uma decoração ou uma casa repetida não soma atividade. |
 | As copas e os spawns indevidos seguem em revisão. | Confirmar árvores, raízes, transições, habitats, cavernas, costa, luz e riscos em várias seeds. Uma evidência parcial permanece parcial. |
 
 Para ilhas selvagens, avaliar a escala de fauna, vegetação, abrigo e exploração sem impor uma vila. Nas únicas, medir 5× a diversidade jogável de uma repetível comparável, identificar a referência e documentar as contagens. Não multiplicar automaticamente a população. Baratiê continua em mar aberto. Coliseu deve ocupar quase toda a ilha. Circo e Palhaços exigem conjuntos distintos. Capital sempre habitada.
@@ -50,9 +76,9 @@ Para ilhas selvagens, avaliar a escala de fauna, vegetação, abrigo e exploraç
 - Compartilhe código de geração, importação e verificação. Mantenha seleção e implantação em dados por ilha. Posicione por seed, relevo, água, costa, distância e circulação. Exija a ocorrência integral de cada estrutura escolhida uma vez em cada única. Procure outras posições válidas antes de reprovar. Confira rotas, serviços e descobertas em habitats diferentes, inclusive longe do centro.
 - Reúna alterações compatíveis em uma compilação. Rode o cliente com vários argumentos `--island`, um por ID, para aproveitar uma inicialização por seed. Distribua os grupos conforme o tempo medido por vista e o limite do executor. Reduza apenas o grupo técnico quando necessário. Mantenha a produção do restante em andamento. Não lance vários clientes pesados sobre a mesma máquina quando competirem por memória.
 
-## Mesmo esforço de criação para cada ilha
+## Acabamento conforme a ficha
 
-Antes de implementar, descreva o que distingue aquele lugar visto do navio, o que se revela ao caminhar e o que muda à noite. Mostre na ficha as evidências abaixo. Não reaproveite a pesquisa de uma ilha como se fosse a de outra.
+Selecionar apenas as verificações abaixo aplicáveis à ocupação, às peças e às vistas definidas na ficha.
 
 1. **Pesquisa de construções.** Procure termos específicos do tema, da função e da arquitetura, inclusive sinônimos em inglês. Procure o conjunto principal, imóveis de escala humana, serviços, peças menores e destinos secundários em habitats diferentes. Abra as páginas originais. Registre site, URL, crédito, gratuidade, permissões, versão, dimensões, interior, caminho local e decisão. Diferencie referência visual de arquivo disponível. Se o acesso falhar, registre a lacuna e avance para outra fonte. Continue até resolver a função. Não preencha com construção padrão.
 2. **Cenário.** Componha a chegada com primeiro plano, silhueta e fundo. Enquadre o destino entre vegetação e relevo. Varie alturas, cobertura, clareiras e linhas de visão. Observe as transições a pé. Reprove um tapete plano de grama em torno de um grupo de casas, paredes artificiais, árvores suspensas e terrenos que só parecem bonitos de um ângulo.
@@ -64,8 +90,8 @@ Antes de implementar, descreva o que distingue aquele lugar visto do navio, o qu
 
 1. Fixe o código, os perfis e a biblioteca correspondentes à rodada. Anote a seed e o diretório. Avance os demais IDs em dados e fichas enquanto o cliente roda. Não altere arquivos de uma rodada em curso nem atribua a ela correções posteriores.
 2. Exemplo de agrupamento de duas regressões, ampliável com todos os IDs compatíveis em cada seed. Use `python tools/smp_qa.py client --seed 0 --island ilha_real --island ilha_dos_pequeninos`. Compare também 2235 e -117. Execute `python tools/smp_qa.py light` para as mudanças comuns. Confira o suporte real do executor antes de agrupar. Atualmente as compras da Real, Pequeninos e Coliseu exigem cliente com um ID. Reserve execuções individuais para provas exclusivas ou falhas. Não repita resultados válidos sem mudança relevante.
-3. Examine logs e blocos, moradores e origens, inventários, acessos, rotas, fotos do destino, chegada, solo, noite e vista superior real. Abra a ilha inteira em 3D. Compare destino, fachadas e vila com referências e vizinhas. Registre mapas parciais. Verifique falhas compartilhadas em lote e preserve controles negativos. Um Gradle bem-sucedido com foto ausente reprova.
-4. Faça a visita livre cronometrada em sobrevivência, com decisões, desvios e recompensas reais. Não conte teleporte, carregamento ou espera. Mantenha essas visitas em andamento junto da produção. Não invente tempo nem substitua a visita por um teste de compras.
+3. Conferir blocos salvos e acessos antes da avaliação das vistas correspondentes.
+4. Demonstrar a atividade central quando prevista e encerrar cada ilha independentemente.
 
 ## Medir e continuar
 

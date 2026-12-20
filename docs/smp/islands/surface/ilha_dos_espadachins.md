@@ -57,3 +57,9 @@ Inspeção em dois ângulos da família flower_forest_japanese em t_and_t-fabric
 Gerar com python tools/ilha_dos_espadachins.py run. Levar ilha_dos_espadachins.nbt para config/tpirateswg/smp-structures no cliente descartável. compileJava em conjunto passou. Verificar nove lotes, mestres nas camas da residência, balcão, interior do dojo, desafio, telhados e chegada. A distribuição de sakuras precisa de comprovação visual.
 
 - 19/12 · S11-1912-01B/C · ilha_dos_espadachins · cskslo5g · 2235 · Versão BLOSSOM anterior a 9933b36. Falharam sakura, archery e wood_camp. A rua é uma vila genérica de madeira separada do dojo vermelho. Reprovada. Conferir na próxima implantação por rotas os nove modelos, ligação com alvos e unidade das fachadas com o dojo. Não recuperar a planta antiga. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps e evidence/gradle.log). Pendente. Retestar apenas o que mudar.
+
+### 19/12 · S11-1912-01D · Ligar a margem ao dojo e favorecer a vista dos beirais
+
+No conceito, a escada de chegada se eleva entre as árvores e revela os beirais acima da água. O planejador penaliza terreno obstruindo a visada e entradas voltadas para longe da margem. Quando a projeção encontra uma borda seca compatível, a via de pedra existente segue até a entrada do dojo pelo terreno. Mantém casas, forja, alvos e atividade. compileJava conjunto passou. Verificar aproximação real, declive do caminho, casas, alvos e a bancada pela principal.
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_espadachins · 22h51m45, ilha_dos_espadachins_dojo sem lote, Incomplete route 0. Rever escala, orientação e apoio do dojo antes das casas. Revalidar implantação e ligação aos alvos com a correção. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).

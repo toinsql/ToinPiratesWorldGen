@@ -1,0 +1,194 @@
+{
+    "parent":  "minecraft:item/generated",
+    "textures":  {
+                     "layer0":  "tpirateswg:item/log_pose_heliotropio_00"
+                 },
+    "overrides":  [
+                      {
+                          "predicate":  {
+                                            "angle":  0.015625
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_01"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.046875
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_02"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.078125
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_03"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.109375
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_04"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.140625
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_05"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.171875
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_06"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.203125
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_07"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.234375
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_08"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.265625
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_09"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.296875
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_10"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.328125
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_11"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.359375
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_12"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.390625
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_13"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.421875
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_14"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.453125
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_15"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.484375
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_16"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.515625
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_17"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.546875
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_18"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.578125
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_19"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.609375
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_20"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.640625
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_21"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.671875
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_22"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.703125
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_23"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.734375
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_24"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.765625
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_25"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.796875
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_26"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.828125
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_27"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.859375
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_28"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.890625
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_29"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.921875
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_30"
+                      },
+                      {
+                          "predicate":  {
+                                            "angle":  0.953125
+                                        },
+                          "model":  "tpirateswg:item/log_pose_heliotropio_31"
+                      }
+                  ]
+}

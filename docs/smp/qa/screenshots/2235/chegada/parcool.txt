@@ -1,0 +1,23 @@
+[19:52:56] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP client synchronized smp-0-praia.png hull 9c477382-19e3-4236-a7c3-b861e45ac579 at (639.5, 66.62316131591797, 0.5000017881393433) feet (650.5, 67.0, 0.5) fps 37
+[19:52:57] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP screenshot Captura de tela salva como smp-0-praia.png
+[19:52:59] [Server thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP border passed push pull flow fire and outside controls
+[19:52:59] [Server thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP border passed lava, placement, axe, ignition, buckets, explosion and ordinary table controls
+[19:52:59] [Server thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP Create breaker protected inside and broke outside
+[19:52:59] [Server thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP kingdom protected breaking and PvP at castle and pier only
+[19:52:59] [Server thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP beach fauna, turtles 2 tropical fish 23
+[19:53:03] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP client synchronized smp-1-conves.png hull 9c477382-19e3-4236-a7c3-b861e45ac579 at (639.5, 66.62316131591797, 0.5000017881393433) feet (639.4999992002249, 67.00000077918492, 0.5000025990782971) fps 37
+[19:53:03] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP screenshot Captura de tela salva como smp-1-conves.png
+[19:53:03] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP QA selecting oar in hotbar slot 1
+[19:53:08] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP client synchronized smp-2-lancamento.png hull 9c477382-19e3-4236-a7c3-b861e45ac579 at (617.352783203125, 63.20513153076172, 0.5963671207427979) feet (617.3526180316242, 63.58220605419932, 0.5964338469010885) fps 39
+[19:53:08] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP screenshot Captura de tela salva como smp-2-lancamento.png
+[19:53:08] [Server thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP jump 3 at ( 6.063E+2  6.320E+1  6.039E-1) player (606.3417664229605, 63.57922296867977, 0.604057181807644)
+[19:53:12] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP client synchronized smp-3-ida.png hull 9c477382-19e3-4236-a7c3-b861e45ac579 at (605.6951904296875, 63.360267639160156, 0.15305712819099426) feet (605.7006697220813, 63.74002092094477, 0.1555385080562996) fps 40
+[19:53:12] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP screenshot Captura de tela salva como smp-3-ida.png
+[19:53:12] [Server thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP jump 4 at ( 6.166E+2  6.336E+1  9.611E-2) player (616.6271267329982, 63.738313947649544, 0.10068016078541608)
+[19:53:15] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP client synchronized smp-4-volta.png hull 9c477382-19e3-4236-a7c3-b861e45ac579 at (616.2059936523438, 63.209205627441406, 0.022107960656285286) feet (616.211168570837, 63.5869030869395, 0.026798382743306426) fps 40
+[19:53:15] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP screenshot Captura de tela salva como smp-4-volta.png
+[19:53:19] [Server thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP oar moved raft 5.0340576171875 blocks toward kingdom with player aboard
+[19:53:22] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP client synchronized smp-5-remo.png hull 9c477382-19e3-4236-a7c3-b861e45ac579 at (605.6961059570312, 63.332916259765625, -0.025492345914244652) feet (606.0265013343859, 63.74233472128699, -0.14736955962947063) fps 40
+[19:53:22] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP screenshot Captura de tela salva como smp-5-remo.png
+[19:53:22] [Render thread/WARN] [co.co.to.tp.tp.tpirateswg/]: SMP client completed local return
+BUILD SUCCESSFUL in 1m 43s

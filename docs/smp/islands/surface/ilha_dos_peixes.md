@@ -76,3 +76,23 @@ cskslo5g, seed 2235. O salvo confirma escadas nos extremos X −22227 e −22208
 ### 19/12 · S11-1912-01D · Sondar a chegada às escadas das palafitas
 
 A escada do defumador e as duas do trapiche têm cinco posições de água até o acesso no salvo cskslo5g 2235. Conferi o defumador, bancada, fornalha, fogueiras e caldeirão nos dois NBT privados. Os dois modelos continuam distintos e voltados ao canal. Aprovar encaixe apenas se houver cinco blocos de aproximação sem fundo raso na frente do degrau. Ajustar a água dos blocos abaixo de Y63. compileJava conjunto passou. Construção parcial até provar percurso de barco, interior, pesca e vistas.
+
+- 19/12 · ilha_dos_peixes · f8g6gtfz seed 2235 · F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log · 21:53:04 Incomplete fish channel e Incomplete route 0. Correção na mesma conta, base integrada ccb4502 como referência para compartilhados. identificar qual palafita falhou e ajustar a busca pelo canal sem cortar margens. Conferir canal, apoios e escadas. Só novo QA após mudança efetiva. Manter ordem e arquivos vigentes.
+
+### 19/12 · S11-1912-01D · Acrescentar duas cabanas habitáveis nas margens do canal
+
+Conceito de palafitas com habitações menores ao lado do defumador e do trapiche. Nos mods instalados comparei os dois ângulos de quatro casas T&T Swamp Boat, com cascos em vez de apoios. Nos acervos, CTOV swamp/house/small_2 (7 × 13 × 11) e med_2 (13 × 13 × 8) têm degraus, portas, camas e lanternas e se encaixam sem importar solo. Render offline em dois ângulos no arquivo F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/peixes-ctov.png. Reaproveitados 290 e 374 blocos, com portas e camas conferidas. Extrair somente para a biblioteca privada. As duas cabanas são testadas separadamente nas laterais do canal, com escadas voltadas à água e pilares de abeto prolongados no mesmo chunk. compileJava conjunto passou. Pendente verificar as quatro peças, apoios, interiores, luz e percurso de pesca na mesma seed.
+
+### 19/12 · S11-1912-01D · Medir a profundidade real diante das escadas
+
+Na base integrada ccb4502, SmpRouteHeights retorna 63 para toda coluna do oceano que não tem sólido a partir de Y64. A checagem exigia até 61, por isso rejeitava as duas palafitas antes de completar a rota em f8g6gtfz. Substituir pela altura de OCEAN_FLOOR_WG. Dar preferência à escada com cinco posições de água e manter o primeiro encaixe de casco como alternativa. O mesmo fundo real serve à aproximação das cabanas. compileJava conjunto passou. Conferir as quatro peças da versão com cabanas, o canal e a atividade. O salvamento anterior mostrava cinco colunas de água na frente das escadas das duas peças principais.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_dos_peixes · [0 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log) · Canal incompleto às 21h53m04, zero lotes. Conferir profundidade das escadas, ambas as palafitas e passagem por barco após correção.
+
+### 19/12 · S11-1912-01D · Preparar a integração das cabanas no cliente revisado
+
+O delta da base ccb4502 atualiza os dois lotes de cabana e o carregamento de sua biblioteca privada junto às palafitas originais. Passou em git apply --check contra os três arquivos da base integrada. Usar com as classes e fontes de a29304b e 780c521. Nenhuma mudança adicional de jogo além dessas entregas.
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_peixes · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_dos_peixes.jpg) · Quatro peças sobre a água, 10 fotos. O defumador aparece da água. A rua está sob folhas, o trapiche fica atrás de uma árvore e as palafitas têm pouca luz. Ajustar rota de barco e aproximação das escadas mantendo o mangue. Conferir apoios, interior e acesso com a mudança. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_peixes · Em routes-lib-ilha_dos_peixes.log, os quatro modelos passaram na conferência no salvo. Preservar os blocos e corrigir só o acesso e leitura da chegada. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).

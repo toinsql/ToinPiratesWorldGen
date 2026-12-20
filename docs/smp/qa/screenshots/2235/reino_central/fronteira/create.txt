@@ -1,0 +1,24 @@
+[18:58:40] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/sodium, mod/terrablender, mod/fabric_api_base, mod/fabric_renderer_api_v1, mod/regions_unexplored, mod/geckolib, mod/playeranimator, mod/ohthetreesyoullgrow, mod/lithostitched, mod/corgilib, mod/biomeswevegone, mod/aeronautics, mod/aeronautics_bundled, mod/apollib, mod/sablecompanion, mod/flywheel, mod/ponder, mod/create, mod/sable, mod/neoforge, mod/fabric_block_view_api_v2, mod/glitchcore, mod/biomesoplenty, mod/veil, mod/tpirateswg, mod/simulated, mod/sableseas, mod/create_submarine,create_abyss,create_high_seas, mod/fabric_rendering_data_attachment_v1, mod/fusion, mod/offroad
+[18:59:36] [Render thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Criando mundo novo qa-smp-naval pela tela inicial com seed 2235
+SMP client synchronized smp-0-praia.png hull aee5faa6-ab90-48e2-980c-86f37a1b3220 at (639.5, 66.62316131591797, 0.5000017881393433) feet (650.5, 67.0, 0.5) fps 38
+SMP screenshot Captura de tela salva como smp-0-praia.png
+SMP border passed push pull flow fire and outside controls
+SMP border passed lava, placement, axe, ignition, buckets, explosion and ordinary table controls
+SMP Create breaker protected inside and broke outside
+SMP kingdom protected breaking and PvP at castle and pier only
+SMP beach fauna, turtles 2 tropical fish 23
+SMP client synchronized smp-1-conves.png hull aee5faa6-ab90-48e2-980c-86f37a1b3220 at (639.5, 66.62316131591797, 0.5000017881393433) feet (639.4999992002249, 67.00000077918492, 0.5000025990782971) fps 29
+SMP screenshot Captura de tela salva como smp-1-conves.png
+SMP client synchronized smp-2-lancamento.png hull aee5faa6-ab90-48e2-980c-86f37a1b3220 at (617.3181762695312, 63.2015380859375, 0.6143462657928467) feet (617.3177648899766, 63.57905152343136, 0.6142774569679106) fps 39
+SMP screenshot Captura de tela salva como smp-2-lancamento.png
+SMP jump 3 at ( 6.063E+2  6.320E+1  6.216E-1) player (606.3070737010877, 63.58052284728433, 0.6216352225988268)
+SMP client synchronized smp-3-ida.png hull aee5faa6-ab90-48e2-980c-86f37a1b3220 at (605.3875732421875, 63.268585205078125, -0.019896944984793663) feet (605.3885883624167, 63.64740372404883, -0.019825919715434175) fps 40
+SMP screenshot Captura de tela salva como smp-3-ida.png
+SMP jump 4 at ( 6.163E+2  6.327E+1 -7.369E-2) player (616.3206394241378, 63.6467615827265, -0.07534676354489983)
+SMP client synchronized smp-4-volta.png hull aee5faa6-ab90-48e2-980c-86f37a1b3220 at (615.9569702148438, 63.21003723144531, -0.11638451367616653) feet (615.9574301800163, 63.58809854660325, -0.11766832497613779) fps 37
+SMP screenshot Captura de tela salva como smp-4-volta.png
+SMP oar moved raft 5.0782470703125 blocks toward kingdom with player aboard
+SMP client synchronized smp-5-remo.png hull aee5faa6-ab90-48e2-980c-86f37a1b3220 at (605.5115356445312, 63.36794662475586, -0.03872019797563553) feet (606.1096366507604, 63.74575213476652, -0.12284080586150983) fps 37
+SMP screenshot Captura de tela salva como smp-5-remo.png
+SMP client completed local return
+BUILD SUCCESSFUL in 5m 42s

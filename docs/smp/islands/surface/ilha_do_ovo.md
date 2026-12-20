@@ -78,3 +78,11 @@ O salvo cskslo5g mostra 0 bases 2 × 2 livres nos dois chunks vizinhos previstos
 ### 19/12 · S11-1912-01D · Exigir aproximação pela relva ao ninho coberto
 
 Além do quadrado 2 × 2 nivelado, o encaixe agora exige uma borda acessível sobre capim, com variação de um bloco e duas células de passagem. A procura continua no mesmo chunk. O gerador informa a posição encontrada no diagnóstico da principal e sinaliza ausência. compileJava conjunto passou. Peças do escopo implementadas com dois galinheiros e piquenique conferidos pela principal na versão anterior. A construção segue parcial até provar os dois apoios e o acesso aos ninhos no terreno verde atualizado.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_do_ovo · [9 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_do_ovo.jpg) · Dois ninhos visíveis e ovos presentes. Campo domina as vistas, chegada sem leitura da granja e noite escura. Conferir a cobertura corrigida, relva de acesso, currais e luz, preservando os galinheiros.
+
+### 19/12 · S11-1912-01D · Unir as quatro águas da cobertura do ninho
+
+O autor mostra uma cobertura piramidal contínua de palha. Cada quadrante do telhado agora recua a partir das duas bordas externas até formar quatro águas que se encontram acima do ovo. A colisão acompanha os degraus da cobertura. Validação do JSON e das rotações confirmou 1.024 colunas do modelo, quatro alturas simétricas e 12 estados. compileJava dos dez patches passou. Conferir dois ninhos, aproximação e beirais no cliente da principal.
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_do_ovo · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_do_ovo.jpg) · Dois ninhos e ovos visíveis com cobertura de quatro águas, galinheiros e piquenique presentes. O trigo oculta a trilha e os ninhos somem à noite. Preservar as coberturas. Conferir o acesso e a luz na revisão da chegada. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).

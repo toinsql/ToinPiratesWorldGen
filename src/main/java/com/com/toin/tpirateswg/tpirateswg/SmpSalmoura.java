@@ -125,7 +125,11 @@ final class SmpSalmoura {
 
     static int margin(NaturalIslands.Island i,int wx,int wz) {
         var region=SmpPorts.get(i.biomeIndex());
-        if(region!=null) return region.margin(wx-region.centerX(i),wz-region.centerZ(i));
+        if(region!=null) {
+            // This terrain has no forced foundation. Avoid coastal searches during density sampling.
+            if(region.routes() && region.footprint()==0 && region.theme().equals("umbrella"))return Integer.MAX_VALUE;
+            return region.margin(wx-region.centerX(i),wz-region.centerZ(i));
+        }
         int z=wz-i.z()-(i.biomeIndex()==GUITAR?SmpGuitarCamp.workshopOffset(i):0);
         return margin(i.biomeIndex(),wx-i.x(),z);
     }
@@ -387,8 +391,11 @@ final class SmpSalmoura {
         };
         if(name==null || landmarkOnly && (district==null || !name.equals(district.landmark()))) return false;
         boolean lavenderApiary = k == SmpPorts.kind("bioma_lavender_field") && name.equals("apiary");
-        if (lavenderApiary || district != null && district.searchClearing())
-            return placeClearing(c,i,new SmpClearings.Site(name,cp,0,Math.floorMod((int)(pick>>32),4)));
+        if (lavenderApiary || district != null && district.searchClearing()) {
+            int turn=Math.floorMod((int)(pick>>32),4);
+            if(placeClearing(c,i,new SmpClearings.Site(name,cp,0,turn)))return true;
+            return k==SmpPorts.kind("bioma_marsh") && SmpMarshFishing.place(c,name,turn);
+        }
         var m=SmpModels.coastal(name,(int)(pick>>32));
         if(m==null || m.width()>14 || m.length()>14) return false;
         // Search within this chunk only. A tree at the chosen centre need not
@@ -486,7 +493,8 @@ final class SmpSalmoura {
             boolean rock=k==SmpPorts.kind("ilha_do_cassino") && name.equals("bard")
                     && soil.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD);
             boolean forest=k==SmpPorts.kind("ilha_real_dominada") && SmpRealDominadaLanding.forestSoil(soil);
-            if(h<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || k==RESORT && soil.is(SAND) || local || mapleSoil || beach || rock || forest))return false;
+            boolean shipyard=k==SmpPorts.kind(SmpShipyardSite.ID) && SmpShipyardSite.isMeadowSoil(soil);
+            if(h<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || k==RESORT && soil.is(SAND) || local || mapleSoil || beach || rock || forest || shipyard))return false;
             lo=Math.min(lo,h);
             hi=Math.max(hi,h);
             if(hi-lo>1) return false;
@@ -547,7 +555,10 @@ final class SmpSalmoura {
                 if(state.is(STONE_BRICKS) && !c.getBlockState(p.set(u,floor-1,v)).isSolid())return false;
             }
         }
+        if(k==SmpPorts.kind("ilha_das_estacoes") && !SmpSeasonCamp.hasOpenApproach(c,left,floor,north,name,m))
+            return false;
         var placed=new SmpModels.Placement(m,x,floor-buried,z);
+        if(!SmpOutpostGuard.canFitRange(c,k,name,placed,turn))return false;
         // An overhanging crown is harmless when every occupied voxel clears it.
         if (k == SmpPorts.kind("bioma_lavender_field") && name.equals("apiary")
                 && !SmpLavenderApiary.hasAccess(c, placed, m)) return false;
@@ -574,6 +585,7 @@ final class SmpSalmoura {
             if(savanna && cell.y()==0 && (cell.state().is(GRASS_BLOCK) || cell.state().is(DIRT)))continue;
             c.setBlockState(p.set(placed.x+cell.x(),placed.y+cell.y(),placed.z+cell.z()),cell.state(),false);
         }
+        if(k==SmpPorts.kind("ilha_das_estacoes"))SmpSeasonCamp.lightPost(c,placed,m,name);
         if(k==ROSES && c instanceof net.minecraft.world.level.chunk.ProtoChunk
                 && (name.equals("bandstand") || name.equals("picnic"))) {
             boolean concert=name.equals("bandstand");
@@ -632,12 +644,27 @@ final class SmpSalmoura {
                 if(!c.getBlockState(p.set(u,floor+1,v)).isAir())continue;
                 var bed=c.getBlockState(p.set(u,floor-1,v));
                 if(!bed.is(net.minecraft.tags.BlockTags.DIRT) && !bed.is(STONE))continue;
-                c.setBlockState(p,OCHRE_FROGLIGHT.defaultBlockState(),false);
+                // The amber pane is the clue and the cover of the single buried chest.
+                var treasure=p.immutable();
+                if(!(c instanceof net.minecraft.world.level.chunk.ProtoChunk))continue;
+                c.setBlockState(treasure,CHEST.defaultBlockState(),false);
+                var tag=new net.minecraft.nbt.CompoundTag();
+                tag.putString("id","minecraft:chest");
+                tag.putInt("x",treasure.getX());
+                tag.putInt("y",treasure.getY());
+                tag.putInt("z",treasure.getZ());
+                tag.putString("LootTable","tpirateswg:chests/ilha_linda_tesouro");
+                tag.putLong("LootTableSeed",i.salt()^treasure.asLong());
+                c.setBlockEntityNbt(tag);
+                var under=treasure.below();
+                var soil=c.getBlockState(under);
+                if(soil.is(net.minecraft.tags.BlockTags.DIRT) || soil.is(STONE))
+                    c.setBlockState(under,OCHRE_FROGLIGHT.defaultBlockState(),false);
                 c.setBlockState(p.set(u,floor,v),YELLOW_STAINED_GLASS.defaultBlockState(),false);
                 break;
             }
         }
-        SmpOutpostGuard.reserve(c,k,name,placed);
+        SmpOutpostGuard.reserve(c,k,name,placed,turn);
         if(onPlacement!=null)onPlacement.accept(new SmpRoutes.Site(name,x,placed.y,z,turn,m));
         return true;
     }

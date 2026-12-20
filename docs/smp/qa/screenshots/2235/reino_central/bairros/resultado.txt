@@ -1,0 +1,10 @@
+MQDK client i1se18r8 · seed 2235 · biomes · bairros
+SMP approach reino-noroeste camera=(-120.0, 318.0, -130.0) target=(-120.0, 85.0, -131.0) chunks=16
+SMP approach reino-nordeste camera=(120.0, 318.0, -130.0) target=(120.0, 85.0, -131.0) chunks=16
+SMP approach reino-sudoeste camera=(-120.0, 318.0, 130.0) target=(-120.0, 85.0, 129.0) chunks=16
+SMP approach reino-sudeste camera=(120.0, 318.0, 130.0) target=(120.0, 85.0, 129.0) chunks=16
+SMP approach reino-enseada camera=(-277.0, 65.0, 16.0) target=(-194.0, 74.0, 12.0) chunks=16
+SMP approach reino-portao camera=(54.5, 112.0, -39.5) target=(39.0, 115.0, -39.5) chunks=16
+SMP approach reino-bairro-noite camera=(77.0, 143.0, 135.0) target=(51.0, 98.0, 61.0) chunks=16
+SMP coast completed
+BUILD SUCCESSFUL in 2m 21s

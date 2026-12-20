@@ -1,0 +1,15 @@
+MQDK client nfa3v_1q · seed 0 · biomes · escadas
+SMP residential street steps=102
+SMP walk reached ctov_beach-porta feet=(84.5, 77.0, 125.5) step=0
+SMP confirmed structure ctov_beach at BlockPos{x=84, y=76, z=122}
+SMP walk reached ctov_beach-dentro feet=(84.5, 77.0, 122.43844706071253) step=3
+SMP walk reached ctov_beach-saida feet=(84.5, 77.0, 125.5) step=6
+SMP walk reached rua-1 feet=(63.36537943309558, 81.0, 129.50002663598912) step=31
+SMP walk reached rua-2 feet=(54.500001248527006, 82.0, 112.41900979725656) step=57
+SMP walk reached rua-3 feet=(54.4999942880881, 94.9375, 87.41900979725656) step=82
+SMP walk reached ctov_plains-porta feet=(56.471949329828526, 103.9375, 63.4983786810584) step=108
+SMP confirmed structure ctov_plains at BlockPos{x=59, y=102, z=63}
+SMP walk reached ctov_plains-dentro feet=(59.47918340850321, 103.0, 63.49991016768555) step=111
+SMP walk reached ctov_plains-saida feet=(56.41900979725657, 103.9375, 63.50000036576303) step=114
+SMP walk completed in survival steps=114 jumps=14 unlitSamples=0 unlitStreet=0/105
+BUILD SUCCESSFUL in 2m 7s

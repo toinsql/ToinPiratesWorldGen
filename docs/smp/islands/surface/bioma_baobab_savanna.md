@@ -1,12 +1,5 @@
 # Savana de baobás
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Savana costeira (encaixe de estruturas e segredos).
-- **Peças** — baobás, tenda, baú, cercado e três porteiras.
-- **Vistas** — copas do mar, abrigo e cercado.
-- **Prova de conclusão** — entrar na tenda e conferir escova e porteiras.
-
 Salmoura · Carta 2 · Repetível · Em desenvolvimento, sem aceite.
 
 Perfil `bioma_baobab_savanna` · [L379](../../MASTER_PLAN.md#L379) · [Índice das referências](../REFERENCIAS.md)
@@ -41,19 +34,16 @@ Triagem das alternativas externas em ordem de consulta — [market.phantom-node.
 
 [Referência de composição para comparação](https://www.planetminecraft.com/project/savana-style/).
 
-### 19/12 · Referência visual da principal · GPT Image
-
-[Chegada e descoberta](../../references/conceitos/bioma_baobab_savanna.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
-
-> Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas savana costeira dourada, baobás gigantes de troncos volumosos e copas espalhadas, rocha ferruginosa, gazelas e tatus, um acampamento discreto de uma tenda e pequeno cercado de madeira. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Abaixo tatu entre ervas em primeiro plano e gazelas à sombra de um baobá.
 
 ### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
 
 Biblioteca privada ativa savanna_shelter 7 × 10 × 7, cama laranja, lanternas e baú, e savanna_fold 12 × 7 × 7, duas portas e água. As bordas de grama e terra da origem ficam fora da escrita. Conferir apoio de cada célula baixa e a contenção do bebedouro antes de aceitar a posição. A busca existente tenta outro encaixe ou rotação se a borda vazar. Manter a escova do abrigo, escolha entre procurar gazelas ou observar um tatu sob o baobá, duas escamas e retorno para escovação.
 
+
 ### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
 
 Referência recebida. Manter a savana aberta com um único acampamento em vez de repetir estruturas por toda a costa. A configuração passa a usar o plano de clareiras do Bosque, restringindo o segundo ponto ao anel imediato. O abrigo de acácia ainda tem paredes e cama onde o conceito pede tenda de tecido. Manter a divergência aberta.
+
 
 ### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
 
@@ -61,11 +51,9 @@ A referência pede tenda e cercado. Foram substituídos os dois modelos CTOV ant
 
 Verificados os hashes do inventário e os dois NBT locais. Extração isolada deu 79 e 21 células, respectivamente. Escova pela tabela local, sem saque de posto invasor, entidade, jigsaw ou piso importado. O cercado não contém bebedouro. O baú do modelo fica em (4,1,3) após deslocamento vertical de um bloco para preservar o solo.
 
-- 19/12 · S11-1912-02B/C · bioma_baobab_savanna · ik5b46rx · 2235 · savanna_shelter em -26712,-4472 e savanna_fold em -26728,-4488. Fauna diurna de 13 tatus e 16 cavalos. Tenda isolada sem a luz do acampamento. A cerca mal aparece atrás da árvore. Falta o baobá dominante recortado do mar e o capim dourado entre as copas. Procurar encaixe com vista sobre a enseada. Manter caráter pontual. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ik5b46rx (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
-
-
-### Histórico da entrega até d30ab7c · preservar o escopo vigente
-
 ### 19/12 · S11-1912-02D
 
 Correção do encaixe de ik5b46rx. A seleção do acampamento avalia candidatos perto da margem natural, privilegiando 48 blocos de interior e cota próxima de Y78, com diferença de até um bloco na fundação. O segundo lote prefere cota próxima da tenda. Cores, estruturas e atividade preservadas. Conferir a silhueta das copas, passagem entre as peças e os três portões efetivamente instalados.
+
+### 20/12 · Ordem D · Apoio e implantação antes da flora
+A rodada f8g6gtfz rejeitou tenda e cercado em [-1660,-306] e [-1661,-306], Y68. A nova seleção mede cada coluna ocupada e exige cota comum sob os pés, com relevo de até um bloco nas demais colunas. Procura o cercado em chunks vizinhos, com cota próxima à tenda; só retorna o par completo. Usa a implantação antes da vegetação e proteção dos blocos efetivos da construção. Mantidos os modelos privados Towns and Towers (9 × 6 × 9, 79 células) e Create LTAB (5 × 2 × 6, 21 células, três porteiras). Compilação no F: aprovada. Confirmar ambos os modelos completos, apoio, acesso entre peças, baobás e silhueta da enseada.

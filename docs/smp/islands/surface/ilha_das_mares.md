@@ -176,3 +176,5 @@ Inspeção somente leitura das paletas e dos índices dos blocos já salvos em l
 ## 19/12 · Luzes de chegada nos postes do cais
 
 A rodada ik5b46rx, seed 2235, mostra água turquesa e a segunda linha de telhados iluminada. As luminárias novas marcam a chegada no cais e a roda d’água. Entre os sete módulos aquáticos do acervo local, só tide_quay e tide_wheel têm postes de cerca originais com topo livre e altura adequada. Seleção determinística pelo poste mais ao sul com topo exposto. Vistoria de suporte e ar no chunk ativo antes de colocar. A galeria de 78 passos e o piso dos trapiches ficam preservados. Conferir o cais à noite e a aproximação pelo canal. A luz da passagem oculta continua coberta pela evidência anterior.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_das_mares · [15 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_das_mares.jpg) · Arco, caveira e cascata reconhecíveis. A enseada ainda tem poucos volumes e a iluminação do cais não acompanha os telhados da referência porto.png. Integrar serviços à frente portuária e conferir do barco e à noite. Preservar a passagem comprovada.

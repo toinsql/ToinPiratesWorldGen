@@ -1,0 +1,44 @@
+MQDK light --biomes --build n6pre9kw
+SMP kingdom survey seed=2 land=180133 paths=7781 trees=378 roots=1383 lamps=240 risesOverOne=0 maxRise=1 at 0,-250 63 to 64
+SMP kingdom entrances=68 gate to port=316 seed=2
+SMP kingdom survey seed=0 land=190850 paths=8606 trees=422 roots=1500 lamps=272 risesOverOne=0 maxRise=1 at 33,-271 63 to 64
+SMP kingdom entrances=73 gate to port=326 seed=0
+SMP kingdom relief and templates verified across 9 chunks
+SMP kingdom blocks 1548 chunks, 396288 columns, 8606 paved with headroom
+SMP kingdom pedestrian survey 73/73
+SMP kingdom survey seed=2235 land=186892 paths=8971 trees=392 roots=1459 lamps=274 risesOverOne=0 maxRise=1 at 56,-258 63 to 64
+SMP kingdom entrances=84 gate to port=326 seed=2235
+SMP kingdom relief and templates verified across 9 chunks
+SMP kingdom blocks 1535 chunks, 392960 columns, 8971 paved with headroom
+SMP kingdom pedestrian survey 84/84
+SMP kingdom survey seed=-117 land=187364 paths=8112 trees=438 roots=1513 lamps=245 risesOverOne=0 maxRise=1 at -80,-261 63 to 64
+SMP kingdom entrances=70 gate to port=316 seed=-117
+SMP kingdom relief and templates verified across 9 chunks
+SMP kingdom blocks 1574 chunks, 402944 columns, 8112 paved with headroom
+SMP kingdom pedestrian survey 70/70
+[17:46:58] [Server thread/INFO] [minecraft/GameTestServer]: All 11 required tests passed :)
+BUILD SUCCESSFUL in 1m 42s
+MQDK light --biomes --build pwwgncsu
+SMP local routes seed=2 overTriple=0/305
+SMP kingdom survey seed=2 land=180133 paths=10610 trees=354 roots=1298 lamps=306 risesOverOne=0 maxRise=1 at 0,-250 63 to 64
+SMP kingdom entrances=68 gate to port=316 seed=2
+SMP local routes seed=0 overTriple=0/295
+SMP kingdom survey seed=0 land=190850 paths=11841 trees=405 roots=1399 lamps=351 risesOverOne=0 maxRise=1 at 33,-271 63 to 64
+SMP kingdom entrances=73 gate to port=326 seed=0
+SMP kingdom relief and templates verified across 9 chunks
+SMP kingdom blocks 1548 chunks, 396288 columns, 11841 paved with headroom
+SMP kingdom pedestrian survey 73/73
+SMP local routes seed=2235 overTriple=0/404
+SMP kingdom survey seed=2235 land=186892 paths=12573 trees=364 roots=1316 lamps=367 risesOverOne=0 maxRise=1 at 56,-258 63 to 64
+SMP kingdom entrances=84 gate to port=326 seed=2235
+SMP kingdom relief and templates verified across 9 chunks
+SMP kingdom blocks 1535 chunks, 392960 columns, 12573 paved with headroom
+SMP kingdom pedestrian survey 84/84
+SMP local routes seed=-117 overTriple=0/299
+SMP kingdom survey seed=-117 land=187364 paths=11134 trees=419 roots=1450 lamps=318 risesOverOne=0 maxRise=1 at -80,-261 63 to 64
+SMP kingdom entrances=70 gate to port=316 seed=-117
+SMP kingdom relief and templates verified across 9 chunks
+SMP kingdom blocks 1574 chunks, 402944 columns, 11134 paved with headroom
+SMP kingdom pedestrian survey 70/70
+[17:50:43] [Server thread/INFO] [minecraft/GameTestServer]: All 11 required tests passed :)
+BUILD SUCCESSFUL in 1m 37s

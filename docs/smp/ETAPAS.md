@@ -151,3 +151,59 @@ Ordens B e referências específicas C confirmadas pelas três trabalhadoras, a 
 ik5b46rx em curso, seed 2235. Somente 14 IDs sem foto em cskslo5g e novas implantações de Estações, Japão e Violão. Feedback das primeiras cinco ilhas enviado à ilha-02, incluindo rejeição de fox_lodge. Não confundir o Parque deste cliente com a versão e6bd03a posterior. Consultar island-changes.json antes de novo lote. Horário 14–15h, nenhuma ilha nova completa. Próximo balanço civil às 16h.
 
 Integração posterior em codex/integracao-salmoura-1912 até 37cb18b / 09b45f4 / e6bd03a. compileJava passou. Novos modelos privados de Homens gerados em run. Ninhos com textura corrigida de acordo com o JAR 1.21.1. Parque com circuito de 80 coordenadas e altura total 33, falta volta real. Novo QA de ninhos, estação, salão e defumador preparado. Conferir as devolutivas de Farol, Peixes, Correios, Grécia, Espadachins, Ovo, Papagaios, Homens, Moinhos e Parque antes da próxima execução. Não contar esses IDs como completos. Preservar a base de cada conta e o índice do autor.
+
+## 19/12 · Conclusão por escopo · decisão do autor
+
+Definir antes da escolha de peças o tipo, as peças, as vistas e a prova de conclusão. As 30 fichas B abrem com esses quatro itens. Uma diferença de horário do sol que não altera a leitura da composição não gera pendência. Preservar o rigor de silhueta, relevo, ocupação e luz funcional.
+
+- Bloco único. Preguiça aprovada com um bloco de grama, água sob ele e composição isolada no mar. Contagem e vista na ficha. Sem pôr do sol obrigatório, bolhas, concha, carta, visita cronometrada ou reteste. PROGRESS 11.96 já registrava conclusão. Não contar duas vezes.
+- Encaixe. Demonstrar peças e segredos previstos, quantidades, apoio, acesso e fidelidade. Serviço ou atividade somente quando previsto.
+- Vila ou destino. Demonstrar chegada, percurso, núcleo, interiores, serviços e atividade central. Refinamentos de interação, contadores e recompensas extras ficam adiados.
+- Em novas implantações ou falhas comprovadas, priorizar templates e pools jigsaw conforme a conexão das peças. Validar a rotação, os blocos reais, apoio, água, porta e passagem antes de aceitar. Preservar entorno e registrar seed, posição, rotação e motivo de recusa. Sem migração geral. No mesmo mundo descartável, avaliar os blocos salvos e acessos antes do parecer visual. Preservar o que passou em caso de interrupção. Usar só a cobertura necessária ao tipo.
+
+## 19/12 · 21h30 · Escopo de Salmoura
+
+45 IDs conferidos contra o preset. Consulte `python tools/smp_coordenacao.py fila` no checkout compartilhado. Os três critérios e os quatro itens da ficha regem a distribuição. A confirmação do autor encerra Pequeninos e Coliseu. Preguiça encerrada pelo bloco único. Preservar também Reino Central e Náufragos da etapa 09, Campos de Trevo como referência e as vistorias adiadas de Queijo e Coco. A conta 03 confirmou a transferência de Cassino e Pirata. A 05 confirmou 05C. Roseirais só em conferência de evidências, fora do cliente até falha concreta e mudança efetiva.
+
+Parcial de 21h até 21h30 desta revisão, por conta 01, 02, 03, 04 e 05. Nenhum ID novo creditado como implementado, testado completo ou aprovado nesta aplicação de critérios. Faltam 10 por conta para a meta da hora ainda aberta. Sem reteste em jogo.
+
+### 19/12 · 21h33 · Principal
+Guarda-Chuva d361634 integrado no checkout com SmpRoutes e SmpShoreTrips. compileJava passou em 2m03s. Sem aprovação visual ou teste em jogo nesta revisão. Manter a descrição de mudança da caixa 03 para o lote. Roseirais 3969d4d, evidências i7fgten2, coleta sem registro. Nenhum reteste por documentação. Referência do cais grego solicitada ao autor após pedido da 01. Na pausa de até dez minutos, só perguntas, pedidos de imagem, outra necessidade de resposta ou mensagem do autor antecipam a retomada. Commits e informes de progresso aguardam o lote.
+
+- 19/12 · S11-1912-01D · ilha_da_grecia · cais liberado pela imagem do autor em `docs/smp/references/autor-1912/cais-grecia.png`. Conta 01 avisada na caixa. Aguardar mudança efetiva para QA. Sem crédito de conclusão.
+
+- 19/12 · S11-1912-04C · baratie · 04 mantém Baratiê. Seis PNGs do autor em docs/smp/references/autor-1912/baratie liberam a construção. QA após implantação.
+
+- 19/12 · S11-1912-05D · ilha_dos_palhacos · 05 mantém Palhaços. Duas referências em docs/smp/references/autor-1912/palhacos liberam a construção.
+
+### 19/12 · 21h46 · f8g6gtfz · seed 2235
+
+Cliente descartável em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz. Mudanças por ID em island-changes.json. Integração local até 164f9f4, d30ab7c, f70a6fd, a5e134f e 3ed0493. compileJava passou. Dique com 3.402 blocos, 620 posições acessíveis na análise da geometria. Grécia e Circo com bibliotecas privadas de 3.283 e 7.580 blocos. Nenhum crédito de conclusão por essas medições. Baratiê e Palhaços fora do teste até receber as construções das ordens 04C e 05D.
+
+- ilha-01 · ilha_da_grecia, ilha_dos_correios, ilha_dos_peixes, ilha_do_farol, ilha_do_ovo, ilha_da_musica
+- ilha-02 · ilha_dos_moinhos, ilha_dos_estaleiros_abandonados, ilha_dos_pandas, ilha_dos_pandas_vermelhos, ilha_dos_campos, bioma_woodland, bioma_baobab_savanna
+- ilha-03 · ilha_do_guarda_chuva, ilha_do_parque, ilha_das_mares, ilha_da_favela, ilha_tropical, ilha_violao
+- ilha-04 · ilha_do_circo, bioma_lavender_field, ilha_do_mangue, ilha_das_mulheres
+- ilha-05 · ilha_do_cassino, ilha_pirata, ilha_real_dominada
+
+### 19/12 · 21h–22h · Balanço da principal
+
+Alterações de construção no período, incluindo implementações parciais e correções. Nenhuma ilha nova testada como completa ou aprovada em qualquer das cinco contas. Déficit de 10 por conta, 50 no conjunto. Sem crédito por revisões, referências, compilações ou ilhas encerradas anteriormente.
+
+- 01 · ilha_da_grecia, ilha_do_ovo, ilha_dos_peixes, ilha_dos_correios, ilha_do_farol, ilha_da_musica, ilha_dos_homens, bioma_marsh, ilha_dos_papagaios.
+- 02 · ilha_dos_estaleiros_abandonados, ilha_dos_campos, ilha_dos_pandas, ilha_dos_pandas_vermelhos, bioma_woodland, bioma_baobab_savanna, ilha_dos_moinhos.
+- 03 · ilha_do_guarda_chuva, ilha_das_mares, ilha_da_favela, ilha_tropical, ilha_violao.
+- 04 · bioma_lavender_field, ilha_do_mangue, ilha_das_mulheres, ilha_do_circo, baratie.
+- 05 · ilha_do_cassino, ilha_pirata, ilha_real_dominada, ilha_dos_palhacos.
+
+Cliente f8g6gtfz na integração ccb4502. Até 22h, mapas parciais e comparações de Moinhos, Estaleiros e Grécia. Nove lotes de Moinhos verificados. Dique com 646 trocas de material comprovadas em evidence/dique.json. Falhas de implantação e imagens nas fichas e caixas. Panorama de Guarda-Chuva em andamento. Baratiê 7770475 e Palhaços d0627e3 seguem para integração posterior. Conceitos e prompts de Lavandais, Mangue, Mulheres, Circo e Real Dominada nas fichas.
+
+### 19/12 · 22h50 · Salmoura · principal
+
+f8g6gtfz, seed 2235. Revisadas 201 capturas de 24 IDs. Retorno para 26 nas cinco caixas, incluindo Circo e Peixes sem implantação. Ver docs/smp/qa/reports/QA_F8G6GTFZ.md e SALMOURA_1912_PENDENCIAS.md. Parque passou nos 80 trilhos no mesmo salvo. Sem aprovação nova. Retiradas 498 fotos antigas com substitutas da mesma seed, ID e vista, conforme pedido do autor. Índice reconstruído. Registro em F:/Minecraft/PiratesWorldGen/smp-qa/substituicoes-qa.jsonl.
+
+67i_i1zf falhou antes das fotos por lampSpacing 5. bx3dsuaf falhou antes das fotos por templo ausente na Grécia. Intervalo corrigido para 6, busca ampliada e proteção contra núcleo vazio. ofn5fnog em execução com 22 IDs abertos, incluindo Baratiê e Palhaços. Corte 01–05 em 8e2e18b, 9da0284, da1b550, 8d23881 e 1ace5f4. Conferir log antes de retomar. Não repetir vistas sem mudança.
+
+### 20/12 · 00h10 · Fechamento ofn5fnog e QA x0_7xp0f · principal
+
+`ofn5fnog` encerrado (`BUILD SUCCESSFUL` 36m04s); todas as 22 ilhas revisadas, 55 capturas antigas podadas e Atlas reconstruído (1999 imagens). Revisado `ilha_do_japao` em `ik5b46rx` sem reteste. Integração `e2e5adf` (`codex/integracao-salmoura-1912`) compilada em 37s com `baratie.nbt` (34.240 blocos), `ilha_dos_homens.nbt` e `SmpOutpostGuardMixin`. Cliente descartável `mqdk-client-x0_7xp0f` (seed 2235) em andamento com 23 IDs efetivamente alterados. Janela 23h–00h: 0 novas completas/aprovadas por conta (déficit 10/conta).

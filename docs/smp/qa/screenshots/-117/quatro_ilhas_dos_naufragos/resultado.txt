@@ -1,0 +1,35 @@
+[18:48:33] [Render thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Criando mundo novo qa-smp-naval pela tela inicial com seed -117
+[18:48:44] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-leste-aerea
+[18:48:51] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-leste-mar
+[18:48:51] [IO-Worker-1/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-leste-aerea.png
+[18:48:54] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-leste-interior
+[18:48:54] [IO-Worker-5/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-leste-mar.png
+[18:48:57] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-leste-noite
+[18:48:57] [IO-Worker-5/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-leste-interior.png
+[18:49:00] [IO-Worker-5/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-leste-noite.png
+[18:49:00] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-sul-aerea
+[18:49:07] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-sul-mar
+[18:49:07] [IO-Worker-1/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-sul-aerea.png
+[18:49:10] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-sul-interior
+[18:49:10] [IO-Worker-2/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-sul-mar.png
+[18:49:13] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-sul-noite
+[18:49:13] [IO-Worker-1/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-sul-interior.png
+[18:49:16] [IO-Worker-2/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-sul-noite.png
+[18:49:16] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-oeste-aerea
+[18:49:22] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-oeste-mar
+[18:49:23] [IO-Worker-5/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-oeste-aerea.png
+[18:49:25] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-oeste-interior
+[18:49:26] [IO-Worker-3/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-oeste-mar.png
+[18:49:28] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-oeste-noite
+[18:49:28] [IO-Worker-2/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-oeste-interior.png
+[18:49:31] [IO-Worker-2/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-oeste-noite.png
+[18:49:31] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-norte-aerea
+[18:49:38] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-norte-mar
+[18:49:38] [IO-Worker-5/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-norte-aerea.png
+[18:49:41] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-norte-interior
+[18:49:41] [IO-Worker-2/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-norte-mar.png
+[18:49:44] [Server thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Câmera posicionada para costa-norte-noite
+[18:49:44] [IO-Worker-4/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-norte-interior.png
+[18:49:47] [IO-Worker-4/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Captura de tela salva como qa-20261217-184814-costa-norte-noite.png
+SMP coast completed
+BUILD SUCCESSFUL in 4m 34s

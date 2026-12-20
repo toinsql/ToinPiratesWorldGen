@@ -1,12 +1,5 @@
 # Ilha do Cassino
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Salão de jogos (vila ou destino com atividade central).
-- **Peças** — salão, coreto, alvos, barril e clareiras.
-- **Vistas** — telhado, janelas, salão e pista.
-- **Prova de conclusão** — cumprir a sequência de alvos e chegar ao barril.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_do_cassino` · [L675](../../MASTER_PLAN.md#L675) · [Índice das referências](../REFERENCIAS.md) · Anotação 62
@@ -42,9 +35,6 @@ A implantação varia até 32% do raio por eixo. Retirada a praça SQUARE, o bal
 
 Aplicar tools/ilha_do_cassino.patch. compileJava e compilação conjunta passaram. Conferir o acesso pela porta sul, a posição do balcão, cinco alvos, erro e reinício, as três clareiras e a luz. Sem aprovação.
 
-
-### Histórico da entrega até 3ed0493 · preservar o escopo vigente
-
 ## 19/12 · S11-1912-05C · Encaixes e cinco alvos físicos
 
 A rodada ik5b46rx observou apenas o piquenique. As posições do bardo e do coreto foram rejeitadas. O patch conserva essas peças CTOV da seleção anterior: `plains/deco/bard_house`, 7 × 6 × 7 e 103 blocos, e `plains/jobsite/gazebo`, 7 × 9 × 7 e 209 blocos. As amostras passaram a cobrir cada coluna ocupada antes de escolher a clareira. Uma copa sobre o local só é aceita quando fica fora dos blocos efetivos do modelo. O encaixe ainda depende do chão natural e da altura dos blocos gerados.
@@ -52,3 +42,27 @@ A rodada ik5b46rx observou apenas o piquenique. As posições do bardo e do core
 O salão de 44 × 48 × 43 mantém a aproximação sul e o barril interno. A linha de alvos foi de três para cinco blocos, com 3 m entre centros. A sequência de cinco acertos usa todos os alvos das gerações novas e mantém a partida nos três alvos de chunks antigos. Preservados o limite de dez segundos e o câmbio.
 
 Aplicar `tools/ilha_do_cassino.patch` antes do patch da Ilha Pirata se ambos entrarem no mesmo build. `git diff --check` e `gradlew.bat compileJava` passaram com o patch aplicado. Em QA, conferir as três clareiras inteiras, a altura das soleiras, a chegada ao barril pelo acesso sul e os cinco alvos acessíveis a pé. Cobertura visual e implantação em jogo pendentes.
+
+
+## Revisão de f8g6gtfz · seed 2235
+
+O registro de 22h27 confirma o piquenique e o coreto. O bardo foi rejeitado em [798,292]. O ajuste antecipa somente a casa do bardo CTOV de 7 × 6 × 7 para depois dos carvers e antes da decoração vegetal na carta 2. A rocha natural agora é um apoio possível, desde que as colunas ocupadas passem na altura e no encaixe. As peças existentes, a entrada e os alvos permanecem com a execução da 05C.
+
+Este patch é um complemento à integração da 05C e de Palhaços. A compilação conjunta e a verificação das três peças da biblioteca passaram. Conferir o bardo inteiro, as duas peças que já apareceram, o acesso ao salão e os alvos na próxima rodada elegível.
+
+
+## Complemento visual de f8g6gtfz · seed 2235
+
+Na comparação da principal, o salão está legível no alto, com uma mancha contínua de solo exposto à frente. Na carta 2, a construção do núcleo passa para antes da decoração vegetal. A geração do bioma volta a ocorrer nos vãos entre o salão, a pista e os arredores, sem faixa de exclusão. A rota nova parte da ponta do caminho existente e procura margem baixa junto a água navegável. Seleciona um percurso que acompanha desníveis de até um bloco entre passos. Marca somente superfícies naturais com passagem livre, sem cortar vegetação. A chegada por água, a continuidade da rota e a leitura do salão ainda precisam de confirmação no cliente descartável.
+
+O patch desta revisão é incremental sobre 1ace5f4, com a primeira correção do bardo já aplicada. Compilação e aplicação da pilha verificadas.
+
+
+## Revisão de ofn5fnog · seed 2235
+
+O posto do bardo gerou, mas o salvo registrou 21 células substituídas por rochas e tronco após a implantação. A proteção durante a geração passa a abranger os blocos efetivamente colocados e as duas células de circulação entre pisos e cobertura. A proteção pertence ao ProtoChunk, sem área de exclusão no entorno. O patch também fornece a proteção aos postos afetados de Pirata e Real Dominada. Compare somente após aplicar esta revisão sobre a base que já inclui `55378a5`.
+
+
+## Revisão de x0_7xp0f · seed 2235
+
+O log de 00h34 registrou `No walkable natural landing`. Depois disso os três postos aparecem com posições no log. O problema aqui é o desembarque. A busca anterior aceitava apenas água profunda quase junto ao ponto de chegada e tentava cinco pontos que podiam pertencer à mesma faixa de costa. A revisão seleciona margens em setores distintos, admite a transição rasa quando há continuidade até água navegável e procura um caminho para essas margens em conjunto. A trilha segue alturas do terreno e só marca superfícies livres. Mantidos salão, postos, proteção do bardo e cinco alvos. Conferir a chegada de barco, a saída da água e a subida até o salão na próxima rodada.

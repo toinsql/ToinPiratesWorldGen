@@ -50,3 +50,11 @@ Aplicar tools/ilha_pirata.patch. compileJava e compilação conjunta passaram. V
 ik5b46rx salvou tenda e serraria e rejeitou a casa de pesca em [2208,235]. Mantida a peça CTOV `beach/jobsite/fishing_hut`, 9 × 9 × 9, com 158 blocos. O patch mede as colunas ocupadas durante a busca, aceita areia natural sob a casa de pesca e permite copa alta somente fora do volume de blocos efetivos. A casa continua sujeita a checagem no terreno real. O navio 21 × 22 × 13 e a passarela que aproximou casco e cais permanecem como na base integrada. O baú junto ao púlpito é a carga a localizar no convés.
 
 Aplicar `tools/ilha_do_cassino.patch` antes de `tools/ilha_pirata.patch`, pois ambos tocam a mesma seleção de clareiras. A compilação conjunta e `git diff --check` passaram. Em QA, conferir o modelo salvando inteiros os três postos, aproximar pela água, cruzar a passarela e abrir o baú junto ao púlpito. O posicionamento em jogo e a travessia permanecem pendentes.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_pirata · [9 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_pirata.jpg) · Pesca e serraria visíveis. Tenda recusada [2234,242], porto retangular aberto e casas esparsas. Procurar apoio da tenda e preservar costa natural. Conferir do convés até os serviços.
+
+## Revisão de f8g6gtfz · seed 2235
+
+A casa de pesca e a serraria foram registradas como implantadas. O modelo `tent` de 9 × 5 × 9 e 139 blocos foi rejeitado em [2234,242]. A tenda passa a validar as colunas efetivas e pode se apoiar em areia natural. A colocação passa para depois dos carvers e antes da decoração vegetal na carta 2. Os demais postos permanecem na fase anterior da 05C.
+
+Este patch assume a integração da 05C, de Palhaços e do complemento do Cassino. A compilação conjunta e a verificação das três peças da biblioteca passaram. Conferir tenda completa, os outros dois postos, a travessia do cais e a carga junto ao púlpito.

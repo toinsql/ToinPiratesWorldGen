@@ -1,0 +1,13 @@
+seed,island,step,samples,dry,low_dry_y,max_y,x_at_max,z_at_max
+0,ilha_do_oeste,31,325,307,63,117,-2373,9732
+0,montanhas_de_gelo,22,322,258,63,102,-2295,-2894
+0,ilha_dos_pandas_vermelhos,22,308,284,63,96,-24,1561
+0,ilha_da_escalada,32,320,292,63,107,2092,-5364
+2235,ilha_da_escalada,35,341,300,63,111,-4437,-3176
+2235,ilha_do_oeste,28,320,281,63,110,-2197,9838
+2235,montanhas_de_gelo,33,324,298,63,116,-88,-3263
+2235,ilha_dos_pandas_vermelhos,15,321,227,63,108,1443,-137
+-117,ilha_da_escalada,22,336,310,63,136,-2308,-5352
+-117,ilha_dos_pandas_vermelhos,15,320,262,63,97,86,1484
+-117,ilha_do_oeste,25,308,295,63,119,35,11846
+-117,montanhas_de_gelo,33,327,299,63,180,2321,-3112

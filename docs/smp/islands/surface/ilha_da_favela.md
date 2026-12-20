@@ -48,3 +48,5 @@ Aplicar tools/ilha_da_favela.patch. compileJava e compilação conjunta dos patc
 ## 19/12 · Fachadas e encosta voltadas à costa
 
 Na vista do mar de ik5b46rx a encosta domina o quadro e esconde a comunidade. Em solo, há sete lotes na prova de rotas, mas parte dos panos ficou cinza. O centro passa a procurar a costa sul com recuo nominal de 88 blocos, e o planejador continua encaixando portas e becos na altura do relevo. As tábuas externas nos recuos que formam paredes também ganham a cor de cada lote. A regra exige tábuas acima e abaixo para separar paredes de pisos e telhados nos recuos. Sem ampliar a lista de estruturas. Conferir sete encaixes, vista marítima, subida ao cartógrafo e troca real.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_da_favela · [12 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_da_favela.jpg) · Vista mar sem casario, clareira de pedra extensa e moradias esparsas. Conferir diferenças no alehouse em routes-ilha_da_favela.log, distinguir paleta intencional de perda real. Distribuir fachadas nos desníveis e conferir vielas a pé.

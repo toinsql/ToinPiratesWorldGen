@@ -75,3 +75,12 @@ Ordens B e referências específicas C confirmadas pelas três trabalhadoras, a 
 ik5b46rx em curso, seed 2235. Somente 14 IDs sem foto em cskslo5g e novas implantações de Estações, Japão e Violão. Feedback das primeiras cinco ilhas enviado à ilha-02, incluindo rejeição de fox_lodge. Não confundir o Parque deste cliente com a versão e6bd03a posterior. Consultar island-changes.json antes de novo lote. Horário 14–15h, nenhuma ilha nova completa. Próximo balanço civil às 16h.
 
 Integração posterior em codex/integracao-salmoura-1912 até 37cb18b / 09b45f4 / e6bd03a. compileJava passou. Novos modelos privados de Homens gerados em run. Ninhos com textura corrigida de acordo com o JAR 1.21.1. Parque com circuito de 80 coordenadas e altura total 33, falta volta real. Novo QA de ninhos, estação, salão e defumador preparado. Conferir as devolutivas de Farol, Peixes, Correios, Grécia, Espadachins, Ovo, Papagaios, Homens, Moinhos e Parque antes da próxima execução. Não contar esses IDs como completos. Preservar a base de cada conta e o índice do autor.
+
+## 19/12 · Conclusão por escopo · decisão do autor
+
+Definir antes da escolha de peças o tipo, as peças, as vistas e a prova de conclusão. As 30 fichas B abrem com esses quatro itens. Uma diferença de horário do sol que não altera a leitura da composição não gera pendência. Preservar o rigor de silhueta, relevo, ocupação e luz funcional.
+
+- Bloco único. Preguiça aprovada com um bloco de grama, água sob ele e composição isolada no mar. Contagem e vista na ficha. Sem pôr do sol obrigatório, bolhas, concha, carta, visita cronometrada ou reteste. PROGRESS 11.96 já registrava conclusão. Não contar duas vezes.
+- Encaixe. Demonstrar peças e segredos previstos, quantidades, apoio, acesso e fidelidade. Serviço ou atividade somente quando previsto.
+- Vila ou destino. Demonstrar chegada, percurso, núcleo, interiores, serviços e atividade central. Refinamentos de interação, contadores e recompensas extras ficam adiados.
+- Em novas implantações ou falhas comprovadas, priorizar templates e pools jigsaw conforme a conexão das peças. Validar a rotação, os blocos reais, apoio, água, porta e passagem antes de aceitar. Preservar entorno e registrar seed, posição, rotação e motivo de recusa. Sem migração geral. No mesmo mundo descartável, avaliar os blocos salvos e acessos antes do parecer visual. Preservar o que passou em caso de interrupção. Usar só a cobertura necessária ao tipo.

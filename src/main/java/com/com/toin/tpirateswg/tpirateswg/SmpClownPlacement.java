@@ -35,7 +35,10 @@ final class SmpClownPlacement {
     record Plan(Pose pose,BlockPos seaView,Map<Long,List<SmpClownModel.Cell>> cells,Map<Long,List<BlockPos>> piles) {
         BlockPos anchor(BlockPos relative) {return pose.at(relative);}
     }
-    private record Candidate(Pose base,int seaDistance,double score) {}
+    private record View(int lateral,int distance,int screened,int dryApproach,boolean openWater) {
+        double penalty() {return screened*18.0+dryApproach*1.8+distance*.25+(openWater?0:750);}
+    }
+    private record Candidate(Pose base,View view,double score) {}
     private record Grade(int low,int high) {}
     private final Map<NaturalIslands.Island,Optional<Plan>> plans=new ConcurrentHashMap<>();
 
@@ -54,10 +57,11 @@ final class SmpClownPlacement {
         for(int v=0;v<4;v++) {
             var turn=Rotation.values()[(v+bearing)%4];
             var islandCenter=new Pose(island.x(),0,island.z(),turn);
-            for(int offset=-7;offset<=7;offset++) {
-                int lateral=offset*(int)(island.radius()*.08);
-                for(int dist:new int[]{38,46,54,66,80,98,118,138}) {
-                    var edge=coast(island,islandCenter,lateral);
+            int stride=Math.max(16,(int)(island.radius()*.043));
+            for(int offset=-13;offset<=13;offset++) {
+                int lateral=offset*stride;
+                int edge=coast(island,islandCenter,lateral);
+                for(int dist:new int[]{36,42,48,55,63,72,86,104,126,138}) {
                     var point=islandCenter.at(lateral,0,edge-dist);
                     var base=new Pose(point.getX(),0,point.getZ(),turn);
                     var grade=roughGrade(base,heights);
@@ -68,11 +72,10 @@ final class SmpClownPlacement {
                     int exit=heights.at(rear.getX(),rear.getZ());
                     if(bank<63 || grade.high+1-bank>15 || grade.high+1-exit>15)continue;
                     int flank=Math.min(height(base,heights,-44,18),height(base,heights,44,18));
-                    int view=seawardDistance(gen,base,heights,level,random);
-                    if(view<0)continue;
+                    var view=seawardView(gen,base,heights,level,random,grade.high+1);
+                    if(view==null)continue;
                     double score=(grade.high-grade.low)*4+Math.abs(grade.high-bank)*2
-                            + Math.max(0,grade.high-67)*3.5+(view-39)*.65
-                            + foregroundObstruction(base,heights,view,grade.high,gen.getSeaLevel())*12
+                            + Math.max(0,grade.high-67)*5+view.penalty()
                             - Math.clamp(flank-grade.high,0,24)*.65+v*.7;
                     candidates.add(new Candidate(base,view,score));
                 }
@@ -87,36 +90,52 @@ final class SmpClownPlacement {
             var front=approach(gen,pose,heights,level,random,1);
             var rear=approach(gen,pose,heights,level,random,-1);
             if(front.isEmpty() || rear.isEmpty())continue;
-            LogUtils.getLogger().info("SMP ilha_dos_palhacos arena x={} y={} z={} turn={} surface={}–{}",
-                    pose.x,pose.floor,pose.z,pose.turn,grade.low,grade.high);
-            var sea=pose.at(0,gen.getSeaLevel()+5-pose.floor,c.seaDistance);
+            LogUtils.getLogger().warn("SMP ilha_dos_palhacos arena x={} y={} z={} turn={} surface={}–{} sea={} screened={} dry={}",
+                    pose.x,pose.floor,pose.z,pose.turn,grade.low,grade.high,
+                    c.view.distance,c.view.screened,c.view.dryApproach);
+            var sea=pose.at(c.view.lateral,gen.getSeaLevel()+5-pose.floor,c.view.distance);
             return Optional.of(assemble(pose,sea,model,front.get(),rear.get()));
         }
         LogUtils.getLogger().error("No natural site for ilha_dos_palhacos {}",island.salt());
         return Optional.empty();
     }
 
-    private static int seawardDistance(NaturalChunkGenerator gen,Pose base,SmpRouteHeights heights,
-                                        LevelHeightAccessor level,RandomState random) {
+    private static View seawardView(NaturalChunkGenerator gen,Pose base,SmpRouteHeights heights,
+                                     LevelHeightAccessor level,RandomState random,int floor) {
         int sea=gen.getSeaLevel();
-        for(int z=47;z<=150;z+=5) {
-            if(height(base,heights,0,z)>sea)continue;
-            if(ground(gen,level,random,base.at(0,0,z))>sea-3)continue;
-            if(ground(gen,level,random,base.at(-5,0,z+2))>sea-3
-                    || ground(gen,level,random,base.at(5,0,z+2))>sea-3)continue;
-            return z;
+        View best=null;
+        for(int offset:new int[]{0,-16,16,-30,30}) {
+            for(int z=47;z<=150;z+=5) {
+                if(height(base,heights,offset,z)>sea)continue;
+                if(ground(gen,level,random,base.at(offset,0,z))>sea-3
+                        || ground(gen,level,random,base.at(offset-4,0,z+3))>sea-3
+                        || ground(gen,level,random,base.at(offset+4,0,z+3))>sea-3)continue;
+                boolean open=ground(gen,level,random,base.at(offset,0,z+19))<=sea-3;
+                var view=exposure(base,heights,offset,z,floor,sea,open);
+                if(best==null || view.penalty()<best.penalty())best=view;
+                if(open)break;
+            }
         }
-        return -1;
+        return best;
     }
 
-    private static int foregroundObstruction(Pose base,SmpRouteHeights heights,int view,int floor,int sea) {
-        int obstruction=0;
+    private static View exposure(Pose base,SmpRouteHeights heights,int offset,int view,int floor,int sea,boolean open) {
+        int screened=0,dry=0;
         for(int z=42;z<view;z+=4) {
-            double blend=(view-z)/(double)(view-36);
-            double ray=net.minecraft.util.Mth.lerp(blend,sea+5,floor+16);
-            if(height(base,heights,0,z)+7>=ray)obstruction++;
+            double blend=(view-z)/(double)(view-37);
+            int x=(int)Math.round(offset*(1-blend));
+            int center=height(base,heights,x,z);
+            if(center>sea+1)dry++;
+            for(int edge:new int[]{-12,0,12}) {
+                int sightX=x+(int)Math.round(edge*blend);
+                int ground=height(base,heights,sightX,z);
+                double ray=net.minecraft.util.Mth.lerp(blend,sea+5,floor+(edge==0?6:12));
+                // A dry foreground carries the local canopy. Penalize the
+                // predicted screen while leaving every tree in the world.
+                if(ground>sea+1 && ground+12>=ray)screened++;
+            }
         }
-        return obstruction;
+        return new View(offset,view,screened,dry,open);
     }
 
     private static int coast(NaturalIslands.Island island,Pose center,int lateral) {

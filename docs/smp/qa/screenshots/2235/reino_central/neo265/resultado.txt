@@ -1,0 +1,23 @@
+[19:07:03] [Render thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Criando mundo novo qa-smp-naval pela tela inicial com seed 2235
+SMP client synchronized smp-0-praia.png hull fefe76cb-853e-4b5a-95d7-6a1b1ead3f8a at (639.5, 66.62316131591797, 0.5000017881393433) feet (650.5, 67.0, 0.5) fps 39
+SMP screenshot Captura de tela salva como smp-0-praia.png
+SMP border passed push pull flow fire and outside controls
+SMP border passed lava, placement, axe, ignition, buckets, explosion and ordinary table controls
+SMP Create breaker protected inside and broke outside
+SMP kingdom protected breaking and PvP at castle and pier only
+SMP beach fauna, turtles 2 tropical fish 20
+SMP client synchronized smp-1-conves.png hull fefe76cb-853e-4b5a-95d7-6a1b1ead3f8a at (639.5, 66.62316131591797, 0.5000017881393433) feet (639.4999997776443, 67.0000001651978, 0.5000032100255324) fps 38
+SMP screenshot Captura de tela salva como smp-1-conves.png
+SMP client synchronized smp-2-lancamento.png hull fefe76cb-853e-4b5a-95d7-6a1b1ead3f8a at (617.343994140625, 63.20278549194336, 0.6011147499084473) feet (617.3440479878115, 63.57986769449859, 0.601206070947782) fps 37
+SMP screenshot Captura de tela salva como smp-2-lancamento.png
+SMP jump 3 at ( 6.063E+2  6.320E+1  6.086E-1) player (606.3329558438996, 63.577674245543264, 0.6086594009647199)
+SMP client synchronized smp-3-ida.png hull fefe76cb-853e-4b5a-95d7-6a1b1ead3f8a at (605.7279663085938, 63.34392547607422, 0.16550321877002716) feet (605.7331940955946, 63.72581870407014, 0.16726752181492277) fps 36
+SMP screenshot Captura de tela salva como smp-3-ida.png
+SMP jump 4 at ( 6.167E+2  6.333E+1  1.179E-1) player (616.6690347644644, 63.709595304727074, 0.12052907469971086)
+SMP client synchronized smp-4-volta.png hull fefe76cb-853e-4b5a-95d7-6a1b1ead3f8a at (616.2704467773438, 63.206424713134766, 0.07155095040798187) feet (616.2715793297141, 63.584421140241574, 0.07230003281946702) fps 38
+SMP screenshot Captura de tela salva como smp-4-volta.png
+SMP oar moved raft 5.02197265625 blocks toward kingdom with player aboard
+SMP client synchronized smp-5-remo.png hull fefe76cb-853e-4b5a-95d7-6a1b1ead3f8a at (604.81640625, 63.34941482543945, 0.025963392108678818) feet (605.0183975809562, 63.74930588669862, -0.04007403925010247) fps 37
+SMP screenshot Captura de tela salva como smp-5-remo.png
+SMP client completed local return
+BUILD SUCCESSFUL in 2m 36s

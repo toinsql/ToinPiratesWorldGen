@@ -1,0 +1,7 @@
+SMP border passed push pull flow fire and outside controls
+SMP kingdom protected breaking and PvP at castle and pier only
+SMP oar moved raft 5.072021484375 blocks toward kingdom with player aboard
+SMP guide coastline 562 x 533
+SMP guide used table BlockPos{x=-3, y=63, z=271}
+SMP guide completed
+BUILD SUCCESSFUL in 1m 37s

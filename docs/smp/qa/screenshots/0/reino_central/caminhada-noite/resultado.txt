@@ -1,0 +1,10 @@
+SMP oar moved raft 5.0345458984375 blocks toward kingdom with player aboard
+SMP walk planned 544 stops
+SMP walk reached cais feet=(-197.5, 64.0, 29.5) step=0
+SMP walk reached ponte feet=(-111.51737524319552, 88.0, -3.5442639695066434) step=119
+SMP walk reached banco feet=(-111.49999619106761, 88.0, -25.60012554387435) step=141
+SMP walk reached salao feet=(-111.50000558670052, 88.0625, -40.577099312209135) step=156
+SMP walk reached portao feet=(51.38519815488961, 111.0, -39.53861380695641) step=516
+SMP walk reached fortaleza feet=(24.492270000667382, 112.0, -39.4999992140245) step=543
+SMP walk completed in survival steps=543 jumps=75 unlitSamples=16 unlitStreet=0/414
+BUILD SUCCESSFUL in 4m 57s

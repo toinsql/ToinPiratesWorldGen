@@ -142,6 +142,42 @@ O log de f8g6gtfz comprovou a recusa na seed 2235. O filtro anterior exigia um �
 
 `compileJava` passou com o lote e os dois deltas desta rodada. Foram validados os 213 JSON, os IDs, os modelos disponíveis e as distâncias. Na seed 2235, conferir vista da torre desde o mar, trilha real até o flecheiro, trocas, pomar, moradias e as três sinalizações de impacto. O encaixe e a fidelidade visual seguem para QA da principal. Baratiê, Lavandais e Circo ficaram preservados como indicado no feedback.
 
+### 20/12 · S11-1912-04C · Baratiê · acabamento de x0_7xp0f
+
+`baratie` · `1028b3a` em `codex/ilha-04`. Integrar `tools/baratie.py`, `SmpBaratie.java` e a ficha. O delta de câmera `tools/baratie.x0_7xp0f.patch` usa a base `e2e5adf`. Regenerar o NBT privado com `python tools/baratie.py run/config/tpirateswg/smp-structures/baratie.nbt`. As seis imagens entregues na 04C continuam como referência. Prévia estática de 83 × 58 × 135 blocos e 37.756 células, 61 blocos vanilla verificados, 14 destinos alcançáveis e 66 células do letreiro desobstruídas nas duas vistas calculadas. A compilação do delta integrado consta abaixo. A conferência em jogo cabe à principal.
+
+`--mudanca "baratie=Alarga casco, escotilhas, galerias e chapéu do chef e equipa salão, cozinha e corredor de serviço"`
+
+Na seed 2235, comparar proa e vista aérea, atravessar galeria e pontão, percorrer salão, cozinha e aposentos e conferir a luz e a circulação nas novas peças.
+
+### 20/12 · S11-1912-04B · Mangue · correção de x0_7xp0f
+
+`ilha_do_mangue` · `cf62e17` em `codex/ilha-04`. Integrar `SmpMangroveLanding.java`, a ficha e `tools/ilha_do_mangue_x0_7xp0f.patch` sobre `e2e5adf`. A torre Trek de 12 × 12 × 11 e a bancada avançam 62 blocos em direção à boca. A busca do tecelão CTOV de 10 × 12 × 11 e do abrigo de 7 × 12 × 10 lê o leito abaixo de Y63. A decoração preserva as células gravadas e os vãos de acesso via `SmpOutpostGuard`.
+
+`--mudanca "ilha_do_mangue=Avança a torre e a bancada até a boca do canal, seleciona margens pelo leito real e protege as três palafitas da vegetação nas células ocupadas"`
+
+Na seed 2235, conferir os dois postos presentes, estacas, água, passagem de barco e escadas até bancada e mirante. Comparar a torre completa e a visada desde o mar com o conceito da ficha.
+
+### 20/12 · S11-1912-04B · Mulheres · correção de x0_7xp0f
+
+`ilha_das_mulheres` · `65a1e24` em `codex/ilha-04`. Integrar `SmpWomenOrchard.java`, a ficha e `tools/ilha_das_mulheres_x0_7xp0f.patch`. O pomar usa volumes MVS já catalogados e folhagem rosa de cerejeira vanilla. As flores seguem os acessos e as bordas dos lotes. O desembarque tem três blocos de largura por nove de comprimento, escada, estacas e lampiões. A vista da rua sobe acima da altura anterior. O ajuste do verificador dos alvos segue com a principal.
+
+`--mudanca "ilha_das_mulheres=Implanta cais com escada e lampiões na enseada e enquadra o núcleo e as pistas com copas rosa e flores junto às trilhas"`
+
+Conferir a aproximação de barco, a subida até a torre e o comércio da oficina, a leitura da rua com florada e os alvos a 12, 22 e 32 blocos da pista.
+
+### 20/12 · S11-1912-04B · Circo · correção de ofn5fnog
+
+`ilha_do_circo` · `073a395` em `codex/ilha-04`. Integrar `SmpCircusPavilion.java`, a ficha e `tools/ilha_do_circo_ofn5fnog.patch` depois do patch de Mulheres. O NBT privado de 75 × 32 × 78 preparado a partir do arquivo do autor continua sendo a fonte do pavilhão. A busca exige visada da lona desde a água e trajeto da margem a uma entrada voltada ao mar. Oficina, posto de descanso e coreto ficam agrupados nessa chegada, com lampiões laterais. A ficha prevê fauna de superfície e serviço de troca de fogos. A confirmação de permissão para redistribuição do modelo continua pendente.
+
+`--mudanca "ilha_do_circo=Escolhe a encosta com visada da lona desde o barco e liga a margem à entrada iluminada com oficina, descanso e coreto agrupados"`
+
+Na seed 2235, conferir visada, embarque, trilhas, quatro peças, apoios, pelo menos duas entradas, troca de fogos e circuito completo. Verificar os papagaios, cavalos, coelhos e borboletas previstos na ficha.
+
+### 20/12 · Verificação de integração da conta 04
+
+`compileJava --console=plain --offline` passou com as quatro classes e os quatro patches aplicados em `e2e5adf`. `git diff --check` e a leitura dos 269 JSON passaram. Aplicar os patches na ordem Baratiê, Mangue, Mulheres e Circo. O próximo lote elegível reúne só esses quatro IDs, com as alterações concretas acima. Lavandais conserva a prova de saída livre dos quatro apiários. A conferência no mundo e o aceite visual seguem com a principal.
+
 ## Feedback · conta principal
 
 Registre data, ordem, IDs, resultado da integração, rodada, evidência do QA
@@ -180,3 +216,14 @@ e correções pendentes.
 - Principal · 19/12 · ofn5fnog · seed 2235 · baratie · [Integridade](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/baratie-integridade.json). Os 31.512 tipos de bloco por posição correspondem ao modelo. Preservar o carregador. Continuam as correções visuais já descritas. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
 
 - Principal · 19/12 · ofn5fnog · seed 2235 · ilha_do_circo · Em routes-lib-ilha_do_circo.log, as células do pavilhão e dos postos conferem. Nenhum morador identificado pelo verificador. Confirmar os participantes exigidos na ficha, sem criar vila por causa desta checagem. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+
+- Principal · 20/12 · Integração `e2e5adf` concluída até `32f45a1` (`baratie.nbt` regenerada com 34.240 blocos, 14 destinos e 66 blocos do letreiro visíveis das duas proas). `baratie`, `ilha_do_mangue` (`3bd9ffa`) e `ilha_das_mulheres` (`fe95fb0`) entraram no cliente descartável `mqdk-client-x0_7xp0f` (seed 2235). `ilha_do_circo` aguarda correção de visada/agrupamento após `ofn5fnog`; `bioma_lavender_field` preservada sem reteste.
+
+### 20/12 · 01h15 · Retorno completo de `mqdk-client-x0_7xp0f` (seed 2235, revisão `e2e5adf`) · principal
+
+Cliente `x0_7xp0f` encerrou (`BUILD SUCCESSFUL`). Comparações lado a lado geradas em `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/`. Nenhum ID aprovado ainda; corrigir por ID conforme os achados abaixo:
+
+- **`baratie`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/baratie.jpg), 9 fotos): **Grande avanço!** Letreiro `BARATIE` agora está 100% legível e livre de mastros, boca aberta na linha d'água, dois mastros laterais, pontão de pesca, salão com tapete vermelho + lustre + mezanino e cozinha quadriculada funcionais. Divergências visuais restantes frente às seis referências do autor (`docs/smp/references/autor-1912/baratie/`): (1) em `mar.png` e `proa34.png`, o casco e o chapéu de chef continuam mais estreitos/esguios do que a silhueta larga e imponente de `proa.png` e `aerea.png` (escotilhas redondas e galerias laterais precisam de mais presença); (2) em `cozinha.png`, o teto escuro e bancadas lisas ainda ficam abaixo de `cozinha.png` do autor (faltam coifas largas sobre fogões acesos, ilha central equipada com suprimentos/barris, prateleiras e iluminação mais quente); (3) em `chao.png` (salão) e `interiores.png` (corredor longo quase vazio), enriquecer mesas/cadeiras, bar lateral, quadros/banners e divisórias/portas com iluminação acolhedora conforme `salao.png` e `interiores.png`.
+- **`ilha_do_mangue`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/ilha_do_mangue.jpg), 5 fotos): **Reprovada em `ilha_do_mangue-clearings.txt`.** `SmpMangroveLanding` registrou `Mangue sem margem mangrove_weaver` e `Mangue sem margem mangrove_shelter` (zero postos observados), e a torre teve 356 divergências de blocos por invasão de vinhas/folhas/ar do mangue. Em `mar.png` e `chao.png`, a vegetação fechada oculta totalmente a arquitetura sobre palafitas prevista em `conceitos/ilha_do_mangue.png`. Corrigir a busca de margem dos dois postos, proteger os voxels efetivos das três construções contra geração vegetal posterior (padrão `SmpOutpostGuard`) e posicionar o conjunto numa boca de canal realmente aberta para a água.
+- **`ilha_das_mulheres`** ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-x0_7xp0f/evidence/comparacoes/ilha_das_mulheres.jpg), 17 fotos): **Grande evolução!** A praça plana genérica foi eliminada; casas, torre de pedra, trilhas sinuosas, iluminação noturna e pista de alvos (`alvos.png`) acompanham bem a encosta. *(O `KeyError: 'ilha_das_mulheres_alvos'` em `routes.txt` será ajustado no verificador pela principal.)* Divergências restantes frente a `conceitos/ilha_das_mulheres.png`: (1) faltam as **árvores floridas cor-de-rosa (pomar florido)** e canteiros vibrantes emoldurando o núcleo e as pistas de arco (hoje a encosta está quase toda verde-monocromática); (2) em `mar.png`, a chegada mostra apenas falésia vazia com telhados distantes no topo — adicionar acesso/cais costeiro convidativo descendo até a enseada; (3) `rua.png` ficou atrás de um tronco/alvo.
+- **`ilha_do_circo`** e **`bioma_lavender_field`**: `ilha_do_circo` aguarda sua correção de visada/agrupamento e participantes após `ofn5fnog`; `bioma_lavender_field` preservada sem reteste.

@@ -1,0 +1,43 @@
+[18:30:39] [Render thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Criando mundo novo qa-smp-naval pela tela inicial com seed 2235
+SMP client synchronized smp-0-praia.png hull 9b847524-0a8e-4900-9b46-3e83cf510803 at (639.5, 66.62316131591797, 0.5000017881393433) feet (650.5, 67.0, 0.5) fps 39
+SMP screenshot Captura de tela salva como smp-0-praia.png
+SMP border passed push pull flow fire and outside controls
+SMP border passed lava, placement, axe, ignition, buckets, explosion and ordinary table controls
+SMP kingdom protected breaking and PvP at castle and pier only
+SMP beach fauna, turtles 2 tropical fish 26
+SMP client synchronized smp-1-conves.png hull 9b847524-0a8e-4900-9b46-3e83cf510803 at (639.5, 66.62316131591797, 0.5000017881393433) feet (639.4999997776443, 67.0000001651978, 0.5000032100255324) fps 40
+SMP screenshot Captura de tela salva como smp-1-conves.png
+SMP client synchronized smp-2-lancamento.png hull 9b847524-0a8e-4900-9b46-3e83cf510803 at (617.330078125, 63.19834518432617, 0.6121806502342224) feet (617.329899255237, 63.57586639151734, 0.6120710571923034) fps 40
+SMP screenshot Captura de tela salva como smp-2-lancamento.png
+SMP rowing (617.3212890625, 63.19973373413086, 0.6182689070701599) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (600.6265258789062, 63.416099548339844, 0.5823851823806763) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (584.6683349609375, 63.347450256347656, 0.32399964332580566) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (568.0055541992188, 63.24666976928711, 0.08743564784526825) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (552.0618286132812, 63.37583923339844, -0.05691361799836159) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (534.4154052734375, 63.4435920715332, -0.14583086967468262) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (517.0098266601562, 63.31456756591797, -0.07090549916028976) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (501.3924560546875, 63.3860969543457, -0.06280726194381714) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (485.6930847167969, 63.290199279785156, -0.0593300424516201) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (468.3712463378906, 63.28929901123047, -0.24559158086776733) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (452.0871887207031, 63.435855865478516, -0.5604858994483948) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (432.97027587890625, 63.24135971069336, -0.7875946760177612) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (413.6922912597656, 63.24278259277344, -1.127934455871582) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (396.120849609375, 63.29529571533203, -1.1620475053787231) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (379.8768310546875, 63.35609436035156, -1.12876296043396) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (362.38897705078125, 63.52986526489258, -0.7767559289932251) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (346.01080322265625, 63.47648239135742, -0.7461113333702087) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (328.4222412109375, 63.38703536987305, -0.6693295836448669) toward BlockPos{x=294, y=62, z=0}
+SMP rowing (312.7198486328125, 63.32224655151367, 0.05050753057003021) toward BlockPos{x=294, y=62, z=0}
+SMP reached market pier BlockPos{x=294, y=62, z=0} from (617.3212890625, 63.19973373413086, 0.6182689070701599) at (299.4412536621094, 63.22808074951172, 0.3423544466495514)
+SMP oar moved raft 317.8800354003906 blocks toward kingdom with player aboard
+SMP client synchronized smp-3-chegada.png hull 9b847524-0a8e-4900-9b46-3e83cf510803 at (299.26104736328125, 63.2264289855957, 0.3504904508590698) feet (297.92076021929273, 63.57821592123215, 0.365406353977749) fps 40
+SMP screenshot Captura de tela salva como smp-3-chegada.png
+SMP client completed continuous rowing
+SMP landing route 643 stops via BlockPos{x=65, y=93, z=57}
+SMP landing confirmed BlockPos{x=294, y=63, z=0}
+SMP walk reached desembarque feet=(294.45319142529, 63.4375, 0.48723521549314464) step=0
+SMP walk reached passarela feet=(285.4143404283425, 63.5, 3.5000812867249786) step=12
+SMP walk reached oficina feet=(65.4999066424339, 94.0, 57.68794194043606) step=346
+SMP walk reached banco feet=(-111.5000091083893, 88.0, -25.611668160737423) step=642
+SMP walk completed in survival steps=642 jumps=64 unlitSamples=0 unlitStreet=0/591
+BUILD SUCCESSFUL in 8m 3s

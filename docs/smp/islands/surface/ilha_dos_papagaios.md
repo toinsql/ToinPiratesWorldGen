@@ -59,3 +59,9 @@ Original do autor em autor-1912/ninho-copa.png. Modelo de madeira 2 × 2 × 2 co
 ### 19/12 · S11-1912-01B/C · Sincronizar a textura do ovo da copa
 
 A correção da principal usa quartz_block_bottom. Igualdade dos cinco modelos JSON conferida diretamente com o checkout compartilhado. Nenhuma nova mudança de jogo na integração da principal. Manter a prova pendente de 6d87496.
+
+### 19/12 · S11-1912-01D · Apoiar o ninho em dois blocos de ramo perto do pomar
+
+O ninho só encaixa quando dois blocos contíguos de madeira de jacarandá sustentam a base, com folhas acima e visada livre em uma das faces abertas. A busca é mais frequente até 72 blocos do pomar central. A construção continua dentro do chunk ativo, sem podar a copa. O log da rodada informa a posição. compileJava conjunto passou. Conferir acesso ao pomar, visada do ovo, sustentação e frequência em jogo.
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_dos_papagaios · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_dos_papagaios.jpg) · Jacarandás presentes e trilha sob as copas. O ninho e o ovo não aparecem nas quatro vistas. Não declarar ausência. Com a revisão do pomar, conferir apoio no galho, visibilidade da pista e acesso desde a costa. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).

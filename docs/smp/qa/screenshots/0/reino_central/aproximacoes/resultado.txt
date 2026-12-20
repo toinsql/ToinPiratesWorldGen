@@ -1,0 +1,35 @@
+MQDK 6t3fpiss seed 0
+SMP approach reino-leste-areia camera=(650.5, 67.0, 0.5) target=(542.9998395960538, 70.0, 0.41737112958958783) chunks=16
+SMP approach reino-leste-partida camera=(604.9998212810544, 64.0, 0.46502676501234) target=(497.9998528891985, 63.0, 0.38278236194404186) chunks=16
+SMP approach reino-leste-chegada camera=(379.999887746778, 64.0, 0.2920829267846103) target=(291.5, 71.5, 0.5) chunks=16
+SMP approach reino-leste-noite camera=(379.999887746778, 64.0, 0.2920829267846103) target=(291.5, 71.5, 0.5) chunks=16
+SMP approach reino-sul-areia camera=(0.5, 67.0, 650.5) target=(0.41737112958958783, 70.0, 542.9998395960538) chunks=16
+SMP approach reino-sul-partida camera=(0.46502676501234, 64.0, 604.9998212810544) target=(0.38278236194404186, 63.0, 497.9998528891985) chunks=16
+SMP approach reino-sul-chegada camera=(0.2920829267846103, 64.0, 379.999887746778) target=(0.5, 71.5, 259.5) chunks=16
+SMP approach reino-sul-noite camera=(0.2920829267846103, 64.0, 379.999887746778) target=(0.5, 71.5, 259.5) chunks=16
+SMP approach reino-oeste-areia camera=(-649.5, 67.0, 0.5) target=(-542.9998391017432, 70.0, 0.41801373294976385) chunks=16
+SMP approach reino-oeste-partida camera=(-604.9998207303032, 64.0, 0.46574274113187314) target=(-497.9998524358529, 63.0, 0.38337171088210387) chunks=16
+SMP approach reino-oeste-chegada camera=(-379.9998874008516, 64.0, 0.2925326307935732) target=(-172.5, 72.5, 29.5) chunks=16
+SMP approach reino-oeste-noite camera=(-379.9998874008516, 64.0, 0.2925326307935732) target=(-172.5, 72.5, 29.5) chunks=16
+SMP approach reino-norte-areia camera=(0.5, 67.0, -649.5) target=(0.41801373294976385, 70.0, -542.9998391017432) chunks=16
+SMP approach reino-norte-partida camera=(0.46574274113187314, 64.0, -604.9998207303032) target=(0.38337171088210387, 63.0, -497.9998524358529) chunks=16
+SMP approach reino-norte-chegada camera=(0.2925326307935732, 64.0, -379.9998874008516) target=(0.5, 71.5, -238.5) chunks=16
+SMP approach reino-norte-noite camera=(0.2925326307935732, 64.0, -379.9998874008516) target=(0.5, 71.5, -238.5) chunks=16
+SMP quay lit 25/25 min=2
+SMP approach reino-guindaste-noite camera=(-202.5, 64.0, 28.5) target=(-180.0, 67.0, 30.0) chunks=16
+SMP coast completed
+BUILD SUCCESSFUL in 4m 47s
+1,0 max delta 330..600 = 5 | 367:33 368:33 369:33 383:33 384:33 385:33 527:33 528:33 529:33 534:28 535:24 543:32 544:34 545:34 559:32 560:32 561:32
+0,1 max delta 330..600 = 12 | 367:32 368:32 369:32 383:32 384:32 385:33 401:25 403:29 404:33 478:33 527:33 528:28 529:28 530:33 536:31 541:35 543:35 544:34 545:34 559:33 560:33 561:33
+-1,0 max delta 330..600 = 6 | 347:27 351:33 367:33 368:33 369:33 383:33 384:33 385:33 400:30 527:33 528:33 529:33 543:34 544:34 545:32 559:33 560:33 561:33
+0,-1 max delta 330..600 = 4 | 367:32 368:32 369:33 383:33 384:33 385:33 400:33 527:33 528:33 529:33 543:34 544:34 545:32 559:34 560:34 561:34
+
+SmpTerrain.custom 1ghuv7w7 / OCEAN_FLOOR 6t3fpiss
+north 368->369 : 32->33
+north 544->545 : 34->32
+east 367->368 : 33->33
+east 543->544 : 32->34
+south 383->384 : 32->32
+south 543->544 : 35->34
+west 336->337 : 33->33
+west 544->545 : 34->32

@@ -1,0 +1,15 @@
+[18:39:57] [Render thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Criando mundo novo qa-smp-naval pela tela inicial com seed 2235
+SMP residential street steps=325
+SMP walk reached masons_house_1-porta feet=(65.5, 94.0, 57.5) step=0
+SMP confirmed structure masons_house_1 at BlockPos{x=69, y=93, z=57}
+SMP walk reached masons_house_1-dentro feet=(69.68304595447952, 94.0, 57.5) step=4
+SMP walk reached masons_house_1-saida feet=(65.32638834911019, 94.0, 57.5) step=8
+SMP walk reached rua-1 feet=(87.49999935285844, 92.0, 6.215698991417524) step=89
+SMP walk reached rua-2 feet=(82.5000000919912, 104.0, -69.64871702823903) step=170
+SMP walk reached rua-3 feet=(59.368863120244335, 113.0, -113.526589933603) step=251
+SMP walk reached butcher_shop_1-porta feet=(28.392634446117178, 95.0, -154.49979565992342) step=333
+SMP confirmed structure butcher_shop_1 at BlockPos{x=28, y=96, z=-148}
+SMP walk reached butcher_shop_1-dentro feet=(28.50023432245469, 96.0625, -147.33754801611872) step=340
+SMP walk reached butcher_shop_1-saida feet=(28.499990975564277, 95.0, -154.57242284810266) step=347
+SMP walk completed in survival steps=347 jumps=22 unlitSamples=0 unlitStreet=0/328
+BUILD SUCCESSFUL in 3m 51s

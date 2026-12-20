@@ -1,23 +1,26 @@
 {
+  "temperature": 1.1,
+  "downfall": 0.5,
+  "has_precipitation": true,
+  "effects": {
+    "sky_color": 3169687,
+    "fog_color": 2967616,
+    "water_color": 537902,
+    "water_fog_color": 268818,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2,
+      "block_search_extent": 8
+    },
+    "foliage_color": 5884220,
+    "grass_color": 5884220
+  },
   "carvers": {
     "air": [
       "minecraft:cave",
-      "minecraft:cave_extra_underground",
       "minecraft:canyon"
     ]
-  },
-  "downfall": 0.5,
-  "effects": {
-    "fog_color": 2967616,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "sky_color": 3169687,
-    "water_color": 537902,
-    "water_fog_color": 268818
   },
   "features": [
     [],
@@ -42,34 +45,26 @@
       "minecraft:ore_andesite_upper",
       "minecraft:ore_andesite_lower",
       "minecraft:ore_tuff",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_copper"
     ],
     [],
-    [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
-    ],
+    [],
     [
       "minecraft:glow_lichen",
-      "minecraft:trees_water",
-      "minecraft:flower_default",
-      "minecraft:patch_grass_badlands",
-      "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal",
+      "minecraft:forest_flowers",
+      "minecraft:trees_birch_and_oak",
+      "minecraft:patch_grass_forest",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin",
-      "minecraft:seagrass_deep",
-      "minecraft:seagrass_simple",
-      "minecraft:kelp_cold"
+      "minecraft:seagrass_normal"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
-  "has_precipitation": true,
-  "spawn_costs": {},
   "spawners": {
     "ambient": [
       {
@@ -169,5 +164,6 @@
       }
     ]
   },
-  "temperature": 0.5
+  "spawn_costs": {},
+  "structures": []
 }

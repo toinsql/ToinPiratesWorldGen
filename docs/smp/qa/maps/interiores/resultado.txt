@@ -1,0 +1,26 @@
+SMP kingdom survey seed=2 land=180133 paths=10610 trees=354 roots=1298 lamps=306 risesOverOne=0 maxRise=1 at 0,-250 63 to 64
+SMP palms seed=0 side=0 rooted=8 logs=82 floating=0 example=[]
+SMP palms seed=0 side=1 rooted=8 logs=80 floating=0 example=[]
+SMP palms seed=0 side=2 rooted=9 logs=92 floating=0 example=[]
+SMP palms seed=0 side=3 rooted=8 logs=77 floating=0 example=[]
+SMP verified 27 decorated sand berths and 9 launch lanes for seed 0
+SMP kingdom survey seed=0 land=190850 paths=11841 trees=405 roots=1399 lamps=351 risesOverOne=0 maxRise=1 at 33,-271 63 to 64
+SMP interiors seed=0 sites=73 air=190509 blocks=192589 conflicts=0
+SMP kingdom pedestrian survey 73/73
+SMP palms seed=2235 side=0 rooted=8 logs=76 floating=0 example=[]
+SMP palms seed=2235 side=1 rooted=8 logs=86 floating=0 example=[]
+SMP palms seed=2235 side=2 rooted=8 logs=82 floating=0 example=[]
+SMP palms seed=2235 side=3 rooted=8 logs=82 floating=0 example=[]
+SMP verified 27 decorated sand berths and 9 launch lanes for seed 2235
+SMP kingdom survey seed=2235 land=186892 paths=12573 trees=364 roots=1316 lamps=367 risesOverOne=0 maxRise=1 at 56,-258 63 to 64
+SMP interiors seed=2235 sites=84 air=194903 blocks=201323 conflicts=0
+SMP kingdom pedestrian survey 84/84
+SMP palms seed=-117 side=0 rooted=8 logs=82 floating=0 example=[]
+SMP palms seed=-117 side=1 rooted=9 logs=94 floating=0 example=[]
+SMP palms seed=-117 side=2 rooted=8 logs=82 floating=0 example=[]
+SMP palms seed=-117 side=3 rooted=7 logs=71 floating=0 example=[]
+SMP verified 27 decorated sand berths and 9 launch lanes for seed -117
+SMP kingdom survey seed=-117 land=187364 paths=11134 trees=419 roots=1450 lamps=318 risesOverOne=0 maxRise=1 at -80,-261 63 to 64
+SMP interiors seed=-117 sites=70 air=190346 blocks=190651 conflicts=0
+SMP kingdom pedestrian survey 70/70
+[18:54:55] [Server thread/INFO] [minecraft/GameTestServer]: All 11 required tests passed :)

@@ -14,9 +14,13 @@ final class SmpClearings {
     record Site(String model, ChunkPos chunk, int y, int turn) {}
 
     static boolean beforeVegetation(SmpPorts district,String model) {
+        if(SmpSavannaCamp.beforeVegetation(district,model))return true;
         return district.id().equals("ilha_do_cassino") && model.equals("bard")
                 || district.id().equals("ilha_pirata") && (model.equals("tent") || model.equals("fishing"))
-                || district.id().equals("ilha_real_dominada") && (model.equals("rt_shepherd_1") || model.equals("archery"));
+                || district.id().equals("ilha_real_dominada") && (model.equals("rt_shepherd_1") || model.equals("archery"))
+                || SmpShipyardSite.beforeVegetation(district,model)
+                || SmpWoodlandCamp.beforeVegetation(district,model)
+                || SmpSeasonCamp.beforeVegetation(district,model);
     }
     private final ConcurrentHashMap<NaturalIslands.Island,List<Site>> sites=new ConcurrentHashMap<>();
 
@@ -32,49 +36,17 @@ final class SmpClearings {
         if(island.biomeIndex()==SmpTerrain.ROSES)
             return sites.computeIfAbsent(island,i->SmpLoveGarden.plan(i,new SmpRouteHeights(generator,level,random)));
         if(district==null || !district.uniqueClearings())return List.of();
+        if(district.id().equals(SmpSavannaCamp.ID))
+            return sites.computeIfAbsent(island,i->SmpSavannaCamp.plan(generator,i,level,random));
+        if(district.id().equals(SmpWoodlandCamp.ID))
+            return sites.computeIfAbsent(island,i->SmpWoodlandCamp.planSites(generator,i,level,random));
+        if (district.theme().equals("wreck"))
+            return sites.computeIfAbsent(island,i->SmpShipyardSite.planClearings(generator,i,district,level,random));
         if (district.theme().equals("mangrove"))
             return sites.computeIfAbsent(island,i->SmpMangroveLanding.planBanks(i,district,
                     new SmpRouteHeights(generator,level,random)));
-        if(district.theme().equals("seasons"))return sites.computeIfAbsent(island,i->{
-            // Choose the picnic on native ground near the union of the four seasons.
-            var heights=new SmpRouteHeights(generator,level,random);
-            var center=new ChunkPos(i.x()>>4,i.z()>>4);
-            var selected=new ArrayList<Site>();
-            for(String name:district.outposts()) {
-                var rng=new SplittableRandom(i.salt()^name.hashCode());
-                Site best=null;
-                double cost=Double.POSITIVE_INFINITY;
-                boolean picnic=name.equals("picnic");
-                var anchor=selected.isEmpty()?center:selected.getFirst().chunk();
-                int span=picnic?3:2;
-                for(int u=-span;u<=span;u++)for(int v=-span;v<=span;v++) {
-                    var cp=new ChunkPos(anchor.x+u,anchor.z+v);
-                    if(selected.stream().anyMatch(s->s.chunk().equals(cp)))continue;
-                    int x=cp.getMiddleBlockX(),z=cp.getMiddleBlockZ();
-                    double distance=Math.hypot(x-anchor.getMiddleBlockX(),z-anchor.getMiddleBlockZ());
-                    if(!picnic && (distance<14 || distance>39) || i.interior(x,z)<18)continue;
-                    int y=heights.at(x,z),lo=y,hi=y;
-                    int extent=picnic?2:1;
-                    for(int dx:new int[]{-extent,0,extent})for(int dz:new int[]{-extent,0,extent}) {
-                        int h=heights.at(x+dx,z+dz);
-                        lo=Math.min(lo,h);
-                        hi=Math.max(hi,h);
-                    }
-                    if(lo<64 || hi-lo>1)continue;
-                    boolean hive=name.equals("apiary");
-                    int anchorY=selected.isEmpty()?78:selected.getFirst().y();
-                    double score=distance+Math.abs(y-anchorY)*3+8*(hi-lo)+rng.nextDouble(6)
-                            +(hive && (u<0 || v>0)?14:0);
-                    if(score<cost) {
-                        best=new Site(name,cp,hi,rng.nextInt(4));
-                        cost=score;
-                    }
-                }
-                if(best!=null)selected.add(best);
-                else com.mojang.logging.LogUtils.getLogger().error("Missing seasonal site {} {}",name,i.salt());
-            }
-            return List.copyOf(selected);
-        });
+        if(district.theme().equals("seasons"))
+            return sites.computeIfAbsent(island,i->SmpSeasonCamp.plan(generator,i,district,level,random));
         return sites.computeIfAbsent(island,i->{
             List<Site> result=new ArrayList<>();
             int reach=(int)Math.ceil(i.radius()/16.);

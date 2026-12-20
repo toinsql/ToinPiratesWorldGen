@@ -56,3 +56,23 @@ python tools/ilha_do_circo.py 'F:/Structure Pack/circus-tent.nbt' 'run/config/tp
 ```
 
 Conferir em jogo a silhueta na aproximação, as ancoragens do toldo, as entradas, as atrações ligadas, a iluminação e a volta desde a marca verde pelas quinze luzes até o ponto de partida. Registrar seed, posição, apoio e eventuais conflitos com blocos do terreno. A confirmação do mecanismo em jogo e a aprovação visual cabem à principal.
+
+- 19/12 · ilha_do_circo · f8g6gtfz seed 2235 · F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log · 21:52:54 SMP circus setup rejected missing ilha_do_circo_pavilhao e Incomplete route 0. Correção na mesma conta, base integrada ccb4502 como referência para compartilhados. biblioteca privada carregada no cliente. Rever escolha do terreno, rotações, apoios e ligação às atrações. Conferir pavilhão, entradas e pista. Só novo QA após mudança efetiva. Manter ordem e arquivos vigentes.
+
+### 19/12 · [Conceito de composição](../../references/conceitos/ilha_do_circo.png)
+
+GPT Image. Orienta as vistas da ficha e mantém a ordem das fontes por peça.
+
+> Duas vistas panorâmicas empilhadas do mesmo local de Minecraft, Ilha do Circo em Salmoura. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é de ocupação pontual. Mostre apenas um grande pavilhão de circo de dois picos, entradas em vários lados, pequenas atrações e tenda de oficina de fogos, plataformas de salto, luzes, papagaios, vegetação natural de ilha tropical. Nada de casas, porto urbano ou vila. Em cima, vista diurna do convés de um barco olhando a ilha: silhueta dominante da lona festiva listrada de vermelho e branco com dois picos, bandeirolas, atrações menores nos desníveis e entradas acessíveis, água azul. Embaixo, vista ao nível de um jogador na entrada, picadeiro festivo coberto e percurso circular de salto sobre pequenas plataformas baixas, luzes quentes e partida marcada por lã verde, no início da noite. Blocos legíveis e texturas vanilla pixeladas, proporção para construção de 75 de frente, 32 de altura e 78 de profundidade. Sem rostos de palhaço, sem esfera, terror ou armadilhas, sem texto ou interface.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_do_circo · [0 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log) · Pavilhão recusado às 21h52m54, zero lotes. Conferir apoios, entradas, atrações e pista com a correção 8d23881.
+
+## Correção após f8g6gtfz · seed 2235
+
+Na rodada f8g6gtfz, o log confirmou a biblioteca carregada e registrou zero peças depois de recusar o pavilhão. O filtro genérico só aceitava um bloco de desnível, mesmo nas amostras dos cantos, antes de conferir as posições efetivas do modelo de 75 × 32 × 78. O encaixe agora pesquisa uma área maior com as quatro rotações. Um plano calcula a cota pelas primeiras células de cada coluna da tenda, verifica o espaço da pista e exige pelo menos dois acessos conectados. Apoios de até cinco blocos só entram sob colunas efetivamente ocupadas, nas passagens estreitas e sob os marcadores necessários. Entre essas posições, o relevo e a vegetação permanecem.
+
+O preparador acrescenta uma fileira vazia ao envelope do NBT para preservar o pivô ao girar. A reconstrução manteve 7.580 blocos, quatro lados acessíveis e espaço livre na altura máxima das 16 plataformas. Nova prova no mundo precisa mostrar as três atrações ligadas, pelo menos duas entradas transitáveis, a tenda inteira com apoios visíveis, a chegada ao primeiro marcador e a volta do circuito. Registrar posição, giro e a cota do encaixe no log da seed 2235.
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_do_circo · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_do_circo.jpg) · Pavilhão e três atrações implantados, nove vistas. O morro esconde a lona do mar. Coreto e tenda ficam isolados na pradaria. Procurar encosta voltada à água e agrupar atrações perto da entrada iluminada. Conferir embarque, apoios e circuito após mudança. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_do_circo · Em routes-lib-ilha_do_circo.log, as células do pavilhão e dos postos conferem. Nenhum morador identificado pelo verificador. Confirmar os participantes exigidos na ficha, sem criar vila por causa desta checagem. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).

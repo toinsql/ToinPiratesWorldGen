@@ -1,0 +1,88 @@
+{
+  "run": "tosuz6pw",
+  "resourcePacks": [
+    "aeronautics",
+    "aeronautics_bundled",
+    "apollib",
+    "biomesoplenty",
+    "biomeswevegone",
+    "corgilib",
+    "create",
+    "create_submarine",
+    "fabric_api_base",
+    "fabric_block_view_api_v2",
+    "fabric_renderer_api_v1",
+    "fabric_rendering_data_attachment_v1",
+    "flywheel",
+    "fusion",
+    "geckolib",
+    "glitchcore",
+    "lithostitched",
+    "neoforge",
+    "offroad",
+    "ohthetreesyoullgrow",
+    "playeranimator",
+    "ponder",
+    "regions_unexplored",
+    "sable",
+    "sablecompanion",
+    "sableseas",
+    "simulated",
+    "sodium",
+    "terrablender",
+    "tpirateswg",
+    "veil"
+  ],
+  "jars": {
+    "Alpha-create_submarine-3.4.0.jar": [
+      "create_submarine 3.4.0",
+      "create_abyss 1.0.0",
+      "create_high_seas 0.1.1"
+    ],
+    "create-1.21.1-6.0.10.jar": [
+      "create 6.0.10"
+    ],
+    "create-aeronautics-bundled-1.21.1-1.3.3.jar": [
+      "aeronautics_bundled 1.3.3"
+    ],
+    "player-animation-lib-forge-2.0.4+1.21.1.jar": [
+      "playeranimator 2.0.4+1.21.1"
+    ],
+    "sable-neoforge-1.21.1-2.0.6.jar": [
+      "sable 2.0.6"
+    ],
+    "Toin-Pirate-Sable-Seas-0.1.0.jar": [
+      "sableseas 0.1.0"
+    ],
+    "sodium-neoforge-0.8.13+mc1.21.1.jar": [
+      "sodium 0.8.13+mc1.21.1"
+    ],
+    "BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar": [
+      "biomesoplenty 21.1.0.14"
+    ],
+    "regions-unexplored-0.6.3-neoforge-21.1.jar": [
+      "regions_unexplored 0.6.3"
+    ],
+    "Oh-The-Biomes-Weve-Gone-NeoForge-2.6.4.jar": [
+      "biomeswevegone 2.6.4"
+    ],
+    "Oh-The-Trees-Youll-Grow-neoforge-1.21.1-5.3.6.jar": [
+      "ohthetreesyoullgrow 5.3.6"
+    ],
+    "GlitchCore-neoforge-1.21.1-2.1.0.2.jar": [
+      "glitchcore 2.1.0.2"
+    ],
+    "TerraBlender-neoforge-1.21.1-4.1.0.8.jar": [
+      "terrablender ${file.jarVersion}"
+    ],
+    "lithostitched-1.8.1-neoforge-21.1.jar": [
+      "lithostitched 1.8.1"
+    ],
+    "Corgilib-NeoForge-1.21.1-5.0.0.10.jar": [
+      "corgilib 5.0.0.10"
+    ],
+    "geckolib-neoforge-1.21.1-4.9.6.jar": [
+      "geckolib 4.9.6"
+    ]
+  }
+}

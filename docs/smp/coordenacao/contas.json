@@ -1,0 +1,33 @@
+{
+  "versao": 1,
+  "contas": [
+    {
+      "id": "principal",
+      "papel": "integracao-qa"
+    },
+    {
+      "id": "ilha-01",
+      "papel": "trabalhadora"
+    },
+    {
+      "id": "ilha-02",
+      "papel": "trabalhadora"
+    },
+    {
+      "id": "ilha-03",
+      "papel": "trabalhadora"
+    },
+    {
+      "id": "ilha-04",
+      "papel": "trabalhadora"
+    },
+    {
+      "id": "ilha-05",
+      "papel": "trabalhadora"
+    },
+    {
+      "id": "ilha-06",
+      "papel": "trabalhadora"
+    }
+  ]
+}

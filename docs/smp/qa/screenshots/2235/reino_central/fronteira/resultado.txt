@@ -1,0 +1,22 @@
+[18:07:07] [Render thread/WARN] [co.co.to.tp.tp.NaturalClientQa/]: [PiratesWG QA] Criando mundo novo qa-smp-naval pela tela inicial com seed 2235
+SMP client synchronized smp-0-praia.png hull a2e0b7bb-0ad8-457e-aada-25ecb5c89842 at (639.5, 66.62316131591797, 0.5000017881393433) feet (650.5, 67.0, 0.5) fps 38
+SMP screenshot Captura de tela salva como smp-0-praia.png
+SMP border passed push pull flow fire and outside controls
+SMP border passed lava, placement, axe, ignition, buckets, explosion and ordinary table controls
+SMP kingdom protected breaking and PvP at castle and pier only
+SMP beach fauna, turtles 2 tropical fish 21
+SMP client synchronized smp-1-conves.png hull a2e0b7bb-0ad8-457e-aada-25ecb5c89842 at (639.5, 66.62316131591797, 0.5000017881393433) feet (639.4999992002249, 67.00000077918492, 0.5000025990782971) fps 39
+SMP screenshot Captura de tela salva como smp-1-conves.png
+SMP client synchronized smp-2-lancamento.png hull a2e0b7bb-0ad8-457e-aada-25ecb5c89842 at (617.32861328125, 63.20048522949219, 0.6136125922203064) feet (617.3288924032065, 63.57765166879574, 0.6138137206230151) fps 40
+SMP screenshot Captura de tela salva como smp-2-lancamento.png
+SMP jump 3 at ( 6.063E+2  6.320E+1  6.196E-1) player (606.3202281779559, 63.57864725738368, 0.6198930452844557)
+SMP client synchronized smp-3-ida.png hull a2e0b7bb-0ad8-457e-aada-25ecb5c89842 at (605.7254638671875, 63.360206604003906, 0.20182384550571442) feet (605.7307505354831, 63.73991726870041, 0.2034590163055605) fps 40
+SMP screenshot Captura de tela salva como smp-3-ida.png
+SMP jump 4 at ( 6.167E+2  6.336E+1  1.628E-1) player (616.6792452868651, 63.739642986509644, 0.16342924486694355)
+SMP client synchronized smp-4-volta.png hull a2e0b7bb-0ad8-457e-aada-25ecb5c89842 at (616.2694702148438, 63.20923614501953, 0.10774870961904526) feet (616.272467841184, 63.586927417568745, 0.10847073589977219) fps 40
+SMP screenshot Captura de tela salva como smp-4-volta.png
+SMP oar moved raft 5.0335693359375 blocks toward kingdom with player aboard
+SMP client synchronized smp-5-remo.png hull a2e0b7bb-0ad8-457e-aada-25ecb5c89842 at (605.7634887695312, 63.33207702636719, 0.05880541354417801) feet (606.0886179266638, 63.74051597067289, -0.0683238828833071) fps 40
+SMP screenshot Captura de tela salva como smp-5-remo.png
+SMP client completed local return
+BUILD SUCCESSFUL in 1m 40s

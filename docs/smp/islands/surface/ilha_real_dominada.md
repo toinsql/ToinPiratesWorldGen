@@ -1,12 +1,5 @@
 # Ilha Real Dominada
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Antiga corte ocupada por piratas.
-- **Peças** — frota, desembarque, torre e postos da antiga corte.
-- **Vistas** — frota sob a torre, rota do cais e postos.
-- **Prova de conclusão** — seguir do desembarque até os postos e demonstrar o uso previsto.
-
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_real_dominada` · [L672](../../MASTER_PLAN.md#L672) · [Índice das referências](../REFERENCIAS.md)
@@ -47,9 +40,6 @@ Busca por vigia fora da corte em ordem do guia. [Stonewatch](https://market.phan
 
 [Comparar castelo, rua, fachadas e visita](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/dominada-z49sft7j-ndt_kbi3-jcsd7g11.html). Em _d8vaqpt havia 2019 posições expostas e 525 com samambaia. Em jcsd7g11, com as origens de floresta afastadas conforme o volume de cada peça, 1975 expostas e 530 com samambaia. Mantidas 153/162 linhas livres. A mancha lateral e a extensão de gramado até a praia ainda enfraquecem o conjunto. Vista noturna do tesouro muito escura. A travessia de 69 passos nos blocos gravados não demonstra um caminho construído. Falta peça pronta de desembarque e ligação integrada, nova comparação em 0 e −117, uso efetivo dos postos, jogo livre e medição 5×.
 
-
-### Histórico da entrega até 3ed0493 · preservar o escopo vigente
-
 ## 19/12 · S11-1912-05C · Cais e caminhos da corte
 
 A partir do fundeio, a entrada passa por um cais baixo de abeto e sobe pela pedra da antiga corte. Os ramais indicam caminhos ao campo de tiro, ao apiário e ao abrigo do pastor. O jogador pode seguir para os serviços sob vigilância ou contornar a praça rumo às oficinas e voltar ao cais. Mantidos a frota, a torre, os moradores, os postos e os saques da base.
@@ -59,3 +49,22 @@ No catálogo de mods, a família de cais do castelo do End de Dungeons and Taver
 A busca por seed exige transição de até um bloco entre a praia e o cais, profundidade entre dois e nove blocos no modelo da enseada e convés inteiro no mesmo chunk. A ligação usa o grafo compartilhado sobre alturas previstas. No chunk da peça, o trecho final busca a soleira do modelo realmente colocado. O piso de caminho só substitui a superfície natural onde houver cabeça livre. Falhas de encaixe e de ramal ficam indicadas no log. As rotas não provam por si a passagem em todos os trechos de relevo e vegetação já gerados.
 
 Aplicar `tools/ilha_real_dominada.patch` após Cassino e Pirata caso os três sejam integrados juntos. O executor monta o acervo privado CTOV no cliente descartável. Conferidos formato dos dados, 25 células do piso, aplicação e reversão dos patches, sintaxe do executor e compilação conjunta. Em QA, examinar cais, apoio, passagem da água ao convés, continuidade de cada ramal até a soleira real, acesso aos serviços e vista da frota sob a torre. Reaproveitar as provas antigas da guarnição, trocas e saques.
+
+
+## Revisão de f8g6gtfz · seed 2235
+
+A tentativa encontrou um encaixe de desembarque. O plano registrou ausência de ramais aos três postos e rejeição de `rt_shepherd_1` em [-2239,318]. O raio de busca dos postos passa a partir da corte. A reserva exige colunas ocupadas niveladas naturalmente e uma passagem prevista até uma das bordas da corte. O desembarque estende a rede até essas bordas antes de encaminhar os três ramais. Mantidos o modelo do cais, o castelo, a frota, a guarnição e as três peças existentes. Os postos podem mudar de lugar para obter acesso.
+
+O posto de pastor de 10 × 10 × 13 e 491 blocos passa para depois dos carvers e antes da decoração vegetal. Turfa, pedra rochosa e pedra musgosa do bioma podem servir de apoio às peças e ao caminho. Em vãos, a vegetação mantém sua geração própria. A última ligação usa o modelo efetivamente colocado no chunk. A previsão de altura ainda precisa ser comparada ao terreno em jogo.
+
+Este patch complementa a 05C e segue os complementos do Cassino e da Pirata. A compilação conjunta e a verificação das três peças da biblioteca passaram. Em QA, comprovar as três ligações da corte às soleiras, a continuidade do trecho de desembarque e a implantação íntegra do pastor.
+
+
+## Revisão de ofn5fnog · seed 2235
+
+A rodada preservou a guarnição, os dois navios, o apiário e os acessos da corte. O campo de tiro foi rejeitado e o pastor teve 58 blocos encobertos por tronco e rochas. O campo de tiro passa a entrar na fase anterior à vegetação. A proteção pontual abrange o modelo colocado de ambos os postos. Na própria torre, as camadas de neve ficam fora da cópia e gelo e neve sólida dão lugar a andesito. O cais mantém passagem central livre com duas lanternas na borda. A pavimentação ganha largura irregular em superfícies do mesmo nível, principalmente na chegada, e alterna pedra e pedra com musgo. Sem terraplenagem e sem deslocar castelo, frota ou fachadas confirmadas.
+
+
+## Revisão de x0_7xp0f · seed 2235
+
+Os três postos foram conferidos no salvo. O verificador aceitou 556 blocos do campo de tiro, 15 do apiário e 491 do pastor. Em `archery`, uma das duas linhas ficou bloqueada em frente ao alvo de `(-34971, 5309)`. O teste de encaixe agora confere quatro posições vazias na altura de cada alvo e a posição vazia do jogador, seguindo a rotação da peça. Um encaixe obstruído é descartado. As dez posições de ar entram na proteção pontual durante a geração para impedir sobrescrita depois do encaixe. Mantidos a peça, a corte e os outros postos. Em QA, contabilizar as duas linhas livres no verificador de blocos salvos.

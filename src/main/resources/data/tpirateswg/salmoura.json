@@ -772,7 +772,7 @@
     "streets": {
       "road": "grain_road",
       "lamp": "grain_lamp",
-      "lampSpacing": 14,
+      "lampSpacing": 7,
       "innerRadius": 24,
       "outerRadius": 51,
       "branches": 5,

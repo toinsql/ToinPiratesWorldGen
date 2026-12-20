@@ -58,3 +58,5 @@ Aplicar tools/ilha_tropical.patch. Dez identificadores únicos, estoque, lâmpad
 ## 19/12 · Trilha da enseada aos serviços
 
 As dez implantações da seed 2235 aparecem no log de ik5b46rx. Da água, a vegetação oculta o início do conjunto. A rota agora procura a última faixa seca da enseada e tenta ligá-la às trilhas existentes com o mesmo limite de um bloco por degrau. Não cria ponte nem modifica a água. A procura registra aviso quando o relevo não oferece ligação pedonal. A inspeção em jogo precisa confirmar a entrada pela praia até a pousada, a pesca e a volta.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_tropical · [15 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_tropical.jpg) · Dez aldeões e lotes íntegros. A praia esconde a pousada e as casas se confundem sob as copas. Ajustar relação com a enseada sem remover palmeiras. Conferir desembarque até os serviços.

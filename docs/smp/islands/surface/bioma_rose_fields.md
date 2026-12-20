@@ -60,3 +60,5 @@ Em i7fgten2, seed 2235, a captura de chão mostra roseiras agrupadas, intervalo 
 - [Vista de chão](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-i7fgten2/leve/screenshots/qa-20261218-203106-bioma_rose_fields-chao.png)
 - [Blocos e abelhas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-i7fgten2/evidence/gradle.log)
 - [Postos e recipientes](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-i7fgten2/evidence/habitat-loot.txt)
+
+- Principal · 19/12 · i7fgten2 · seed 2235 · bioma_rose_fields · Revistas costa, chão, noite, panorama e mapa parcial. Manchas de cores e flores ao alcance. A ligação da costa às duas manchas e a colheita não estão documentadas. Preservar, sem ordem de obra ou reteste. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-i7fgten2/evidence/gradle.log).

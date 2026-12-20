@@ -1,12 +1,5 @@
 # Ilha dos Palhaços
 
-## Escopo vigente · 19/12
-
-- **Ilha** — Destino de pista hostil.
-- **Peças** — entrada entre rochas, esfera negra e pista sob lona própria.
-- **Vistas** — esfera no horizonte, fachada e percurso.
-- **Prova de conclusão** — usar a esfera como guia e atravessar a pista hostil.
-
 ## Revisão do autor · bloqueia o aceite
 
 Reprovada a cópia roxa do Circo. Procurar outra silhueta e uma entrada ameaçadora visível entre rochas, com esfera escura acima do conjunto, conforme foto 1726. [Fachada de feira de horror](https://www.planetminecraft.com/project/elsas-cabinet-of-curiosities-american-horror-story-freak-show/) e [ruas do festival de twilightArcher](https://www.planetminecraft.com/project/traveling-circus-6502366/) apenas para direção visual. Verificar a aproximação noturna e a leitura da entrada a pé. Não reutilizar a tenda de ggia. Falta conjunto gratuito compatível.
@@ -36,12 +29,6 @@ Modelo de referência local `tent`. Fora do núcleo, procurar tent, garden_ruin,
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Medir variedade real contra uma repetível semelhante para verificar a meta 5×.
 
-- 19/12 · S11-1912-05D · ilha_dos_palhacos · Duas imagens do autor liberam a pista. Conta 05, base 3ed0493, manter arquivos de 05C e SmpClown*.java e tools/ilha_dos_palhacos.*. Compartilhados por patch. Abrir C:/Projetos/Mod/PiratesWorldGen/docs/smp/references/autor-1912/palhacos/fachada.png e arena.png no mesmo diretório. Seguir a planta da fachada (75 de frente, 32 de altura e 78 de profundidade). Lona vermelha e branca encaixada entre rochas, rosto na entrada, esfera negra suspensa. Arena circular com arquibancadas, bastidores e percurso hostil entre alvos, rampas, espinhos, aro de fogo e canhão até a boca oposta. Preservar encostas. Sem reutilizar Circo. Entregar commit, medidas, evidência de percurso e compileJava. QA pela principal.
-[Fachada](../../references/autor-1912/palhacos/fachada.png) · [Arena](../../references/autor-1912/palhacos/arena.png)
-
-
-### Histórico da entrega até 3ed0493 · preservar o escopo vigente
-
 ## S11-1912-05C · Peça pendente para o acesso e a pista
 
 A esfera escura deve aparecer acima da abertura rochosa e ajudar o jogador a encontrar a entrada. No interior, a pista precisa permitir escolher entre atravessar o eixo exposto e contornar pelos lados. O ponto de retorno deve continuar reconhecível pela abertura e pela esfera.
@@ -55,4 +42,26 @@ A busca no catálogo de 225 JARs e no índice dos acervos por circo, tenda de es
 
 Solicitada à principal uma vista específica da fachada e da pista de Palhaços. A foto 1726 descreve a relação entre as peças. Para seleção ou réplica, usar como escala de triagem um envelope de aproximadamente 75 × 32 × 78 para o corpo e deixar a altura da esfera em aberto até a referência. A medida de triagem vem da tenda já inventariada. O modelo final e a diferença de escala dependem da imagem do autor. Nenhuma peça externa incorporada.
 
-A espera pela imagem acima terminou com a ordem 05D.
+## S11-1912-05D · Pista hostil construída a partir das referências
+
+**Identidade.** A esfera entre as bandeiras denuncia a entrada pelo mar. Na boca da fachada, procurar o primeiro piso marcado. Escolher por qual lado esquivar dos espinhos e dos alvos, passar pelo aro, subir a rampa e alcançar a boca oposta. Os bastidores guardam o balcão de escambo e o baú. Voltar para melhorar o tempo pessoal ou negociar os recursos anunciados no balcão.
+
+- **Medidas e peças.** 75 × 32 × 78, com 20.111 posições ocupadas no modelo. Lona vermelha e branca, arcos de madeira, bandeiras, rosto na fachada, esfera negra suspensa, arena circular com arquibancadas em níveis e dois bastidores. A pista tem alvos, rampa, espinhos, aro iluminado com fogueiras acesas e canhão cenográfico.
+- **Fonte.** Modelo original em blocos a partir de [fachada](../../references/autor-1912/palhacos/fachada.png), [arena](../../references/autor-1912/palhacos/arena.png) e caderno 1726. Descartes e acervos consultados registrados no histórico. O modelo de Circo e o protótipo roxo ficam fora das cartas novas de Palhaços. A peça isolada ocupa o conjunto completo, com acessos e interior voltados para uma única implantação.
+- **Encaixe.** Busca nas quatro orientações da costa, com limites de altura do piso e desnível. Inspeção das colunas efetivas, apoios e ligação nas duas bocas. Peso extra para encontros com rocha nas duas laterais. Retirada da antiga terraplenagem de Palhaços na carta 2. Os pilares ocupam só as colunas de apoio. Vegetação e terreno nativo continuam nos vãos e ao redor. O gerador registra qualquer obstrução em células previstas e rejeita terreno sem encaixe.
+- **Verificação do modelo.** O gerador de dados reproduz o recurso byte a byte. A análise de circulação encontrou 4.820 posições caminháveis conectadas à entrada. Chegou às sete marcas em ordem, com 17, 23, 20, 22, 25 e 14 passos por trecho, 121 no total. O mesmo grafo liga a entrada ao balcão e ao baú. O tempo de pista e o recorde pessoal são registrados pelo servidor quando o jogador percorre as marcas.
+- **QA no mundo.** Aplicar `tools/ilha_dos_palhacos.patch` com o recurso e as classes `SmpClown*`. As vistas da fachada, chegada, panorama, chão, noite, pista, bastidores e saída usam a posição e a rotação selecionadas. Verificar no cliente descartável o contato com ambas as encostas, a integridade da lona, a leitura e a suspensão da esfera, as duas bocas, a travessia em sobrevivência, o baú e o balcão. O grafo do modelo não mede a colisão dos estados no mundo nem o encaixe real. Aparência lado a lado e aceite visual pendentes.
+
+
+## Revisão de ofn5fnog · seed 2235
+
+Os 20.111 blocos da revisão anterior bateram com o salvo. O carregador foi preservado. A seleção agora compara mais trechos de costa, rejeita vistas sem água navegável à frente e dá peso à altura da margem e à obstrução prevista entre mar e entrada. Nenhuma supressão de floresta. A máscara oposta ganhou moldura, olhos acesos e luminárias, e as arquibancadas ganharam luz nas duas alturas. A vista dos bastidores sai de dentro dos blocos e a câmera de chegada usa o ponto navegável do plano.
+
+O modelo revisado mede 75 × 32 × 78 e tem 20.341 células. O verificador reproduz o recurso e conecta os sete pontos em 121 passos, além do balcão e do baú. A chegada real, a máscara vista da pista, a saída e a iluminação ainda precisam ser examinadas no jogo.
+
+
+## Revisão de x0_7xp0f · seed 2235
+
+As oito capturas da integração `e2e5adf` mostram a máscara acesa e os bastidores legíveis. Na vista do mar, a encosta arborizada ainda encobre a fachada e parte da esfera. A busca agora amostra mais trechos laterais e compara visadas no eixo e pelos dois lados da fachada, próximas à altura do embarque. A pontuação penaliza a extensão de encosta seca, a cobertura prevista na linha de visão e a água sem continuidade verificável na sondagem. A frente pode ser vista do melhor ponto em água correspondente à implantação. O critério só muda a escolha do local. A mata e a geometria da pista permanecem.
+
+Em QA, comparar a chegada ao nível do mar e a relação entre margem, árvores, fachada e esfera. A altura usada para estimar copa é uma aproximação. A seleção não comprova, por si só, que a fachada ficará visível entre as árvores geradas.

@@ -438,7 +438,8 @@ public final class NaturalClientQa {
             || shot.name().endsWith("-vila")
             || shot.name().contains("-borda-")
             || shot.name().endsWith("-crista");
-         if ((seaShot || landscape || shot.name().endsWith("-posto-apiary")) && client.level.hasChunkAt(target)) {
+         if ((seaShot || landscape || shot.name().endsWith("-posto-apiary")) && client.level.hasChunkAt(target)
+                 && !shot.name().startsWith("ilha_do_guarda_chuva-")) {
             target = client.level.getHeightmapPos(Types.WORLD_SURFACE, target).below();
          }
 
@@ -1769,6 +1770,17 @@ public final class NaturalClientQa {
                views.add(new Shot(id+"-noite",new Vec3(dock-12,77,z+60),new Vec3(dock,72,z+18),false));
                continue;
             }
+            if(id.equals(SmpWoodlandCamp.ID)) {
+               var camp=SmpWoodlandCamp.plan(generator,island,level,random);
+               if(camp!=null) {
+                  views.removeIf(shot -> shot.name().equals(id+"-panorama"));
+                  views.add(new Shot(id+"-panorama",camp.panoramaEye(),camp.focus(),false));
+                  views.add(new Shot(id+"-mar",camp.seaEye(),camp.focus(),false));
+                  views.add(new Shot(id+"-chao",camp.groundEye(),camp.focus(),false));
+                  views.add(new Shot(id+"-noite",camp.nightEye(),camp.focus(),false));
+                  continue;
+               }
+            }
             views.add(
                new NaturalClientQa.Shot(
                   id + "-mar",
@@ -1887,17 +1899,51 @@ public final class NaturalClientQa {
                int approach = tiny ? 1 : (district != null && district.theme().equals("mangrove") ? 9 : (island.biomeIndex() == -11 ? 40 : 26));
                int ground = tiny ? 63 : Math.max(63, generator.getBaseHeight(x, z + approach, Types.WORLD_SURFACE_WG, level, random) - 1);
                if (!village) {
+                  if (id.equals(SmpShipyardSite.ID) && district != null) {
+                     int dockFloor = district.floor();
+                     views.add(
+                        new NaturalClientQa.Shot(
+                           id + "-chao",
+                           new Vec3((double)x + 9.5, (double)(dockFloor + 2.6), (double)(z + 38)),
+                           new Vec3((double)x + 2.5, (double)(dockFloor + 4.2), (double)(z + 18)),
+                           false
+                        )
+                     );
+                  } else if (id.equals(SmpSeasonCamp.ID)) {
+                     var focus = SmpSeasonCamp.campFocus(generator, island, level, random);
+                     var groundEye = SmpSeasonCamp.groundEye(generator, island, level, random);
+                     views.add(
+                        new NaturalClientQa.Shot(
+                           id + "-chao",
+                           groundEye != null ? groundEye : new Vec3((double)x + 0.5, (double)(ground + 1), (double)(z + approach)),
+                           focus != null ? focus : new Vec3((double)x + 0.5, (double)(top + 2), (double)z),
+                           false
+                        )
+                     );
+                  } else {
+                     views.add(
+                        new NaturalClientQa.Shot(
+                           id + "-chao",
+                           new Vec3((double)x + 0.5, (double)(ground + 1), (double)(z + approach)),
+                           new Vec3((double)x + 0.5, (double)(top + 2), (double)z),
+                           false
+                        )
+                     );
+                  }
+               }
+
+               if (id.equals(SmpSeasonCamp.ID)) {
+                  var focus = SmpSeasonCamp.campFocus(generator, island, level, random);
+                  var nightEye = SmpSeasonCamp.nightEye(generator, island, level, random);
                   views.add(
                      new NaturalClientQa.Shot(
-                        id + "-chao",
-                        new Vec3((double)x + 0.5, (double)(ground + 1), (double)(z + approach)),
-                        new Vec3((double)x + 0.5, (double)(top + 2), (double)z),
+                        id + "-noite",
+                        nightEye != null ? nightEye : new Vec3((double)(x + 18), (double)(top + 17), (double)(z + 16)),
+                        focus != null ? focus : new Vec3((double)x + 0.5, (double)top, (double)z + 0.5),
                         false
                      )
                   );
-               }
-
-               if(lighthouse) {
+               } else if(lighthouse) {
                   views.add(new NaturalClientQa.Shot(id+"-noite",
                           new Vec3(x+25,94,z+45),new Vec3(x-2.5,96,z+2.5),false));
                } else if (source.chart().definition(island).regionalKingdom()) {

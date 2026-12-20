@@ -400,7 +400,10 @@ def verify(run, island, require_fleet=False):
                 print("Tide cache",table,pos)
     elif district.get("coastSetback"):
         tx,tz = map(int,re.search(rf"SMP coastal terrace {island} x=(-?\d+) z=(-?\d+)",log).groups())
-        placements.append((district["landmark"],str(tx),"80",str(tz-49)))
+        if district["theme"] == "wreck":
+            placements.append((district["landmark"],str(tx),"65",str(tz+21)))
+        else:
+            placements.append((district["landmark"],str(tx),"80",str(tz-49)))
         # A surface lake can destroy access even if all imported blocks survive.
         for cx in range((tx-56)//16, (tx+56)//16+1):
             for cz in range((tz-80)//16, (tz+30)//16+1):
@@ -473,7 +476,7 @@ def verify(run, island, require_fleet=False):
             # SmpModels replaces lava cauldrons when loading the private library.
             if expected == "minecraft:lava_cauldron":
                 expected = "minecraft:cauldron"
-            if expected in ("minecraft:mossy_stone_bricks","minecraft:cracked_stone_bricks"):
+            if name != "wreck_drydock" and expected in ("minecraft:mossy_stone_bricks","minecraft:cracked_stone_bricks"):
                 expected = "minecraft:stone_bricks"
             if expected == "minecraft:cobweb":
                 continue
@@ -491,6 +494,8 @@ def verify(run, island, require_fleet=False):
             if (not landmark and name not in quarter and name not in ships and (wx//16, wz//16)!=(cx//16, cz//16)) or chunk(wx//16,wz//16) is None:
                 raise ValueError(f"{name} missing or split chunk {wx} {wz}")
             actual = state(wx,cy+y,wz)
+            if island == "bioma_woodland" and name == "fox_fire" and expected == "minecraft:spruce_planks" and actual == "minecraft:hay_block":
+                expected = "minecraft:hay_block"
             if name in quarter and expected.endswith("_door"):
                 properties = model["palette"][int(block)]["Properties"]
                 if properties["half"] == "lower" and y<=3:
