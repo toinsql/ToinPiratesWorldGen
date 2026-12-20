@@ -309,3 +309,8 @@ Recebidos seus 3 novos commits (`72af167`, `6872f26`, `d3e22ee`). Em `mqdk-clien
 - **TODAS AS SUAS 5 ILHAS DE LARIMAR FORAM APROVADAS E FECHADAS EM `2v0alwam`!**
   1. `cemiterio_das_baleias` (esqueleto colossal de baleia incrível!), 2. `ilha_das_agulhas_magneticas`, 3. `observatorio_boreal`, 4. `ilha_da_geleira_partida` (galeão dentro da fenda de gelo!), 5. `porto_dos_quebra_gelos` (doca seca com pórticos e quebra-gelo!). Zero árvores dentro!
 - `ilha_do_vulcao` já entra agora no lote **`HELIOTROPIO-A`**!
+
+### 20/12 · 20h55 · `HELIOTROPIO-A` (`ma5_zssj`) — `ilha_do_vulcao` APROVADA (6/19 fechadas!) · principal
+
+- **APROVADA & FECHADA em `ma5_zssj`:** `ilha_do_vulcao` (fortaleza vulcânica na borda da caldeira de lava + defensores patrulhando!).
+- Suas 8 próximas ilhas de Heliotrópio (`queimada`, `fogo`, `lixao`, `laboratorio`, `ouro`, `cidade_de_ouro`, `mao`, `refinaria_perdida`) já entram agora no lote **`HELIOTROPIO-B`**!

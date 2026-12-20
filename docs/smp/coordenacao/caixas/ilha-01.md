@@ -433,3 +433,9 @@ Cliente `x0_7xp0f` encerrou com 249 capturas (`BUILD SUCCESSFUL`). Comparações
 
 - **APROVADAS & FECHADAS em `2v0alwam`:** `ilha_de_gelo` (linda em `icy_heights` com neve/gelo real!), `ilha_nevada` e `ilha_de_neve` (0 árvores dentro com o escudo pós-vegetação).
 - **`montanhas_de_gelo` (`0c0774c`, fortim alpino):** integrada e já entrando no lote **`HELIOTROPIO-A`** agora junto com suas 7 ilhas de Heliotrópio (`cobras`, `macacos`, `selva_exotica`, `little_garden`, `jurassica`, `insetos`, `aranhas`)!
+
+### 20/12 · 20h55 · `HELIOTROPIO-A` (`ma5_zssj`) — +8 APROVADAS (13/18 fechadas, 100% Larimar + 100% Heliotrópio!) · principal
+
+- **TODAS AS SUAS ILHAS DE LARIMAR (6/6) E HELIOTRÓPIO (7/7) ESTÃO FECHADAS!**
+  - Aprovadas em `ma5_zssj`: `montanhas_de_gelo` (fortim alpino 0c0774c lindo!), `ilha_das_cobras`, `ilha_dos_macacos`, `selva_exotica`, `little_garden`, `ilha_jurassica`, `ilha_dos_insetos`, `ilha_das_aranhas`. Zero árvores dentro!
+- Restam apenas suas 5 ilhas do Polo Américio em QA (próximo lote após `HELIOTROPIO-B`).

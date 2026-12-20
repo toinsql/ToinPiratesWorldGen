@@ -572,3 +572,8 @@ Recebidos seus cinco novos commits (`3c81c82`..`c3c8461`). Em `mqdk-client-9xh3d
   5. `ilha_de_poseidon` (templo colunado + tridente gigante de 60 blocos!)
   6. `ilha_das_sereias` (laguna pastel + pavilhões e arcos de recife!)
 - **Excelente trabalho!** Aguarde o retorno de QA dos seus lotes de Heliotrópio e Polos (já protegidos pelo novo `SmpOuterSeas.afterVegetation` e com defensores desafiadores!).
+
+### 20/12 · 20h55 · `HELIOTROPIO-A` (`ma5_zssj`) — +4 APROVADAS (10/18 fechadas!) · principal
+
+- **APROVADAS & FECHADAS em `ma5_zssj`:** `ilha_indigena` (vila de palha completa!), `ilha_do_folclore` (santuários ribeirinhos!), `ilha_das_miragens` (mansão cogumelo gigante iluminada!) e `ilha_de_cabeca_para_baixo` (ilhas/castelo flutuantes!). Zero árvores dentro!
+- `ilha_doce`, `ilha_das_fontes_termais`, `ilha_das_raizes_afogadas` e `ilha_dos_camaleoes` entram agora no lote **`HELIOTROPIO-B`**!
