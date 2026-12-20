@@ -15,8 +15,8 @@ final class SmpClearings {
 
     static boolean beforeVegetation(SmpPorts district,String model) {
         return district.id().equals("ilha_do_cassino") && model.equals("bard")
-                || district.id().equals("ilha_pirata") && model.equals("tent")
-                || district.id().equals("ilha_real_dominada") && model.equals("rt_shepherd_1");
+                || district.id().equals("ilha_pirata") && (model.equals("tent") || model.equals("fishing"))
+                || district.id().equals("ilha_real_dominada") && (model.equals("rt_shepherd_1") || model.equals("archery"));
     }
     private final ConcurrentHashMap<NaturalIslands.Island,List<Site>> sites=new ConcurrentHashMap<>();
 

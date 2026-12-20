@@ -1,5 +1,10 @@
 package com.com.toin.tpirateswg.tpirateswg;
 
+import com.com.toin.tpirateswg.tpirateswg.SmpPathfinder.Point;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -7,13 +12,73 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid=tpirateswg.MODID)
 final class SmpDojoTraining {
+    static final String DOJO="ilha_dos_espadachins_dojo";
+    static final int MAX_SLOPE=5;
+
+    static boolean fits(SmpRoutes.Site site,SmpRouteHeights terrain) {
+        for(var cell:site.model().cells()) {
+            if(cell.y()!=-2 || cell.state().isAir())continue;
+            var base=site.at(cell);
+            int ground=terrain.at(base.getX(),base.getZ());
+            if(ground<64 || ground>site.y() || site.y()-ground>MAX_SLOPE)return false;
+        }
+        return true;
+    }
+
+    private static Point rotate(SmpRoutes.Site site,int dx,int dz) {
+        return switch(site.turn()) {
+            case 1 -> new Point(site.x()-dz,site.z()+dx);
+            case 2 -> new Point(site.x()-dx,site.z()-dz);
+            case 3 -> new Point(site.x()+dz,site.z()-dx);
+            default -> new Point(site.x()+dx,site.z()+dz);
+        };
+    }
+
+    static List<Point> entries(SmpRoutes.Site site,Set<Point> network) {
+        var result=new ArrayList<Point>();
+        for(int side:new int[]{0,-1,1}) {
+            result.add(rotate(site,-2+side,15));
+            result.add(rotate(site,-2+side,-15));
+        }
+        result.add(rotate(site,18,0));
+        result.sort(Comparator.comparingInt(point->SmpPathfinder.distance(point,network)));
+        return result;
+    }
+
+    static int threshold(SmpRoutes.Site site,Point access) {
+        return site.y()-(access.equals(rotate(site,18,0))?2:0);
+    }
+
+    static void support(SmpRoutes.Site site,ChunkAccess chunk) {
+        var cp=chunk.getPos();
+        if(Math.abs(cp.getMiddleBlockX()-site.x())>8+site.model().width()/2
+                || Math.abs(cp.getMiddleBlockZ()-site.z())>8+site.model().length()/2)return;
+        for(var cell:site.model().cells()) {
+            if(cell.y()!=-2 || cell.state().isAir())continue;
+            var base=site.at(cell);
+            if(!cp.equals(new ChunkPos(base)))continue;
+            for(int depth=1;depth<=MAX_SLOPE-2;depth++) {
+                var foot=base.below(depth);
+                var block=chunk.getBlockState(foot);
+                if(block.isFaceSturdy(chunk,foot,net.minecraft.core.Direction.UP)) {
+                    for(int step=1;step<depth;step++)
+                        chunk.setBlockState(base.below(step),Blocks.STONE_BRICKS.defaultBlockState(),false);
+                    break;
+                }
+                if(!block.isAir())break;
+            }
+        }
+    }
+
     static double approachScore(SmpRoutes.Site site,SmpPathfinder.Point entry,
                                 SmpRouteHeights heights,int coastZ) {
         int span=Math.max(20,coastZ+12-site.z());

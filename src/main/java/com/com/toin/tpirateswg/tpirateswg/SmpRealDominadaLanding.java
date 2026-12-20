@@ -101,7 +101,15 @@ final class SmpRealDominadaLanding {
                 var byChunk=new HashMap<Long,List<BlockPos>>();
                 for(var point:network) {
                     int y=land.applyAsInt(point);
-                    byChunk.computeIfAbsent(point.chunk(),key->new ArrayList<>()).add(new BlockPos(point.x(),y,point.z()));
+                    addPaving(byChunk,point,y);
+                    // Break the kerb along the grade, with a broader entrance beside the pier.
+                    boolean harbour=Math.abs(point.x()-x)<11 && Math.abs(point.z()-z)<16;
+                    if(!harbour && Math.floorMod(point.x()*11+point.z()*17,7)>2)continue;
+                    int edgeOffset=Math.floorMod(point.x()+point.z(),3)==0?-1:1;
+                    for(var edge:List.of(point.move(edgeOffset,0),point.move(0,edgeOffset))) {
+                        int ground=land.applyAsInt(edge);
+                        if(ground==y)addPaving(byChunk,edge,ground);
+                    }
                 }
                 LogUtils.getLogger().debug("Real Dominada CTOV landing at {},{} and {} path cells",x,z,network.size());
                 return new Plan(pier,Map.copyOf(byChunk),Map.copyOf(entrances));
@@ -165,6 +173,11 @@ final class SmpRealDominadaLanding {
         return List.of();
     }
 
+    private static void addPaving(Map<Long,List<BlockPos>> cells,Point point,int height) {
+        cells.computeIfAbsent(point.chunk(),key->new ArrayList<>())
+                .add(new BlockPos(point.x(),height,point.z()));
+    }
+
     private static boolean wet(NaturalChunkGenerator gen,LevelHeightAccessor level,RandomState random,int x,int z) {
         var chunk=new ChunkPos((x-2)>>4,(z-2)>>4);
         if(!chunk.equals(new ChunkPos((x+2)>>4,(z+2)>>4)))return false;
@@ -218,8 +231,12 @@ final class SmpRealDominadaLanding {
         if(Assets.PIER==null)return;
         var plan=plans.computeIfAbsent(island,i->plan(gen,i,district,level,random,outposts));
         var cp=chunk.getPos();
-        for(var foot:plan.paths.getOrDefault(cp.toLong(),List.of()))
-            if(canPave(chunk,foot))chunk.setBlockState(foot,Blocks.STONE_BRICKS.defaultBlockState(),false);
+        for(var foot:plan.paths.getOrDefault(cp.toLong(),List.of())) {
+            if(!canPave(chunk,foot))continue;
+            var paving=Math.floorMod(foot.getX()*19+foot.getZ()*31,5)==0
+                    ? Blocks.MOSSY_STONE_BRICKS : Blocks.STONE_BRICKS;
+            chunk.setBlockState(foot,paving.defaultBlockState(),false);
+        }
         var pier=plan.pier;
         if(pier==null || !cp.equals(new ChunkPos(pier.x()>>4,pier.z()>>4)))return;
         for(var cell:pier.model().cells()) {
@@ -228,6 +245,14 @@ final class SmpRealDominadaLanding {
                     || !chunk.getBlockState(p.above(2)).isAir())return;
         }
         pier.draw(chunk);
+        // Two shoreward markers read above the surf while the centre stays walkable.
+        for(int side:new int[]{-2,2}) {
+            var foot=new BlockPos(pier.x()+side,PIER_Y,pier.z()-2);
+            if(chunk.getBlockState(foot.above()).isAir() && chunk.getBlockState(foot.above(2)).isAir()) {
+                chunk.setBlockState(foot.above(),Blocks.SPRUCE_FENCE.defaultBlockState(),false);
+                chunk.setBlockState(foot.above(2),Blocks.LANTERN.defaultBlockState(),false);
+            }
+        }
         for(var cell:pier.model().cells()) {
             if((cell.x()!=0 && cell.x()!=4) || (cell.z()!=0 && cell.z()!=4))continue;
             var at=pier.at(cell).below();

@@ -12,6 +12,27 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ProtoChunk;
 
 final class SmpGuitarCamp {
+    private record Workshop(NaturalIslands.Island island,int offset) {}
+    private static final ThreadLocal<Workshop> LAST_WORKSHOP=new ThreadLocal<>();
+
+    static int workshopOffset(NaturalIslands.Island island) {
+        var last=LAST_WORKSHOP.get();
+        if(last!=null && last.island().equals(island))return last.offset();
+        // The north edge of the sound hole is only a few blocks south of the centre.
+        // Keep the stage footprint on land even when the rim varies with seed.
+        int limit=(int)(island.radius()*.13);
+        int offset=0;
+        for(int z=-16;z<=limit;z++) {
+            if(island.interior(island.x()-8,island.z()+z)<7
+                    || island.interior(island.x()+8,island.z()+z)<7) {
+                offset=Math.clamp(z+21,0,35);
+                break;
+            }
+        }
+        LAST_WORKSHOP.set(new Workshop(island,offset));
+        return offset;
+    }
+
     static List<SmpClearings.Site> plan(NaturalIslands.Island i,SmpRouteHeights heights) {
         var rng=new SplittableRandom(i.salt()^0x475549544152L);
         SmpClearings.Site best=null;

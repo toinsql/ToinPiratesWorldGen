@@ -36,7 +36,7 @@ final class SmpFishChannel {
             SmpRoutes.Site chosen=null;
             for (int n = 0; n < 72; n++) {
                 int x = cx + sign * (model.width()/2 + rng.nextInt(6, 13));
-                int z = cz + port.coastSetback() + model.length()/2 + rng.nextInt(1, 9) + n;
+                int z = cz + port.coastSetback() + model.length()/2 + 14 + rng.nextInt(1, 9) + n;
                 if (!ownsChunks(gen,island,x,z,model)) continue;
                 if (!afloat(gen,level,random,x,z,model)) continue;
                 // The lowest rung lands at Y62 or Y63. Never import the source seabed.
@@ -82,7 +82,7 @@ final class SmpFishChannel {
             boolean added=false;
             for(int attempt=0;attempt<84;attempt++) {
                 int x=cx+side*rng.nextInt(38,78);
-                int z=cz+port.coastSetback()+rng.nextInt(11,39)+attempt/4;
+                int z=cz+port.coastSetback()+rng.nextInt(25,53)+attempt/4;
                 if(sites.stream().anyMatch(s->s.overlaps(x,z,model))
                         || !ownsChunks(gen,island,x,z,model)
                         || !afloat(gen,level,random,x,z,model))continue;
@@ -112,6 +112,14 @@ final class SmpFishChannel {
             var p=rung.relative(face,distance);
             if(bottom.applyAsInt(p)>61)return false;
         }
+        // The turning area opens towards the sea. Keep three columns of water
+        // through the final approach, with room for a boat to reach the ladder.
+        var corner=rung.relative(face,5);
+        for(int run=1;run<=12;run++) {
+            for(int side=-1;side<=1;side++) {
+                if(bottom.applyAsInt(corner.offset(side,0,run))>60)return false;
+            }
+        }
         return true;
     }
 
@@ -138,6 +146,7 @@ final class SmpFishChannel {
         var cp = chunk.getPos();
         if (Math.abs(cp.getMiddleBlockX()-lot.x()) > 8 + lot.model().width()/2 ||
                 Math.abs(cp.getMiddleBlockZ()-lot.z()) > 8 + lot.model().length()/2) return;
+        light(lot,chunk);
         for (var cell : lot.model().cells()) {
             if (cell.y() > 2) continue;
             var state = cell.state();
@@ -158,13 +167,54 @@ final class SmpFishChannel {
         }
     }
 
+    private static void light(SmpRoutes.Site site,ChunkAccess chunk) {
+        var edge=boarding(site);
+        var occupied=new java.util.HashSet<BlockPos>();
+        var timber=new ArrayList<BlockPos>();
+        for(var cell:site.model().cells()) {
+            if(cell.state().isAir())continue;
+            var pos=site.at(cell);
+            occupied.add(pos);
+            if(cell.state().is(net.minecraft.tags.BlockTags.LOGS)
+                    || cell.state().is(net.minecraft.tags.BlockTags.PLANKS))timber.add(pos);
+        }
+        var order=java.util.Comparator.comparingInt((BlockPos p)->p.distManhattan(edge))
+                .thenComparingInt(BlockPos::getY).thenComparingInt(BlockPos::getX).thenComparingInt(BlockPos::getZ);
+        for(int side:new int[]{-1,1}) {
+            var beam=timber.stream().filter(p->p.getY()>=67 && (p.getZ()-edge.getZ())*side>0
+                    && p.distManhattan(edge)<=22 && !occupied.contains(p.below())
+                    && !occupied.contains(p.below(2)) && !occupied.contains(p.below(3))).min(order).orElse(null);
+            boolean hanging=beam!=null;
+            if(!hanging) {
+                beam=timber.stream().filter(p->p.getY()>=64 && (p.getZ()-edge.getZ())*side>0
+                        && p.distManhattan(edge)<=16 && !occupied.contains(p.above())
+                        && !occupied.contains(p.above(2))).min(order).orElse(null);
+            }
+            if(beam==null || !chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(beam)))continue;
+            var lamp=hanging?beam.below():beam.above();
+            var facing=hanging?net.minecraft.core.Direction.DOWN:net.minecraft.core.Direction.UP;
+            if(chunk.getBlockState(beam).isFaceSturdy(chunk,beam,facing) && chunk.getBlockState(lamp).isAir()) {
+                chunk.setBlockState(lamp,Blocks.LANTERN.defaultBlockState()
+                        .setValue(BlockStateProperties.HANGING,hanging),false);
+            }
+        }
+    }
+
+    private static BlockPos boarding(SmpRoutes.Site site) {
+        if(!site.name().startsWith("ilha_dos_peixes_cabana_"))return rung(site);
+        return java.util.Arrays.stream(site.model().cells())
+                .filter(c->c.y()==0 && c.state().is(Blocks.SPRUCE_STAIRS))
+                .map(site::at).min(java.util.Comparator.comparingInt(p->site.turn()==3?p.getX():-p.getX()))
+                .orElseThrow();
+    }
+
     private static BlockPos rung(SmpRoutes.Site site) {
         return java.util.Arrays.stream(site.model().cells()).filter(c->c.state().is(Blocks.LADDER))
                 .map(site::at).min(java.util.Comparator.<BlockPos>comparingInt(BlockPos::getY)
                         .thenComparingInt(BlockPos::getZ)).orElseThrow();
     }
 
-    // The lit edge is two blocks north of the ladder mouths. Boats pass on its north side.
+    // The lamps mark the inland edge of the boat lane on the open-water side.
     static void mark(List<SmpRoutes.Site> sites,ChunkAccess chunk) {
         if(sites.size()<2)return;
         if(sites.stream().allMatch(s->Math.abs(s.x()-chunk.getPos().getMiddleBlockX())>96
@@ -172,7 +222,7 @@ final class SmpFishChannel {
         var a=rung(sites.getFirst());
         var b=rung(sites.get(1));
         int left=Math.min(a.getX(),b.getX())+2,right=Math.max(a.getX(),b.getX())-2;
-        int z=Math.min(a.getZ(),b.getZ())-2;
+        int z=Math.max(a.getZ(),b.getZ())+7;
         int spans=Math.max(1,(right-left+7)/8);
         for(int i=0;i<=spans;i++) {
             int target=left+(right-left)*i/spans;
@@ -196,6 +246,6 @@ final class SmpFishChannel {
 
     static BlockPos landing(SmpRoutes.Site site) {
         var a=rung(site);
-        return new BlockPos(a.getX()+Integer.signum(a.getX()-site.x())*4,63,a.getZ()-4);
+        return new BlockPos(a.getX()+Integer.signum(a.getX()-site.x())*5,63,a.getZ()+12);
     }
 }

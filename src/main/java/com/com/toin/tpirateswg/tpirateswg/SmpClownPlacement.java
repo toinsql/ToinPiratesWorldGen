@@ -32,10 +32,10 @@ final class SmpClownPlacement {
         }
         BlockPos at(BlockPos p) {return p.rotate(turn).offset(x,floor,z);}
     }
-    record Plan(Pose pose,Map<Long,List<SmpClownModel.Cell>> cells,Map<Long,List<BlockPos>> piles) {
+    record Plan(Pose pose,BlockPos seaView,Map<Long,List<SmpClownModel.Cell>> cells,Map<Long,List<BlockPos>> piles) {
         BlockPos anchor(BlockPos relative) {return pose.at(relative);}
     }
-    private record Candidate(Pose base,double score) {}
+    private record Candidate(Pose base,int seaDistance,double score) {}
     private record Grade(int low,int high) {}
     private final Map<NaturalIslands.Island,Optional<Plan>> plans=new ConcurrentHashMap<>();
 
@@ -54,9 +54,9 @@ final class SmpClownPlacement {
         for(int v=0;v<4;v++) {
             var turn=Rotation.values()[(v+bearing)%4];
             var islandCenter=new Pose(island.x(),0,island.z(),turn);
-            for(int offset=-3;offset<=3;offset++) {
-                int lateral=offset*(int)(island.radius()*.16);
-                for(int dist:new int[]{46,58,72,90,112,138}) {
+            for(int offset=-7;offset<=7;offset++) {
+                int lateral=offset*(int)(island.radius()*.08);
+                for(int dist:new int[]{38,46,54,66,80,98,118,138}) {
                     var edge=coast(island,islandCenter,lateral);
                     var point=islandCenter.at(lateral,0,edge-dist);
                     var base=new Pose(point.getX(),0,point.getZ(),turn);
@@ -68,9 +68,13 @@ final class SmpClownPlacement {
                     int exit=heights.at(rear.getX(),rear.getZ());
                     if(bank<63 || grade.high+1-bank>15 || grade.high+1-exit>15)continue;
                     int flank=Math.min(height(base,heights,-44,18),height(base,heights,44,18));
+                    int view=seawardDistance(gen,base,heights,level,random);
+                    if(view<0)continue;
                     double score=(grade.high-grade.low)*4+Math.abs(grade.high-bank)*2
-                            + dist*.21 - Math.clamp(flank-grade.high,0,24)*.65+v*.7;
-                    candidates.add(new Candidate(base,score));
+                            + Math.max(0,grade.high-67)*3.5+(view-39)*.65
+                            + foregroundObstruction(base,heights,view,grade.high,gen.getSeaLevel())*12
+                            - Math.clamp(flank-grade.high,0,24)*.65+v*.7;
+                    candidates.add(new Candidate(base,view,score));
                 }
             }
         }
@@ -85,10 +89,34 @@ final class SmpClownPlacement {
             if(front.isEmpty() || rear.isEmpty())continue;
             LogUtils.getLogger().info("SMP ilha_dos_palhacos arena x={} y={} z={} turn={} surface={}–{}",
                     pose.x,pose.floor,pose.z,pose.turn,grade.low,grade.high);
-            return Optional.of(assemble(pose,model,front.get(),rear.get()));
+            var sea=pose.at(0,gen.getSeaLevel()+5-pose.floor,c.seaDistance);
+            return Optional.of(assemble(pose,sea,model,front.get(),rear.get()));
         }
         LogUtils.getLogger().error("No natural site for ilha_dos_palhacos {}",island.salt());
         return Optional.empty();
+    }
+
+    private static int seawardDistance(NaturalChunkGenerator gen,Pose base,SmpRouteHeights heights,
+                                        LevelHeightAccessor level,RandomState random) {
+        int sea=gen.getSeaLevel();
+        for(int z=47;z<=150;z+=5) {
+            if(height(base,heights,0,z)>sea)continue;
+            if(ground(gen,level,random,base.at(0,0,z))>sea-3)continue;
+            if(ground(gen,level,random,base.at(-5,0,z+2))>sea-3
+                    || ground(gen,level,random,base.at(5,0,z+2))>sea-3)continue;
+            return z;
+        }
+        return -1;
+    }
+
+    private static int foregroundObstruction(Pose base,SmpRouteHeights heights,int view,int floor,int sea) {
+        int obstruction=0;
+        for(int z=42;z<view;z+=4) {
+            double blend=(view-z)/(double)(view-36);
+            double ray=net.minecraft.util.Mth.lerp(blend,sea+5,floor+16);
+            if(height(base,heights,0,z)+7>=ray)obstruction++;
+        }
+        return obstruction;
     }
 
     private static int coast(NaturalIslands.Island island,Pose center,int lateral) {
@@ -165,7 +193,7 @@ final class SmpClownPlacement {
         return Optional.empty();
     }
 
-    private static Plan assemble(Pose pose,SmpClownModel.Model model,List<BlockPos> front,List<BlockPos> rear) {
+    private static Plan assemble(Pose pose,BlockPos seaView,SmpClownModel.Model model,List<BlockPos> front,List<BlockPos> rear) {
         Map<Long,List<SmpClownModel.Cell>> cells=new HashMap<>();
         Map<Long,List<BlockPos>> piles=new HashMap<>();
         for(var cell:model.cells()) {
@@ -181,7 +209,7 @@ final class SmpClownPlacement {
                     .add(new SmpClownModel.Cell(p,Blocks.DARK_OAK_PLANKS.defaultBlockState()));
             piles.computeIfAbsent(key,ignored->new ArrayList<>()).add(p);
         }
-        return new Plan(pose,Map.copyOf(cells),Map.copyOf(piles));
+        return new Plan(pose,seaView,Map.copyOf(cells),Map.copyOf(piles));
     }
 
     void build(NaturalChunkGenerator gen,NaturalIslands.Island island,LevelHeightAccessor level,

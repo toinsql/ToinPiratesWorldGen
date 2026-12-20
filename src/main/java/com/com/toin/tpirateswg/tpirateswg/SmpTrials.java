@@ -390,7 +390,8 @@ final class SmpTrials {
             courseY = site.y();
             courseZ = site.z();
         }
-        if(c==null || Math.abs(pos.getX()-courseX)>32 || Math.abs(pos.getZ()-courseZ)>(p.routes() && p.theme().equals("naval")?224:220)) {
+        boolean coastalRace=p!=null && p.routes() && p.theme().equals("naval");
+        if(c==null || Math.abs(pos.getX()-courseX)>(coastalRace?78:32) || Math.abs(pos.getZ()-courseZ)>220) {
             runs.remove(player);return;
         }
         boolean sail=c.name.equals("naval"),rail=c.name.equals("park");

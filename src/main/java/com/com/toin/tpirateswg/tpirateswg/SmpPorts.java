@@ -360,11 +360,14 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                         chunk.setBlockState(pos,MOSS_BLOCK.defaultBlockState(),false);
                 }
             }
-            if(naturalCove) {
+            boolean warmKeep=p.id.equals("ilha_real_dominada") && name.equals("keep");
+            if(naturalCove || warmKeep) {
                 for(var cell:m.cells()) {
-                    if(cell.state().isAir())continue;
+                    var state=cell.state();
+                    if(state.isAir() || warmKeep && state.is(SNOW))continue;
+                    if(warmKeep && (state.is(ICE) || state.is(SNOW_BLOCK)))state=ANDESITE.defaultBlockState();
                     pos.set(placement.x+cell.x(),placement.y+cell.y(),placement.z+cell.z());
-                    if(chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(pos)))chunk.setBlockState(pos,cell.state(),false);
+                    if(chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(pos)))chunk.setBlockState(pos,state,false);
                 }
             } else placement.draw(chunk,pos);
             boolean grotto=name.equals("tide_grotto");

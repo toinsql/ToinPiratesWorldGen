@@ -7,6 +7,7 @@
     "KingdomCreateMixin",
     "KingdomFireMixin",
     "KingdomFlowMixin",
+    "SmpOutpostGuardMixin",
     "StudioListPoolAccessor",
     "StudioPoolElementAccessor",
     "StudioTemplatePieceAccessor"

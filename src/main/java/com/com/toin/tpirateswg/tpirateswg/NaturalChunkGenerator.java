@@ -42,6 +42,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     final SmpRoutes routes=new SmpRoutes();
     private final SmpArcheryVillage archeryVillage = new SmpArcheryVillage();
     final SmpClearings clearings=new SmpClearings();
+    private final SmpGuitarTrail guitarTrail=new SmpGuitarTrail();
     final SmpFleet fleet=new SmpFleet();
     private final SmpRealDominadaLanding realDominadaLanding=new SmpRealDominadaLanding();
     final SmpEncounters encounters = new SmpEncounters();
@@ -488,7 +489,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                     for(var lot:meadows)
                         if(!lot.model().equals("picnic") && cp.getChessboardDistance(lot.chunk())==1
                                 && cp.x==lot.chunk().x && cp.z==lot.chunk().z+(lot.turn()%2==0?1:-1))
-                            SmpPastureNest.pasture(chunk,island.salt());
+                            SmpPastureNest.pasture(chunk,island.salt(),Integer.signum(lot.chunk().z-cp.z));
                     SmpEcology.ores(source,chunk);
                     return;
                 }
@@ -582,10 +583,14 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                         && Math.abs(x-island.x())<28 && z-island.z()<=200 && z-island.z()>80)
                     SmpPorts.get(island.biomeIndex()).draw(chunk,island);
                 if(island.biomeIndex()==SmpTerrain.GUITAR && source.chart().atlas.version()==2) {
-                    if(margin>16 && z<island.z()-island.radius()*.4)
-                        for(var site:clearings.plan(this,island,level,level.getLevel().getChunkSource().randomState()))
+                    if(Math.abs(x-island.x())<=80) {
+                        var random=level.getLevel().getChunkSource().randomState();
+                        for(var site:clearings.plan(this,island,level,random)) {
                             if(cp.equals(site.chunk()) && !SmpSalmoura.placeClearing(chunk,island,site))
                                 com.mojang.logging.LogUtils.getLogger().error("SMP ilha_violao rejected {}",site);
+                            guitarTrail.draw(chunk,island,site,this,level,random);
+                        }
+                    }
                 } else if (!planned && margin>16 && (source.chart().atlas.version()==2 || island.biomeIndex()==SmpTerrain.EGG))
                     if(!SmpSalmoura.outpost(chunk,island,false) && district!=null && district.habitat()!=null
                             && district.habitat().canopy()!=null && source.chart().atlas.version()==2)

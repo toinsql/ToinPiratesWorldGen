@@ -58,23 +58,17 @@ final class SmpCanopyNest extends Block {
         int fromOrchard=orchard==null?128:Math.abs(cp.getMiddleBlockX()-orchard.x())+
                 Math.abs(cp.getMiddleBlockZ()-orchard.z());
         if(fromOrchard<12)return;
-        int rarity=fromOrchard<=72?2:14;
+        int rarity=fromOrchard<=72?7:42;
         if(new java.util.SplittableRandom(cp.toLong()^island.salt()).nextInt(rarity)!=0)return;
         for(int x=cp.getMinBlockX()+1;x+2<=cp.getMaxBlockX();x++)
             for(int z=cp.getMinBlockZ()+1;z+2<=cp.getMaxBlockZ();z++) {
-                int top=chunk.getHeight(Heightmap.Types.WORLD_SURFACE,x,z);
-                for(int y=Math.min(top-1,chunk.getMaxBuildHeight()-3);y>=Math.max(68,top-14);y--) {
+                int top=68;
+                for(int u=0;u<2;u++)for(int v=0;v<2;v++)
+                    top=Math.max(top,chunk.getHeight(Heightmap.Types.WORLD_SURFACE,x+u,z+v));
+                for(int y=Math.min(top,chunk.getMaxBuildHeight()-3);y>=Math.max(68,top-14);y--) {
                     var base=new BlockPos(x,y,z);
-                    if(!supported(chunk,base) || !visible(chunk,base.above()))continue;
-                    boolean foliage=false;
-                    for(var q:BlockPos.betweenClosed(base.above(),base.offset(1,Math.min(6,chunk.getMaxBuildHeight()-1-y),1))) {
-                        var key=BuiltInRegistries.BLOCK.getKey(chunk.getBlockState(q).getBlock());
-                        if(key.getPath().endsWith("jacaranda_leaves")) {
-                            foliage=true;
-                            break;
-                        }
-                    }
-                    if(foliage && place(chunk,base.above())) {
+                    if(!supported(chunk,base) || !visible(chunk,base.above()) || !inCrown(chunk,base))continue;
+                    if(place(chunk,base.above())) {
                         if(!System.getProperty("tpirateswg.islandsQa","").isBlank())
                             com.mojang.logging.LogUtils.getLogger().info("SMP canopy nest ilha_dos_papagaios {}",base.above());
                         return;
@@ -84,9 +78,24 @@ final class SmpCanopyNest extends Block {
     }
 
     private static boolean supported(ChunkAccess chunk,BlockPos base) {
-        boolean nw=wood(chunk.getBlockState(base)), ne=wood(chunk.getBlockState(base.east()));
-        boolean sw=wood(chunk.getBlockState(base.south())), se=wood(chunk.getBlockState(base.south().east()));
-        return nw && (ne || sw) || se && (ne || sw);
+        for(int x=0;x<2;x++)for(int z=0;z<2;z++) {
+            var foot=base.offset(x,0,z);
+            if(!wood(chunk.getBlockState(foot)))continue;
+            // At least one log is directly under the basket and continues into
+            // the branch. Its other end can lie beyond the basket's footprint.
+            for(var side:net.minecraft.core.Direction.Plane.HORIZONTAL)
+                if(wood(chunk.getBlockState(foot.relative(side))))return true;
+        }
+        return false;
+    }
+
+    private static boolean inCrown(ChunkAccess chunk,BlockPos base) {
+        int ceiling=Math.min(5,chunk.getMaxBuildHeight()-1-base.getY());
+        for(var p:BlockPos.betweenClosed(base.offset(-1,0,-1),base.offset(2,ceiling,2))) {
+            var block=chunk.getBlockState(p).getBlock();
+            if(BuiltInRegistries.BLOCK.getKey(block).getPath().equals("jacaranda_leaves"))return true;
+        }
+        return false;
     }
 
     private static boolean visible(ChunkAccess chunk,BlockPos floor) {

@@ -28,28 +28,66 @@ final class SmpNavalWorkshop {
                     new SmpPathfinder.Point(u,v),p->gen.getBaseHeight(p.x(),p.z(),
                             net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1);
             int x=port.centerX(key),z=port.centerZ(key);
-            var spec=SmpTrials.course("naval").gates();
-            for(int south:new int[]{0,8,16,24})for(int east:new int[]{0,-6,6,-12,12}) {
-                var chosen=new java.util.ArrayList<BlockPos>();
-                for(var gate:spec)chosen.add(new BlockPos(x+gate.x()+east,62,z+gate.z()+south));
-                boolean fits=true;
-                for(int i=0;i<chosen.size() && fits;i++) {
-                    var from=chosen.get(i);
-                    var to=chosen.get((i+1)%chosen.size());
-                    for(int dx=-5;dx<=5;dx++)if(wet.applyAsInt(from.getX()+dx,from.getZ())>60)fits=false;
-                    int count=Math.max(1,(int)Math.ceil(Math.hypot(to.getX()-from.getX(),to.getZ()-from.getZ())/3));
-                    for(int n=0;n<=count && fits;n++) {
-                        int px=from.getX()+(to.getX()-from.getX())*n/count;
-                        int pz=from.getZ()+(to.getZ()-from.getZ())*n/count;
-                        for(int dx:new int[]{-1,0,1})if(wet.applyAsInt(px+dx,pz)>60 ||
-                                !gen.naturalBiomes().layout().cellAt(((px+dx)&~15)+8,(pz&~15)+8).equals(key))fits=false;
+            // Keep all the gates within the same coastal sector. A short loop
+            // fits in bays whose outer boundary cuts across the longer course.
+            for(int south=60;south<=128;south+=4) {
+                for(int east:new int[]{0,-12,12,-24,24,-36,36,-48,48}) {
+                    for(int span:new int[]{22,16}) {
+                        var course=loop(x+east,z+south,span);
+                        if(navigable(gen,key,course,wet)) {
+                            if(!System.getProperty("tpirateswg.islandsQa","").isBlank())
+                                com.mojang.logging.LogUtils.getLogger().info("SMP regatta {} gates={}",port.id(),course);
+                            return course;
+                        }
                     }
                 }
-                if(fits)return java.util.List.copyOf(chosen);
             }
             com.mojang.logging.LogUtils.getLogger().error("No continuous regatta course {}",key.salt());
             return java.util.List.of();
         });
+    }
+
+    private static java.util.List<BlockPos> loop(int x,int z,int span) {
+        return java.util.List.of(
+                new BlockPos(x,62,z),new BlockPos(x-span,62,z+span),
+                new BlockPos(x-span/2,62,z+2*span),new BlockPos(x+span/2,62,z+2*span),
+                new BlockPos(x+span,62,z+span));
+    }
+
+    private static boolean water(NaturalChunkGenerator gen,NaturalIslands.Island island,
+                                 java.util.function.ToIntBiFunction<Integer,Integer> wet,int x,int z) {
+        return gen.naturalBiomes().layout().cellAt((x&~15)+8,(z&~15)+8).equals(island)
+                && wet.applyAsInt(x,z)<=60;
+    }
+
+    private static boolean navigable(NaturalChunkGenerator gen,NaturalIslands.Island island,
+                                     java.util.List<BlockPos> course,
+                                     java.util.function.ToIntBiFunction<Integer,Integer> wet) {
+        for(var gate:course) {
+            for(int dx=-5;dx<=5;dx++)if(!water(gen,island,wet,gate.getX()+dx,gate.getZ()))return false;
+        }
+        for(int i=0;i<course.size();i++) {
+            var from=course.get(i);
+            var to=course.get((i+1)%course.size());
+            int steps=Math.max(Math.abs(to.getX()-from.getX()),Math.abs(to.getZ()-from.getZ()));
+            for(int n=1;n<steps;n++) {
+                int x=from.getX()+(to.getX()-from.getX())*n/steps;
+                int z=from.getZ()+(to.getZ()-from.getZ())*n/steps;
+                for(int dx=-1;dx<=1;dx++)if(!water(gen,island,wet,x+dx,z))return false;
+            }
+        }
+        return true;
+    }
+
+    static double workshopSlope(SmpRoutes.Site site,SmpPathfinder.Point entry,
+                                NaturalIslands.Island island,SmpRouteHeights heights,int coastZ) {
+        double penalty=Math.abs(site.y()-69)*5+Math.abs(island.interior(site.x(),site.z())-36);
+        int land=heights.at(entry.x(),entry.z());
+        for(int dz=4;dz<=32;dz+=4) {
+            int ahead=heights.at(entry.x(),entry.z()+dz);
+            penalty+=Math.max(0,ahead-land-2)*.6;
+        }
+        return penalty+.35*Math.abs(coastZ-site.z())+(entry.z()<site.z()?12:0);
     }
 
     static void drawGates(NaturalChunkGenerator gen,NaturalIslands.Island island,SmpPorts port,
@@ -57,9 +95,9 @@ final class SmpNavalWorkshop {
                           net.minecraft.world.level.levelgen.RandomState random,
                           net.minecraft.world.level.chunk.ChunkAccess chunk) {
         var cp=chunk.getPos();
-        if(Math.abs(cp.getMiddleBlockX()-port.centerX(island))>42
-                || cp.getMiddleBlockZ()-port.centerZ(island)<76
-                || cp.getMiddleBlockZ()-port.centerZ(island)>225)return;
+        if(Math.abs(cp.getMiddleBlockX()-port.centerX(island))>84
+                || cp.getMiddleBlockZ()-port.centerZ(island)<52
+                || cp.getMiddleBlockZ()-port.centerZ(island)>180)return;
         var gates=gates(gen,island,port,level,random);
         for(int i=0;i<gates.size();i++)for(int sign:new int[]{-1,1}) {
             var base=gates.get(i).offset(sign*5,0,0);
@@ -83,19 +121,34 @@ final class SmpNavalWorkshop {
         if(model==null)return;
         int cx=port.centerX(island),cz=port.centerZ(island);
         var randomSite=new java.util.SplittableRandom(island.salt());
-        var beach=SmpMailCoast.landing(lots.getFirst(),cz+port.coastSetback(),network,ground,heights,
-                p->Math.abs(p.x()-cx)<28);
+        var floors=new java.util.HashMap<SmpPathfinder.Point,Integer>();
+        java.util.function.ToIntFunction<SmpPathfinder.Point> bottom=p->floors.computeIfAbsent(p,q->gen.getBaseHeight(
+                q.x(),q.z(),net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1);
+        java.util.function.ToIntFunction<SmpPathfinder.Point> shore=p->{
+            int y=ground.applyAsInt(p);
+            if(y!=SmpPathfinder.BLOCKED)return y;
+            if(heights.at(p.x(),p.z())>63 || bottom.applyAsInt(p)!=63
+                    || lots.stream().anyMatch(site->SmpLanes.inside(site,p))
+                    || !gen.naturalBiomes().layout().cellAt((p.x()&~15)+8,(p.z()&~15)+8).equals(island))
+                return SmpPathfinder.BLOCKED;
+            return 63;
+        };
+        var beach=SmpMailCoast.landing(lots.getFirst(),cz+port.coastSetback(),network,shore,heights,
+                p->Math.abs(p.x()-cx)<58 && bottom.applyAsInt(p.move(0,4))<=60);
         if(!beach.isEmpty())paths.add(beach);
-        for(int n=0;n<96;n++) {
-            int x=cx+randomSite.nextInt(-21,22),z=cz+randomSite.nextInt(57,75);
+        var approach=beach.isEmpty()?new SmpPathfinder.Point(cx,cz+port.coastSetback()):beach.getFirst();
+        var course=gates(gen,island,port,level,random);
+        for(int n=0;n<160;n++) {
+            int x=approach.x()+randomSite.nextInt(-28,29);
+            int z=approach.z()+randomSite.nextInt(9,24)+n/12;
+            if(course.stream().anyMatch(gate->Math.abs(gate.getX()-x)<17 && Math.abs(gate.getZ()-z)<15))continue;
             if(lots.stream().anyMatch(s->s.overlaps(x,z,model)))continue;
             boolean clear=true;
             for(int dx:new int[]{-10,0,10})for(int dz:new int[]{-6,0,6})
-                if(!gen.naturalBiomes().layout().cellAt(x+dx,z+dz).equals(island)
-                        || gen.getBaseHeight(x+dx,z+dz,net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,
-                        level,random)>59)clear=false;
+                if(!gen.naturalBiomes().layout().cellAt(((x+dx)&~15)+8,((z+dz)&~15)+8).equals(island)
+                        || bottom.applyAsInt(new SmpPathfinder.Point(x+dx,z+dz))>=59)clear=false;
             if(!clear)continue;
-            lots.addFirst(new SmpRoutes.Site("longship",x,60,z,0,model));
+            lots.addFirst(new SmpRoutes.Site("longship",x,62,z,0,model));
             return;
         }
         com.mojang.logging.LogUtils.getLogger().error("Missing naval launch {}",island.salt());

@@ -126,7 +126,8 @@ final class SmpSalmoura {
     static int margin(NaturalIslands.Island i,int wx,int wz) {
         var region=SmpPorts.get(i.biomeIndex());
         if(region!=null) return region.margin(wx-region.centerX(i),wz-region.centerZ(i));
-        return margin(i.biomeIndex(),wx-i.x(),wz-i.z());
+        int z=wz-i.z()-(i.biomeIndex()==GUITAR?SmpGuitarCamp.workshopOffset(i):0);
+        return margin(i.biomeIndex(),wx-i.x(),z);
     }
 
     static double foundation(NaturalIslands.Island i,int wx,int y,int wz,double density,boolean preliminary,boolean expanded) {
@@ -268,7 +269,8 @@ final class SmpSalmoura {
         island=i;
         var district=SmpPorts.get(i.biomeIndex());
         originX=district!=null && district.town()?district.centerX(i):i.x();
-        originZ=district!=null && district.town()?district.centerZ(i):i.z();
+        originZ=district!=null && district.town()?district.centerZ(i):
+                i.z()+(i.biomeIndex()==GUITAR?SmpGuitarCamp.workshopOffset(i):0);
     }
     private void put(int x,int y,int z,BlockState state) {
         pos.set(x+originX,y,z+originZ);
@@ -365,8 +367,9 @@ final class SmpSalmoura {
         var district=SmpPorts.get(k);
         int stride=district!=null && district.habitat()!=null?district.habitat().stride():k==EGG ? 4 : 6;
         long pick=Mth.getSeed(Math.floorDiv(cp.x,stride),0,Math.floorDiv(cp.z,stride))^i.salt();
-        if(Math.floorMod(cp.x,stride)!=Math.floorMod(pick,stride)
-                || Math.floorMod(cp.z,stride)!=Math.floorMod(pick>>12,stride)) return false;
+        boolean primary=Math.floorMod(cp.x,stride)==Math.floorMod(pick,stride)
+                && Math.floorMod(cp.z,stride)==Math.floorMod(pick>>12,stride);
+        if(!primary && (k!=SmpPorts.kind("bioma_marsh") || cp.x%2!=0 || cp.z%2!=0))return false;
         int variant=Math.floorMod(pick>>24,3);
         String name=switch(k) {
             case FIELDS -> variant==0 ? "coop" : variant==1 ? "apiary" : "hut";
@@ -451,7 +454,8 @@ final class SmpSalmoura {
         boolean checkVoxels=k==GUITAR && name.equals("wood_camp");
         int lo=320,hi=-64;
         boolean fishing=k==SmpPorts.kind("ilha_pirata") && name.equals("fishing");
-        boolean exactCanopy=checkVoxels || fishing || k==SmpPorts.kind("ilha_do_cassino") && (name.equals("bard") || name.equals("bandstand"));
+        boolean exactCanopy=checkVoxels || fishing || k==SmpPorts.kind("bioma_marsh")
+                || k==SmpPorts.kind("ilha_do_cassino") && (name.equals("bard") || name.equals("bandstand"));
         var columns=new java.util.BitSet(m.width()*m.length());
         for(var cell:m.cells())if(!cell.state().isAir())columns.set(cell.z()*m.width()+cell.x());
         if(columns.isEmpty())return false;
@@ -633,6 +637,7 @@ final class SmpSalmoura {
                 break;
             }
         }
+        SmpOutpostGuard.reserve(c,k,name,placed);
         if(onPlacement!=null)onPlacement.accept(new SmpRoutes.Site(name,x,placed.y,z,turn,m));
         return true;
     }

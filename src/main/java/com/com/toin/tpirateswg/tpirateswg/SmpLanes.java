@@ -163,7 +163,7 @@ final class SmpLanes {
                 && chunk.getBlockState(pos.above()).isAir() && chunk.getBlockState(pos.above(2)).isAir()?pos:null;
     }
 
-    void draw(ChunkAccess chunk) {
+    void draw(ChunkAccess chunk,boolean lightUmbrella) {
         long key=chunk.getPos().toLong();
         var cells=paving.get(key);
         var detours=new HashSet<Point>();
@@ -241,6 +241,16 @@ final class SmpLanes {
                     fit.draw(chunk);
                     break search;
                 }
+            if(lightUmbrella) {
+                // Fit an extra warm light at walking height beside each planned lamp.
+                for(var d:DIR) {
+                    var foot=new Point(lamp.x()+d[0],lamp.z()+d[1]);
+                    if(foot.chunk()!=key || plots.contains(foot) || detours.contains(foot)
+                            || cells!=null && cells.containsKey(foot))continue;
+                    var base=ground(chunk,foot);
+                    if(base!=null && SmpUmbrella.lightVerge(chunk,base))break;
+                }
+            }
         }
     }
 }

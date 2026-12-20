@@ -1283,13 +1283,13 @@ public final class NaturalClientQa {
                }
                var plan=arena.get();
                var pose=plan.pose();
-               views.add(clownView(id+"-mar",pose,0,7,76,0,13,35));
+               views.add(new Shot(id+"-mar",Vec3.atCenterOf(plan.seaView()),Vec3.atCenterOf(pose.at(0,13,35)),false));
                views.add(clownView(id+"-destino",pose,0,8,65,0,15,35));
                views.add(clownView(id+"-panorama",pose,57,48,52,0,12,0));
                views.add(clownView(id+"-chao",pose,0,2,22,0,5,-27));
                views.add(clownView(id+"-noite",pose,8,5,54,0,10,36));
                views.add(clownView(id+"-pista",pose,-8,3,17,0,3,-27));
-               views.add(clownView(id+"-bastidores",pose,23,1,-6,28,1,-6));
+               views.add(clownView(id+"-bastidores",pose,27,1,-10,28,1,-6));
                views.add(clownView(id+"-saida",pose,0,3,-45,0,6,-33));
                continue;
             }
@@ -1779,11 +1779,12 @@ public final class NaturalClientQa {
             );
             if (island.biomeIndex() == -18) {
                int floor = SmpSalmoura.floor(-18, 0, -32);
+               int wz = z + SmpGuitarCamp.workshopOffset(island);
                views.add(
                   new NaturalClientQa.Shot(
                      id + "-cordas",
-                     new Vec3((double)x + 0.5, (double)(floor + 5), (double)z - 24.5),
-                     new Vec3((double)x + 0.5, (double)(floor + 1), (double)z - 31.5),
+                     new Vec3((double)x + 0.5, (double)(floor + 5), (double)wz - 24.5),
+                     new Vec3((double)x + 0.5, (double)(floor + 1), (double)wz - 31.5),
                      false
                   )
                );
@@ -1906,11 +1907,12 @@ public final class NaturalClientQa {
                      new Vec3(x + 36, top + 56, z + 54), new Vec3(x + 0.5, top, z + 0.5), false));
                } else if (island.biomeIndex() == -18) {
                   int floor = SmpSalmoura.floor(-18, 0, -32);
+                  int wz = z + SmpGuitarCamp.workshopOffset(island);
                   views.add(
                      new NaturalClientQa.Shot(
                         id + "-noite",
-                        new Vec3((double)(x + 7), (double)(floor + 7), (double)(z - 24)),
-                        new Vec3((double)x + 0.5, (double)(floor + 1), (double)z - 31.5),
+                        new Vec3((double)(x + 7), (double)(floor + 7), (double)(wz - 24)),
+                        new Vec3((double)x + 0.5, (double)(floor + 1), (double)wz - 31.5),
                         false
                      )
                   );

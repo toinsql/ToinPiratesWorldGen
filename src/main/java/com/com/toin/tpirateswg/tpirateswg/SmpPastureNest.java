@@ -66,25 +66,68 @@ final class SmpPastureNest extends Block {
         return true;
     }
 
-    static void pasture(ChunkAccess chunk,long salt) {
+    static void pasture(ChunkAccess chunk,long salt,int towardCoop) {
         var cp=chunk.getPos();
         int offset=Math.floorMod(salt^cp.toLong(),225);
-        for(int pass=0;pass<2;pass++)for(int n=0;n<225;n++) {
+        for(int pass=0;pass<3;pass++)for(int n=0;n<225;n++) {
             int t=(offset+n*41)%225;
             int x=cp.getMinBlockX()+t%15,z=cp.getMinBlockZ()+t/15;
             int h=chunk.getHeight(Heightmap.Types.WORLD_SURFACE,x,z);
             int limit=Math.max(64,h-2);
-            if(pass==1)while(h>limit && canOccupy(chunk.getBlockState(new BlockPos(x,h,z)),true))h--;
+            if(pass==2)while(h>limit && canOccupy(chunk.getBlockState(new BlockPos(x,h,z)),true))h--;
             if(h<64 || h+3>=chunk.getMaxBuildHeight())continue;
             var ground=new BlockPos(x,h,z);
             if(chunk.getBlockState(ground).is(Blocks.GRASS_BLOCK)
                     && chunk.getBlockState(ground.east()).is(Blocks.GRASS_BLOCK)
                     && chunk.getBlockState(ground.south()).is(Blocks.GRASS_BLOCK)
                     && chunk.getBlockState(ground.south().east()).is(Blocks.GRASS_BLOCK)
-                    && reachable(chunk,ground)
-                    && place(chunk,ground.above(),pass==1))return;
+                    && (pass==0 ? meadowAccess(chunk,ground,towardCoop) : reachable(chunk,ground))
+                    && place(chunk,ground.above(),pass==2)) {
+                lamp(chunk,ground,towardCoop);
+                return;
+            }
         }
         com.mojang.logging.LogUtils.getLogger().warn("SMP missing pasture nest ilha_do_ovo {}",cp);
+    }
+
+    private static boolean meadowAccess(ChunkAccess chunk,BlockPos ground,int towardCoop) {
+        var cp=chunk.getPos();
+        for(int side=0;side<=1;side++) {
+            int startZ=towardCoop>0?1:0;
+            int lastY=ground.getY();
+            boolean clear=true;
+            for(int step=1;step<=4;step++) {
+                var point=ground.offset(side,0,startZ+towardCoop*step);
+                if(!cp.equals(new net.minecraft.world.level.ChunkPos(point))) {
+                    clear=step>1;
+                    break;
+                }
+                int y=chunk.getHeight(Heightmap.Types.WORLD_SURFACE,point.getX(),point.getZ());
+                var floor=point.atY(y);
+                if(Math.abs(y-lastY)>1 || !chunk.getBlockState(floor).is(Blocks.GRASS_BLOCK)
+                        || !chunk.getBlockState(floor.above()).isAir()) {
+                    clear=false;
+                    break;
+                }
+                lastY=y;
+            }
+            if(clear)return true;
+        }
+        return false;
+    }
+
+    private static void lamp(ChunkAccess chunk,BlockPos ground,int towardCoop) {
+        var cp=chunk.getPos();
+        int end=towardCoop>0?1:0;
+        for(int side:new int[]{-2,3,-1,2}) {
+            var base=ground.offset(side,0,end);
+            if(!cp.equals(new net.minecraft.world.level.ChunkPos(base)))continue;
+            if(!chunk.getBlockState(base).is(Blocks.GRASS_BLOCK) || !chunk.getBlockState(base.above()).isAir()
+                    || !chunk.getBlockState(base.above(2)).isAir() || !chunk.getBlockState(base.above(3)).isAir())continue;
+            chunk.setBlockState(base.above(),Blocks.SPRUCE_FENCE.defaultBlockState(),false);
+            chunk.setBlockState(base.above(2),Blocks.LANTERN.defaultBlockState(),false);
+            return;
+        }
     }
 
     private static boolean reachable(ChunkAccess chunk,BlockPos ground) {

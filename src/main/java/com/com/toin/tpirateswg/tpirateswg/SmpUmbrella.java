@@ -28,7 +28,7 @@ final class SmpUmbrella {
 
     static int roofY(NaturalIslands.Island island,int x,int z,double inland) {
         double dome=NaturalIslands.fade(Math.clamp(inland/(island.radius()*.85),0,1));
-        double relief=NaturalIslands.noise(island.salt()^452,x/51.,z/51.);
+        double relief=NaturalIslands.noise(island.salt()^452,x/84.,z/84.);
         return 226+(int)Math.round(46*dome+6*relief);
     }
 
@@ -46,9 +46,9 @@ final class SmpUmbrella {
             double radius=Math.hypot(dx,dz);
             double grain=NaturalIslands.noise(seed^451,x/11.,z/11.);
             double rib=Math.cos(8*Math.atan2(dz,dx)+.38*grain);
-            int thickness=3+(int)(2*(grain+1));
+            int thickness=2+(inland<24?1:0);
             int underside=high-thickness;
-            int ribDepth=(int)(Math.max(0,rib-.59)*24);
+            int ribDepth=(int)(Math.max(0,rib-.67)*13);
             int roll=Math.floorMod(net.minecraft.util.Mth.getSeed(x,(int)seed,z),997);
             boolean maritimeGate=dz>0 && Math.abs(x-approachX)<92;
             boolean spring=inland<0 && !maritimeGate && Math.floorMod(
@@ -60,8 +60,8 @@ final class SmpUmbrella {
                 var layer=y==high?MOSS_BLOCK:y==high-1?TUFF:y<underside?BASALT:SMOOTH_BASALT;
                 put(chunk,at,x,y,z,layer.defaultBlockState());
             }
-            if(grain>.12) {
-                int crown=1+(int)(4*grain);
+            if(grain>.42) {
+                int crown=1+(grain>.72?1:0);
                 var leaves=(roll%11==0?FLOWERING_AZALEA_LEAVES:JUNGLE_LEAVES).defaultBlockState()
                         .setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true);
                 for(int y=high+1;y<=high+crown;y++)put(chunk,at,x,y,z,leaves);
@@ -88,6 +88,15 @@ final class SmpUmbrella {
                 put(chunk,at,x,bottom,z,SHROOMLIGHT.defaultBlockState());
             }
         }
+    }
+
+    static boolean lightVerge(ChunkAccess chunk,BlockPos ground) {
+        var at=ground.above();
+        if(!chunk.getBlockState(at).isAir() || !chunk.getBlockState(at.above()).isAir()
+                || !chunk.getBlockState(ground).isFaceSturdy(chunk,ground,net.minecraft.core.Direction.UP))
+            return false;
+        chunk.setBlockState(at,LANTERN.defaultBlockState(),false);
+        return true;
     }
 
     private static boolean put(ChunkAccess chunk,BlockPos.MutableBlockPos at,int x,int y,int z,

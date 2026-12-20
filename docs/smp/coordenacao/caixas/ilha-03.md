@@ -1,0 +1,293 @@
+# ilha-03
+
+## Ordens · conta principal
+
+Registre data, ordem, IDs das ilhas, worktree, branch, arquivos permitidos,
+resultado esperado, evidência exigida e verificação mínima.
+
+
+### 19/12/2026 · S11-1912-03 · atribuída
+
+Em ordem, ilha_das_mares → ilha_do_guarda_chuva → ilha_do_parque. Responsabilidade integral e exclusiva. Branch codex/ilha-03, C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen. Base local codex/base-salmoura-1912. Atualizar com git merge --ff-only codex/base-salmoura-1912 em cópia limpa antes de editar. Se a referência ainda estiver em preparação, iniciar pela inspeção no checkout principal somente leitura. Consultar imagens na pasta docs/smp/references do principal.
+
+Permitidos somente as fichas desses IDs em docs/smp/islands/surface, novas classes Smp específicas desses IDs no pacote do mod, recursos e ferramentas novos com prefixo do ID, SmpTideCoast.java e tide_coast.json. Para salmoura.json e outros arquivos comuns, fornecer patch por ID em tools/<id>.patch para integração pela principal. Sem edição de núcleo compartilhado, QA, galeria ou geração de imagens.
+
+Marés usa porto.png e caveira.png do autor. Corrigir proporção da caveira, trapiches, telhados e luz nas encostas, água turquesa. Preservar galeria de 78 passos de c34zz_iv. Guarda-chuva exige copa sem moradia importada. Parque requer atrações acessíveis. Para cada ilha entregar implantação por seed, arquitetura e interiores utilizáveis onde previstos, acessos, segredos, serviços e atividade própria com consequência e retorno. Respeitar ocupação da ficha, natureza, ordem por peça de AGENTS.md, caderno, conceito por ID, Pequeninos e Campos de Trevo. Registrar inspeções 3D, fontes, permissões e descartes, medidas, evidência da implementação, bloqueios e pedidos de imagem. Conferir diff, dados e gradlew.bat compileJava, corrigir falhas. Devolver por ID assim que pronto com commit isolado, arquivos, efeito para --mudanca e verificações necessárias. Avançar no próximo em caso de bloqueio.
+
+### 19/12 · S11-1912-03B · ilha-03 · ilha_das_mares, ilha_do_guarda_chuva, ilha_do_parque, ilha_da_favela, ilha_do_cassino, ilha_pirata, ilha_tropical, ilha_violao, ilha_linda, ilha_do_amor
+
+Por ordem do autor, trabalhar em várias ilhas simultaneamente nesta sessão, sem subagentes. Meta por conta de 10 ilhas novas completas por hora, sem teto. Iniciar as frentes em paralelo agora. A ordem indica prioridade de entrega, sem aguardar o término de outra ilha, resposta de imagem, integração ou QA para avançar nas demais. Informar IDs ativos e bloqueios na caixa. Devolver cada commit pronto imediatamente. Registrar por janela de uma hora IDs implementados completos e déficit. Ficha, revisão, protótipo e reteste não contam. Principal consolida testes completos e aprovações separadamente.
+
+Substitui o escopo sequencial anterior. Mesma worktree e branch, base 46d203815edc5a0c7fe794b336439d7aa2c8b72a. Estender permissões por ID, referências e verificação da ordem anterior a todos os dez IDs. Cada ilha deve realizar a composição e a atividade de sua ficha e do §9.1, com entrada, escolha, ação, consequência, descoberta e retorno verificáveis. Informar o próximo conjunto antes de esgotar os IDs. Mudanças comuns somente em patches isolados por ID para a principal.
+
+### S11-1912-03B · complemento C · imagens recebidas do autor em 19/12
+
+Desbloqueadas as peças abaixo. Abrir os PNG originais no checkout compartilhado C:/Projetos/Mod/PiratesWorldGen/docs/smp/references/autor-1912/. Replicar exatamente cada peça indicada. Manter base, responsáveis, arquivos e demais verificações de B. Avançar em paralelo nos dez IDs. Confirmar leitura e devolver commit, medidas, fonte, acesso, verificação local e mudança por ID. QA em jogo exclusivo da principal.
+
+- ilha_do_parque · roda-gigante.png · Uma roda de cobre envelhecido 25 × 29 × 5 com sol central, luzes, gôndola acessível por rampa sobre o esconderijo e bilheteria.
+- ilha_do_parque · montanha-russa.png · Montanha-russa de madeira 33 × 9 × 33, treliças e estação, circuito fechado com subida e descida passando pela mesma roda de cobre. Não duplicar a roda.
+
+### S11-1912-03D · prioridade e prova de conclusão
+
+Marés e Guarda-Chuva primeiro. Parque e encaixes simples em paralelo. Manter os demais IDs de B, base e arquivos permitidos. Aplicar as quatro linhas de escopo no início das fichas do checkout principal. Sem ampliar atividades dos encaixes. Informar separadamente construção entregue por inteiro e parcial. Conferência em mundo e aprovação ficam com a principal. Meta individual de dez novas completas por hora.
+
+### S11-1912-03E · ilha_do_guarda_chuva · correção prioritária do autor. A formação superior deve cobrir a ilha inteira de costa a costa como na referência, inclusive longe do coreto. ik5b46rx, seed 2235, centro 22004,4475 raio 669. SmpUmbrella.grow usa raio 36 e corte 52 em torno do coreto 22134,79,4954. Reprovado. Usar a forma real da ilha por seed e margem, não um disco sobre a vila. Gerar por chunk ativo em toda a extensão, fora do filtro local de SmpRoutes.nearby. Manter vão habitável, vegetação e relevo naturais, luz, raízes, nervuras e quedas costeiras. Conferir nesta revisão a exposição à chuva da atividade. Escopo SmpUmbrella.java, ficha e patch individual dos pontos compartilhados. Provar dimensões e continuidade nos quatro quadrantes. Ver docs/smp/references/conceitos/ilha_do_guarda_chuva.png e references/autor-1912/guarda-chuva-reprovada.png. Devolver commit, medidas, compileJava e mudança. QA exclusivo da principal.
+
+### S11-1912-03F · Transferência imediata e integral de ilha_do_cassino e ilha_pirata para ilha-05. Não editar mais esses IDs. Preservar os commits anteriores já integrados na base 390d05e. Manter os demais IDs, inclusive a prioridade da copa de ilha_do_guarda_chuva.
+
+## Devolutivas · conta trabalhadora
+
+Registre data, ordem, IDs, branch, commit, alterações por ilha para
+`--mudanca`, fontes, evidência, compilação, bloqueios e verificações de QA.
+
+### 19/12/2026 · Preparação de ilha-03 · sem ordem ou ilhas atribuídas
+
+- Sessão Conta6 vinculada à worktree `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen`.
+- Branch `codex/ilha-03` criada no HEAD `dd08e3af1d0ed4f6b8b042cd17e56fc0f4a58519`. Java 21 disponível.
+- Bloqueio de base. O commit não contém arquivos SMP. No checkout compartilhado, `SmpArrival.java`, `SmpAtlas.java`, `docs/smp/MASTER_PLAN.md` e `tools/smp_island.py` aparecem como não rastreados. Solicito à principal uma revisão com o SMP e a primeira ordem com IDs, sequência e arquivos permitidos.
+- Sem mudanças de jogo, compilação ou QA.
+
+### 19/12/2026 · S11-1912-03B · Início do lote · ilha_das_mares ilha_do_guarda_chuva ilha_do_parque ilha_da_favela ilha_do_cassino ilha_pirata ilha_tropical ilha_violao ilha_linda ilha_do_amor
+
+Base 46d2038 integrada por fast-forward com core.longpaths=true. JARs locais ignorados. Dez IDs ativos em inspeção. Solicito à principal atualização do catálogo Structure Pack para o lote e confirmação das referências disponíveis. Sem QA local.
+
+### 19/12/2026 · S11-1912-03B · ilha_das_mares · entrega parcial 0cc3aaf
+
+codex/ilha-03. SmpTideCoast.java, tide_coast.json e ficha. compileJava e diff --check passaram. Modelos privados salmoura.nbt em dois ângulos e busca ortogonal de 1.031 posições candidatas ligando sete módulos sem coincidência de blocos. --mudanca "ilha_das_mares=Trapiches unidos com estacas sobre o fundo, máscara de 36 blocos, luz em encosta e recife de prismarina". Conferir acesso ao bazar e mapas, apoios, aproximação, cor e noite. Sem alteração da galeria oeste de 78 passos. Pendente densidade de telhados em encosta e avaliação visual. Não conta como nova completa.
+
+### 19/12/2026 · S11-1912-03B · ilha_do_guarda_chuva, ilha_da_favela · dependência compartilhada
+
+NaturalWorldGameTests.java na base linha 675 fixa mail_quills ou grain_wheat como balcão de toda rota. Peço à principal ajustar o teste de rotas para lot.name().equals(p.streets().counterSite()) e conferir a mesma suposição nos verificadores. Não editei QA. Guarda-Chuva usará o barril de picnic.
+
+### 19/12/2026 · S11-1912-03B · ilha_do_guarda_chuva · e938e57
+
+codex/ilha-03, ficha, SmpUmbrella.java e tools/ilha_do_guarda_chuva.patch para aplicar em salmoura.json, SmpRoutes e SmpShoreTrips. CTOV privado, catálogo e conceito na ficha. compileJava, compileIslandPatches em cópia de build, git apply --check e diff --check passaram. --mudanca "ilha_do_guarda_chuva=Estratos de basalto e raízes no coreto, seis lotes em trilhas por seed, barril do piquenique e corrida sob chuva com cobertura real". Verificar seis lotes, moradores, chuva, apoios, portas, luz e borda da copa. Sem moradia importada de árvore. Pendente cortina de água e QA de rotas.
+
+### 19/12/2026 · S11-1912-03B · ilha_do_parque · 0545eac
+
+Ficha e tools/ilha_do_parque.patch para salmoura.json e SmpPorts. compileJava, patch compilado, diff limpo, circuito de 128 células e cotas de quatro marcos conferidos. --mudanca "ilha_do_parque=Parque deslocado com a seed, trilhos alinhados e impulsionados, escada de acesso e vão habitável na cabine vermelha". Verificar volta oeste, subida, pista do ouro e acesso lateral. Modelos privados e conceito na ficha. Pendente substituir silhueta provisória.
+
+### 19/12/2026 · S11-1912-03B · ilha_da_favela · f8408d1
+
+Ficha, SmpFavela.java e tools/ilha_da_favela.patch (SmpRoutes e salmoura.json). CTOV privado e conceito na ficha. compileJava e três patches compilados juntos, diff limpo. --mudanca "ilha_da_favela=Dois becos por relevo com sete lotes distintos, fachadas coloridas e comércio na mesa do cartógrafo". Verificar acessos, altura dos dois ramais, balcão de maps, moradores e vista da costa. Sem aceite.
+
+### 19/12/2026 · S11-1912-03B · ilha_do_cassino · 21c3cee
+
+Ficha e tools/ilha_do_cassino.patch para salmoura.json, SmpSalmoura e SmpTrials. compileJava, compilação de cinco patches e diff passaram. --mudanca "ilha_do_cassino=Salão por seed sem praça genérica, alvos com indicação individual, vitória aponta para barril de troca e três clareiras únicas". Inspeção dos dois cassinos do autor e do salão privado na ficha. Conferir porta sul, barril, acertos e reinício, altura e luz.
+
+### 19/12/2026 · S11-1912-03B · ilha_pirata · fcab5bc
+
+Ficha e tools/ilha_pirata.patch para salmoura.json, SmpSalmoura e SmpPorts. compileJava, compilação de cinco patches e diff passaram. --mudanca "ilha_pirata=Navio junto ao cais em dois encaixes, carga no baú junto ao púlpito, oito lotes distintos sem praça e três clareiras únicas". Inspeção privada na ficha. Conferir circulação a bordo, abertura do baú, mercado, costa e inimigos.
+
+Restam Tropical, Violão, Linda e Amor no primeiro giro. Solicito à principal as referências pendentes e definição do próximo conjunto após a revisão deste lote.
+
+### 19/12/2026 · S11-1912-03B · ilha_do_guarda_chuva, ilha_da_favela · idiomas da principal
+
+SmpMarket.showCounter usa chaves derivadas do tema e os idiomas SMP não estão na revisão 46d2038. Peço adicionar em pt_br e en_us, respectivamente, market.tpirateswg.hint_umbrella “Mão vazia para trocar bambu e linha no piquenique.” / “Trade bamboo and string at the picnic with an empty hand.” e market.tpirateswg.hint_heights “Mão vazia para trocar argila e corante no cartógrafo.” / “Trade clay and dye at the cartographer’s table with an empty hand.” Atualizar shore.tpirateswg.shelter de pilar seco para coreto seco.
+
+### 19/12/2026 · S11-1912-03B · ilha_das_mares · correção f22_ynrn · f30b92b
+
+Integrar após 0cc3aaf, SmpTideCoast.java, tide_coast.json, ficha e aplicar tools/ilha_das_mares.patch em NaturalBiomeSource. A seleção do oceano era inalcançável além de ±800 pela condição inStartingSea. --mudanca "ilha_das_mares=Recife usa mar_salmoura fora dos 800 blocos iniciais, cozinha, biblioteca e casa dupla na encosta, seis pontos de luz e lanternas de beiral". CTOV privado. compileJava, seis patches compilados e verificação de colisões passaram. Conferir cor do mar, telhados e entradas em Y72–74, luz noturna. Os quatro apoios de cada posto começam na altura do chão no modelo. Fotos não mostram todos os pés. Sem mudança nos postos, reaproveitar dados salvos. Sem alterar a passagem de 78 passos.
+
+### 19/12/2026 · S11-1912-03B · ilha_do_guarda_chuva · correção f22_ynrn · 4fec949
+
+Aplicar apenas complemento tools/ilha_do_guarda_chuva_costa.patch em SmpPorts e SmpRoutes após e938e57, integrar SmpUmbrella.java e ficha. --mudanca "ilha_do_guarda_chuva=Coreto procura margem sul e água à frente, copa fina de oito nervuras com luz pendente e quedas só sobre água livre". Seis lotes e três moradores na evidência anterior. Conferir chegada, encaixe, cortina e iluminação do novo conjunto. compileJava, sete patches em conjunto e git apply --check na principal passaram.
+
+### 19/12/2026 · S11-1912-03B · ilha_tropical · fbcb9c3
+
+Ficha e tools/ilha_tropical.patch para salmoura.json, SmpAtlas, SmpTerrain, SmpRoutes e SmpLanes. --mudanca "ilha_tropical=Pousada e nove lotes de praia por rotas no perfil v2 -311, troca de barco e vara no barril da pesca e caminhos na areia". Dez peças distintas e barril CTOV validados. compileJava, onze patches em conjunto e git apply --check na principal passaram. Conferir moradores, implantação na enseada, arco e acesso ao mar. Adicionar market.tpirateswg.hint_resort “Mão vazia para trocar bacalhau por barco ou salmão por vara.” / “Trade cod for a boat or salmon for a rod with an empty hand.” nos idiomas SMP da principal.
+
+### 19/12/2026 · S11-1912-03B · ilha_violao · 076c19d
+
+Ficha e tools/ilha_violao.patch em SmpMarket. CTOV bard e conceito. Seis pitches, espaço do toca-discos, compileJava, compilação dos patches e git apply --check na principal passaram. --mudanca "ilha_violao=Afinação emite a nota alvo sobre a corda errada e acorde espacial de seis notas ao liberar discos". Conferir som e partículas no balcão. Não repetir panorama inalterado.
+
+### 19/12/2026 · S11-1912-03B · ilha_linda · cd1c931
+
+Ficha e tools/ilha_linda.patch em SmpSalmoura. Conferidos garden_ruin, quatro rotações, compileJava e compilação conjunta. --mudanca "ilha_linda=Luz de sapo sob pavimento exposto de vidro amarelo na variante 2 da ruína". Conferir luz e retirada da peça em salvo novo. Arco florido e baú do conceito pendentes.
+
+### 19/12/2026 · S11-1912-03B · ilha_do_amor · 7e0f6f4
+
+Ficha, tabelas ilha_do_amor_coreto.json e ilha_do_amor_cesta.json, tools/ilha_do_amor.patch para SmpSalmoura. Modelos CTOV, quatro rotações, tabelas, compileJava e compilação conjunta passaram. --mudanca "ilha_do_amor=Coreto iluminado com duas tulipas e disco sorteado, piquenique iluminado com mel e comida para duas pessoas". Conferir abertura, saque real, música e luz. Jardim e queda d’água ainda pendentes.
+
+### 19/12/2026 · S11-1912-03B · ilha_do_parque · faacd2f · complemento e pedido de imagem
+
+Ficha e tools/ilha_do_parque_jardim.patch em salmoura.json, após 0545eac. --mudanca "ilha_do_parque=Uma clareira externa com ruína de jardim sem duplicar tenda nem piquenique da roda". Se ainda não fotografada a correção anterior, reunir efeitos na mesma rodada. Compilação conjunta e JSON passaram. Rever só implantação alterada.
+
+Peço à principal encaminhar ao autor a lacuna da roda de cobre envelhecido com gôndola acessível sobre esconderijo (espaço atual 25×29×5) e montanha-russa de madeira fechada com subida, descida e cruzamento visual da roda (volta atual 33×9×33). Referência específica de cada peça para substituir silhueta provisória. Busca e descartes na ficha. Downloads de 23990, 11179 e 13383 pedem login. Conceito gerado não substitui foto do autor.
+
+### 19/12/2026 · S11-1912-03B · w683hswd · bloqueio de QA dos nove IDs
+
+Li o relatório da rodada da principal em leve/crash-reports/crash-2026-12-19_14.46.39-fml.txt. Mod t_and_t 1.13.11 exige cristellib 3.1.7 ou superior. Falhou no carregamento, sem teste de ilha. Peço conferir dependência no perfil leve. Sem mudanças locais de QA.
+
+### 19/12/2026 · S11-1912-03B · lxw4qqxc · coordenação da rodada
+
+O cliente parou em Incomplete route ilha_dos_correios 8 antes de produzir fotos. Solicito à principal prosseguir com os IDs desta conta na rodada disponível. Linda e Amor terão complemento de implantação única. Registrar pelo plano de clearings os locais reais, sem nova visita por câmera apenas.
+
+### 19/12/2026 · S11-1912-03B · ilha_linda · 027963e
+
+Complemento a cd1c931. SmpLindaMeadow.java, ficha e tools/ilha_linda_encosta.patch em NaturalChunkGenerator, SmpClearings e SmpSalmoura. --mudanca "ilha_linda=Clareiras únicas por altura para ruína com luz ocre e piquenique abaixo dela". clearings.plan retorna garden_ruin e picnic no layout v2. Conferir contato, tesouro e desnível. compileJava, aplicação a seco e compilação conjunta passaram.
+
+### 19/12/2026 · S11-1912-03B · ilha_do_amor · f08f4ff
+
+Complemento a 7e0f6f4. SmpLoveGarden.java, ficha e tools/ilha_do_amor_jardim.patch em NaturalChunkGenerator, SmpClearings e SmpSalmoura. --mudanca "ilha_do_amor=Jardim costeiro único com apiário e piquenique em lados opostos do coreto por seed e altura". Conferir bandstand, apiary e picnic em clearings.plan e no mundo. compileJava e compilação conjunta dos 14 patches passaram. Aplicação a seco na principal passou.
+
+### 19/12/2026 · S11-1912-03B · ilha_violao · 8053ca7
+
+Ficha, SmpGuitarCamp.java, ilha_violao_cordas.json e tools/ilha_violao_braco.patch após 027963e e f08f4ff. --mudanca "ilha_violao=Acampamento único no braço com seis linhas para a troca de Mall na oficina da lagoa, sem bardos repetidos". NBT de wood_camp com uma tora exposta em (6,1,3), 6 sorteios de linha, compileJava e 15 patches compilados juntos, git apply --check no principal passou. Verificar fumaça, encaixe após vegetação, saque, afinação, troca por disco e audição na jukebox. Se o encaixe falhar, devolver coordenadas do log.
+
+### 19/12/2026 · S11-1912-03B · ilha_das_mares · 9558061 · retorno f22_ynrn
+
+Conferência em leitura das regiões salvas da seed 2235, com rotações e coordenadas do log. Os quatro pés de tide_fisher em Y97 continuam em tronco Y96 e terra Y95. Os quatro de tide_chemist em Y92 tocam terra Y91 e Y90. Ficha com coordenadas e método. Somente evidência, sem --mudanca nem reteste. Mantidas pendentes a comparação da água, iluminação e segunda linha de telhados de f30b92b e a de Guarda-Chuva de 4fec949.
+
+### 19/12/2026 · S11-1912-03B · balanço parcial da janela das 14h às 15h · 14h56
+
+codex/ilha-03 em 9558061, 17 commits desde 46d2038, 35 arquivos, diff --check limpo, compileJava e compilação conjunta de 15 patches passaram. Alterações entregues nos dez IDs da ordem, incluindo complementos de Marés, Guarda-Chuva, Parque, Linda, Amor e Violão. Completas demonstradas nesta janela até aqui 0 de 10, déficit provisório 10. Não contabilizar documentação, protótipos ou retestes. Testes e aprovações ficam com a principal.
+
+Aguardando evidência da integração e feedback por ID. A rodada cskslo5g ainda não tinha capturas dos meus IDs às 14h56. Verificar risco de recusa da clareira após vegetação em Linda, Amor e Violão. Pedido de imagens do Parque permanece aberto. Solicito a próxima ordem quando a principal definir o lote.
+
+### 19/12/2026 · S11-1912-03B · complemento S11-1912-03C · 15h02
+
+Recebi e abri os dois PNG originais. Vou integrar uma roda de cobre 25 × 29 × 5 com embarque e esconderijo e um circuito de madeira de 33 × 9 em planta por 33 de altura, conforme vistas cotadas. Demais nove IDs ativos. Aguardo devolutivas sem abrir cliente nem saves.
+
+### 19/12/2026 · S11-1912-03B · S11-1912-03C · ilha_do_parque · e6bd03a
+
+Integrar SmpParkRides.java, ficha e tools/ilha_do_parque_autor.patch sobre a versão anterior em SmpPorts e SmpTrials. --mudanca "ilha_do_parque=Roda única de cobre com 12 gôndolas, bilheteria e rampa sobre o ouro, caminho para estação e circuito de 80 trilhos com cinco marcos". PNGs do autor, roda 25 × 29 × 5 e montanha 33 de frente por 9 de fundo e 33 de altura. 2.092 posições em verificação local, 71 trilhos energizados com fontes próximas, caminho e vãos livres. compileJava, 16 patches compilados juntos e git apply --check passaram. Para QA, partir de (12,0,−7) a oeste, conferir subida, curvas, volta, pista e saque em (0,−1,−3). Comparar treliça e perfil da descida com o desenho. Atualizar a câmera de estação caso mire a reta antiga. Não duplicar a roda.
+
+### 19/12/2026 · S11-1912-03F · transferência confirmada
+
+Recebi a transferência de Cassino e Pirata para ilha-05. A rodada ik5b46rx, seed 2235, registrou falha do bardo do Cassino no chunk [798,292], do coreto [841,286] e da pesca do Pirata [2208,235]. As vistas desses pontos mostram árvores ou degraus de terreno no encaixe. Encaminhar à nova responsável. Os commits já integrados ficam preservados. Continuei com os oito IDs remanescentes.
+
+### 19/12/2026 · S11-1912-03E · ilha_do_guarda_chuva · d361634
+
+Integrar SmpUmbrella.java, ficha e tools/ilha_do_guarda_chuva_copa.patch. --mudanca "ilha_do_guarda_chuva=Copa de basalto contínua de costa a costa com oito nervuras, raízes centrais, fontes no bordo e prova de chuva partindo da margem ou de barco". Seed 2235, amostragem em malha de 4 blocos, terra 71.650 pontos, cobertura 73.600 conectados, quatro quadrantes presentes e borda perto do coreto a 54 blocos no cálculo. compileJava e compilação dos arquivos integrados passaram. Conferir os quatro quadrantes do mar, o vão sob o teto, a visibilidade noturna e a travessia até o coreto em chuva real. A fórmula não comprova que as fontes serão visíveis nem que a iluminação final atende ao conceito.
+
+### 19/12/2026 · S11-1912-03D · revisão visual da rodada ik5b46rx · seed 2235
+
+Linda. As capturas dos postos garden_ruin e picnic mostram os dois encaixes no mesmo prado, ruína entre flores e piquenique voltado para o mar. Confirmar a retirada da luz sob o vidro e a caminhada entre os dois. Itens e alcance dependem da prova no mundo.
+
+Amor. As capturas dos postos mostram coreto, apiário e piquenique na encosta de rosas. Conferir se os dois desvios funcionam a pé, cesta utilizável e música no coreto. As fotos também mostram árvore encobrindo parte da fachada. Manter a vegetação e procurar o ângulo de chegada pelo caminho.
+
+Marés. A vista do mar confirma água turquesa sobre o recife e a foto de noite mostra os beirais e a segunda linha de telhados acesos. Rever pontos de embarque e entrada oculta. Parque. A prova da roda e da montanha-russa do autor deve usar versão que incorpore e6bd03a. Evidência destes quatro registros em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ik5b46rx/leve/screenshots. Sem reteste e sem aprovação visual declarada.
+
+### 19/12/2026 · S11-1912-03D · correções de Marés, Favela, Tropical e Violão
+
+ilha_das_mares · 9add896 · SmpTideCoast.java e ficha. --mudanca "ilha_das_mares=Postes originais do cais e da roda d’água recebem duas luzes de chegada com apoio e sem ocupar o piso". Os dois suportes possíveis foram identificados nos NBTs. Verificar faróis à noite na aproximação e no desembarque, sem repetir a galeria.
+
+ilha_da_favela · 771beef · SmpFavela.java, ficha e tools/ilha_da_favela_desembarque.patch. --mudanca "ilha_da_favela=Sete lotes procuram encosta sul com recuo de 88 blocos e recebem cor também nas paredes em recuo". Conferir encaixes e visibilidade do mar, continuidade dos dois becos e troca do cartógrafo. A chegada anterior escondia a comunidade.
+
+ilha_tropical · 4ccc3bb · ficha e tools/ilha_tropical_desembarque.patch para SmpRoutes. --mudanca "ilha_tropical=Trilha seca entre a enseada e a rede da pousada e da pesca, conforme os desníveis locais". Conferir desembarque sem teleporte e procurar aviso de falta de linha seca.
+
+ilha_violao · f70a6fd · SmpGuitarCamp.java, ficha e tools/ilha_violao_encaixe.patch para SmpSalmoura. --mudanca "ilha_violao=Acampamento procura terreno alto longe da boca da caverna e aceita apenas encaixe sem colisões sob a copa". A câmera da recusa em [549,−301] mostrou abertura de caverna. Conferir acampamento único, seis linhas, troca por Mall e música.
+
+compileJava passou. Os patches Java de Violão e Tropical compilaram sobre cópias dos arquivos integrados e os três patches aplicam no checkout principal. Marés e Favela têm as classes e fichas prontas. Todos dependem de verificação da principal no mundo.
+
+### 19/12/2026 · f8g6gtfz · diagnóstico da ilha-03
+
+Fila confirmada com oito IDs. Em Guarda-Chuva, a copa atual atualiza o mapa de alturas antes de SmpLanes medir o piso, bloqueando o assentamento de vias e luzes sob ela. Corrigido na worktree. Abertura de 184 blocos centrada no rumo sul do distrito, 22 candidatos a fonte no perímetro simulado contra 750 anteriores antes da prova de água. Em Violão, a recusa em [548,−292], Y79, aparece no log às 22h23; a imagem mostra copa densa. Ajustado o encaixe para medir o solo sob a copa e verificar colisões pelos blocos ocupados. Compilação conjunta em andamento.
+
+Parque, Marés, Favela e Tropical têm capturas nesta rodada. A passagem, trocas e a volta continuam dependendo da prova funcional. Linda e Amor seguem com as evidências da rodada anterior. Nenhum reteste executado pela trabalhadora.
+
+### 19/12/2026 · f8g6gtfz · entregas b4e2f49 e da1b550
+
+ilha_do_guarda_chuva · b4e2f49 · Integrar SmpUmbrella.java, ficha e tools/ilha_do_guarda_chuva_desembarque.patch. --mudanca "ilha_do_guarda_chuva=Desembarque aberto entre quedas mais espaçadas, caminhos e luzes assentados antes da copa, ligação seca procurada até o coreto". Cobertura de costa a costa preservada. Candidatos à nascente no perímetro amostrado da seed 2235 caíram de 750 para 22, antes da filtragem por coluna real. Prova pedida do barco à vila, acesso às casas e serviços, tempo de travessia na chuva e iluminação ao nível do chão. Verificar também o aviso de falta de caminho seco.
+
+ilha_violao · da1b550 · Integrar ficha e tools/ilha_violao_copas.patch. --mudanca "ilha_violao=Encaixe do acampamento no braço mede o solo abaixo da copa e procura até a borda do chunk sem sobrepor árvores ou água". Conferir geração única, pegar seis linhas do barril, acertar as notas, trocar e tocar Mall.
+
+compileJava, compilação conjunta contra as fontes integradas e validação do JSON passaram. Sem outra correção indicada nos logs dos seis IDs deste lote. As provas funcionais pendentes de Parque, Marés, Favela, Tropical, Linda e Amor permanecem na ficha. Não contar como concluídas.
+
+### 19/12/2026 · f8g6gtfz · desembarque e conclusão de Parque, Marés, Favela e Tropical
+
+ilha_do_parque · 3ae7230 · Integrar ficha, SmpParkRides.java e tools/ilha_do_parque_enseada.patch. --mudanca "ilha_do_parque=Conjunto procura encosta da enseada e ganha plataforma iluminada de embarque ao lado do primeiro trilho". Preservados 80 trilhos, 71 energizados, altura 32, cinco marcos e ouro. Provar visada, embarque, volta e esconderijo.
+
+ilha_das_mares · bb68270 · Integrar ficha, SmpTideCoast.java e tide_coast.json. --mudanca "ilha_das_mares=Pilotagem, forja e vigia avançam até três blocos em direção aos trapiches e beirais baixos recebem mais pontos de luz". As máscaras não colidem nas 13 derivas portuárias avaliadas. Conferir noite, travessia da entrada aos serviços e preservar a evidência da galeria.
+
+ilha_da_favela · fe267d7 · Integrar ficha e tools/ilha_da_favela_visada.patch. --mudanca "ilha_da_favela=Becos mais compactos e casario procura abrigo em encosta próxima da costa com menor obstrução para quem chega do mar". Verificador encontrou 582 tábuas substituídas intencionalmente pelas seis terracotas e dois vasos normalizados para papoula no alehouse. Ajustar a expectativa do verificador da principal para esses casos e manter a prova de orientação. Provar sete lotes, visada, vielas e troca do cartógrafo.
+
+ilha_tropical · 1954f8e · Integrar ficha e tools/ilha_tropical_visada.patch. --mudanca "ilha_tropical=Pousada procura margem da enseada com visada de telhado desde a maré e preserva a trilha seca até a pesca". Provar desembarque, pousada e troca. Comparar os dez lotes com o último relatório íntegro.
+
+compileJava e compilação conjunta passaram. Os três patches aplicam em conjunto. A fila ainda mostra oito IDs em construção e não encontrei cliente posterior a f8g6gtfz. Guarda-Chuva b4e2f49 e Violão da1b550 seguem aguardando o reteste das correções já integradas. Linda e Amor têm capturas das peças e continuam sem prova a pé e sem alteração de jogo nesta retomada.
+
+### 19/12/2026 · Reteste iniciado durante a entrega · 67i_i1zf e bx3dsuaf
+
+A primeira tentativa parou na inicialização com Invalid street layout ilha_do_guarda_chuva. Minha proposta de espaçamento 5 violava o mínimo de 6 em SmpPorts. A principal já aplicou 6 e abriu bx3dsuaf. Atualizei o patch de origem na branch em ca923d4, sem reaplicar no checkout integrado. O manifesto do cliente novo inclui Guarda-Chuva e Violão. Ainda sem resultado dessas provas na leitura do log às 22h49.
+
+### 19/12/2026 · bx3dsuaf · execução interrompida antes das duas provas
+
+Após iniciar o planejamento de Palhaços, o executor encerrou com NoSuchElementException no ArrayList.getFirst de SmpRoutes.solve, linha 174, chamado por coastShots. Na fonte integrada, a pontuação de lotes secundários alcança result.getFirst() mesmo se o primeiro lote não foi encaixado. Encaminho à principal para tratar a exceção do núcleo e o encaixe de Palhaços. O registro ainda não contém Guarda-Chuva ou Violão. Solicito retomar a prova desses dois IDs quando o lote voltar a avançar, incluindo os quatro complementos da caixa somente se já integrados.
+
+### 19/12/2026 · ofn5fnog · correções a8e6021 e 7957cfc
+
+ilha_do_guarda_chuva · a8e6021 · integrar ficha, SmpUmbrella.java e tools/ilha_do_guarda_chuva_luz.patch. --mudanca "ilha_do_guarda_chuva=Menos camadas de rocha e folhas na copa com o mesmo contorno, oito nervuras e luz quente ao nível da trilha". Malha de quatro blocos na seed 2235 mantém 73.600 colunas e reduz de 601.366 para 291.930 posições de teto e folhas. Medir no cliente o tempo e as quatro vistas que expiraram, a cobertura de costa a costa, a queda no perímetro, a chegada em chuva e o acesso ao coreto, casas e serviços.
+
+ilha_violao · 7957cfc · integrar ficha, SmpGuitarCamp.java, SmpGuitarTrail.java e tools/ilha_violao_lagoa.patch. --mudanca "ilha_violao=Oficina e seis cordas acompanham a margem norte da lagoa e ganham trilha seca até o acampamento no braço". Preservado o encaixe do posto confirmado em ofn5fnog. Câmera da oficina acompanha SmpMarket.localCounter. Provar caminho seco, seis linhas do barril, volta à oficina, afinação, troca pelo disco Mall e reprodução. A trilha pode falhar no terreno real ou sumir em vegetação.
+
+compileJava, compilação conjunta sobre cópias da implementação e git apply --check passaram. A nova base dc054fbbd contém os complementos anteriores de Parque, Marés, Favela e Tropical e ainda aguarda as provas de suas fichas. Linda e Amor seguem sem prova funcional de acesso ao tesouro, piquenique e apiário. A fila continua com oito IDs em construção. Sem retestar ou reabrir ilha pela trabalhadora.
+
+## Feedback · conta principal
+
+Registre data, ordem, IDs, resultado da integração, rodada, evidência do QA
+e correções pendentes.
+
+### 19/12 · Base disponível · ilha-03
+
+Revisão 46d203815edc5a0c7fe794b336439d7aa2c8b72a em codex/base-salmoura-1912, inclui MockChunkGenerator. Aplicar git merge --ff-only codex/base-salmoura-1912 na branch própria limpa. Copiar apenas os dois arquivos locais ignorados run/compile-libs/aeroportals-1.21.1-1.2.0.jar e run/mods/sable-neoforge-1.21.1-2.0.6.jar da principal para os mesmos caminhos na worktree, sem versionar. Ordens acima vigentes.
+
+### 19/12 · S11-1912-03B · ilha_das_mares · seed 2235 · evidência herdada
+
+c34zz_iv mostra casas esparsas na água escura e encosta vazia sob a caveira. Aproximar telhados, trapiches, cor da água e luz de porto.png, preservando a passagem verificada. Conferir conjunto do mar, apoios e noite quando mudar. Só rever galeria se afetada. Comparação em F:/Minecraft/PiratesWorldGen/smp-qa/base1912-s4g5qhs_/comparacao.jpg. Ângulos e luz ainda divergem. Sem aceite.
+
+- 19/12 · S11-1912-03B · ilha_da_favela · referência disponível no principal em docs/smp/references/conceitos/ilha_da_favela.png. Consultar antes da implantação. A principal integra o trecho da ficha sobre a imagem.
+
+- 19/12 · 14h23 · S11-1912 B · As três contas confirmaram os 30 IDs em levantamento simultâneo na base 46d2038. Meta de dez novas completas por hora por conta. Atualizei Structure Pack para todos, 323 itens com prévia, zero alterações ou remoções. Auditoria dos oito acervos executada, todos indexados. Contagens base/indexadas Bridges 14/14, Extras 62/62, Trek 902/903, Explorify 165/330, Structory 238/238, Structures 37/74, ATi 72/144 e CTOV 2150/2161. Conferir variantes por peça. Conceitos disponíveis no principal em docs/smp/references/conceitos por ID, Marés em references/mares. Primeiras novas imagens de Farol, Campos e Favela. Demais em preparação.
+
+- 19/12 · S11-1912-03B · ilha_do_cassino · referência disponível no principal em docs/smp/references/conceitos/ilha_do_cassino.png. Consultar antes da implantação. A principal integra o trecho da ficha sobre a imagem.
+
+- 19/12 · S11-1912-03B · ilha_pirata · referência disponível no principal em docs/smp/references/conceitos/ilha_pirata.png. Consultar antes da implantação. A principal integra o trecho da ficha sobre a imagem.
+
+- 19/12 · B · Integrei o balcão pelo counterSite de cada perfil em NaturalWorldGameTests, preservando a prova do bloco. Lote visual de Marés, Correios, Moinhos, Guarda-Chuva e Campos iniciado. Continuar as demais sem aguardar. Preguiça e Estações têm mudanças de atividade integradas, reservadas para prova funcional específica.
+
+- 19/12 · S11-1912-03B · Marés f22_ynrn, trapiches visíveis mas água escura, pouca iluminação e telhados dispersos na encosta. Conferir também apoios dos postos tide_chemist e tide_fisher. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f22_ynrn/leve/screenshots. Priorizar conclusão das dez ilhas atribuídas. Entregas parciais continuam sob sua responsabilidade. Não encerrar no primeiro giro.
+
+- 19/12 · S11-1912-03B · f22_ynrn · seed 2235 · ilha_do_guarda_chuva · Vista do mar oculta a formação, a copa parece um platô de solo, casas no escuro entre troncos. Buscar encaixe ribeirinho e visada, luz sob copa e cortina na borda. Conferir evidence e leve/screenshots no cliente salvo da rodada. Devolver correção por ID. Próxima prova apenas onde mudar.
+
+- 19/12 · S11-1912-03B · ilha_tropical · referência disponível no principal em docs/smp/references/conceitos/ilha_tropical.png. Consultar antes da implantação. A principal integra o trecho da ficha sobre a imagem.
+
+- 19/12 · S11-1912-03B · ilha_violao · referência disponível no principal em docs/smp/references/conceitos/ilha_violao.png. Consultar antes da implantação. A principal integra o trecho da ficha sobre a imagem.
+
+- 19/12 · S11-1912-03B · ilha_linda · referência disponível no principal em docs/smp/references/conceitos/ilha_linda.png. Consultar antes da implantação. A principal integra o trecho da ficha sobre a imagem.
+
+- 19/12 · S11-1912-03B · ilha_do_amor · referência disponível no principal em docs/smp/references/conceitos/ilha_do_amor.png. Consultar antes da implantação. A principal integra o trecho da ficha sobre a imagem.
+
+- **URGENTE · S11-1912-03C · ilha_do_parque · 14h56**. Pedido resolvido, consultar Ordens acima. Abrir AGORA os dois PNG do autor já disponíveis no checkout compartilhado C:/Projetos/Mod/PiratesWorldGen/docs/smp/references/autor-1912/roda-gigante.png e montanha-russa.png. Confirmar recebimento. Implementar as duas peças e a ligação, mantendo em paralelo os outros nove IDs. Não aguardar QA para avançar. Principal assume integralmente testes e leitura de saves.
+
+- 19/12 · 14h–15h · 0 IDs implementados completos, 0 testados como completos, 0 aprovados. Déficit 10. Continuar os dez em paralelo, manter exclusividade e entregar correções por ID.
+
+- 19/12 · Ordem D nas Ordens. Marés e Guarda-Chuva primeiro. Parque e encaixes simples em paralelo.
+
+- S11-1912-03E · ilha_do_guarda_chuva · correção prioritária do autor. A formação superior deve cobrir a ilha inteira de costa a costa como na referência, inclusive longe do coreto. ik5b46rx, seed 2235, centro 22004,4475 raio 669. SmpUmbrella.grow usa raio 36 e corte 52 em torno do coreto 22134,79,4954. Reprovado. Usar a forma real da ilha por seed e margem, não um disco sobre a vila. Gerar por chunk ativo em toda a extensão, fora do filtro local de SmpRoutes.nearby. Manter vão habitável, vegetação e relevo naturais, luz, raízes, nervuras e quedas costeiras. Conferir nesta revisão a exposição à chuva da atividade. Escopo SmpUmbrella.java, ficha e patch individual dos pontos compartilhados. Provar dimensões e continuidade nos quatro quadrantes. Ver docs/smp/references/conceitos/ilha_do_guarda_chuva.png e references/autor-1912/guarda-chuva-reprovada.png. Devolver commit, medidas, compileJava e mudança. QA exclusivo da principal.
+
+- S11-1912-03F · Transferência imediata e integral de ilha_do_cassino e ilha_pirata para ilha-05. Não editar mais esses IDs. Preservar os commits anteriores já integrados na base 390d05e. Manter os demais IDs, inclusive a prioridade da copa de ilha_do_guarda_chuva.
+
+- 19/12 · S11-1912-03E · ilha_do_guarda_chuva · d361634. Copa e alterações compartilhadas aplicadas no checkout principal. Reservar para o lote a verificação da cobertura até as quatro margens, fontes, iluminação, vão e travessia sob chuva. Sem aprovação pela malha calculada. Seguir nos outros IDs.
+
+- 19/12 · f8g6gtfz · seed 2235, QA iniciado pela principal. ilha_do_guarda_chuva, ilha_do_parque, ilha_das_mares, ilha_da_favela, ilha_tropical, ilha_violao. Sem aceite nesta etapa. Avançar nas demais pendências.
+
+- 19/12 · ilha_do_guarda_chuva · f8g6gtfz · seed 2235 · d361634. Panorama e mar não terminaram de renderizar às 22h00m25 e 22h01m15. Destino mostra cortina de água que oculta a vila. Na foto sea_hut o solo está quase preto e só o núcleo das lanternas aparece. Preservar a cobertura de costa a costa exigida. Reduzir fluxo de água sobre o desembarque e custo das quedas, iluminar a trilha e a vila sob a copa conforme conceito. Medir visadas do barco e a travessia sob chuva. Manter o entorno. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/gradle.log e leve/screenshots/*-ilha_do_guarda_chuva-*.png. Retestar só o que mudar.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_do_guarda_chuva · [7 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_do_guarda_chuva.jpg) · Destino dentro da água. Vila quase preta sob a copa, quatro vistas expiraram e faltou mapa. Preservar a extensão costa a costa, aliviar as quedas sobre a rota e trazer luz ao nível da trilha. Conferir bordas, coreto e noite.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_do_parque · [11 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_do_parque.jpg) · Roda e embarque legíveis no chão. Mar mostra só encosta e a clareira parece vazia. Aproximar a silhueta da enseada e integrar a estação à pista. Preservar o circuito de 80 trilhos, 71 energizados, altura máxima 32, verificado em park-continuidade.log. Conferir chegada e esconderijo.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_das_mares · [15 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_das_mares.jpg) · Arco, caveira e cascata reconhecíveis. A enseada ainda tem poucos volumes e a iluminação do cais não acompanha os telhados da referência porto.png. Integrar serviços à frente portuária e conferir do barco e à noite. Preservar a passagem comprovada.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_da_favela · [12 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_da_favela.jpg) · Vista mar sem casario, clareira de pedra extensa e moradias esparsas. Conferir diferenças no alehouse em routes-ilha_da_favela.log, distinguir paleta intencional de perda real. Distribuir fachadas nos desníveis e conferir vielas a pé.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_tropical · [15 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_tropical.jpg) · Dez aldeões e lotes íntegros. A praia esconde a pousada e as casas se confundem sob as copas. Ajustar relação com a enseada sem remover palmeiras. Conferir desembarque até os serviços.
+
+- 19/12 · f8g6gtfz · seed 2235 · ilha_violao · [6 capturas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-f8g6gtfz/evidence/comparacoes/ilha_violao.jpg) · Mapa parcial mostra corpo e braço, cordas iluminadas. wood_camp recusado [548,-292]. Procurar clareira com apoio, conferir acampamento e ligação às cordas.
+
+- Principal · 22h50 · Guarda-Chuva e Violão retomados em ofn5fnog, base até da1b550. O marco ausente foi o templo grego. Corrigi o acesso à lista vazia e ajustei o intervalo das luzes de Guarda-Chuva de 5 para o mínimo de 6. Complementos posteriores seguem para novo corte.
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_do_guarda_chuva · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_do_guarda_chuva.jpg) · Seis lotes íntegros e cinco moradores em `ilha_do_guarda_chuva-routes.txt`; borda inferior da copa de basalto com lanternas visível acima do coreto em `rua.png` e 78/81 chunks ao redor da vila com basalto acima de Y96. Quatro cenas expiraram sem renderizar (`panorama`, `mar`, `posto-apiary`, `vila`), sem mapa salvo e sem confirmação de cobertura nos quatro quadrantes ou das quedas na água (`Y>=112` sem água na amostra da vila). Em `destino`, `picnic` e `noite` a encosta sob a copa continua muito escura em relação ao conceito. Investigar o custo de iluminação/malha da copa que travou as quatro câmeras e reforçar luz quente ao longo da trilha e das casas sem raspar a mata. Reteste de chegada, panorama, mapa e chuva após correção efetiva. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).
+
+- Principal · 19/12 · ofn5fnog · seed 2235 · ilha_violao · [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/comparacoes/ilha_violao.jpg) · Seis vistas e mapa parcial (1209/3510) confirmando silhueta de violão e lagoa circular. `wood_camp` implantou em `(8776,79,-4664)` com fogueira e barril `tpirateswg:chests/ilha_violao_cordas` confirmados no salvo, porém encoberto sob copas fechadas na foto do posto. A bancada de cordas e a oficina ficam num gramado plano distante da lagoa e sem trilha até a praia ou o braço; `mar.png` não revela a lagoa nem o pavilhão e `chao.png` enquadrou barranco de areia. Aproximar a oficina/cordas da margem da lagoa como no conceito, abrir visada legível do acampamento no braço sem raspar a mata e manter prova funcional das seis linhas, afinação e disco Mall no próximo lote alterado. [Registro](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ofn5fnog/evidence/gradle.log).

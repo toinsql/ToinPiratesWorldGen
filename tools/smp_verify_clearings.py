@@ -477,6 +477,11 @@ def verify(run, island, require_fleet=False):
                 expected = "minecraft:stone_bricks"
             if expected == "minecraft:cobweb":
                 continue
+            if island == "ilha_real_dominada" and name == "keep":
+                if expected == "minecraft:snow":
+                    continue
+                if expected in ("minecraft:ice", "minecraft:snow_block"):
+                    expected = "minecraft:andesite"
             pos = int(index)
             u, v, y = pos%width, pos//width%length, pos//(width*length)
             w, l = width, length

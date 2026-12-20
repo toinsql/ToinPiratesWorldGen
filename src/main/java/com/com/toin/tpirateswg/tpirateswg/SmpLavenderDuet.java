@@ -34,6 +34,9 @@ final class SmpLavenderDuet {
             cells.add(new SmpModels.Cell(x,0,z,(x==5?Blocks.STONE_BRICKS:Blocks.SPRUCE_PLANKS).defaultBlockState()));
             if(z==7)cells.add(new SmpModels.Cell(x,1,z,north));
         }
+        for(int x:new int[]{4,6}) {
+            cells.add(new SmpModels.Cell(x,1,8,Blocks.LANTERN.defaultBlockState()));
+        }
         for(int x:new int[]{1,9})for(int n=0;n<8;n++) {
             var backing=x==1?Blocks.DIRT:Blocks.PACKED_ICE;
             var instrument=x==1?net.minecraft.world.level.block.state.properties.NoteBlockInstrument.HARP
@@ -47,6 +50,26 @@ final class SmpLavenderDuet {
         turns[0]=new SmpModels.Model(11,17,cells.toArray(SmpModels.Cell[]::new));
         for(int i=1;i<4;i++)turns[i]=turns[i-1].clockwise();
         return turns;
+    }
+
+    static SmpPathfinder.Point cluster(String name,SmpRoutes.Site stage) {
+        int side=switch(name) {
+            case "bard" -> -18;
+            case "ilha_da_musica_ensaios" -> 19;
+            case "ilha_da_musica_moradia" -> -27;
+            default -> 30;
+        };
+        int behind=switch(name) {
+            case "bard","ilha_da_musica_ensaios" -> -4;
+            case "ilha_da_musica_moradia" -> -20;
+            default -> -27;
+        };
+        return switch(stage.turn()) {
+            case 1 -> new SmpPathfinder.Point(stage.x()-behind,stage.z()+side);
+            case 2 -> new SmpPathfinder.Point(stage.x()-side,stage.z()-behind);
+            case 3 -> new SmpPathfinder.Point(stage.x()+behind,stage.z()-side);
+            default -> new SmpPathfinder.Point(stage.x()+side,stage.z()+behind);
+        };
     }
 
     static double coastScore(SmpRoutes.Site stage,NaturalIslands.Island island,

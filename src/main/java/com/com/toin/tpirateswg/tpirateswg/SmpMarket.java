@@ -124,7 +124,8 @@ final class SmpMarket implements Merchant {
                             region.theme().equals("mangrove")?10:12));
         }
         return switch(i.biomeIndex()) {
-            case SmpTerrain.GUITAR -> new BlockPos(i.x(),SmpSalmoura.floor(i.biomeIndex(),0,-32)+1,i.z()-28);
+            case SmpTerrain.GUITAR -> new BlockPos(i.x(),SmpSalmoura.floor(i.biomeIndex(),0,-32)+1,
+                    i.z()+SmpGuitarCamp.workshopOffset(i)-28);
             case SmpTerrain.FIELDS -> new BlockPos(i.x()+4,SmpFields.floor(4,-5)+1,i.z()-5);
             case SmpTerrain.ARCHERY -> SmpArcheryVillage.counter(i);
             case SmpTerrain.MUSIC, SmpTerrain.RESORT -> new BlockPos(i.x()+9,
@@ -203,7 +204,11 @@ final class SmpMarket implements Merchant {
                 var farm=SmpFieldsCoast.plan(generator,island,player.serverLevel(),player.serverLevel().getChunkSource().randomState());
                 counter=farm==null?null:farm.counter();
             } else counter=districtCounter(player.serverLevel(),island,district);
-            if(!pos.equals(counter))return;
+            if(!pos.equals(counter)) {
+                // Previously generated stages keep their original notes and counter.
+                if(kind!=SmpTerrain.GUITAR || !pos.equals(new BlockPos(island.x(),
+                        SmpSalmoura.floor(kind,0,-32)+1,island.z()-28)))return;
+            }
         }
         if (kind==SmpTerrain.GUITAR) {
             var room=player.serverLevel();

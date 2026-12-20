@@ -107,8 +107,31 @@ def arena():
     put(*COUNTER, "fletching_table")
     put(*CACHE, "chest;facing=south")
 
-    # The back wall's painted mouth is a passage through to the north side.
-    face(-34, interior=True)
+    # Proscenium set ahead of the wall. Its arch stays open for the last gate.
+    for x in range(-14, 15):
+        for y in range(2, 24):
+            radius = (x / 14.5) ** 2 + ((y - 12) / 12) ** 2
+            if .71 < radius <= 1 and not (y <= 8 and abs(x) <= 7):
+                put(x, y, -33, "polished_blackstone" if (x+y)%5 else GOLD)
+    face(-33, interior=True)
+    for x in (-5, 5):
+        put(x, 13, -32, "shroomlight")
+        put(x, 14, -32, "red_stained_glass")
+    for x in (-11, 11):
+        for y in (5, 10, 16, 20):
+            put(x, y, -31, "shroomlight")
+    # Illuminated posts alternate along the lowest row and the upper aisles.
+    for n in range(24):
+        a=n*pi/12
+        x,z=round(26*cos(a)),round(26*sin(a))-2
+        if abs(x)<=5:continue
+        if (x, 2, z) not in blocks:put(x, 2, z, "spruce_planks")
+        put(x, 3, z, "spruce_fence")
+        put(x, 4, z, "lantern")
+        x,z=round(32*cos(a)),round(32*sin(a))-2
+        if abs(x)>5:
+            if (x, 7, z) not in blocks:put(x, 7, z, "spruce_fence")
+            put(x, 8, z, "lantern")
     for x in (-9, 9):
         for z in (20, 12, -15, -22):
             upright(x, z, 6, RED)
