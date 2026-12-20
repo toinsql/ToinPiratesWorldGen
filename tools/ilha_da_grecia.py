@@ -1,12 +1,15 @@
 """Import the author's local copy of Losenoc's Ancient Greek House for private SMP use."""
 import argparse
+import gzip
+import io
 import hashlib
 from pathlib import Path
+from zipfile import ZipFile
 
 import nbtlib as nb
 import numpy as np
 
-from smp_kingdom import packed, state
+from smp_kingdom import packed, state, template
 
 
 def indices(data, count):
@@ -65,13 +68,64 @@ def prepare(path):
     return model
 
 
+def coastal_house(archive, filename):
+    path="data/ctov/structure/village/desert_oasis/house/"+filename+".nbt"
+    model=nb.File.parse(io.BytesIO(gzip.decompress(archive.read(path))))
+    palette, grid=template(model)
+    plaster={
+        "chiseled_sandstone":"chiseled_quartz_block",
+        "cut_sandstone":"quartz_bricks",
+        "smooth_sandstone":"smooth_quartz",
+        "smooth_sandstone_slab":"smooth_quartz_slab",
+        "smooth_sandstone_stairs":"smooth_quartz_stairs",
+        "sandstone_wall":"diorite_wall",
+        "green_bed":"blue_bed",
+    }
+    for i, original in enumerate(list(palette)):
+        name=str(original["Name"]).removeprefix("minecraft:")
+        props={k:str(v) for k,v in original.get("Properties",{}).items()}
+        if name=="jigsaw":
+            for cell in model["blocks"]:
+                if int(cell["state"])!=i:
+                    continue
+                x,y,z=map(int,cell["pos"])
+                brick=str(cell["nbt"]["final_state"])
+                known={
+                    "minecraft:spruce_planks":state("spruce_planks",{}),
+                    "minecraft:smooth_sandstone_stairs":state("smooth_quartz_stairs",{"facing":"north"}),
+                }
+                if brick not in known:
+                    raise ValueError(brick)
+                grid[y,z,x]=len(palette)
+                palette.append(known[brick])
+        elif name in plaster:
+            palette[i]=state(plaster[name],props)
+        elif name in {"spruce_slab","spruce_stairs"}:
+            roof=grid[6:]
+            roof[roof==i]=len(palette)
+            palette.append(state("brick_"+name.split("_")[1],props))
+        elif name=="campfire":
+            palette[i]=state(name,props|{"lit":"false"})
+    result=packed(palette,grid)
+    names=[str(result["palette"][i]["Name"]) for i in result["states"]]
+    assert names.count("minecraft:blue_bed")==({"med_2":4,"small_4":2}[filename])
+    assert names.count("minecraft:spruce_door")==2
+    print(filename,list(map(int,result["size"])),len(names))
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Private config/tpirateswg/smp-structures directory")
     parser.add_argument("--source", type=Path, default=Path("F:/Structure Pack/29465.schem"))
+    parser.add_argument("--ctov", type=Path)
     args = parser.parse_args()
     model = prepare(args.source)
     print(list(map(int, model["size"])), len(model["pos"]))
+    data={"ilha_da_grecia_casa":model}
+    with ZipFile(args.ctov or args.directory/"ilhas/ct-overhaul-village.zip") as source:
+        for role, path in (("terraco","small_4"),("encosta","med_2")):
+            data["ilha_da_grecia_"+role]=coastal_house(source,path)
     out = args.directory / "ilha_da_grecia.nbt"
     with out.open("xb") as stream:
-        nb.File({"ilha_da_grecia_casa": model}).save(stream, gzipped=True)
+        nb.File(data).save(stream, gzipped=True)

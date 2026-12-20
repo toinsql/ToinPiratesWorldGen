@@ -167,7 +167,8 @@
     "id": "baratie",
     "kind": -34,
     "theme": "galley",
-    "layout": "awaiting_vessel",
+    "layout": "offshore_vessel",
+    "market": [0, 5, 19],
     "landmark": "kitchen",
     "outposts": [
       "fishing",
@@ -402,7 +403,7 @@
     },
     "outposts": [
       "picnic",
-      "apiary", "ilha_da_grecia_casa"
+      "apiary", "ilha_da_grecia_casa", "ilha_da_grecia_terraco", "ilha_da_grecia_encosta"
     ],
     "trade": [
       "honey_bottle",
@@ -445,6 +446,7 @@
     "layout": "wild",
     "landmark": "picnic",
     "outposts": [
+      "picnic",
       "apiary",
       "season_stall"
     ],
@@ -593,7 +595,7 @@
     "spread": 0.39,
     "landmark": "ilha_dos_peixes_defumador",
     "marketBlock": "minecraft:crafting_table",
-    "outposts": ["ilha_dos_peixes_trapiche"],
+    "outposts": ["ilha_dos_peixes_trapiche", "ilha_dos_peixes_cabana_rede", "ilha_dos_peixes_cabana_remo"],
     "trade": [
       "salmon",
       "4",
@@ -633,7 +635,7 @@
     "streets": {
       "road": "grain_road",
       "lamp": "tide_reed_light",
-      "lampSpacing": 8,
+      "lampSpacing": 6,
       "innerRadius": 12,
       "outerRadius": 23,
       "branches": 5,
@@ -653,6 +655,9 @@
     "market": [-11, 1, 21],
     "marketBlock": "minecraft:smithing_table",
     "uniqueClearings": true,
+    "fleet": [
+      {"model": "wreck_mast", "draft": 4, "minDepth": 6, "distance": 12}
+    ],
     "outposts": [
       "saw",
       "garden_ruin",
@@ -900,7 +905,7 @@
       "innerRadius": 20, "outerRadius": 68, "branches": 3,
       "counterSite": "bard", "faceNetwork": true
     },
-    "outposts": ["bard", "apiary"],
+    "outposts": ["bard", "apiary", "ilha_da_musica_moradia", "ilha_da_musica_ensaios"],
     "trade": ["lapis_lazuli","12","music_disc_cat","1","note_block","6","music_disc_blocks","1"]
   }
 ]

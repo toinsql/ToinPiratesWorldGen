@@ -112,7 +112,8 @@ final class SmpMarket implements Merchant {
     static BlockPos localCounter(NaturalIslands.Island i) {
         var region=SmpPorts.get(i.biomeIndex());
         if(region!=null) {
-            if(region.awaitingVessel() || region.repeat() || region.routes()) return null;
+            if (region.offshoreVessel()) return SmpBaratie.counter(i);
+            if(region.repeat() || region.routes()) return null;
             var market=region.market();
             if(market!=null) return new BlockPos(region.centerX(i)+market.get(0),
                     region.floor()-region.depth()+market.get(1),region.centerZ(i)+market.get(2)+(region.theme().equals("tide")?SmpTideCoast.grottoZ():0));
@@ -142,10 +143,23 @@ final class SmpMarket implements Merchant {
         return null;
     }
 
+    private static BlockPos districtCounter(net.minecraft.server.level.ServerLevel level,
+                                           NaturalIslands.Island island,SmpPorts district) {
+        if(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen
+                && SmpClownPlacement.active(gen.naturalBiomes(),island))
+            return SmpClownRun.counter(level,gen,island);
+        if(district!=null && district.theme().equals("seasons")
+                && level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen
+                && gen.naturalBiomes().chart().atlas.version()==2)
+            return SmpSeasonCamp.counter(gen,island,level);
+        return district!=null && district.routes()?SmpRoutes.counter(level,island):localCounter(island);
+    }
+
     /** Existing counters embedded in the scenery have no merchant entity to identify them. */
     static void showCounter(ServerPlayer player, NaturalIslands.Island island, SmpPorts region) {
-        if(region==null || (!region.routes() && region.market()==null) || player.containerMenu!=player.inventoryMenu)return;
-        var pos=region.routes()?SmpRoutes.counter(player.serverLevel(),island):localCounter(island);
+        if(region==null || (!region.routes() && region.market()==null && island.biomeIndex()!=SmpClownPlacement.KIND)
+                || player.containerMenu!=player.inventoryMenu)return;
+        var pos=districtCounter(player.serverLevel(),island,region);
         if(pos==null || !pos.closerToCenterThan(player.position(),8))return;
         var level=player.serverLevel();
         if(!level.hasChunkAt(pos) || !level.getBlockState(pos).is(region.counterBlock()))return;
@@ -156,8 +170,10 @@ final class SmpMarket implements Merchant {
         if(player.tickCount%60==0 && player.canInteractWithBlock(pos,0)
                 && player.pick(player.blockInteractionRange(),1,false) instanceof net.minecraft.world.phys.BlockHitResult hit
                 && hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK && hit.getBlockPos().equals(pos))
-            player.displayClientMessage(region.stilts()
-                    ? Component.translatableWithFallback("market.tpirateswg.hint_fish",
+            player.displayClientMessage(island.biomeIndex()==SmpClownPlacement.KIND
+                    ? Component.translatableWithFallback("market.tpirateswg.hint_clown",
+                            "Bastidores · troque olhos de aranha ou ossos com a mão vazia.")
+                    : region.stilts() ? Component.translatableWithFallback("market.tpirateswg.hint_fish",
                             "Troque salmão ou bacalhau com a mão vazia. Agache para fabricar.")
                     : Component.translatable(region.routes() || region.layout().equals("wild") || region.layout().equals("grotto")?
                     "market.tpirateswg.hint_"+region.theme():region.quarter()!=null?"market.tpirateswg.royal_hint":region.amphitheatre()
@@ -186,7 +202,7 @@ final class SmpMarket implements Merchant {
             if(kind==SmpTerrain.FIELDS && source.chart().atlas.version()==2) {
                 var farm=SmpFieldsCoast.plan(generator,island,player.serverLevel(),player.serverLevel().getChunkSource().randomState());
                 counter=farm==null?null:farm.counter();
-            } else counter=district!=null && district.routes()?SmpRoutes.counter(player.serverLevel(),island):localCounter(island);
+            } else counter=districtCounter(player.serverLevel(),island,district);
             if(!pos.equals(counter))return;
         }
         if (kind==SmpTerrain.GUITAR) {

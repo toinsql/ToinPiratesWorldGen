@@ -361,6 +361,11 @@ final class SmpTrials {
         if(player.tickCount%4==0 && p!=null && p.theme().equals("tide") && !player.isCreative()
                 && g.naturalBiomes().chart().atlas.version()==2 && SmpTideCoast.near(island,p,pos.getX(),pos.getZ(),0))
             secrets(player,island,p);
+        if(SmpClownPlacement.active(g.naturalBiomes(),island)) {
+            runs.remove(player);
+            SmpClownRun.visit(player,g,island);
+            return;
+        }
         var c=p==null?null:course(p.theme());
         if(p!=null && p.amphitheatre() && player.isCreative()) {
             runs.remove(player);
@@ -385,7 +390,7 @@ final class SmpTrials {
             courseY = site.y();
             courseZ = site.z();
         }
-        if(c==null || Math.abs(pos.getX()-courseX)>32 || Math.abs(pos.getZ()-courseZ)>220) {
+        if(c==null || Math.abs(pos.getX()-courseX)>32 || Math.abs(pos.getZ()-courseZ)>(p.routes() && p.theme().equals("naval")?224:220)) {
             runs.remove(player);return;
         }
         boolean sail=c.name.equals("naval"),rail=c.name.equals("park");
@@ -396,7 +401,13 @@ final class SmpTrials {
         if(r!=null && (r.course!=c || now-r.start>2400)){runs.remove(player);r=null;}
         int index=r==null?0:r.next%c.gates.size();
         var gate=c.gates.get(index);
-        var center=new BlockPos(courseX+gate.x,(sail?65:courseY)+gate.h,courseZ+gate.z);
+        BlockPos center;
+        if(sail && p.routes()) {
+            var level=player.serverLevel();
+            var planned=SmpNavalWorkshop.gates(g,island,p,level,level.getChunkSource().randomState());
+            if(planned.size()!=c.gates.size())return;
+            center=planned.get(index);
+        } else center=new BlockPos(courseX+gate.x,courseY+gate.h,courseZ+gate.z);
         if(p.amphitheatre()) {
             if(player.tickCount%10==0 && center.closerToCenterThan(player.position(),62))
                 player.serverLevel().sendParticles(player,net.minecraft.core.particles.ParticleTypes.END_ROD,

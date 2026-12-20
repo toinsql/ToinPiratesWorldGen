@@ -41,7 +41,8 @@ final class SmpMailDelivery {
                 || !chart.definition(island).id().equals("ilha_dos_correios")) return;
         var level=event.getLevel();
         var block=level.getBlockState(pos).getBlock();
-        if(block!=Blocks.LECTERN && block!=Blocks.CARTOGRAPHY_TABLE && block!=Blocks.FLETCHING_TABLE)return;
+        if(block!=Blocks.LECTERN && block!=Blocks.CARTOGRAPHY_TABLE
+                && block!=Blocks.FLETCHING_TABLE && block!=Blocks.CHEST)return;
         var lots=generator.routes.plan(generator,island,player.serverLevel(),player.serverLevel().getChunkSource().randomState());
         var station=lots.stream().filter(lot->Math.abs(lot.x()-pos.getX())<=lot.model().width()/2
                 && Math.abs(lot.z()-pos.getZ())<=lot.model().length()/2)
@@ -52,7 +53,8 @@ final class SmpMailDelivery {
         boolean tower=station.name().equals("mail_tower") && block==Blocks.CARTOGRAPHY_TABLE && matches(level,pos,TOWER);
         boolean cart=station.name().equals("mail_cart") && block==Blocks.CARTOGRAPHY_TABLE && matches(level,pos,CART);
         boolean delivery=station.name().equals("mail_quills") && block==Blocks.FLETCHING_TABLE && matches(level,pos,WORKSHOP);
-        if(!pickup && !tower && !cart && !delivery) return;
+        boolean sorting=station.name().equals("mail_sorters") && block==Blocks.CHEST;
+        if(!pickup && !tower && !cart && !delivery && !sorting) return;
         var root=player.getPersistentData();
         var data=root.getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
         int stage=data.getInt(STAGE);
@@ -66,6 +68,7 @@ final class SmpMailDelivery {
         }
         String first=data.getString(FIRST);
         if(stage>=3) message="complete";
+        else if(sorting) message=stage==0?"need_pickup":stage==1?"need_route":"need_delivery";
         else if(pickup && stage==0) {
             data.putInt(STAGE,1);
             message=first.isEmpty() ? "pickup" : first.equals("tower") ? "need_cart" : "need_tower";

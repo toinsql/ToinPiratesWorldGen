@@ -44,6 +44,8 @@ final class SmpGrainIsland {
         grove(chunk,island,mill,sites);
         if(Math.abs(cp.getMiddleBlockX()-mill.x())>66 || Math.abs(cp.getMiddleBlockZ()-mill.z())>66)return;
         var pos=new BlockPos.MutableBlockPos();
+        record Bed(int x,int z,int y) {}
+        var beds=new java.util.LinkedHashMap<Bed,java.util.List<BlockPos>>();
         for(int x=cp.getMinBlockX();x<=cp.getMaxBlockX();x++)
             for(int z=cp.getMinBlockZ();z<=cp.getMaxBlockZ();z++) {
                 int dx=x-mill.x(), dz=z-mill.z();
@@ -55,10 +57,31 @@ final class SmpGrainIsland {
                 if(y<65 || y>mill.y()+2 || !chunk.getBlockState(pos.set(x,y+1,z)).isAir()
                         || !chunk.getBlockState(pos.setY(y+2)).isAir())continue;
                 if(!soil(chunk.getBlockState(pos.setY(y))))continue;
-                chunk.setBlockState(pos,Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE,7),false);
-                chunk.setBlockState(pos.setY(y+1),((net.minecraft.world.level.block.CropBlock)Blocks.WHEAT)
+                var bed=new Bed((x&15)/8,(z&15)/8,y);
+                beds.computeIfAbsent(bed,key->new java.util.ArrayList<>()).add(new BlockPos(x,y,z));
+            }
+        // Select a covered water source on each level from the actual free cells.
+        // Every crop it feeds is at most four blocks away in each horizontal axis.
+        for(var cells:beds.values()) {
+            BlockPos water=null;
+            int best=0;
+            for(var candidate:cells) {
+                int coverage=0;
+                for(var other:cells)if(Math.abs(other.getX()-candidate.getX())<=4
+                        && Math.abs(other.getZ()-candidate.getZ())<=4)coverage++;
+                if(coverage>best) {best=coverage;water=candidate;}
+            }
+            if(best<4)continue;
+            chunk.setBlockState(water,Blocks.OAK_SLAB.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED,true),false);
+            for(var at:cells) {
+                if(at.equals(water) || Math.abs(at.getX()-water.getX())>4
+                        || Math.abs(at.getZ()-water.getZ())>4)continue;
+                chunk.setBlockState(at,Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE,7),false);
+                chunk.setBlockState(at.above(),((net.minecraft.world.level.block.CropBlock)Blocks.WHEAT)
                         .getStateForAge(7),false);
             }
+        }
     }
 
     private static boolean soil(net.minecraft.world.level.block.state.BlockState state) {
@@ -74,14 +97,17 @@ final class SmpGrainIsland {
         var cp=chunk.getPos();
         int cx=cp.getMiddleBlockX(),cz=cp.getMiddleBlockZ();
         int dx=cx-mill.x(),dz=cz-mill.z();
-        if(dz>62 || dz< -118 || Math.abs(dx)>126 || dz> -32 && Math.abs(dx)<63
-                || island.interior(cx,cz)<28)return;
+        // Trees behind the settlement frame the blades. On the seaward flanks,
+        // keep the central sightline and the cultivated field strips open.
+        boolean front=dz>=-24;
+        if(dz>94 || dz< -118 || Math.abs(dx)>126
+                || front && Math.abs(dx)<48 || island.interior(cx,cz)<24)return;
         var rng=new java.util.SplittableRandom(island.salt()^cp.toLong());
-        if(NaturalIslands.noise(island.salt(),cx/44.,cz/44.)+rng.nextDouble()<.48)return;
+        if(NaturalIslands.noise(island.salt(),cx/44.,cz/44.)+rng.nextDouble()<(front?.24:.48))return;
         var pos=new BlockPos.MutableBlockPos();
         boolean tall=rng.nextBoolean();
-        search: for(int attempt=0;attempt<12;attempt++) {
-            var m=SmpModels.coastal(tall && attempt<6?"grain_oak_medium":"grain_oak_small",rng.nextInt(4));
+        search: for(int attempt=0;attempt<24;attempt++) {
+            var m=SmpModels.coastal(tall && attempt<8?"grain_oak_medium":"grain_oak_small",rng.nextInt(4));
             if(m==null || m.width()>16 || m.length()>16)continue;
             int left=cp.getMinBlockX()+rng.nextInt(17-m.width());
             int north=cp.getMinBlockZ()+rng.nextInt(17-m.length());

@@ -272,6 +272,9 @@ def main():
         encounters = json.loads((ROOT/"src/main/resources/data/tpirateswg/island_encounters.json").read_text("utf8"))
         required_encounters = [(key, rule["structure"]) for key in args.island for rule in encounters.get(key, [])]
         if not args.full_pack:
+            if "ilha_do_farol" in args.island and "t_and_t" not in args.mod:
+                # SmpLighthouseWreck reads the cargo from Towns and Towers.
+                args.mod.append("t_and_t")
             for key in args.island:
                 for rule in encounters.get(key, []):
                     if rule["mod"] not in args.mod:
@@ -339,6 +342,12 @@ def main():
         greek = coast_library.with_name("ilha_da_grecia.nbt")
         if "ilha_da_grecia" in args.island or (ROOT/"run"/greek).is_file():
             shutil.copyfile(ROOT/"run"/greek, game/greek)
+        for owner, filename in (("baratie", "baratie.nbt"),
+                                ("ilha_da_musica", "ilha_da_musica.nbt"),
+                                ("ilha_dos_peixes", "ilha_dos_peixes_cabanas.nbt")):
+            private = coast_library.with_name(filename)
+            if owner in args.island or (ROOT/"run"/private).is_file():
+                shutil.copyfile(ROOT/"run"/private, game/private)
         fish = coast_library.with_name("ilha_dos_peixes.nbt")
         if "ilha_dos_peixes" in args.island or (ROOT/"run"/fish).is_file():
             shutil.copyfile(ROOT/"run"/fish, game/fish)

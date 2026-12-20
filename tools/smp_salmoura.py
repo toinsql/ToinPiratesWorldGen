@@ -538,6 +538,17 @@ def prepare():
     models.update(clover_models())
     from ilha_dos_estaleiros_abandonados import model as drydock
     models["wreck_drydock"] = drydock()
+    wreck_jar=ROOT/"run/mods/lithostitched-1.8.1-neoforge-21.1.jar"
+    with wreck_jar.open("rb") as stream:
+        if hashlib.file_digest(stream,"sha256").hexdigest()!=inventory[wreck_jar.name]["sha256"]:
+            raise ValueError("Review the degraded ship")
+    with zipfile.ZipFile(wreck_jar) as archive:
+        root=nb.File.parse(io.BytesIO(gzip.decompress(archive.read(
+            "overlay.breaks_seed_parity/data/minecraft/structure/shipwreck/with_mast_degraded.nbt"))))
+        if root.get("entities"):
+            raise ValueError("Unexpected ship entities")
+        palette,grid=template(root)
+        models["wreck_mast"]=packed(palette,grid[:13])
     from smp_clover import models as reference_clovers
     models.update(reference_clovers())
     models["tide_grotto"] = tide_grotto()

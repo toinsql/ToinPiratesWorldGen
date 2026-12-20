@@ -408,7 +408,7 @@ final class SmpSalmoura {
                 if(Math.max(Math.abs(dx),Math.abs(dz))!=r)continue;
                 int x=cp.getMiddleBlockX()+dx,z=cp.getMiddleBlockZ()+dz;
                 int left=x-m.width()/2,north=z-m.length()/2;
-                int rim=site.model().equals("sea_pair") && i.biomeIndex()==SmpPorts.kind("ilha_do_farol")?0:1;
+                int rim=i.biomeIndex()==GUITAR || site.model().equals("sea_pair") && i.biomeIndex()==SmpPorts.kind("ilha_do_farol")?0:1;
                 if(left<cp.getMinBlockX()+rim || north<cp.getMinBlockZ()+rim
                         || left+m.width()+rim>cp.getMaxBlockX()+1 || north+m.length()+rim>cp.getMaxBlockZ()+1)continue;
                 if(i.biomeIndex()==MEADOW) {
@@ -440,15 +440,13 @@ final class SmpSalmoura {
         boolean checkVoxels=k==GUITAR && name.equals("wood_camp");
         int lo=320,hi=-64;
         boolean fishing=k==SmpPorts.kind("ilha_pirata") && name.equals("fishing");
-        boolean exactCanopy=fishing || k==SmpPorts.kind("ilha_do_cassino") && (name.equals("bard") || name.equals("bandstand"));
+        boolean exactCanopy=checkVoxels || fishing || k==SmpPorts.kind("ilha_do_cassino") && (name.equals("bard") || name.equals("bandstand"));
         var columns=new java.util.BitSet(m.width()*m.length());
         for(var cell:m.cells())if(!cell.state().isAir())columns.set(cell.z()*m.width()+cell.x());
         if(columns.isEmpty())return false;
         for(int a=columns.nextSetBit(0);a>=0;a=columns.nextSetBit(a+1)) {
             int u=left+a%m.width(),v=north+a/m.width();
-            var heightmap=checkVoxels?net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR:
-                    net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE;
-            int h=c.getHeight(heightmap,u,v);
+            int h=c.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,u,v);
             while(h>62) {
                 var cover=c.getBlockState(p.set(u,h,v));
                 if(!cover.getFluidState().isEmpty() || cover.is(net.minecraft.tags.BlockTags.LEAVES)
@@ -468,7 +466,12 @@ final class SmpSalmoura {
             var soilKey=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(soil.getBlock());
             boolean mapleSoil=k==MAPLES && soilKey.getNamespace().equals("regions_unexplored")
                     && java.util.Set.of("silt_dirt","silt_grass_block","silt_podzol").contains(soilKey.getPath());
-            if(h<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || k==RESORT && soil.is(SAND) || local || mapleSoil || fishing && soil.is(net.minecraft.tags.BlockTags.SAND)))return false;
+            boolean beach=(fishing || k==SmpPorts.kind("ilha_pirata") && name.equals("tent"))
+                    && soil.is(net.minecraft.tags.BlockTags.SAND);
+            boolean rock=k==SmpPorts.kind("ilha_do_cassino") && name.equals("bard")
+                    && soil.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD);
+            boolean forest=k==SmpPorts.kind("ilha_real_dominada") && SmpRealDominadaLanding.forestSoil(soil);
+            if(h<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || k==RESORT && soil.is(SAND) || local || mapleSoil || beach || rock || forest))return false;
             lo=Math.min(lo,h);
             hi=Math.max(hi,h);
             if(hi-lo>1) return false;
@@ -502,6 +505,8 @@ final class SmpSalmoura {
         }
         // A foundation can rest on a one-block step. Never level the site.
         int floor=hi;
+        if(k==SmpPorts.kind("bioma_marsh") && !SmpMarshFishing.touchesChannel(c,left,north,m,floor))
+            return false;
         // Match the turf in the imported CTOV profiles, including the pond bed.
         int buried=switch(name) {
             case "tide_fisher", "sea_orchard" -> 1;

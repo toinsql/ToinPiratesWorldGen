@@ -1274,6 +1274,25 @@ public final class NaturalClientQa {
 
             LogUtils.getLogger().warn("SMP native biome {} {}", id, actual);
             SmpPorts district = SmpPorts.get(island.biomeIndex());
+            if(SmpClownPlacement.active(source,island)) {
+               var arena=generator.clownPlacement.plan(generator,island,level,random);
+               if(arena.isEmpty()) {
+                  if(!requested.contains(","))throw new IllegalStateException("No natural Palhaços arena site");
+                  LogUtils.getLogger().error("No natural Palhaços arena site {}",id);
+                  continue;
+               }
+               var plan=arena.get();
+               var pose=plan.pose();
+               views.add(clownView(id+"-mar",pose,0,7,76,0,13,35));
+               views.add(clownView(id+"-destino",pose,0,8,65,0,15,35));
+               views.add(clownView(id+"-panorama",pose,57,48,52,0,12,0));
+               views.add(clownView(id+"-chao",pose,0,2,22,0,5,-27));
+               views.add(clownView(id+"-noite",pose,8,5,54,0,10,36));
+               views.add(clownView(id+"-pista",pose,-8,3,17,0,3,-27));
+               views.add(clownView(id+"-bastidores",pose,26,2,-6,31,2,-9));
+               views.add(clownView(id+"-saida",pose,0,3,-45,0,6,-33));
+               continue;
+            }
             if (district != null) {
                x = district.centerX(island);
                z = district.centerZ(island);
@@ -1816,17 +1835,26 @@ public final class NaturalClientQa {
                views.add(new Shot(id+"-noite",new Vec3(x+28,top+18,z+47),new Vec3(x,top+8,z),false));
                continue;
             }
-            if (district != null && district.theme().equals("galley")) {
-               views.add(
-                  new NaturalClientQa.Shot(
-                     id + "-chao", new Vec3((double)(x + 6), 67.5, (double)(z + 42)), new Vec3((double)(x + 7), 67.0, (double)(z + 58)), false
-                  )
-               );
-               views.add(
-                  new NaturalClientQa.Shot(
-                     id + "-noite", new Vec3((double)(x + 26), 77.0, (double)(z + 82)), new Vec3((double)x, 70.0, (double)(z + 53)), false
-                  )
-               );
+            if (district != null && district.offshoreVessel()) {
+               views.removeIf(shot -> shot.name().equals(id+"-destino") || shot.name().equals(id+"-mar")
+                   || shot.name().equals(id+"-panorama") || shot.name().equals(id+"-chao")
+                   || shot.name().equals(id+"-noite"));
+               views.add(new Shot(id+"-mar", SmpBaratie.point(island, 0, 2, -100),
+                   SmpBaratie.point(island, 0, 13, -38), false));
+               views.add(new Shot(id+"-panorama", SmpBaratie.point(island, 80, 28, -85),
+                   SmpBaratie.point(island, 0, 9, 0), false));
+               views.add(new Shot(id+"-destino", SmpBaratie.point(island, 100, 68, -7),
+                   SmpBaratie.point(island, 0, 8, 0), false));
+               views.add(new Shot(id+"-popa", SmpBaratie.point(island, -84, 5, 76),
+                   SmpBaratie.point(island, 0, 16, 23), false));
+               views.add(new Shot(id+"-chao", SmpBaratie.point(island, .5, 6.6, -22),
+                   SmpBaratie.point(island, .5, 10, 15), false));
+               views.add(new Shot(id+"-cozinha", SmpBaratie.point(island, 11, 6.6, 22),
+                   SmpBaratie.point(island, 0, 6.4, 25), false));
+               views.add(new Shot(id+"-interiores", SmpBaratie.point(island, .5, 2.6, -23),
+                   SmpBaratie.point(island, .5, 2.1, 15), false));
+               views.add(new Shot(id+"-noite", SmpBaratie.point(island, 88, 22, 19),
+                   SmpBaratie.point(island, 0, 11, 0), false));
             } else if (hill) {
                int base = district.floor() - district.depth();
                views.add(
@@ -2031,6 +2059,11 @@ public final class NaturalClientQa {
          player.teleportTo(level, shot.camera().x, shot.camera().y, shot.camera().z, yaw, pitch);
          LogUtils.getLogger().warn("[PiratesWG QA] Câmera posicionada para {}", shot.name());
       }
+   }
+
+   private static Shot clownView(String name,SmpClownPlacement.Pose pose,
+                                 int x,int y,int z,int tx,int ty,int tz) {
+      return new Shot(name,Vec3.atCenterOf(pose.at(x,y,z)),Vec3.atCenterOf(pose.at(tx,ty,tz)),false);
    }
 
    private static record Shot(String name, Vec3 camera, Vec3 subject, boolean nightVision) {

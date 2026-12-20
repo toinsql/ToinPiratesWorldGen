@@ -48,7 +48,7 @@ def verify(run):
             valid = abs(dy) <= 1 and (shape == axis or direction in shape.split("_"))
             if shape.startswith("ascending_"):
                 valid = (shape.split("_")[1] in axis.split("_") and
-                         dy == (1 if shape == "ascending_" + direction else 0))
+                         (dy == 1 if shape == "ascending_" + direction else dy in (-1, 0)))
             elif dy > 0:
                 valid = False
             if not valid:

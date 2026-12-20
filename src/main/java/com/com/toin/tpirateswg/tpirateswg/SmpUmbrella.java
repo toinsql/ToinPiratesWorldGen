@@ -32,7 +32,7 @@ final class SmpUmbrella {
         return 226+(int)Math.round(46*dome+6*relief);
     }
 
-    static void grow(ChunkAccess chunk,NaturalIslands.Island island) {
+    static void grow(ChunkAccess chunk,NaturalIslands.Island island,int approachX) {
         var cp=chunk.getPos();
         int span=(int)Math.ceil(island.radius())+32;
         if(Math.abs(cp.getMiddleBlockX()-island.x())>span || Math.abs(cp.getMiddleBlockZ()-island.z())>span)return;
@@ -50,8 +50,11 @@ final class SmpUmbrella {
             int underside=high-thickness;
             int ribDepth=(int)(Math.max(0,rib-.59)*24);
             int roll=Math.floorMod(net.minecraft.util.Mth.getSeed(x,(int)seed,z),997);
+            boolean maritimeGate=dz>0 && Math.abs(x-approachX)<92;
+            boolean spring=inland<0 && !maritimeGate && Math.floorMod(
+                    net.minecraft.util.Mth.getSeed(x,(int)(seed>>>32),z),1297)==0;
             // Read the terrain before placing the canopy in this same column.
-            int surface=radius<70 || inland<0 && roll%43==0
+            int surface=radius<70 || spring
                     ?chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x,z):0;
             for(int y=underside-ribDepth;y<=high;y++) {
                 var layer=y==high?MOSS_BLOCK:y==high-1?TUFF:y<underside?BASALT:SMOOTH_BASALT;
@@ -74,7 +77,7 @@ final class SmpUmbrella {
                         put(chunk,at,x,y,z,layer.defaultBlockState());
                     }
                 }
-            } else if(inland<0 && surface==62
+            } else if(spring && surface==62
                     && chunk.getBlockState(at.set(x,62,z)).is(WATER)) {
                 if(put(chunk,at,x,underside-ribDepth-1,z,WATER.defaultBlockState()))
                     chunk.markPosForPostprocessing(at.immutable());

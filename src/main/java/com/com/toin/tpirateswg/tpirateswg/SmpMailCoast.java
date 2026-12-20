@@ -68,11 +68,12 @@ final class SmpMailCoast {
         // The route solver requires dry ground. Start at the last walkable bank,
         // never extend paving across water or force a slope with a retaining wall.
         List<Point> fallback=List.of();
-        for (int offset : new int[]{16,-16,8,-8,24,-24,0,32,-32,12,-12,20,-20,28,-28,36,-36}) {
+        for (int offset : new int[]{16,-16,8,-8,24,-24,0,32,-32,12,-12,20,-20,28,-28,36,-36,48,-48,56,-56,64,-64,80,-80}) {
             int x = tower.x() + offset;
-            for (int z = coastZ + 12; z > tower.z() + 12; z--) {
+            for (int z = coastZ + 72; z > tower.z() + 12; z--) {
                 var start = new Point(x, z);
-                if (surface.applyAsInt(start) != 64 || heights.at(x, z + 1) > 63) continue;
+                int bank=surface.applyAsInt(start);
+                if(bank<64 || bank>65 || heights.at(x,z+1)>65)continue;
                 var path = SmpPathfinder.link(start, street, surface, 4000);
                 if (!path.isEmpty()) {
                     if(acceptsPier.test(start))return path;

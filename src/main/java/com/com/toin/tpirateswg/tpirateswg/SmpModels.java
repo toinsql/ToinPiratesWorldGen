@@ -85,7 +85,7 @@ final class SmpModels {
     }
 
     private static final class Fish {
-        static final Map<String, Model[]> MODELS = load("ilha_dos_peixes");
+        static final Map<String, Model[]> MODELS = loadFish();
     }
     private static final class Dojo {
         static final Map<String, Model[]> MODELS = load("ilha_dos_espadachins");
@@ -114,9 +114,24 @@ final class SmpModels {
         return rotations == null ? null : rotations[Math.floorMod(turns, 4)];
     }
 
+    private static Map<String, Model[]> loadFish() {
+        var models=new HashMap<>(load("ilha_dos_peixes"));
+        models.putAll(load("ilha_dos_peixes_cabanas"));
+        return Map.copyOf(models);
+    }
+
     static Model get(String name, int turns) {
         var rotations=LIBRARY.get(name);
         return rotations==null ? null : rotations[Math.floorMod(turns,4)];
+    }
+
+    private static final class Baratie {
+        static final Map<String, Model[]> MODELS = load(SmpBaratie.ID);
+    }
+
+    static Model baratie(int turns) {
+        var models = Baratie.MODELS.get(SmpBaratie.ID);
+        return models == null ? null : models[Math.floorMod(turns, 4)];
     }
 
     private static Map<String, Model[]> load(String library) {
@@ -158,7 +173,9 @@ final class SmpModels {
                             default -> throw new IOException(name+" unknown block "+entry);
                         };
                         if (state.is(Blocks.LAVA_CAULDRON)) state=Blocks.CAULDRON.defaultBlockState();
-                        if (state.is(Blocks.CRACKED_STONE_BRICKS) || state.is(Blocks.MOSSY_STONE_BRICKS))
+                        // The abandoned dry dock keeps the weathering shown in the author's reference.
+                        if (!name.equals("wreck_drydock") && (state.is(Blocks.CRACKED_STONE_BRICKS)
+                                || state.is(Blocks.MOSSY_STONE_BRICKS)))
                             state=Blocks.STONE_BRICKS.defaultBlockState();
                         if (state.is(Blocks.POTTED_DEAD_BUSH) || state.is(Blocks.POTTED_WITHER_ROSE))
                             state=Blocks.POTTED_POPPY.defaultBlockState();
@@ -193,6 +210,7 @@ final class SmpModels {
                 } else for (int i=1;i<4;i++) modelsByTurn[i]=modelsByTurn[i-1].clockwise();
                 models.put(name,modelsByTurn);
             }
+            if(library.equals("salmoura"))models.putAll(load("ilha_da_musica"));
             if(library.equals("salmoura") && models.containsKey("bandstand"))
                 models.put(SmpLavenderDuet.STAGE,SmpLavenderDuet.stage(models.get("bandstand")[0]));
             for(var rotations:models.values()) {

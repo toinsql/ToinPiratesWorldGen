@@ -34,7 +34,7 @@ def verify_access(blocks, width, length):
         a = gate * math.pi / 8
         x = center[0] + math.floor(6 * math.cos(a) + .5)
         z = center[1] + math.floor(6 * math.sin(a) + .5)
-        top = 1 + min(gate % 8, 8 - gate % 8)
+        top = 5  # Maximum marker height after any quarter turn.
         if any((x, y, z) in blocks for y in range(1, top + 3)):
             raise ValueError(f"Circus track is blocked at gate {gate}")
     return sides
@@ -45,6 +45,7 @@ def prepare(source, destination):
     width, height, length = map(int, raw["size"])
     if (width, height, length) != (75, 32, 78):
         raise ValueError(f"Unexpected tent footprint {(width, height, length)}")
+    length += 1  # Keep the pivot on the same block for all four rotations.
     aliases = {"minecraft:iron_chain": "minecraft:chain"}
     presentation = {"minecraft:short_grass", "minecraft:poppy", "minecraft:dandelion"}
     palette = []

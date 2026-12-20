@@ -32,7 +32,6 @@ final class SmpCanopyNest extends Block {
         int part=state.getValue(PART);
         if(part<4)return box(0,0,0,16,12,16);
         int q=part%4;
-        boolean east=q==1 || q==2, south=q>=2;
         if(q==3)return box(13,0,0,16,3,3);
         var side=box(0,0,0,16,15,3);
         var edge=box(13,0,0,16,15,16);
@@ -54,26 +53,48 @@ final class SmpCanopyNest extends Block {
         return path.equals("jacaranda_log") || path.equals("jacaranda_wood");
     }
 
-    static void canopy(ChunkAccess chunk,long salt) {
+    static void canopy(ChunkAccess chunk,NaturalIslands.Island island) {
         var cp=chunk.getPos();
-        if(new java.util.SplittableRandom(cp.toLong()^salt).nextInt(7)!=0)return;
-        for(int x=cp.getMinBlockX()+1;x<cp.getMaxBlockX()-1;x++)
-            for(int z=cp.getMinBlockZ()+1;z<cp.getMaxBlockZ()-1;z++) {
+        int fromOrchard=Math.abs(cp.getMiddleBlockX()-island.x())+
+                Math.abs(cp.getMiddleBlockZ()-island.z()+18);
+        if(fromOrchard<12)return;
+        int rarity=fromOrchard<=72?2:14;
+        if(new java.util.SplittableRandom(cp.toLong()^island.salt()).nextInt(rarity)!=0)return;
+        for(int x=cp.getMinBlockX()+1;x+2<=cp.getMaxBlockX();x++)
+            for(int z=cp.getMinBlockZ()+1;z+2<=cp.getMaxBlockZ();z++) {
                 int top=chunk.getHeight(Heightmap.Types.WORLD_SURFACE,x,z);
                 for(int y=Math.min(top-1,chunk.getMaxBuildHeight()-3);y>=Math.max(68,top-14);y--) {
-                    var p=new BlockPos(x,y,z);
-                    if(!wood(chunk.getBlockState(p)))continue;
-                    if(!wood(chunk.getBlockState(p.east())) && !wood(chunk.getBlockState(p.south()))
-                            && !wood(chunk.getBlockState(p.west())) && !wood(chunk.getBlockState(p.north())))continue;
-                    for(int dx=-1;dx<=0;dx++)for(int dz=-1;dz<=0;dz++) {
-                        var base=p.offset(dx,0,dz);
-                        boolean leaves=false;
-                        for(var q:BlockPos.betweenClosed(base.above(),base.offset(1,Math.min(6,chunk.getMaxBuildHeight()-1-y),1)))
-                            if(BuiltInRegistries.BLOCK.getKey(chunk.getBlockState(q).getBlock())
-                                    .getPath().endsWith("jacaranda_leaves")) { leaves=true; break; }
-                        if(leaves && place(chunk,base.above()))return;
+                    var base=new BlockPos(x,y,z);
+                    if(!supported(chunk,base) || !visible(chunk,base.above()))continue;
+                    boolean foliage=false;
+                    for(var q:BlockPos.betweenClosed(base.above(),base.offset(1,Math.min(6,chunk.getMaxBuildHeight()-1-y),1))) {
+                        var key=BuiltInRegistries.BLOCK.getKey(chunk.getBlockState(q).getBlock());
+                        if(key.getPath().endsWith("jacaranda_leaves")) {
+                            foliage=true;
+                            break;
+                        }
+                    }
+                    if(foliage && place(chunk,base.above())) {
+                        if(!System.getProperty("tpirateswg.islandsQa","").isBlank())
+                            com.mojang.logging.LogUtils.getLogger().info("SMP canopy nest ilha_dos_papagaios {}",base.above());
+                        return;
                     }
                 }
             }
+    }
+
+    private static boolean supported(ChunkAccess chunk,BlockPos base) {
+        boolean nw=wood(chunk.getBlockState(base)), ne=wood(chunk.getBlockState(base.east()));
+        boolean sw=wood(chunk.getBlockState(base.south())), se=wood(chunk.getBlockState(base.south().east()));
+        return nw && (ne || sw) || se && (ne || sw);
+    }
+
+    private static boolean visible(ChunkAccess chunk,BlockPos floor) {
+        // The front corner is open to the west and south; at least one front must have a clear view.
+        return open(chunk,floor.west().south()) || open(chunk,floor.south(2));
+    }
+
+    private static boolean open(ChunkAccess chunk,BlockPos p) {
+        return chunk.getBlockState(p).isAir() && chunk.getBlockState(p.above()).isAir();
     }
 }

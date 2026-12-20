@@ -34,17 +34,19 @@ final class SmpGreekQuay {
     }
 
     static Landing find(SmpRoutes.Site temple,int coastZ,SmpRouteHeights heights,
-                        ToIntFunction<Point> ground,Set<Point> plots,Predicate<Point> owns) {
+                        ToIntFunction<Point> ground,ToIntFunction<Point> seabed,
+                        Set<Point> plots,Predicate<Point> owns) {
         var entrance=new Point(temple.x(),temple.z()+18);
-        for(int offset:new int[]{-18,18,-26,26,-34,34,-10,10,-42,42,-50,50,-60,60,-74,74}) {
+        for(int offset:new int[]{-18,18,-26,26,-34,34,-10,10,-42,42,-50,50,-60,60,-74,74,-92,92,-116,116,-140,140,-170,170}) {
             int x=temple.x()+offset;
-            for(int z=Math.max(temple.z()+25,coastZ-34);z<=coastZ+24;z++) {
+            for(int z=Math.max(temple.z()+25,coastZ-34);z<=coastZ+184;z++) {
                 var bank=new Point(x,z-1);
                 int y=ground.applyAsInt(bank);
-                if(y<STREET-1 || y>STREET+1 || heights.at(x+3,z+LENGTH)>61)continue;
+                if(y<STREET-1 || y>STREET+1 || heights.at(x+3,z+LENGTH)>63
+                        || seabed.applyAsInt(new Point(x+3,z+LENGTH))>61)continue;
                 int north=z;
                 ToIntFunction<Point> dry=p->inside(x,north,p)?SmpPathfinder.BLOCKED:ground.applyAsInt(p);
-                if(!fits(x,z,heights,plots,owns))continue;
+                if(!fits(x,z,heights,seabed,plots,owns))continue;
                 var path=SmpPathfinder.link(bank,Set.of(entrance),dry,5600);
                 if(!path.isEmpty())return new Landing(new SmpRoutes.Site(NAME,x,FLOOR,z+LENGTH/2,0,
                         Template.MODEL),path);
@@ -57,16 +59,19 @@ final class SmpGreekQuay {
         return Math.abs(p.x()-x)<=WIDTH/2 && p.z()>=z && p.z()<z+LENGTH;
     }
 
-    private static boolean fits(int x,int z,SmpRouteHeights heights,Set<Point> plots,Predicate<Point> owns) {
+    private static boolean fits(int x,int z,SmpRouteHeights heights,ToIntFunction<Point> seabed,
+                                Set<Point> plots,Predicate<Point> owns) {
         for(int u=0;u<WIDTH;u++)for(int v=0;v<LENGTH;v++) {
             var p=new Point(x+u-WIDTH/2,z+v);
             if(!owns.test(p) || plots.contains(p))return false;
             int deck=deck(u,v);
+            if(deck<0)continue;
             int soil=heights.at(p.x(),p.z());
-            if(deck>=0 && (soil>FLOOR+deck || soil<FLOOR-12))return false;
+            if(soil<=63)soil=seabed.applyAsInt(p);
+            if(soil>FLOOR+deck || soil<FLOOR-12)return false;
         }
         for(int xoff=1;xoff<=5;xoff++)for(int outward=0;outward<4;outward++)
-            if(heights.at(x+xoff,z+LENGTH+outward)>61)return false;
+            if(seabed.applyAsInt(new Point(x+xoff,z+LENGTH+outward))>61)return false;
         return true;
     }
 

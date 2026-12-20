@@ -33,7 +33,16 @@ final class SmpPastureNest extends Block {
         if(part<4)return box(0,0,0,16,12,16);
         int q=part%4;
         boolean east=q==1 || q==2, south=q>=2;
-        if(part>=8)return box(0,0,0,16,12,16);
+        if(part>=8) {
+            var roof=net.minecraft.world.phys.shapes.Shapes.empty();
+            for(int inset=0;inset<16;inset+=4) {
+                double left=east?0:inset, right=east?16-inset:16;
+                double front=south?0:inset, back=south?16-inset:16;
+                roof=net.minecraft.world.phys.shapes.Shapes.or(roof,
+                        box(left,inset,front,right,inset+4,back));
+            }
+            return roof;
+        }
         return box(east?10:2,0,south?10:2,east?14:6,16,south?14:6);
     }
 

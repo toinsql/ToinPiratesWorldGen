@@ -12,6 +12,40 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 
 @EventBusSubscriber(modid=tpirateswg.MODID)
 final class SmpMarshFishing {
+    // A post belongs on a bank with a reachable edge and a genuine casting pocket.
+    static boolean touchesChannel(net.minecraft.world.level.chunk.ChunkAccess chunk,
+                                  int left,int north,SmpModels.Model model,int floor) {
+        var cp=chunk.getPos();
+        var p=new net.minecraft.core.BlockPos.MutableBlockPos();
+        for(var facing:net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            int dx=facing.getStepX(), dz=facing.getStepZ();
+            int width=dx==0?model.width():model.length();
+            for(int edge=1;edge<width-1;edge++) {
+                int x=left+(dx==0?edge:dx>0?model.width():-1);
+                int z=north+(dz==0?edge:dz>0?model.length():-1);
+                if((x>>4)!=cp.x || (z>>4)!=cp.z)continue;
+                int bank=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x,z);
+                if(Math.abs(bank-floor)>1 || !chunk.getBlockState(p.set(x,bank,z))
+                        .isFaceSturdy(chunk,p,net.minecraft.core.Direction.UP))continue;
+                if(!chunk.getBlockState(p.set(x,bank+1,z)).isAir()
+                        || !chunk.getBlockState(p.set(x,bank+2,z)).isAir())continue;
+
+                int wet=0;
+                for(int ahead=1;ahead<=3;ahead++)for(int beside=-1;beside<=1;beside++) {
+                    int u=x+dx*ahead-dz*beside,v=z+dz*ahead+dx*beside;
+                    if((u>>4)!=cp.x || (v>>4)!=cp.z)continue;
+                    int surface=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,u,v);
+                    if(surface<61 || surface>bank+1 || bank-surface>7)continue;
+                    if(chunk.getBlockState(p.set(u,surface,v)).is(net.minecraft.world.level.block.Blocks.WATER)
+                            && chunk.getBlockState(p.set(u,surface-1,v)).is(net.minecraft.world.level.block.Blocks.WATER)
+                            && chunk.getBlockState(p.set(u,surface+1,v)).isAir())wet++;
+                }
+                if(wet>=4)return true;
+            }
+        }
+        return false;
+    }
+
     static void hint(ServerPlayer player, NaturalIslands.Island marsh) {
         if(player.tickCount%100!=0 || player.fishing==null || !player.fishing.isInWater())return;
         var level=player.serverLevel();

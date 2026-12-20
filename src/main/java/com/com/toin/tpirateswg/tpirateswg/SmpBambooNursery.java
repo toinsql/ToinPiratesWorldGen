@@ -17,6 +17,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 final class SmpBambooNursery {
     static void grow(net.minecraft.world.level.chunk.ChunkAccess chunk,NaturalIslands.Island island) {
         var cp=chunk.getPos();
+        fillCreek(chunk,island);
         var rng=new java.util.SplittableRandom(island.salt()^cp.toLong());
         var p=new BlockPos.MutableBlockPos();
         for(int n=0;n<28;n++) {
@@ -44,6 +45,51 @@ final class SmpBambooNursery {
                         .setValue(net.minecraft.world.level.block.BambooStalkBlock.LEAVES,leaves)
                         .setValue(net.minecraft.world.level.block.BambooStalkBlock.STAGE,h==height?1:0);
                 chunk.setBlockState(p.setY(y+h),stalk,false);
+            }
+        }
+    }
+
+    // Shape one tidal creek before vegetation is generated. It follows a seeded
+    // meander and blends into the original terrain on either bank.
+    static double creek(NaturalIslands.Island island,int x,int y,int z,int seaLevel,double density) {
+        double dx=x-island.x(), dz=z-island.z();
+        double radius=island.radius();
+        if(dz<radius*.35 || dz>radius*1.25 || y<seaLevel-9)return density;
+        double t=Math.clamp((dz-radius*.35)/(radius*.65),0.,1.);
+        double bank=creekBank(island,dx,dz,t);
+        double head=NaturalIslands.fade(Math.clamp((dz-radius*.35)/24.,0.,1.));
+        double influence=head*(1-NaturalIslands.fade(Math.clamp(bank/15.,0.,1.)));
+        if(influence<=0)return density;
+        double bed=seaLevel-2-2*t+NaturalIslands.noise(island.salt(),x/12.,z/12.);
+        double limit=(bed-y)/5.;
+        return density+(Math.min(density,limit)-density)*influence;
+    }
+
+    private static double creekBank(NaturalIslands.Island island,double dx,double dz,double t) {
+        double radius=island.radius();
+        double lateral=radius*.11*Math.sin(island.salt()*.000000013);
+        double center=lateral+radius*.09*Math.sin(dz/38.
+                +NaturalIslands.noise(island.salt(),0,1)*Math.PI);
+        double width=5+5*t+3*NaturalIslands.noise(island.salt()^972L,dx/25.,dz/25.);
+        return Math.abs(dx-center)-Math.max(3,width);
+    }
+
+    private static void fillCreek(net.minecraft.world.level.chunk.ChunkAccess chunk,NaturalIslands.Island island) {
+        var cp=chunk.getPos();
+        var pos=new BlockPos.MutableBlockPos();
+        double radius=island.radius();
+        for(int x=cp.getMinBlockX();x<=cp.getMaxBlockX();x++)for(int z=cp.getMinBlockZ();z<=cp.getMaxBlockZ();z++) {
+            double dx=x-island.x(),dz=z-island.z();
+            if(dz<radius*.35+24 || dz>radius*1.25)continue;
+            double t=Math.clamp((dz-radius*.35)/(radius*.65),0.,1.);
+            if(creekBank(island,dx,dz,t)>0)continue;
+            int bed=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR,x&15,z&15);
+            // Fill only the exposed shallow bed. Deep caves, plants, and solid blocks stay intact.
+            if(bed<57 || bed>62 || !chunk.getBlockState(pos.set(x,bed,z)).isSolid())continue;
+            for(int y=bed+1;y<=63;y++) {
+                var block=chunk.getBlockState(pos.setY(y));
+                if(block.isAir())chunk.setBlockState(pos,Blocks.WATER.defaultBlockState(),false);
+                else if(!block.is(Blocks.WATER))break;
             }
         }
     }

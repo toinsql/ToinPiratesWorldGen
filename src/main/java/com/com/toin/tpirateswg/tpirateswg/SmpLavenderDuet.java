@@ -20,7 +20,20 @@ final class SmpLavenderDuet {
     static SmpModels.Model[] stage(SmpModels.Model original) {
         if(original.width()!=7 || original.length()!=7)throw new IllegalArgumentException(STAGE);
         var cells=new java.util.ArrayList<SmpModels.Cell>();
-        for(var c:original.cells())cells.add(new SmpModels.Cell(c.x()+2,c.y(),c.z(),c.state()));
+        for(var c:original.cells()) {
+            var block=c.state();
+            if(c.y()>=5 && block.is(Blocks.SPRUCE_STAIRS))block=Blocks.PURPUR_STAIRS.withPropertiesOf(block);
+            if(c.y()>=5 && block.is(Blocks.SPRUCE_SLAB))block=Blocks.PURPUR_SLAB.withPropertiesOf(block);
+            cells.add(new SmpModels.Cell(c.x()+2,c.y(),c.z(),block));
+        }
+        // The lower entrance is a passage between the two instruments. The stone
+        // tread at its upper end meets the existing stair at z=6 of the bandstand.
+        var north=Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(
+                net.minecraft.world.level.block.StairBlock.FACING,net.minecraft.core.Direction.NORTH);
+        for(int z=7;z<17;z++)for(int x=4;x<=6;x++) {
+            cells.add(new SmpModels.Cell(x,0,z,(x==5?Blocks.STONE_BRICKS:Blocks.SPRUCE_PLANKS).defaultBlockState()));
+            if(z==7)cells.add(new SmpModels.Cell(x,1,z,north));
+        }
         for(int x:new int[]{1,9})for(int n=0;n<8;n++) {
             var backing=x==1?Blocks.DIRT:Blocks.PACKED_ICE;
             var instrument=x==1?net.minecraft.world.level.block.state.properties.NoteBlockInstrument.HARP

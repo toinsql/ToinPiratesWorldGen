@@ -14,6 +14,64 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid=tpirateswg.MODID)
 final class SmpNavalWorkshop {
+    private static final java.util.Map<NaturalChunkGenerator,
+            java.util.concurrent.ConcurrentMap<NaturalIslands.Island,java.util.List<BlockPos>>> COURSES=
+            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    static java.util.List<BlockPos> gates(NaturalChunkGenerator gen,NaturalIslands.Island island,
+                                          SmpPorts port,net.minecraft.world.level.LevelHeightAccessor level,
+                                          net.minecraft.world.level.levelgen.RandomState random) {
+        var plans=COURSES.computeIfAbsent(gen,ignored->new java.util.concurrent.ConcurrentHashMap<>());
+        return plans.computeIfAbsent(island,key->{
+            var seabed=new java.util.HashMap<SmpPathfinder.Point,Integer>();
+            java.util.function.ToIntBiFunction<Integer,Integer> wet=(u,v)->seabed.computeIfAbsent(
+                    new SmpPathfinder.Point(u,v),p->gen.getBaseHeight(p.x(),p.z(),
+                            net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1);
+            int x=port.centerX(key),z=port.centerZ(key);
+            var spec=SmpTrials.course("naval").gates();
+            for(int south:new int[]{0,8,16,24})for(int east:new int[]{0,-6,6,-12,12}) {
+                var chosen=new java.util.ArrayList<BlockPos>();
+                for(var gate:spec)chosen.add(new BlockPos(x+gate.x()+east,62,z+gate.z()+south));
+                boolean fits=true;
+                for(int i=0;i<chosen.size() && fits;i++) {
+                    var from=chosen.get(i);
+                    var to=chosen.get((i+1)%chosen.size());
+                    for(int dx=-5;dx<=5;dx++)if(wet.applyAsInt(from.getX()+dx,from.getZ())>60)fits=false;
+                    int count=Math.max(1,(int)Math.ceil(Math.hypot(to.getX()-from.getX(),to.getZ()-from.getZ())/3));
+                    for(int n=0;n<=count && fits;n++) {
+                        int px=from.getX()+(to.getX()-from.getX())*n/count;
+                        int pz=from.getZ()+(to.getZ()-from.getZ())*n/count;
+                        for(int dx:new int[]{-1,0,1})if(wet.applyAsInt(px+dx,pz)>60 ||
+                                !gen.naturalBiomes().layout().cellAt(((px+dx)&~15)+8,(pz&~15)+8).equals(key))fits=false;
+                    }
+                }
+                if(fits)return java.util.List.copyOf(chosen);
+            }
+            com.mojang.logging.LogUtils.getLogger().error("No continuous regatta course {}",key.salt());
+            return java.util.List.of();
+        });
+    }
+
+    static void drawGates(NaturalChunkGenerator gen,NaturalIslands.Island island,SmpPorts port,
+                          net.minecraft.world.level.LevelHeightAccessor level,
+                          net.minecraft.world.level.levelgen.RandomState random,
+                          net.minecraft.world.level.chunk.ChunkAccess chunk) {
+        var cp=chunk.getPos();
+        if(Math.abs(cp.getMiddleBlockX()-port.centerX(island))>42
+                || cp.getMiddleBlockZ()-port.centerZ(island)<76
+                || cp.getMiddleBlockZ()-port.centerZ(island)>225)return;
+        var gates=gates(gen,island,port,level,random);
+        for(int i=0;i<gates.size();i++)for(int sign:new int[]{-1,1}) {
+            var base=gates.get(i).offset(sign*5,0,0);
+            if(!cp.equals(new net.minecraft.world.level.ChunkPos(base)))continue;
+            if(!chunk.getBlockState(base).is(Blocks.WATER) || !chunk.getBlockState(base.above()).isAir()
+                    || !chunk.getBlockState(base.above(2)).isAir())continue;
+            chunk.setBlockState(base,Blocks.SPRUCE_PLANKS.defaultBlockState(),false);
+            chunk.setBlockState(base.above(),(sign<0?Blocks.RED_WOOL:Blocks.BLUE_WOOL).defaultBlockState(),false);
+            chunk.setBlockState(base.above(2),SmpTrials.marker(i).defaultBlockState(),false);
+        }
+    }
+
     static void launch(NaturalChunkGenerator gen,NaturalIslands.Island island,SmpPorts port,
                        net.minecraft.world.level.LevelHeightAccessor level,
                        net.minecraft.world.level.levelgen.RandomState random,

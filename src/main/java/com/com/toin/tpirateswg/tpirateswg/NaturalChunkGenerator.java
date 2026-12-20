@@ -48,7 +48,9 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     private final SmpEcology ecology = new SmpEcology();
     private final NaturalBiomeSource source;
     private final Holder<NoiseGeneratorSettings> baseSettings;
+    private final SmpBaratie baratie = new SmpBaratie();
     private final boolean seaBarriers;
+    final SmpClownPlacement clownPlacement=new SmpClownPlacement();
     private final net.neoforged.neoforge.common.util.Lazy<java.util.Map<Holder<Biome>, BiomeGenerationSettings>> decoration;
 
     NaturalChunkGenerator(NaturalBiomeSource source, Holder<NoiseGeneratorSettings> settings) {
@@ -210,6 +212,26 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
             }
         }
         super.applyCarvers(region, seed, random, biomes, structures, chunk, step);
+        if(source.chart()!=null && step==GenerationStep.Carving.AIR) {
+            var cp=chunk.getPos();
+            var island=source.layout().cellAt(cp.getMiddleBlockX(),cp.getMiddleBlockZ());
+            if(SmpClownPlacement.active(source,island))
+                clownPlacement.build(this,island,region,random,chunk);
+            var district=SmpPorts.get(island.biomeIndex());
+            if(source.chart().atlas.version()==2 && district!=null && district.uniqueClearings()
+                    && (district.id().equals("ilha_do_cassino") || district.id().equals("ilha_pirata")
+                            || district.id().equals("ilha_real_dominada"))) {
+                var sites=clearings.plan(this,island,region,random);
+                for(var site:sites) {
+                    if(!site.chunk().equals(cp) || !SmpClearings.beforeVegetation(district,site.model()))continue;
+                    java.util.function.Consumer<SmpRoutes.Site> connector=district.id().equals("ilha_real_dominada")
+                            ? model->realDominadaLanding.connect(this,island,district,region,random,chunk,model,sites)
+                            : null;
+                    if(!SmpSalmoura.placeClearing(chunk,island,site,connector))
+                        com.mojang.logging.LogUtils.getLogger().error("SMP rejected clearing {} {}",district.id(),site);
+                }
+            }
+        }
     }
 
     private static final int TERRACE_TOP=160;
@@ -399,6 +421,11 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
             var cp=chunk.getPos();
             int x=cp.getMiddleBlockX(),z=cp.getMiddleBlockZ();
             var island=source.layout().cellAt(x,z);
+            if(SmpClownPlacement.active(source,island)) {
+                super.applyBiomeDecoration(level,chunk,structures);
+                SmpEcology.ores(source,chunk);
+                return;
+            }
             if (SmpSalmoura.natural(island.biomeIndex())) {
                 // Leave the imported interiors and farm beds clear of nearby tree origins.
                 int margin=SmpSalmoura.margin(island,x,z);
@@ -420,6 +447,11 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                     return;
                 }
                 var district=SmpPorts.get(island.biomeIndex());
+                if (district != null && district.offshoreVessel() && source.chart().atlas.version() == 2) {
+                    super.applyBiomeDecoration(level, chunk, structures);
+                    baratie.draw(this, island, level, level.getLevel().getChunkSource().randomState(), chunk);
+                    return;
+                }
                 if(island.biomeIndex()==SmpTerrain.FIELDS && source.chart().atlas.version()==2) {
                     super.applyBiomeDecoration(level,chunk,structures);
                     SmpFieldsCoast.draw(this,island,level,level.getLevel().getChunkSource().randomState(),chunk);
@@ -459,9 +491,13 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                     return;
                 }
                 if(district!=null && district.theme().equals("wreck")) {
-                    // Preserve the shoreline around the actual masonry floor.
-                    super.applyBiomeDecoration(level,chunk,structures);
+                    // Install the actual masonry cells before native plant features run.
+                    // Roots may grow in every remaining natural soil column.
                     if(margin<=reach)district.draw(chunk,island);
+                    super.applyBiomeDecoration(level,chunk,structures);
+                    if(Math.abs(x-district.centerX(island))<120 && Math.abs(z-district.centerZ(island))<220)
+                        for(var ship:fleet.plan(this,island,level,level.getLevel().getChunkSource().randomState()))
+                            if(ship.near(x,z))ship.draw(chunk);
                     for(var post:clearings.plan(this,island,level,level.getLevel().getChunkSource().randomState()))
                         if(cp.equals(post.chunk()) && !SmpSalmoura.placeClearing(chunk,island,post))
                             com.mojang.logging.LogUtils.getLogger().error("Rejected shipyard post {}",post);
@@ -513,7 +549,8 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                             clearings.plan(this,island,level,random));
                 }
                 for(var ship:nearby) ship.draw(chunk);
-                if (clearing!=null) {
+                if (clearing!=null && (source.chart().atlas.version()!=2
+                        || !SmpClearings.beforeVegetation(district,clearing.model()))) {
                     java.util.function.Consumer<SmpRoutes.Site> connection=occupiedCourt && source.chart().atlas.version()==2
                             ? model->realDominadaLanding.connect(this,island,district,level,
                                     level.getLevel().getChunkSource().randomState(),chunk,model,
@@ -542,7 +579,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 if (island.biomeIndex() == SmpTerrain.ARCHERY && source.chart().atlas.version() == 2)
                     archeryVillage.markApproach(this, island, level, level.getLevel().getChunkSource().randomState(), chunk);
                 if(island.biomeIndex()==SmpTerrain.BIRDS && source.chart().atlas.version()==2 && margin>reach)
-                    SmpCanopyNest.canopy(chunk,island.salt());
+                    SmpCanopyNest.canopy(chunk,island);
                 SmpEcology.ores(source,chunk);
                 return;
             }

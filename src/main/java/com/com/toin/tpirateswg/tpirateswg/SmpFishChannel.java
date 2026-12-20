@@ -20,7 +20,9 @@ final class SmpFishChannel {
         int cx = port.centerX(island), cz = port.centerZ(island);
         var rng = new SplittableRandom(island.salt() ^ 0x46495348L);
         int sign = rng.nextBoolean() ? 1 : -1;
-        var heights=new SmpRouteHeights(gen,level,random);
+        var wetFloor=new java.util.HashMap<BlockPos,Integer>();
+        java.util.function.ToIntFunction<BlockPos> bottom=p->wetFloor.computeIfAbsent(p,
+                at->gen.getBaseHeight(at.getX(),at.getZ(),Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1);
         var sites = new ArrayList<SmpRoutes.Site>();
         for (String name : List.of(port.landmark(), port.outposts().getFirst())) {
             boolean smokehouse = name.equals(port.landmark());
@@ -31,6 +33,7 @@ final class SmpFishChannel {
                 com.mojang.logging.LogUtils.getLogger().error("Missing private fish palette {}", name);
                 return List.of();
             }
+            SmpRoutes.Site chosen=null;
             for (int n = 0; n < 72; n++) {
                 int x = cx + sign * (model.width()/2 + rng.nextInt(6, 13));
                 int z = cz + port.coastSetback() + model.length()/2 + rng.nextInt(1, 9) + n;
@@ -41,29 +44,73 @@ final class SmpFishChannel {
                 var site=new SmpRoutes.Site(name,x,base,z,turn,model);
                 var access=rung(site);
                 var outward=sign>0?net.minecraft.core.Direction.WEST:net.minecraft.core.Direction.EAST;
-                if(!approachable(heights,access,outward))continue;
-                var cells=java.util.Arrays.stream(model.cells()).map(c->{
-                    var state=c.state();
-                    if(state.hasProperty(BlockStateProperties.WATERLOGGED) && base+c.y()<63)
-                        state=state.setValue(BlockStateProperties.WATERLOGGED,true);
-                    return new SmpModels.Cell(c.x(),c.y(),c.z(),state);
-                }).toArray(SmpModels.Cell[]::new);
-                sites.add(new SmpRoutes.Site(name,x,base,z,turn,new SmpModels.Model(model.width(),model.length(),cells)));
-                break;
+                // Accept a viable mooring even if the noise-only scan disagrees with the
+                // native tidal surface. Keep the first fit as an alternative for this house.
+                if(chosen==null)chosen=site;
+                if(approachable(bottom,access,outward)) {
+                    chosen=site;
+                    break;
+                }
             }
+            if(chosen!=null)sites.add(new SmpRoutes.Site(name,chosen.x(),chosen.y(),chosen.z(),turn,wet(model,chosen.y())));
             sign = -sign;
         }
         if (sites.size() != 2) {
             com.mojang.logging.LogUtils.getLogger().error("Incomplete fish channel {}", island.salt());
             return List.of();
         }
+        appendCabins(gen,island,level,random,cx,cz,port,bottom,rng,sites);
         return List.copyOf(sites);
     }
 
-    private static boolean approachable(SmpRouteHeights heights,BlockPos rung,net.minecraft.core.Direction face) {
+    private static void appendCabins(NaturalChunkGenerator gen,NaturalIslands.Island island,
+                                     LevelHeightAccessor level,RandomState random,int cx,int cz,SmpPorts port,
+                                     java.util.function.ToIntFunction<BlockPos> bottom,SplittableRandom rng,
+                                     List<SmpRoutes.Site> sites) {
+        int side=rng.nextBoolean()?1:-1;
+        for(String name:port.outposts().subList(1,port.outposts().size())) {
+            int turn=side>0?3:1;
+            var model=SmpModels.coastal(name,turn);
+            if(model==null) {
+                com.mojang.logging.LogUtils.getLogger().error("Missing private fish cabin {}",name);
+                continue;
+            }
+            var face=side>0?net.minecraft.core.Direction.WEST:net.minecraft.core.Direction.EAST;
+            var stair=java.util.Arrays.stream(model.cells()).filter(c->c.y()==0 && c.state().is(Blocks.SPRUCE_STAIRS))
+                    .min(java.util.Comparator.comparingInt(c->-face.getStepX()*c.x())).orElse(null);
+            if(stair==null)continue;
+            boolean added=false;
+            for(int attempt=0;attempt<84;attempt++) {
+                int x=cx+side*rng.nextInt(38,78);
+                int z=cz+port.coastSetback()+rng.nextInt(11,39)+attempt/4;
+                if(sites.stream().anyMatch(s->s.overlaps(x,z,model))
+                        || !ownsChunks(gen,island,x,z,model)
+                        || !afloat(gen,level,random,x,z,model))continue;
+                var site=new SmpRoutes.Site(name,x,62,z,turn,model);
+                if(!approachable(bottom,site.at(stair),face))continue;
+                sites.add(new SmpRoutes.Site(name,x,62,z,turn,wet(model,62)));
+                added=true;
+                break;
+            }
+            if(!added)com.mojang.logging.LogUtils.getLogger().error("No wet approach for {}",name);
+            side=-side;
+        }
+    }
+
+    private static SmpModels.Model wet(SmpModels.Model model,int base) {
+        var cells=java.util.Arrays.stream(model.cells()).map(c->{
+            var state=c.state();
+            if(state.hasProperty(BlockStateProperties.WATERLOGGED) && base+c.y()<63)
+                state=state.setValue(BlockStateProperties.WATERLOGGED,true);
+            return new SmpModels.Cell(c.x(),c.y(),c.z(),state);
+        }).toArray(SmpModels.Cell[]::new);
+        return new SmpModels.Model(model.width(),model.length(),cells);
+    }
+
+    private static boolean approachable(java.util.function.ToIntFunction<BlockPos> bottom,BlockPos rung,net.minecraft.core.Direction face) {
         for(int distance=1;distance<=5;distance++) {
             var p=rung.relative(face,distance);
-            if(heights.at(p.getX(),p.getZ())>61)return false;
+            if(bottom.applyAsInt(p)>61)return false;
         }
         return true;
     }
@@ -95,6 +142,7 @@ final class SmpFishChannel {
             if (cell.y() > 2) continue;
             var state = cell.state();
             boolean timber = state.is(Blocks.DARK_OAK_LOG) || state.is(Blocks.OAK_WOOD);
+            timber|=cell.y()==0 && state.is(Blocks.SPRUCE_LOG);
             if (!timber && !state.is(Blocks.DEEPSLATE_BRICK_WALL)) continue;
             var foot = lot.at(cell);
             if (!cp.equals(new net.minecraft.world.level.ChunkPos(foot))) continue;
@@ -118,11 +166,11 @@ final class SmpFishChannel {
 
     // The lit edge is two blocks north of the ladder mouths. Boats pass on its north side.
     static void mark(List<SmpRoutes.Site> sites,ChunkAccess chunk) {
-        if(sites.size()!=2)return;
+        if(sites.size()<2)return;
         if(sites.stream().allMatch(s->Math.abs(s.x()-chunk.getPos().getMiddleBlockX())>96
                 || Math.abs(s.z()-chunk.getPos().getMiddleBlockZ())>96))return;
         var a=rung(sites.getFirst());
-        var b=rung(sites.getLast());
+        var b=rung(sites.get(1));
         int left=Math.min(a.getX(),b.getX())+2,right=Math.max(a.getX(),b.getX())-2;
         int z=Math.min(a.getZ(),b.getZ())-2;
         int spans=Math.max(1,(right-left+7)/8);

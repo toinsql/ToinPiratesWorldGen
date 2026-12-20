@@ -14,6 +14,19 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid=tpirateswg.MODID)
 final class SmpDojoTraining {
+    static double approachScore(SmpRoutes.Site site,SmpPathfinder.Point entry,
+                                SmpRouteHeights heights,int coastZ) {
+        int span=Math.max(20,coastZ+12-site.z());
+        double obstruction=0;
+        for(int step=16;step<span;step+=4) {
+            double fraction=(double)step/span;
+            double view=(site.y()+22)*(1-fraction)+65*fraction;
+            for(int side:new int[]{-6,0,6})
+                obstruction=Math.max(obstruction,heights.at(site.x()+side,site.z()+step)-view);
+        }
+        return obstruction*5+(entry.z()<site.z()?24:0);
+    }
+
     @SubscribeEvent
     static void consult(PlayerInteractEvent.EntityInteract event) {
         if(!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator()

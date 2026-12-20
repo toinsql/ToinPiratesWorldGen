@@ -25,16 +25,30 @@ final class SmpGreekExchange {
         return m;
     }
 
-    static double seaView(SmpRoutes.Site hall,SmpRouteHeights heights,int shore) {
-        int span=Math.max(18,shore+12-hall.z());
+    static double seaView(SmpRoutes.Site hall,NaturalIslands.Island island,
+                          SmpRouteHeights heights,int coastZ) {
+        int water=hall.z()+140;
+        for(int z=hall.z()+18;z<hall.z()+210;z+=4) {
+            if(z<coastZ-24)continue;
+            if(heights.at(hall.x(),z)<=63 && heights.at(hall.x(),z+8)<=63) {
+                water=z+8;
+                break;
+            }
+        }
+        int span=water-hall.z();
         double obstruction=0;
         for(int step=18;step<span;step+=4) {
             double top=hall.y()+14.;
             double sight=top+(65.-top)*step/span;
-            for(int side:new int[]{-8,0,8})
-                obstruction=Math.max(obstruction,heights.at(hall.x()+side,hall.z()+step)-sight);
+            for(int side:new int[]{-8,0,8}) {
+                int land=heights.at(hall.x()+side,hall.z()+step);
+                // On a dry rise allow for the wooded skyline as well as the rock itself.
+                if(land>=68)land+=9;
+                obstruction=Math.max(obstruction,land-sight);
+            }
         }
-        return 6*obstruction;
+        double inland=island.interior(hall.x(),hall.z());
+        return 10*obstruction+Math.max(0,inland-56)*2.4+Math.max(0,hall.y()-82)*1.8;
     }
 
     private void put(int x,int y,int z,Block b) { put(x,y,z,b.defaultBlockState()); }

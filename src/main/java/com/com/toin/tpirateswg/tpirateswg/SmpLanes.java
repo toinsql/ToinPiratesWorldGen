@@ -33,6 +33,12 @@ final class SmpLanes {
     }
 
     static List<Point> entrances(SmpRoutes.Site lot,Set<Point> network) {
+        if(SmpLavenderDuet.STAGE.equals(lot.name()))return List.of(switch(lot.turn()) {
+            case 1 -> new Point(lot.x()-9,lot.z());
+            case 2 -> new Point(lot.x(),lot.z()-9);
+            case 3 -> new Point(lot.x()+9,lot.z());
+            default -> new Point(lot.x(),lot.z()+9);
+        });
         var m=lot.model();
         if(SmpGreekExchange.NAME.equals(lot.name()))return List.of(new Point(lot.x(),lot.z()+18));
         int x=m.width()/2,z=m.length()/2;

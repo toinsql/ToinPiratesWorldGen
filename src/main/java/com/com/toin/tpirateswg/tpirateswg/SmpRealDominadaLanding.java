@@ -69,13 +69,8 @@ final class SmpRealDominadaLanding {
         int centerX=district.centerX(island), centerZ=district.centerZ(island);
         Set<Point> goals=new HashSet<>();
         for(int x=-12;x<=12;x+=3)goals.add(new Point(centerX+x,centerZ+25));
-        ToIntFunction<Point> land=p->{
-            if(Math.abs(p.x()-centerX)>island.radius() || Math.abs(p.z()-centerZ)>island.radius()
-                    || island.interior(p.x(),p.z())<0 || district.margin(p.x()-centerX,p.z()-centerZ)<=0)
-                return SmpPathfinder.BLOCKED;
-            int height=heights.at(p.x(),p.z());
-            return height>=PIER_Y ? height : SmpPathfinder.BLOCKED;
-        };
+        ToIntFunction<Point> land=ground(island,district,heights);
+        Set<Point> shoulders=shoulders(district,island,land);
         int side=(island.salt()&1L)==0 ? -1 : 1;
         int coast=centerZ+district.coastSetback();
         for(int n=0;n<=48;n++) {
@@ -88,6 +83,10 @@ final class SmpRealDominadaLanding {
                 if(path.isEmpty())continue;
                 var pier=new SmpRoutes.Site("ilha_real_dominada_cais",x,PIER_Y,z,0,Assets.PIER);
                 Set<Point> network=new HashSet<>(path);
+                for(var shoulder:shoulders) {
+                    var aroundCourt=SmpPathfinder.link(shoulder,nearest(shoulder,network,6),land,8500);
+                    network.addAll(aroundCourt);
+                }
                 Map<Long,BlockPos> entrances=new HashMap<>();
                 for(var outpost:outposts) {
                     var branch=outpostRoute(outpost,network,land);
@@ -112,8 +111,41 @@ final class SmpRealDominadaLanding {
         return new Plan(null,Map.of(),Map.of());
     }
 
-    private static List<Point> outpostRoute(SmpClearings.Site post, Set<Point> network, ToIntFunction<Point> land) {
-        var cp=post.chunk();
+    static boolean courtReachable(NaturalIslands.Island island,SmpPorts district,SmpRouteHeights heights,ChunkPos chunk) {
+        var terrain=ground(island,district,heights);
+        return !outpostRoute(null,chunk,shoulders(district,island,terrain),terrain).isEmpty();
+    }
+
+    private static ToIntFunction<Point> ground(NaturalIslands.Island island,SmpPorts district,SmpRouteHeights heights) {
+        int centerX=district.centerX(island),centerZ=district.centerZ(island);
+        return p->{
+            if(island.interior(p.x(),p.z())<1 || district.margin(p.x()-centerX,p.z()-centerZ)<=0)
+                return SmpPathfinder.BLOCKED;
+            int h=heights.at(p.x(),p.z());
+            return h>=PIER_Y?h:SmpPathfinder.BLOCKED;
+        };
+    }
+
+    private static Set<Point> shoulders(SmpPorts district,NaturalIslands.Island island,ToIntFunction<Point> terrain) {
+        int x=district.centerX(island),z=district.centerZ(island);
+        var candidates=List.of(new Point(x-53,z+12),new Point(x+53,z+12),
+                new Point(x-34,z+26),new Point(x+34,z+26));
+        var result=new java.util.LinkedHashSet<Point>();
+        for(var edge:candidates)if(terrain.applyAsInt(edge)>PIER_Y)result.add(edge);
+        return result;
+    }
+
+    private static Set<Point> nearest(Point start,Set<Point> network,int limit) {
+        return new HashSet<>(network.stream().sorted(java.util.Comparator.comparingInt(start::distance)
+                .thenComparingInt(Point::x).thenComparingInt(Point::z)).limit(limit).toList());
+    }
+
+    private static List<Point> outpostRoute(SmpClearings.Site post,Set<Point> network,ToIntFunction<Point> land) {
+        return outpostRoute(post,post.chunk(),network,land);
+    }
+
+    private static List<Point> outpostRoute(SmpClearings.Site post,ChunkPos cp,Set<Point> network,ToIntFunction<Point> land) {
+        if(network.isEmpty())return List.of();
         var starts=new ArrayList<Point>();
         for(int shift:new int[]{0,-4,4}) {
             starts.add(new Point(cp.getMinBlockX()-1,cp.getMiddleBlockZ()+shift));
@@ -123,11 +155,11 @@ final class SmpRealDominadaLanding {
         }
         starts.sort(java.util.Comparator.comparingInt(p->SmpPathfinder.distance(p,network)));
         ToIntFunction<Point> ground=p->p.chunk()==cp.toLong() ? SmpPathfinder.BLOCKED : land.applyAsInt(p);
+        int tested=0;
         for(var start:starts) {
-            var goals=new HashSet<>(network.stream()
-                    .sorted(java.util.Comparator.comparingInt(start::distance)
-                            .thenComparingInt(Point::x).thenComparingInt(Point::z)).limit(24).toList());
-            var route=SmpPathfinder.link(start,goals,ground,12000);
+            if(ground.applyAsInt(start)<=PIER_Y)continue;
+            if(tested++>=(post==null?3:6))break;
+            var route=SmpPathfinder.link(start,nearest(start,network,8),ground,post==null?6500:20000);
             if(!route.isEmpty())return route;
         }
         return List.of();
@@ -169,9 +201,15 @@ final class SmpRealDominadaLanding {
         if(spur.isEmpty())LogUtils.getLogger().warn("No clear Real Dominada doorstep for {}",lot.name());
     }
 
+    static boolean forestSoil(net.minecraft.world.level.block.state.BlockState state) {
+        var key=BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        return key.getNamespace().equals("biomeswevegone")
+                && Set.of("peat","mossy_stone","rocky_stone").contains(key.getPath());
+    }
+
     private static boolean canPave(ChunkAccess chunk,BlockPos foot) {
         var old=chunk.getBlockState(foot);
-        return (old.is(BlockTags.DIRT) || old.is(BlockTags.SAND) || old.is(Blocks.STONE))
+        return (old.is(BlockTags.DIRT) || old.is(BlockTags.SAND) || old.is(Blocks.STONE) || forestSoil(old))
                 && chunk.getBlockState(foot.above()).isAir() && chunk.getBlockState(foot.above(2)).isAir();
     }
 

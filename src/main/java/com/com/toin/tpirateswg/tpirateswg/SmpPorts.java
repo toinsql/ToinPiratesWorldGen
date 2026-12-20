@@ -65,7 +65,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                         || !ResourceLocation.parse(p.habitat.loot).getNamespace().equals("tpirateswg")))
                     throw new IllegalArgumentException("Invalid habitat "+p.id);
                 if(p.stilts()) {
-                    if(!p.id.equals("ilha_dos_peixes") || p.coastSetback<36 || p.outposts.size()!=1
+                    if(!p.id.equals("ilha_dos_peixes") || p.coastSetback<36 || p.outposts.size()!=3
                             || p.streets==null || !p.landmark.equals(p.streets.counterSite)
                             || p.landmark.equals(p.outposts.getFirst()) || p.marketBlock==null)
                         throw new IllegalArgumentException("Invalid channel "+p.id);
@@ -95,7 +95,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                     var previous=layouts.putIfAbsent(layouts(p.quarter),p.id);
                     if(previous!=null) throw new IllegalArgumentException("Repeated settlement in "+previous+" and "+p.id);
                 }
-                if (p.fleet!=null && (!p.uniqueClearings || p.coastSetback<=0 || p.fleet.size()!=2
+                if (p.fleet!=null && (!p.uniqueClearings || p.coastSetback<=0 || p.fleet.size()!=(p.theme.equals("wreck")?1:2)
                         || p.fleet.stream().map(SmpFleet.Vessel::model).distinct().count()!=p.fleet.size()
                         || p.fleet.stream().anyMatch(v->v.model()==null || v.draft()<1 || v.minDepth()<=v.draft()
                                 || v.distance()<1 || v.distance()+p.coastSetback>130)))
@@ -115,7 +115,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
     }
     boolean amphitheatre(){return layout.equals("amphitheatre");}
     boolean repeat(){return layout.equals("repeat");}
-    boolean awaitingVessel(){return layout.equals("awaiting_vessel");}
+    boolean offshoreVessel(){return layout.equals("offshore_vessel");}
     boolean port(){return layout.equals("port");}
     boolean stilts(){return layout.equals("stilts");}
     boolean routes(){return layout.equals("routes") || stilts();}
@@ -179,10 +179,11 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
         return radius==0?0:Math.floorMod((int)bits,2*radius+1)-radius;
     }
     int margin(int x,int z) {
-        if (awaitingVessel()) return Integer.MAX_VALUE;
+        if (offshoreVessel()) return Integer.MAX_VALUE;
         if(amphitheatre())return (int)Math.ceil(rim(x,z));
         if(halfLength>0) return Math.max(Math.abs(x)-footprint,Math.abs(z)-halfLength);
         if(footprint>0) return (int)Math.ceil(Math.hypot(x,z))-footprint;
+        if(theme.equals("seasons"))return Integer.MAX_VALUE;
         if(theme.equals("wreck"))return Math.max(Math.abs(x)-14,Math.abs(z-21)-18);
         if(repeat() || routes()) return Integer.MAX_VALUE;
         if(port() || layout.equals("water")) {
@@ -227,7 +228,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
         return shore;
     }
     String post(long pick,double inland) {
-        if (awaitingVessel()) return null;
+        if (offshoreVessel()) return null;
         if(habitat==null)return post(pick);
         // The transition is irregular. Leave occasional discoveries across the boundary.
         boolean coast=inland<habitat.shore+Math.floorMod(pick>>32,41)-20;
@@ -272,7 +273,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
     }
 
     void draw(ChunkAccess chunk,NaturalIslands.Island island) {
-        if(!awaitingVessel() && !repeat() && (!routes() || theme.equals("naval"))) new District(this,chunk,island).build();
+        if(!offshoreVessel() && !repeat() && !routes()) new District(this,chunk,island).build();
     }
 
     private static final class District {
