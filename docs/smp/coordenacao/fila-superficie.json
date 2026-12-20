@@ -9,7 +9,7 @@
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-01",
-    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_iceberg": {
@@ -23,21 +23,21 @@
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-01",
-    "estado": "Devolvida à ilha-01 para marco alpino maior (proteção pós-vegetação já aplicada)",
+    "estado": "Integrada 0c0774c (entrando no lote HELIOTROPIO-A)",
     "repetivel": false
   },
   "ilha_nevada": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-01",
-    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_de_neve": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-01",
-    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_de_natal": {
@@ -65,14 +65,14 @@
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-02",
-    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_eletrica": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-02",
-    "estado": "Em revalidação no lote LARIMAR-B (proteção pós-vegetação anti-árvore + bioma ice_spikes)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_do_relogio": {
@@ -135,77 +135,77 @@
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-04",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_dos_fosseis_subaquaticos": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-04",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "fortaleza_subaquatica": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-04",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_dos_redemoinhos": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-04",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_do_tornado": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-04",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_das_torres_gigantes": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-04",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "cemiterio_das_baleias": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-05",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_das_agulhas_magneticas": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-05",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "observatorio_boreal": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-05",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_da_geleira_partida": {
     "mar": "larimar",
     "tipo": "encaixe",
     "conta": "ilha-05",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "porto_dos_quebra_gelos": {
     "mar": "larimar",
     "tipo": "destino",
     "conta": "ilha-05",
-    "estado": "Integrada 100% (pronta para QA Flash)",
+    "estado": "Concluída Flash em QA (2v0alwam, seed 2235, anti-árvore + defensores)",
     "repetivel": false
   },
   "ilha_real_heliotropio": {

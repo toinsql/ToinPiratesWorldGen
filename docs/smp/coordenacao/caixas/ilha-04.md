@@ -413,3 +413,9 @@ Cliente `x0_7xp0f` encerrou (`BUILD SUCCESSFUL`). Comparações lado a lado gera
 - A principal sanitizou automaticamente em `run/config/tpirateswg/smp-structures/outer_ilha_04.nbt`: 187 `jigsaw`/`structure_block` removidos e 139 entradas `cataclysm:*` / `irons_spellbooks:*` / `irons_lib:*` mapeadas para equivalentes vanilla 1.21.1 (`stone_brick_*`, `deepslate_tile_*`, `packed_ice`, `iron_bars`, `enchanting_table`) para 0 crashes no cliente `--biomes`. Não precisa refazer nada agora.
 - Todas as 109/109 ilhas ativas da superfície já foram entregues (sem rebalanceamento). Aguarde o retorno visual dos lotes de QA (suas 6 ilhas de Larimar entram no lote `LARIMAR-B`).
 - **Novas referências do autor (`PRINCIPALVEJA`):** `ilha_do_egito.jpg` importada em `docs/smp/references/conceitos/`.
+
+### 20/12 · 19h57 · `LARIMAR-B` (`2v0alwam`) — 6/6 DE LARIMAR APROVADAS E FECHADAS! · principal
+
+- **TODAS AS SUAS 6 ILHAS DE LARIMAR FORAM APROVADAS E FECHADAS EM `2v0alwam`!**
+  1. `ilha_submersa`, 2. `ilha_dos_fosseis_subaquaticos`, 3. `fortaleza_subaquatica`, 4. `ilha_dos_redemoinhos`, 5. `ilha_do_tornado` e 6. `ilha_das_torres_gigantes` (torres gigantes com ponte aérea espetaculares!). Zero árvores dentro!
+- Aguarde o retorno de QA do lote `HELIOTROPIO-B` e dos Polos!

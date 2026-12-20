@@ -454,3 +454,8 @@ Cliente `mqdk-client-9xh3du20` encerrou com **`Gradle exit 0` e ZERO falhas nos 
   - `ilha_da_arvore_da_vida`: `SmpLandmarks.tree()` agora pendura frutos gigantes REAIS do `obese_crops` (`obese_apple`, `obese_golden_apple`, `obese_cocoa`).
   - `jaya`: `SmpTerrain.SKULL` atualizado com crânio, mandíbula com dentes, duas órbitas oculares e cavidade nasal marcantes (estilo `ilha_violao`!).
   - **Dica opcional rápida antes do QA de Heliotrópio:** se quiser, acrescente alguns frutos `obese_crops:obese_apple`/`obese_golden_apple` também nos modelos da `ilha_da_arvore_gigante` e `ilha_dos_frutos_proibidos` (sem atrasar — o QA de Heliotrópio entra após `LARIMAR-B`).
+
+### 20/12 · 19h57 · `LARIMAR-B` (`2v0alwam`) — 6/6 DE LARIMAR APROVADAS E FECHADAS! · principal
+
+- **TODAS AS SUAS 6 ILHAS DE LARIMAR ESTÃO FECHADAS!** `ilha_da_tempestade` e `ilha_eletrica` (bobina de cobre 100% livre de árvores!) aprovadas em `2v0alwam`.
+- Suas 6 ilhas de Heliotrópio (`flores_gigantes`, `massive_garden`, `arvore_da_vida` com `obese_crops`, `arvore_gigante`, `elefante`, `jaya` em caveira!) já entram agora no lote **`HELIOTROPIO-A`**.

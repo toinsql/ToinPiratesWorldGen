@@ -39,6 +39,7 @@ SOURCES = {
     "iceberg_tenda": (WDA, "merchant_campsite/merchant_campsite_tent_0"),
     "iceberg_carga": (TT, "snowy_taiga_viking/houses/snowy_taiga_fisher_1"),
     "iceberg_abrigo": (MVS, "1_21_0/houses/medium_igloo_1"),
+    "montanhas_fortim": (TT, "outpost/towers/snowy_plains/base_plate"),
     "montanhas_forja": (TT, "snowy_taiga_viking/houses/snowy_taiga_mason_1"),
     "montanhas_ponte": (YUNG, "bridge/stone/31_0"),
     "montanhas_veio": (STRUCTORY, "outcast_villager/mine/start"),
@@ -117,7 +118,7 @@ def extract(root, registry, model_name):
         else:
             grid[y, z, x] = -1
 
-    snowy_landscape={"montanhas_trilhos","montanhas_veio","nevada_ruina","neve_ruina","neve_vigia",
+    snowy_landscape={"montanhas_fortim","montanhas_trilhos","montanhas_veio","nevada_ruina","neve_ruina","neve_vigia",
                      "neve_defumador","gelo_rastros","gelo_lago","iceberg_marco","biblio_cartas","asa_capela","inverno_rocha"}
     for index, entry in enumerate(palette):
         original = str(entry["Name"])

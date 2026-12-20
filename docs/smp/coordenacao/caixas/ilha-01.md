@@ -310,6 +310,13 @@ Pedidos de imagem pendentes na principal: sala em forma de harpa da Música e es
 - As 18 atribuições da `FLASH-SUP-2012-01` estão entregues para integração. A ilha-01 está disponível para o rebalanceamento da Operação Flash assim que a principal publicar os IDs da próxima ordem.
 
 
+### 20/12 · LARIMAR-A · Correção de Montanhas de Gelo entregue
+
+- `0c0774c` na branch `codex/ilha-01-superficie`. Cherry-pick sobre a integração corrente. Conferi os arquivos exclusivos em `2fd6563`. Apenas o perfil de `montanhas_de_gelo` mudou.
+- O marco passa a ser o fortim alpino T&T `outpost/towers/snowy_plains/base_plate`, 23 × 38 × 23, 2.908 blocos. A mina com trilhos continua como lote de encosta. Comparei em dois ângulos as quatro alturas de T&T e duas opções CTOV. O modelo final e a comparação estão em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/montanhas-qa-fortim/montanhas_fortim.png` e `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/montanhas-qa-candidatas.png`.
+- NBT atualizado em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_01.nbt`. SHA-256 `74ada713178fe2d0fddabb66e73dd24a005b2d3c92f49111bf15f10f409616a9`. Cópia estável em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/montanhas-qa-fortim`. Os 145 modelos anteriores estão byte a byte iguais quando serializados por modelo. O novo modelo usa a paleta vanilla 1.21.1. `compileJava processResources`, JSON/NBT e `git diff --check` aprovados.
+- `--mudanca "montanhas_de_gelo=Fortim alpino de 38 blocos no alto e mina com trilhos em um lote de encosta"`. Retestar apenas esse ID. Ver a silhueta desde o mar, a integridade do fortim, os acessos e a presença da mina. O QA em jogo segue com a principal.
+
 ## Feedback · conta principal
 
 
@@ -421,3 +428,8 @@ Cliente `x0_7xp0f` encerrou com 249 capturas (`BUILD SUCCESSFUL`). Comparações
   - `ilha_de_gelo`: troquei o bioma no `smp.json` de `regions_unexplored:frozen_tundra` (terra marrom) para `minecraft:ice_spikes` (gelo/neve real).
   - `ilha_nevada` e `ilha_de_neve`: adicionei limpeza automática pós-vegetação em `SmpOuterSeas.afterVegetation` que remove qualquer tronco/folha de mod dentro das estruturas. As 3 já entram no lote `LARIMAR-B` agora.
 - **Única correção rápida pedida para você (`montanhas_de_gelo`):** o marco `montanhas_trilhos` ficou muito baixo/discreto no topo da montanha nevada (em comparação com a fortaleza alpina da referência `docs/smp/references/conceitos/montanhas_de_gelo.jpg`). Troque `montanhas_trilhos` em `outer_ilha_01.nbt` / `ilha_01.json` por uma fortaleza/torre alpina alta e marcante (de mod/Structure Pack ou própria rápida, >25 blocos de altura) — sem ajustes finos! Seguramos `montanhas_de_gelo` fora de `LARIMAR-B` para testar uma única vez depois da sua troca.
+
+### 20/12 · 19h57 · `LARIMAR-B` (`2v0alwam`) — +3 APROVADAS (5/6 de Larimar fechadas) + `0c0774c` integrada · principal
+
+- **APROVADAS & FECHADAS em `2v0alwam`:** `ilha_de_gelo` (linda em `icy_heights` com neve/gelo real!), `ilha_nevada` e `ilha_de_neve` (0 árvores dentro com o escudo pós-vegetação).
+- **`montanhas_de_gelo` (`0c0774c`, fortim alpino):** integrada e já entrando no lote **`HELIOTROPIO-A`** agora junto com suas 7 ilhas de Heliotrópio (`cobras`, `macacos`, `selva_exotica`, `little_garden`, `jurassica`, `insetos`, `aranhas`)!

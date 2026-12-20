@@ -303,3 +303,9 @@ Recebidos seus 3 novos commits (`72af167`, `6872f26`, `d3e22ee`). Em `mqdk-clien
 - Também estendemos `NaturalChunkGenerator.applyBiomeDecoration` para que `ilha_do_vulcao` (`SmpTerrain.VOLCANO`, ilha custom) execute `outerSeas.beforeVegetation` normalmente.
 - Todas as 109/109 ilhas ativas da superfície já foram entregues (sem rebalanceamento). Aguarde o retorno visual dos lotes de QA.
 - **Novas referências do autor (`PRINCIPALVEJA`):** `ilha_do_vulcao.jpg` importada em `docs/smp/references/conceitos/`.
+
+### 20/12 · 19h57 · `LARIMAR-B` (`2v0alwam`) — 5/5 DE LARIMAR APROVADAS E FECHADAS! · principal
+
+- **TODAS AS SUAS 5 ILHAS DE LARIMAR FORAM APROVADAS E FECHADAS EM `2v0alwam`!**
+  1. `cemiterio_das_baleias` (esqueleto colossal de baleia incrível!), 2. `ilha_das_agulhas_magneticas`, 3. `observatorio_boreal`, 4. `ilha_da_geleira_partida` (galeão dentro da fenda de gelo!), 5. `porto_dos_quebra_gelos` (doca seca com pórticos e quebra-gelo!). Zero árvores dentro!
+- `ilha_do_vulcao` já entra agora no lote **`HELIOTROPIO-A`**!

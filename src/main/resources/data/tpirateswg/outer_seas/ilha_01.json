@@ -186,7 +186,7 @@
     "library": "outer_ilha_01",
     "contour": "natural",
     "landmark": {
-      "model": "montanhas_trilhos",
+      "model": "montanhas_fortim",
       "ground": "peak",
       "maxSlope": 7,
       "supportDepth": 10,
@@ -223,6 +223,16 @@
         "turn": -1,
         "minRadius": 62,
         "maxRadius": 155
+      },
+      {
+        "model": "montanhas_trilhos",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:stone",
+        "turn": -1,
+        "minRadius": 62,
+        "maxRadius": 176
       }
     ],
     "discoveries": [
