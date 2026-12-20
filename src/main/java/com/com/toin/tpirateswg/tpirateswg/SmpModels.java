@@ -93,7 +93,15 @@ final class SmpModels {
     private static final class Naval {
         static final Map<String, Model[]> MODELS = load("ilha_dos_homens");
     }
+    private static final class Circus {
+        static final Map<String, Model[]> MODELS = load("ilha_do_circo");
+    }
+
     static Model coastal(String name, int turns) {
+        if (SmpCircusPavilion.NAME.equals(name)) {
+            var models = Circus.MODELS.get(name);
+            return models == null ? null : models[Math.floorMod(turns, 4)];
+        }
         if(name!=null && name.startsWith("ilha_dos_homens_")) {
             var models=Naval.MODELS.get(name);
             return models==null ? null : models[Math.floorMod(turns,4)];
@@ -120,6 +128,10 @@ final class SmpModels {
         try {
             var root=NbtIo.readCompressed(path,NbtAccounter.create(32L<<20));
             var models=new HashMap<String, Model[]>();
+            if(library.equals("salmoura")) {
+                models.putAll(load("ilha_da_grecia"));
+                models.putAll(SmpGreekQuay.streetFurniture());
+            }
             for (String name:root.getAllKeys()) {
                 // Retired from the inhabited capital. Keep the private source file intact.
                 if(name.equals("house_1") || name.equals("big_house_1")) continue;
@@ -181,6 +193,8 @@ final class SmpModels {
                 } else for (int i=1;i<4;i++) modelsByTurn[i]=modelsByTurn[i-1].clockwise();
                 models.put(name,modelsByTurn);
             }
+            if(library.equals("salmoura") && models.containsKey("bandstand"))
+                models.put(SmpLavenderDuet.STAGE,SmpLavenderDuet.stage(models.get("bandstand")[0]));
             for(var rotations:models.values()) {
                 var base=rotations[0];
                 for(var option:base.variants) for(var item:option) {

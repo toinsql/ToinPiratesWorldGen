@@ -1,5 +1,12 @@
 # Ilha dos Papagaios
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Copa de jacarandás (encaixe de estruturas e segredos).
+- **Peças** — pomar, ramos, papagaios e ninho do autor.
+- **Vistas** — copa lilás, pomar e ovo no ramo.
+- **Prova de conclusão** — alcançar o pomar e ver o ovo no ninho sustentado.
+
 Salmoura · Lote 01 · Em teste, sem aceite visual. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 29 · [Referência de composição](https://www.tweaktown.com/news/104253/minecraft-gets-revolutionary-new-feature-the-ability-to-pause-game-finally/index.html) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)

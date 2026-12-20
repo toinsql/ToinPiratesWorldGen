@@ -64,11 +64,14 @@ final class SmpClearings {
         return sites.computeIfAbsent(island,i->{
             List<Site> result=new ArrayList<>();
             int reach=(int)Math.ceil(i.radius()/16.);
-            var heights=district.repeat()?new SmpRouteHeights(generator,level,random):null;
+            boolean casino=district.id().equals("ilha_do_cassino");
+            boolean pirate=district.id().equals("ilha_pirata");
+            var heights=district.repeat() || casino || pirate ? new SmpRouteHeights(generator,level,random) : null;
             for(String name:district.outposts()) {
                 var rng=new SplittableRandom(i.salt()^name.hashCode());
                 Site best=null;
                 int least=3;
+                double bestCampCost=Double.POSITIVE_INFINITY;
                 for(int n=0;n<192;n++) {
                     var cp=new ChunkPos((i.x()>>4)+rng.nextInt(-reach,reach+1),
                             (i.z()>>4)+rng.nextInt(-reach,reach+1));
@@ -87,6 +90,7 @@ final class SmpClearings {
                     if(inland<(district.repeat()?26:55) || inland>i.radius()*.8 || SmpSalmoura.margin(i,x,z)<100
                             || district.theme().equals("tide") && SmpTideCoast.near(i,district,x,z,32)
                             || !district.repeat() && result.stream().anyMatch(s->s.chunk.getChessboardDistance(candidate)<12))continue;
+                    if(district.theme().equals("light") && name.equals("sea_hut") && inland>i.radius()*.27)continue;
                     int turn=rng.nextInt(4);
                     var model=SmpModels.coastal(name,turn);
                     if(model==null || model.width()>14 || model.length()>14)break;
@@ -98,8 +102,34 @@ final class SmpClearings {
                             low=Math.min(low,y);
                             high=Math.max(high,y);
                         }
-                    if(low<=64 || high-low>=least)continue;
-                    if(district.theme().equals("light") && name.equals("sea_pair")
+                    if(low<=64)continue;
+                    if(district.id().equals("bioma_baobab_savanna")) {
+                        if(high-low>1)continue;
+                        double distance=Math.abs(inland-48);
+                        double cost=distance+5*(high-low)+2*Math.abs(low-78);
+                        if(!result.isEmpty()) {
+                            var tent=result.getFirst();
+                            cost+=Math.abs(low-1-tent.y())*9;
+                        }
+                        if(cost>=bestCampCost)continue;
+                        bestCampCost=cost;
+                        best=new Site(name,cp,(low+high)/2-1,turn);
+                        continue;
+                    }
+                    if(high-low>=least)continue;
+                    if(casino && !name.equals("picnic") || pirate && name.equals("fishing")) {
+                        var columns=new java.util.BitSet(model.width()*model.length());
+                        for(var cell:model.cells())if(!cell.state().isAir())columns.set(cell.z()*model.width()+cell.x());
+                        for(int column=columns.nextSetBit(0);column>=0;column=columns.nextSetBit(column+1)) {
+                            int y=heights.at(x-model.width()/2+column%model.width(),
+                                    z-model.length()/2+column/model.width())+1;
+                            low=Math.min(low,y);
+                            high=Math.max(high,y);
+                            if(low<=64 || high-low>=least)break;
+                        }
+                        if(low<=64 || high-low>=least)continue;
+                    }
+                    if(district.theme().equals("light") && (name.equals("sea_pair") || name.equals("sea_hut"))
                             && !SmpLighthouseWreck.clearance(generator,level,random,model,x,z,high))continue;
                     least=high-low;
                     best=new Site(name,cp,(low+high)/2-1,turn);

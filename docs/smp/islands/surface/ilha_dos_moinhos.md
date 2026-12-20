@@ -1,5 +1,12 @@
 # Ilha dos Moinhos
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Vila de moagem (vila ou destino com atividade central).
+- **Peças** — cais de abeto, moinho, oficina, cultivos e casas.
+- **Vistas** — pás do convés, degraus, rua e mó.
+- **Prova de conclusão** — desembarcar, confirmar os nove lotes e chegar à moagem.
+
 ## Revisão do autor · bloqueia o aceite
 
 Comparar o perfil do moinho acima dos campos escalonados com a [referência visual](https://br.pinterest.com/pin/1125968707778268/). O código anterior inclui bancada manual ainda sem prova de moagem. Substituir por modelo pronto adequado e testar farinha.

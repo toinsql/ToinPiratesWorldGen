@@ -1,5 +1,12 @@
 # Ilha do Mangue
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Encaixe de pesca no mangue.
+- **Peças** — palafita, estacas, mirante e canais entre raízes.
+- **Vistas** — chegada de barco, água sob o piso e acesso.
+- **Prova de conclusão** — passar sob a casa, desembarcar e pescar no mirante.
+
 ## Revisão do autor · bloqueia o aceite
 
 A foto de chão em 1oox07p9 ficou atrás de um tronco. Procurar palafita pronta com estacas visíveis e água passando sob a casa, como na [referência de pântano](https://www.planetminecraft.com/project/swamp-house-full-interior-world-download-included/). Retirado o desenho manual do posto. Não aprovar pela lista de fauna.
@@ -37,3 +44,18 @@ Seguir o canal raso para pescar à sombra do assoalho, subir à bancada, trocar 
 Destinos e postos herdados nesta revisão, em ordem de função — reeds, fishing, wood_camp. Ver [procedências e restrições](../../qa/reports/QA_ESTRUTURAS.md#salmoura--18-de-dezembro--acesso-e-habitats). A reutilização de peças fora de vila de mod continua bloqueando o aceite.
 
 Triagem das alternativas externas em ordem de consulta — [market.phantom-node.com](https://market.phantom-node.com/post/barco-con-velas-9i2juxfx) · [minecraft-schematics.com](https://www.minecraft-schematics.com/schematic/8789/) · [shulkr.com](https://www.shulkr.com/en/schematics/MzfyyntwOEci/pond-stash) · [bloxelizer.com](https://bloxelizer.com/schematics/fishing-hut-on-stilts-2). Nenhum arquivo externo novo foi incorporado. Autoria, gratuidade, versão e licença não confirmadas para adoção. Manter a pesquisa de descobertas secundárias. A comparação de diversidade e a visita livre continuam abertas.
+
+
+### Histórico da entrega até a5e134f · preservar o escopo vigente
+
+## Triagem · S11-1912-04A
+
+A triagem desta ordem comparou em duas vistas as cabanas fisher_1 e fisher_2 do Oh The Biomes We’ve Gone 2.6.4, 15 × 12 × 14 e 17 × 14 × 14. As duas têm solo e água de demonstração presos na base. A alternativa da pasta do autor fishing-hut-on-stilts.nbt, 48 × 30 × 48, inclui 11.409 blocos de água e 7.652 de areia. O arquivo integral substituiria o canal. Para aceitar uma peça, provar quais blocos são da palafita, onde as estacas encostam no fundo e como um barco chega à escada sem cortes de raízes.
+
+A página [Fishing Hut on stilts de KuaDC](https://bloxelizer.com/schematics/fishing-hut-on-stilts-2) anuncia uma peça distinta de 13 × 14 × 24, com 707 blocos, sem água ou terreno na lista de materiais. Pode ser avaliada depois da triagem dos candidatos anteriores e da confirmação do encaixe de desembarque.
+
+## Implantação para QA · S11-1912-04B
+
+Mantida a torre Trek de 12 × 12 × 11 no canal que já registrou água embaixo em wqv0gk6w. O assoalho subiu de Y64 a Y66 para abrir passagem por baixo. As oito estacas originais são prolongadas apenas em suas próprias colunas até encontrar o terreno. A abertura já existente no piso, célula local 7,7, recebe uma escada voltada ao sul, do nível de desembarque à borda do assoalho. Uma coluna sob a viga norte apoia os degraus. O interior, a escada interna do mirante e a bancada de pesca do modelo permanecem. O balcão acompanha os dois blocos de elevação.
+
+A conferência dos dados localizou os oito pés, o vazio do acesso e a bancada na célula 9,4,5. No mundo, entrar de barco pelo lado sul, passar sob a torre entre as estacas, parar junto à nova escada, subir ao balcão e ao mirante e pescar sobre o canal. Conferir continuidade de água e vegetação fora dos blocos da torre, a sustentação das estacas e a leitura da chegada entre as raízes.

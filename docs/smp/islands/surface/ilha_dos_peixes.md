@@ -1,5 +1,12 @@
 # Ilha dos Peixes
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Vila de pesca (vila ou destino com atividade central).
+- **Peças** — palafitas, trapiches, defumador, cozinha e cabanas.
+- **Vistas** — canal, escadas, oficina e balizas à noite.
+- **Prova de conclusão** — navegar entre as escadas, acessar a bancada e demonstrar a pesca.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_dos_peixes` · [L688](../../MASTER_PLAN.md#L688) · [Índice das referências](../REFERENCIAS.md)
@@ -62,3 +69,10 @@ Leitura do arquivo privado gerado e compileJava conjunto com Correios passaram. 
 ### 19/12 · S11-1912-01B/C · Sinalizar a passagem de barco entre as escadas
 
 cskslo5g, seed 2235. O salvo confirma escadas nos extremos X −22227 e −22208, com musgo e salgueiro no eixo Z679. Sinalizar o lado norte a partir dos degraus usando os mesmos troncos de carvalho escuro e lanternas da palafita do autor. Em Z677 há solo para apoios em X −22225, −22219 e −22210. O do meio desvia do capim alto submerso em −22218. Buscar até duas colunas ao lado no mesmo chunk. A visada da rua recua da escada. compileJava conjunto passou. Conferir navegação real junto aos postes, luz à noite, apoios e interior desde a bancada do defumador. Musgo em −22212 pede desvio local. Vista externa não prova o interior.
+
+
+### Histórico da entrega até 164f9f4 · preservar o escopo vigente
+
+### 19/12 · S11-1912-01D · Sondar a chegada às escadas das palafitas
+
+A escada do defumador e as duas do trapiche têm cinco posições de água até o acesso no salvo cskslo5g 2235. Conferi o defumador, bancada, fornalha, fogueiras e caldeirão nos dois NBT privados. Os dois modelos continuam distintos e voltados ao canal. Aprovar encaixe apenas se houver cinco blocos de aproximação sem fundo raso na frente do degrau. Ajustar a água dos blocos abaixo de Y63. compileJava conjunto passou. Construção parcial até provar percurso de barco, interior, pesca e vistas.

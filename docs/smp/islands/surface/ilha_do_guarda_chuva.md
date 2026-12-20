@@ -1,5 +1,12 @@
 # Ilha do Guarda-Chuva
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Vila sob a copa (vila ou destino com atividade central).
+- **Peças** — copa de costa a costa sobre a ilha inteira, com oito nervuras, quedas, coreto, moradias, apiário e piquenique.
+- **Vistas** — silhueta do mar, água na borda e rua iluminada.
+- **Prova de conclusão** — entrar sob a copa e alcançar casas e serviços.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_do_guarda_chuva` · [L671](../../MASTER_PLAN.md#L671) · [Índice das referências](../REFERENCIAS.md) · Anotação 89
@@ -58,3 +65,12 @@ compileJava e compilação conjunta passaram. Conferir os novos lotes, visada, q
 ### Principal · 19/12 · f22_ynrn · seed 2235
 
 Seis modelos conferidos e três moradores registrados. A formação parece um platô do alto, some do mar e deixa as casas escuras entre os troncos. Faltam a borda de água e luz sob a copa. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_do_guarda_chuva). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
+
+S11-1912-03E · ilha_do_guarda_chuva · correção prioritária do autor. A formação superior deve cobrir a ilha inteira de costa a costa como na referência, inclusive longe do coreto. ik5b46rx, seed 2235, centro 22004,4475 raio 669. SmpUmbrella.grow usa raio 36 e corte 52 em torno do coreto 22134,79,4954. Reprovado. Usar a forma real da ilha por seed e margem, não um disco sobre a vila. Gerar por chunk ativo em toda a extensão, fora do filtro local de SmpRoutes.nearby. Manter vão habitável, vegetação e relevo naturais, luz, raízes, nervuras e quedas costeiras. Conferir nesta revisão a exposição à chuva da atividade. Escopo SmpUmbrella.java, ficha e patch individual dos pontos compartilhados. Provar dimensões e continuidade nos quatro quadrantes. Ver docs/smp/references/conceitos/ilha_do_guarda_chuva.png e references/autor-1912/guarda-chuva-reprovada.png. Devolver commit, medidas, compileJava e mudança. QA exclusivo da principal.
+
+
+## 19/12 · Copa contínua de costa a costa
+
+Ordem E. Conferidos guarda-chuva-reprovada.png, o conceito do autor e ik5b46rx na seed 2235. A copa acompanha o contorno da ilha até nove blocos além da margem. Estratos de basalto e tufo, oito nervuras sob o teto, raízes centrais e luzes suspensas. Nascentes apenas sobre água com coluna livre. Cada chunk gera sua parte antes do filtro local das ruas e escreve apenas em ar, preservando árvores e relevo. O coreto continua no ponto costeiro.
+
+Amostragem da fórmula em malha de quatro blocos na seed 2235. Cobertura de 73.600 pontos conectados, incluindo os 71.650 pontos de terra. Limites relativos amostrados X −672 a +664 e Z −624 a +628. O ponto mais próximo de borda sul exposta apareceu a 54 blocos do coreto. Na chuva, a prova agora começa em solo, água ou barco na faixa exposta, com a janela de 30 segundos até o abrigo. A validação procura basalto acima do coreto. compileJava e compilação dos arquivos do patch contra a integração passaram. Conferir no mundo distância real de chegada, continuidade, altura, luz em terra e a cortina de água em condições de chuva.

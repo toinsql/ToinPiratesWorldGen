@@ -1,5 +1,12 @@
 # Ilha do Japão
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Vila japonesa (vila ou destino com atividade central).
+- **Peças** — portal, santuário, casas, biblioteca, cartógrafo, apiário e sino.
+- **Vistas** — subida, beirais, púlpito e sino.
+- **Prova de conclusão** — atravessar os oito lotes e tocar o sino.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_do_japao` · [L685](../../MASTER_PLAN.md#L685) · [Índice das referências](../REFERENCIAS.md) · Anotação 92

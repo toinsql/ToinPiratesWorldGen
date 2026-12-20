@@ -1,5 +1,12 @@
 # Roseirais
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Encaixe natural nos Roseirais.
+- **Peças** — roseiras agrupadas e polinizadores.
+- **Vistas** — costa e intervalos entre grupos de rosas.
+- **Prova de conclusão** — alcançar e colher rosas entre os polinizadores.
+
 Salmoura · Carta 2 · Repetível · Em desenvolvimento, sem aceite.
 
 Perfil `bioma_rose_fields` · [L379](../../MASTER_PLAN.md#L379) · [Índice das referências](../REFERENCIAS.md)
@@ -31,3 +38,25 @@ Na carta 2, buscar picnic perto da costa, com transição em torno de 62 blocos 
 Destinos e postos herdados nesta revisão, em ordem de função — picnic, apiary. Ver [procedências e restrições](../../qa/reports/QA_ESTRUTURAS.md#salmoura--18-de-dezembro--acesso-e-habitats). A reutilização de peças fora de vila de mod continua bloqueando o aceite.
 
 Triagem das alternativas externas em ordem de consulta — [market.phantom-node.com](https://market.phantom-node.com/post/flower-farm-l29wtt20) · [minecraft-schematics.com](https://www.minecraft-schematics.com/schematic/29737/) · [shulkr.com](https://www.shulkr.com/de/schematics/hXy54g2bIHAJ/cherydrvomalo) · [bloxelizer.com](https://bloxelizer.com/schematics/willowspire-haven-2). Nenhum arquivo externo novo foi incorporado. Autoria, gratuidade, versão e licença não confirmadas para adoção. Manter a pesquisa de descobertas secundárias. A comparação de diversidade e a visita livre continuam abertas.
+
+### Conferência 05C · 3969d4d
+Conta 05 registrou em i7fgten2 (2235) grupos separados por relva, 152 roseiras azuis, 203 rosas Osiria, 120 rosas e dez abelhas. Coleta sem registro. Preservar o mundo sem reteste.
+
+
+### Histórico da entrega até 3ed0493 · preservar o escopo vigente
+
+## S11-1912-05A · Identidade e implantação
+
+Da praia, procurar os abetos azuis e vermelhos acima das primeiras manchas de rosas. Escolher entre seguir os grupos próximos da costa ou procurar a rosa azul nas clareiras entre copas. Colher as duas cores onde houver acesso a pé e usar o par na atividade floral já implementada. Os corantes dão motivo para voltar por outro percurso. A ilha é selvagem e os intervalos entre roseiras são parte do caminho. Manter relva, raízes e desníveis entre os grupos.
+
+O bioma instalado BWG já fornece os agrupamentos `rose_field_flowers` e os abetos `rose_field_spruce_trees`. A referência de [Rose Fields](https://cozystudios.org/homestead/biomes/#rose-fields) orienta a alternância entre campo aberto, manchas de flores e copas espaçadas. O perfil autoriza abelhas na superfície. A lista de espécies não comprova a presença delas durante a colheita.
+
+A seção histórica cita `picnic` e `apiary`. A base integrada usa `rose_dyer` e `rose_bed` de CTOV, documentados em `tools/smp_salmoura.py`. A rodada i7fgten2 registrou cinco recipientes de Roseirais com saque. Preservar esse registro. Para o escopo de encaixe, a checagem inédita é partir da costa, chegar naturalmente a duas manchas de cores diferentes, observar polinizadores próximos às rosas e colher. Registrar a chegada e uma vista à altura do jogador entre os grupos. Conferência em jogo pendente.
+
+## S11-1912-05C · Evidência existente
+
+Em i7fgten2, seed 2235, a captura de chão mostra roseiras agrupadas, intervalo de relva caminhável e flores ao alcance. A amostra noturna registrou 152 blocos de roseira azul, 203 rosas Osiria, 120 rosas e dez abelhas em habitat aberto de superfície. A ação de colher não foi registrada. O critério desta ordem é a acessibilidade para colher, visível na captura. O levantamento de postos encontrou cinco `rose_dyer`, quatro `rose_bed` e cinco recipientes com saque. Encaminhado como evidência da implantação existente, sem mudança no jogo.
+
+- [Vista de chão](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-i7fgten2/leve/screenshots/qa-20261218-203106-bioma_rose_fields-chao.png)
+- [Blocos e abelhas](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-i7fgten2/evidence/gradle.log)
+- [Postos e recipientes](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-i7fgten2/evidence/habitat-loot.txt)

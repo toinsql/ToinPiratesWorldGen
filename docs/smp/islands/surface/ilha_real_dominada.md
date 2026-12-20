@@ -1,5 +1,12 @@
 # Ilha Real Dominada
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Antiga corte ocupada por piratas.
+- **Peças** — frota, desembarque, torre e postos da antiga corte.
+- **Vistas** — frota sob a torre, rota do cais e postos.
+- **Prova de conclusão** — seguir do desembarque até os postos e demonstrar o uso previsto.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_real_dominada` · [L672](../../MASTER_PLAN.md#L672) · [Índice das referências](../REFERENCIAS.md)
@@ -39,3 +46,16 @@ Busca por vigia fora da corte em ordem do guia. [Stonewatch](https://market.phan
 ### 2235 · _d8vaqpt e jcsd7g11 · sem aceite
 
 [Comparar castelo, rua, fachadas e visita](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/dominada-z49sft7j-ndt_kbi3-jcsd7g11.html). Em _d8vaqpt havia 2019 posições expostas e 525 com samambaia. Em jcsd7g11, com as origens de floresta afastadas conforme o volume de cada peça, 1975 expostas e 530 com samambaia. Mantidas 153/162 linhas livres. A mancha lateral e a extensão de gramado até a praia ainda enfraquecem o conjunto. Vista noturna do tesouro muito escura. A travessia de 69 passos nos blocos gravados não demonstra um caminho construído. Falta peça pronta de desembarque e ligação integrada, nova comparação em 0 e −117, uso efetivo dos postos, jogo livre e medição 5×.
+
+
+### Histórico da entrega até 3ed0493 · preservar o escopo vigente
+
+## 19/12 · S11-1912-05C · Cais e caminhos da corte
+
+A partir do fundeio, a entrada passa por um cais baixo de abeto e sobe pela pedra da antiga corte. Os ramais indicam caminhos ao campo de tiro, ao apiário e ao abrigo do pastor. O jogador pode seguir para os serviços sob vigilância ou contornar a praça rumo às oficinas e voltar ao cais. Mantidos a frota, a torre, os moradores, os postos e os saques da base.
+
+No catálogo de mods, a família de cais do castelo do End de Dungeons and Taverns foi descartada pela paleta. Nos acervos, o cais da vila pantanosa CTOV 3.6.4 traz 25 blocos de abeto no piso 5 × 5 e combina com as empenas e a frota da corte. A origem é `data/ctov/structure/village/swamp/deco/pier.nbt` no acervo privado CC-BY-NC-ND-4.0. O mod lê somente os blocos do piso de uma cópia local. O conector, o ar e o arquivo-fonte ficam fora da entrega. As estacas nos quatro cantos descem até firmar no leito da enseada.
+
+A busca por seed exige transição de até um bloco entre a praia e o cais, profundidade entre dois e nove blocos no modelo da enseada e convés inteiro no mesmo chunk. A ligação usa o grafo compartilhado sobre alturas previstas. No chunk da peça, o trecho final busca a soleira do modelo realmente colocado. O piso de caminho só substitui a superfície natural onde houver cabeça livre. Falhas de encaixe e de ramal ficam indicadas no log. As rotas não provam por si a passagem em todos os trechos de relevo e vegetação já gerados.
+
+Aplicar `tools/ilha_real_dominada.patch` após Cassino e Pirata caso os três sejam integrados juntos. O executor monta o acervo privado CTOV no cliente descartável. Conferidos formato dos dados, 25 células do piso, aplicação e reversão dos patches, sintaxe do executor e compilação conjunta. Em QA, examinar cais, apoio, passagem da água ao convés, continuidade de cada ramal até a soleira real, acesso aos serviços e vista da frota sob a torre. Reaproveitar as provas antigas da guarnição, trocas e saques.

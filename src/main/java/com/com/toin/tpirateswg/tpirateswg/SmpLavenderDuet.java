@@ -14,6 +14,38 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid=tpirateswg.MODID)
 final class SmpLavenderDuet {
+    static final String STAGE="ilha_da_musica_coreto";
+
+    // The imported square pavilion faces the two existing voices. No cleared rectangle.
+    static SmpModels.Model[] stage(SmpModels.Model original) {
+        if(original.width()!=7 || original.length()!=7)throw new IllegalArgumentException(STAGE);
+        var cells=new java.util.ArrayList<SmpModels.Cell>();
+        for(var c:original.cells())cells.add(new SmpModels.Cell(c.x()+2,c.y(),c.z(),c.state()));
+        for(int x:new int[]{1,9})for(int n=0;n<8;n++) {
+            var backing=x==1?Blocks.DIRT:Blocks.PACKED_ICE;
+            var instrument=x==1?net.minecraft.world.level.block.state.properties.NoteBlockInstrument.HARP
+                    :net.minecraft.world.level.block.state.properties.NoteBlockInstrument.CHIME;
+            cells.add(new SmpModels.Cell(x,0,9+n,backing.defaultBlockState()));
+            cells.add(new SmpModels.Cell(x,1,9+n,Blocks.NOTE_BLOCK.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.NoteBlock.INSTRUMENT,instrument)
+                    .setValue(net.minecraft.world.level.block.NoteBlock.NOTE,(x==1?0:12)+n)));
+        }
+        var turns=new SmpModels.Model[4];
+        turns[0]=new SmpModels.Model(11,17,cells.toArray(SmpModels.Cell[]::new));
+        for(int i=1;i<4;i++)turns[i]=turns[i-1].clockwise();
+        return turns;
+    }
+
+    private static int voice(NaturalChunkGenerator gen,net.minecraft.server.level.ServerLevel level,
+                             NaturalIslands.Island island,BlockPos pos) {
+        for(var lot:gen.routes.plan(gen,island,level,level.getChunkSource().randomState())) {
+            if(!lot.name().equals(STAGE))continue;
+            for(var c:lot.model().cells())if(c.y()==1 && c.state().is(Blocks.NOTE_BLOCK) && lot.at(c).equals(pos))
+                return c.state().getValue(net.minecraft.world.level.block.NoteBlock.NOTE);
+        }
+        return -1;
+    }
+
     private static final int[] MELODY={1,3,5,8};
     private static int keyNumber(int start,int index) {
         return MELODY[start==1?index:3-index];
@@ -32,9 +64,9 @@ final class SmpLavenderDuet {
         var island=src.layout().cellAt(pos.getX(),pos.getZ());
         if(!island.occupied() || !src.chart().definition(island).id().equals("ilha_da_musica")
                 || !player.canInteractWithBlock(pos,0))return;
-        int x=pos.getX()-island.x(), step=pos.getZ()-island.z()-10;
-        if(Math.abs(x)!=4 || step<0 || step>7 || pos.getY()!=SmpSalmoura.floor(SmpTerrain.MUSIC,x,step+10)+1
-                || !level.getBlockState(pos).is(Blocks.NOTE_BLOCK) || !level.getBlockState(pos.above()).isAir())return;
+        int expectedPitch=voice(gen,level,island,pos);
+        if(expectedPitch<0 || !level.getBlockState(pos.above()).isAir())return;
+        int x=expectedPitch<12?-4:4,step=expectedPitch%12;
         var data=player.getPersistentData();
         if(event.getItemStack().isEmpty()) {
             player.displayClientMessage(Component.literal("Use um graveto como baqueta. Comece na primeira grave ou na última aguda."),true);
@@ -60,7 +92,7 @@ final class SmpLavenderDuet {
             }
             int expected=keyNumber(start,index)-1;
             if(step!=expected || side!=((index&1)==0?start:3-start)) {
-                player.sendSystemMessage(Component.literal("Alterne as fileiras com uma baqueta. Grave primeiro: 1, 3, 5, 8. Aguda primeiro: 8, 5, 3, 1. Conte do norte."));
+                player.sendSystemMessage(Component.literal("Alterne as fileiras com uma baqueta. Grave primeiro: 1, 3, 5, 8. Aguda primeiro: 8, 5, 3, 1. Conte a partir do coreto."));
                 index=0;
             } else if(++index==4) {
                 index=0;
@@ -74,7 +106,7 @@ final class SmpLavenderDuet {
                         "A outra voz começa na fileira oposta. Inverta a ordem das teclas."));
             } else player.displayClientMessage(Component.literal(
                     "Responda na fileira "+(side==1?"aguda":"grave")+", tecla "+
-                    keyNumber(start,index)+" a partir do norte."),true);
+                    keyNumber(start,index)+" a partir do coreto."),true);
             journal.putInt(key+".step",index);
             journal.putInt(key+".start",start);
             journal.putLong(key+".last",level.getGameTime());

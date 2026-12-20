@@ -300,7 +300,8 @@ final class NaturalNoise {
             }
             if (source.chart()!=null && y>=50 && source.chart().atlas.realm(x)==SmpAtlas.SURFACE) {
                 var island=source.layout().cellAt(x,z);
-                if (SmpSalmoura.margin(island,x,z)<(source.chart().atlas.version()==2?92:36)) {
+                if (!(island.biomeIndex()==SmpTerrain.FIELDS && source.chart().atlas.version()==2)
+                        && SmpSalmoura.margin(island,x,z)<(source.chart().atlas.version()==2?92:36)) {
                     double density=source.hasSubmergedShelf()?coastalDensity(context,y):vanilla.compute(context);
                     return SmpSalmoura.foundation(island,x,y,z,density,preliminary,source.chart().atlas.version()==2);
                 }

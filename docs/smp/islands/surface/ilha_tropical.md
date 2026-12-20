@@ -1,5 +1,12 @@
 # Ilha Tropical
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Vila de praia (vila ou destino com atividade central).
+- **Peças** — pousada, nove lotes, biblioteca, pesca e palmeiras.
+- **Vistas** — enseada, varanda, trilhas de areia e interiores.
+- **Prova de conclusão** — ligar desembarque à pousada e à troca de pesca.
+
 Salmoura · Lote 01 · Em teste, sem aceite visual. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 49 · 1726 · [Referência de composição](https://www.planetminecraft.com/project/summer-resort-6450198/) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
@@ -44,3 +51,10 @@ A vista do conceito ilha_tropical.png põe a hospedagem sobre a praia. A amostra
 Conferi nos dois ângulos os modelos CTOV de tools/smp_salmoura.py, em uso privado. Pousada sea_inn 11×5×7, hospedagens sea_hut, sea_pair, bungalow, villa e sea_loft, serviços kitchen, sea_orchard, sea_books e fishing com dois barris. Descartei beach_center por repetir a praça do porto. O primeiro barril da pesca troca seis bacalhaus pelo barco de selva ou três salmões por vara. A hospedagem é ponto de retorno para trazer a pesca da baía e preparar outro passeio.
 
 Aplicar tools/ilha_tropical.patch. Dez identificadores únicos, estoque, lâmpada, piso e balcão verificados no acervo. compileJava e compilação conjunta passaram. Conferir as dez implantações, acessos de areia à água e portas, moradores e palmeiras. Comparar a altura do hotel, arco rochoso e bancadas à beira-mar. Sem prova visual.
+
+
+### Histórico da entrega até f70a6fd · preservar o escopo vigente
+
+## 19/12 · Trilha da enseada aos serviços
+
+As dez implantações da seed 2235 aparecem no log de ik5b46rx. Da água, a vegetação oculta o início do conjunto. A rota agora procura a última faixa seca da enseada e tenta ligá-la às trilhas existentes com o mesmo limite de um bloco por degrau. Não cria ponte nem modifica a água. A procura registra aviso quando o relevo não oferece ligação pedonal. A inspeção em jogo precisa confirmar a entrada pela praia até a pousada, a pesca e a volta.

@@ -446,6 +446,26 @@ final class SmpTideCoast {
         }
     }
 
+    private void lightMooring(SmpModels.Placement placement) {
+        // Light the faces encountered on arrival. The original fence post carries the lantern.
+        var active=chunk.getPos();
+        SmpModels.Cell marker=null;
+        for(var cell:placement.model.cells()) {
+            if(cell.y()<1 || cell.y()>4 || !cell.state().is(net.minecraft.tags.BlockTags.WOODEN_FENCES))continue;
+            boolean free=java.util.Arrays.stream(placement.model.cells()).noneMatch(other->
+                    other.x()==cell.x() && other.z()==cell.z() && other.y()==cell.y()+1 && !other.state().isAir());
+            if(free && (marker==null || cell.z()>marker.z() || cell.z()==marker.z() && cell.x()<marker.x()))
+                marker=cell;
+        }
+        if(marker==null)return;
+        int x=placement.x+marker.x(), z=placement.z+marker.z(), y=placement.y+marker.y()+1;
+        if((x>>4)!=active.x || (z>>4)!=active.z)return;
+        pos.set(x,y,z);
+        if(chunk.getBlockState(pos).isAir() && chunk.getBlockState(pos.below()).isFaceSturdy(
+                chunk,pos.below(),net.minecraft.core.Direction.UP,net.minecraft.world.level.block.SupportType.CENTER))
+            chunk.setBlockState(pos,LANTERN.defaultBlockState(),false);
+    }
+
     private void place(Lot lot) {
         var b=lot.placement;
         var p=lot.piece;
@@ -453,7 +473,10 @@ final class SmpTideCoast {
         if(b.x>cp.getMaxBlockX() || b.x+b.model.width()<=cp.getMinBlockX()
                 || b.z>cp.getMaxBlockZ() || b.z+b.model.length()<=cp.getMinBlockZ())return;
         b.draw(chunk,pos);
-        if(p.zone.equals("water"))moor(b);
+        if(p.zone.equals("water")) {
+            moor(b);
+            lightMooring(b);
+        }
         if(p.zone.equals("land") || p.zone.equals("water"))lightPorch(b);
         if(p.loot==null || !(chunk instanceof ProtoChunk))return;
         // Select one authored container per destination independently of chunk order.

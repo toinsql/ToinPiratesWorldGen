@@ -112,7 +112,7 @@ final class SmpMarket implements Merchant {
     static BlockPos localCounter(NaturalIslands.Island i) {
         var region=SmpPorts.get(i.biomeIndex());
         if(region!=null) {
-            if(region.repeat() || region.routes()) return null;
+            if(region.awaitingVessel() || region.repeat() || region.routes()) return null;
             var market=region.market();
             if(market!=null) return new BlockPos(region.centerX(i)+market.get(0),
                     region.floor()-region.depth()+market.get(1),region.centerZ(i)+market.get(2)+(region.theme().equals("tide")?SmpTideCoast.grottoZ():0));
@@ -125,7 +125,8 @@ final class SmpMarket implements Merchant {
         return switch(i.biomeIndex()) {
             case SmpTerrain.GUITAR -> new BlockPos(i.x(),SmpSalmoura.floor(i.biomeIndex(),0,-32)+1,i.z()-28);
             case SmpTerrain.FIELDS -> new BlockPos(i.x()+4,SmpFields.floor(4,-5)+1,i.z()-5);
-            case SmpTerrain.ARCHERY, SmpTerrain.MUSIC, SmpTerrain.RESORT -> new BlockPos(i.x()+9,
+            case SmpTerrain.ARCHERY -> SmpArcheryVillage.counter(i);
+            case SmpTerrain.MUSIC, SmpTerrain.RESORT -> new BlockPos(i.x()+9,
                     SmpSalmoura.floor(i.biomeIndex(),0,0)+1,i.z()+SmpSalmoura.street(i.biomeIndex(),0)+3);
             default -> null;
         };
@@ -181,7 +182,11 @@ final class SmpMarket implements Merchant {
             kind=SmpTerrain.HUB;
         } else {
             var district=SmpPorts.get(kind);
-            var counter=district!=null && district.routes()?SmpRoutes.counter(player.serverLevel(),island):localCounter(island);
+            BlockPos counter;
+            if(kind==SmpTerrain.FIELDS && source.chart().atlas.version()==2) {
+                var farm=SmpFieldsCoast.plan(generator,island,player.serverLevel(),player.serverLevel().getChunkSource().randomState());
+                counter=farm==null?null:farm.counter();
+            } else counter=district!=null && district.routes()?SmpRoutes.counter(player.serverLevel(),island):localCounter(island);
             if(!pos.equals(counter))return;
         }
         if (kind==SmpTerrain.GUITAR) {
@@ -211,7 +216,7 @@ final class SmpMarket implements Merchant {
         var title=Component.translatable(switch(kind) {
             case SmpTerrain.ARCHERY -> "market.tpirateswg.archery";
             case SmpTerrain.GUITAR -> "market.tpirateswg.guitar";
-            case SmpTerrain.MUSIC -> "market.tpirateswg.music";
+            case SmpTerrain.MUSIC, -117 -> "market.tpirateswg.music";
             case SmpTerrain.RESORT -> "market.tpirateswg.fishing";
             case SmpTerrain.FIELDS -> "market.tpirateswg.harvest";
             default -> "market.tpirateswg.title";

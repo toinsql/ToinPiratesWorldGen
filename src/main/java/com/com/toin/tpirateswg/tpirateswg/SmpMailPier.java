@@ -46,9 +46,16 @@ final class SmpMailPier {
                               java.util.function.ToIntBiFunction<Integer,Integer> seabed) {
         if(PIER==null)return null;
         int x=start.x(), z=start.z();
-        for(int dz=1;dz<=20;dz+=2) {
-            if(heights.at(x,z+dz)>64 || heights.at(x-1,z+dz)>64)return null;
-            if(dz>=5 && (heights.at(x+5,z+dz)>64 || heights.at(x-4,z+dz)>64))return null;
+        // The bank shares the level of the two shore planks. Either is usable from the path.
+        if(heights.at(x-1,z)<63 || heights.at(x-1,z)>65)return null;
+        int left=x+2-PIER.width()/2, north=z+1;
+        int[] floor=new int[PIER.width()*PIER.length()];
+        java.util.Arrays.fill(floor,Integer.MIN_VALUE);
+        for(var cell:PIER.cells()) {
+            int i=cell.z()*PIER.width()+cell.x();
+            if(floor[i]==Integer.MIN_VALUE)floor[i]=heights.at(left+cell.x(),north+cell.z());
+            // Reject ground above the first occupied layer instead of importing a buried deck.
+            if(floor[i]>=62+cell.y()+1)return null;
         }
         if(seabed.applyAsInt(x,z+21)>60 || seabed.applyAsInt(x-1,z+21)>60)return null;
         return new SmpRoutes.Site("ilha_dos_correios_cais",x+2,62,z+11,1,PIER);
@@ -58,7 +65,15 @@ final class SmpMailPier {
         if(pier==null)return;
         var cp=chunk.getPos();
         if(Math.abs(cp.getMiddleBlockX()-pier.x())>16 || Math.abs(cp.getMiddleBlockZ()-pier.z())>18)return;
-        pier.draw(chunk);
+        var visible=new ArrayList<SmpModels.Cell>();
+        for(var cell:PIER.cells()) {
+            var state=cell.state();
+            var wet=net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
+            if(state.hasProperty(wet))state=state.setValue(wet,pier.y()+cell.y()<63);
+            visible.add(new SmpModels.Cell(cell.x(),cell.y(),cell.z(),state));
+        }
+        var fitted=new SmpModels.Model(PIER.width(),PIER.length(),visible.toArray(SmpModels.Cell[]::new));
+        new SmpRoutes.Site(pier.name(),pier.x(),pier.y(),pier.z(),pier.turn(),fitted).draw(chunk);
         for(var cell:PIER.cells()) {
             if(cell.y()!=0 || !cell.state().is(Blocks.SPRUCE_LOG))continue;
             var foot=pier.at(cell);

@@ -1,5 +1,12 @@
 # Lavandais
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Encaixe selvagem nos Lavandais.
+- **Peças** — manchas de lavanda e colmeias.
+- **Vistas** — costa, clareiras e colmeia entre flores.
+- **Prova de conclusão** — alcançar a lavanda e observar as colmeias e os polinizadores.
+
 Salmoura · Carta 2 · Repetível · Em desenvolvimento, sem aceite.
 
 Perfil `bioma_lavender_field` · [L379](../../MASTER_PLAN.md#L379) · [Índice das referências](../REFERENCIAS.md)
@@ -31,3 +38,10 @@ Na carta 2, buscar picnic perto da costa, com transição em torno de 100 blocos
 Destinos e postos herdados nesta revisão, em ordem de função — apiary, picnic. Ver [procedências e restrições](../../qa/reports/QA_ESTRUTURAS.md#salmoura--18-de-dezembro--acesso-e-habitats). A reutilização de peças fora de vila de mod continua bloqueando o aceite.
 
 Triagem das alternativas externas em ordem de consulta — [market.phantom-node.com](https://market.phantom-node.com/post/flower-farm-l29wtt20) · [minecraft-schematics.com](https://www.minecraft-schematics.com/schematic/29468/) · [shulkr.com](https://www.shulkr.com/en/schematics/sRg3FbuW9LOa/dappled-witch-house) · [bloxelizer.com](https://bloxelizer.com/schematics/macherberry-4x4-v1-1). Nenhum arquivo externo novo foi incorporado. Autoria, gratuidade, versão e licença não confirmadas para adoção. Manter a pesquisa de descobertas secundárias. A comparação de diversidade e a visita livre continuam abertas.
+
+
+### Histórico da entrega até a5e134f · preservar o escopo vigente
+
+A [referência do bioma de Biomes O’ Plenty](https://biomesoplenty.wiki.gg/wiki/Lavender_Field) mostra manchas abertas com carvalhos floridos, jacarandás e ninhos. A lona de abelheiro do Dungeons and Taverns, 13 × 6 × 13, traz um retângulo de solo e uma cobertura dominante nas duas vistas do catálogo. A revisão mantém a peça pequena de apicultura de village/plains/deco/beekeeper já filtrada na biblioteca privada, com uma colmeia orientada para a abertura entre as cercas.
+
+O patch rejeita um encaixe se a saída da colmeia ou os dois blocos livres para o jogador estiverem obstruídos, se faltar piso ou se a avaliação precisar ler outro chunk. Simula os blocos do modelo antes de escrever. O apiário passa a usar a busca de clareiras nas quatro rotações e em anéis de até seis blocos no chunk selecionado. O piquenique mantém a implantação anterior. Na seed de revisão, registrar densidade das colmeias, saída das abelhas e continuidade das manchas. A circulação entre apiário e piquenique continua pendente no jogo.

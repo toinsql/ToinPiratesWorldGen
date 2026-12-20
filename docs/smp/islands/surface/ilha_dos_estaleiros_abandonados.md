@@ -1,5 +1,12 @@
 # Ilha dos Estaleiros Abandonados
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Resgate naval (vila ou destino com atividade central).
+- **Peças** — dique seco, casco aberto, seis pares de ferragens, serraria, navio e ruína.
+- **Vistas** — dique vazio, nervuras e corredor de resgate.
+- **Prova de conclusão** — percorrer a quilha e alcançar os seis pares.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_dos_estaleiros_abandonados` · [L693](../../MASTER_PLAN.md#L693) · [Índice das referências](../REFERENCIAS.md)
@@ -48,3 +55,12 @@ Conferidos em dois ângulos no catálogo os módulos end_castle de Dungeons and 
 ### Referência específica do autor · 19/12 · dique-seco
 
 [Original recebido](../../references/autor-1912/dique-seco.png). Dique seco de alvenaria com esqueleto de madeira aberto, nervuras altas, vão interno 14 e comprimento útil mínimo 11 para seis pares de ferragens do resgate. Restrita a esta peça. Pendente de implementação e comparação no cliente.
+
+
+### Histórico da entrega até d30ab7c · preservar o escopo vigente
+
+### 19/12 · S11-1912-02B · ilha-02 · aguardando integração e QA
+
+Complemento C. A imagem específica [dique-seco.png](../../references/autor-1912/dique-seco.png) recebida do autor substitui o bloqueio anterior apenas para esta peça. O modelo local em tools/ilha_dos_estaleiros_abandonados.py mede 29 × 14 × 37, com 3.402 células. O piso mescla alvenaria gasta e musgosa. Há quatro escadas de dois blocos, dois corredores laterais, bancos, lanternas e mesa de ferraria em (−11,1,21). Sete armações abertas ladeiam a quilha dupla e sobem até 13 blocos acima do chão. Entre X−8 e X7 há 14 células livres nas alturas de conferência. Seis pares de barras nos suportes X±7, Y3 e Z16,18,20,22,24,26 ocupam 11 blocos inclusivos. Chegar pela margem e escolher uma fileira. Recuperar as ferragens com a tesoura, retomar as que faltarem, completar a corrente e trocar os fragmentos por outra tesoura.
+
+Verificação em memória do modelo, sem mundo. A busca ortogonal visitou 620 posições com dois blocos livres, incluindo entradas nas duas extremidades e a face externa das doze barras. Todas as células da estrutura são conexas por faces. O antigo gerador de travessas e dragagem retangular deixa de executar nesta ilha. A posição acompanha a busca costeira por seed. Serraria, jardim em ruína e acampamento dependem de três clareiras próprias. Não importar edificações de fundo da referência específica. Conferir em jogo o vão, contorno das nervuras, degraus, luz rasante, visada no canal, contato da alvenaria, possíveis invasões de vegetação, mesa e o resgate. Sem aceite visual.

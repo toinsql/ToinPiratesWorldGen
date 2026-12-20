@@ -1,5 +1,12 @@
 # Ilha dos Espadachins
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Escola de espadas (vila ou destino com atividade central).
+- **Peças** — dojo, casas, oficinas, loja e alvos.
+- **Vistas** — beirais do mar, entrada, pátio e forja.
+- **Prova de conclusão** — chegar ao mestre, alcançar os alvos e a bancada do dojo.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_dos_espadachins` · [L686](../../MASTER_PLAN.md#L686) · [Índice das referências](../REFERENCIAS.md)

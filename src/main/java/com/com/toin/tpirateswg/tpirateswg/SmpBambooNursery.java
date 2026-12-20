@@ -19,15 +19,19 @@ final class SmpBambooNursery {
         var cp=chunk.getPos();
         var rng=new java.util.SplittableRandom(island.salt()^cp.toLong());
         var p=new BlockPos.MutableBlockPos();
-        for(int n=0;n<36;n++) {
+        for(int n=0;n<28;n++) {
             int x=cp.getBlockX(rng.nextInt(16)),z=cp.getBlockZ(rng.nextInt(16));
             // Leave sunlit openings in the native forest and a fringe at the water.
-            if(island.interior(x,z)<12 || NaturalIslands.noise(island.salt(),x/23.,z/23.)<.12)continue;
+            double inland=island.interior(x,z);
+            double edge=19+12*NaturalIslands.noise(island.salt(),x/41.,z/41.);
+            double grove=NaturalIslands.noise(island.salt(),x/23.,z/23.);
+            double openings=NaturalIslands.noise(island.salt()^731L,x/55.,z/55.);
+            if(inland<edge || grove<.18 || openings<-.32)continue;
             int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x&15,z&15);
             if(y<64 || y>chunk.getMaxBuildHeight()-17 ||
                     !chunk.getBlockState(p.set(x,y,z)).is(net.minecraft.tags.BlockTags.BAMBOO_PLANTABLE_ON)
                     || chunk.getBlockState(p).is(Blocks.BAMBOO) || chunk.getBlockState(p).is(Blocks.BAMBOO_SAPLING))continue;
-            int height=rng.nextInt(7,16);
+            int height=inland<edge+28?rng.nextInt(4,9):rng.nextInt(7,16);
             boolean open=true;
             for(int h=1;h<=height;h++)if(!chunk.getBlockState(p.setY(y+h)).isAir()){open=false;break;}
             if(!open)continue;

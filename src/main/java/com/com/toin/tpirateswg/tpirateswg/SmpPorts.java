@@ -115,6 +115,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
     }
     boolean amphitheatre(){return layout.equals("amphitheatre");}
     boolean repeat(){return layout.equals("repeat");}
+    boolean awaitingVessel(){return layout.equals("awaiting_vessel");}
     boolean port(){return layout.equals("port");}
     boolean stilts(){return layout.equals("stilts");}
     boolean routes(){return layout.equals("routes") || stilts();}
@@ -178,9 +179,11 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
         return radius==0?0:Math.floorMod((int)bits,2*radius+1)-radius;
     }
     int margin(int x,int z) {
+        if (awaitingVessel()) return Integer.MAX_VALUE;
         if(amphitheatre())return (int)Math.ceil(rim(x,z));
         if(halfLength>0) return Math.max(Math.abs(x)-footprint,Math.abs(z)-halfLength);
         if(footprint>0) return (int)Math.ceil(Math.hypot(x,z))-footprint;
+        if(theme.equals("wreck"))return Math.max(Math.abs(x)-14,Math.abs(z-21)-18);
         if(repeat() || routes()) return Integer.MAX_VALUE;
         if(port() || layout.equals("water")) {
             int quay=Math.max(Math.abs(x)-(theme.equals("galley")?25:22),Math.abs(z-54)-26);
@@ -224,6 +227,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
         return shore;
     }
     String post(long pick,double inland) {
+        if (awaitingVessel()) return null;
         if(habitat==null)return post(pick);
         // The transition is irregular. Leave occasional discoveries across the boundary.
         boolean coast=inland<habitat.shore+Math.floorMod(pick>>32,41)-20;
@@ -268,7 +272,7 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
     }
 
     void draw(ChunkAccess chunk,NaturalIslands.Island island) {
-        if(!repeat() && (!routes() || theme.equals("naval"))) new District(this,chunk,island).build();
+        if(!awaitingVessel() && !repeat() && (!routes() || theme.equals("naval"))) new District(this,chunk,island).build();
     }
 
     private static final class District {
@@ -326,15 +330,8 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                     for(int b=Math.max(0,v-1);b<Math.min(16,v+m.length()+1);b++)
                         reserved.set(16*a+b);
             }
-            if(p.theme.equals("mangrove") && name.equals(p.landmark)) {
-                // Trek includes a grass sample below the piles. Keep the riverbed
-                // and flowing water instead of placing turf and flowers underwater.
-                for(var cell:m.cells()) {
-                    if(cell.y()==0 || cell.y()==1 && !cell.state().is(MANGROVE_LOG))continue;
-                    pos.set(placement.x+cell.x(),placement.y+cell.y(),placement.z+cell.z());
-                    if(chunk.getPos().x==(pos.getX()>>4) && chunk.getPos().z==(pos.getZ()>>4))
-                        chunk.setBlockState(pos,cell.state(),false);
-                }
+            if (p.theme.equals("mangrove") && name.equals(p.landmark)) {
+                SmpMangroveLanding.draw(chunk, placement, m);
                 return;
             }
             if(name.equals("tide_grotto")) {
@@ -500,8 +497,8 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                 }
                 case "mail" -> {for(int x:new int[]{-6,6}) {set(x,1,-35,BARREL);set(x,2,-35,LECTERN);}}
                 case "casino" -> {
-                    // Three numbered positions on the east side of the entrance, clear of the central stage.
-                    for(int n=0;n<3;n++) {
+                    // Five numbered positions on the east side of the entrance.
+                    for(int n=0;n<SmpTrials.CASINO_TARGETS;n++) {
                         int x=7+3*n;
                         for(int a=0;a<=n;a++) set(x,0,-23+a,YELLOW_CONCRETE);
                         set(x,1,-24,POLISHED_BLACKSTONE);
@@ -539,6 +536,10 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
             }
         }
         void harbor() {
+            if(p.theme.equals("wreck")) {
+                model(p.landmark,0,0,21,0);
+                return;
+            }
             boolean table=p.theme.equals("galley");
             if(p.port())for(int z=8;z<29;z++)for(int x=-1;x<=1;x++)set(x,0,z,SANDSTONE);
             for(int x=x0;x<x0+16;x++)for(int z=z0;z<z0+16;z++) {
@@ -605,11 +606,6 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
                 }
                 for(int x:new int[]{-15,15})for(int z:new int[]{42,58,74}) {
                     set(x,-2,z,RED_WOOL);set(x,-1,z,WHITE_WOOL);set(x,0,z,LANTERN);
-                }
-                if(p.theme.equals("wreck")) {
-                    model("saw",-14,0,0,0);
-                    for(int z=16;z<=26;z+=2)for(int x=-7;x<=7;x++)
-                        set(x,x*x/13,z,Math.abs(x)==7?IRON_BARS:SPRUCE_LOG);
                 }
             }
         }

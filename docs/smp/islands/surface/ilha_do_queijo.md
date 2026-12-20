@@ -1,5 +1,14 @@
 # Ilha do Queijo
 
+## Escopo vigente · 19/12
+
+Vistoria adiada pelo autor. Fora da fila.
+
+- **Ilha** — Encaixe de uma roda de queijo.
+- **Peças** — Roda amarela com uma fatia ausente.
+- **Vistas** — Silhueta e abertura sul.
+- **Prova de conclusão** — Conferir a entrada pela fatia quando a vistoria for retomada.
+
 Salmoura · Lote 01 · Vistoria adiada pelo autor, manter materiais atuais. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 45 · 1724 · [Referência de composição](https://www.lemon8-app.com/%40zatsuyadeee/7542869329063412230?region=jp) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)

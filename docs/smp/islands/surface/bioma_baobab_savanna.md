@@ -1,5 +1,12 @@
 # Savana de baobás
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Savana costeira (encaixe de estruturas e segredos).
+- **Peças** — baobás, tenda, baú, cercado e três porteiras.
+- **Vistas** — copas do mar, abrigo e cercado.
+- **Prova de conclusão** — entrar na tenda e conferir escova e porteiras.
+
 Salmoura · Carta 2 · Repetível · Em desenvolvimento, sem aceite.
 
 Perfil `bioma_baobab_savanna` · [L379](../../MASTER_PLAN.md#L379) · [Índice das referências](../REFERENCIAS.md)
@@ -55,3 +62,10 @@ A referência pede tenda e cercado. Foram substituídos os dois modelos CTOV ant
 Verificados os hashes do inventário e os dois NBT locais. Extração isolada deu 79 e 21 células, respectivamente. Escova pela tabela local, sem saque de posto invasor, entidade, jigsaw ou piso importado. O cercado não contém bebedouro. O baú do modelo fica em (4,1,3) após deslocamento vertical de um bloco para preservar o solo.
 
 - 19/12 · S11-1912-02B/C · bioma_baobab_savanna · ik5b46rx · 2235 · savanna_shelter em -26712,-4472 e savanna_fold em -26728,-4488. Fauna diurna de 13 tatus e 16 cavalos. Tenda isolada sem a luz do acampamento. A cerca mal aparece atrás da árvore. Falta o baobá dominante recortado do mar e o capim dourado entre as copas. Procurar encaixe com vista sobre a enseada. Manter caráter pontual. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ik5b46rx (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
+
+
+### Histórico da entrega até d30ab7c · preservar o escopo vigente
+
+### 19/12 · S11-1912-02D
+
+Correção do encaixe de ik5b46rx. A seleção do acampamento avalia candidatos perto da margem natural, privilegiando 48 blocos de interior e cota próxima de Y78, com diferença de até um bloco na fundação. O segundo lote prefere cota próxima da tenda. Cores, estruturas e atividade preservadas. Conferir a silhueta das copas, passagem entre as peças e os três portões efetivamente instalados.

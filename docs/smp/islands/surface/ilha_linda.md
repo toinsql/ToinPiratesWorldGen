@@ -1,5 +1,12 @@
 # Ilha Linda
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Prado florido (encaixe de estruturas e segredos).
+- **Peças** — ruína entre flores, tesouro e piquenique.
+- **Vistas** — escarpa, ruína e clareira inferior.
+- **Prova de conclusão** — chegar à ruína e acessar o tesouro e o piquenique.
+
 Salmoura · Marco único em teste. [Plano](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Caderno](../REFERENCIAS.md) 66 · fotos gerais · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
 
 [Elarion](https://www.planetminecraft.com/project/free-elarion-3-5k-rpg-survival-map-1-20-survival-friendly-java-download/) inspira a alternância de pedra, vegetação baixa e campos de flores. Referência apenas visual.

@@ -1,5 +1,12 @@
 # Ilha Violão
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Lagoa musical (vila ou destino com atividade central).
+- **Peças** — dois bojos, braço, acampamento, oficina e jukebox.
+- **Vistas** — costa de violão, braço e lagoa.
+- **Prova de conclusão** — buscar as linhas no braço e chegar à oficina para tocar o disco.
+
 Salmoura · Marco único em teste. [Plano](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Caderno](../REFERENCIAS.md) 73 · [1734](../../references/notebook/20261216_181734.jpg) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
 
 [LeonisBuilds](https://minecraftschem.com/content/970/guitar-small) inspira caixa arredondada, braço estreito e boca representada por uma lagoa. Referência apenas visual.
@@ -44,3 +51,10 @@ A mesa indica a primeira corda desafinada por som no local e partícula na cor d
 A carta 2 passa a procurar um único wood_camp no braço ou na cabeça do violão. Em vez de repetir o estande bard, a fumaça leva ao suprimento da oficina da lagoa. O jogador escolhe procurar a fogueira ou minerar lápis-lazúli, volta às cordas e troca pelo disco correspondente. Modelo privado já previsto na ficha, 8×5×9, uma fogueira e 14 toras. Só a tora (6,1,3) tem topo livre na camada 1. O barril toma essa posição e contém seis linhas, preço de Mall. Mantidos o musgo e a fogueira. Nenhuma peça nova importada.
 
 Busca por seed até 160 centros, nove alturas por candidato, desnível máximo de um bloco e rotação após decoração local. O encaixe final pode ser recusado por vegetação. Conferir ausência, duplicações, visibilidade da fumaça e saque real. Aplicar tools/ilha_violao_braco.patch após os complementos de Linda e Amor. compileJava e os 15 patches juntos passaram. Pendente conferir no mundo.
+
+
+### Histórico da entrega até f70a6fd · preservar o escopo vigente
+
+## 19/12 · Clareira mais alta no braço
+
+O log de ik5b46rx registra rejeição de wood_camp em [549,−301], Y69, rotação 2. A vista mostra uma abertura de caverna no fundo. A procura compara até 192 amostras, evita repetir chunks e prefere um chão um pouco mais alto, plano e afastado da beira. No encaixe final, usar o piso sob copas altas e recusar blocos do acampamento que interceptem troncos, folhas, água ou saliências. Mantidos a fogueira, o barril de seis linhas e a volta à oficina. Conferir aceitação do encaixe real e funcionamento da troca.

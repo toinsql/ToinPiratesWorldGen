@@ -37,20 +37,23 @@ final class SmpPastureNest extends Block {
         return box(east?10:2,0,south?10:2,east?14:6,16,south?14:6);
     }
 
+    private static boolean canOccupy(BlockState state, boolean allowGrass) {
+        if(state.isAir())return true;
+        if(!allowGrass)return false;
+        var id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+        return state.is(Blocks.SHORT_GRASS) || state.is(Blocks.TALL_GRASS)
+                || id.equals("regions_unexplored:grass_sprouts") || id.equals("biomesoplenty:barley");
+    }
+
     private static boolean place(ChunkAccess chunk,BlockPos start,boolean grass) {
         for(int x=0;x<2;x++)for(int z=0;z<2;z++)
             for(int y=0;y<3;y++)
-                {
-                    var b=chunk.getBlockState(start.offset(x,y,z));
-                    if(b.isAir())continue;
-                    var path=BuiltInRegistries.BLOCK.getKey(b.getBlock()).toString();
-                    if(!grass || y==2 || !(b.is(Blocks.SHORT_GRASS) || b.is(Blocks.TALL_GRASS)
-                            || path.equals("regions_unexplored:grass_sprouts")
-                            || path.equals("biomesoplenty:barley")))return false;
-                }
+                if(!canOccupy(chunk.getBlockState(start.offset(x,y,z)),grass && y<2))return false;
         for(int q=0;q<4;q++)for(int y=0;y<3;y++)
             chunk.setBlockState(start.offset(q==1 || q==2?1:0,y,q>=2?1:0),
                     NEST.get().defaultBlockState().setValue(PART,4*y+q),false);
+        if(!System.getProperty("tpirateswg.islandsQa","").isBlank())
+            com.mojang.logging.LogUtils.getLogger().info("SMP pasture nest ilha_do_ovo {}",start);
         return true;
     }
 
@@ -61,15 +64,32 @@ final class SmpPastureNest extends Block {
             int t=(offset+n*41)%225;
             int x=cp.getMinBlockX()+t%15,z=cp.getMinBlockZ()+t/15;
             int h=chunk.getHeight(Heightmap.Types.WORLD_SURFACE,x,z);
-            if(pass==1)while(h>64 && !chunk.getBlockState(new BlockPos(x,h,z)).is(Blocks.GRASS_BLOCK)
-                    && h>chunk.getHeight(Heightmap.Types.WORLD_SURFACE,x,z)-2)h--;
+            int limit=Math.max(64,h-2);
+            if(pass==1)while(h>limit && canOccupy(chunk.getBlockState(new BlockPos(x,h,z)),true))h--;
             if(h<64 || h+3>=chunk.getMaxBuildHeight())continue;
             var ground=new BlockPos(x,h,z);
             if(chunk.getBlockState(ground).is(Blocks.GRASS_BLOCK)
                     && chunk.getBlockState(ground.east()).is(Blocks.GRASS_BLOCK)
                     && chunk.getBlockState(ground.south()).is(Blocks.GRASS_BLOCK)
                     && chunk.getBlockState(ground.south().east()).is(Blocks.GRASS_BLOCK)
+                    && reachable(chunk,ground)
                     && place(chunk,ground.above(),pass==1))return;
         }
+        com.mojang.logging.LogUtils.getLogger().warn("SMP missing pasture nest ilha_do_ovo {}",cp);
+    }
+
+    private static boolean reachable(ChunkAccess chunk,BlockPos ground) {
+        for(int x=-1;x<=2;x++)for(int z=-1;z<=2;z++) {
+            if((x==-1 || x==2)==(z==-1 || z==2))continue;
+            var edge=ground.offset(x,0,z);
+            if(!chunk.getPos().equals(new net.minecraft.world.level.ChunkPos(edge)))continue;
+            for(int step=-1;step<=1;step++) {
+                var floor=edge.offset(0,step,0);
+                if(chunk.getBlockState(floor).is(Blocks.GRASS_BLOCK)
+                        && canOccupy(chunk.getBlockState(floor.above()),true)
+                        && canOccupy(chunk.getBlockState(floor.above(2)),true))return true;
+            }
+        }
+        return false;
     }
 }

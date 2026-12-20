@@ -167,7 +167,7 @@
     "id": "baratie",
     "kind": -34,
     "theme": "galley",
-    "layout": "water",
+    "layout": "awaiting_vessel",
     "landmark": "kitchen",
     "outposts": [
       "fishing",
@@ -241,8 +241,20 @@
     "id": "ilha_do_circo",
     "kind": -37,
     "theme": "circus",
-    "layout": "show",
-    "landmark": "bard",
+    "layout": "routes",
+    "spread": 0.32,
+    "landmark": "ilha_do_circo_pavilhao",
+    "marketBlock": "minecraft:crafting_table",
+    "streets": {
+      "road": "grain_road",
+      "lamp": "tide_oak_light",
+      "lampSpacing": 12,
+      "innerRadius": 54,
+      "outerRadius": 72,
+      "branches": 3,
+      "counterSite": "tent",
+      "faceNetwork": true
+    },
     "outposts": [
       "tent",
       "picnic",
@@ -305,7 +317,7 @@
     "spread": 0.31,
     "market": [
       3,
-      4,
+      6,
       0
     ],
     "marketBlock": "minecraft:crafting_table",
@@ -359,7 +371,8 @@
       "red_concrete",
       "8"
     ],
-    "spread": 0.42,
+    "spread": 0.26,
+    "coastSetback": 88,
     "marketBlock": "minecraft:cartography_table",
     "streets": {
       "road": "mail_road",
@@ -383,13 +396,13 @@
     "spread": 0.4,
     "coastSetback": 76,
     "streets": {
-      "road": "grain_road", "lamp": "grain_lamp", "lampSpacing": 9,
+      "road": "ilha_da_grecia_via", "lamp": "ilha_da_grecia_poste", "lampSpacing": 9,
       "innerRadius": 38, "outerRadius": 75, "branches": 3,
       "counterSite": "ilha_da_grecia_templo", "faceNetwork": true
     },
     "outposts": [
       "picnic",
-      "apiary"
+      "apiary", "ilha_da_grecia_casa"
     ],
     "trade": [
       "honey_bottle",
@@ -535,8 +548,8 @@
     "kind": -47,
     "theme": "light",
     "fleet": [
-      {"model":"ilha_do_farol_mastro","draft":5,"minDepth":6,"distance":6},
-      {"model":"ilha_do_farol_carga","draft":1,"minDepth":3,"distance":11}
+      {"model":"ilha_do_farol_mastro","draft":5,"minDepth":9,"distance":82},
+      {"model":"ilha_do_farol_carga","draft":1,"minDepth":6,"distance":70}
     ],
     "outpostSoils": [
       "minecraft:sand",
@@ -634,7 +647,12 @@
     "kind": -50,
     "theme": "wreck",
     "layout": "water",
-    "landmark": "longship",
+    "landmark": "wreck_drydock",
+    "spread": 0.026,
+    "coastSetback": 42,
+    "market": [-11, 1, 21],
+    "marketBlock": "minecraft:smithing_table",
+    "uniqueClearings": true,
     "outposts": [
       "saw",
       "garden_ruin",
@@ -867,5 +885,22 @@
       "savanna_fold"
     ],
     "trade": []
+  },
+  {
+    "id": "ilha_da_musica",
+    "kind": -117,
+    "theme": "lavender",
+    "layout": "routes",
+    "landmark": "ilha_da_musica_coreto",
+    "marketBlock": "minecraft:crafting_table",
+    "spread": 0.32,
+    "coastSetback": 64,
+    "streets": {
+      "road": "grain_road", "lamp": "grain_lamp", "lampSpacing": 8,
+      "innerRadius": 20, "outerRadius": 68, "branches": 3,
+      "counterSite": "bard", "faceNetwork": true
+    },
+    "outposts": ["bard", "apiary"],
+    "trade": ["lapis_lazuli","12","music_disc_cat","1","note_block","6","music_disc_blocks","1"]
   }
 ]

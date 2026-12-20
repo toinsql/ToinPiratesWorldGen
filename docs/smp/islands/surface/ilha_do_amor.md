@@ -1,5 +1,12 @@
 # Ilha do Amor
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Jardim de rosas (encaixe de estruturas e segredos).
+- **Peças** — coreto, bancos, apiário e piquenique.
+- **Vistas** — encosta, coreto e laterais do jardim.
+- **Prova de conclusão** — percorrer os dois lados do coreto até colmeia e piquenique.
+
 Salmoura · Marco único em teste. [Plano](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Caderno](../REFERENCIAS.md) 94 · fotos gerais · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
 
 [QSMP Updates](https://x.com/QsmpEN/status/1669845857284558849) inspira o enquadramento do coreto entre flores e áreas de descanso. Referência apenas visual.

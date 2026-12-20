@@ -1369,6 +1369,7 @@ public final class NaturalClientQa {
                } else if (id.equals("ilha_do_parque")) {
                   int floor=district.floor();
                   views.add(new Shot(id+"-panorama",new Vec3(x+37,floor+40,z+41),new Vec3(x,floor+12,z-6),false));
+                  LogUtils.getLogger().warn("SMP park rides x={} y={} z={}",x,floor,z);
                   views.add(new Shot(id+"-roda",new Vec3(x+.5,floor+13,z+27),new Vec3(x+.5,floor+14,z-4),false));
                   views.add(new Shot(id+"-estacao",new Vec3(x+12.5,floor+2.7,z-3),new Vec3(x+12.5,floor+1,z-9),false));
                   views.add(new Shot(id+"-trilhos",new Vec3(x-26,floor+27,z-35),new Vec3(x,floor+14,z-12),false));

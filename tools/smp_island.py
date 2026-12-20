@@ -42,6 +42,11 @@ def review_status(districts):
     status.setdefault("ilha_real_dominada", "Em revisão · corte ocupada")
     for sea in ("larimar", "heliotropio"):
         status["ilha_real_" + sea] = "PLACEHOLDER · teste de terreno sem cidade própria"
+    if __package__:
+        from .smp_escopo import fila
+    else:
+        from smp_escopo import fila
+    status.update({key: row["estado"] for key, row in fila().items() if not row["conta"]})
     return status
 
 
@@ -106,9 +111,23 @@ def main():
         matches = [d for d in catalog if query in d["id"] or query in key(d["name"])]
     if len(matches) != 1:
         parser.error("Use o identificador exato. " + ", ".join(d["id"] for d in matches))
+    if __package__:
+        from .smp_escopo import TIPOS, fila
+    else:
+        from smp_escopo import TIPOS, fila
+    data = matches[0]
+    scope = fila().get(data["id"])
+    if scope:
+        print(data["name"], TIPOS[scope["tipo"]], scope["estado"], scope["conta"] or "Fora da fila")
+        sheet = DOC / "islands/surface" / (data["id"] + ".md")
+        for line in read(sheet).splitlines():
+            if line.startswith(("- **Ilha**", "- **Peças**", "- **Vistas**", "- **Prova de conclusão**")):
+                print(line)
+        if not scope["conta"]:
+            print(sheet)
+            return
     from smp_structure_pack import reminder
     reminder()
-    data = matches[0]
     status = review_status(json.loads(read(ROOT / "src/main/resources/data/tpirateswg/salmoura.json")))
     if data["id"] in status:
         print(data["name"], status[data["id"]])
@@ -126,7 +145,10 @@ def main():
     print("Se nada servir, registrar descartes e pedir imagem ao autor com ilha, função, escala e lacuna.")
     print("Aguardar a referência do autor para replicar exatamente aquela peça. Avançar nas demais. Só repetir peças de vila de mod.")
     print("Comparar alternativas de tema, estruturas e percursos na ficha. Ler", ROOT / ".agents/skills/pirates-islands/references/tema.md")
-    print("Destino obrigatório. Se houver civilização, conferir o estilo de cada casa e serviço contra o destino.")
+    if scope and scope["tipo"] == "encaixe":
+        print("Conferir peças, apoios, acessos e segredos da ficha. Exigir só as atividades previstas.")
+    else:
+        print("Destino obrigatório. Se houver civilização, conferir o estilo de cada casa e serviço contra o destino.")
     print("Verificar cada estrutura em 3D. Únicas exigem pelo menos uma ocorrência real de cada estrutura.")
     encounters = json.loads(read(ROOT/"src/main/resources/data/tpirateswg/island_encounters.json"))
     for rule in encounters.get(data["id"], []):

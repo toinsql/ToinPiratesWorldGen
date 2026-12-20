@@ -1,5 +1,12 @@
 # Ilha dos Pandas Vermelhos
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Serra de outono (encaixe de estruturas e segredos).
+- **Peças** — bordos, cabana única e dormitório.
+- **Vistas** — serra, encosta, entrada e leito.
+- **Prova de conclusão** — subir à cabana e alcançar o dormitório.
+
 Salmoura · Lote 01 · Em teste, sem aceite visual. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 20 · [Referência de composição](https://www.curseforge.com/minecraft/modpacks/path-of-the-ascended) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
@@ -38,3 +45,10 @@ O lodge privado CTOV de 11 × 13 × 11 tem porta de bétula, duas fogueiras e du
 Conceito da principal consultado. A geração natural volta ao centro e os acampamentos repetidos saem. Procurar uma clareira na serra com até um bloco de diferença nas sondagens. Selecionar uma cabana CTOV e tentar rotações dentro do chunk após a mata. A pista do animal segue a posição do plano, a entrega procura cama cinza no andar efetivo em vez de uma cota fixa. A rejeição do único encaixe é registrada e reprova a seed.
 
 - 19/12 · S11-1912-02B/C · ilha_dos_pandas_vermelhos · ik5b46rx · 2235 · Paleta de outono identificável do mar, mas solo em patamares sem pista, copa escura à noite e panorama sem fauna registrada. Falta a passagem elevada de madeira sobre água da referência. Procurar o modelo na ordem de fontes e comprovar habitats. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ik5b46rx (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
+
+
+### Histórico da entrega até d30ab7c · preservar o escopo vigente
+
+### 19/12 · S11-1912-02D
+
+A rodada ik5b46rx registrou Rejected maple lodge no chunk [278,258], Y95, giro 1. A amostra tinha 7.461 silt_dirt, 2.819 silt_grass_block e 354 silt_podzol. O teste do encaixe passa a aceitar expressamente os três blocos. A busca prioriza o flanco voltado ao mar, entre 45 e 160 blocos da borda e cota próxima de 90, sem substituir a vegetação. Confirmar cabana única, saída e dormitório na próxima geração.

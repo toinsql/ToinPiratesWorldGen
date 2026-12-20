@@ -1,5 +1,12 @@
 # Ilha da Grécia
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Mercado helênico (vila ou destino com atividade central).
+- **Peças** — templo comercial, doze bancas, casas, porto, apiário e piquenique.
+- **Vistas** — frontão do mar, colunas, escada e salão.
+- **Prova de conclusão** — entrar pelo porto e demonstrar a troca na banca.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_da_grecia` · [L682](../../MASTER_PLAN.md#L682) · [Índice das referências](../REFERENCIAS.md) · Anotação 91
@@ -48,3 +55,22 @@ compileJava em lote passou. Pendente em mundo descartável pela principal — co
 ### 19/12 · S11-1912-01B/C · Ligar o templo comercial ao apiário e ao piquenique
 
 Substitui a implantação anterior. Fonte do autor em autor-1912/templo-comercial.png, planta e legenda 25 × 18 × 35. A escada de nove blocos leva à nave entre doze bancas. Colunas de quartzo, friso azul, frontão com balança, telha de barro e lanternas. Um ensaio local da geometria com estados simulados contou 5.531 células, três degraus, corredor central 3 × 3 livre e uma banca de flechas. A garrafa aponta para o apiário da rota. Conferir em jogo o encontro da escada com a rua, posição da colmeia, nave, balcão e visada do mar. Friso, estandartes e balança simplificados em blocos. Permanecem pendentes porto, casas próprias e comparação com a referência. compileJava do lote passou.
+
+### 19/12 · S11-1912-01D · ilha_da_grecia · cais liberado
+
+[Referência do cais enviada pelo autor](../../references/autor-1912/cais-grecia.png) após descartes registrados em 0f12ac6. Manter o [templo comercial](../../references/autor-1912/templo-comercial.png). Conferir da água a escada baixa, o patamar de carga entre amarras, o pórtico florido e a subida entre balaustradas e braseiros até a rua. Percorrer do barco à banca sem bloqueio e conferir o contato da alvenaria com a água e o relevo.
+
+
+### Histórico da entrega até 164f9f4 · preservar o escopo vigente
+
+### 19/12 · S11-1912-01D · Reforçar a vista do frontão e ligar uma residência grega ao templo
+
+O encaixe do templo de 25 × 18 × 35 avalia o perfil da chegada pelo mar. Telhas em degraus e balança de terracota e cobre. Casa do acervo do autor 29465.schem, Ancient Greek House de Losenoc. Conferidos dois ângulos no catálogo, 27 × 19 × 31, interiores, camas, portas, 3.283 células selecionadas. Excluir camada de solo, metadados, inventários e acionadores, manter o apoio sob a porta baixa. Extrair a biblioteca em arquivo privado. Descartadas greekhouse.schem, 37 × 54 × 45 com telhados sobrepostos, ancient-greece-stash, 51 × 59 × 81 com massa de vegetação, e casas Badlands Pueblo com paredes vermelhas e entradas incompatíveis. compileJava dos dez patches passou. Entrega parcial. Pendente cais de pedra clara, demais moradias, percurso desde a água e demonstração da banca no salão.
+
+### 19/12 · S11-1912-01D · Registrar as buscas pelo cais e pelas casas da encosta
+
+Cais de pedra clara solicitado ao autor pela principal, cerca de 15 × 7 × 22, com escada desde a água e entrada na rua. Nos mods, os cais do End do Nova Structures pertencem a outro ambiente e têm módulos dependentes. Nos oito acervos, a única peça pelo nome foi o pier CTOV de pântano. Sem cais nomeado no Structure Pack. Nos gratuitos, o [barco do Phantom](https://market.phantom-node.com/post/barco-medieval-udyzcqq9) é veículo, o [cais medieval](https://www.minecraft-schematics.com/schematic/26407/) com 95 × 36 × 71 inclui um distrito inteiro, o [SeaPort](https://www.shulkr.com/es/schematics/JVfqcSu88kog/seaport) ocupa 80 × 87 e inclui armazém e farol, e a [Fishing Home](https://bloxelizer.com/schematics/fishing-home) é uma palafita de bambu. Nenhuma peça importada desses sites. Nas moradias, examinei os dois ângulos da italian-home e das desert_house0 e desert_house2 de 4 Biome Assets. A primeira inclui a piscina e jardim que destoam da encosta. As outras duas têm terraços, mas a leitura das camadas mostra volume sem piso contínuo nem aposentos mobiliados. Descartadas. A casa de Losenoc permanece fonte da residência implementada. Sem mudança de jogo nesta anotação.
+
+### 19/12 · S11-1912-01D · Implantar o cais do autor abaixo do templo
+
+Fonte original autor-1912/cais-grecia.png. Modelei 15 × 7 × 22 acima da base Y62, com degraus a partir da água, patamar, degraus até a rua, balaustradas, amarras, braseiros, luminárias, carga e pérgola florida. A base submersa se prolonga apenas nas colunas estruturais quando encontra apoio firme. Buscar margem ao lado da visada do templo e usar o roteador para ligar a escadaria à entrada, sem escavar terreno. A rua usa quartzo e postes claros. O ensaio sintético do planejador confirmou o enlace, a sequência de 22 posições, o degrau submerso e a rejeição de área fora da ilha. compileJava dos dez patches passou. Pendente comparar com o original na seed 2235 e conferir aproximação, apoios, percurso, frontão e banca. A proa é contextual e não entrou no modelo.

@@ -68,7 +68,7 @@ final class SmpMailCoast {
         // The route solver requires dry ground. Start at the last walkable bank,
         // never extend paving across water or force a slope with a retaining wall.
         List<Point> fallback=List.of();
-        for (int offset : new int[]{16, -16, 8, -8, 24, -24, 0, 32, -32}) {
+        for (int offset : new int[]{16,-16,8,-8,24,-24,0,32,-32,12,-12,20,-20,28,-28,36,-36}) {
             int x = tower.x() + offset;
             for (int z = coastZ + 12; z > tower.z() + 12; z--) {
                 var start = new Point(x, z);
@@ -78,7 +78,6 @@ final class SmpMailCoast {
                     if(acceptsPier.test(start))return path;
                     if(fallback.isEmpty())fallback=path;
                 }
-                break;
             }
         }
         return fallback;

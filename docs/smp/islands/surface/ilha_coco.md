@@ -1,5 +1,14 @@
 # Ilha Coco
 
+## Escopo vigente · 19/12
+
+Vistoria adiada pelo autor. Fora da fila.
+
+- **Ilha** — Encaixe de um coco.
+- **Peças** — Casca arredondada e interior comestível.
+- **Vistas** — Casca, passagem sul e interior.
+- **Prova de conclusão** — Conferir o acesso ao miolo quando a vistoria for retomada.
+
 Salmoura · Lote 01 · Vistoria adiada pelo autor, manter materiais atuais. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 51 · 1726 · [Referência de composição](https://www.cubecraft.net/threads/infection-island-games-part-2.197571/) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)

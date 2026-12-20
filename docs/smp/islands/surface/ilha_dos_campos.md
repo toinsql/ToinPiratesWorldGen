@@ -1,5 +1,12 @@
 # Ilha dos Campos
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Fazenda de abastecimento (vila ou destino com atividade central).
+- **Peças** — celeiro, cevada, trigo, batata e irrigação.
+- **Vistas** — talhões do mar, margens, celeiro e acesso.
+- **Prova de conclusão** — chegar ao celeiro e demonstrar a colheita.
+
 Salmoura · Lote 01 · Em teste, sem aceite visual. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 23 · [Referência de composição](https://x.com/St0035) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
@@ -43,3 +50,15 @@ Correção de f22_ynrn na seed 2235. Panorama, chão e mar mostram o terraço ex
 Talhões nus em grade. X −67 a 31, Z 4345 a 4439 e Y 69 a 82. Apenas 22 farmland contra 9.241 silt_grass_block e 21.998 silt_dirt. O filtro excluía o solo nativo. Falta destacar celeiro e cevada do convés. [Comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/galeria/salmoura-1912.html#ilha_dos_campos). Mapa parcial. Ângulo e luz não coincidem com a referência. Sem aprovação. Correção posterior em lxw4qqxc.
 
 - 19/12 · S11-1912-02B/C · ilha_dos_campos · ik5b46rx · 2235 · Quatro fotos e mapa parcial 943/14720. Culturas voltaram, mas grade retangular se estende repetida até a encosta. Chegada sem celeiro nem horizonte de cevada. Faltam as bordas vivas e curvas de nível vistas em Campos de Trevo e Pequeninos. Variar talhões com a inclinação, escolher encosta voltada ao mar e preservar manchas naturais. Conferir a luz de acesso e a cevada. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ik5b46rx (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
+
+
+### Histórico da entrega até d30ab7c · preservar o escopo vigente
+
+### 19/12 · S11-1912-02D
+
+Correção D após ik5b46rx. Redesenhar o contorno com duas escalas de ondulação e bolsões de vegetação mantidos por seed. O caminho central serpenteia com maior amplitude e a travessa tem comprimento reduzido. Fontes centrais de água permanecem nas cotas dos canteiros. Conferir talhões, transições e celeiro, cuja posição ainda deve ser revista.
+
+
+### 19/12 · Ordem D · Fazenda costeira
+
+A rodada ik5b46rx ainda mostrava a grade e escondia o celeiro na aproximação. Na carta 2 a implantação passa a usar o terreno do gerador sem a fundação retangular. O celeiro MVS preservado (15 × 10 × 18) procura uma faixa da encosta sul, testa o apoio e uma ligação de até 120 blocos ao leito com água. O balcão acompanha o celeiro. Talhões com fonte coberta e até três blocos de distância surgem somente nas células do mesmo nível, com ar e solo compatível, deixando toda a cevada e flora existentes. A carta anterior mantém o gerador antigo. Compilação no F: passou. A câmera e a leitura de balcão do QA da principal devem usar SmpFieldsCoast.plan(...), inclusive no diagnóstico de ausência. Aferir implantação, caminho, colheita e divergências.

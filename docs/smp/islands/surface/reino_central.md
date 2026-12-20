@@ -1,5 +1,14 @@
 # Reino Central
 
+## Escopo vigente · 19/12
+
+Concluída na etapa 09. Fora da fila.
+
+- **Ilha** — Capital habitada de Salmoura.
+- **Peças** — Praça, moradias mobiliadas e serviços em uso.
+- **Vistas** — Chegada, fachadas, interiores e praça iluminada.
+- **Prova de conclusão** — Manter o resultado da etapa 09 com a capital habitada e acessível.
+
 Ilha Central é o mesmo Reino Central **habitado**. Não usar ruínas, estruturas abandonadas, embarcações destruídas ou variantes deterioradas em nenhuma área. Na seleção de 17/12, duas casas antigas deram lugar a moradias mobiliadas do CTOV. A biblioteca visual elimina teias, troca vasos secos por papoulas e restaura tijolos rachados. A luminária suspensa da praça ilumina as ruas. O plano reserva os cidadãos personalizados para outra fase. Consultar o [guia comum de estruturas](../ESTRUTURAS.md).
 
 Marco único e fixo de Salmoura, centrado em X=0 e Z=0, com raio nominal de 340 blocos. “Reino de Porto Real” é a sugestão provisória da seção 8.1. O nome no atlas continua Reino Central. Os quatro náufragos veem o mesmo castelo por rumos diferentes, conforme o [mapa](../../references/notebook/20261216_181748.jpg). Os desenhos da [cidade e do porto](../../references/notebook/20261216_181637.jpg) e a [segunda foto](../../references/notebook/20261216_181647.jpg) mostram casas ladeando as torres e um ponto de atracação para levar o barco à oficina.

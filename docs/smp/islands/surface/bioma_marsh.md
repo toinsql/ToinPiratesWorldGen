@@ -1,5 +1,12 @@
 # Brejos
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Brejo de pesca (encaixe de estruturas e segredos).
+- **Peças** — posto isolado, canais, juncos e remanso.
+- **Vistas** — margem baixa e canal entre raízes.
+- **Prova de conclusão** — chegar ao posto e pescar nos dois habitats.
+
 Salmoura · Carta 2 · Repetível · Em desenvolvimento, sem aceite.
 
 Perfil `bioma_marsh` · [L379](../../MASTER_PLAN.md#L379) · [Índice das referências](../REFERENCIAS.md)

@@ -1,5 +1,12 @@
 # Ilha do Circo
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Destino de espetáculo.
+- **Peças** — pavilhão dominante, entradas, atrações menores e plataformas.
+- **Vistas** — horizonte, entrada e picadeiro.
+- **Prova de conclusão** — atravessar a pista de saltos e chegar ao espetáculo.
+
 ## Revisão do autor · bloqueia o aceite
 
 Reprovada a lona isolada de iwyh5pt0. O horizonte deve mostrar o pavilhão dominante com atrações menores e circulação por várias entradas. [Grand Traveling Circus](https://www.planetminecraft.com/project/grand-traveling-circus/) como referência de composição. [Tenda de ggia](https://www.shulkr.com/es/schematics/4N58SCrsGRD1/circus-tent) com dois picos, 75 × 78 no chão e 32 de altura, candidata para inspeção no Java 1.21.1. [p1nkwafflez](https://www.minecraft-schematics.com/schematic/879/) é uma alternativa média antiga. Sem importação, conferir permissões antes de usar.
@@ -28,3 +35,24 @@ Modelo de referência local `bard`. Fora do núcleo, procurar tent, picnic, band
 ## Verificação
 
 [QA de Salmoura](../../qa/reports/QA_SALMOURA.md). Verificar em 0, 2235 e −117. Pendente observar a costa, acesso ao destino, atividades e fauna em cada habitat, vegetação e todos os setores da ilha em 3D. Medir variedade real contra uma repetível semelhante para verificar a meta 5×.
+
+
+### Histórico da entrega até a5e134f · preservar o escopo vigente
+
+## Triagem · S11-1912-04A
+
+A tenda da pasta do autor circus-tent.nbt foi conferida em duas vistas e mede 75 × 32 × 78. As duas cumeeiras e as listras rendem a silhueta esperada. O NBT inclui 3.104 blocos de grama, além de solo e caminhos de apresentação. Para avaliar implantação, distinguir a arquitetura e os acessos da base de demonstração e conferir passagens e pista no interior. O [envio de ggia no Shulkr](https://www.shulkr.com/es/schematics/4N58SCrsGRD1/circus-tent) credita [MineServContent no Planet Minecraft](https://www.planetminecraft.com/project/circus-tent-6848587/). Os totais de lã e grama coincidem com o arquivo local. A permissão de integração ainda precisa ser confirmada.
+
+## Implantação para QA · S11-1912-04B
+
+O arquivo local `F:/Structure Pack/circus-tent.nbt` fornece o pavilhão de 75 × 32 × 78. A preparação remove a placa de terreno e enfeites baixos de exposição, mantém a arquitetura e normaliza o nome de corrente da versão de origem. Foram exportados 7.580 blocos de arquitetura, quatro acessos externos ligados ao centro na planta e espaço para as 16 plataformas da pista. O arquivo exportado fica na biblioteca privada, fora do Git. A ficha registra MineServContent como origem do arquivo republicado por ggia.
+
+O planejador compartilhado procura terreno seco com apoio sob a base do pavilhão. A tenda da oficina, o posto de descanso e o coreto já disponíveis na biblioteca de Salmoura são atrações ligadas por percursos do terreno. A tenda de oficina recebe a troca de fogos. A pista segue o centro e a altura reais do pavilhão e mantém a volta de saltos. O perfil de Palhaços conserva seu conjunto e circuito. O lote registra a falta de uma peça e recusa implantações incompletas.
+
+Preparar a biblioteca privada no checkout que rodará o QA:
+
+```powershell
+python tools/ilha_do_circo.py 'F:/Structure Pack/circus-tent.nbt' 'run/config/tpirateswg/smp-structures/ilha_do_circo.nbt'
+```
+
+Conferir em jogo a silhueta na aproximação, as ancoragens do toldo, as entradas, as atrações ligadas, a iluminação e a volta desde a marca verde pelas quinze luzes até o ponto de partida. Registrar seed, posição, apoio e eventuais conflitos com blocos do terreno. A confirmação do mecanismo em jogo e a aprovação visual cabem à principal.

@@ -1,5 +1,12 @@
 # Ilha Pirata
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Porto clandestino (vila ou destino com atividade central).
+- **Peças** — navio, cais, mercado, oficinas, moradias e carga.
+- **Vistas** — bandeiras do mar, convés, cais e mercado.
+- **Prova de conclusão** — desembarcar e localizar o baú junto ao púlpito.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_pirata` · [L673](../../MASTER_PLAN.md#L673) · [Índice das referências](../REFERENCIAS.md) · Anotação 33
@@ -34,3 +41,12 @@ O conceito ilha_pirata.png pede um cais hostil, sinal preto e mercado clandestin
 O navio passa de Z65 a Z62 local, com amarração lateral 0 ou 1 por seed. O deslocamento −1 colidia com um alçapão em Y65. Em ambas as opções livres o cais termina em 58 e a borda da embarcação começa em 59. Ao desembarcar, decidir entre o convés próximo do púlpito com o baú de provisões (15,3,4) e a travessia até o toldo a oeste. Voltar com bacalhau para a luneta ou linha para a besta. Conferir o bloco livre acima do baú e a abertura real.
 
 Aplicar tools/ilha_pirata.patch. compileJava e compilação conjunta passaram. Validar pela água, passarela, presença hostil, cômodos e trocas. A costa ainda usa a geometria antiga do porto e requer avaliação contra o conceito. Sem aprovação.
+
+
+### Histórico da entrega até 3ed0493 · preservar o escopo vigente
+
+## 19/12 · S11-1912-05C · Encaixe da casa de pesca
+
+ik5b46rx salvou tenda e serraria e rejeitou a casa de pesca em [2208,235]. Mantida a peça CTOV `beach/jobsite/fishing_hut`, 9 × 9 × 9, com 158 blocos. O patch mede as colunas ocupadas durante a busca, aceita areia natural sob a casa de pesca e permite copa alta somente fora do volume de blocos efetivos. A casa continua sujeita a checagem no terreno real. O navio 21 × 22 × 13 e a passarela que aproximou casco e cais permanecem como na base integrada. O baú junto ao púlpito é a carga a localizar no convés.
+
+Aplicar `tools/ilha_do_cassino.patch` antes de `tools/ilha_pirata.patch`, pois ambos tocam a mesma seleção de clareiras. A compilação conjunta e `git diff --check` passaram. Em QA, conferir o modelo salvando inteiros os três postos, aproximar pela água, cruzar a passarela e abrir o baú junto ao púlpito. O posicionamento em jogo e a travessia permanecem pendentes.

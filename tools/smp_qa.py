@@ -19,7 +19,15 @@ ISLAND_QA = Path("F:/Minecraft/PiratesWorldGen/smp-qa/salmoura")
 
 def select_islands(requested, changes, seed, roots):
     """Keep first visits and documented changes. A new seed alone is not a change."""
+    if __package__:
+        from .smp_escopo import fila
+    else:
+        from smp_escopo import fila
     pending = dict.fromkeys(requested)
+    for key, scope in fila().items():
+        if key in pending and scope["estado"] != "em construção":
+            print(key, scope["estado"], "· fora do QA")
+            del pending[key]
     for root in roots:
         for run in sorted(root.glob("mqdk-client-*"), key=lambda p:p.stat().st_mtime_ns, reverse=True):
             if not pending:
@@ -325,6 +333,12 @@ def main():
     if (ROOT/"run"/coast_library).is_file():
         (game/coast_library).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT/"run"/coast_library, game/coast_library)
+        circus = coast_library.with_name("ilha_do_circo.nbt")
+        if "ilha_do_circo" in args.island or (ROOT/"run"/circus).is_file():
+            shutil.copyfile(ROOT/"run"/circus, game/circus)
+        greek = coast_library.with_name("ilha_da_grecia.nbt")
+        if "ilha_da_grecia" in args.island or (ROOT/"run"/greek).is_file():
+            shutil.copyfile(ROOT/"run"/greek, game/greek)
         fish = coast_library.with_name("ilha_dos_peixes.nbt")
         if "ilha_dos_peixes" in args.island or (ROOT/"run"/fish).is_file():
             shutil.copyfile(ROOT/"run"/fish, game/fish)
@@ -334,7 +348,7 @@ def main():
         dojo = coast_library.with_name("ilha_dos_espadachins.nbt")
         if "ilha_dos_espadachins" in args.island or (ROOT/"run"/dojo).is_file():
             shutil.copyfile(ROOT/"run"/dojo, game/dojo)
-        if "ilha_do_ovo" in args.island:
+        if "ilha_do_ovo" in args.island or "ilha_real_dominada" in args.island:
             coops = library.parent / "ilhas/ct-overhaul-village.zip"
             (game/coops).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT/"run"/coops, game/coops)
@@ -545,9 +559,13 @@ def main():
     elif args.island:
         habitats=habitat_report(log, evidence)
         print("Outside pool observations:", habitats)
+        if __package__:
+            from .smp_escopo import fila, vistas
+        else:
+            from smp_escopo import fila, vistas
+        scopes = fila()
         missing = [f"{key}-{view}" for key in args.island
-                   for view in (("panorama","mar","rua","vila","noite") if key in towns
-                                else ("panorama","mar","chao","noite"))
+                   for view in vistas(scopes.get(key, {}).get("tipo", "destino"), key in towns)
                    if not any((game / "screenshots").glob(f"*-{key}-{view}.png"))]
         missing.extend(f"{key}-destino" for key in args.island if key in destinations
                        and not any((game/"screenshots").glob(f"*-{key}-destino.png")))

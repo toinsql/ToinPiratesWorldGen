@@ -1,5 +1,12 @@
 # Ilha do Parque
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Parque abandonado (vila ou destino com atividade central).
+- **Peças** — roda única, circuito de madeira, tenda, ruína, piquenique e esconderijo.
+- **Vistas** — frente da roda, lateral da pista, embarque e estação.
+- **Prova de conclusão** — completar uma volta e localizar o ouro sob a gôndola.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_do_parque` · [L676](../../MASTER_PLAN.md#L676) · [Índice das referências](../REFERENCIAS.md) · Anotação 44

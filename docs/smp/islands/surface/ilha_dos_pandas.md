@@ -1,5 +1,12 @@
 # Ilha dos Pandas
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Bambuzal selvagem (encaixe de estruturas e segredos).
+- **Peças** — bambu, curso de água, clareiras e pandas, sem edificações.
+- **Vistas** — costa, margens e clareira entre os colmos.
+- **Prova de conclusão** — chegar à clareira e observar os pandas.
+
 Salmoura · Lote 01 · Em teste, sem aceite visual. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 21 · [Referência de composição](https://www.planetminecraft.com/server/hemisphere-survival/) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
@@ -38,3 +45,10 @@ O bambuzal permanece selvagem. A escolha é localizar uma clareira com oito colm
 Conceito da principal consultado. A mata e as clareiras substituem os postos humanos previstos na proposta antiga. O bioma cresce primeiro, a busca lê a superfície do próprio chunk e acrescenta colmos de 7 a 15 blocos em solos permitidos, apenas em colunas de ar. A máscara de ruído deixa áreas abertas e a margem livre para os encontros. Conferir transição até a água, luminosidade e presença de família de pandas. O riacho do conceito depende do relevo local.
 
 - 19/12 · S11-1912-02B/C · ilha_dos_pandas · ik5b46rx · 2235 · 22 pandas no panorama, 18 sob cobertura. A parede de bambu do mar e a haste em primeiro plano no chão escondem a clareira. Noite sem percurso legível. Procurar borda natural com água e aberturas alternadas, mantendo bosque denso e ligando a pista à atividade local. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-ik5b46rx (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
+
+
+### Histórico da entrega até d30ab7c · preservar o escopo vigente
+
+### 19/12 · S11-1912-02D
+
+Correção D após ik5b46rx. As manchas adicionais agora deixam uma margem irregular maior, bambus mais baixos na transição e clareiras mais largas no interior. A geração anterior do bioma permanece. Verificar a visibilidade dos pandas e a passagem da margem à clareira, sem alterar a atividade.

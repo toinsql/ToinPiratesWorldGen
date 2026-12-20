@@ -1,5 +1,12 @@
 # Ilha do Cassino
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Salão de jogos (vila ou destino com atividade central).
+- **Peças** — salão, coreto, alvos, barril e clareiras.
+- **Vistas** — telhado, janelas, salão e pista.
+- **Prova de conclusão** — cumprir a sequência de alvos e chegar ao barril.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_do_cassino` · [L675](../../MASTER_PLAN.md#L675) · [Índice das referências](../REFERENCIAS.md) · Anotação 62
@@ -34,3 +41,14 @@ O conceito do autor mostra um salão curto iluminado com alvos sob árvores azui
 A implantação varia até 32% do raio por eixo. Retirada a praça SQUARE, o balcão de câmbio usa o barril interno em (27,1,10) do modelo, com duas aproximações laterais desocupadas. Piquenique, bardo e coreto procuram clareiras únicas. Cinco acertos em dez segundos mantêm fichas da sessão sem valor em ouro. A próxima mira solta partículas visíveis só ao jogador e a vitória aponta para o câmbio. Voltar para trocar pepitas por fogos ou ametistas pelo disco.
 
 Aplicar tools/ilha_do_cassino.patch. compileJava e compilação conjunta passaram. Conferir o acesso pela porta sul, a posição do balcão, cinco alvos, erro e reinício, as três clareiras e a luz. Sem aprovação.
+
+
+### Histórico da entrega até 3ed0493 · preservar o escopo vigente
+
+## 19/12 · S11-1912-05C · Encaixes e cinco alvos físicos
+
+A rodada ik5b46rx observou apenas o piquenique. As posições do bardo e do coreto foram rejeitadas. O patch conserva essas peças CTOV da seleção anterior: `plains/deco/bard_house`, 7 × 6 × 7 e 103 blocos, e `plains/jobsite/gazebo`, 7 × 9 × 7 e 209 blocos. As amostras passaram a cobrir cada coluna ocupada antes de escolher a clareira. Uma copa sobre o local só é aceita quando fica fora dos blocos efetivos do modelo. O encaixe ainda depende do chão natural e da altura dos blocos gerados.
+
+O salão de 44 × 48 × 43 mantém a aproximação sul e o barril interno. A linha de alvos foi de três para cinco blocos, com 3 m entre centros. A sequência de cinco acertos usa todos os alvos das gerações novas e mantém a partida nos três alvos de chunks antigos. Preservados o limite de dez segundos e o câmbio.
+
+Aplicar `tools/ilha_do_cassino.patch` antes do patch da Ilha Pirata se ambos entrarem no mesmo build. `git diff --check` e `gradlew.bat compileJava` passaram com o patch aplicado. Em QA, conferir as três clareiras inteiras, a altura das soleiras, a chegada ao barril pelo acesso sul e os cinco alvos acessíveis a pé. Cobertura visual e implantação em jogo pendentes.

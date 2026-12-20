@@ -1,5 +1,14 @@
 # Quatro Ilhas dos Náufragos
 
+## Escopo vigente · 19/12
+
+Concluída na etapa 09. Fora da fila.
+
+- **Ilha** — Encaixe em quatro bancos de areia.
+- **Peças** — Palmeiras, jangada e remo.
+- **Vistas** — Jangada entre as palmeiras e descida da crista.
+- **Prova de conclusão** — Preservar o percurso até o remo verificado na etapa 09.
+
 Em Salmoura, quatro bancos de areia de cerca de 48 blocos cercam o Reino a 650 blocos do centro. A primeira vista precisa mostrar a jangada entre palmeiras. A pessoa desce da crista de areia até o remo e pode voltar para encontrar o restante da tripulação. Referências do caderno [181748](../../references/notebook/20261216_181748.jpg) e [181637](../../references/notebook/20261216_181637.jpg), plano §8.2 e orientação do autor em 17/12 para dar vida mesmo às ilhas restritas.
 
 A areia clara de Minecraft 1.21.1 mantém a leitura da faixa central. Troncos e copas de palmeiras dos mods, ou madeira e folhas de selva na ausência deles, emolduram o mar. A distribuição em manchas de alturas diferentes segue a orientação de orgânicos do MQDK. A faixa de embarque não recebe troncos, recifes ou vegetação alta. A base do substrato é pedra com uma camada de areia. Sem depósito de minério, tesouro, construção, inimigo ou caverna povoada. O equipamento inicial é o remo e a jangada individual sem vela. A cabana narrativa continua opcional.

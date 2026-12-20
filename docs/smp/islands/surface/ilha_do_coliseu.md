@@ -1,5 +1,14 @@
 # Ilha do Coliseu
 
+**CONCLUÍDA · confirmação expressa do autor em 19/12/2026.** Preservar a implementação e as provas. Fora da distribuição, de novos testes e da contagem de ilhas novas. As pendências anteriores estão arquivadas.
+
+## Escopo concluído · 19/12
+
+- **Ilha** — Arena de corrida.
+- **Peças** — Coliseu quase até a costa, arquibancadas, acessos e pista.
+- **Vistas** — vão até a água, entradas, fileiras e pista.
+- **Prova de conclusão** — conferir fileiras e acessos, reaproveitando a volta já demonstrada.
+
 ## Volta e equipamento · 18/12
 
 [Conferência de três seeds](../../qa/reports/QA_ESTRUTURAS.md) com piso completo, seis pontos ligados e acesso ao pilar pelo lado do mar. Do campo, seguir as faíscas para oeste e retornar pelo leste. Usar a [vista da primeira fileira do Colosseum Romanum](https://www.planetminecraft.com/project/the-roman-colosseum/) para avaliar se a pista continua legível da arquibancada. A vista noturna de o5naryv7 ainda deixa o túnel escuro. Em _dtgh95f, 2235, o cliente correu pelas seis marcas em sobrevivência e confirmou o recorde de 23,9 s após reabrir o mundo. Faltam arquibancadas, iluminação e visita livre.

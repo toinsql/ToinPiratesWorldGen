@@ -1,5 +1,12 @@
 # Ilha da Favela
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Comunidade vertical (vila ou destino com atividade central).
+- **Peças** — sete lotes, dois becos e comércio.
+- **Vistas** — encosta do mar, fachadas, escadas e banca.
+- **Prova de conclusão** — subir pelos becos até o cartógrafo e demonstrar a troca.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_da_favela` · [L681](../../MASTER_PLAN.md#L681) · [Índice das referências](../REFERENCIAS.md) · Anotação 93
@@ -34,3 +41,10 @@ O conceito ilha_da_favela.png pede patamares coloridos subindo da costa. Em vez 
 Inspecionei os dois ângulos privados e portas de loft, hut, maps, duplex, alehouse, books e bard do acervo local de tools/smp_salmoura.py. Descartei cottage por repetir a silhueta térrea. O sobrado 9×11×9 tem escada e dois baús, o duplex 10×13×15 tem porta alta e a oficina 9×10×9 tem uma mesa. Revestimento só em tábuas de carvalho externas. Preservar camas, portas, balcões, biblioteca e interior. Sem importação ou licença de distribuição presumida.
 
 Aplicar tools/ilha_da_favela.patch. compileJava e compilação conjunta dos patches passaram. Conferir sete lotes únicos, encaixe de cada porta, inclinação real, moradores, vegetação e iluminação. Falta provar a vista do mar e a diferença de altura. Sem aprovação.
+
+
+### Histórico da entrega até f70a6fd · preservar o escopo vigente
+
+## 19/12 · Fachadas e encosta voltadas à costa
+
+Na vista do mar de ik5b46rx a encosta domina o quadro e esconde a comunidade. Em solo, há sete lotes na prova de rotas, mas parte dos panos ficou cinza. O centro passa a procurar a costa sul com recuo nominal de 88 blocos, e o planejador continua encaixando portas e becos na altura do relevo. As tábuas externas nos recuos que formam paredes também ganham a cor de cada lote. A regra exige tábuas acima e abaixo para separar paredes de pisos e telhados nos recuos. Sem ampliar a lista de estruturas. Conferir sete encaixes, vista marítima, subida ao cartógrafo e troca real.

@@ -1,5 +1,12 @@
 # Ilha da Música
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Povoado musical (vila ou destino com atividade central).
+- **Peças** — coreto, casas, bardo, instrumentos e apiário.
+- **Vistas** — lavanda, palco, teclados e banca.
+- **Prova de conclusão** — chegar ao palco, tocar e localizar a banca do bardo.
+
 Salmoura · Lote 01 · Em teste, sem aceite visual. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 74 · 1734 · [Referência de composição](https://ru.pinterest.com/pin/1083537991617890568/) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
@@ -44,3 +51,10 @@ Tocar as duas vozes do coreto para obter o disco do mercado.
 Usar um graveto nas duas fileiras reais de SmpSalmoura. Contar do norte. Começar na grave e alternar 1, 3, 5, 8 ou começar na aguda e inverter. Cada tecla confere a afinação natural e indica a resposta. Até 20 segundos por intervalo. Cada voz paga seis lápis-lazúli uma vez, completando o custo do disco Cat. Faltam substituir SQUARE e comparar o conjunto com a referência.
 
 compileJava em lote passou. Pendente em mundo descartável pela principal — afinação, inversão, intervalos e compra do disco. Sem aceite.
+
+
+### Histórico da entrega até 164f9f4 · preservar o escopo vigente
+
+### 19/12 · S11-1912-01B/C · Fazer o dueto acompanhar o coreto nas encostas de lavanda
+
+Na carta 2 o perfil −117 mantém o contorno de três lobos e usa rotas entre o coreto CTOV plains/jobsite/gazebo, bard_house e beekeeper. Preserva a carta antiga. Os dois teclados acompanham a rotação do coreto e contam a partir dele. Trocar os 12 lápis na bancada do bardo, agachar para usar a bancada. Conferidos os modelos de bétula romenos e suíços T&T em dois ângulos. Os telhados são retos, sem caixa de ressonância. Nos oito acervos há 21 quiosques CTOV, sem a sala em forma de harpa. Biblioteca do autor sem candidato nominal. [Taverna](https://market.phantom-node.com/post/medieval-tavern-o23xlvlt), [Harpa de Reykjavík](https://www.minecraft-schematics.com/schematic/17752/), [casa medieval](https://www.shulkr.com/es/schematics/4rsG1hfstRX0/casa-medieval) e [coreto gótico](https://bloxelizer.com/de/schematics/gothic-medieval-bandstand) descartados na triagem de tema e função, sem importação. Solicitei referência da sala à principal. compileJava conjunto passou. Verificar os acessos, afinação de 16 teclas, cobertura da lavanda e as duas melodias. Faltam sala e moradias específicas.

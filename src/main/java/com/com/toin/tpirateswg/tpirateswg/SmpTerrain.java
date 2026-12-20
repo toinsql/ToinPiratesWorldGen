@@ -71,7 +71,7 @@ final class SmpTerrain {
                     -Math.hypot(x*1.04,z*.97)+19*n;
             case ROSES -> radius-Math.hypot(x*.96,z*1.06)+17*n;
             case MEADOW -> radius*(.90+.07*Math.cos(5*Math.atan2(z,x)))-distance+15*n;
-            case MUSIC -> radius*(.87+.10*Math.cos(3*Math.atan2(x,z)))-distance+9*n;
+            case MUSIC, -117 -> radius*(.87+.10*Math.cos(3*Math.atan2(x,z)))-distance+9*n;
             case CHEESE -> Math.min(radius-distance,Math.abs(x)-.55*z);
             case COCONUT -> Math.min(92,radius*.53)-distance+3*n;
             case RING -> Math.min(radius-distance+8*n,distance-radius*.41+4*n);

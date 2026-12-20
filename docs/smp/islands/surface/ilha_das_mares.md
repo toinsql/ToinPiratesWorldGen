@@ -1,5 +1,12 @@
 # Ilha das Marés
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Porto das marés (vila ou destino com atividade central).
+- **Peças** — porto, canal, recifes, gruta, cascata e casas da encosta.
+- **Vistas** — porto.png e caveira.png do autor, canal e luzes noturnas.
+- **Prova de conclusão** — navegar da entrada à passagem oculta e acessar os serviços da encosta.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_das_mares` · [L694](../../MASTER_PLAN.md#L694) · [Índice das referências](../REFERENCIAS.md)
@@ -162,3 +169,10 @@ Trapiches conectados visualmente no porto, porém a água continua escura e há 
 ## 19/12 · S11-1912-03B · Contato dos oito apoios no salvo f22_ynrn
 
 Inspeção somente leitura das paletas e dos índices dos blocos já salvos em leve/saves/qa-smp-naval/region na seed 2235. Conferidos os quatro cantos após as rotações registradas no log. Em tide_fisher, rotação 2, X −22394 e −22390 combinados com Z 4117 e 4121, há spruce_log em Y97 e Y96 e dirt em Y95. Em tide_chemist, rotação 3, X −22090 e −22084 combinados com Z 3906 e 3910, spruce_log em Y92 toca dirt em Y91 e Y90. Oito apoios com contato contínuo, nenhum vão nesses pés. Não extrapolar a outras seeds nem à galeria. Nenhuma alteração de jogo ou reteste.
+
+
+### Histórico da entrega até f70a6fd · preservar o escopo vigente
+
+## 19/12 · Luzes de chegada nos postes do cais
+
+A rodada ik5b46rx, seed 2235, mostra água turquesa e a segunda linha de telhados iluminada. As luminárias novas marcam a chegada no cais e a roda d’água. Entre os sete módulos aquáticos do acervo local, só tide_quay e tide_wheel têm postes de cerca originais com topo livre e altura adequada. Seleção determinística pelo poste mais ao sul com topo exposto. Vistoria de suporte e ar no chunk ativo antes de colocar. A galeria de 78 passos e o piso dos trapiches ficam preservados. Conferir o cais à noite e a aproximação pelo canal. A luz da passagem oculta continua coberta pela evidência anterior.

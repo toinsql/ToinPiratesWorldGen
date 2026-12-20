@@ -123,6 +123,8 @@ final class SmpEcology {
         var island=source.layout().cellAt(x,z);
         int k=island.biomeIndex();
         if(!SmpSalmoura.natural(k)) return;
+        if (k == SmpTerrain.ARCHERY && source.chart().atlas.version() == 2)
+            SmpArcheryVillage.residents(level, cp, island);
         var port=SmpPorts.get(k);
         if(port!=null && port.routes() && source.chart().atlas.version()==2) {
             if(!SmpRoutes.nearby(port,island,cp))return;

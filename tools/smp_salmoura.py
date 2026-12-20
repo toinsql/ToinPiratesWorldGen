@@ -536,6 +536,8 @@ def prepare():
     models.update(japanese_village())
     models.update(tide_models(models["tide_vault"]))
     models.update(clover_models())
+    from ilha_dos_estaleiros_abandonados import model as drydock
+    models["wreck_drydock"] = drydock()
     from smp_clover import models as reference_clovers
     models.update(reference_clovers())
     models["tide_grotto"] = tide_grotto()

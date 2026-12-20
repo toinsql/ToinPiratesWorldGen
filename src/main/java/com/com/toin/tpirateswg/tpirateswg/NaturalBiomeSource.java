@@ -291,7 +291,13 @@ public final class NaturalBiomeSource extends BiomeSource {
     }
 
     double coastDistance(int x, int z) {
-        double vanilla = layout.cellAt(x, z).interior(x, z);
+        var island = layout.cellAt(x, z);
+        var smp = chart();
+        if (smp != null && smp.atlas.version() == 2) {
+            var district = SmpPorts.get(island.biomeIndex());
+            if (district != null && district.awaitingVessel()) return -96;
+        }
+        double vanilla = island.interior(x, z);
         if (terrain.isEmpty()) return vanilla;
         double paint = terrainPaint(x, z);
         if (paint == 0) return vanilla;

@@ -1,5 +1,12 @@
 # Campos de trevo
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Encaixe natural em Campos de Trevo.
+- **Peças** — trevos gigantes e variantes, vegetação de campo e montarias.
+- **Vistas** — silhueta do mar e variação de escala do solo à copa.
+- **Prova de conclusão** — reconhecer os trevos e localizar montarias preservando a vegetação.
+
 Salmoura · Carta 2 · Repetível · Em desenvolvimento, sem aceite.
 
 Perfil `bioma_clover_plains` · [L379](../../MASTER_PLAN.md#L379) · [Índice das referências](../REFERENCIAS.md)

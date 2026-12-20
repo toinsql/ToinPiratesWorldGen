@@ -29,12 +29,12 @@ final class SmpSalmoura {
             new Lot("alehouse",16,15,0,0),new Lot("loft",31,13,2,0),
             new Lot("cottage",43,9,2,0)};
     private static final Lot[] BOWYERS={
-            new Lot("plains_center",0,0,0,0),new Lot("archery",0,-16,2,0),
+            new Lot("plains_center",0,0,0,0),new Lot("archery",0,-16,0,0),
             new Lot("cottage",-14,-11,0,0),new Lot("hut",-26,-10,0,0),
             new Lot("books",-39,-14,0,0),new Lot("loft",14,-12,0,0),
-            new Lot("cottage",27,-8,0,0),new Lot("hut",39,-12,0,0),
-            new Lot("duplex",-29,12,2,0),new Lot("hut",-15,11,2,0),
-            new Lot("maps",19,12,2,0),new Lot("cottage",35,10,2,0)};
+            new Lot("hall",27,-12,0,0),new Lot("bungalow",39,-12,0,0),
+            new Lot("duplex",-29,12,2,0),new Lot("lodge",-15,13,0,0),
+            new Lot("maps",19,12,0,0),new Lot("villa",35,10,0,0)};
     private static final Lot[] WORKSHOP={new Lot("bard",0,-39,0,0)};
     private static final Lot[] GROVE={new Lot("orchard",0,-18,0,0)};
     private static final Lot[] HILLS={new Lot("lodge",0,-16,2,0)};
@@ -374,7 +374,8 @@ final class SmpSalmoura {
             default -> SmpPorts.get(k)==null ? null : SmpPorts.get(k).post(pick,inland);
         };
         if(name==null || landmarkOnly && (district==null || !name.equals(district.landmark()))) return false;
-        if(district!=null && district.searchClearing())
+        boolean lavenderApiary = k == SmpPorts.kind("bioma_lavender_field") && name.equals("apiary");
+        if (lavenderApiary || district != null && district.searchClearing())
             return placeClearing(c,i,new SmpClearings.Site(name,cp,0,Math.floorMod((int)(pick>>32),4)));
         var m=SmpModels.coastal(name,(int)(pick>>32));
         if(m==null || m.width()>14 || m.length()>14) return false;
@@ -392,6 +393,11 @@ final class SmpSalmoura {
     }
 
     static boolean placeClearing(ChunkAccess c,NaturalIslands.Island i,SmpClearings.Site site) {
+        return placeClearing(c,i,site,null);
+    }
+
+    static boolean placeClearing(ChunkAccess c,NaturalIslands.Island i,SmpClearings.Site site,
+                                 java.util.function.Consumer<SmpRoutes.Site> onPlacement) {
         var cp=c.getPos();
         if(!cp.equals(site.chunk()))return false;
         for(int turn=0;turn<4;turn++) {
@@ -409,7 +415,7 @@ final class SmpSalmoura {
                     if(tryOutpost(c,i,MEADOW,x,z,site.model(),2,m))return true;
                     continue;
                 }
-                if(tryOutpost(c,i,i.biomeIndex(),x,z,site.model(),0,m)) {
+                if(tryOutpost(c,i,i.biomeIndex(),x,z,site.model(),0,m,rotation,onPlacement)) {
                     if(i.biomeIndex()==ROSES)return true;
                     if(i.biomeIndex()==GUITAR)return true;
                     if(SURVEY)com.mojang.logging.LogUtils.getLogger().warn(
@@ -423,19 +429,34 @@ final class SmpSalmoura {
 
     private static boolean tryOutpost(ChunkAccess c,NaturalIslands.Island i,int k,int x,int z,
                                       String name,int variant,SmpModels.Model m) {
+        return tryOutpost(c,i,k,x,z,name,variant,m,0,null);
+    }
+
+    private static boolean tryOutpost(ChunkAccess c,NaturalIslands.Island i,int k,int x,int z,
+                                      String name,int variant,SmpModels.Model m,int turn,
+                                      java.util.function.Consumer<SmpRoutes.Site> onPlacement) {
         int left=x-m.width()/2, north=z-m.length()/2;
         var p=new BlockPos.MutableBlockPos();
+        boolean checkVoxels=k==GUITAR && name.equals("wood_camp");
         int lo=320,hi=-64;
+        boolean fishing=k==SmpPorts.kind("ilha_pirata") && name.equals("fishing");
+        boolean exactCanopy=fishing || k==SmpPorts.kind("ilha_do_cassino") && (name.equals("bard") || name.equals("bandstand"));
         var columns=new java.util.BitSet(m.width()*m.length());
         for(var cell:m.cells())if(!cell.state().isAir())columns.set(cell.z()*m.width()+cell.x());
         if(columns.isEmpty())return false;
         for(int a=columns.nextSetBit(0);a>=0;a=columns.nextSetBit(a+1)) {
             int u=left+a%m.width(),v=north+a/m.width();
-            int h=c.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,u,v);
+            var heightmap=checkVoxels?net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR:
+                    net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE;
+            int h=c.getHeight(heightmap,u,v);
             while(h>62) {
                 var cover=c.getBlockState(p.set(u,h,v));
                 if(!cover.getFluidState().isEmpty() || cover.is(net.minecraft.tags.BlockTags.LEAVES)
-                        || cover.is(net.minecraft.tags.BlockTags.LOGS)) return false;
+                        || cover.is(net.minecraft.tags.BlockTags.LOGS)) {
+                    if(!exactCanopy || !cover.getFluidState().isEmpty())return false;
+                    h--;
+                    continue;
+                }
                 if(!(cover.canBeReplaced() || cover.is(net.minecraft.tags.BlockTags.FLOWERS)
                         || cover.getBlock() instanceof net.minecraft.world.level.block.BushBlock)) break;
                 h--;
@@ -444,7 +465,10 @@ final class SmpSalmoura {
             var profile=SmpPorts.get(k);
             boolean local=profile!=null && profile.outpostSoils()!=null && profile.outpostSoils().contains(
                     net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(soil.getBlock()).toString());
-            if(h<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || k==RESORT && soil.is(SAND) || local))return false;
+            var soilKey=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(soil.getBlock());
+            boolean mapleSoil=k==MAPLES && soilKey.getNamespace().equals("regions_unexplored")
+                    && java.util.Set.of("silt_dirt","silt_grass_block","silt_podzol").contains(soilKey.getPath());
+            if(h<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || k==RESORT && soil.is(SAND) || local || mapleSoil || fishing && soil.is(net.minecraft.tags.BlockTags.SAND)))return false;
             lo=Math.min(lo,h);
             hi=Math.max(hi,h);
             if(hi-lo>1) return false;
@@ -454,7 +478,10 @@ final class SmpSalmoura {
         if(name.equals("fox_lodge") && k==SmpPorts.kind("bioma_woodland")) {
             for(var cell:m.cells()) {
                 if(cell.y()!=1 || !(cell.state().getBlock() instanceof net.minecraft.world.level.block.DoorBlock))continue;
-                var out=cell.state().getValue(net.minecraft.world.level.block.DoorBlock.FACING).getOpposite();
+                var axis=cell.state().getValue(net.minecraft.world.level.block.DoorBlock.FACING);
+                var out=axis.getAxis().isHorizontal() && axis.getStepX()!=0
+                        ? (cell.x()<m.width()/2?net.minecraft.core.Direction.WEST:net.minecraft.core.Direction.EAST)
+                        : (cell.z()<m.length()/2?net.minecraft.core.Direction.NORTH:net.minecraft.core.Direction.SOUTH);
                 var door=new BlockPos(left+cell.x(),hi,north+cell.z());
                 int previous=hi;
                 for(int step=1;step<=4;step++) {
@@ -462,7 +489,8 @@ final class SmpSalmoura {
                     if(!c.getPos().equals(new net.minecraft.world.level.ChunkPos(foot)))return false;
                     int ground=c.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR,
                             foot.getX()&15,foot.getZ()&15);
-                    if(Math.abs(ground-previous)>1 || !c.getBlockState(foot.atY(ground)).is(net.minecraft.tags.BlockTags.DIRT))return false;
+                    var soil=c.getBlockState(foot.atY(ground));
+                    if(Math.abs(ground-previous)>1 || !soil.isSolid())return false;
                     int walk=step<=2?hi:ground;
                     for(int dy=1;dy<=2;dy++) {
                         var head=c.getBlockState(foot.atY(walk+dy));
@@ -500,6 +528,26 @@ final class SmpSalmoura {
             }
         }
         var placed=new SmpModels.Placement(m,x,floor-buried,z);
+        // An overhanging crown is harmless when every occupied voxel clears it.
+        if (k == SmpPorts.kind("bioma_lavender_field") && name.equals("apiary")
+                && !SmpLavenderApiary.hasAccess(c, placed, m)) return false;
+        if(exactCanopy) {
+            for(var cell:m.cells()) {
+                if(cell.state().isAir())continue;
+                var old=c.getBlockState(p.set(placed.x+cell.x(),placed.y+cell.y(),placed.z+cell.z()));
+                if(old.is(net.minecraft.tags.BlockTags.LEAVES) || old.is(net.minecraft.tags.BlockTags.LOGS))
+                    return false;
+            }
+        }
+        if(checkVoxels) {
+            for(var cell:m.cells()) {
+                if(cell.state().isAir())continue;
+                var old=c.getBlockState(p.set(placed.x+cell.x(),placed.y+cell.y(),placed.z+cell.z()));
+                if(!old.getFluidState().isEmpty() || old.is(net.minecraft.tags.BlockTags.LOGS)
+                        || old.is(net.minecraft.tags.BlockTags.LEAVES)
+                        || cell.y()>0 && !old.isAir() && !old.canBeReplaced())return false;
+            }
+        }
         for(var cell:m.cells()) {
             if(cell.state().isAir())continue;
             // The CTOV grass border is source terrain, not part of the acacia shelter.
@@ -569,6 +617,7 @@ final class SmpSalmoura {
                 break;
             }
         }
+        if(onPlacement!=null)onPlacement.accept(new SmpRoutes.Site(name,x,placed.y,z,turn,m));
         return true;
     }
 

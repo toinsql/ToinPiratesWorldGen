@@ -1,5 +1,12 @@
 # Ilha dos Homens
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Enseada de regata (vila ou destino com atividade central).
+- **Peças** — navio, sete lotes, oficina naval e boias.
+- **Vistas** — ancoragem, margem, serraria e pista.
+- **Prova de conclusão** — entrar na oficina e percorrer a regata.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_dos_homens` · [L670](../../MASTER_PLAN.md#L670) · [Índice das referências](../REFERENCIAS.md) · Anotação 71

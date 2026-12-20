@@ -15,22 +15,28 @@ final class SmpGuitarCamp {
     static List<SmpClearings.Site> plan(NaturalIslands.Island i,SmpRouteHeights heights) {
         var rng=new SplittableRandom(i.salt()^0x475549544152L);
         SmpClearings.Site best=null;
-        for(int n=0;n<160;n++) {
+        double bestScore=Double.POSITIVE_INFINITY;
+        var tried=new java.util.HashSet<ChunkPos>();
+        for(int n=0;n<192;n++) {
             int x=i.x()+(int)(rng.nextDouble(-.08,.08)*i.radius());
             int z=i.z()-(int)(rng.nextDouble(.47,.91)*i.radius());
             var cp=new ChunkPos(x>>4,z>>4);
             x=cp.getMiddleBlockX();
             z=cp.getMiddleBlockZ();
-            if(i.interior(x,z)<20)continue;
+            double inland=i.interior(x,z);
+            if(inland<26 || !tried.add(cp))continue;
             int low=320,high=-64;
-            for(int dx:new int[]{-4,0,4})for(int dz:new int[]{-4,0,4}) {
+            for(int dx:new int[]{-5,0,5})for(int dz:new int[]{-5,0,5}) {
                 int h=heights.at(x+dx,z+dz);
                 low=Math.min(low,h);
                 high=Math.max(high,h);
             }
             if(low<64 || high>240 || high-low>1)continue;
+            double score=16*(high-low)+2*Math.max(0,80-low)+Math.max(0,45-inland);
+            if(score>=bestScore)continue;
+            bestScore=score;
             best=new SmpClearings.Site("wood_camp",cp,high,rng.nextInt(4));
-            if(high==low)break;
+            if(score==0)break;
         }
         if(best!=null)return List.of(best);
         com.mojang.logging.LogUtils.getLogger().error("SMP ilha_violao missing wood_camp");

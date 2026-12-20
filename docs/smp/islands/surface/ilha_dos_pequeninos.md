@@ -1,6 +1,15 @@
 # Ilha dos Pequeninos
 
-## Cozinha · 18/12
+**CONCLUÍDA · confirmação expressa do autor em 19/12/2026.** Preservar a implementação e as provas. Fora da distribuição, de novos testes e da contagem de ilhas novas. As pendências anteriores estão arquivadas.
+
+## Escopo concluído · 19/12
+
+- **Ilha** — Vila de encosta em escala reduzida.
+- **Peças** — moradias, portas baixas, pomar, cozinha e grandes copas.
+- **Vistas** — chegada, casas na encosta, trilha e interior.
+- **Prova de conclusão** — percorrer a ligação do pomar à cozinha e confirmar escala e apoio das árvores.
+
+## Histórico da cozinha · 18/12
 
 A bancada fica imediatamente a oeste do defumador. Aproximar pelo norte. Dois espaços de piso e altura livre passaram nas três [amostras](../../qa/reports/QA_ESTRUTURAS.md). Em avwrpoml (2235) o cliente comprou bolo e ensopado, abriu a fabricação agachado e conservou os dois produtos após salvar. Comparar [The Shire — A Hobbit Village](https://www.planetminecraft.com/project/the-hobbit-849972/) com a foto 1732 pela integração entre fachada baixa e encosta. A escala das copas segue em revisão.
 

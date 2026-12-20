@@ -25,6 +25,18 @@ final class SmpGreekExchange {
         return m;
     }
 
+    static double seaView(SmpRoutes.Site hall,SmpRouteHeights heights,int shore) {
+        int span=Math.max(18,shore+12-hall.z());
+        double obstruction=0;
+        for(int step=18;step<span;step+=4) {
+            double top=hall.y()+14.;
+            double sight=top+(65.-top)*step/span;
+            for(int side:new int[]{-8,0,8})
+                obstruction=Math.max(obstruction,heights.at(hall.x()+side,hall.z()+step)-sight);
+        }
+        return 6*obstruction;
+    }
+
     private void put(int x,int y,int z,Block b) { put(x,y,z,b.defaultBlockState()); }
     private void put(int x,int y,int z,BlockState s) {
         if(Math.abs(x)>12 || y<0 || y>=18 || z<0 || z>=35)throw new IllegalArgumentException();
@@ -68,7 +80,12 @@ final class SmpGreekExchange {
             put(x,12,z,SMOOTH_QUARTZ);
             int h=17-(Math.abs(x)+2)/3;
             if(z==1 || z==30)for(int y=13;y<h;y++)put(x,y,z,QUARTZ_BRICKS);
-            put(x,h,z,Math.abs(x)%3==1?BRICK_SLAB:BRICKS);
+            int band=Math.abs(x)%3;
+            if(Math.abs(x)==12)put(x,h,z,BRICK_SLAB);
+            else if(x!=0 && band==2 && z>0 && z<31)
+                put(x,h,z,BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,
+                        x<0?Direction.EAST:Direction.WEST));
+            else put(x,h,z,BRICKS);
             if(h>13)put(x,h-1,z,edge?QUARTZ_BRICKS:TERRACOTTA);
         }
         for(int x=-4;x<=4;x++)for(int step=0;step<3;step++) {
@@ -90,7 +107,9 @@ final class SmpGreekExchange {
                 put(side*x,4,31,POTTED_OAK_SAPLING);
             }
             put(3*side,14,31,CHAIN);
-            for(int x=2;x<=4;x++)put(side*x,13,31,YELLOW_TERRACOTTA);
+            put(3*side,13,31,YELLOW_TERRACOTTA);
+            for(int x:new int[]{2,4})put(side*x,13,31,
+                    WAXED_CUT_COPPER_SLAB.defaultBlockState().setValue(BlockStateProperties.SLAB_TYPE,SlabType.TOP));
         }
         for(int x=-3;x<=3;x++)put(x,15,31,YELLOW_CONCRETE);
         for(int y=13;y<=16;y++)put(0,y,31,YELLOW_CONCRETE);

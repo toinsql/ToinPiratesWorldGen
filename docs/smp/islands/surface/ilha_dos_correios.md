@@ -1,5 +1,12 @@
 # Ilha dos Correios
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Porto postal (vila ou destino com atividade central).
+- **Peças** — cais, torre do globo, triagem, arquivo, oficina e demais lotes postais.
+- **Vistas** — globo do convés, chegada, rua, interior e noite.
+- **Prova de conclusão** — ir do cais às nove entradas e usar a triagem.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_dos_correios` · [L695](../../MASTER_PLAN.md#L695) · [Índice das referências](../REFERENCIAS.md)
@@ -107,3 +114,10 @@ Torre com globo já visível do mar, mas ainda sem cais coberto e quase isolada.
 ### 19/12 · S11-1912-01B/C · Conferir o trecho entre a porta e a rua e orientar fachadas para o cais
 
 No salvo cskslo5g em Z −4014 há piso Y91 contínuo da saída em −22001 ao andesito em −21995. O girassol em −22000 explica a interrupção inicial da grade. Busca auxiliar em memória com flores atravessáveis e pisos de folhas atingiu oito dos nove acessos, sem provar passagem em jogo. O arquivo tinha folhas nos dois lados da porta em −21991,87,−3989. O planejador agora verifica as alturas entre a porta e a borda do modelo, prolonga o piso importado quando a relva está livre e orienta os lotes laterais para o cais. Postes a cada seis blocos quando couberem. compileJava em lote passou. Pendente nova grade, interior do arquivo, visada da torre, saída do cais e iluminação. Preservar plantas.
+
+
+### Histórico da entrega até 164f9f4 · preservar o escopo vigente
+
+### 19/12 · S11-1912-01D · Conferir o cais inteiro e a ligação com a margem
+
+Na origem WDA fishing_hut_main, os dois blocos de chegada estão em (0,2,10–11). A rotação mantém as duas tábuas alinhadas com a margem a Y64. O encaixe rejeita terreno acima da primeira célula de cada coluna e verifica o acesso à água. A busca continua por mais margens e os estados que aceitam água são ajustados abaixo de Y63. compileJava com os dez patches passou. Entrega parcial até a principal demonstrar desembarque, nove entradas, triagem e vista noturna.

@@ -1,5 +1,12 @@
 # Ilha do Farol
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Promontório de navegação (encaixe de estruturas e segredos).
+- **Peças** — farol, carta, cabanas e dois destroços.
+- **Vistas** — feixe do mar, costa, lanterna e dois naufrágios.
+- **Prova de conclusão** — chegar à torre, consultar a carta e acessar os dois conjuntos de recipientes.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_do_farol` · [L687](../../MASTER_PLAN.md#L687) · [Índice das referências](../REFERENCIAS.md)
@@ -65,3 +72,10 @@ Inspeção dos NBT confirma 649 e 47 blocos úteis, três baús e três barris s
 cskslo5g 2235, leitura do salvo. Confirmadas luzes em 22069,106–107,523 e bancada em 22066,96,519. O recorte da carga T&T coincide em 46/47 células, lã preta em 22117,62,607 substituída por solo. O relatório farol-suporte.txt da principal atribui a pedra à saliência conectada. Manter a frota. Recuo costeiro 60 → 46, margem 27 → 23, decoração natural reativada e feixe inclinado até 68 blocos. A dupla de 9 × 5 × 7 precisa de três encaixes com variação máxima de um bloco antes da reserva. Após a vegetação tentar até a borda interna do chunk sem escavar. compileJava conjunto passou. Conferir colisões, vegetação dentro da torre, vigia, carta, fachadas inteiras, alcance do feixe à noite e acesso da água. A sondagem anterior à decoração não garante ausência de árvores.
 
 - 19/12 · S11-1912-01B/C · ilha_do_farol · cskslo5g · 2235 · Conferência inédita dos modelos dos JARs do cliente em ilha_do_farol-acervos.txt. Além de sea_pair ausente há 2 cercas de abeto substituídas por pedra em sea_hut e lã preta substituída por stone_grass_block na carga. O verificador de embarcações indica 101 e 36 posições de pedra abaixo da área dos modelos, distinguir apoio de destroço encalhado de falha no casco. Conferir integralidade após o recuo em 40372f4. Evidência em F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-cskslo5g (leve/screenshots, leve/island-maps, evidence). Pendente. Retestar apenas o que mudar.
+
+
+### Histórico da entrega até 164f9f4 · preservar o escopo vigente
+
+### 19/12 · S11-1912-01B/C · Afastar as quilhas do recife e buscar terreno para a cabana
+
+No salvo cskslo5g as 101 pedras em Y57 e 36 em Y61 incluem respectivamente quatro e uma sob células da camada inferior. A pedra alcança a lã em 22117,62,607 e duas cercas em 21755,94–95,−187. Projetando apenas a base dos mesmos modelos 48 blocos ao sul no salvo há água em 330/330 e 256/256 posições. Usar distância à costa calculada pela seed, mínimo de 52 no contorno sondado, buscar o mastro a partir de 82 e a carga de 70 após o recuo. Nenhuma edição na saliência ou no casco. Sondar três apoios também para sea_hut e preferir a faixa de costa. compileJava conjunto passou. Conferir em jogo posições finais, cerco de água, cercas, lã e pista da carta.

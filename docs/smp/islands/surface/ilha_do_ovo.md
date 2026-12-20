@@ -1,5 +1,12 @@
 # Ilha do Ovo
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Pastagem oval (encaixe de estruturas e segredos).
+- **Peças** — dois galinheiros distintos, ninhos cobertos e piquenique.
+- **Vistas** — costa oval, pasto e ovo sob a cobertura.
+- **Prova de conclusão** — conferir os dois galinheiros e acessar ninhos e feno.
+
 Salmoura · Lote 01 · Em teste, sem aceite visual. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 72 · 1734 · [Referência de composição](https://www.pinterest.com/ideas/chicken-coop-in-minecraft/929897321882/) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
@@ -64,3 +71,10 @@ Fonte do autor em autor-1912/ninho-pasto.png. Base natural 2 × 1 × 2. Três ca
 ### 19/12 · S11-1912-01B/C · Alternar campos verdes e cevada e iluminar os currais
 
 O salvo cskslo5g mostra 0 bases 2 × 2 livres nos dois chunks vizinhos previstos. Procurar primeiro ar. Somente se faltar encaixe aceitar cevada BOP e capim nas células efetivas de cesto e poste, sem tocar no solo e em torno. Ensaio de suporte sobre o salvo anterior encontrou 213 e 146 opções. Alternar pasture com a planície autorizada, bosques de carvalho e bétula por ruído, lanternas nas quinas das cercas CTOV e grupos extras reduzidos de 4/18 para 2/54 por chunk elegível na carta 2. Textura do ovo sincronizada com a correção da principal. compileJava conjunto passou. Preservar provas dos dois galinheiros e do piquenique. Conferir a nova vegetação, apoios, noite, fauna e acesso com sementes.
+
+
+### Histórico da entrega até 164f9f4 · preservar o escopo vigente
+
+### 19/12 · S11-1912-01D · Exigir aproximação pela relva ao ninho coberto
+
+Além do quadrado 2 × 2 nivelado, o encaixe agora exige uma borda acessível sobre capim, com variação de um bloco e duas células de passagem. A procura continua no mesmo chunk. O gerador informa a posição encontrada no diagnóstico da principal e sinaliza ausência. compileJava conjunto passou. Peças do escopo implementadas com dois galinheiros e piquenique conferidos pela principal na versão anterior. A construção segue parcial até provar os dois apoios e o acesso aos ninhos no terreno verde atualizado.

@@ -58,12 +58,17 @@ final class SmpTrials {
     }
     static Course course(String theme){return courses.get(theme);}
     static Block marker(int index){return index==0?LIME_CONCRETE:SEA_LANTERN;}
-    private record Round(long deadline,int step,int tokens) {}
+    static final int CASINO_TARGETS=5;
+    private record Round(long deadline,int step,int tokens,int targets) {}
     private static final Map<ServerPlayer,Round> tables=new WeakHashMap<>();
 
     static int target(long deadline,int step) {
         // Change sides between rounds. Consecutive taps always move to a new target.
-        return Math.floorMod(deadline+step*(1+Math.floorMod(deadline/3,2)),3);
+        return target(deadline,step,CASINO_TARGETS);
+    }
+
+    private static int target(long deadline,int step,int targets) {
+        return Math.floorMod(deadline+step*(1+Math.floorMod(deadline/targets,targets-1)),targets);
     }
 
     @SubscribeEvent
@@ -80,16 +85,26 @@ final class SmpTrials {
         if(district==null || !district.theme().equals("casino") || pos.getZ()!=district.centerZ(i)-24
                 || pos.getY()!=district.floor()+2)return;
         int x=pos.getX()-district.centerX(i)-7;
-        if(x<0 || x>6 || x%3!=0)return;
+        if(x<0 || x>=3*CASINO_TARGETS || x%3!=0)return;
         event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         event.setCanceled(true);
         long now=player.serverLevel().getGameTime();
-        var round=tables.getOrDefault(player,new Round(-1,0,0));
+        var round=tables.getOrDefault(player,new Round(-1,0,0,0));
         int tokens=round.tokens;
         if(now>round.deadline) {
-            round=new Round(now+200,0,tokens);
-        } else if(x/3!=target(round.deadline,round.step) || round.step==4) {
-            boolean win=x/3==target(round.deadline,round.step);
+            int targets=3;
+            // Existing chunks can still contain the original three targets.
+            for(int n=3;n<CASINO_TARGETS;n++) {
+                var extra=pos.offset(3*n-x,0,0);
+                if(!player.serverLevel().hasChunkAt(extra) || !player.serverLevel().getBlockState(extra).is(TARGET)) {
+                    targets=3;
+                    break;
+                }
+                targets++;
+            }
+            round=new Round(now+200,0,tokens,targets);
+        } else if(x/3!=target(round.deadline,round.step,round.targets) || round.step==4) {
+            boolean win=x/3==target(round.deadline,round.step,round.targets);
             if(win) {
                 tokens++;
                 // The glint leads back to the exchange inside the hall, never to a second cash payout.
@@ -101,16 +116,16 @@ final class SmpTrials {
                             false,spark.x,spark.y+1,spark.z,2,.08,.08,.08,.01);
                 }
             }
-            tables.put(player,new Round(-1,0,tokens));
+            tables.put(player,new Round(-1,0,tokens,0));
             player.displayClientMessage(Component.translatable(win?"trial.tpirateswg.win":"trial.tpirateswg.miss",tokens),true);
             return;
-        } else round=new Round(round.deadline,round.step+1,tokens);
+        } else round=new Round(round.deadline,round.step+1,tokens,round.targets);
         tables.put(player,round);
-        int next=district.centerX(i)+7+3*target(round.deadline,round.step);
+        int next=district.centerX(i)+7+3*target(round.deadline,round.step,round.targets);
         player.serverLevel().sendParticles(player,net.minecraft.core.particles.ParticleTypes.WAX_ON,
                 false,next+.5,pos.getY()+.5,pos.getZ()+1.12,12,.23,.23,.01,.02);
         player.displayClientMessage(Component.translatable("trial.tpirateswg.tap",
-                target(round.deadline,round.step)+1,round.step+1),true);
+                target(round.deadline,round.step,round.targets)+1,round.step+1),true);
     }
     static boolean lowTide(long dayTime,boolean storm) {
         return !storm && Math.floorMod(dayTime,12000L)<6000;
@@ -359,7 +374,18 @@ final class SmpTrials {
             }
             player.getPersistentData().remove(AT_FINISH);
         }
-        if(c==null || Math.abs(pos.getX()-p.centerX(island))>32 || Math.abs(pos.getZ()-p.centerZ(island))>220) {
+        int courseX = p == null ? 0 : p.centerX(island);
+        int courseZ = p == null ? 0 : p.centerZ(island);
+        int courseY = p == null ? 0 : p.floor();
+        if (c != null && p.id().equals("ilha_do_circo") && p.routes()) {
+            var site = SmpRoutes.nearby(p, island, new net.minecraft.world.level.ChunkPos(pos))
+                    ? SmpCircusPavilion.site(g, island, player.serverLevel()) : null;
+            if (site == null) { runs.remove(player); return; }
+            courseX = site.x();
+            courseY = site.y();
+            courseZ = site.z();
+        }
+        if(c==null || Math.abs(pos.getX()-courseX)>32 || Math.abs(pos.getZ()-courseZ)>220) {
             runs.remove(player);return;
         }
         boolean sail=c.name.equals("naval"),rail=c.name.equals("park");
@@ -370,7 +396,7 @@ final class SmpTrials {
         if(r!=null && (r.course!=c || now-r.start>2400)){runs.remove(player);r=null;}
         int index=r==null?0:r.next%c.gates.size();
         var gate=c.gates.get(index);
-        var center=new BlockPos(p.centerX(island)+gate.x,(sail?65:p.floor())+gate.h,p.centerZ(island)+gate.z);
+        var center=new BlockPos(courseX+gate.x,(sail?65:courseY)+gate.h,courseZ+gate.z);
         if(p.amphitheatre()) {
             if(player.tickCount%10==0 && center.closerToCenterThan(player.position(),62))
                 player.serverLevel().sendParticles(player,net.minecraft.core.particles.ParticleTypes.END_ROD,

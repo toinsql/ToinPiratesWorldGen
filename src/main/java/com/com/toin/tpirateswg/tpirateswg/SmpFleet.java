@@ -65,7 +65,8 @@ final class SmpFleet {
             for(int cz=(z-rz)>>4;cz<=(z+rz)>>4;cz++)
                 if(!generator.naturalBiomes().layout().cellAt(cx*16+8,cz*16+8).equals(island))return false;
         for(int u:new int[]{-rx,0,rx})for(int v:new int[]{-rz,0,rz}) {
-            if(island.interior(x+u,z+v)>-10 || generator.getBaseHeight(x+u,z+v,
+            if(island.interior(x+u,z+v)>(island.biomeIndex()==SmpPorts.kind("ilha_do_farol")?-52:-10)
+                    || generator.getBaseHeight(x+u,z+v,
                     Heightmap.Types.OCEAN_FLOOR_WG,level,random)>generator.getSeaLevel()-depth)return false;
         }
         return true;

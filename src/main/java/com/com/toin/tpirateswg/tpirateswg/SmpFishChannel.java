@@ -20,6 +20,7 @@ final class SmpFishChannel {
         int cx = port.centerX(island), cz = port.centerZ(island);
         var rng = new SplittableRandom(island.salt() ^ 0x46495348L);
         int sign = rng.nextBoolean() ? 1 : -1;
+        var heights=new SmpRouteHeights(gen,level,random);
         var sites = new ArrayList<SmpRoutes.Site>();
         for (String name : List.of(port.landmark(), port.outposts().getFirst())) {
             boolean smokehouse = name.equals(port.landmark());
@@ -30,13 +31,24 @@ final class SmpFishChannel {
                 com.mojang.logging.LogUtils.getLogger().error("Missing private fish palette {}", name);
                 return List.of();
             }
-            for (int n = 0; n < 40; n++) {
+            for (int n = 0; n < 72; n++) {
                 int x = cx + sign * (model.width()/2 + rng.nextInt(6, 13));
                 int z = cz + port.coastSetback() + model.length()/2 + rng.nextInt(1, 9) + n;
                 if (!ownsChunks(gen,island,x,z,model)) continue;
                 if (!afloat(gen,level,random,x,z,model)) continue;
                 // The lowest rung lands at Y62 or Y63. Never import the source seabed.
-                sites.add(new SmpRoutes.Site(name,x,smokehouse ? 58 : 62,z,turn,model));
+                int base=smokehouse?58:62;
+                var site=new SmpRoutes.Site(name,x,base,z,turn,model);
+                var access=rung(site);
+                var outward=sign>0?net.minecraft.core.Direction.WEST:net.minecraft.core.Direction.EAST;
+                if(!approachable(heights,access,outward))continue;
+                var cells=java.util.Arrays.stream(model.cells()).map(c->{
+                    var state=c.state();
+                    if(state.hasProperty(BlockStateProperties.WATERLOGGED) && base+c.y()<63)
+                        state=state.setValue(BlockStateProperties.WATERLOGGED,true);
+                    return new SmpModels.Cell(c.x(),c.y(),c.z(),state);
+                }).toArray(SmpModels.Cell[]::new);
+                sites.add(new SmpRoutes.Site(name,x,base,z,turn,new SmpModels.Model(model.width(),model.length(),cells)));
                 break;
             }
             sign = -sign;
@@ -46,6 +58,14 @@ final class SmpFishChannel {
             return List.of();
         }
         return List.copyOf(sites);
+    }
+
+    private static boolean approachable(SmpRouteHeights heights,BlockPos rung,net.minecraft.core.Direction face) {
+        for(int distance=1;distance<=5;distance++) {
+            var p=rung.relative(face,distance);
+            if(heights.at(p.getX(),p.getZ())>61)return false;
+        }
+        return true;
     }
 
     private static boolean ownsChunks(NaturalChunkGenerator gen, NaturalIslands.Island island,

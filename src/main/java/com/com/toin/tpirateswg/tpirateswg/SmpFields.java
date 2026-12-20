@@ -34,13 +34,13 @@ final class SmpFields {
                     && (soil.getPath().equals("silt_grass_block") || soil.getPath().equals("silt_dirt"));
             if(!(silt || state.is(GRASS_BLOCK) || state.is(DIRT) || state.is(COARSE_DIRT))
                     || !chunk.getBlockState(pos.above()).isAir())continue;
-            double path = Math.sin(z/10.);
+            double path = 4*Math.sin(z/13.)+2*Math.sin(z/7.);
             long grain = net.minecraft.util.Mth.getSeed(wx,0,wz) ^ salt;
-            if (Math.abs(x-path)<=1.6 && z>=-6 && z<=55 || Math.abs(z-22)<=1 && Math.abs(x)<=44) {
+            if (Math.abs(x-path)<=1.6 && z>=-6 && z<=55 || Math.abs(z-22)<=1 && Math.abs(x)<=32 && Math.abs(x-path)<32) {
                 chunk.setBlockState(pos, (grain%5==0?COARSE_DIRT:DIRT_PATH).defaultBlockState(),false);
                 continue;
             }
-            if (Math.abs(x)==3 && z>=0 && z<=55 && z%16==0
+            if (Math.abs(x-Math.round(path))==3 && z>=0 && z<=55 && z%16==0
                     && chunk.getBlockState(pos.above(2)).isAir() && chunk.getBlockState(pos.above(3)).isAir()) {
                 for (int h=1;h<=2;h++) chunk.setBlockState(pos.setY(y+h),SPRUCE_FENCE.defaultBlockState(),false);
                 chunk.setBlockState(pos.setY(y+3),LANTERN.defaultBlockState(),false);
@@ -57,7 +57,12 @@ final class SmpFields {
             if(col<1 || col>5 || row<=0 && col<3 || Math.abs(v)>4)continue;
             int sourceX=side*(9*col+shift);
             if(floor(sourceX,row*11)!=y || island.interior(island.x()+sourceX,island.z()+row*11)<34)continue;
-            double fringe=44+4*Math.sin(z*.13+side*(salt&7))-Math.abs(v)*.8;
+            double fringe=37+9*Math.sin(z*.09+side*(salt&7))-Math.abs(v)*.9
+                    +6*NaturalIslands.noise(salt,wx/19.,wz/19.);
+            // Preserve native pockets of barley between the beds. Keep the central
+            // irrigation source if any adjacent cells in the bed are cultivated.
+            double pocket=NaturalIslands.noise(salt^917L,wx/13.,wz/13.);
+            if((u!=0 || v!=0) && (pocket<-.24 || Math.abs(x)>fringe))continue;
             if(Math.abs(x)>fringe && u>0)continue;
             if(col==5 && 45+shift>44+4*Math.sin(row*11*.13+side*(salt&7)))continue;
             {

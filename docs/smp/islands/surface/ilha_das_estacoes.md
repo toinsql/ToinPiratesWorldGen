@@ -1,5 +1,12 @@
 # Ilha das Estações
 
+## Escopo vigente · 19/12
+
+- **Ilha** — Quatro estações (encaixe de estruturas e segredos).
+- **Peças** — quatro setores de vegetação, apiário, banca e piquenique.
+- **Vistas** — transições de copa e clareira.
+- **Prova de conclusão** — atravessar os quatro setores e acessar colmeia e barril.
+
 Salmoura · Carta 2 · Marco único · Em desenvolvimento, sem aceite.
 
 Perfil `ilha_das_estacoes` · [L684](../../MASTER_PLAN.md#L684) · [Índice das referências](../REFERENCIAS.md) · Anotação 61

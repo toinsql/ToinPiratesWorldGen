@@ -65,9 +65,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("listar")
+    commands.add_parser("fila").add_argument("conta", nargs="?")
     commands.add_parser("cadastrar").add_argument("id")
     args = parser.parse_args()
     try:
+        if __package__:
+            from .smp_escopo import TIPOS, fila
+        else:
+            from smp_escopo import TIPOS, fila
+        if args.command == "fila":
+            for key, row in fila().items():
+                if not args.conta or args.conta == row["conta"]:
+                    print(row["conta"] or "Fora da fila", key, TIPOS[row["tipo"]], row["estado"], sep=" · ")
+            return
         if args.command == "cadastrar":
             register(args.id)
         else:

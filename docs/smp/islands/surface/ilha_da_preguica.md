@@ -1,10 +1,23 @@
 # Ilha da Preguiça
 
-Salmoura · Lote 01 · Em teste, sem aceite visual. Marco único por seed.
+## Escopo vigente · 19/12
+
+- **Ilha** — Bloco único isolado no mar.
+- **Peças** — um bloco de grama em Y63 com água abaixo, sem outra terra emersa.
+- **Vistas** — bloco isolado sobre o mar, sem outra terra no horizonte.
+- **Prova de conclusão** — contar exatamente um bloco no salvo e comparar a vista com a referência.
+
+**Aprovada · 19/12 · evidência reaproveitada.** Na seed 2235, [contagem no salvo e3u0g_vn](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-e3u0g_vn/evidence/ilha_da_preguica-bloco.txt) com um único bloco de grama em (4392, 63, −4380) e 723.199 posições de ar nos 25 chunks de Y63 a Y175. [Água sob o bloco](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-e3u0g_vn/evidence/ilha_da_preguica-activity.txt). [Vista do mar 6q708grk](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-6q708grk/leve/screenshots/qa-20261217-212106-ilha_da_preguica-mar.png) e [referência](../../references/conceitos/ilha_da_preguica.png) mostram o bloco isolado. O horário da luz não muda o resultado. Registro anterior de conclusão em PROGRESS 11.96. Sem crédito duplicado.
+
+## Histórico anterior ao fechamento
+
+As propostas de bolhas, concha, carta e tempo de visita estão fora do escopo e da fila.
+
+Salmoura · Lote 01 · Aprovada. Marco único por seed.
 
 [Plano 9.1](../../MASTER_PLAN.md#91-mar-de-salmoura) · [Notas e fotos](../REFERENCIAS.md) 50 · 1726 · [Referência de composição](https://semimc.pl/) · [Paisagens](../../qa/reports/QA_MONTANHAS.md)
 
-Um bloco de grama ao nível da água, isolado contra o horizonte. O contraste com o oceano é a própria piada. Validar a contagem e definir o segredo sem acrescentar terra emersa.
+Um bloco de grama ao nível da água, isolado contra o horizonte. O contraste com o oceano é a própria piada. Contagem verificada.
 
 ## Permissões do preset
 

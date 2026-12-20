@@ -22,56 +22,76 @@ final class SmpUmbrella {
         return lo;
     }
 
-    static void grow(ChunkAccess chunk, SmpRoutes.Site hub, long seed) {
+    static boolean covers(double inland) {
+        return inland>=-9;
+    }
+
+    static int roofY(NaturalIslands.Island island,int x,int z,double inland) {
+        double dome=NaturalIslands.fade(Math.clamp(inland/(island.radius()*.85),0,1));
+        double relief=NaturalIslands.noise(island.salt()^452,x/51.,z/51.);
+        return 226+(int)Math.round(46*dome+6*relief);
+    }
+
+    static void grow(ChunkAccess chunk,NaturalIslands.Island island) {
         var cp=chunk.getPos();
-        if(Math.abs(cp.getMiddleBlockX()-hub.x())>52 || Math.abs(cp.getMiddleBlockZ()-hub.z())>52)return;
+        int span=(int)Math.ceil(island.radius())+32;
+        if(Math.abs(cp.getMiddleBlockX()-island.x())>span || Math.abs(cp.getMiddleBlockZ()-island.z())>span)return;
         var at=new BlockPos.MutableBlockPos();
-        for(int wx=cp.getMinBlockX(); wx<=cp.getMaxBlockX(); wx++)
-            for(int wz=cp.getMinBlockZ(); wz<=cp.getMaxBlockZ(); wz++) {
-                int x=wx-hub.x(),z=wz-hub.z();
-                double r=Math.hypot(x,z);
-                double grain=NaturalIslands.noise(seed^451,x/5.,z/5.);
-                double swell=NaturalIslands.noise(seed^452,x/14.,z/14.);
-                double rim=36+4*swell+2*grain-r;
-                if(rim<0)continue;
-                int roll=Math.floorMod(net.minecraft.util.Mth.getSeed(wx,(int)seed,wz),997);
-                int top=32+(int)Math.round(1.6*swell+grain-r*r/360);
-                int floor=top-1-(int)Math.min(3,rim*.18);
-                // Four roots touch the planted corners, outside every approach to the stage.
-                int root=Math.max(Math.abs(x),Math.abs(z));
-                boolean leg=Math.abs(x)==3 && Math.abs(z)==3;
-                double rib=Math.cos(8*Math.atan2(z,x)+grain*.48);
-                int base=leg?1:root<=3?10:Math.min(floor,11+(int)Math.ceil((r-3)*(rib>.64?.8:2.6)));
-                boolean pendant=r>7 && rim>4 && roll%61==0;
-                int drop=pendant?Math.max(0,base-9-roll%4):rim<5 && roll%4==0?2+roll%7:0;
-                // At the seaward lip only release a spring if the whole fall meets open water.
-                if(z>18 && rim<2 && drop==0 && Math.abs(x)>7 && swell>-.3) {
-                    int y=hub.y()+base-1;
-                    while(y>62 && chunk.getBlockState(at.set(wx,y,wz)).isAir())y--;
-                    if(y==62 && chunk.getBlockState(at.set(wx,y,wz)).is(WATER)) {
-                        at.set(wx,hub.y()+base-1,wz);
-                        chunk.setBlockState(at,WATER.defaultBlockState(),false);
-                        chunk.markPosForPostprocessing(at.immutable());
+        long seed=island.salt();
+        for(int x=cp.getMinBlockX();x<=cp.getMaxBlockX();x++)for(int z=cp.getMinBlockZ();z<=cp.getMaxBlockZ();z++) {
+            double inland=island.interior(x,z);
+            if(!covers(inland))continue;
+            int high=roofY(island,x,z,inland);
+            int dx=x-island.x(),dz=z-island.z();
+            double radius=Math.hypot(dx,dz);
+            double grain=NaturalIslands.noise(seed^451,x/11.,z/11.);
+            double rib=Math.cos(8*Math.atan2(dz,dx)+.38*grain);
+            int thickness=3+(int)(2*(grain+1));
+            int underside=high-thickness;
+            int ribDepth=(int)(Math.max(0,rib-.59)*24);
+            int roll=Math.floorMod(net.minecraft.util.Mth.getSeed(x,(int)seed,z),997);
+            // Read the terrain before placing the canopy in this same column.
+            int surface=radius<70 || inland<0 && roll%43==0
+                    ?chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x,z):0;
+            for(int y=underside-ribDepth;y<=high;y++) {
+                var layer=y==high?MOSS_BLOCK:y==high-1?TUFF:y<underside?BASALT:SMOOTH_BASALT;
+                put(chunk,at,x,y,z,layer.defaultBlockState());
+            }
+            if(grain>.12) {
+                int crown=1+(int)(4*grain);
+                var leaves=(roll%11==0?FLOWERING_AZALEA_LEAVES:JUNGLE_LEAVES).defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true);
+                for(int y=high+1;y<=high+crown;y++)put(chunk,at,x,y,z,leaves);
+            }
+
+            if(radius<70) {
+                for(int y=surface+1;y<underside-ribDepth;y++) {
+                    double t=Math.clamp((y-68.)/197,0,1);
+                    double limit=12+18*t*t+Math.max(0,rib-.55)*76*(1-t)+3*grain;
+                    if(radius<limit) {
+                        var layer=(roll%17==0 && Math.floorMod(y,13)==0)?SHROOMLIGHT:
+                                grain>.2?MUDDY_MANGROVE_ROOTS:roll%3==0?BASALT:STRIPPED_DARK_OAK_LOG;
+                        put(chunk,at,x,y,z,layer.defaultBlockState());
                     }
                 }
-                for(int h=top;h>=base-drop;h--) {
-                    at.set(wx,hub.y()+h,wz);
-                    if(!chunk.getBlockState(at).isAir())continue;
-                    var stone=pendant && h==base-drop || leg && h==6 ? SHROOMLIGHT:
-                            h<base?MANGROVE_ROOTS:h==top?MOSS_BLOCK:
-                            h==base && roll%29==0?SHROOMLIGHT:
-                            h<floor? (grain>.16?MUDDY_MANGROVE_ROOTS:BASALT):
-                            h==floor+1?TUFF:grain>.32?MOSS_BLOCK:SMOOTH_BASALT;
-                    chunk.setBlockState(at,stone.defaultBlockState(),false);
-                }
-                int crown=2+(int)Math.round(2*swell+2*grain);
-                for(int n=1;n<=crown;n++) {
-                    at.set(wx,hub.y()+top+n,wz);
-                    if(!chunk.getBlockState(at).isAir())break;
-                    var leaves=roll%13==0?FLOWERING_AZALEA_LEAVES:JUNGLE_LEAVES;
-                    chunk.setBlockState(at,leaves.defaultBlockState()
-                            .setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true),false);
-                }
+            } else if(inland<0 && surface==62
+                    && chunk.getBlockState(at.set(x,62,z)).is(WATER)) {
+                if(put(chunk,at,x,underside-ribDepth-1,z,WATER.defaultBlockState()))
+                    chunk.markPosForPostprocessing(at.immutable());
+            } else if(inland>16 && roll%73==0) {
+                int bottom=underside-ribDepth-2-roll%6;
+                for(int y=bottom+1;y<underside-ribDepth;y++)
+                    put(chunk,at,x,y,z,MANGROVE_ROOTS.defaultBlockState());
+                put(chunk,at,x,bottom,z,SHROOMLIGHT.defaultBlockState());
             }
+        }
+    }
+
+    private static boolean put(ChunkAccess chunk,BlockPos.MutableBlockPos at,int x,int y,int z,
+                               net.minecraft.world.level.block.state.BlockState block) {
+        at.set(x,y,z);
+        if(!chunk.getBlockState(at).isAir())return false;
+        chunk.setBlockState(at,block,false);
+        return true;
     }
 }
