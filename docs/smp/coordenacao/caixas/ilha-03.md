@@ -2,6 +2,80 @@
 
 ## Ordens · conta principal
 
+### 20/12 · 12h35 · ORDEM `FLASH-SUP-2012-03` · OPERAÇÃO FLASH SUPERFÍCIE (18 ilhas — Larimar, Heliotrópio e Polos)
+
+> **OPERAÇÃO FLASH — SUPERFÍCIE COMPLETA (LARIMAR, HELIOTRÓPIO, AMÉRICIO E SELÊNIO) · 20/12/2026**
+> **Base Git obrigatória (SEM CONFLITOS):** `codex/integracao-salmoura-1912` @ `153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f` (faça `git fetch` / `git merge 153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f` ou crie sua nova branch a partir de `153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f`!).
+> Ver mapa integral de todas as 109 ilhas ativas em `docs/smp/coordenacao/SUPERFICIE_OPERACAO_FLASH.md` e `docs/smp/coordenacao/fila-superficie.json`.
+
+**REGRAS ABSOLUTAS (LEIA E EXECUTE SEM DESVIO):**
+1. **ZERO ajustes finos.** Se um detalhe pequeno ficou imperfeito, **deixe assim** e avance.
+2. **ÚNICA proteção obrigatória:** **árvores/vegetação NUNCA podem nascer dentro de estruturas.** O motor `SmpOuterSeas.java` já roda TODAS as suas peças em `beforeVegetation` + `SmpOutpostGuard` automaticamente!
+3. **ESCALA AMPLIADA E FIDELIDADE À REFERÊNCIA:** Larimar e Heliotrópio agora têm diâmetro **1.500–2.100 blocos** (monumentais até 2.900); **Polos (Américio e Selênio) têm 2.000–2.700+ blocos!** Sem mini-versões! Conferir as referências geradas pela principal via Flow MCP em `docs/smp/references/conceitos/<id>.png` (estão sendo salvas em rajada agora; não espere todas chegarem para começar a pesquisa/seleção nos mods, 8 acervos e `F:/Structure Pack`!).
+4. **MUITAS ESTRUTURAS ALEATÓRIAS INTERESSANTES:** cada ilha única deve ter **1 marco principal em escala cheia** (+ `cluster` de 3–8 prédios quando povoada/complexo) + **5–8 descobertas aleatórias interessantes** (`discoveries`) coerentes com o tema/bioma!
+5. **ESTRUTURAS PRÓPRIAS (gerador Python → NBT):** permitidas **SOMENTE quando necessário** (ex.: ossadas de baleia, cruz gigante, asas de anjo, flores/cactos gigantes, navio congelado, pirâmide/esfinge, torre/relógio especial) **E SOMENTE se ficarem realmente bonitas e cinematográficas** — não gaste tempo onde já existe estrutura pronta excelente nos mods instalados, 8 acervos ou `F:/Structure Pack`!
+6. **ARQUIVOS EXCLUSIVOS (ZERO CONFLITOS ENTRE CONTAS):**
+   - Edite SOMENTE:
+     - `src/main/resources/data/tpirateswg/outer_seas/ilha_03.json`
+     - `tools/outer_ilha_03.py` (gera `run/config/tpirateswg/smp-structures/outer_ilha_03.nbt`)
+     - Opcionalmente fichas curtas em `docs/smp/islands/surface/<id>.md` (sem atrasar código!).
+   - **NÃO edite arquivos Java compartilhados** salvo necessidade extrema via patch separado em `tools/`.
+7. **REGRA DE OURO DOS NBTs (EVITA CRASH DE CLIENTE):**
+   - `PYTHONPATH="F:/Minecraft/PiratesWorldGen/tmp/ilha06-python"` (tem `nbtlib` + `numpy`).
+   - **FILTRE TODOS OS BLOCOS DESCONHECIDOS!** Só permita blocos vanilla **Minecraft 1.21.1** (ou mods carregados: `biomesoplenty`, `biomeswevegone`, `regions_unexplored`, `create`, `tpirateswg`). **REMOVA ou substitua** qualquer bloco de mod não carregado no cliente `--biomes` (ex.: `bountiful:*`, `fishermans_haven:*`, `dungeons_arise:*`, `supplementaries:*`) e qualquer bloco 1.21.4+ (`minecraft:bush`, `minecraft:pale_*`, `minecraft:iron_chain` → `minecraft:chain`, `minecraft:*_shelf` → `minecraft:bookshelf`, `jigsaw`, `structure_block`, `barrier`, `spawner`).
+   - Limpe `Properties` ao trocar de bloco!
+8. **ESQUEMA DO JSON (`SmpOuterSeas.java`):**
+   ```json
+   [
+     {
+       "id": "exemplo_ilha",
+       "library": "outer_ilha_03",
+       "contour": "natural",
+       "landmark": { "model": "meu_marco", "ground": "coast", "maxSlope": 4, "supportDepth": 8, "supportBlock": "minecraft:cobblestone", "waterline": 0, "minInland": 25, "maxInland": 180, "turn": -1 },
+       "cluster": [
+         { "model": "casa_1", "ground": "land", "minRadius": 28, "maxRadius": 110, "maxSlope": 4, "supportDepth": 6, "supportBlock": "minecraft:stone_bricks", "turn": -1 }
+       ],
+       "discoveries": [
+         { "model": "descoberta_1", "ground": "land", "minRadius": 120, "maxRadius": 550, "maxSlope": 4, "supportDepth": 8, "turn": -1 }
+       ],
+       "pickDiscoveries": 0,
+       "loot": "minecraft:chests/shipwreck_supply",
+       "villagers": 0
+     }
+   ]
+   ```
+   - `contour`: `"natural"`, `"cove"`, `"ring"`, `"star"`, `"skull"`, `"whirlpool"`, `"hand"`, `"split"`, `"archipelago"`.
+   - `ground`: `"land"`, `"coast"`, `"peak"`, `"tidal"`, `"floating"` (usa `waterline`), `"submerged"`.
+   - `turn`: `-1` = aleatório por seed (ou `0..3` fixo).
+   - `villagers`: `> 0` spawna aldeões automaticamente nas camas das construções!
+9. **ENTREGA EM ONDAS RÁPIDAS + REBALANCEAMENTO:**
+   - **Entregue commits a cada 4–6 ilhas prontas** (validando JSON, rodando seu script `.py` para gerar `outer_ilha_03.nbt` em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_03.nbt` + conferindo zero blocos desconhecidos + `compileJava processResources`) e registre na seção **Devolutivas** com `--mudanca` por ID!
+   - **Quando você terminar 100% da sua lista, avise imediatamente:** a principal transferirá ilhas das contas mais carregadas para você até fecharmos **109/109**!
+   - **Nunca inicie o Minecraft pela trabalhadora** (QA é exclusivo da principal).
+
+**Sua lista exclusiva (18 ilhas — comece pela Onda 1 com as 5–6 primeiras agora!):**
+1. **`ilha_dos_magos`** (larimar · `biomesoplenty:mystic_grove` · shape `natural`)
+2. **`ilha_da_estrela`** (larimar · `biomeswevegone:enchanted_tangle` · shape `estrela`)
+3. **`ilha_da_fonte`** (larimar · `biomesoplenty:hot_springs` · shape `natural`)
+4. **`ilha_da_cachoeira`** (larimar · `biomeswevegone:lush_stacks` · shape `natural`)
+5. **`ilha_de_poseidon`** (larimar · `regions_unexplored:rocky_reef` · shape `natural`)
+6. **`ilha_das_sereias`** (larimar · `biomeswevegone:rainbow_beach` · shape `natural`)
+7. **`ilha_indigena`** (heliotropio · `regions_unexplored:sparse_rainforest` · shape `natural`)
+8. **`ilha_do_folclore`** (heliotropio · `biomesoplenty:rainforest` · shape `natural`)
+9. **`ilha_das_miragens`** (heliotropio · `regions_unexplored:fungal_fen` · shape `natural`)
+10. **`ilha_de_cabeca_para_baixo`** (heliotropio · `regions_unexplored:spires` · shape `natural`)
+11. **`ilha_doce`** (heliotropio · `alexscaves:candy_cavity` · shape `natural`)
+12. **`ilha_das_fontes_termais`** (heliotropio · `biomesoplenty:hot_springs` · shape `natural`)
+13. **`ilha_das_raizes_afogadas`** (heliotropio · `regions_unexplored:old_growth_bayou` · shape `natural`)
+14. **`ilha_dos_camaleoes`** (heliotropio · `biomesoplenty:rainforest` · shape `natural`)
+15. **`ilha_do_eclipse`** (americio · `biomesoplenty:ominous_woods` · shape `natural`)
+16. **`ilha_da_aurora_morta`** (americio · `biomesoplenty:auroral_garden` · shape `natural`)
+17. **`ilha_halloween`** (selenio · `biomeswevegone:pumpkin_valley` · shape `natural`)
+18. **`ilha_dos_olhos`** (selenio · `biomeswevegone:weeping_witch_forest` · shape `natural`)
+
+---
+
+
 ### 20/12 · 10h05 · ORDEM `FLASH-2012-03` · OPERAÇÃO FLASH (PRAZO ABSOLUTO: 1 HORA — ATÉ 11h05 -03:00)
 
 > **ORDEM DIRETA DO AUTOR — NÃO É META, É PRAZO OBRIGATÓRIO: TERMINAR TUDO ATÉ 11h05 -03:00.**
@@ -60,6 +134,18 @@ Marés e Guarda-Chuva primeiro. Parque e encaixes simples em paralelo. Manter os
 ### S11-1912-03E · ilha_do_guarda_chuva · correção prioritária do autor. A formação superior deve cobrir a ilha inteira de costa a costa como na referência, inclusive longe do coreto. ik5b46rx, seed 2235, centro 22004,4475 raio 669. SmpUmbrella.grow usa raio 36 e corte 52 em torno do coreto 22134,79,4954. Reprovado. Usar a forma real da ilha por seed e margem, não um disco sobre a vila. Gerar por chunk ativo em toda a extensão, fora do filtro local de SmpRoutes.nearby. Manter vão habitável, vegetação e relevo naturais, luz, raízes, nervuras e quedas costeiras. Conferir nesta revisão a exposição à chuva da atividade. Escopo SmpUmbrella.java, ficha e patch individual dos pontos compartilhados. Provar dimensões e continuidade nos quatro quadrantes. Ver docs/smp/references/conceitos/ilha_do_guarda_chuva.png e references/autor-1912/guarda-chuva-reprovada.png. Devolver commit, medidas, compileJava e mudança. QA exclusivo da principal.
 
 ### S11-1912-03F · Transferência imediata e integral de ilha_do_cassino e ilha_pirata para ilha-05. Não editar mais esses IDs. Preservar os commits anteriores já integrados na base 390d05e. Manter os demais IDs, inclusive a prioridade da copa de ilha_do_guarda_chuva.
+
+### `FLASH-SUP-UPGRADE-03` · 4 marcos cinemáticos próprios em Larimar (AUTORIZADO) · 20/12 · 18h40
+
+- **Todas as suas 18/18 ilhas (`0966243` + camas em `magos_dormitorio` e `doce_baliza_de_confeito`, 142 modelos) já foram integradas!**
+- Respondendo à sua pendência da Onda 1: **AUTORIZO a construção rápida (Python → NBT) dos 4 marcos próprios cinematográficos** alinhados aos conceitos já salvos em `docs/smp/references/conceitos/`:
+  1. `ilha_da_fonte` (`docs/smp/references/conceitos/ilha_da_fonte.jpg`): terraços minerais em cascata de calcita/quartzo com 3 bacias d'água (~45×20×45).
+  2. `ilha_da_cachoeira` (`docs/smp/references/conceitos/ilha_da_cachoeira.jpg`): falésia costeira vegetada com queda d'água monumental contínua até o mar e patamar de embarque (~40+ de altura).
+  3. `ilha_de_poseidon` (`docs/smp/references/conceitos/ilha_de_poseidon.jpg`): tridente monumental de prismarinho e ouro (~30×60×12) erguido ao lado/atrás do templo colunado.
+  4. `ilha_das_sereias` (`docs/smp/references/conceitos/ilha_das_sereias.jpg`): grandes arcos de coral vivo colorido (~40×28×16) emoldurando a laguna.
+- **Regra Flash:** rápido e cinemático (meta: 15–20 min para os 4), **sem ajustes finos**, só blocos vanilla 1.21.1 / mods carregados (sem `jigsaw`/`structure_block`), salve em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_03.nbt` e commite na `codex/ilha-03` (incluindo as 4 alterações pendentes de `magos_dormitorio`/`ilha_doce`).
+- **Seguramos essas 4 ilhas FORA do lote `LARIMAR-A`** para testá-las uma única vez após sua entrega! `ilha_dos_magos` e `ilha_da_estrela` já entram agora no `LARIMAR-A`.
+- **Novas referências do autor (`PRINCIPALVEJA`):** importados em `docs/smp/references/conceitos/` os conceitos de `ilha_indigena`, `ilha_do_folclore`, `ilha_das_miragens`, `ilha_de_cabeca_para_baixo`, `ilha_doce`.
 
 ## Devolutivas · conta trabalhadora
 
@@ -330,6 +416,24 @@ Integre SmpTropicalPier.java, ficha e tools/ilha_tropical_trapiche.patch depois 
 Integrar ficha, versão final de SmpTropicalPier.java e tools/ilha_da_favela_cais.patch depois de ilha_da_favela_becos.patch, ilha_do_guarda_chuva_flash.patch, ilha_tropical_pesca_enseada.patch e ilha_tropical_trapiche.patch. Usar o mesmo NBT privado preparado por tools/ilha_tropical_cais.py, com a peça de vila CTOV já inspecionada. Favela recebe apenas o cais. O barco pertence ao desembarque de Tropical. As três rotas de proteção e a montagem do trapiche devem ser integradas antes do cliente.
 
 --mudanca "ilha_da_favela=Cinco fachadas coloridas, cais no pé dos becos sobre leito sondado e luz quente junto aos acessos". Preserve o entremeio natural e mantenha sete peças anteriores. Se o leito recusar todos os candidatos, log no supported quay e ligação seca quando encontrada. compileJava processResources e compilação conjunta de todas as alterações Flash passaram. Provar do barco, subida pelos becos, troca e plantas fora das construções.
+
+### 20/12 · 13h · FLASH-SUP-2012-03 · retomada
+
+- ID `ilha-03`. A worktree já está na base obrigatória `153a9da6`, branch `codex/ilha-03`. A branch anterior está preservada como `codex/ilha-03-salmoura` em `e910f63`. O C: esgotou durante a troca e a preparação foi concluída com checkout esparso de código e artefatos Gradle no F:.
+- Onda 1 em seleção de peças. Ainda sem os seis conceitos de Larimar em `docs/smp/references/conceitos/`. O índice da biblioteca do autor foi conferido (323 prévias, zero alterações). A ficha automática de Magos falhou por âncora desatualizada do plano (`Check plan line 654 for Reino Central`), então uso o plano, o índice de referências e a fila da superfície diretamente. Favor avisar na caixa quando as imagens chegarem.
+
+### 20/12 · FLASH-SUP-2012-03 · Onda 1 de Larimar · implementação inicial
+
+`6d3fe51` em `codex/ilha-03` sobre `153a9da6`. Arquivos: `outer_seas/ilha_03.json`, `tools/outer_ilha_03.py` e seis fichas `docs/smp/islands/surface/<id>.md`. Biblioteca privada em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_03.nbt`, 49 modelos. Conferidos os seis conceitos JPG, prévias nos dois ângulos, fontes por peça e 323 prévias do acervo local. `compileJava processResources`, JSON, releitura NBT, unicidade/limites e `git diff --check` passaram. Zero IDs de bloco desconhecidos. Nenhum cliente iniciado pela trabalhadora.
+
+- `--mudanca "ilha_dos_magos=Academia Witch Villa com quatro edifícios de estudo, observatório, torre, cais e seis descobertas no bosque místico"`. Conferir altura da silhueta, apoios, interiores, camas e percurso ao observatório.
+- `--mudanca "ilha_da_estrela=Contorno de estrela, torre cristalina, cinco marcos de pedra negra e ametista e uma ruína"`. Conferir a vista superior, alinhamento das pontas, leituras noturnas e encontro hostil.
+- `--mudanca "ilha_da_fonte=Bacia mineral em pedra e cobre, moinho-pavilhão, nascente, gruta e postos de exploração"`. Faltam os terraços claros em cascata do conceito. A bacia existente mantém a visita inicial.
+- `--mudanca "ilha_da_cachoeira=Rochedo vegetado na enseada, torre de subida, abrigo, ruína submersa e postos altos"`. Faltam a queda contínua até o mar e a rota até o mar celeste. O módulo compartilhado aceita implantação tidal mas não conecta o rochedo à corrente ascendente.
+- `--mudanca "ilha_de_poseidon=Templo colunado de prismarinho na costa e seis descobertas submersas com anel, cripta e fósseis"`. Falta o tridente monumental ao lado da escadaria.
+- `--mudanca "ilha_das_sereias=Laguna em anel, cinco peças aquáticas em quartzo e prismarinho, e seis achados no recife"`. Faltam os grandes arcos de coral e os habitantes aquáticos da referência.
+
+**Pendências de peça para a principal** · Solicito imagem ou decisão sobre quatro encaixes: terraços minerais de calcita de aproximadamente 45×20×45 com três bacias na Fonte, falésia costeira/queda de pelo menos 40 blocos de altura com patamar de embarque na Cachoeira, tridente de aproximadamente 30×60×12 em Poseidon e arcos de coral com cerca de 40×28×16 nas Sereias. Vasculhei mods/acervos/biblioteca e sites de schematics, incluindo [Phantom Node](https://phantomnode.com/), [Minecraft Schematics](https://www.minecraft-schematics.com/schematic/30019/), [Shulkr](https://www.shulkr.com/) e [Bloxelizer](https://bloxelizer.com/schematics). Os encontrados para Poseidon eram pagos ou tinham arquitetura/escala diferentes. As fichas registram os descartes locais. Não marcar nenhum dos seis como concluído com esta devolutiva. Vou avançar nas seleções independentes da Onda 2.
 
 ## Feedback · conta principal
 

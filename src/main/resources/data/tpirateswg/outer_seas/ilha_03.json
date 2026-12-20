@@ -1,1 +1,1638 @@
-[]
+[
+  {
+    "id": "ilha_dos_magos",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "magos_academia",
+      "ground": "land",
+      "minRadius": 28,
+      "maxRadius": 425,
+      "maxSlope": 5,
+      "supportDepth": 9,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1
+    },
+    "cluster": [
+      {
+        "model": "magos_dormitorio",
+        "ground": "land",
+        "minRadius": 48,
+        "maxRadius": 140,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "magos_arquivo",
+        "ground": "land",
+        "minRadius": 63,
+        "maxRadius": 149,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "magos_aula_de_pocoes",
+        "ground": "land",
+        "minRadius": 48,
+        "maxRadius": 158,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "magos_jardim_de_estudos",
+        "ground": "land",
+        "minRadius": 63,
+        "maxRadius": 167,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "magos_observatorio",
+        "ground": "peak",
+        "minRadius": 155,
+        "maxRadius": 660,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "magos_torre_de_cartas",
+        "ground": "peak",
+        "minRadius": 185,
+        "maxRadius": 671,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "magos_ermida",
+        "ground": "land",
+        "minRadius": 215,
+        "maxRadius": 682,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "magos_cristal",
+        "ground": "land",
+        "minRadius": 155,
+        "maxRadius": 693,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "magos_cais",
+        "ground": "tidal",
+        "minRadius": 185,
+        "maxRadius": 704,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "magos_portal",
+        "ground": "land",
+        "minRadius": 215,
+        "maxRadius": 715,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/stronghold_library",
+    "villagers": 8
+  },
+  {
+    "id": "ilha_da_estrela",
+    "library": "outer_ilha_03",
+    "contour": "star",
+    "landmark": {
+      "model": "estrela_torre",
+      "ground": "peak",
+      "minRadius": 8,
+      "maxRadius": 150,
+      "maxSlope": 4,
+      "supportDepth": 9,
+      "supportBlock": "minecraft:andesite",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "estrela_marco_torre",
+        "ground": "coast",
+        "minRadius": 410,
+        "maxRadius": 660,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:andesite",
+        "minInland": 22,
+        "maxInland": 85,
+        "turn": -1
+      },
+      {
+        "model": "estrela_marco_fonte",
+        "ground": "coast",
+        "minRadius": 410,
+        "maxRadius": 671,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:andesite",
+        "minInland": 22,
+        "maxInland": 85,
+        "turn": -1
+      },
+      {
+        "model": "estrela_marco_cruz",
+        "ground": "coast",
+        "minRadius": 410,
+        "maxRadius": 682,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:andesite",
+        "minInland": 22,
+        "maxInland": 85,
+        "turn": -1
+      },
+      {
+        "model": "estrela_marco_ponte",
+        "ground": "coast",
+        "minRadius": 410,
+        "maxRadius": 693,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:andesite",
+        "minInland": 22,
+        "maxInland": 85,
+        "turn": -1
+      },
+      {
+        "model": "estrela_marco_santuario",
+        "ground": "coast",
+        "minRadius": 410,
+        "maxRadius": 704,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:andesite",
+        "minInland": 22,
+        "maxInland": 85,
+        "turn": -1
+      },
+      {
+        "model": "estrela_ruina",
+        "ground": "land",
+        "minRadius": 215,
+        "maxRadius": 715,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:andesite",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/stronghold_library",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_da_fonte",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "fonte_bacia_de_pedra",
+      "ground": "land",
+      "minRadius": 28,
+      "maxRadius": 425,
+      "maxSlope": 5,
+      "supportDepth": 9,
+      "supportBlock": "minecraft:tuff",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "fonte_pavilhao",
+        "ground": "land",
+        "minRadius": 155,
+        "maxRadius": 660,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "fonte_gruta_mineral",
+        "ground": "land",
+        "minRadius": 185,
+        "maxRadius": 671,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "fonte_fissura",
+        "ground": "land",
+        "minRadius": 215,
+        "maxRadius": 682,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "fonte_nascente",
+        "ground": "land",
+        "minRadius": 155,
+        "maxRadius": 693,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "fonte_abrigo",
+        "ground": "land",
+        "minRadius": 185,
+        "maxRadius": 704,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "fonte_poco",
+        "ground": "land",
+        "minRadius": 215,
+        "maxRadius": 715,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/abandoned_mineshaft",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_da_cachoeira",
+    "library": "outer_ilha_03",
+    "contour": "cove",
+    "landmark": {
+      "model": "cachoeira_rochedo",
+      "ground": "tidal",
+      "minRadius": 28,
+      "maxRadius": 425,
+      "maxSlope": 4,
+      "supportDepth": 9,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "cachoeira_torre_da_subida",
+        "ground": "peak",
+        "minRadius": 155,
+        "maxRadius": 660,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "cachoeira_abrigo",
+        "ground": "land",
+        "minRadius": 185,
+        "maxRadius": 671,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "cachoeira_remanso_ruina",
+        "ground": "submerged",
+        "minRadius": 215,
+        "maxRadius": 682,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "cachoeira_posto",
+        "ground": "land",
+        "minRadius": 155,
+        "maxRadius": 693,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "cachoeira_mirante",
+        "ground": "peak",
+        "minRadius": 185,
+        "maxRadius": 704,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/underwater_ruin_small",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_de_poseidon",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "poseidon_templo",
+      "ground": "coast",
+      "minRadius": 28,
+      "maxRadius": 425,
+      "maxSlope": 4,
+      "supportDepth": 9,
+      "supportBlock": "minecraft:prismarine",
+      "minInland": 34,
+      "maxInland": 130,
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "poseidon_santuario_submerso",
+        "ground": "submerged",
+        "minRadius": 155,
+        "maxRadius": 660,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:prismarine",
+        "turn": -1
+      },
+      {
+        "model": "poseidon_forja_submersa",
+        "ground": "submerged",
+        "minRadius": 185,
+        "maxRadius": 671,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:prismarine",
+        "turn": -1
+      },
+      {
+        "model": "poseidon_cripta",
+        "ground": "submerged",
+        "minRadius": 215,
+        "maxRadius": 682,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:prismarine",
+        "turn": -1
+      },
+      {
+        "model": "poseidon_anel_do_conduite",
+        "ground": "submerged",
+        "minRadius": 155,
+        "maxRadius": 693,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:prismarine",
+        "turn": -1
+      },
+      {
+        "model": "poseidon_ossada",
+        "ground": "submerged",
+        "minRadius": 185,
+        "maxRadius": 704,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:prismarine",
+        "turn": -1
+      },
+      {
+        "model": "poseidon_fossil",
+        "ground": "submerged",
+        "minRadius": 215,
+        "maxRadius": 715,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:prismarine",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/underwater_ruin_small",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_das_sereias",
+    "library": "outer_ilha_03",
+    "contour": "ring",
+    "landmark": {
+      "model": "sereias_pavilhao",
+      "ground": "tidal",
+      "minRadius": 28,
+      "maxRadius": 425,
+      "maxSlope": 4,
+      "supportDepth": 9,
+      "supportBlock": "minecraft:calcite",
+      "turn": -1
+    },
+    "cluster": [
+      {
+        "model": "sereias_terraco",
+        "ground": "tidal",
+        "minRadius": 48,
+        "maxRadius": 140,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_banho",
+        "ground": "tidal",
+        "minRadius": 63,
+        "maxRadius": 149,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_estufa",
+        "ground": "tidal",
+        "minRadius": 48,
+        "maxRadius": 158,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_salao",
+        "ground": "tidal",
+        "minRadius": 63,
+        "maxRadius": 167,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "sereias_mirante",
+        "ground": "tidal",
+        "minRadius": 155,
+        "maxRadius": 660,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_lanternas",
+        "ground": "tidal",
+        "minRadius": 185,
+        "maxRadius": 671,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_estatua",
+        "ground": "tidal",
+        "minRadius": 215,
+        "maxRadius": 682,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_recife_arco",
+        "ground": "submerged",
+        "minRadius": 155,
+        "maxRadius": 693,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_toca",
+        "ground": "submerged",
+        "minRadius": 185,
+        "maxRadius": 704,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "sereias_outro_recife",
+        "ground": "submerged",
+        "minRadius": 215,
+        "maxRadius": 715,
+        "maxSlope": 5,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/underwater_ruin_small",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_indigena",
+    "library": "outer_ilha_03",
+    "contour": "cove",
+    "landmark": {
+      "model": "indigena_casa_de_encontro",
+      "ground": "land",
+      "minRadius": 35,
+      "maxRadius": 390,
+      "maxSlope": 6,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1
+    },
+    "cluster": [
+      {
+        "model": "indigena_casa_das_historias",
+        "ground": "land",
+        "minRadius": 23,
+        "maxRadius": 79,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "indigena_cesteiros",
+        "ground": "land",
+        "minRadius": 28,
+        "maxRadius": 88,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "indigena_oficina",
+        "ground": "land",
+        "minRadius": 33,
+        "maxRadius": 97,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "indigena_oca_do_couro",
+        "ground": "land",
+        "minRadius": 38,
+        "maxRadius": 106,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "indigena_pescadores",
+        "ground": "land",
+        "minRadius": 43,
+        "maxRadius": 115,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "indigena_mirante_da_copa",
+        "ground": "peak",
+        "minRadius": 150,
+        "maxRadius": 530,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "indigena_arco_e_flecha",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 570,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "indigena_roca",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 610,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "indigena_posto_da_enseada",
+        "ground": "coast",
+        "minRadius": 150,
+        "maxRadius": 650,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "indigena_embarcacao",
+        "ground": "floating",
+        "minRadius": 205,
+        "maxRadius": 690,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "indigena_santuario",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 730,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 8
+  },
+  {
+    "id": "ilha_do_folclore",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "folclore_casa_do_bosque",
+      "ground": "land",
+      "minRadius": 35,
+      "maxRadius": 390,
+      "maxSlope": 6,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "folclore_cabana_ribeirinha",
+        "ground": "tidal",
+        "minRadius": 150,
+        "maxRadius": 530,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "folclore_livros_da_mata",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 570,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "folclore_santuario_alagado",
+        "ground": "tidal",
+        "minRadius": 260,
+        "maxRadius": 610,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "folclore_desembarque",
+        "ground": "tidal",
+        "minRadius": 150,
+        "maxRadius": 650,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "folclore_toca_de_pedra",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 690,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "folclore_poco_encantado",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 730,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_das_miragens",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "miragens_cogumelo_grande",
+      "ground": "land",
+      "minRadius": 35,
+      "maxRadius": 390,
+      "maxSlope": 6,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:tuff",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "miragens_torre_do_ilusionista",
+        "ground": "peak",
+        "minRadius": 150,
+        "maxRadius": 530,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "miragens_cogumelo_pendente",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 570,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "miragens_cogumelo_oco",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 610,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "miragens_cogumelo_duplo",
+        "ground": "land",
+        "minRadius": 150,
+        "maxRadius": 650,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "miragens_portal_fungico",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 690,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      },
+      {
+        "model": "miragens_santuario",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 730,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:tuff",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/woodland_mansion",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_de_cabeca_para_baixo",
+    "library": "outer_ilha_03",
+    "contour": "split",
+    "landmark": {
+      "model": "inversa_pinhao_de_pedra",
+      "ground": "floating",
+      "minRadius": 35,
+      "maxRadius": 390,
+      "maxSlope": 6,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "waterline": -48,
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "inversa_fragmentos_suspensos",
+        "ground": "floating",
+        "minRadius": 150,
+        "maxRadius": 530,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "waterline": -28,
+        "turn": -1
+      },
+      {
+        "model": "inversa_caverna_de_cobre",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 570,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "inversa_portao_partido",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 610,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "inversa_ruina_de_calcita",
+        "ground": "peak",
+        "minRadius": 150,
+        "maxRadius": 650,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "inversa_posto_da_costa",
+        "ground": "coast",
+        "minRadius": 205,
+        "maxRadius": 690,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "inversa_acesso_da_mina",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 730,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/abandoned_mineshaft",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_doce",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "doce_torre_de_alcacuz",
+      "ground": "land",
+      "minRadius": 35,
+      "maxRadius": 390,
+      "maxSlope": 6,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:terracotta",
+      "turn": -1
+    },
+    "cluster": [
+      {
+        "model": "doce_praca_dos_biscoitos",
+        "ground": "land",
+        "minRadius": 23,
+        "maxRadius": 79,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      },
+      {
+        "model": "doce_casa_redonda",
+        "ground": "land",
+        "minRadius": 28,
+        "maxRadius": 88,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      },
+      {
+        "model": "doce_casa_dos_confeitos",
+        "ground": "land",
+        "minRadius": 33,
+        "maxRadius": 97,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      },
+      {
+        "model": "doce_biscoitaria",
+        "ground": "land",
+        "minRadius": 38,
+        "maxRadius": 106,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "doce_cabana_1",
+        "ground": "land",
+        "minRadius": 150,
+        "maxRadius": 530,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      },
+      {
+        "model": "doce_cabana_2",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 570,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      },
+      {
+        "model": "doce_cabana_3",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 610,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      },
+      {
+        "model": "doce_cabana_4",
+        "ground": "land",
+        "minRadius": 150,
+        "maxRadius": 650,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      },
+      {
+        "model": "doce_cabana_5",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 690,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      },
+      {
+        "model": "doce_baliza_de_confeito",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 730,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:terracotta",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_das_fontes_termais",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "termais_casa_de_banho",
+      "ground": "land",
+      "minRadius": 35,
+      "maxRadius": 390,
+      "maxSlope": 6,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:calcite",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "termais_deck_da_piscina",
+        "ground": "land",
+        "minRadius": 150,
+        "maxRadius": 530,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "termais_pavilhao_do_vapor",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 570,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "termais_lagoa_de_entrada",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 610,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "termais_abrigo_de_cedro",
+        "ground": "land",
+        "minRadius": 150,
+        "maxRadius": 650,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "termais_seixos_quentes",
+        "ground": "land",
+        "minRadius": 205,
+        "maxRadius": 690,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "termais_vestuario",
+        "ground": "land",
+        "minRadius": 260,
+        "maxRadius": 730,
+        "maxSlope": 4,
+        "supportDepth": 7,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_das_raizes_afogadas",
+    "library": "outer_ilha_03",
+    "contour": "archipelago",
+    "landmark": {
+      "model": "raizes_porto_dos_canais",
+      "ground": "tidal",
+      "minRadius": 45,
+      "maxRadius": 735,
+      "maxSlope": 7,
+      "supportDepth": 13,
+      "supportBlock": "minecraft:mossy_cobblestone",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "raizes_pescaria",
+        "ground": "tidal",
+        "minRadius": 165,
+        "maxRadius": 680,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "raizes_abrigos_das_margens",
+        "ground": "land",
+        "minRadius": 208,
+        "maxRadius": 730,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "raizes_barco_das_raizes",
+        "ground": "floating",
+        "minRadius": 251,
+        "maxRadius": 780,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "raizes_pedras_do_remanso",
+        "ground": "tidal",
+        "minRadius": 294,
+        "maxRadius": 830,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "raizes_cartas_de_navegacao",
+        "ground": "tidal",
+        "minRadius": 337,
+        "maxRadius": 880,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "raizes_pequeno_refugio",
+        "ground": "tidal",
+        "minRadius": 380,
+        "maxRadius": 930,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_dos_camaleoes",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "camaleoes_ruina_velada",
+      "ground": "land",
+      "minRadius": 45,
+      "maxRadius": 735,
+      "maxSlope": 7,
+      "supportDepth": 13,
+      "supportBlock": "minecraft:mossy_cobblestone",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "camaleoes_santuario_da_copa",
+        "ground": "land",
+        "minRadius": 165,
+        "maxRadius": 680,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "camaleoes_estatua_oculta",
+        "ground": "land",
+        "minRadius": 208,
+        "maxRadius": 730,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "camaleoes_rochedo_vivo",
+        "ground": "land",
+        "minRadius": 251,
+        "maxRadius": 780,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "camaleoes_arquivo_tomado",
+        "ground": "land",
+        "minRadius": 294,
+        "maxRadius": 830,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "camaleoes_camara_do_musgo",
+        "ground": "land",
+        "minRadius": 337,
+        "maxRadius": 880,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "camaleoes_pedra_do_artesao",
+        "ground": "land",
+        "minRadius": 380,
+        "maxRadius": 930,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_do_eclipse",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "eclipse_sala_do_alinhamento",
+      "ground": "land",
+      "minRadius": 45,
+      "maxRadius": 735,
+      "maxSlope": 7,
+      "supportDepth": 13,
+      "supportBlock": "minecraft:polished_blackstone",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "eclipse_torre_ritual",
+        "ground": "peak",
+        "minRadius": 165,
+        "maxRadius": 680,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:polished_blackstone",
+        "turn": -1
+      },
+      {
+        "model": "eclipse_portal_de_obsidiana",
+        "ground": "land",
+        "minRadius": 208,
+        "maxRadius": 730,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:polished_blackstone",
+        "turn": -1
+      },
+      {
+        "model": "eclipse_camara_de_astros",
+        "ground": "land",
+        "minRadius": 251,
+        "maxRadius": 780,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:polished_blackstone",
+        "turn": -1
+      },
+      {
+        "model": "eclipse_estacao_de_registro",
+        "ground": "land",
+        "minRadius": 294,
+        "maxRadius": 830,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:polished_blackstone",
+        "turn": -1
+      },
+      {
+        "model": "eclipse_cripta_lunar",
+        "ground": "land",
+        "minRadius": 337,
+        "maxRadius": 880,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:polished_blackstone",
+        "turn": -1
+      },
+      {
+        "model": "eclipse_atelier_do_eclipse",
+        "ground": "land",
+        "minRadius": 380,
+        "maxRadius": 930,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:polished_blackstone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/woodland_mansion",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_da_aurora_morta",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "aurora_obeliscos",
+      "ground": "peak",
+      "minRadius": 45,
+      "maxRadius": 735,
+      "maxSlope": 7,
+      "supportDepth": 13,
+      "supportBlock": "minecraft:calcite",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "aurora_obeliscos_fraturados",
+        "ground": "land",
+        "minRadius": 165,
+        "maxRadius": 680,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "aurora_pilar_espectral",
+        "ground": "land",
+        "minRadius": 208,
+        "maxRadius": 730,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "aurora_estilhacos_da_costa",
+        "ground": "coast",
+        "minRadius": 251,
+        "maxRadius": 780,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "aurora_arco_quebrado",
+        "ground": "land",
+        "minRadius": 294,
+        "maxRadius": 830,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "aurora_poco_congelado",
+        "ground": "land",
+        "minRadius": 337,
+        "maxRadius": 880,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      },
+      {
+        "model": "aurora_monolito_submerso",
+        "ground": "submerged",
+        "minRadius": 380,
+        "maxRadius": 930,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:calcite",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_halloween",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "halloween_abobora_do_caderno",
+      "ground": "land",
+      "minRadius": 45,
+      "maxRadius": 735,
+      "maxSlope": 7,
+      "supportDepth": 13,
+      "supportBlock": "minecraft:mud_bricks",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "halloween_cemiterio",
+        "ground": "land",
+        "minRadius": 165,
+        "maxRadius": 680,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mud_bricks",
+        "turn": -1
+      },
+      {
+        "model": "halloween_capela_da_colina",
+        "ground": "peak",
+        "minRadius": 208,
+        "maxRadius": 730,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mud_bricks",
+        "turn": -1
+      },
+      {
+        "model": "halloween_casa_sombria",
+        "ground": "land",
+        "minRadius": 251,
+        "maxRadius": 780,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mud_bricks",
+        "turn": -1
+      },
+      {
+        "model": "halloween_casa_das_bruxas",
+        "ground": "land",
+        "minRadius": 294,
+        "maxRadius": 830,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mud_bricks",
+        "turn": -1
+      },
+      {
+        "model": "halloween_horta",
+        "ground": "land",
+        "minRadius": 337,
+        "maxRadius": 880,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mud_bricks",
+        "turn": -1
+      },
+      {
+        "model": "halloween_mansao",
+        "ground": "land",
+        "minRadius": 380,
+        "maxRadius": 930,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mud_bricks",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/woodland_mansion",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_dos_olhos",
+    "library": "outer_ilha_03",
+    "contour": "natural",
+    "landmark": {
+      "model": "olhos_torre_do_vigia",
+      "ground": "coast",
+      "minRadius": 45,
+      "maxRadius": 735,
+      "maxSlope": 7,
+      "supportDepth": 13,
+      "supportBlock": "minecraft:mossy_cobblestone",
+      "turn": -1
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "olhos_idolo_das_raizes",
+        "ground": "land",
+        "minRadius": 165,
+        "maxRadius": 680,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "olhos_idolo_da_costa",
+        "ground": "coast",
+        "minRadius": 208,
+        "maxRadius": 730,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "olhos_idolo_de_espreita",
+        "ground": "peak",
+        "minRadius": 251,
+        "maxRadius": 780,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "olhos_idolo_do_bosque",
+        "ground": "land",
+        "minRadius": 294,
+        "maxRadius": 830,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "olhos_ruina_do_mercador",
+        "ground": "coast",
+        "minRadius": 337,
+        "maxRadius": 880,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "olhos_passagem_do_recife",
+        "ground": "submerged",
+        "minRadius": 380,
+        "maxRadius": 930,
+        "maxSlope": 5,
+        "supportDepth": 8,
+        "supportBlock": "minecraft:mossy_cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  }
+]

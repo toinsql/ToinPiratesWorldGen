@@ -1,4 +1,10 @@
 
+**Operação Flash Superfície (Larimar, Heliotrópio, Américio e Selênio) · decisão vigente do autor · 20/12/2026.**
+1. **Escopo:** concluir o restante inteiro da superfície (**Larimar, Heliotrópio, Polo Américio e Polo Selênio**), **desconsiderando `ilha_real_larimar` e `ilha_real_heliotropio`** (demorariam demais). Total ativo: **109 ilhas** (91 únicas + 18 repetíveis `bioma_*`).
+2. **Distribuição e rebalanceamento:** `ilha-06` fica exclusivamente com todas as **18 ilhas não-únicas (repetíveis)** de Larimar e Heliotrópio; `ilha-01`..`ilha-05` dividem as **91 ilhas únicas** (18/18/18/18/19). Sempre que qualquer trabalhador ficar totalmente livre, transferir ilhas dos trabalhadores mais carregados para ele.
+3. **Escala maior:** ilhas de Larimar e Heliotrópio são maiores e mais desafiadoras (diâmetro 1.500–2.100 blocos), e as dos Polos Américio e Selênio são ainda maiores (2.000–2.700+ blocos).
+4. **Referências e estruturas próprias:** gerar referências pelo **Flow MCP**; permitir estruturas próprias (ex.: geradores Python → NBT) **somente quando necessário e realmente bonitas e cinematográficas**, sem perder tempo. Manter zero ajustes finos, proteção obrigatória contra árvores dentro de estruturas (`SmpOuterSeas` + `beforeVegetation` + `SmpOutpostGuard`) e muitas estruturas aleatórias interessantes. Ver mapa completo em `docs/smp/coordenacao/SUPERFICIE_OPERACAO_FLASH.md`.
+
 **Operação Flash · decisão vigente do autor · 20/12/2026 (prevalece sobre ajustes finos anteriores).**
 1. **ZERO ajustes finos.** Não perder tempo ajustando pequenos detalhes; se algo menor ficar imperfeito, fica assim.
 2. **Única correção técnica obrigatória de conflito:** árvores e vegetação NUNCA podem nascer dentro de estruturas (`beforeVegetation` + `SmpOutpostGuard` ou proteção equivalente).

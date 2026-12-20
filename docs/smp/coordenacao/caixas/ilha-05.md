@@ -2,6 +2,81 @@
 
 ## Ordens · conta principal
 
+### 20/12 · 12h35 · ORDEM `FLASH-SUP-2012-05` · OPERAÇÃO FLASH SUPERFÍCIE (19 ilhas — Larimar, Heliotrópio e Polos)
+
+> **OPERAÇÃO FLASH — SUPERFÍCIE COMPLETA (LARIMAR, HELIOTRÓPIO, AMÉRICIO E SELÊNIO) · 20/12/2026**
+> **Base Git obrigatória (SEM CONFLITOS):** `codex/integracao-salmoura-1912` @ `153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f` (faça `git fetch` / `git merge 153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f` ou crie sua nova branch a partir de `153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f`!).
+> Ver mapa integral de todas as 109 ilhas ativas em `docs/smp/coordenacao/SUPERFICIE_OPERACAO_FLASH.md` e `docs/smp/coordenacao/fila-superficie.json`.
+
+**REGRAS ABSOLUTAS (LEIA E EXECUTE SEM DESVIO):**
+1. **ZERO ajustes finos.** Se um detalhe pequeno ficou imperfeito, **deixe assim** e avance.
+2. **ÚNICA proteção obrigatória:** **árvores/vegetação NUNCA podem nascer dentro de estruturas.** O motor `SmpOuterSeas.java` já roda TODAS as suas peças em `beforeVegetation` + `SmpOutpostGuard` automaticamente!
+3. **ESCALA AMPLIADA E FIDELIDADE À REFERÊNCIA:** Larimar e Heliotrópio agora têm diâmetro **1.500–2.100 blocos** (monumentais até 2.900); **Polos (Américio e Selênio) têm 2.000–2.700+ blocos!** Sem mini-versões! Conferir as referências geradas pela principal via Flow MCP em `docs/smp/references/conceitos/<id>.png` (estão sendo salvas em rajada agora; não espere todas chegarem para começar a pesquisa/seleção nos mods, 8 acervos e `F:/Structure Pack`!).
+4. **MUITAS ESTRUTURAS ALEATÓRIAS INTERESSANTES:** cada ilha única deve ter **1 marco principal em escala cheia** (+ `cluster` de 3–8 prédios quando povoada/complexo) + **5–8 descobertas aleatórias interessantes** (`discoveries`) coerentes com o tema/bioma!
+5. **ESTRUTURAS PRÓPRIAS (gerador Python → NBT):** permitidas **SOMENTE quando necessário** (ex.: ossadas de baleia, cruz gigante, asas de anjo, flores/cactos gigantes, navio congelado, pirâmide/esfinge, torre/relógio especial) **E SOMENTE se ficarem realmente bonitas e cinematográficas** — não gaste tempo onde já existe estrutura pronta excelente nos mods instalados, 8 acervos ou `F:/Structure Pack`!
+6. **ARQUIVOS EXCLUSIVOS (ZERO CONFLITOS ENTRE CONTAS):**
+   - Edite SOMENTE:
+     - `src/main/resources/data/tpirateswg/outer_seas/ilha_05.json`
+     - `tools/outer_ilha_05.py` (gera `run/config/tpirateswg/smp-structures/outer_ilha_05.nbt`)
+     - Opcionalmente fichas curtas em `docs/smp/islands/surface/<id>.md` (sem atrasar código!).
+   - **NÃO edite arquivos Java compartilhados** salvo necessidade extrema via patch separado em `tools/`.
+7. **REGRA DE OURO DOS NBTs (EVITA CRASH DE CLIENTE):**
+   - `PYTHONPATH="F:/Minecraft/PiratesWorldGen/tmp/ilha06-python"` (tem `nbtlib` + `numpy`).
+   - **FILTRE TODOS OS BLOCOS DESCONHECIDOS!** Só permita blocos vanilla **Minecraft 1.21.1** (ou mods carregados: `biomesoplenty`, `biomeswevegone`, `regions_unexplored`, `create`, `tpirateswg`). **REMOVA ou substitua** qualquer bloco de mod não carregado no cliente `--biomes` (ex.: `bountiful:*`, `fishermans_haven:*`, `dungeons_arise:*`, `supplementaries:*`) e qualquer bloco 1.21.4+ (`minecraft:bush`, `minecraft:pale_*`, `minecraft:iron_chain` → `minecraft:chain`, `minecraft:*_shelf` → `minecraft:bookshelf`, `jigsaw`, `structure_block`, `barrier`, `spawner`).
+   - Limpe `Properties` ao trocar de bloco!
+8. **ESQUEMA DO JSON (`SmpOuterSeas.java`):**
+   ```json
+   [
+     {
+       "id": "exemplo_ilha",
+       "library": "outer_ilha_05",
+       "contour": "natural",
+       "landmark": { "model": "meu_marco", "ground": "coast", "maxSlope": 4, "supportDepth": 8, "supportBlock": "minecraft:cobblestone", "waterline": 0, "minInland": 25, "maxInland": 180, "turn": -1 },
+       "cluster": [
+         { "model": "casa_1", "ground": "land", "minRadius": 28, "maxRadius": 110, "maxSlope": 4, "supportDepth": 6, "supportBlock": "minecraft:stone_bricks", "turn": -1 }
+       ],
+       "discoveries": [
+         { "model": "descoberta_1", "ground": "land", "minRadius": 120, "maxRadius": 550, "maxSlope": 4, "supportDepth": 8, "turn": -1 }
+       ],
+       "pickDiscoveries": 0,
+       "loot": "minecraft:chests/shipwreck_supply",
+       "villagers": 0
+     }
+   ]
+   ```
+   - `contour`: `"natural"`, `"cove"`, `"ring"`, `"star"`, `"skull"`, `"whirlpool"`, `"hand"`, `"split"`, `"archipelago"`.
+   - `ground`: `"land"`, `"coast"`, `"peak"`, `"tidal"`, `"floating"` (usa `waterline`), `"submerged"`.
+   - `turn`: `-1` = aleatório por seed (ou `0..3` fixo).
+   - `villagers`: `> 0` spawna aldeões automaticamente nas camas das construções!
+9. **ENTREGA EM ONDAS RÁPIDAS + REBALANCEAMENTO:**
+   - **Entregue commits a cada 4–6 ilhas prontas** (validando JSON, rodando seu script `.py` para gerar `outer_ilha_05.nbt` em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_05.nbt` + conferindo zero blocos desconhecidos + `compileJava processResources`) e registre na seção **Devolutivas** com `--mudanca` por ID!
+   - **Quando você terminar 100% da sua lista, avise imediatamente:** a principal transferirá ilhas das contas mais carregadas para você até fecharmos **109/109**!
+   - **Nunca inicie o Minecraft pela trabalhadora** (QA é exclusivo da principal).
+
+**Sua lista exclusiva (19 ilhas — comece pela Onda 1 com as 5–6 primeiras agora!):**
+1. **`cemiterio_das_baleias`** (larimar · `biomeswevegone:dacite_shore` · shape `natural`)
+2. **`ilha_das_agulhas_magneticas`** (larimar · `biomeswevegone:ironwood_gour` · shape `natural`)
+3. **`observatorio_boreal`** (larimar · `biomesoplenty:auroral_garden` · shape `natural`)
+4. **`ilha_da_geleira_partida`** (larimar · `biomeswevegone:shattered_glacier` · shape `natural`)
+5. **`porto_dos_quebra_gelos`** (larimar · `biomeswevegone:frosted_taiga` · shape `natural`)
+6. **`ilha_do_vulcao`** (heliotropio · `biomesoplenty:volcano` · shape `vulcao`)
+7. **`ilha_queimada`** (heliotropio · `biomesoplenty:wasteland_steppe` · shape `natural`)
+8. **`ilha_de_fogo`** (heliotropio · `biomesoplenty:volcanic_plains` · shape `natural`)
+9. **`ilha_do_lixao`** (heliotropio · `biomesoplenty:wasteland` · shape `natural`)
+10. **`ilha_do_laboratorio`** (heliotropio · `regions_unexplored:ancient_delta` · shape `natural`)
+11. **`ilha_do_ouro`** (heliotropio · `biomeswevegone:atacama_outback` · shape `natural`)
+12. **`cidade_de_ouro`** (heliotropio · `biomesoplenty:jade_cliffs` · shape `natural`)
+13. **`ilha_da_mao`** (heliotropio · `biomesoplenty:crag` · shape `mao`)
+14. **`refinaria_perdida`** (heliotropio · `biomesoplenty:wasteland` · shape `natural`)
+15. **`ilha_radioativa`** (selenio · `biomesoplenty:wasteland` · shape `natural`)
+16. **`ilha_do_mar_infinito`** (selenio · `biomeswevegone:dead_sea` · shape `natural`)
+17. **`ilha_das_cinzas_verdes`** (selenio · `regions_unexplored:ashen_woodland` · shape `natural`)
+18. **`ilha_do_hospital_abandonado`** (selenio · `biomeswevegone:pale_bog` · shape `natural`)
+19. **`far_islands`** (selenio · `regions_unexplored:spires` · shape `natural`)
+
+---
+
+
 ### 20/12 · 10h05 · ORDEM `FLASH-2012-05` · OPERAÇÃO FLASH (PRAZO ABSOLUTO: 1 HORA — ATÉ 11h05 -03:00)
 
 > **ORDEM DIRETA DO AUTOR — NÃO É META, É PRAZO OBRIGATÓRIO: TERMINAR TUDO ATÉ 11h05 -03:00.**
@@ -113,6 +188,34 @@ Registre data, ordem, IDs, branch, commit, alterações por ilha para
 
 - 20/12 · FLASH-2012-05 · quatro entregas disponíveis na worktree codex/ilha-05. Revisão de integração e0e8422. Sequência de patches validada com git apply --check desde essa revisão: Real Dominada → Palhaços → Cassino → Pirata. Cherry-pick dos cinco commits Flash, aplicação dos quatro patches daí e importadores sobre a biblioteca privada de cada instância de QA. compileJava processResources passaram em conjunto. QA visual, integridade no salvo e aceite cabem à principal. Roseirais transferidos para ilha-06 com i7fgten2 preservada, sem obra ou reteste.
 
+- 20/12 · FLASH-SUP-2012-05 Onda 1 (Larimar) entregue em 61fc7cd, branch `codex/ilha-05-superficie`, base 153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f. Worktree vinculada ao chat em C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta10/codex/worktrees/ilha-05-superficie/PiratesWorldGen. Dois arquivos autorizados, `outer_seas/ilha_05.json` e `tools/outer_ilha_05.py`. Biblioteca privada `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_05.nbt`, 35 modelos e zero estados de blocos externos à lista vanilla 1.21.1. As prévias em dois ângulos estão em `F:/p05-sup/preview`. JSON, geração NBT, git diff --check e compileJava processResources passaram (build em cópia de fontes da base no F: por falta de espaço no C:). Sem cliente pela trabalhadora. As cinco referências novas da principal ainda não apareciam em conceitos no preparo; usei as fichas da operação, plano mestre e prévias 3D das peças. Pedimos anexar os conceitos para a comparação visual. Em QA conferir seleção de todos os modelos, apoios, travessias e ausência de vegetação no interior.
+  - `--mudanca "cemiterio_das_baleias=esqueleto de 117 blocos na costa com mandíbula e nave de costelas, quatro fósseis dispersos e gruta óssea submersa"`. Hybrid Aquatic, Alex’s Caves, BWG e Sunken Spires forneceram as descobertas. A anatomia monumental foi construída porque as peças inteiras disponíveis de Hybrid eram de até 32 blocos e as baleias aéreas não eram ossadas.
+  - `--mudanca "ilha_das_agulhas_magneticas=três agulhas inclinadas de basalto com marco de bússola, mecanismos enterrados e casco encalhado"`. Estruturas de Alex’s Caves e casco do catálogo carregado. As ruínas magnéticas eram adequadas como descobertas, sem a silhueta necessária ao maciço principal. Conferir a abordagem e acesso à magnetita.
+  - `--mudanca "observatorio_boreal=observatório de cúpula de cobre no cume, cais e cinco pontos de navegação e abrigo"`. Observatório, torre e abrigo do Create LTaB, tenda de Dungeons and Taverns e bote de Towns and Towers. Conferir visada do cume, entrada, interior e ligação pedestre ao cais.
+  - `--mudanca "ilha_da_geleira_partida=navio de 47 blocos encalhado entre gelo azul irregular em terreno partido, com cinco descobertas da expedição"`. Galeão Supplementaries conservado em escala inteira, com placas de gelo junto ao casco. O quebragelo menor de Iron’s Spellbooks entrou como descoberta, com MVS, Dungeons and Taverns e serac da U Sea. Conferir casco, acesso e leitura do cânion.
+  - `--mudanca "porto_dos_quebra_gelos=doca seca de 63 blocos com três pórticos, quebragelo, núcleo de quatro serviços e quatro descobertas costeiras"`. Casco completo de Dungeons and Taverns, forja Towns and Towers, serraria e refeitório de Dungeons and Taverns, armazém Seadwellers repaletado e posto do Create LTaB. A doca foi construída para abrir o canal sob os pórticos. Conferir desembarque, navegabilidade, forja, armazém e circulação nas duas margens.
+
+- 20/12 · FLASH-SUP-2012-05 Onda 2 entregue em cfbf13c na `codex/ilha-05-superficie` (11/19 com a primeira onda). Perfil e gerador exclusivos. A biblioteca cumulativa `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_05.nbt` passou com 72 modelos, zero estados desconhecidos e prévias 3D em `F:/p05-sup/preview`. JSON, git diff --check e compileJava processResources passaram. Ordem de integração 61fc7cd → cfbf13c. Conceitos ainda ausentes no checkout na montagem destas seis. Base visual nas fichas da operação, plano mestre e modelos revistos no catálogo.
+  - `--mudanca "ilha_do_vulcao=templo na encosta da caldeira com portal ativo e cinco baluartes terminais"`. Templo, ponte, guarita, cofre e torres do Dungeons and Taverns. Preservar vulcão nativo e conferir chegada, moldura do portal, dimensão de saída, entradas e suporte.
+  - `--mudanca "ilha_queimada=torre desabada com ferraria, cisterna, tronco queimado, ruínas e travessia de cinzas"`. Muralha quebrada do Iron’s Spellbooks, madeira morta do MVS e ruínas do Dungeons and Taverns, com paleta de madeira carbonizada. Conferir passagens livres e relevo entre as peças.
+  - `--mudanca "ilha_de_fogo=torre do piromante e cinco encontros de forja, braseiro, arca, posto de vigia e abrigo"`. Torre Iron’s Spellbooks, forja Dungeons Arise e baluartes Dungeons and Taverns. Conferir cômodos, acesso aos braseiros e os blazes do bioma já previstos na ficha.
+  - `--mudanca "ilha_do_lixao=aterro com quatro montes metálicos separados por corredores e guindaste central, mais cinco locais de salvamento"`. Restos industriais Alex’s Caves, barraco, casco recolhido e vagão Dungeons and Taverns. Conferir relevo entre pilhas, recipientes, acesso e leitura da sucata no desembarque.
+  - `--mudanca "ilha_do_laboratorio=duas cúpulas de vidro conectadas na enseada com bancada, doca e seis descobertas científicas no entorno"`. Bunker Cataclysm, estufa Seadwellers, peças de Iron’s Spellbooks, Alex’s Caves e Create LTaB. Conferir interior das duas cúpulas, acesso, bunker e encontro das peças com a encosta.
+  - `--mudanca "ilha_do_ouro=pedreira com veios auríferos visíveis e cinco locais de apoio à extração"`. Mina e acampamento do MVS, acessos de Scorched Mines e forja de Dungeons and Taverns. Conferir desnível, andaimes, acesso e singularidade dos cinco pontos.
+
+- 20/12 · FLASH-SUP-2012-05 Onda 3 entregue em 9ce0df4, branch `codex/ilha-05-superficie`. 15/19 entregues nas três primeiras ondas. JSON e gerador exclusivos. NBT cumulativo com 103 modelos, zero blocos desconhecidos, prévias em `F:/p05-sup/preview`; compileJava processResources e git diff --check passaram. As referências de conceito ainda não estavam disponíveis; comparação visual em jogo pendente.
+  - `--mudanca "cidade_de_ouro=pirâmide de 73 blocos, cinco construções de serviços e cinco descobertas douradas em torno da cidadela"`. Pirâmide `aztec-pyramid.nbt` do Structure Pack (uso privado), com núcleo Towns and Towers, acessos Dungeons and Taverns e mirante Iron’s Spellbooks. Descartados o templo em pagode do Dungeons Arise e a pirâmide parcialmente subterrânea do Dungeons and Taverns. Conferir a vista de aproximação, escadas e acessos, cinco serviços e povoamento.
+  - `--mudanca "ilha_da_mao=contorno natural da mão com santuário de prismarina e cinco marcos entre a palma e os dedos"`. Sunken Spires e santuários Dungeons and Taverns. A ponte de mãos pronta representava duas estátuas menores com ponte e foi descartada. Conferir silhueta inteira de mar e do alto, santuário, pousos dos dedos e encaixes.
+  - `--mudanca "refinaria_perdida=três tanques cilíndricos de metal com ligações em cobre, cais e cinco descobertas de manutenção"`. Estação Cataclysm, peças de Foundry, Create LTaB, Alex’s Caves e Dungeons and Taverns. Tanques construídos pela falta de conjunto pronto que tenha a silhueta da ficha. Conferir suportes, acesso ao cais, circulação entre tanques e integridade dos postos.
+  - `--mudanca "ilha_radioativa=duas torres de resfriamento fissuradas e salão de controle com cinco pontos de quarentena"`. Salão Cataclysm, equipamentos Alex’s Caves e ruína Iron’s Spellbooks. Torres próprias com poças cenográficas de vidro. Conferir silhueta, entrada das torres, controle, vegetação e encontros da ficha.
+
+- 20/12 · FLASH-SUP-2012-05 Onda 4 entregue em 38997b3. **19/19 ilhas atribuídas entregues para integração e QA da principal.** A conta ilha-05 fica disponível para as transferências que a principal liberar. Branch `codex/ilha-05-superficie` com base `153a9da6`. Ordem dos quatro commits `61fc7cd → cfbf13c → 9ce0df4 → 38997b3`. Só `outer_seas/ilha_05.json` e `tools/outer_ilha_05.py`. Biblioteca cumulativa `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_05.nbt`, SHA-256 `10d47cfc7e44f26b73f1e690f3ed460e471a21505fd8ce931e74368c8f51ccc8`. Conferidos os 19 IDs na ordem da caixa, correspondência dos 128 modelos ao JSON, índices e paletas vanilla 1.21.1. Geração, JSON, compileJava processResources e git diff --check passaram. Prévias em dois ângulos em `F:/p05-sup/preview`. O conceito da principal seguia ausente para estas ilhas. Comparação com referências e confirmação no salvo ficam pendentes. As provas anteriores de Salmoura, incluindo Roseirais i7fgten2, seguem preservadas sem reteste.
+  - `--mudanca "ilha_do_mar_infinito=seis casas espelhadas em anel de passarelas, marco de vidro central e cinco descobertas marítimas"`. Conjunto próprio para o anel deliberadamente repetido da ficha. Descobertas instaladas de Sunken Spires e casco da variante vanilla do pacote. Conferir embarque, saídas, casas acessíveis e localização a partir do anel.
+  - `--mudanca "ilha_das_cinzas_verdes=bosque de troncos petrificados com poças cenográficas verdes e cinco ruínas industriais"`. Equipamentos de Alex’s Caves e Create LTaB. Esqueleto rochoso próprio. Conferir mancha de cinzas, terreno e caminhos entre os monólitos.
+  - `--mudanca "ilha_do_hospital_abandonado=quatro alas quebradas com enfermarias, corredor, recepção e píer de quarentena"`. Complexo próprio em tijolo e concreto. Almoxarifado, guarita, capela, ruína e carroça de Dungeons and Taverns, além da doca estreita. A caixa subterrânea de Iron’s Spellbooks foi descartada por ficar fechada ao ar livre. Conferir os acessos de cada ala e o trajeto da doca à recepção.
+  - `--mudanca "far_islands=paredões estriados com saliências suspensas e cinco ruínas distribuídas no arquipélago"`. Corpos de rocha próprios, torre e ruínas de Sunken Spires, ruína Dungeons and Taverns e rochedo MVS. Conferir vista de mar, fragmentos em alturas diferentes e integridade das ilhotas.
+  - Observatório Boreal, complemento à primeira entrega: o veleiro costeiro usa `small_ship_4` de Towns and Towers (7 × 22 × 19) para manter a silhueta distinta do bote da Ilha Pirata. Usar a biblioteca final no primeiro QA do Observatório.
+
 ## Feedback · conta principal
 
 Registre data, ordem, IDs, resultado da integração, rodada, evidência do QA
@@ -193,3 +296,10 @@ Recebidos seus 3 novos commits (`72af167`, `6872f26`, `d3e22ee`). Em `mqdk-clien
   3. `ilha_do_cassino` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-5jw_xgrz/evidence/comparacoes/ilha_do_cassino.jpg), 14 fotos) — grande cassino 33×26×42 com telhado de cobre, iluminação noturna quente, coreto e 5 novas descobertas entre as árvores Skyris, 0 árvores dentro. **CONCLUÍDA.**
   4. `ilha_pirata` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-5jw_xgrz/evidence/comparacoes/ilha_pirata.jpg), 21 fotos) — navio Jolly Roger + píer + 12 construções piratas em madeira/pedra (farol, torre, taverna, oficina, alojamentos, arsenal) com 0 divergências de bloco. **CONCLUÍDA.**
 - **SEU LOTE DE SALMOURA ESTÁ 100% ENCERRADO (4/4)!** Excelente entrega — pode encerrar ou aguardar nova ordem para outro mar.
+
+### 20/12 · 18h40 · 19/19 INTEGRADA NA SUPERFÍCIE (109/109 TOTAL!) · principal
+
+- **TODAS AS 19 ILHAS DA `FLASH-SUP-2012-05` (`38997b3`, 128 modelos, 0 blocos inválidos) FORAM INTEGRADAS E COMPILADAS (`BUILD SUCCESSFUL`).**
+- Também estendemos `NaturalChunkGenerator.applyBiomeDecoration` para que `ilha_do_vulcao` (`SmpTerrain.VOLCANO`, ilha custom) execute `outerSeas.beforeVegetation` normalmente.
+- Todas as 109/109 ilhas ativas da superfície já foram entregues (sem rebalanceamento). Aguarde o retorno visual dos lotes de QA.
+- **Novas referências do autor (`PRINCIPALVEJA`):** `ilha_do_vulcao.jpg` importada em `docs/smp/references/conceitos/`.

@@ -19,6 +19,24 @@ Swarm encerrado (`moinhos`, `estaleiros`, `estacoes`, `pandas`, `woodland`, `mon
 - Concluídas sob Operação Flash (3): `ilha_dos_moinhos`, `ilha_dos_estaleiros_abandonados`, `ilha_dos_pandas` (`ilha-02`, déficit 7/10 nesta janela; demais contas `0/10` aguardando lote Flash pós-commits 09h25–09h55).
 - Inspecionadas e devolvidas com retorno visual nas caixas: `ilha_das_estacoes`, `bioma_woodland`, `ilha_linda`, `ilha_do_amor`, `ilha_do_guarda_chuva` (11/11 vistas sem timeout), `ilha_violao`, `ilha_dos_palhacos`, `ilha_do_cassino`, `ilha_real_dominada`.
 
+## 20/12 · 12h35 · OPERAÇÃO FLASH SUPERFÍCIE ATIVADA (Larimar, Heliotrópio, Américio e Selênio — 109 ativas / 111 total)
+
+- **Escopo autorizado pelo autor (20/12):** 100% do restante da superfície (**Larimar 39, Heliotrópio 48, Polo Américio 12, Polo Selênio 12 = 111 ilhas**), **desconsiderando `ilha_real_larimar` e `ilha_real_heliotropio`** (2 excluídas → **109 ativas**: 91 únicas + 18 repetíveis `bioma_*`).
+- **Infraestrutura publicada e compilada em `codex/integracao-salmoura-1912` (`153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f`, `master` limpo em `dd08e3a`, `BUILD SUCCESSFUL`):**
+  - `SmpOuterSeas.java`: motor data-driven sem conflitos (`outer_seas/ilha_01.json`..`ilha_06.json` + `outer_ilha_01.nbt`..`outer_ilha_06.nbt`), proteção automática `beforeVegetation` + `SmpOutpostGuard`, fundações/amarras/baús/aldeões automáticos, modos `land`/`coast`/`peak`/`tidal`/`floating`/`submerged`.
+  - `SmpAtlas.java`: escalas ampliadas (Larimar/Heliotrópio 1.500–2.100b; Polos Américio/Selênio 2.000–2.700+b; Salmoura 100% intacta).
+  - `SmpTerrain.java`: 5 novos contornos (`whirlpool`, `hand`, `split`, `archipelago`, `cove`) além de `star`, `skull`, `ring`, `volcano`, `tree`.
+  - `SmpEcology.java`, `NaturalClientQa.java` e `tools/smp_qa.py`: fauna/minérios/aldeões e QA desbloqueados para todos os 5 mares da superfície!
+- **Distribuição 109/109 (`docs/smp/coordenacao/fila-superficie.json` + `SUPERFICIE_OPERACAO_FLASH.md`):**
+  - `ilha-01` (`FLASH-SUP-2012-01`): 18 únicas (6 Larimar + 7 Heliotrópio + 5 Américio)
+  - `ilha-02` (`FLASH-SUP-2012-02`): 18 únicas (6 Larimar + 7 Heliotrópio + 5 Américio)
+  - `ilha-03` (`FLASH-SUP-2012-03`): 18 únicas (6 Larimar + 8 Heliotrópio + 2 Américio + 2 Selênio)
+  - `ilha-04` (`FLASH-SUP-2012-04`): 18 únicas (6 Larimar + 7 Heliotrópio + 5 Selênio)
+  - `ilha-05` (`FLASH-SUP-2012-05`): 19 únicas (5 Larimar + 9 Heliotrópio + 5 Selênio)
+  - `ilha-06` (`FLASH-SUP-2012-06`): 18 repetíveis `bioma_*` (9 Larimar + 9 Heliotrópio — 100% não-únicas)
+- **Referências Flow MCP (0 créditos, Nano Banana 3):** 91 imagens únicas em geração paralela no projeto `PiratesWorldGen Superficie Flash` (Batch 1 `f28c98e1` = 41 Larimar+Américio; Batch 2 `e78f5c34` = 50 Heliotrópio+Selênio). Assim que baixarem, serão salvas em `docs/smp/references/conceitos/<id>.png`.
+- **Rebalanceamento dinâmico ativo:** qualquer trabalhador que zerar sua lista recebe imediatamente ilhas das contas mais carregadas.
+
 ## 20/12 · 12h05 · OPERAÇÃO FLASH ENCERRADA · MAR DE SALMOURA 45/45 CONCLUÍDO (100%)
 
 - **TODAS AS 45 ILHAS DO MAR DE SALMOURA ESTÃO CONCLUÍDAS E FECHADAS EM `docs/smp/coordenacao/fila-salmoura.json`** (`python tools/smp_coordenacao.py fila` validado: **45/45 fora da fila, 0 em aberto!**):
@@ -239,3 +257,14 @@ Cliente descartável `mqdk-client-x0_7xp0f` (seed 2235) iniciado com **23 IDs ef
 - Recebidos commits posteriores a `e2e5adf` das contas externas para a próxima integração: `ilha-03` (`4606d2e` Linda, `f1996f1` Violão, `41709e0` Amor, `8e6f9f8` + `624c43b` Guarda-Chuva) e `ilha-05` (`32a1372` Palhaços, `c935aeb` Cassino, `a6f8418` Real Dominada).
 - Por decisão do autor em `20/12`, a conta `ilha-02` foi assumida via `/swarm` em **Gemini Helium (High)** (1 worker por ilha) sob coordenação direta desta conta `principal` (Neon), com foco inicial em concluir perfeitamente 5 ilhas de `ilha-02` sem pausas: `ilha_dos_moinhos` (`moinhos`), `ilha_dos_estaleiros_abandonados` (`estaleiros`), `ilha_das_estacoes` (`estacoes`), `ilha_dos_pandas` (`pandas`) e `bioma_woodland` (`woodland`). As contas `ilha-01`, `ilha-03`, `ilha-04` e `ilha-05` seguem acompanhadas pelas respectivas caixas.
 - Balanço da janela civil `00h–01h` (20/12): nenhum ID novo testado como completo ou aprovado em qualquer das cinco contas (`0/10` por conta, déficit `50` no conjunto). Destaques mais próximos da aprovação em `x0_7xp0f`: `ilha_das_mares`, `ilha_dos_peixes`, `baratie` e `ilha_das_mulheres`. Pedido de referência do autor ainda aberto: sala de música em forma de harpa (`ilha_da_musica`, `ilha-01`).
+
+## Rodada vigente
+
+### 20/12 · 18h40 · 109/109 INTEGRADAS (793 MODELOS) + 20 NOVOS CONCEITOS `PRINCIPALVEJA` + QA `LARIMAR-A` INICIADO
+
+- **Mar de Salmoura:** 45/45 CONCLUÍDAS (100%).
+- **Superfície Externa (Larimar + Heliotrópio + Américio + Selênio):** **109/109 IMPLEMENTADAS E INTEGRADAS** (`ilha-01` 18/18, `ilha-02` 18/18, `ilha-03` 18/18, `ilha-04` 18/18, `ilha-05` 19/19, `ilha-06` 18/18; 793 modelos únicos em `run/config/tpirateswg/smp-structures/outer_ilha_01..06.nbt`, 0 duplicatas, 0 modelos faltando, 0 blocos inválidos para MC 1.21.1).
+- **Patches integrados pela principal:** `NaturalChunkGenerator.applyBiomeDecoration` (`custom(chunk)` agora dispara `outerSeas.beforeVegetation` em `ilha_da_arvore_da_vida` e `ilha_do_vulcao`) + câmera dinâmica `NaturalClientQa.java` escalada por largura/altura do marco (9 fotos por ilha, sem câmera presa dentro de estruturas monumentais).
+- **Referências (`PRINCIPALVEJA`):** 20 novos conceitos de Heliotrópio importados para `docs/smp/references/conceitos/` (total: **38/91** conceitos prontos; originais 64 MB arquivados em `F:/Minecraft/PiratesWorldGen/conceitos-flow/principalveja_originais/`).
+- **Upgrade paralelo autorizado:** `FLASH-SUP-UPGRADE-03` (`ilha-03`) construindo 4 marcos próprios cinemáticos (`ilha_da_fonte`, `ilha_da_cachoeira`, `ilha_de_poseidon`, `ilha_das_sereias`), seguradas fora de `LARIMAR-A` para evitar reteste.
+- **Lote QA `LARIMAR-A` (14 ilhas, seed 2235, `--biomes`):** `ilha_de_gelo`, `ilha_iceberg`, `montanhas_de_gelo`, `ilha_nevada`, `ilha_de_neve`, `ilha_de_natal`, `ilha_da_nevoa`, `ilha_da_escalada`, `ilha_da_tempestade`, `ilha_eletrica`, `ilha_do_relogio`, `ilha_opalina`, `ilha_dos_magos`, `ilha_da_estrela`.

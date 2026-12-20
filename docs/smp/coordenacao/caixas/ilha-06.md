@@ -2,6 +2,86 @@
 
 ## Ordens · conta principal
 
+### 20/12 · 12h35 · ORDEM `FLASH-SUP-2012-06` · OPERAÇÃO FLASH SUPERFÍCIE (18 ilhas — Larimar, Heliotrópio e Polos)
+
+> **OPERAÇÃO FLASH — SUPERFÍCIE COMPLETA (LARIMAR, HELIOTRÓPIO, AMÉRICIO E SELÊNIO) · 20/12/2026**
+> **Base Git obrigatória (SEM CONFLITOS):** `codex/integracao-salmoura-1912` @ `153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f` (faça `git fetch` / `git merge 153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f` ou crie sua nova branch a partir de `153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f`!).
+> Ver mapa integral de todas as 109 ilhas ativas em `docs/smp/coordenacao/SUPERFICIE_OPERACAO_FLASH.md` e `docs/smp/coordenacao/fila-superficie.json`.
+
+**REGRAS ABSOLUTAS (LEIA E EXECUTE SEM DESVIO):**
+1. **ZERO ajustes finos.** Se um detalhe pequeno ficou imperfeito, **deixe assim** e avance.
+2. **ÚNICA proteção obrigatória:** **árvores/vegetação NUNCA podem nascer dentro de estruturas.** O motor `SmpOuterSeas.java` já roda TODAS as suas peças em `beforeVegetation` + `SmpOutpostGuard` automaticamente!
+3. **ESCALA AMPLIADA E FIDELIDADE À REFERÊNCIA:** Larimar e Heliotrópio agora têm diâmetro **1.500–2.100 blocos** (monumentais até 2.900); **Polos (Américio e Selênio) têm 2.000–2.700+ blocos!** Sem mini-versões! Conferir as referências geradas pela principal via Flow MCP em `docs/smp/references/conceitos/<id>.png` (estão sendo salvas em rajada agora; não espere todas chegarem para começar a pesquisa/seleção nos mods, 8 acervos e `F:/Structure Pack`!).
+4. **MUITAS ESTRUTURAS ALEATÓRIAS INTERESSANTES:** cada ilha única deve ter **1 marco principal em escala cheia** (+ `cluster` de 3–8 prédios quando povoada/complexo) + **5–8 descobertas aleatórias interessantes** (`discoveries`) coerentes com o tema/bioma!
+5. **ESTRUTURAS PRÓPRIAS (gerador Python → NBT):** permitidas **SOMENTE quando necessário** (ex.: ossadas de baleia, cruz gigante, asas de anjo, flores/cactos gigantes, navio congelado, pirâmide/esfinge, torre/relógio especial) **E SOMENTE se ficarem realmente bonitas e cinematográficas** — não gaste tempo onde já existe estrutura pronta excelente nos mods instalados, 8 acervos ou `F:/Structure Pack`!
+6. **ARQUIVOS EXCLUSIVOS (ZERO CONFLITOS ENTRE CONTAS):**
+   - Edite SOMENTE:
+     - `src/main/resources/data/tpirateswg/outer_seas/ilha_06.json`
+     - `tools/outer_ilha_06.py` (gera `run/config/tpirateswg/smp-structures/outer_ilha_06.nbt`)
+     - Opcionalmente fichas curtas em `docs/smp/islands/surface/<id>.md` (sem atrasar código!).
+   - **NÃO edite arquivos Java compartilhados** salvo necessidade extrema via patch separado em `tools/`.
+7. **REGRA DE OURO DOS NBTs (EVITA CRASH DE CLIENTE):**
+   - `PYTHONPATH="F:/Minecraft/PiratesWorldGen/tmp/ilha06-python"` (tem `nbtlib` + `numpy`).
+   - **FILTRE TODOS OS BLOCOS DESCONHECIDOS!** Só permita blocos vanilla **Minecraft 1.21.1** (ou mods carregados: `biomesoplenty`, `biomeswevegone`, `regions_unexplored`, `create`, `tpirateswg`). **REMOVA ou substitua** qualquer bloco de mod não carregado no cliente `--biomes` (ex.: `bountiful:*`, `fishermans_haven:*`, `dungeons_arise:*`, `supplementaries:*`) e qualquer bloco 1.21.4+ (`minecraft:bush`, `minecraft:pale_*`, `minecraft:iron_chain` → `minecraft:chain`, `minecraft:*_shelf` → `minecraft:bookshelf`, `jigsaw`, `structure_block`, `barrier`, `spawner`).
+   - Limpe `Properties` ao trocar de bloco!
+8. **ESQUEMA DO JSON (`SmpOuterSeas.java`):**
+   ```json
+   [
+     {
+       "id": "exemplo_ilha",
+       "library": "outer_ilha_06",
+       "contour": "natural",
+       "landmark": { "model": "meu_marco", "ground": "coast", "maxSlope": 4, "supportDepth": 8, "supportBlock": "minecraft:cobblestone", "waterline": 0, "minInland": 25, "maxInland": 180, "turn": -1 },
+       "cluster": [
+         { "model": "casa_1", "ground": "land", "minRadius": 28, "maxRadius": 110, "maxSlope": 4, "supportDepth": 6, "supportBlock": "minecraft:stone_bricks", "turn": -1 }
+       ],
+       "discoveries": [
+         { "model": "descoberta_1", "ground": "land", "minRadius": 120, "maxRadius": 550, "maxSlope": 4, "supportDepth": 8, "turn": -1 }
+       ],
+       "pickDiscoveries": 0,
+       "loot": "minecraft:chests/shipwreck_supply",
+       "villagers": 0
+     }
+   ]
+   ```
+   - `contour`: `"natural"`, `"cove"`, `"ring"`, `"star"`, `"skull"`, `"whirlpool"`, `"hand"`, `"split"`, `"archipelago"`.
+   - `ground`: `"land"`, `"coast"`, `"peak"`, `"tidal"`, `"floating"` (usa `waterline`), `"submerged"`.
+   - `turn`: `-1` = aleatório por seed (ou `0..3` fixo).
+   - `villagers`: `> 0` spawna aldeões automaticamente nas camas das construções!
+9. **ENTREGA EM ONDAS RÁPIDAS + REBALANCEAMENTO:**
+   - **Entregue commits a cada 4–6 ilhas prontas** (validando JSON, rodando seu script `.py` para gerar `outer_ilha_06.nbt` em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_06.nbt` + conferindo zero blocos desconhecidos + `compileJava processResources`) e registre na seção **Devolutivas** com `--mudanca` por ID!
+   - **Quando você terminar 100% da sua lista, avise imediatamente:** a principal transferirá ilhas das contas mais carregadas para você até fecharmos **109/109**!
+   - **Nunca inicie o Minecraft pela trabalhadora** (QA é exclusivo da principal).
+
+**REGRA ESPECÍFICA DA `ilha-06` (18 ILHAS REPETÍVEIS DE LARIMAR E HELIOTRÓPIO):**
+- Você detém **100% das ilhas não-únicas (`bioma_*`)** dos dois mares (9 de Larimar + 9 de Heliotrópio).
+- Preserve rigorosamente o bioma, fauna (`surface_mobs`/`cave_mobs`), minérios (`ores`) e cavernas (`cave`) definidos em `smp.json`.
+- Para cada um dos 18 biomas, monte em `outer_seas/ilha_06.json` um **pool variado de 6–8 estruturas interessantes e distintas** em `discoveries` com **`"pickDiscoveries": 5`** (sem `landmark` fixo urbano, preservando a identidade natural de cada bioma!) para que cada ocorrência no oceano gere combinações surpreendentes e diferentes!
+- Assim que terminar suas 18 repetíveis, avise imediatamente para receber ilhas únicas de rebalanceamento!
+
+**Sua lista exclusiva (18 ilhas — comece pela Onda 1 com as 5–6 primeiras agora!):**
+1. **`bioma_snowy_coniferous_forest`** (larimar · `biomesoplenty:snowy_coniferous_forest` · shape `natural`)
+2. **`bioma_frozen_tundra`** (larimar · `regions_unexplored:frozen_tundra` · shape `natural`)
+3. **`bioma_frosted_taiga`** (larimar · `biomeswevegone:frosted_taiga` · shape `natural`)
+4. **`bioma_cold_boreal_taiga`** (larimar · `regions_unexplored:cold_boreal_taiga` · shape `natural`)
+5. **`bioma_snowblossom_grove`** (larimar · `biomesoplenty:snowblossom_grove` · shape `natural`)
+6. **`bioma_canadian_shield`** (larimar · `biomeswevegone:canadian_shield` · shape `natural`)
+7. **`bioma_pine_slopes`** (larimar · `regions_unexplored:pine_slopes` · shape `natural`)
+8. **`bioma_snowy_maple_woods`** (larimar · `biomesoplenty:snowy_maple_woods` · shape `natural`)
+9. **`bioma_eroded_borealis`** (larimar · `biomeswevegone:eroded_borealis` · shape `natural`)
+10. **`bioma_fungal_jungle`** (heliotropio · `biomesoplenty:fungal_jungle` · shape `natural`)
+11. **`bioma_eucalyptus_forest`** (heliotropio · `regions_unexplored:eucalyptus_forest` · shape `natural`)
+12. **`bioma_tropical_rainforest`** (heliotropio · `biomeswevegone:tropical_rainforest` · shape `natural`)
+13. **`bioma_rocky_rainforest`** (heliotropio · `biomesoplenty:rocky_rainforest` · shape `natural`)
+14. **`bioma_rainforest`** (heliotropio · `regions_unexplored:rainforest` · shape `natural`)
+15. **`bioma_white_mangrove_marshes`** (heliotropio · `biomeswevegone:white_mangrove_marshes` · shape `natural`)
+16. **`bioma_bayou`** (heliotropio · `biomesoplenty:bayou` · shape `natural`)
+17. **`bioma_dry_bushland`** (heliotropio · `regions_unexplored:dry_bushland` · shape `natural`)
+18. **`bioma_mojave_desert`** (heliotropio · `biomeswevegone:mojave_desert` · shape `natural`)
+
+---
+
+
 ### 20/12 · 10h05 · ORDEM `FLASH-2012-06` · OPERAÇÃO FLASH · TODAS AS ILHAS REPETÍVEIS DE BIOMA DE SALMOURA (PRAZO ABSOLUTO: 1 HORA — ATÉ 11h05 -03:00)
 
 > **ORDEM DIRETA DO AUTOR — NÃO É META, É PRAZO OBRIGATÓRIO: TERMINAR TUDO ATÉ 11h05 -03:00.**
@@ -99,6 +179,51 @@ Descrição da mudança para registro por ID, sem inclusão no lote: `--mudanca 
 
 Com o patch aplicado, `gradlew.bat --no-daemon --console=plain compileJava processResources` passou em 10 s. JSONs, associação Java/NBT, 20 máscaras distintas após rotação, conteúdo da biblioteca anterior, reversão do patch e `git diff --cached --check` passaram. Nenhum cliente iniciado. Conforme a restrição direta do autor no chat, **não incluir Roseirais no lote de retestes**. A evidência i7fgten2 segue preservada e o conteúdo novo de Roseirais permanece sem aprovação visual. Prosseguir com o lote dos outros quatro IDs. Total de cinco biomas com código entregue em dois commits, sem crédito de conclusão visual por esta conta.
 
+### 20/12 · 12h46 · FLASH-SUP-2012-06 · recebida
+
+Recebi as 18 repetíveis de Larimar e Heliotrópio. Começo a primeira onda pelos seis primeiros IDs da ordem. A base 153a9da está local e o merge simulado não mostrou conflito. Vou usar os arquivos exclusivos e as provas no catálogo. Não há novo QA de Roseirais.
+
+### 20/12 · 12h51 · FLASH-SUP-2012-06 · Onda 1 entregue, 6/18 com código
+
+Branch `codex/ilha-06`, commit `6fcc4f547453efcd58c4452edef447be487ba8fc` para integrar sobre `153a9da`. A biblioteca tem 36 modelos. Versão da onda em `F:/Minecraft/PiratesWorldGen/tmp/ilha06/outer_ilha_06-6fcc4f5.nbt`; cópia operacional em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_06.nbt`. Instalar em `config/tpirateswg/smp-structures/outer_ilha_06.nbt` da rodada descartável. JSON exclusivo, script `tools/outer_ilha_06.py` e seis fichas. Os modelos vêm de Create: Let the Adventure Begin, Dungeons and Taverns, Moog’s Voyager Structures e Nordic Structures, selecionados nos dois ângulos nas folhas `F:/Minecraft/PiratesWorldGen/tmp/ilha06/larimar-0.jpg` a `larimar-2.jpg`. A origem por modelo está no script. Nenhum desconhecido filtrado nesta onda. Dimensões checadas e assinaturas de geometria distintas após rotação. Compilação e recursos passaram em 14 s, além do JSON e `git diff --cached --check`.
+
+- `--mudanca "bioma_snowy_coniferous_forest=cinco descobertas por ocorrência dentre torre de fogo, cabana, serraria, depósito de toras, ruína florestal e fogueira"`
+- `--mudanca "bioma_frozen_tundra=cinco descobertas por ocorrência dentre fóssil nevado, poço, embarcação costeira, tenda, marco de pedra e baliza"`
+- `--mudanca "bioma_frosted_taiga=cinco descobertas por ocorrência dentre fortificação, torre, figura de pedra, arco, crag e altar"`
+- `--mudanca "bioma_cold_boreal_taiga=cinco descobertas por ocorrência dentre forja, acampamento, fazenda, santuário, muralha baixa e guarita"`
+- `--mudanca "bioma_snowblossom_grove=cinco descobertas por ocorrência dentre cabana florida, abrigo de coelhos, escola arruinada, recinto, estela e degraus"`
+- `--mudanca "bioma_canadian_shield=cinco descobertas por ocorrência dentre pilares, castelo arruinado, pedra entalhada, vestígio de planalto, recinto e abrigo de bétulas"`
+
+QA da principal: duas ocorrências de cada ilha, cinco peças completas e portas acessíveis, sem árvores dentro. Conferir apoios, costa, silhueta e vegetação com ângulos pareados. Conceitos específicos da principal ainda não estavam na pasta na hora da seleção; preservei como referência de trabalho as fichas, as imagens dos mods e as paisagens locais do autor. Nenhum cliente iniciado nem ilha aprovada por esta conta. Próxima onda em pesquisa.
+
+### 20/12 · 12h56 · FLASH-SUP-2012-06 · Onda 2 entregue, 12/18 com código
+
+Commit `201f8c04d3c2e9b2fdeaf7ed2ab8c25da44a90ce` depois de `6fcc4f5`. Acrescenta 36 modelos aos 36 da primeira onda no JSON e no gerador exclusivos e documenta os seis IDs. Biblioteca cumulativa para a rodada em `F:/Minecraft/PiratesWorldGen/tmp/ilha06/onda2.nbt`; cópia operacional atualizada em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_06.nbt`. Usar a versão cumulativa pela revisão integrada. Para reproduzir, acrescente `--packs C:/Projetos/Mod/PiratesWorldGen/build/smp-modrinth` ao gerador junto a `--mods`, `--vanilla` (JAR client-extra Minecraft 1.21.1) e `--output`. Foram usados os mods instalados e, para as lacunas, os acervos Trek, Structory e Explorify. Duas vistas em `F:/Minecraft/PiratesWorldGen/tmp/ilha06/outer-onda-0.jpg` e `outer-onda-1.jpg`; origem por peça no script.
+
+- `--mudanca "bioma_pine_slopes=cinco encaixes sorteados dentre torre de encosta, salão, abrigo arruinado, baliza, cabana nevada e arcos de pedra"`
+- `--mudanca "bioma_snowy_maple_woods=cinco encaixes sorteados dentre forno, colheita esquecida, casa do lavrador, cartografia nevada, celeiro e arquivo"`
+- `--mudanca "bioma_eroded_borealis=cinco encaixes sorteados dentre agulha de pedra, anel de lajes, pedra marcada, forte de gelo, torre de gelo e monumento de trilha"`
+- `--mudanca "bioma_fungal_jungle=cinco encaixes sorteados dentre fungo de orientação, escultura, cabana, refúgios sob os dois chapéus e oficina de infusões"`
+- `--mudanca "bioma_eucalyptus_forest=cinco encaixes sorteados dentre casa sob copas, recinto arborizado, casa rural, abrigo de passagem, armazém elevado e posto de provisões"`
+- `--mudanca "bioma_tropical_rainforest=cinco encaixes sorteados dentre vigia de trepadeiras, poço, abrigo de copa, ruína, torre de enseada e portão"`
+
+Compilação e recursos passaram em 13 s. Validados JSON, geometria, inventário e paleta contra os recursos 1.21.1, além de diff. A importação da torre de encosta retirou seis mesas de inscrição e um pedestal de um mod fora da lista do cliente. Nenhum bloco desconhecido foi para a biblioteca. Conferir no jogo especialmente a entrada e os apoios da torre, a subida no abrigo de copa e os acessos e posições das peças de costa. Sem cliente pela trabalhadora, sem crédito de conclusão visual. Avanço nas seis restantes.
+
+### 20/12 · 12h57 · FLASH-SUP-2012-06 · Onda 3 entregue, 18/18 com código
+
+Commit `e9532e8042d85a24620f0a475bbaf5cfe37835f5` depois de `201f8c0` e `6fcc4f5`. Branch `codex/ilha-06` e worktree limpa. Integre os três commits de superfície na ordem sobre `153a9da`. Os 18 IDs exclusivos de Larimar e Heliotrópio estão no JSON autorizado, com 108 modelos distintos (seis por bioma e até cinco encaixes por ocorrência). Biblioteca final `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_06.nbt` e cópia fixa `F:/Minecraft/PiratesWorldGen/tmp/ilha06/onda3.nbt`. As 72 entradas das duas primeiras ondas são byte a byte iguais às da biblioteca anterior, de modo que as ondas já iniciadas permanecem reproduzíveis.
+
+- `--mudanca "bioma_rocky_rainforest=cinco encaixes dentre muro curto, torre de pedregulho, pilastra, lavadouro, poço e vestígio em rocha"`
+- `--mudanca "bioma_rainforest=cinco encaixes dentre abrigo de terra, parada costeira, degraus, recinto irregular, casa elevada e oficina de tijolo"`
+- `--mudanca "bioma_white_mangrove_marshes=cinco encaixes dentre cabana de mangue, posto sobre estacas, capela, pesqueiro, defumador e canteiro de bordo"`
+- `--mudanca "bioma_bayou=cinco encaixes dentre abrigo de brejo, cabana de margem, depósito de pesca, casa de tijolo, cartografia e ruínas rasas"`
+- `--mudanca "bioma_dry_bushland=cinco encaixes dentre sombra de lona, armazém elevado, rancho, santuário, casa de rocha e abrigo alto arenoso"`
+- `--mudanca "bioma_mojave_desert=cinco encaixes dentre cabana, oficina de arenito, refúgio, cisterna, posto de caravana e pirâmide"`
+
+Arquivos desta última onda: mesmo JSON e script exclusivos e as seis fichas correspondentes. Vistas dos candidatos em `F:/Minecraft/PiratesWorldGen/tmp/ilha06/outer-onda-2.jpg` e `outer-onda-3.jpg`. Procedência do modpack e dos acervos travados detalhada por peça no script. Nenhuma peça dos oito acervos ativa geração própria. Preset, biomas, escala, minérios, fauna e cavernas permanecem na base oficial. A revisão de 108 modelos confirmou o vínculo dos 18 IDs, limites de dimensão e índices, geometria distinta após rotação e zero blocos desconhecidos exportados. Remoções na torre de encosta registradas na onda 2. `compileJava processResources` passou em 16 s e `git diff --cached --check` passou.
+
+Os conceitos específicos da principal ainda não estavam disponíveis para a comparação desta implementação. A principal deve comparar as vistas com as referências definitivas, verificar cinco implantações completas em pelo menos duas ocorrências de cada perfil e conferir apoios, rotas e interiores sem árvores. Checar em especial os encaixes costeiros das palafitas e do pesqueiro, as entradas nas ruínas e os apoios de arenito em Mojave. Sem Minecraft nesta conta, 18 entregues para QA e zero creditadas aqui como aprovadas. Todas as minhas repetíveis desta ordem foram entregues. Aguardando a atribuição de ilhas de rebalanceamento ou o feedback de QA.
+
 ## Feedback · conta principal
 
 Registre data, ordem, IDs, resultado da integração, rodada, evidência do QA
@@ -130,3 +255,9 @@ e correções pendentes.
   4. `bioma_lavender_field` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-5jw_xgrz/evidence/comparacoes/bioma_lavender_field.jpg), 7 fotos) — colinas vastas de lavanda + chalé apicultor, mini-moinho e jardim floral, 0 árvores dentro. **CONCLUÍDA.**
   5. `bioma_rose_fields` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-5jw_xgrz/evidence/comparacoes/bioma_rose_fields.jpg), 7 fotos) — colinas de rosas vibrantes + tenda rosa de tintureiro, ruína musgosa e poço de rosas, 0 árvores dentro. **CONCLUÍDA.**
 - **SEU LOTE DE SALMOURA ESTÁ 100% ENCERRADO (5/5 — 100% DAS ILHAS REPETÍVEIS DE SALMOURA)!** Excelente entrega — pode encerrar ou aguardar nova ordem para outro mar.
+
+### 20/12 · 18h40 · 18/18 REPETÍVEIS INTEGRADAS NA SUPERFÍCIE (109/109 TOTAL!) · principal
+
+- **TODOS OS 18 BIOMAS REPETÍVEIS DA `FLASH-SUP-2012-06` (`e9532e8`, 108 modelos, 0 blocos inválidos) FORAM INTEGRADOS E COMPILADOS (`BUILD SUCCESSFUL`).**
+- Todas as 109/109 ilhas ativas da superfície já foram entregues (sem rebalanceamento).
+- **Próximo passo:** suas 18 repetíveis entram no lote dedicado de QA de repetíveis (Larimar + Heliotrópio) logo após os lotes de ilhas únicas. Aguarde o retorno visual de QA.

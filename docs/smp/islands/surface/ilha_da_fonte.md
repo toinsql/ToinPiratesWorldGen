@@ -1,0 +1,20 @@
+# ilha_da_fonte
+
+- **Ilha** · Ocupação pontual. Fontes minerais com abrigo de madeira e exploração de grutas.
+- **Peças** · Marco e descobertas abaixo, com implantação por seed e proteção do motor antes da vegetação.
+- **Vistas** · Ver o aclive, terraços claros com água e entrada da gruta no nível da praia. Conceito em `docs/smp/references/conceitos/ilha_da_fonte.jpg`.
+- **Prova de conclusão** · Percorrer água baixa → pavilhão → nascente → gruta e conferir acesso e contenção das bacias. Os terraços minerais em cascata continuam pendentes.
+
+## Seleção
+
+As bases de bathhouse do When Dungeons Arise são partes fechadas. A bacia circular do acervo do autor é uma peça inteira, mas não substitui os terraços claros da referência.
+
+Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 prévias). Modelos do modpack e da biblioteca permanecem em NBT local. A disponibilidade local não autoriza redistribuir os arquivos. A prova em jogo e a aprovação cabem à principal.
+
+- `fonte_bacia_de_pedra` · Structure Pack · `grand-deepslate-fountain.nbt` · 27×14×27 · prévia `8b6ccb12`.
+- `fonte_pavilhao` · create_ltab-4.1.1.jar · `data/create_ltab/structure/plains/watermill.nbt` · 24×11×26 · prévia `b991534b`.
+- `fonte_gruta_mineral` · create_ltab-4.1.1.jar · `data/create_ltab/structure/cave_ruins/cave_ruin1.nbt` · 12×7×12 · prévia `612e18a7`.
+- `fonte_fissura` · MoogsVoyagerStructures-universal-1.21-5.2.1.jar · `data/mvs/structure/1_21_0/other_decoration/mine_with_campsite.nbt` · 28×15×48 · prévia `c6a5036e`.
+- `fonte_nascente` · MoogsVoyagerStructures-universal-1.21-5.2.1.jar · `data/mvs/structure/1_21_0/well/rare_well/rare_well_upper.nbt` · 9×9×8 · prévia `cc99d5d0`.
+- `fonte_abrigo` · MoogsVoyagerStructures-universal-1.21-5.2.1.jar · `data/mvs/structure/1_21_0/other_decoration/campsite.nbt` · 19×8×13 · prévia `907c8d16`.
+- `fonte_poco` · create_ltab-4.1.1.jar · `data/create_ltab/structure/pillage/houses/plains_fountain_01.nbt` · 9×4×9 · prévia `939165ba`.

@@ -1280,24 +1280,66 @@ public final class NaturalClientQa {
             LogUtils.getLogger().warn("SMP native biome {} {}", id, actual);
             SmpPorts district = SmpPorts.get(island.biomeIndex());
             var outerDef = source.chart().definition(island);
-            java.util.List<SmpOuterSeas.Placed> outerPlaced = SmpOuterSeas.isOuterSurface(outerDef)
-                    ? generator.outerSeas.plan(generator, island, outerDef, level, random) : java.util.List.of();
-            if (!outerPlaced.isEmpty()) {
-               var first = outerPlaced.getFirst().site();
-               x = first.x();
-               z = first.z();
-               int ly = first.y();
-               views.add(new Shot(id + "-destino",
-                       new Vec3(x + 28, ly + 22, z + 38),
-                       new Vec3(x + 0.5, ly + 6, z + 0.5), false));
-               int extraShots = 0;
-               for (int oi = 1; oi < outerPlaced.size() && extraShots < 6; oi++) {
-                  var os = outerPlaced.get(oi).site();
-                  views.add(new Shot(id + "-posto-" + os.name(),
-                          new Vec3(os.x() + 18, os.y() + 14, os.z() + 24),
-                          new Vec3(os.x() + 0.5, os.y() + 4, os.z() + 0.5), false));
-                  extraShots++;
+            if (SmpOuterSeas.isOuterSurface(outerDef)) {
+               java.util.List<SmpOuterSeas.Placed> outerPlaced = generator.outerSeas.plan(generator, island, outerDef, level, random);
+               int lx = x, lz = z;
+               int ly = Math.max(64, generator.getBaseHeight(lx, lz, Types.WORLD_SURFACE_WG, level, random));
+               int span = 24, mh = 18;
+               if (!outerPlaced.isEmpty()) {
+                  for (var op : outerPlaced) {
+                     var os = op.site();
+                     LogUtils.getLogger().warn("SMP outer {} {} x={} y={} z={} turn={}", id, os.name(), os.x(), os.y(), os.z(), os.turn());
+                  }
+                  var first = outerPlaced.getFirst().site();
+                  lx = first.x();
+                  ly = first.y();
+                  lz = first.z();
+                  span = Math.max(first.model().width(), first.model().length());
+                  mh = 8;
+                  for (var c : first.model().cells()) if (c.y() > mh) mh = c.y();
+                  double dDist = Math.max(30.0, span * 0.72 + 18.0);
+                  double dEyeY = Math.min(312.0, ly + Math.max(18.0, mh * 0.65 + 10.0));
+                  double dLookY = Math.min(310.0, ly + Math.max(5.0, mh * 0.38));
+                  views.add(new Shot(id + "-destino",
+                          new Vec3(lx + dDist * 0.68, dEyeY, lz + dDist),
+                          new Vec3(lx + 0.5, dLookY, lz + 0.5), false));
+                  int extraShots = 0;
+                  int step = Math.max(1, (outerPlaced.size() - 1) / 4);
+                  for (int oi = 1; oi < outerPlaced.size() && extraShots < 4; oi += step) {
+                     var os = outerPlaced.get(oi).site();
+                     int oSpan = Math.max(os.model().width(), os.model().length());
+                     int oH = 6;
+                     for (var c : os.model().cells()) if (c.y() > oH) oH = c.y();
+                     double oDist = Math.max(18.0, oSpan * 0.72 + 10.0);
+                     views.add(new Shot(id + "-posto-" + os.name(),
+                             new Vec3(os.x() + oDist * 0.65, Math.min(312.0, os.y() + Math.max(12.0, oH * 0.65 + 7.0)), os.z() + oDist),
+                             new Vec3(os.x() + 0.5, os.y() + Math.max(3.0, oH * 0.35), os.z() + 0.5), false));
+                     extraShots++;
+                  }
                }
+               double pDist = Math.max(68.0, span * 1.15 + 46.0);
+               views.add(new Shot(id + "-panorama",
+                       new Vec3(lx + pDist * 0.62, Math.min(316.0, ly + Math.max(58.0, mh + 42.0)), lz + pDist),
+                       new Vec3(lx + 0.5, Math.min(300.0, ly + Math.max(8.0, mh * 0.3)), lz + 0.5), false));
+               int gOff = span / 2 + 18;
+               int gy = Math.max(65, generator.getBaseHeight(lx, lz + gOff, Types.WORLD_SURFACE_WG, level, random) + 2);
+               views.add(new Shot(id + "-chao",
+                       new Vec3(lx + 0.5, Math.min(312.0, gy), lz + gOff + 0.5),
+                       new Vec3(lx + 0.5, Math.min(308.0, ly + Math.max(6.0, mh * 0.36)), lz + 0.5), false));
+               int coastOff = (int) r + 150 + Math.abs(lz - island.z());
+               while (coastOff > 0 && island.interior(lx, lz + coastOff) < 0.0) coastOff--;
+               int seaOff = coastOff + 42;
+               int seaZ = lz + seaOff;
+               double seaLookZ = seaOff > 190 ? (lz + Math.max(0, coastOff - 36)) : (lz + 0.5);
+               int shoreY = Math.max(70, generator.getBaseHeight(lx, (int) seaLookZ, Types.WORLD_SURFACE_WG, level, random) + 12);
+               views.add(new Shot(id + "-mar",
+                       new Vec3(lx + 0.5, 72.0, seaZ + 0.5),
+                       new Vec3(lx + 0.5, seaOff > 190 ? shoreY : Math.min(300.0, Math.max(72.0, ly + mh * 0.38)), seaLookZ), false));
+               double nDist = Math.max(32.0, span * 0.78 + 18.0);
+               views.add(new Shot(id + "-noite",
+                       new Vec3(lx + nDist * 0.72, Math.min(312.0, ly + Math.max(20.0, mh * 0.58 + 10.0)), lz + nDist * 0.92),
+                       new Vec3(lx + 0.5, Math.min(308.0, ly + Math.max(6.0, mh * 0.38)), lz + 0.5), false));
+               continue;
             }
             if(SmpClownPlacement.active(source,island)) {
                var arena=generator.clownPlacement.plan(generator,island,level,random);

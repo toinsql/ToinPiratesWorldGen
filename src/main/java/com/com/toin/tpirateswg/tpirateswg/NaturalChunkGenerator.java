@@ -512,6 +512,14 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
         if (custom(chunk)) {
             SmpLandmarks.decorate(source,chunk);
+            if(source.chart()!=null && source.chart().atlas.version()==2) {
+                var cp=chunk.getPos();
+                var island=source.layout().cellAt(cp.getMiddleBlockX(),cp.getMiddleBlockZ());
+                var definition=source.chart().definition(island);
+                if(SmpOuterSeas.isOuterSurface(definition))
+                    outerSeas.beforeVegetation(this,island,definition,level,
+                            level.getLevel().getChunkSource().randomState(),chunk);
+            }
             SmpEcology.ores(source,chunk);
             return;
         }

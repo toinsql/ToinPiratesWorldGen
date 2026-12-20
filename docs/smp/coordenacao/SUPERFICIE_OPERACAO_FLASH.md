@@ -158,3 +158,17 @@
 | 16 | `bioma_bayou` | heliotropio | `biomesoplenty:bayou` | frog, crocodile, pig / coal_ore, copper_ore | Repetível: manter bioma/fauna/minérios/caverna (`lush_caves`) + pool de **6–8 estruturas variadas** (`pickDiscoveries: 5`) variando por ocorrência. | Pendente |
 | 17 | `bioma_dry_bushland` | heliotropio | `regions_unexplored:dry_bushland` | rabbit, husk, armadillo / gold_ore, iron_ore | Repetível: manter bioma/fauna/minérios/caverna (`lush_caves`) + pool de **6–8 estruturas variadas** (`pickDiscoveries: 5`) variando por ocorrência. | Pendente |
 | 18 | `bioma_mojave_desert` | heliotropio | `biomeswevegone:mojave_desert` | husk, roadrunner / redstone_ore, copper_ore | Repetível: manter bioma/fauna/minérios/caverna (`dripstone_caves`) + pool de **6–8 estruturas variadas** (`pickDiscoveries: 5`) variando por ocorrência. | Pendente |
+
+## Atualização 20/12 · 18h40 · 109/109 Integradas e QA em Lote Iniciado
+
+- **Implementação e integração:** **109/109 (100%)** integradas no branch `codex/integracao-salmoura-1912` (`793` modelos NBT sanitizados para MC 1.21.1, `0` blocos inválidos, `BUILD SUCCESSFUL`).
+  - `ilha-01`: 18/18 integradas (145 modelos)
+  - `ilha-02`: 18/18 integradas (140 modelos; `jigsaw` sanitizado + patch `custom` em `NaturalChunkGenerator`)
+  - `ilha-03`: 18/18 integradas (142 modelos; autorizada ordem `FLASH-SUP-UPGRADE-03` para 4 marcos próprios em `ilha_da_fonte`, `ilha_da_cachoeira`, `ilha_de_poseidon`, `ilha_das_sereias`)
+  - `ilha-04`: 18/18 integradas (130 modelos; `jigsaw`/`cataclysm`/`irons_*` sanitizados para vanilla 1.21.1)
+  - `ilha-05`: 19/19 integradas (128 modelos; patch `custom` para `ilha_do_vulcao`)
+  - `ilha-06`: 18/18 repetíveis integradas (108 modelos)
+- **Referências visuais (`docs/smp/references/conceitos/`):** **38/91** prontas (18 via Flow + 20 de Heliotrópio importadas de `PRINCIPALVEJA`).
+- **QA em andamento:**
+  - `LARIMAR-A` (14 ilhas): rodando agora na seed `2235`.
+  - Próximos lotes planejados (0 retestes): `LARIMAR-B` (11 ilhas de Larimar + 4 upgrades da `ilha-03` assim que prontos), `HELIOTROPIO-A` (19 ilhas), `HELIOTROPIO-B` (19 ilhas), `POLOS-A` (12 Américio + 12 Selênio em 2 lotes de 12), `REPETIVEIS-06` (18 biomas).

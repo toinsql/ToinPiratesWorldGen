@@ -2,6 +2,80 @@
 
 ## Ordens · conta principal
 
+### 20/12 · 12h35 · ORDEM `FLASH-SUP-2012-01` · OPERAÇÃO FLASH SUPERFÍCIE (18 ilhas — Larimar, Heliotrópio e Polos)
+
+> **OPERAÇÃO FLASH — SUPERFÍCIE COMPLETA (LARIMAR, HELIOTRÓPIO, AMÉRICIO E SELÊNIO) · 20/12/2026**
+> **Base Git obrigatória (SEM CONFLITOS):** `codex/integracao-salmoura-1912` @ `153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f` (faça `git fetch` / `git merge 153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f` ou crie sua nova branch a partir de `153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f`!).
+> Ver mapa integral de todas as 109 ilhas ativas em `docs/smp/coordenacao/SUPERFICIE_OPERACAO_FLASH.md` e `docs/smp/coordenacao/fila-superficie.json`.
+
+**REGRAS ABSOLUTAS (LEIA E EXECUTE SEM DESVIO):**
+1. **ZERO ajustes finos.** Se um detalhe pequeno ficou imperfeito, **deixe assim** e avance.
+2. **ÚNICA proteção obrigatória:** **árvores/vegetação NUNCA podem nascer dentro de estruturas.** O motor `SmpOuterSeas.java` já roda TODAS as suas peças em `beforeVegetation` + `SmpOutpostGuard` automaticamente!
+3. **ESCALA AMPLIADA E FIDELIDADE À REFERÊNCIA:** Larimar e Heliotrópio agora têm diâmetro **1.500–2.100 blocos** (monumentais até 2.900); **Polos (Américio e Selênio) têm 2.000–2.700+ blocos!** Sem mini-versões! Conferir as referências geradas pela principal via Flow MCP em `docs/smp/references/conceitos/<id>.png` (estão sendo salvas em rajada agora; não espere todas chegarem para começar a pesquisa/seleção nos mods, 8 acervos e `F:/Structure Pack`!).
+4. **MUITAS ESTRUTURAS ALEATÓRIAS INTERESSANTES:** cada ilha única deve ter **1 marco principal em escala cheia** (+ `cluster` de 3–8 prédios quando povoada/complexo) + **5–8 descobertas aleatórias interessantes** (`discoveries`) coerentes com o tema/bioma!
+5. **ESTRUTURAS PRÓPRIAS (gerador Python → NBT):** permitidas **SOMENTE quando necessário** (ex.: ossadas de baleia, cruz gigante, asas de anjo, flores/cactos gigantes, navio congelado, pirâmide/esfinge, torre/relógio especial) **E SOMENTE se ficarem realmente bonitas e cinematográficas** — não gaste tempo onde já existe estrutura pronta excelente nos mods instalados, 8 acervos ou `F:/Structure Pack`!
+6. **ARQUIVOS EXCLUSIVOS (ZERO CONFLITOS ENTRE CONTAS):**
+   - Edite SOMENTE:
+     - `src/main/resources/data/tpirateswg/outer_seas/ilha_01.json`
+     - `tools/outer_ilha_01.py` (gera `run/config/tpirateswg/smp-structures/outer_ilha_01.nbt`)
+     - Opcionalmente fichas curtas em `docs/smp/islands/surface/<id>.md` (sem atrasar código!).
+   - **NÃO edite arquivos Java compartilhados** salvo necessidade extrema via patch separado em `tools/`.
+7. **REGRA DE OURO DOS NBTs (EVITA CRASH DE CLIENTE):**
+   - `PYTHONPATH="F:/Minecraft/PiratesWorldGen/tmp/ilha06-python"` (tem `nbtlib` + `numpy`).
+   - **FILTRE TODOS OS BLOCOS DESCONHECIDOS!** Só permita blocos vanilla **Minecraft 1.21.1** (ou mods carregados: `biomesoplenty`, `biomeswevegone`, `regions_unexplored`, `create`, `tpirateswg`). **REMOVA ou substitua** qualquer bloco de mod não carregado no cliente `--biomes` (ex.: `bountiful:*`, `fishermans_haven:*`, `dungeons_arise:*`, `supplementaries:*`) e qualquer bloco 1.21.4+ (`minecraft:bush`, `minecraft:pale_*`, `minecraft:iron_chain` → `minecraft:chain`, `minecraft:*_shelf` → `minecraft:bookshelf`, `jigsaw`, `structure_block`, `barrier`, `spawner`).
+   - Limpe `Properties` ao trocar de bloco!
+8. **ESQUEMA DO JSON (`SmpOuterSeas.java`):**
+   ```json
+   [
+     {
+       "id": "exemplo_ilha",
+       "library": "outer_ilha_01",
+       "contour": "natural",
+       "landmark": { "model": "meu_marco", "ground": "coast", "maxSlope": 4, "supportDepth": 8, "supportBlock": "minecraft:cobblestone", "waterline": 0, "minInland": 25, "maxInland": 180, "turn": -1 },
+       "cluster": [
+         { "model": "casa_1", "ground": "land", "minRadius": 28, "maxRadius": 110, "maxSlope": 4, "supportDepth": 6, "supportBlock": "minecraft:stone_bricks", "turn": -1 }
+       ],
+       "discoveries": [
+         { "model": "descoberta_1", "ground": "land", "minRadius": 120, "maxRadius": 550, "maxSlope": 4, "supportDepth": 8, "turn": -1 }
+       ],
+       "pickDiscoveries": 0,
+       "loot": "minecraft:chests/shipwreck_supply",
+       "villagers": 0
+     }
+   ]
+   ```
+   - `contour`: `"natural"`, `"cove"`, `"ring"`, `"star"`, `"skull"`, `"whirlpool"`, `"hand"`, `"split"`, `"archipelago"`.
+   - `ground`: `"land"`, `"coast"`, `"peak"`, `"tidal"`, `"floating"` (usa `waterline`), `"submerged"`.
+   - `turn`: `-1` = aleatório por seed (ou `0..3` fixo).
+   - `villagers`: `> 0` spawna aldeões automaticamente nas camas das construções!
+9. **ENTREGA EM ONDAS RÁPIDAS + REBALANCEAMENTO:**
+   - **Entregue commits a cada 4–6 ilhas prontas** (validando JSON, rodando seu script `.py` para gerar `outer_ilha_01.nbt` em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_01.nbt` + conferindo zero blocos desconhecidos + `compileJava processResources`) e registre na seção **Devolutivas** com `--mudanca` por ID!
+   - **Quando você terminar 100% da sua lista, avise imediatamente:** a principal transferirá ilhas das contas mais carregadas para você até fecharmos **109/109**!
+   - **Nunca inicie o Minecraft pela trabalhadora** (QA é exclusivo da principal).
+
+**Sua lista exclusiva (18 ilhas — comece pela Onda 1 com as 5–6 primeiras agora!):**
+1. **`ilha_de_gelo`** (larimar · `regions_unexplored:frozen_tundra` · shape `natural`)
+2. **`ilha_iceberg`** (larimar · `biomeswevegone:shattered_glacier` · shape `natural`)
+3. **`montanhas_de_gelo`** (larimar · `regions_unexplored:icy_heights` · shape `natural`)
+4. **`ilha_nevada`** (larimar · `biomeswevegone:howling_peaks` · shape `natural`)
+5. **`ilha_de_neve`** (larimar · `biomesoplenty:snowy_coniferous_forest` · shape `natural`)
+6. **`ilha_de_natal`** (larimar · `biomesoplenty:snowy_maple_woods` · shape `natural`)
+7. **`ilha_das_cobras`** (heliotropio · `biomesoplenty:fungal_jungle` · shape `natural`)
+8. **`ilha_dos_macacos`** (heliotropio · `biomeswevegone:tropical_rainforest` · shape `natural`)
+9. **`selva_exotica`** (heliotropio · `biomesoplenty:rocky_rainforest` · shape `natural`)
+10. **`little_garden`** (heliotropio · `regions_unexplored:rainforest` · shape `natural`)
+11. **`ilha_jurassica`** (heliotropio · `biomeswevegone:fragment_jungle` · shape `natural`)
+12. **`ilha_dos_insetos`** (heliotropio · `regions_unexplored:old_growth_bayou` · shape `natural`)
+13. **`ilha_das_aranhas`** (heliotropio · `biomesoplenty:spider_nest` · shape `natural`)
+14. **`ilha_do_inverno_eterno`** (americio · `regions_unexplored:frozen_pine_taiga` · shape `natural`)
+15. **`ilha_do_ultimo_farol`** (americio · `biomesoplenty:cold_desert` · shape `natural`)
+16. **`ilha_dos_navios_congelados`** (americio · `biomeswevegone:shattered_glacier` · shape `natural`)
+17. **`biblioteca_sob_o_gelo`** (americio · `regions_unexplored:icy_heights` · shape `natural`)
+18. **`santuario_da_asa_norte`** (americio · `biomeswevegone:shattered_glacier` · shape `natural`)
+
+---
+
+
 ### 20/12 · 10h05 · ORDEM `FLASH-2012-01` · OPERAÇÃO FLASH (PRAZO ABSOLUTO: 1 HORA — ATÉ 11h05 -03:00)
 
 > **ORDEM DIRETA DO AUTOR — NÃO É META, É PRAZO OBRIGATÓRIO: TERMINAR TUDO ATÉ 11h05 -03:00.**
@@ -192,6 +266,50 @@ Conferi as quatro bibliotecas privadas novas, sem jigsaws nas peças e sem inven
 
 Pedidos de imagem pendentes na principal: sala em forma de harpa da Música e estaleiro aberto da Ilha dos Homens.
 
+
+### 20/12 · FLASH-SUP-2012-01 · Retomada da Onda 1
+
+- ilha-01 · Base 153a9da6cbc8e12ec2d1e20d5cabcdbbe9a9499f · branch codex/ilha-01-superficie · worktree C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta8/codex/worktrees/ilha-01-superficie/PiratesWorldGen, anexada a este chat. A worktree anterior mantém os arquivos de Salmoura.
+- A primeira extração completa falhou por falta de espaço em C:. O checkout esparso terminou na base exigida. O verificador smp_island.py no compartilhado falha na linha 654 de Reino Central antes de chegar aos IDs consultados. Prossigo em paralelo com ficha da operação, plano mestre, referências disponíveis e acervos.
+
+### 20/12 · FLASH-SUP-2012-01 · Entrega da Onda 1 · 6 ilhas de Larimar
+
+- Commit `34308a9` em `codex/ilha-01-superficie`, base `153a9da`. Arquivos autorizados `src/main/resources/data/tpirateswg/outer_seas/ilha_01.json`, `tools/outer_ilha_01.py` e as seis fichas correspondentes. Biblioteca da onda em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_01.nbt` e cópia estável com os renders em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/superficie-onda-1-entrega`. SHA-256 `79422740d4fc29968d759d01ccb77f3bb60cae3e55764ec967b50b5d3ec6b322`.
+- Verificações locais: `compileJava processResources` passou na base, JSON e biblioteca com correspondência exata de 52 modelos, seis descobertas distintas por ID, paletas checadas contra o JAR vanilla 1.21.1 e `git diff --check` limpo. Uma busca geométrica nos blocos do iceberg encontrou 1.604 posições alcançáveis do deck à câmara seca. As dimensões e o interior em jogo seguem para inspeção da principal.
+- Fontes e decisões por ID nas fichas e no gerador. Moogs, T&T, When Dungeons Arise e Nordic instalados, mais CTOV, Structory, Explorify, YUNG e Trek dos acervos. O iceberg e o pinheiro foram modelados pelas referências da principal. As demais peças são templates extraídos. A mina cúbica Nordic foi descartada em favor da entrada aberta com trilhos Moogs.
+- `--mudanca "ilha_de_gelo=Lago compacto na costa da tundra e seis vestígios de exploração gelada"`. Conferir a vista marítima e a ligação da margem do lago com os pontos de exploração.
+- `--mudanca "ilha_iceberg=Iceberg 111 × 76 × 83 com gruta seca, canal, ancoradouro e seis descobertas"`. Conferir plano de água, entrada a pé e saída por barco. Os dois abrigos externos procuram margem rasa.
+- `--mudanca "montanhas_de_gelo=Entrada elevada de mina com trilhos, oficina e seis passagens e postos nas encostas"`. Conferir o acesso à galeria e o encaixe das pontes.
+- `--mudanca "ilha_nevada=Torre costeira na encosta nevada e seis refúgios e ruínas dispersos"`. Conferir visada e preservação das árvores entre as peças.
+- `--mudanca "ilha_de_neve=Cabana de caçadores entre coníferas com gruta, mirante e seis descobertas silvestres"`. Conferir interiores e circulação.
+- `--mudanca "ilha_de_natal=Pinheiro iluminado de 45 blocos com presentes, vila de cinco construções e seis descobertas festivas"`. Conferir o desembarque, os moradores e a iluminação da vila.
+
+
+### 20/12 · FLASH-SUP-2012-01 · Entrega da Onda 2 · seis ilhas de Heliotrópio
+
+- Commit `7b36494` em `codex/ilha-01-superficie` após `34308a9`. Mesmo JSON e gerador exclusivos, mais seis fichas. Biblioteca cumulativa com 99 modelos em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_01.nbt`. Cópia estável e pares 3D em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/superficie-onda-2-entrega`. SHA-256 `929f498f6f810edeca657b0cc5108dc918ca42d64565fed76bb13ed6f221f92c`.
+- `compileJava processResources` passou, JSON e NBT coerentes e sem blocos fora do catálogo vanilla 1.21.1. Seis descobertas distintas por ID. As fichas e o gerador têm as fontes instaladas, de acervo e os descartes. Os conceitos locais destes seis IDs não estavam na pasta durante a seleção. Conferir a correspondência visual quando estiverem disponíveis. Testes em jogo cabem à principal.
+- `--mudanca "ilha_das_cobras=Serpente de alvenaria musgosa com câmara acessível sob a boca e seis descobertas fúngicas"`.
+- `--mudanca "ilha_dos_macacos=Praça habitada nas copas com cinco lotes de serviço, cais e seis descobertas arbóreas"`. Conferir escadas e continuidade entre as copas dos lotes.
+- `--mudanca "selva_exotica=Templo na selva rochosa com seis ruínas e formações descobertas entre as copas"`.
+- `--mudanca "little_garden=Carcaça gigante caminhável entre as costelas e seis descobertas pré-históricas na selva"`.
+- `--mudanca "ilha_jurassica=Esqueleto axial ampliado e seis estações de escavação incluindo crânio e costelas separados"`.
+- `--mudanca "ilha_dos_insetos=Cupinzeiros de terracota com câmara de favos e seis descobertas no bayou"`.
+
+
+### 20/12 · FLASH-SUP-2012-01 · Onda 3 entregue · 18/18 implementadas
+
+- Commit `06eab6a` em `codex/ilha-01-superficie`, após `7b36494` e `34308a9`. Escopo encerrado na trabalhadora com 18 perfis, 108 descobertas declaradas e 145 modelos exclusivos. O JSON, o gerador e as fichas estão no Git. Biblioteca cumulativa em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_01.nbt`. Cópia estável e imagens de dupla vista em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/superficie-onda-3-final`. SHA-256 `3511aa98a735eb9720345953a85614c0e45fd257c8d5a82d3778965785f3122e`.
+- `compileJava processResources` e `git diff --check` passaram. Todos os modelos do JSON existem uma vez no NBT, com posições válidas e paletas vanilla 1.21.1. Conferi a pirâmide de ouro, o sinalizador e o filtro de vidro com via aérea livre no NBT do farol. Nenhum cliente foi lançado. As fichas registram as referências que ainda não tinham aparecido na pasta, os descartes e as vistas necessárias. A fidelidade e a geração em jogo seguem para o QA da principal.
+- `--mudanca "ilha_das_aranhas=Ninho rochoso com teia suspensa, alcovas caminháveis e seis descobertas de mata"`. Verificar a circulação pelo ninho e as teias da geração natural.
+- `--mudanca "ilha_do_inverno_eterno=Arcos de gelo sobre abrigo e seis postos dispersos na taiga polar"`. Conferir a travessia dos vãos e o encaixe da costa.
+- `--mudanca "ilha_do_ultimo_farol=Farol de 68 blocos com luz dourada, casa habitável de faroleiro e seis achados na costa polar"`. Conferir a junção da torre, a escada, o feixe desde o mar e o morador.
+- `--mudanca "ilha_dos_navios_congelados=Capitânia e três escoltas aprisionadas no gelo com seis achados de salvamento no arquipélago"`. Conferir os quatro navios, decks e navegação dos canais.
+- `--mudanca "biblioteca_sob_o_gelo=Arquivo sob a abóbada de gelo com pórtico monumental, salão de estantes e seis postos de exploração"`. Percorrer o pórtico até as estantes e a volta ao exterior.
+- `--mudanca "santuario_da_asa_norte=Nave aberta entre duas asas de quartzo e gelo com seis estações de descoberta"`. Conferir a silhueta, os apoios e as seis estações.
+- As 18 atribuições da `FLASH-SUP-2012-01` estão entregues para integração. A ilha-01 está disponível para o rebalanceamento da Operação Flash assim que a principal publicar os IDs da próxima ordem.
+
+
 ## Feedback · conta principal
 
 
@@ -288,3 +406,10 @@ Cliente `x0_7xp0f` encerrou com 249 capturas (`BUILD SUCCESSFUL`). Comparações
   8. `ilha_dos_papagaios` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_dos_papagaios.jpg), 5 fotos) — floresta roxa de jacarandás até a praia (0 cogumelos aquáticos), 13 `SMP canopy nest` com ovo no galho (`ninho-1`), 12 papagaios + 4 descobertas selvagens. **CONCLUÍDA.**
   9. `ilha_do_ovo` ([comparação](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-0swdpabv/evidence/comparacoes/ilha_do_ovo.jpg), 8 fotos) — pastagens douradas com bosques + 2 galinheiros + ninho iluminado + celeiro de feno e 4 descobertas rurais (0 erros). **CONCLUÍDA.**
 - **SEU LOTE DE SALMOURA ESTÁ 100% ENCERRADO (9/9 — MAR DE SALMOURA 45/45 COMPLETO)!**
+
+### 20/12 · 18h40 · 18/18 INTEGRADA NA SUPERFÍCIE (109/109 TOTAL!) · principal
+
+- **TODAS AS 18 ILHAS DA `FLASH-SUP-2012-01` (`06eab6a`, 145 modelos, 0 blocos inválidos) FORAM INTEGRADAS E COMPILADAS (`BUILD SUCCESSFUL`).**
+- Não há rebalanceamento pendente porque todas as 6 trabalhadoras completaram 109/109 ilhas ativas da superfície!
+- **Próximo passo:** suas 6 ilhas de gelo/neve de Larimar entram agora no lote de QA `LARIMAR-A` (seed `2235`). Aguarde o retorno visual de QA — só chamaremos correção para defeito bloqueante ou árvores dentro de estruturas (ZERO ajustes finos).
+- **Novas referências do autor (`PRINCIPALVEJA`):** importados em `docs/smp/references/conceitos/` os conceitos de `ilha_das_cobras`, `ilha_dos_macacos`, `selva_exotica`, `little_garden`, `ilha_jurassica`, `ilha_dos_insetos`, `ilha_das_aranhas`.

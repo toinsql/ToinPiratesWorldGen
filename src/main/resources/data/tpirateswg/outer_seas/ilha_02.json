@@ -1,1 +1,1600 @@
-[]
+[
+  {
+    "id": "ilha_da_nevoa",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "da_nevoa_marco",
+      "ground": "coast",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20,
+      "maxInland": 220
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "da_nevoa_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_nevoa_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_nevoa_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_nevoa_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_nevoa_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_nevoa_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_da_escalada",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "da_escalada_marco",
+      "ground": "peak",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "da_escalada_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_escalada_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_escalada_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_escalada_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_escalada_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_escalada_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_da_tempestade",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "da_tempestade_marco",
+      "ground": "peak",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "da_tempestade_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_tempestade_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_tempestade_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_tempestade_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_tempestade_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_tempestade_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_eletrica",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "eletrica_marco",
+      "ground": "peak",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "eletrica_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "eletrica_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "eletrica_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "eletrica_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "eletrica_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "eletrica_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_do_relogio",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "do_relogio_marco",
+      "ground": "coast",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20,
+      "maxInland": 220
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "do_relogio_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_relogio_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_relogio_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_relogio_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_relogio_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_relogio_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_opalina",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "opalina_marco",
+      "ground": "coast",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20,
+      "maxInland": 220
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "opalina_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "opalina_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "opalina_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "opalina_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "opalina_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "opalina_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_das_flores_gigantes",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "das_flores_gigantes_marco",
+      "ground": "coast",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20,
+      "maxInland": 220
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "das_flores_gigantes_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "das_flores_gigantes_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "das_flores_gigantes_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "das_flores_gigantes_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "das_flores_gigantes_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "das_flores_gigantes_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/village/village_plains_house",
+    "villagers": 0
+  },
+  {
+    "id": "massive_garden",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "massive_garden_marco",
+      "ground": "land",
+      "maxSlope": 9,
+      "supportDepth": 12,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 45
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "massive_garden_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "massive_garden_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "massive_garden_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "massive_garden_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "massive_garden_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "massive_garden_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/jungle_temple",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_da_arvore_da_vida",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "da_arvore_da_vida_marco",
+      "ground": "land",
+      "maxSlope": 4,
+      "supportDepth": 4,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20,
+      "minRadius": 0,
+      "maxRadius": 18
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "da_arvore_da_vida_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_da_vida_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_da_vida_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_da_vida_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_da_vida_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_da_vida_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/jungle_temple",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_da_arvore_gigante",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "da_arvore_gigante_marco",
+      "ground": "coast",
+      "maxSlope": 10,
+      "supportDepth": 12,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 55,
+      "maxInland": 260
+    },
+    "cluster": [
+      {
+        "model": "da_arvore_gigante_nucleo_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "da_arvore_gigante_nucleo_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "da_arvore_gigante_nucleo_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "da_arvore_gigante_nucleo_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "da_arvore_gigante_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_gigante_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_gigante_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_gigante_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_gigante_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_arvore_gigante_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/village/village_savanna_house",
+    "villagers": 4
+  },
+  {
+    "id": "ilha_elefante",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "elefante_marco",
+      "ground": "coast",
+      "maxSlope": 9,
+      "supportDepth": 12,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 55,
+      "maxInland": 240
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "elefante_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "elefante_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "elefante_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "elefante_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "elefante_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "elefante_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/village/village_savanna_house",
+    "villagers": 0
+  },
+  {
+    "id": "jaya",
+    "library": "outer_ilha_02",
+    "contour": "skull",
+    "landmark": {
+      "model": "jaya_marco",
+      "ground": "tidal",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20
+    },
+    "cluster": [
+      {
+        "model": "jaya_nucleo_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "jaya_nucleo_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "jaya_nucleo_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "jaya_nucleo_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "jaya_nucleo_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "jaya_descoberta_1",
+        "ground": "floating",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550,
+        "waterline": 3
+      },
+      {
+        "model": "jaya_descoberta_2",
+        "ground": "floating",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550,
+        "waterline": 1
+      },
+      {
+        "model": "jaya_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "jaya_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "jaya_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "jaya_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_treasure",
+    "villagers": 5
+  },
+  {
+    "id": "ilha_dos_frutos_proibidos",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "dos_frutos_proibidos_marco",
+      "ground": "land",
+      "maxSlope": 7,
+      "supportDepth": 8,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 50
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "dos_frutos_proibidos_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_frutos_proibidos_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_frutos_proibidos_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_frutos_proibidos_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_frutos_proibidos_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_frutos_proibidos_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/jungle_temple",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_do_warden",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "do_warden_marco",
+      "ground": "coast",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 32,
+      "maxInland": 220
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "do_warden_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_warden_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_warden_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_warden_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_warden_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "do_warden_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/ancient_city",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_fantasma",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "fantasma_marco",
+      "ground": "coast",
+      "maxSlope": 10,
+      "supportDepth": 12,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 40,
+      "maxInland": 240
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "fantasma_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "fantasma_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "fantasma_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "fantasma_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "fantasma_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "fantasma_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/woodland_mansion",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_da_noite_impossivel",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "da_noite_impossivel_marco",
+      "ground": "coast",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20,
+      "maxInland": 220
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "da_noite_impossivel_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_noite_impossivel_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_noite_impossivel_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_noite_impossivel_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_noite_impossivel_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "da_noite_impossivel_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/pillager_outpost",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_dos_vampiros",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "dos_vampiros_marco",
+      "ground": "coast",
+      "maxSlope": 14,
+      "supportDepth": 16,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 60,
+      "maxInland": 260
+    },
+    "cluster": [
+      {
+        "model": "dos_vampiros_nucleo_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "dos_vampiros_nucleo_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "dos_vampiros_nucleo_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "dos_vampiros_nucleo_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      },
+      {
+        "model": "dos_vampiros_nucleo_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 120
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "dos_vampiros_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_vampiros_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_vampiros_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_vampiros_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_vampiros_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "dos_vampiros_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/woodland_mansion",
+    "villagers": 5
+  },
+  {
+    "id": "ilha_monocromatica",
+    "library": "outer_ilha_02",
+    "contour": "natural",
+    "landmark": {
+      "model": "monocromatica_marco",
+      "ground": "coast",
+      "maxSlope": 8,
+      "supportDepth": 10,
+      "supportBlock": "minecraft:cobblestone",
+      "turn": -1,
+      "minInland": 20,
+      "maxInland": 220
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "monocromatica_descoberta_1",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "monocromatica_descoberta_2",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "monocromatica_descoberta_3",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "monocromatica_descoberta_4",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "monocromatica_descoberta_5",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      },
+      {
+        "model": "monocromatica_descoberta_6",
+        "ground": "land",
+        "maxSlope": 5,
+        "supportDepth": 6,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minRadius": 90,
+        "maxRadius": 550
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/ruined_portal",
+    "villagers": 0
+  }
+]

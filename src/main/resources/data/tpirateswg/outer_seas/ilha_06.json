@@ -1,1 +1,1282 @@
-[]
+[
+  {
+    "id": "bioma_snowy_coniferous_forest",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "larimar_coniferous_watch",
+        "ground": "peak",
+        "minRadius": 170,
+        "maxRadius": 510,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_coniferous_cabin",
+        "ground": "land",
+        "minRadius": 120,
+        "maxRadius": 390,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_coniferous_sawmill",
+        "ground": "coast",
+        "minRadius": 260,
+        "maxRadius": 760,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 125
+      },
+      {
+        "model": "larimar_coniferous_timber",
+        "ground": "land",
+        "minRadius": 100,
+        "maxRadius": 420,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_coniferous_overgrown",
+        "ground": "land",
+        "minRadius": 280,
+        "maxRadius": 620,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_coniferous_hearth",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 520,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/igloo_chest"
+  },
+  {
+    "id": "bioma_frozen_tundra",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "larimar_tundra_fossil",
+        "ground": "coast",
+        "minRadius": 260,
+        "maxRadius": 780,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 125
+      },
+      {
+        "model": "larimar_tundra_well",
+        "ground": "land",
+        "minRadius": 150,
+        "maxRadius": 500,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_tundra_longboat",
+        "ground": "coast",
+        "minRadius": 280,
+        "maxRadius": 820,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 125
+      },
+      {
+        "model": "larimar_tundra_tent",
+        "ground": "land",
+        "minRadius": 150,
+        "maxRadius": 560,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_tundra_marker",
+        "ground": "peak",
+        "minRadius": 190,
+        "maxRadius": 640,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_tundra_beacon",
+        "ground": "coast",
+        "minRadius": 270,
+        "maxRadius": 780,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 125
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/igloo_chest"
+  },
+  {
+    "id": "bioma_frosted_taiga",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "larimar_frosted_keep",
+        "ground": "peak",
+        "minRadius": 200,
+        "maxRadius": 540,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_frosted_tower",
+        "ground": "land",
+        "minRadius": 170,
+        "maxRadius": 470,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_frosted_figure",
+        "ground": "coast",
+        "minRadius": 250,
+        "maxRadius": 750,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 125
+      },
+      {
+        "model": "larimar_frosted_arch",
+        "ground": "land",
+        "minRadius": 120,
+        "maxRadius": 490,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_frosted_crag",
+        "ground": "land",
+        "minRadius": 200,
+        "maxRadius": 550,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_frosted_altar",
+        "ground": "land",
+        "minRadius": 100,
+        "maxRadius": 430,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/igloo_chest"
+  },
+  {
+    "id": "bioma_cold_boreal_taiga",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "larimar_cold_boreal_smith",
+        "ground": "land",
+        "minRadius": 130,
+        "maxRadius": 420,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_cold_boreal_camp",
+        "ground": "coast",
+        "minRadius": 260,
+        "maxRadius": 720,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 125
+      },
+      {
+        "model": "larimar_cold_boreal_farm",
+        "ground": "land",
+        "minRadius": 170,
+        "maxRadius": 430,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_cold_boreal_shrine",
+        "ground": "land",
+        "minRadius": 280,
+        "maxRadius": 570,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_cold_boreal_wall",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 410,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_cold_boreal_turret",
+        "ground": "peak",
+        "minRadius": 200,
+        "maxRadius": 560,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/igloo_chest"
+  },
+  {
+    "id": "bioma_snowblossom_grove",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "larimar_snowblossom_house",
+        "ground": "coast",
+        "minRadius": 260,
+        "maxRadius": 750,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 125
+      },
+      {
+        "model": "larimar_snowblossom_hutch",
+        "ground": "land",
+        "minRadius": 130,
+        "maxRadius": 450,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_snowblossom_school",
+        "ground": "land",
+        "minRadius": 230,
+        "maxRadius": 570,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_snowblossom_court",
+        "ground": "land",
+        "minRadius": 240,
+        "maxRadius": 560,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_snowblossom_stela",
+        "ground": "land",
+        "minRadius": 150,
+        "maxRadius": 490,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_snowblossom_steps",
+        "ground": "land",
+        "minRadius": 230,
+        "maxRadius": 560,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/igloo_chest"
+  },
+  {
+    "id": "bioma_canadian_shield",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "larimar_shield_pillars",
+        "ground": "peak",
+        "minRadius": 220,
+        "maxRadius": 570,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_shield_castle",
+        "ground": "coast",
+        "minRadius": 280,
+        "maxRadius": 790,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 125
+      },
+      {
+        "model": "larimar_shield_notch",
+        "ground": "land",
+        "minRadius": 150,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_shield_upland",
+        "ground": "land",
+        "minRadius": 320,
+        "maxRadius": 630,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_shield_enclosure",
+        "ground": "land",
+        "minRadius": 190,
+        "maxRadius": 540,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_shield_birch",
+        "ground": "land",
+        "minRadius": 130,
+        "maxRadius": 450,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/igloo_chest"
+  },
+  {
+    "id": "bioma_pine_slopes",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "larimar_pine_hall",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_pine_tower",
+        "ground": "peak",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_pine_ruined_shelter",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_pine_guide",
+        "ground": "peak",
+        "minRadius": 206,
+        "maxRadius": 538,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_pine_cottage",
+        "ground": "coast",
+        "minRadius": 302,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "larimar_pine_ribs",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/igloo_chest"
+  },
+  {
+    "id": "bioma_snowy_maple_woods",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "larimar_maple_baker",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_maple_produce",
+        "ground": "land",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_maple_farmer",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_maple_cartographer",
+        "ground": "coast",
+        "minRadius": 284,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "larimar_maple_barn",
+        "ground": "land",
+        "minRadius": 238,
+        "maxRadius": 564,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_maple_library",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/igloo_chest"
+  },
+  {
+    "id": "bioma_eroded_borealis",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "larimar_eroded_spire",
+        "ground": "peak",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_eroded_ring",
+        "ground": "land",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_eroded_face",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_eroded_ice_fort",
+        "ground": "coast",
+        "minRadius": 284,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "larimar_eroded_ice_tower",
+        "ground": "peak",
+        "minRadius": 238,
+        "maxRadius": 564,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "larimar_eroded_cairn",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/igloo_chest"
+  },
+  {
+    "id": "bioma_fungal_jungle",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "heliotropio_fungal_giant",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_fungal_figure",
+        "ground": "land",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_fungal_hut",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_fungal_red_house",
+        "ground": "land",
+        "minRadius": 206,
+        "maxRadius": 538,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_fungal_brown_house",
+        "ground": "land",
+        "minRadius": 238,
+        "maxRadius": 564,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_fungal_brew",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/shipwreck_supply"
+  },
+  {
+    "id": "bioma_eucalyptus_forest",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "heliotropio_eucalyptus_house",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_eucalyptus_grove",
+        "ground": "land",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_eucalyptus_shed",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_eucalyptus_wayhouse",
+        "ground": "land",
+        "minRadius": 206,
+        "maxRadius": 538,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_eucalyptus_trade",
+        "ground": "coast",
+        "minRadius": 302,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "heliotropio_eucalyptus_farm",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/shipwreck_supply"
+  },
+  {
+    "id": "bioma_tropical_rainforest",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "heliotropio_tropical_watch",
+        "ground": "peak",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_tropical_well",
+        "ground": "land",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_tropical_canopy",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_tropical_ruin",
+        "ground": "land",
+        "minRadius": 206,
+        "maxRadius": 538,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_tropical_vault",
+        "ground": "coast",
+        "minRadius": 302,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "heliotropio_tropical_gate",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/shipwreck_supply"
+  },
+  {
+    "id": "bioma_rocky_rainforest",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "heliotropio_rocky_wall",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_rocky_lookout",
+        "ground": "peak",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_rocky_forge",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_rocky_wash",
+        "ground": "land",
+        "minRadius": 206,
+        "maxRadius": 538,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_rocky_well",
+        "ground": "land",
+        "minRadius": 238,
+        "maxRadius": 564,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_rocky_notch",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/shipwreck_supply"
+  },
+  {
+    "id": "bioma_rainforest",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "heliotropio_rain_shelter",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_rain_hall",
+        "ground": "coast",
+        "minRadius": 248,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "heliotropio_rain_stairs",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_rain_outcrop",
+        "ground": "land",
+        "minRadius": 206,
+        "maxRadius": 538,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_rain_stairshed",
+        "ground": "land",
+        "minRadius": 238,
+        "maxRadius": 564,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_rain_kiln",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/shipwreck_supply"
+  },
+  {
+    "id": "bioma_white_mangrove_marshes",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "heliotropio_mangrove_house",
+        "ground": "coast",
+        "minRadius": 230,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "heliotropio_mangrove_overwater",
+        "ground": "land",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_mangrove_shrine",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_mangrove_fisher",
+        "ground": "coast",
+        "minRadius": 284,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "heliotropio_mangrove_smokehouse",
+        "ground": "land",
+        "minRadius": 238,
+        "maxRadius": 564,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_mangrove_vegetable",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/shipwreck_supply"
+  },
+  {
+    "id": "bioma_bayou",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "heliotropio_bayou_frog",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_bayou_hut",
+        "ground": "coast",
+        "minRadius": 248,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "heliotropio_bayou_boathouse",
+        "ground": "coast",
+        "minRadius": 266,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "heliotropio_bayou_brick",
+        "ground": "land",
+        "minRadius": 206,
+        "maxRadius": 538,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_bayou_map",
+        "ground": "land",
+        "minRadius": 238,
+        "maxRadius": 564,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_bayou_rocks",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/shipwreck_supply"
+  },
+  {
+    "id": "bioma_dry_bushland",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "heliotropio_dry_shade",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_dry_granary",
+        "ground": "land",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_dry_ranch",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_dry_shrine",
+        "ground": "land",
+        "minRadius": 206,
+        "maxRadius": 538,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_dry_rock_hut",
+        "ground": "land",
+        "minRadius": 238,
+        "maxRadius": 564,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_dry_ridge",
+        "ground": "peak",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/shipwreck_supply"
+  },
+  {
+    "id": "bioma_mojave_desert",
+    "library": "outer_ilha_06",
+    "contour": "natural",
+    "discoveries": [
+      {
+        "model": "heliotropio_mojave_house",
+        "ground": "land",
+        "minRadius": 110,
+        "maxRadius": 460,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_mojave_stonework",
+        "ground": "land",
+        "minRadius": 142,
+        "maxRadius": 486,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_mojave_hollow",
+        "ground": "land",
+        "minRadius": 174,
+        "maxRadius": 512,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_mojave_cistern",
+        "ground": "land",
+        "minRadius": 206,
+        "maxRadius": 538,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      },
+      {
+        "model": "heliotropio_mojave_caravan",
+        "ground": "coast",
+        "minRadius": 302,
+        "maxRadius": 730,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1,
+        "minInland": 24,
+        "maxInland": 120
+      },
+      {
+        "model": "heliotropio_mojave_pyramid",
+        "ground": "land",
+        "minRadius": 270,
+        "maxRadius": 590,
+        "maxSlope": 3,
+        "supportDepth": 4,
+        "supportBlock": "minecraft:cobblestone",
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 5,
+    "loot": "minecraft:chests/shipwreck_supply"
+  }
+]

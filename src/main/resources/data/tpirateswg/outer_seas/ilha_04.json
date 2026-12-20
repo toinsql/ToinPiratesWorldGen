@@ -1,1 +1,1269 @@
-[]
+[
+  {
+    "id": "ilha_submersa",
+    "library": "outer_ilha_04",
+    "contour": "archipelago",
+    "landmark": {
+      "model": "submersa_santuario",
+      "ground": "submerged",
+      "maxSlope": 10,
+      "supportDepth": 16,
+      "turn": -1,
+      "supportBlock": "minecraft:prismarine"
+    },
+    "cluster": [
+      {
+        "model": "submersa_cupula",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 39,
+        "maxRadius": 112,
+        "supportBlock": "minecraft:prismarine"
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "submersa_banho",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "submersa_estufa",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "submersa_biblioteca",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "submersa_jardim",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "submersa_capela",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_dos_fosseis_subaquaticos",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "fosseis_ossada",
+      "ground": "submerged",
+      "maxSlope": 10,
+      "supportDepth": 16,
+      "turn": -1,
+      "supportBlock": "minecraft:prismarine"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "fosseis_cranio",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "fosseis_costelas",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "fosseis_ninho",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "fosseis_acampamento",
+        "ground": "coast",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "fosseis_transporte",
+        "ground": "floating",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "waterline": 1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "fortaleza_subaquatica",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "fortaleza_bastiao",
+      "ground": "submerged",
+      "maxSlope": 10,
+      "supportDepth": 16,
+      "turn": -1,
+      "supportBlock": "minecraft:prismarine"
+    },
+    "cluster": [
+      {
+        "model": "fortaleza_doca",
+        "ground": "tidal",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 35,
+        "maxRadius": 160,
+        "supportBlock": "minecraft:dark_prismarine"
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "fortaleza_forja",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "fortaleza_sentina",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "fortaleza_portico",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "fortaleza_posto",
+        "ground": "tidal",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "fortaleza_arsenal",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_dos_redemoinhos",
+    "library": "outer_ilha_04",
+    "contour": "whirlpool",
+    "landmark": {
+      "model": "redemoinhos_espiral",
+      "ground": "submerged",
+      "maxSlope": 10,
+      "supportDepth": 16,
+      "turn": -1,
+      "supportBlock": "minecraft:prismarine"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "redemoinhos_casco",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "redemoinhos_rotunda",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "redemoinhos_deposito",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "redemoinhos_balsa",
+        "ground": "floating",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "waterline": 1
+      },
+      {
+        "model": "redemoinhos_vigia",
+        "ground": "tidal",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_do_tornado",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "tornado_torre",
+      "ground": "peak",
+      "maxSlope": 12,
+      "supportDepth": 16,
+      "turn": -1,
+      "supportBlock": "minecraft:stone_bricks"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "tornado_abrigo_rocha",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "tornado_abrigo_encosta",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "tornado_escavacao",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "tornado_fornalha",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "tornado_refugio",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_das_torres_gigantes",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "torres_cidadela",
+      "ground": "peak",
+      "maxSlope": 12,
+      "supportDepth": 16,
+      "turn": -1,
+      "supportBlock": "minecraft:stone_bricks"
+    },
+    "cluster": [
+      {
+        "model": "torres_cidadela_fria",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 65,
+        "maxRadius": 180,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "torres_campanario",
+        "ground": "peak",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 57,
+        "maxRadius": 142,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "torres_guarda",
+        "ground": "peak",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 60,
+        "maxRadius": 175,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "torres_estalagem",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 36,
+        "maxRadius": 146,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "torres_portaria",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "torres_caminho",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "torres_refeitorio",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "torres_albergue",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "torres_baluarte",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 5
+  },
+  {
+    "id": "ilha_do_egito",
+    "library": "outer_ilha_04",
+    "contour": "cove",
+    "landmark": {
+      "model": "egito_piramide",
+      "ground": "land",
+      "maxSlope": 10,
+      "supportDepth": 12,
+      "turn": -1,
+      "supportBlock": "minecraft:sandstone"
+    },
+    "cluster": [
+      {
+        "model": "egito_esfinge",
+        "ground": "land",
+        "maxSlope": 8,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 52,
+        "maxRadius": 140,
+        "supportBlock": "minecraft:sandstone"
+      },
+      {
+        "model": "egito_oasis",
+        "ground": "coast",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 65,
+        "maxRadius": 170,
+        "supportBlock": "minecraft:sandstone"
+      },
+      {
+        "model": "egito_morada",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 40,
+        "maxRadius": 120
+      },
+      {
+        "model": "egito_bazar",
+        "ground": "land",
+        "maxSlope": 8,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 55,
+        "maxRadius": 156,
+        "supportBlock": "minecraft:sandstone"
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "egito_poco",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "supportBlock": "minecraft:sandstone"
+      },
+      {
+        "model": "egito_acampamento",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "egito_ceramica",
+        "ground": "land",
+        "maxSlope": 8,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "egito_entrada_antiga",
+        "ground": "land",
+        "maxSlope": 8,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "egito_oficina",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/desert_pyramid",
+    "villagers": 4
+  },
+  {
+    "id": "deserto_infinito",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "infinito_piramide",
+      "ground": "land",
+      "maxSlope": 10,
+      "supportDepth": 12,
+      "turn": -1,
+      "supportBlock": "minecraft:sandstone"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "infinito_tenda",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "infinito_poco",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "infinito_carro",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "infinito_estacao",
+        "ground": "land",
+        "maxSlope": 8,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "infinito_alcatrao",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "supportBlock": "minecraft:sandstone"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/desert_pyramid",
+    "villagers": 0
+  },
+  {
+    "id": "cactos_finados",
+    "library": "outer_ilha_04",
+    "contour": "split",
+    "landmark": {
+      "model": "cactos_arvoredo",
+      "ground": "land",
+      "maxSlope": 9,
+      "supportDepth": 12,
+      "turn": -1,
+      "supportBlock": "minecraft:red_sandstone"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "cactos_acampamento",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "cactos_poco",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "cactos_passagem",
+        "ground": "tidal",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "supportBlock": "minecraft:stripped_acacia_log"
+      },
+      {
+        "model": "cactos_pilares",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "cactos_mirante",
+        "ground": "tidal",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "supportBlock": "minecraft:red_sandstone"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/village/village_desert_house",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_do_redemoinho_de_areia",
+    "library": "outer_ilha_04",
+    "contour": "ring",
+    "landmark": {
+      "model": "areia_vortice",
+      "ground": "land",
+      "maxSlope": 10,
+      "supportDepth": 12,
+      "turn": -1,
+      "supportBlock": "minecraft:sandstone"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "areia_caravana",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "areia_vigia",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "areia_refugio",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "areia_ruina",
+        "ground": "land",
+        "maxSlope": 7,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "areia_cabana",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/desert_pyramid",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_do_oeste",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "oeste_arco",
+      "ground": "land",
+      "maxSlope": 12,
+      "supportDepth": 12,
+      "turn": -1,
+      "supportBlock": "minecraft:red_sandstone"
+    },
+    "cluster": [
+      {
+        "model": "oeste_cartorio",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 39,
+        "maxRadius": 112
+      },
+      {
+        "model": "oeste_hospedaria",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 42,
+        "maxRadius": 118
+      },
+      {
+        "model": "oeste_ferreiro",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 45,
+        "maxRadius": 139
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "oeste_poste",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "oeste_ponte",
+        "ground": "land",
+        "maxSlope": 10,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "oeste_caixa_de_agua",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "oeste_trilha_ferrada",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "oeste_cantina",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/village/village_desert_house",
+    "villagers": 4
+  },
+  {
+    "id": "ilha_do_velho_oeste",
+    "library": "outer_ilha_04",
+    "contour": "cove",
+    "landmark": {
+      "model": "velho_oeste_rua",
+      "ground": "land",
+      "maxSlope": 8,
+      "supportDepth": 12,
+      "turn": -1,
+      "supportBlock": "minecraft:red_sandstone"
+    },
+    "cluster": [
+      {
+        "model": "velho_oeste_posto_sheriff",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 44,
+        "maxRadius": 125
+      },
+      {
+        "model": "velho_oeste_cocheiras",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 38,
+        "maxRadius": 115
+      },
+      {
+        "model": "velho_oeste_escola",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 48,
+        "maxRadius": 139
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "velho_oeste_mineracao",
+        "ground": "land",
+        "maxSlope": 9,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "velho_oeste_deposito",
+        "ground": "land",
+        "maxSlope": 9,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "velho_oeste_trilhos",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "velho_oeste_encomendas",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      },
+      {
+        "model": "velho_oeste_rebanho",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/abandoned_mineshaft",
+    "villagers": 6
+  },
+  {
+    "id": "ilha_movel",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "movel_amarra",
+      "ground": "land",
+      "maxSlope": 6,
+      "supportDepth": 12,
+      "turn": -1,
+      "minRadius": 1,
+      "maxRadius": 18,
+      "supportBlock": "minecraft:sandstone"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "movel_palmeira",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 15,
+        "maxRadius": 39,
+        "supportBlock": "minecraft:sandstone"
+      },
+      {
+        "model": "movel_rochas",
+        "ground": "land",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 13,
+        "maxRadius": 43,
+        "supportBlock": "minecraft:sandstone"
+      },
+      {
+        "model": "movel_recife",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 30,
+        "maxRadius": 94,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "movel_pilaretes",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 25,
+        "maxRadius": 97,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "movel_poca",
+        "ground": "tidal",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "minRadius": 26,
+        "maxRadius": 95,
+        "supportBlock": "minecraft:sandstone"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_zumbificada",
+    "library": "outer_ilha_04",
+    "contour": "cove",
+    "landmark": {
+      "model": "zumbificada_cais",
+      "ground": "coast",
+      "maxSlope": 9,
+      "supportDepth": 12,
+      "turn": -1,
+      "supportBlock": "minecraft:stripped_dark_oak_log"
+    },
+    "cluster": [
+      {
+        "model": "zumbificada_armazem",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 45,
+        "maxRadius": 145,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "zumbificada_guarda",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 32,
+        "maxRadius": 123,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "zumbificada_fornalha",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 40,
+        "maxRadius": 130,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "zumbificada_mastro",
+        "ground": "tidal",
+        "maxSlope": 6,
+        "supportDepth": 12,
+        "turn": -1,
+        "supportBlock": "minecraft:spruce_log"
+      },
+      {
+        "model": "zumbificada_porao",
+        "ground": "submerged",
+        "maxSlope": 10,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:prismarine"
+      },
+      {
+        "model": "zumbificada_oficina",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "zumbificada_cabana",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "zumbificada_cripta",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/shipwreck_supply",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_morta",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "morta_cruz",
+      "ground": "peak",
+      "maxSlope": 12,
+      "supportDepth": 16,
+      "turn": -1,
+      "supportBlock": "minecraft:stone_bricks"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "morta_cripta_maior",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "morta_catacumba",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "morta_cemiterio",
+        "ground": "land",
+        "maxSlope": 8,
+        "supportDepth": 12,
+        "turn": -1,
+        "supportBlock": "minecraft:cobbled_deepslate"
+      },
+      {
+        "model": "morta_mausoleu",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "morta_fonte",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/buried_treasure",
+    "villagers": 0
+  },
+  {
+    "id": "castelo_negro",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "negro_castelo",
+      "ground": "peak",
+      "maxSlope": 12,
+      "supportDepth": 16,
+      "turn": -1,
+      "supportBlock": "minecraft:blackstone"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "negro_ponte_arruinada",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "negro_baluarte",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "negro_vigia",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "negro_catacumba",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "negro_capela",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/ruined_portal",
+    "villagers": 0
+  },
+  {
+    "id": "ilha_das_profundezas",
+    "library": "outer_ilha_04",
+    "contour": "split",
+    "landmark": {
+      "model": "profundezas_moradias",
+      "ground": "land",
+      "maxSlope": 11,
+      "supportDepth": 15,
+      "turn": -1,
+      "supportBlock": "minecraft:cobbled_deepslate"
+    },
+    "cluster": [
+      {
+        "model": "profundezas_refugio",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 45,
+        "maxRadius": 146,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "profundezas_apoio",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 48,
+        "maxRadius": 146,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "profundezas_terminal",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "minRadius": 55,
+        "maxRadius": 160,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "discoveries": [
+      {
+        "model": "profundezas_passagem",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "profundezas_morada",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "profundezas_posto",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "profundezas_cripta",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "profundezas_mina",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/abandoned_mineshaft",
+    "villagers": 0
+  },
+  {
+    "id": "santuario_da_asa_sul",
+    "library": "outer_ilha_04",
+    "contour": "natural",
+    "landmark": {
+      "model": "asa_santuario",
+      "ground": "peak",
+      "maxSlope": 13,
+      "supportDepth": 14,
+      "turn": -1,
+      "supportBlock": "minecraft:blackstone"
+    },
+    "cluster": [],
+    "discoveries": [
+      {
+        "model": "asa_farol_partido",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "asa_altar",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "asa_refugio",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "asa_corredor",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      },
+      {
+        "model": "asa_camera",
+        "ground": "land",
+        "maxSlope": 12,
+        "supportDepth": 16,
+        "turn": -1,
+        "supportBlock": "minecraft:stone_bricks"
+      }
+    ],
+    "pickDiscoveries": 0,
+    "loot": "minecraft:chests/ruined_portal",
+    "villagers": 0
+  }
+]
