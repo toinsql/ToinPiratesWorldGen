@@ -8,3 +8,7 @@
 - **Prova:** confirmar no jogo a continuidade de cada montagem, altura, separação das três estruturas, ausência de pináculos genéricos cortando a silhueta e vista desobstruída do mirante. A principal/ilha-06 deve tratar o relevo em Java.
 
 Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida pela asserção global de 207 IDs do preset; usei REFERENCIAS.md, MASTER_PLAN §9.7/9.8 e preset diretamente. Prévia offline em F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/ci-previews. A aprovação visual no mundo permanece com a principal.
+
+## 21/12 · CI-2112-02B · Referência definitiva
+
+[Imagem do autor](../../references/conceitos/ilha_das_baleias_voadoras.jpg). Baleias vivas azul-marinho e ventres brancos, caudas abertas, nadadeiras largas; nenhuma embarcação ou moradia sobre elas. Descartei a montagem de oito partes de Sky Whale Ship **para esta composição** porque exibe construções sobre o corpo, e as pequenas variantes do mod são rochosas. Três esculturas próprias a partir da referência, de comprimentos distintos, formas, curvaturas de cauda e proporções de nadadeiras variadas, olhos e faixa ventral clara. O ninho de ovos grandes fica agora em árvore viva com copa e raízes, o pequeno mirante de madeira elevado fica separado. Peças nenhuma recria pináculos. O lago e as cachoeiras da ilha natural dependem da principal/ilha-06, pedido registrado. Prova: vista externa comparando as silhuetas, visitar mirante e ninho, verificar que não há estruturas nas costas das baleias.

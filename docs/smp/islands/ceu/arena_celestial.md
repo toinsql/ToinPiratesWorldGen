@@ -7,3 +7,7 @@
 - **Prova:** principal documenta núcleo com altar funcional, chegada e degraus transitáveis, conexão com terreno, arsenal e ativação do desafio. Sem cliente worker. Imagem definitiva pendente.
 
 Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida pela asserção global de 207 IDs do preset; usei REFERENCIAS.md, MASTER_PLAN §9.7/9.8 e preset diretamente. Prévia offline em F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/ci-previews. A aprovação visual no mundo permanece com a principal.
+
+## 21/12 · CI-2112-02B · Referência definitiva
+
+[Imagem do autor](../../references/conceitos/arena_celestial.jpg). Coliseu circular de pedra cinza-clara e quartzo, borda e arquibancadas contínuas, pilares, ouro, bandeiras vermelhas e ponte frontal, piso com rosa dos ventos. Fundação e altar SkyArena preservados no NBT único; substituí as antigas bordas elevadas por uma única arquibancada em volta do piso contínuo, para eliminar a aparência de duas arenas aninhadas, com arco, ponte e desenho de bússola no piso. A antiga tribuna avulsa saiu. Arsenal em pedra-cinza e vidro vermelho permanece descoberta aleatória. QA: ponte contínua, circulação da arquibancada, recinto fechado e altar funcional, comparar fachada e piso com a referência.

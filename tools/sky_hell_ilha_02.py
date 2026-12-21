@@ -15,7 +15,6 @@ import build_sky_hell_nbt as shared
 
 ROOT = Path(__file__).resolve().parents[1]
 MODS = Path("C:/Projetos/Mod/PiratesWorldGen/run/mods")
-PACK = Path("F:/Structure Pack")
 VANILLA = Path("C:/Users/toins/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar")
 OUT = ROOT / "run/config/tpirateswg/smp-structures/sky_hell_ilha_02.nbt"
 
@@ -29,6 +28,24 @@ def fill(cells, x1, x2, y1, y2, z1, z2, material, **properties):
         for y in range(y1, y2 + 1):
             for z in range(z1, z2 + 1):
                 cells[x, y, z] = block(material, **properties)
+
+
+def ellipsoid(cells, center, radii, material, hollow=False):
+    cx, cy, cz = center
+    rx, ry, rz = radii
+    for x in range(cx-rx, cx+rx+1):
+        for y in range(cy-ry, cy+ry+1):
+            for z in range(cz-rz, cz+rz+1):
+                d=((x-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2
+                if d<=1 and (not hollow or d>=.64):
+                    cells[x,y,z]=block(material)
+
+
+def timber(cells, start, end, width, material="stripped_spruce_log"):
+    steps=max(abs(a-b) for a,b in zip(start,end))
+    for t in range(steps+1):
+        x,y,z=(round(a+(b-a)*t/max(1,steps)) for a,b in zip(start,end))
+        fill(cells,x-width,x+width,y-width,y+width,z-width,z+width,material)
 
 
 def shell(cells, x1, x2, z1, z2, height, wall, floor, glass, doorway):
@@ -103,6 +120,39 @@ def lunar_lab():
         fill(c, -3, 3, 5, 5, z, z, "light_blue_stained_glass")
         if z % 4 == 0:
             c[0, 0, z] = block("sea_lantern")
+    # Visible suspended gangway, a luminous central reactor and industrial conduits.
+    # The author reference shows the central reactor looking through the lunar opening.
+    fill(c,-65,65,0,0,-9,9,"polished_andesite")
+    for x in range(-65,66):
+        for z in (-9,9):
+            c[x,1,z]=block("iron_bars")
+            if x%8==0:c[x,0,z]=block("sea_lantern")
+    for x in range(-6,7):
+        for z in range(-6,7):
+            for y in range(1,32):
+                r=math.hypot(x,z)
+                if r<=5.4 and (r>=4 or y in (1,31)):
+                    c[x,y,z]=block("cyan_stained_glass" if y%7 else "polished_deepslate")
+                elif r<=2:
+                    c[x,y,z]=block("sea_lantern")
+    for y in (1,8,15,22,29):
+        for x in range(-8,9):
+            for z in range(-8,9):
+                if 6<=math.hypot(x,z)<8.5:c[x,y,z]=block("iron_block")
+    for sx in (-1,1):
+        timber(c,(sx*7,26,0),(sx*20,26,0),1,"cut_copper")
+        timber(c,(sx*20,26,0),(sx*20,12,0),1,"cut_copper")
+        fill(c,sx*20-2,sx*20+2,12,12,-2,2,"oxidized_copper")
+    ellipsoid(c,(-48,13,0),(8,10,8),"white_concrete",hollow=True)
+    ellipsoid(c,(-48,14,0),(4,6,4),"yellow_stained_glass")
+    for x in (-54,-42):
+        fill(c,x-1,x+1,1,10,-1,1,"iron_block")
+    # Front access stairs rise to a viewing platform above the lab roof.
+    for z in range(-36,-12):
+        y=(z+36)//2
+        for x in range(-4,5):
+            c[x,y,z]=block("polished_andesite_stairs",facing="south")
+        for x in (-5,5):c[x,y+1,z]=block("iron_bars")
     return c
 
 
@@ -140,166 +190,418 @@ def lunar_corridor():
 
 
 def whale_sanctuary():
-    c = {}
-    # Elevated observation pavilion with open sightlines, rounded nest pools and a lookout ramp.
-    for x in range(-32, 33):
-        for z in range(-23, 24):
-            r = (x/32)**2 + (z/23)**2
-            if r <= 1:
-                c[x, 0, z] = block("stripped_birch_log", axis="y") if r > .90 else block("birch_planks")
-                if r > .92 and abs(x) > 3:
-                    c[x, 1, z] = block("birch_fence")
-    for sx in (-16, 16):
-        for sz in (-12, 12):
-            fill(c, sx, sx+1, 1, 8, sz, sz+1, "stripped_birch_log")
-            c[sx, 9, sz] = block("lantern")
-    for x in range(-19, 20):
-        for z in range(-14, 15):
-            if abs(x) <= 16 or abs(z) < 9:
-                y = 9 + int((1-abs(x)/20)*5)
-                c[x, y, z] = block("white_wool" if (z//3)%2 else "light_blue_wool")
-    for x in (-23, 23):
-        for dx in range(-7, 8):
-            for dz in range(-7, 8):
-                r=math.hypot(dx, dz)
-                if r <= 7:
-                    c[x+dx, 1, dz] = block("moss_block" if r > 4 else "hay_block")
-                    if r > 6:
-                        c[x+dx, 2, dz] = block("azalea_leaves")
-    for x in range(-4, 5):
-        fill(c, x, x, 0, 0, -38, -22, "birch_planks")
-        if abs(x)==4:
-            fill(c, x, x, 1, 1, -38, -22, "birch_fence")
-    c[0,1,-35]=block("lectern", facing="south")
-    c[-3,1,4]=block("barrel", facing="up")
-    c[3,1,4]=block("chest")
+    """Ancient living tree carrying the huge nest shown in the author's reference."""
+    c={}
+    for y in range(0,26):
+        r=max(3,int(8-y*.17))
+        for x in range(-r,r+1):
+            for z in range(-r,r+1):
+                if math.hypot(x,z)<=r:
+                    c[x,y,z]=block("oak_log",axis="y")
+    for a in range(0,360,60):
+        angle=math.radians(a)
+        root=(round(13*math.cos(angle)),0,round(13*math.sin(angle)))
+        timber(c,(0,5,0),root,2,"oak_log")
+        branch=(round(22*math.cos(angle)),25+(a%3),round(17*math.sin(angle))-6)
+        timber(c,(0,13,0),branch,2,"oak_log")
+        ellipsoid(c,(branch[0],branch[1]+4,branch[2]),(12,6,10),"oak_leaves")
+    ellipsoid(c,(0,30,-8),(15,7,12),"oak_leaves")
+    timber(c,(0,15,1),(0,23,22),2,"oak_log")
+    # The woven bowl is open, lined with moss and three large egg-like calcite forms.
+    for x in range(-15,16):
+        for z in range(-11,12):
+            r=(x/15)**2+(z/11)**2
+            if r<=1:
+                y=23+int(5*r)
+                c[x,y,z+22]=block("stripped_oak_log",axis="x" if (x+z)%2 else "z")
+                if r>.65:c[x,y+1,z+22]=block("oak_fence")
+    for x,z in ((-6,1),(2,-3),(7,4)):
+        ellipsoid(c,(x,28,z+22),(3,5,3),"calcite")
+    # A staircase spirals around the trunk, with a landing at the nest level.
+    for step in range(28):
+        theta=step*math.pi/7
+        x,z=round(11*math.cos(theta)),round(11*math.sin(theta))
+        next_theta=(step+1)*math.pi/7
+        next_x,next_z=round(11*math.cos(next_theta)),round(11*math.sin(next_theta))
+        for n in range(6):
+            u=round(x+(next_x-x)*n/5)
+            v=round(z+(next_z-z)*n/5)
+            fill(c,u-1,u+1,step,step,v-1,v+1,"oak_planks")
+        if step%3==0:c[x,step+1,z]=block("lantern")
+    fill(c,-6,6,27,27,10,18,"oak_planks")
+    c[0,28,13]=block("barrel",facing="up")
+    return c
+
+
+def whale_lookout():
+    c={}
+    # A small elevated timber viewing station, intentionally much smaller than the nest.
+    for x in (-7,7):
+        for z in (-6,6):
+            fill(c,x-1,x+1,0,9,z-1,z+1,"oak_log")
+    fill(c,-9,9,6,6,-8,8,"spruce_planks")
+    for x in range(-9,10):
+        for z in (-8,8):
+            if abs(x)>2:c[x,7,z]=block("oak_fence")
+    for z in range(-8,9):
+        for x in (-9,9):c[x,7,z]=block("oak_fence")
+    for x in range(-10,11):
+        for z in range(-9,10):
+            y=12+(9-abs(z))//3
+            c[x,y,z]=block("spruce_planks")
+    for z in range(-19,-8):
+        y=(z+19)//2
+        fill(c,-2,2,y,y,z,z,"spruce_planks")
+        c[-3,y+1,z]=block("oak_fence")
+        c[3,y+1,z]=block("oak_fence")
+    c[0,7,4]=block("lectern",facing="south")
+    c[6,7,3]=block("chest")
+    return c
+
+
+def blue_whale(length, width, height, fin_span, bent):
+    """Original living whale sculpture based on the author's blue/white cetaceans."""
+    c={}
+    front=int(length*.39)
+    tail=-int(length*.60)
+    def section(t):
+        # Full rounded head and narrow peduncle, with a short curved nose cap.
+        if t<.55:
+            return math.sin(math.pi*t/1.1)**.72
+        if t<.88:
+            return 1-.09*(t-.55)/.33
+        return .91*math.sqrt(max(0,1-((t-.88)/.12)**2))
+    for z in range(tail,front+1):
+        t=(z-tail)/(front-tail)
+        radius_factor=section(t)
+        # A rounded broad head, gently tapered tail stalk.
+        rx=max(1,width*radius_factor*(.66+.43*t))
+        ry=max(1,height*radius_factor*(.64+.39*t))
+        cy=int(bent*math.sin(math.pi*(1-t)))
+        for x in range(-math.ceil(rx),math.ceil(rx)+1):
+            for y in range(cy-math.ceil(ry),cy+math.ceil(ry)+1):
+                if (x/rx)**2+((y-cy)/ry)**2>1:continue
+                if y<cy-ry*.20:
+                    name="calcite" if (z+x+y)%9 else "light_gray_concrete"
+                elif y<cy+ry*.12:
+                    name="light_blue_terracotta" if (z-x)%7 else "blue_terracotta"
+                elif y>cy+ry*.65 and (x+3*z)%19<3:
+                    name="blue_ice"
+                else:
+                    name="blue_concrete" if (x+y+z)%6 else "blue_terracotta"
+                c[x,y,z]=block(name)
+    # Swept pectoral fins descend toward the tips, and twin tail flukes sweep back.
+    for side in (-1,1):
+        for x in range(width//2,fin_span+1):
+            u=(x-width/2)/max(1,fin_span-width/2)
+            center_z=int(front*.32-18*u)
+            chord=max(1,int(11*(1-u)**.55))
+            cy=int(-height*.15-u*height*.65)
+            for z in range(center_z-chord,center_z+chord+1):
+                for y in range(cy-1,cy+2):
+                    c[side*x,y,z]=block("calcite" if y==cy-1 else "blue_concrete")
+        for x in range(0,width+9):
+            u=x/(width+9)
+            z0=tail+4-int(8*u)
+            chord=max(1,int(7*math.sin(math.pi*(.12+.79*u))))
+            for z in range(z0-chord,z0+chord+1):
+                for y in range(int(bent+5*u)-1,int(bent+5*u)+2):
+                    c[side*x,y,z]=block("blue_terracotta" if y==int(bent+5*u)-1 else "blue_concrete")
+    # Eyes and mouth line, positioned on both rounded cheeks.
+    z=int(front*.56)
+    t=(z-tail)/(front-tail)
+    rx=width*section(t)*(.66+.43*t)
+    for side in (-1,1):
+        x=side*round(rx*.96)
+        for dz in (-1,0,1):
+            c[x,1,z+dz]=block("white_concrete")
+        c[x+side,1,z]=block("black_concrete")
+    for z in range(int(front*.57),front-1):
+        t=(z-tail)/(front-tail)
+        rx=width*section(t)*(.66+.43*t)
+        for side in (-1,1):
+            c[side*round(rx*.92),-max(1,int(height*.20)),z]=block("gray_concrete")
     return c
 
 
 def cloud_dock():
-    c = {}
-    # Open drydock, architectural hull ribs, twin overhead gantries and ramps to shops.
-    for x in range(-38, 39):
-        for z in range(-57, 58):
-            if abs(x)>=17 or abs(z)>=50:
-                c[x, 0, z] = block("polished_andesite" if (x+z)%11==0 else "spruce_planks")
-                if abs(x)==38 or (abs(z)==57 and abs(x)>4):
-                    c[x, 1, z] = block("spruce_fence")
-    for z in range(-45, 46, 9):
-        for x in range(-21,22):
-            y = int(abs(x)*.40)
-            c[x, y, z] = block("stripped_spruce_log", axis="x")
-            c[x, y+1, z] = block("stripped_spruce_log", axis="z")
-    for z in range(-47, 48):
-        taper = max(1, int(15*math.sqrt(max(0,1-(z/48)**2))))
-        for x in range(-taper,taper+1):
-            y=3+int((abs(x)/max(1,taper))**2*9)
-            if z<14 or abs(x)>=taper-1:
-                c[x,y,z] = block("dark_oak_planks" if abs(x)>taper-3 else "spruce_planks")
-                if abs(x)==taper:
-                    c[x,y+1,z] = block("stripped_spruce_log",axis="z")
-    fill(c,-14,14,14,14,-36,5,"spruce_planks")
-    for z in (-34, 31):
-        for x in (-28,28):
-            fill(c,x-1,x+1,1,34,z-1,z+1,"oxidized_copper")
-            for y in range(3,34,6):
-                fill(c,x-2,x+2,y,y,z-2,z+2,"cut_copper")
-        fill(c,-28,28,34,36,z-1,z+1,"cut_copper")
-        fill(c,-28,28,30,30,z,z,"iron_bars")
-        for x in range(-27,28,6):
-            c[x,33,z] = block("lantern", hanging="true")
-        fill(c,0,0,19,33,z,z,"chain",axis="y")
-        c[0,18,z]=block("iron_block")
-    # Workshop under its own roof, with repair benches and large open doors.
-    shell(c,-37,-20,-20,17,9,"stripped_spruce_log","spruce_planks","glass", -28)
-    for z in (-14,-4,8):
-        c[-35,1,z] = block("smithing_table")
-        c[-32,1,z] = block("anvil")
-        c[-23,1,z] = block("barrel",facing="up")
-        c[-24,1,z] = block("crafting_table")
-    for z in range(-18,16,6):
-        c[-28,8,z]=block("lantern",hanging="true")
-    shell(c,20,37,-14,16,7,"cut_copper","spruce_planks","glass",28)
-    c[22,1,5]=block("blast_furnace",facing="north")
-    c[25,1,5]=block("chest")
-    c[33,1,5]=block("crafting_table")
-    return c
-
-
-def temple_trial():
-    c = {}
-    # An open-air white trial court: choice of three paths, protected treasury behind a maze.
-    for x in range(-25,26):
-        for z in range(-25,26):
-            c[x,0,z]=block("quartz_bricks" if (x+z)%7 else "smooth_quartz")
-            if x in (-25,25) or z in (-25,25):
-                if abs(x)>2 or z!= -25:
-                    fill(c,x,x,1,3,z,z,"quartz_pillar")
-    for x in (-16,0,16):
-        for z in (-15,9):
-            for dx in (-1,1):
-                fill(c,x+dx,x+dx,1,8,z,z,"quartz_pillar")
-            fill(c,x-2,x+2,9,9,z,z,"chiseled_quartz_block")
-            c[x,10,z]=block("sea_lantern")
-    for x,z,width in ((-15,-4,8),(8,3,10),(-5,15,12)):
-        fill(c,x,x+width,1,3,z,z,"smooth_quartz")
-        for i in range(x,x+width+1,3):c[i,4,z]=block("gold_block")
-    c[0,1,-21]=block("lectern",facing="north")
-    fill(c,-6,6,1,1,18,23,"chiseled_quartz_block")
-    c[0,2,21]=block("chest",facing="north")
-    c[-4,2,21]=block("amethyst_block")
-    c[4,2,21]=block("amethyst_block")
-    return c
-
-
-def celestial_stands():
+    """Timber drydock cantilevered from the island, as in the author reference."""
     c={}
-    # Volcanic red-dark sandstone arena viewing tribune, matching the stock core palette.
+    # Three braced parallel piers, with working platform at y=9 and access ramp.
+    for x in range(-33,34):
+        for z in range(-52,56):
+            if abs(x)>=14 or z<-40 or z>45:
+                c[x,9,z]=block("spruce_planks")
+                if abs(x)==33 or (z==55 and abs(x)>4):c[x,10,z]=block("oak_fence")
+    for z in (-43,-22,0,22,44):
+        for x in (-30,30):
+            timber(c,(x,0,z-7),(x,8,z+3),1)
+            timber(c,(x,0,z),(x,8,z),1)
+        timber(c,(-32,7,z),(32,7,z),1)
+    for z in range(-64,-51):
+        y=min(9,max(0,z+64))
+        for x in range(-4,5):c[x,y,z]=block("spruce_planks")
+        c[-5,y+1,z]=block("oak_fence")
+        c[5,y+1,z]=block("oak_fence")
+    # Curved unfinished vessel hull raised on timber blocks, with ribs and planking.
+    for z in range(-43,49):
+        frac=(z+43)/92
+        width=max(1,int(16*math.sin(math.pi*frac)**.65))
+        keel=11+int(8*max(0,(frac-.72)/.28)**2)
+        for x in range(-width,width+1):
+            y=keel+int((abs(x)/width)**2*11)
+            if z%8 in (0,1) or abs(x)>=width-1 or z<13:
+                c[x,y,z]=block("stripped_spruce_log",axis="z") if z%8 in (0,1) else block("spruce_planks")
+                if z%8 in (0,1):
+                    c[x,y+1,z]=block("oak_log",axis="x")
+        if z%8==0:
+            fill(c,-width,width,keel+12,keel+12,z,z,"stripped_oak_log",axis="x")
+            for x in (-width,width):
+                c[x,keel+13,z]=block("oak_fence")
+    # Curled stempost visible at the outboard prow.
+    for y in range(21,39):
+        z=44+int((y-21)*.45)
+        fill(c,-1,1,y,y,z-1,z+1,"stripped_birch_log")
+    for x in range(-3,4):
+        for y in range(34,42):
+            if 2<=math.hypot(x,y-38)<4.5:
+                c[x,y,53]=block("smooth_quartz")
+    for x,z,side in ((-26,-20,1),(27,24,-1)):
+        timber(c,(x,9,z),(x,39,z),1)
+        timber(c,(x,37,z),(x+side*24,37,z),1)
+        timber(c,(x,20,z),(x+side*15,36,z),1)
+        for y in range(23,36):c[x+side*22,y,z]=block("chain",axis="y")
+        fill(c,x+side*22-3,x+side*22+3,22,22,z-3,z+3,"oak_planks")
+        for sx in (-2,2):c[x+side*22+sx,23,z]=block("barrel",facing="up")
+    # Red tiled carpenter's workshop, exposed timber frame and warm lamps.
+    workshop={}
+    shell(workshop,-32,-11,-46,-18,9,"oak_planks","spruce_planks","glass",-21)
+    for x in range(-34,-8):
+        for z in range(-48,-16):
+            y=10+max(0,11-abs(x+21))//2
+            workshop[x,y,z]=block("brick_stairs",facing="east" if x<-21 else "west")
+    for x in (-32,-22,-11):
+        for z in (-46,-18):
+            fill(workshop,x,x,1,10,z,z,"stripped_spruce_log")
+    for z in (-42,-32,-22):
+        workshop[-29,1,z]=block("crafting_table")
+        workshop[-14,1,z]=block("smithing_table")
+        workshop[-15,1,z+1]=block("anvil")
+        workshop[-22,8,z]=block("lantern",hanging="true")
+        workshop[-28,1,z+2]=block("barrel",facing="up")
+    for (x,y,z),state in workshop.items():c[x,y+9,z]=state
+    for x in (16,22,28):
+        for dz in range(-38,-32):
+            for y in range(10,13):c[x,y,dz]=block("stripped_birch_log",axis="z")
+    c[18,10,-20]=block("chest")
+    c[21,10,-20]=block("crafting_table")
+    return c
+
+
+def thunder_temple():
+    """White divine temple, lightning emblem, halo, cloud stairs and secret chapel."""
+    c={}
+    # Stepped marble plinth, main doors open to the southern cloud approach.
+    for y,r in ((0,39),(1,37),(2,35),(3,33),(4,31),(5,29)):
+        fill(c,-r,r,y,y,-r,r,"smooth_quartz")
     for x in range(-28,29):
-        for z in range(-14,15):
-            level=(z+14)//4
-            fill(c,x,x,0,level,z,z,"polished_blackstone_bricks")
-            c[x,level+1,z]=block("polished_blackstone_brick_stairs",facing="south") if abs(x)>2 else block("polished_blackstone_bricks")
-    for x in (-27,27):
-        for z in (-13,13):
-            fill(c,x,x,1,15,z,z,"chiseled_polished_blackstone")
-            c[x,16,z]=block("shroomlight")
+        for z in range(-28,28):
+            c[x,6,z]=block("quartz_bricks" if (x+z)%8 else "gold_block")
     for x in range(-25,26):
-        c[x,9,14]=block("red_nether_brick_fence")
-    c[0,1,-14]=block("chest")
+        for z in range(-20,27):
+            for y in range(7,38):
+                if x not in (-25,25) and z not in (-20,26):continue
+                opening=z==-20 and abs(x)<=13 and y<31 and (y<22 or (x/13)**2+((y-22)/10)**2<1)
+                side_window=x in (-25,25) and z%10 in (2,3,4) and 16<y<28
+                if not opening:c[x,y,z]=block("white_stained_glass" if side_window else "smooth_quartz")
+    # Fluted monumental columns framing the archway.
+    for x in (-32,-20,20,32):
+        for z in (-22,19):
+            for y in range(6,39):
+                r=3 if y in (6,7,35,36,37,38) else 2
+                for dx in range(-r,r+1):
+                    for dz in range(-r,r+1):
+                        if math.hypot(dx,dz)<=r+.2:
+                            c[x+dx,y,z+dz]=block("gold_block" if y in (8,35) else "quartz_pillar")
+    for y in range(38,47):
+        r=34-(y-38)
+        fill(c,-r,r,y,y,-24+(y-38)//2,23-(y-38)//2,"smooth_quartz")
+        if y in (39,43):
+            for x in range(-r,r+1):
+                c[x,y,-24+(y-38)//2]=block("chiseled_quartz_block")
+    # Crown lantern rotunda and golden halo in the frontal plane.
+    for i in range(12):
+        a=2*math.pi*i/12
+        x,z=round(11*math.cos(a)),round(11*math.sin(a))
+        fill(c,x-1,x+1,47,62,z-1,z+1,"quartz_pillar")
+        c[x,63,z]=block("gold_block")
+    for x in range(-14,15):
+        for z in range(-14,15):
+            r=math.hypot(x,z)
+            if r<=14:
+                y=63+int(9*math.sqrt(1-(r/14)**2))
+                c[x,y,z]=block("smooth_quartz")
+                if abs(x)<1 or abs(z)<1:c[x,y,z]=block("gold_block")
+    for x in range(-23,24):
+        for y in range(39,86):
+            r=math.hypot(x,y-62)
+            if 21.5<=r<=23.5:
+                c[x,y,-21]=block("gold_block" if (x+y)%6 else "shroomlight")
+    # Golden lightning bolt above the arch.
+    for y in range(33,45):
+        center=round(-4+(y-33)*.65) if y>38 else round(3-(38-y)*.9)
+        fill(c,center-2,center+2,y,y,-25,-24,"gold_block")
+    # Freestanding thunder towers with copper lightning rods.
+    for sx in (-1,1):
+        x=sx*45
+        for z in (-20,20):
+            for y in range(0,61):
+                r=4 if y<8 or y in (38,39,54,55,56) else 3
+                for dx in range(-r,r+1):
+                    for dz in range(-r,r+1):
+                        if abs(dx)==r or abs(dz)==r or y<3:
+                            c[x+dx,y,z+dz]=block("quartz_pillar" if y%9 else "gold_block")
+                if 20<y<43:c[x,y,z]=block("sea_lantern")
+            fill(c,x-1,x+1,61,63,z-1,z+1,"cut_copper")
+            c[x,64,z]=block("lightning_rod",facing="up")
+    # Four accessible ascending steps of white cloud with small gaps for the trial.
+    for n in range(8):
+        y=n//2
+        z=-83+n*6
+        fill(c,-5,5,y,y,z,z+4,"snow_block" if n%2 else "smooth_quartz")
+        for x in (-5,5):c[x,y+1,z+2]=block("sea_lantern")
+    for z in range(-39,-27):
+        y=3+(z+39)//4
+        fill(c,-8,8,y,y,z,z,"smooth_quartz")
+        c[-8,y+1,z]=block("quartz_slab",type="bottom")
+        c[8,y+1,z]=block("quartz_slab",type="bottom")
+    # Divine hall altar, side chapel and secret behind the side pillars.
+    fill(c,-5,5,7,7,13,22,"chiseled_quartz_block")
+    fill(c,-2,2,8,9,16,19,"gold_block")
+    c[0,10,18]=block("sea_lantern")
+    for x in (-19,19):
+        for z in (-8,8,19):
+            c[x,7,z]=block("sea_lantern")
+    fill(c,15,23,7,7,8,22,"smooth_quartz")
+    fill(c,15,15,8,14,13,22,"quartz_pillar")
+    fill(c,15,23,8,14,22,22,"quartz_pillar")
+    c[19,8,20]=block("chest",facing="north")
+    c[-19,7,14]=block("lectern",facing="north")
     return c
 
 
-def glacial_stands():
-    c={}
-    # Crescent-shaped spectator tiers of packed ice and quartz with lantern-lined approaches.
-    for x in range(-32,33):
-        for z in range(-18,19):
-            r=math.hypot(x,z+12)
-            if 16<=r<=34 and z>=-6:
-                y=int((r-16)//3)
-                fill(c,x,x,0,y,z,z,"packed_ice")
-                c[x,y+1,z]=block("smooth_quartz_slab",type="bottom")
-                if r>32 and (x+z)%6==0:
-                    c[x,y+2,z]=block("sea_lantern")
-    for x,z in ((-28,6),(28,6),(-24,11),(24,11)):
-        for y in range(1,14):
-            c[x,y,z]=block("blue_ice" if y%3 else "quartz_block")
-        c[x,14,z]=block("sea_lantern")
-    fill(c,-4,4,0,0,-18,4,"quartz_bricks")
-    for z in range(-17,4,4):
-        c[-4,1,z]=block("sea_lantern")
-        c[4,1,z]=block("sea_lantern")
-    c[0,1,-17]=block("chest")
+def core_cells(raw, ice):
+    """Keep the native arena and altar at their original relative locations, changing decorative materials."""
+    _,cells=shared.read_blocks_from_nbt(raw)
+    xs,ys,zs=zip(*cells)
+    cx=(min(xs)+max(xs))//2
+    cy=min(ys)
+    cz=(min(zs)+max(zs))//2
+    out={}
+    for (x,y,z),state in cells.items():
+        name,props=state
+        if name.startswith("minecraft:"):
+            plain=name.split(":")[1]
+            if ice:
+                swap={"obsidian":"blue_ice","andesite":"packed_ice","cobblestone":"packed_ice"}
+            else:
+                swap={"obsidian":"stone_bricks","blackstone":"stone_bricks","polished_blackstone":"polished_andesite",
+                      "polished_blackstone_bricks":"stone_bricks","basalt":"polished_andesite",
+                      "magma_block":"smooth_quartz","red_nether_bricks":"stone_bricks",
+                      "netherrack":"stone","deepslate":"stone_bricks","cobbled_deepslate":"cobblestone"}
+            if plain in swap:
+                state=block(swap[plain])
+        out[x-cx,y-cy,z-cz]=state
+    return out
+
+
+def enclosed_arena(raw, ice=False):
+    floor=26 if ice else 16
+    radius=96 if ice else 67
+    inner=radius-19
+    paving="blue_ice" if ice else "smooth_quartz"
+    wall="packed_ice" if ice else "stone_bricks"
+    column="blue_ice" if ice else "quartz_pillar"
+    accent="blue_stained_glass" if ice else "gold_block"
+    # The native arena foundation and battle altar remain. Its former visible
+    # inner wall is replaced by the single enclosed bowl in the author's image.
+    c={pos:state for pos,state in core_cells(raw,ice).items()
+       if pos[1]<=floor or state[0] in shared.PRESERVE_OPTIONAL_MOD_BLOCKS}
+    # Circular arena shell, protected central native altar, stepped seating and contiguous approach.
+    for x in range(-radius,radius+1):
+        for z in range(-radius,radius+1):
+            r=math.hypot(x,z)
+            if r>radius:continue
+            c.setdefault((x,0,z),block(wall))
+            if r<inner:c[x,floor,z]=block(paving)
+            else:c.setdefault((x,floor,z),block(paving))
+            gate=z>0 and abs(x)<=6
+            if inner<=r<=radius and not gate:
+                tier=floor+int((r-inner)//3)
+                for y in range(0,tier):
+                    if r>radius-3 or y>=tier-2:c.setdefault((x,y,z),block(wall))
+                c.setdefault((x,tier,z),block("smooth_quartz_slab" if ice else "stone_brick_slab",type="bottom"))
+                if radius-2.5<=r<=radius:
+                    for y in range(tier,tier+8):c.setdefault((x,y,z),block(column if (x+z)%5==0 else wall))
+                    c[x,tier+8,z]=block(paving)
+    if not ice:
+        for x in range(-inner+1,inner):
+            for z in range(-inner+1,inner):
+                r=math.hypot(x,z)
+                if r>inner-1:continue
+                # Compass rose on the walkable core floor.
+                if (abs(x)<=1 and abs(z)<inner*.75) or (abs(z)<=1 and abs(x)<inner*.75) or abs(abs(x)-abs(z))<=1 and r<inner*.52 or abs(r-inner*.62)<.7:
+                    c[x,floor,z]=block("polished_andesite")
+                elif (x+z)%7==0:
+                    c.setdefault((x,floor,z),block(paving))
+    for i in range(24):
+        a=2*math.pi*i/24
+        x,z=round((radius-1)*math.cos(a)),round((radius-1)*math.sin(a))
+        if z>0 and abs(x)<10:continue
+        for y in range(floor+6,floor+21):
+            fill(c,x-1,x+1,y,y,z-1,z+1,column)
+        fill(c,x-2,x+2,floor+19,floor+20,z-2,z+2,accent)
+        c[x,floor+21,z]=block("sea_lantern")
+        if not ice:
+            c[x,floor+18,z]=block("red_banner",rotation=str((i*16//24)%16))
+        else:
+            # Tapered blue ice spires radiate outward around the bowls, as in the image.
+            height=22+(i*7)%20
+            for h in range(height):
+                radius2=max(1,4-int(h*4/height))
+                xx=x+round(math.cos(a)*h*.20)
+                zz=z+round(math.sin(a)*h*.20)
+                for dx in range(-radius2,radius2+1):
+                    for dz in range(-radius2,radius2+1):
+                        if dx*dx+dz*dz<=radius2*radius2:
+                            c[xx+dx,floor+9+h,zz+dz]=block("blue_ice" if (dx+dz+h)%5 else "packed_ice")
+    # Wide open arch, ornamented gate flanks, bridge with a walkable rise from outer landing.
+    for x in (-8,8):
+        fill(c,x-2,x+2,floor,floor+18,radius-3,radius+2,column)
+        fill(c,x-3,x+3,floor+16,floor+17,radius-4,radius+3,accent)
+    for x in range(-8,9):
+        arch=floor+10+int(7*math.sqrt(max(0,1-(x/8)**2)))
+        fill(c,x,x,arch,arch+2,radius-2,radius+2,column)
+    for z in range(radius-45,radius+44):
+        y=floor-max(0,int((z-radius)*floor/43))
+        for x in range(-5,6):
+            c[x,y,z]=block(paving if abs(x)<5 else column)
+            if z>=radius:
+                c[x,max(0,y-1),z]=block(wall)
+        for x in (-6,6):
+            c[x,y,z]=block(column)
+            c[x,y+1,z]=block("quartz_slab",type="bottom")
+            if z%8==0:
+                c[x,y+2,z]=block("sea_lantern")
     return c
 
 
 def celestial_armory():
     c={}
-    shell(c,-10,10,-8,8,6,"polished_blackstone_bricks","polished_blackstone","orange_stained_glass",0)
+    shell(c,-10,10,-8,8,6,"stone_bricks","polished_andesite","red_stained_glass",0)
     for x in (-8,-4,4,8):
         c[x,1,5]=block("anvil" if x<0 else "smithing_table")
-        c[x,2,7]=block("shroomlight")
+        c[x,2,7]=block("lantern")
     c[7,1,0]=block("chest")
     return c
 
@@ -320,54 +622,67 @@ def glacial_refuge():
 
 def rainbow_end():
     c={}
-    # A descending ribbon of seven crystal colours ends at the actual treasure mound.
+    # Steeply descending luminous endpoint of a broad eight-block-high ribbon.
     colours=("red","orange","yellow","lime","cyan","blue","purple")
-    for z in range(-42,23):
-        y=5+int(45*((22-z)/64)**1.65)
+    for z in range(-62,13):
+        t=(12-z)/74
+        y=int(65*math.sqrt(t))
         for i,col in enumerate(colours):
-            x=(i-3)*3+int(8*math.sin((z+42)/64*math.pi))
-            for dx in (-1,0,1):
-                c[x+dx,y,z]=block(col+"_stained_glass")
-                if (z+42)%5==0:c[x+dx,y-1,z]=block(col+"_concrete")
-    for x in range(-24,25):
-        for z in range(-9,39):
-            r=math.hypot(x,(z-15)*.95)
-            if r<=24:
-                c[x,0,z]=block("smooth_quartz" if r>21 else "calcite")
-                if r>22 and z>0 and abs(x)>4:c[x,1,z]=block("quartz_slab")
-            if r<14:
-                y=max(1,int((14-r)*.5))
-                for h in range(1,y+1):
-                    c[x,h,z]=block("raw_gold_block" if (x+z+h)%5 else "gold_block")
-                if (x*3+z)%11==0:
-                    c[x,y+1,z]=block("amethyst_block" if z%2 else "emerald_ore")
-    c[0,8,15]=block("chest",facing="north")
-    c[-3,7,15]=block("chest",facing="north")
-    c[3,7,15]=block("chest",facing="north")
-    for x,z in ((-20,7),(20,7),(-12,30),(12,30)):
-        for y in range(1,8):
-            c[x,y,z]=block("quartz_pillar")
-        c[x,8,z]=block("sea_lantern")
+            cx=(i-3)*4+int(10*math.sin(t*math.pi/2))
+            for dx in range(-2,2):
+                for depth in range(3):
+                    c[cx+dx,y+depth,z]=block(col+"_stained_glass" if depth else col+"_concrete")
+    # Preserve turf among the flowers. Huge chest sculpture with open raised lid beside the rainbow.
+    for x in range(-30,20):
+        for z in range(4,34):
+            if math.hypot((x+5)*.9,z-19)<23:
+                c[x,0,z]=block("grass_block" if (x+z)%5 else "moss_block")
+                if (x*11+z*7)%17==0:
+                    c[x,1,z]=block(("poppy","dandelion","allium","azure_bluet")[(x+z)%4])
+    cx=-16; cz=24
+    for x in range(cx-9,cx+10):
+        for z in range(cz-6,cz+7):
+            c[x,1,z]=block("dark_oak_planks")
+            for y in range(2,9):
+                if x in (cx-9,cx+9) or z in (cz-6,cz+6):
+                    if y in (2,8) or abs(x-cx)>7 or abs(z-cz)>4:
+                        c[x,y,z]=block("stripped_dark_oak_log",axis="x" if z in (cz-6,cz+6) else "z")
+                    else:c[x,y,z]=block("spruce_planks")
+            if abs(x-cx)<8 and abs(z-cz)<5:
+                y=4+int((math.sin(x*.82)+math.cos(z*.64)+2)*.7)
+                fill(c,x,x,2,y,z,z,"gold_block")
+                if (x*3+z)%9==0:c[x,y+1,z]=block("diamond_block" if (x+z)%2 else "emerald_block")
+    for x in range(cx-9,cx+10):
+        for z in range(cz+5,cz+13):
+            y=8+int((z-(cz+5))*1.2)
+            for dy in (0,1):
+                c[x,y+dy,z]=block("stripped_dark_oak_log",axis="z") if abs(x-cx)>=8 else block("dark_oak_planks")
+    fill(c,cx-1,cx+1,4,6,cz-7,cz-7,"gold_block")
+    for x,z in ((-21,14),(-13,13),(-7,17)):
+        c[x,1,z]=block("chest",facing="north")
+        c[x+1,1,z]=block("raw_gold_block")
+    for x,z in ((-26,7),(15,9),(-25,28),(14,29)):
+        c[x,1,z]=block("amethyst_block")
+        c[x,2,z]=block("amethyst_cluster",facing="up")
     return c
 
 
 def rainbow_grove():
     c={}
-    for x in range(-14,15):
-        for z in range(-14,15):
+    # A compact natural grove with flowers, crystals and a mineable emerald seam.
+    for x in range(-13,14):
+        for z in range(-13,14):
             r=math.hypot(x,z)
-            if r<14:
-                c[x,0,z]=block("moss_block" if r>8 else "calcite")
-            if 5<r<9 and (x+z)%4==0:
-                c[x,1,z]=block("amethyst_block")
-    for x,z,col in ((-8,-5,"pink"),(7,3,"lime"),(-2,8,"cyan")):
-        fill(c,x,x,1,6,z,z,"stripped_birch_log")
-        for dx in range(-4,5):
-            for dz in range(-4,5):
-                if math.hypot(dx,dz)<4:
-                    c[x+dx,6+int((4-math.hypot(dx,dz))/2),z+dz]=block(col+"_stained_glass")
-    c[0,1,0]=block("emerald_ore")
-    c[1,1,0]=block("chest")
+            if r<13:
+                c[x,0,z]=block("grass_block" if (x+z)%3 else "moss_block")
+                if (x*3+z*7)%13==0:c[x,1,z]=block(("allium","poppy","cornflower","dandelion")[(x+z)%4])
+    for x,z,leaf in ((-8,-5,"oak_leaves"),(7,3,"azalea_leaves"),(-2,8,"flowering_azalea_leaves")):
+        fill(c,x,x,1,8,z,z,"oak_log")
+        ellipsoid(c,(x,8,z),(4,3,4),leaf)
+    for x,z in ((0,0),(-1,2),(3,-2)):
+        c[x,1,z]=block("emerald_ore")
+        c[x+1,1,z]=block("amethyst_block")
+    c[4,1,0]=block("chest")
     return c
 
 
@@ -392,30 +707,6 @@ def sanitize(cells, valid):
     return safe
 
 
-def whale_models(valid):
-    """Assemble the native jigsaw parts at their matched connector offsets."""
-    layouts = {
-        "mb_whale_north": [
-            ("whale_body1", 0, 0, 0), ("whale_body2", 48, 0, 0),
-            ("whale_back1", 0, 0, -48), ("whale_back2", 48, 0, -48),
-            ("whale_front1", 0, 0, 48), ("whale_front2", 48, 0, 48),
-            ("whale_top1", 22, 48, 0), ("whale_top2", 22, 48, 48),
-        ],
-        "mb_whale_south": [("whalelight", 0, 0, 0), ("whalelightfront", 0, 0, 48)],
-        "mb_whale_young": [("whaleship", 0, 0, 0), ("whaleshipfront", 0, 0, 48)],
-    }
-    result = {}
-    with zipfile.ZipFile(shared.find_jar("sky_whale_ship")) as archive:
-        for name, parts in layouts.items():
-            merged = {}
-            for part, ox, oy, oz in parts:
-                _, cells = shared.read_blocks_from_nbt(archive.read(f"data/sky_whale_ship/structure/{part}.nbt"))
-                for (x, y, z), state in cells.items():
-                    merged[x + ox, y + oy, z + oz] = state
-            result[name] = shared.pack_model(sanitize(merged, valid))
-    return result
-
-
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--out",type=Path,default=OUT)
@@ -423,23 +714,24 @@ def main():
     args=parser.parse_args()
     shared.MODS=args.mods
     valid=vanilla_registry()
-    root=Compound(whale_models(valid))
+    root=Compound()
     sources={
         "mb_celestial_arena":("SkyArena","data/skyarena/structure/sky_arena.nbt"),
         "mb_ice_arena":("SkyArena","data/skyarena/structure/ice_arena.nbt"),
     }
     for name,(jar,path) in sources.items():
         with zipfile.ZipFile(shared.find_jar(jar)) as archive:
-            _,cells=shared.read_blocks_from_nbt(archive.read(path))
+            cells=enclosed_arena(archive.read(path),ice=name=="mb_ice_arena")
         root[name]=shared.pack_model(sanitize(cells,valid))
-    _,temple=shared.read_blocks_from_nbt((PACK/"the-parthenon.nbt").read_bytes())
-    root["mb_white_temple"]=shared.pack_model(sanitize(temple,valid))
     for name,func in {
         "mb_lunar_lab":lunar_lab,"mb_lunar_observatory":lunar_observatory,
         "mb_lunar_corridor":lunar_corridor,
-        "mb_whale_sanctuary":whale_sanctuary,"mb_cloud_dock":cloud_dock,
-        "mb_white_trial":temple_trial,"mb_celestial_stands":celestial_stands,
-        "mb_glacial_stands":glacial_stands,"mb_celestial_armory":celestial_armory,
+        "mb_whale_sanctuary":whale_sanctuary,"mb_whale_lookout":whale_lookout,
+        "mb_whale_north":lambda:blue_whale(125,22,18,39,6),
+        "mb_whale_south":lambda:blue_whale(104,19,15,35,-5),
+        "mb_whale_young":lambda:blue_whale(79,13,11,25,3),
+        "mb_cloud_dock":cloud_dock,
+        "mb_white_temple":thunder_temple,"mb_celestial_armory":celestial_armory,
         "mb_glacial_refuge":glacial_refuge,"mb_rainbow_end":rainbow_end,
         "mb_rainbow_grove":rainbow_grove,
     }.items():
