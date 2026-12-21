@@ -73,6 +73,10 @@ def gold_palette(template):
         "yellow_terracotta": "gold_block", "red_terracotta": "cut_copper",
         "sandstone": "calcite", "smooth_sandstone": "smooth_quartz",
         "cut_sandstone": "polished_diorite", "cobblestone": "polished_diorite",
+        "bricks": "yellow_terracotta", "brick_slab": "waxed_cut_copper_slab",
+        "brick_stairs": "waxed_cut_copper_stairs", "mud_bricks": "polished_diorite",
+        "sand": "calcite", "chiseled_sandstone": "chiseled_quartz_block",
+        "cut_sandstone_slab": "quartz_slab",
         "sandstone_stairs": "quartz_stairs", "smooth_sandstone_stairs": "smooth_quartz_stairs",
         "sandstone_slab": "quartz_slab", "oak_planks": "birch_planks",
         "glass_pane": "yellow_stained_glass_pane", "glass": "yellow_stained_glass",
@@ -116,6 +120,28 @@ def floor(cells, left, right, back, front, y, material):
     for x in range(left, right + 1):
         for z in range(back, front + 1):
             put(cells, x, y, z, material)
+
+
+def envelope(cells, cx, cy, cz, rx, ry, rz, colors):
+    """Build a hollow fabric balloon with alternating panels around its axis."""
+    for x in range(-rx, rx+1):
+        for y in range(-ry, ry+1):
+            for z in range(-rz, rz+1):
+                if (x/rx)**2 + (y/ry)**2 + (z/rz)**2 > 1:
+                    continue
+                if (x/(rx-2))**2 + (y/(ry-2))**2 + (z/(rz-2))**2 < 1:
+                    continue
+                sector = int((math.atan2(x/rx,z/rz)+math.pi)*6/math.pi)
+                put(cells,cx+x,cy+y,cz+z,colors[sector%2])
+
+
+def canopy(cells, cx, z0, z1, width, y0, material):
+    for x in range(-width,width+1):
+        y=y0+(width-abs(x))//2
+        for z in range(z0,z1+1):
+            put(cells,cx+x,y,z,material)
+            if z in (z0,z1):
+                put(cells,cx+x,y-1,z,"stripped_dark_oak_log",axis="x")
 
 
 def nautical_crane(cells, x, z, start):
@@ -188,22 +214,48 @@ def port():
         if x<52:
             for z in (43,47):
                 put(cells,x,y+1,z,"spruce_fence")
-    # Maintenance fingers grow directly out of the pier and cover the four approach directions.
-    for side in (-1,1):
-        for distance in range(20,87):
-            for x in range(-3,4):
-                put(cells,x,0,side*distance,"spruce_planks")
-            if distance%9==0:
-                put(cells,-3,1,side*distance,"lantern")
-        for distance in range(36,92):
-            for z in range(-3,4):
-                put(cells,side*distance,0,z,"spruce_planks")
-            if distance%9==0:
-                put(cells,side*distance,1,3,"lantern")
+    # The inland approach leaves the sakuras on either side of one narrow landing route.
+    floor(cells,-3,3,-39,-20,0,"spruce_planks")
+    for z in (-38,-29,-21):
+        put(cells,-3,1,z,"lantern")
     # A short cross-pier links the center finger to the two sheltered docking slips.
     for z in range(29,33):
         for x in range(-25,26):
             put(cells,x,0,z,"spruce_planks")
+    # The main arrival pier projects past the timber terminal on masonry brackets.
+    floor(cells,-5,5,33,76,0,"spruce_planks")
+    floor(cells,-12,12,63,77,0,"spruce_planks")
+    floor(cells,-15,15,75,85,0,"spruce_planks")
+    for z in (47,62,74,83):
+        half=5 if z<63 else 12 if z<75 else 15
+        for x in (-half,half):
+            for y in range(0,4):
+                put(cells,x,y,z,"quartz_pillar",axis="y")
+            put(cells,x,4,z,"lantern")
+            for rise in range(1,10):
+                put(cells,x+(-1 if x>0 else 1)*(rise//2),rise,z,"quartz_bricks")
+    for x in (-34,-18):
+        for z in (4,15,24):
+            for y in range(1,10):
+                put(cells,x,y,z,"stripped_spruce_log",axis="y")
+            put(cells,x,8,z+1,"lantern",hanging="true")
+    floor(cells,-34,-18,4,24,0,"spruce_planks")
+    canopy(cells,-26,3,25,9,9,"dark_oak_planks")
+    for x in (-32,-27,-22):
+        put(cells,x,1,6,"barrel",facing="up",open="false")
+    # Keep the donor deck and its proven gangway, adding the red fabric above its sails.
+    envelope(cells,59,58,55,21,11,28,("white_wool","red_wool"))
+    for x,z in ((49,41),(49,69),(69,41),(69,69)):
+        deck=max((y for px,y,pz in cells if px==x and pz==z and y<48),default=14)
+        for y in range(deck+1,53):
+            put(cells,x,y,z,"chain",axis="y")
+    x0=(min(x for x,y,z in cells)+max(x for x,y,z in cells)+1)//2
+    z0=(min(z for x,y,z in cells)+max(z for x,y,z in cells)+1)//2
+    floor(cells,x0-9,x0+7,z0-4,z0+7,0,"smooth_quartz")
+    for x in range(x0-9,x0+8):
+        for z in range(z0-4,z0+8):
+            for y in (1,2):
+                cells.pop((x,y,z),None)
     return cells
 
 
@@ -240,18 +292,41 @@ def hangar():
     for x,z,item in ((18,-16,"smithing_table"),(20,-14,"crafting_table"),
                        (17,-11,"grindstone"),(18,-5,"barrel"),(21,0,"barrel"),(18,5,"barrel")):
         put(cells,x,1,z,item)
+    # High entrance, two framed shop bays and an airfield signal tower.
+    for x in range(-24,25):
+        crown=12+round(13*math.sqrt(1-(x/25)**2))
+        for y in range(13,crown+1):
+            put(cells,x,y,12,"stripped_spruce_wood",axis="y")
+        for y in range(max(13,crown-2),crown+1):
+            put(cells,x,y,13,"waxed_exposed_cut_copper")
+        if abs(x) in range(11,22):
+            for y in range(5,9):
+                put(cells,x,y,12,"orange_stained_glass")
+    for x in range(-5,6):
+        for y in range(15,25):
+            radius=math.hypot(x,y-19)
+            if 3.3<=radius<=4.6 or radius<4 and (x==0 or y==19 and x>=0):
+                put(cells,x,y,14,"gold_block")
+    for x in (-28,-20):
+        for z in (-26,-18):
+            for y in range(1,34):
+                put(cells,x,y,z,"stripped_dark_oak_log",axis="y")
+    for y in (2,14,27):
+        floor(cells,-28,-20,-26,-18,y,"spruce_planks")
+    for y in range(1,28):
+        put(cells,-27,y,-26,"stripped_spruce_log",axis="y")
+        put(cells,-27,y,-25,"ladder",facing="south",waterlogged="false")
+    canopy(cells,-24,-27,-17,5,33,"waxed_weathered_cut_copper")
+    for z in range(14,67):
+        for x in (-6,6):
+            put(cells,x,0,z,"yellow_concrete" if z%8<4 else "polished_andesite")
+    nautical_crane(cells,-24,25,1)
     return cells
 
 
 def scout_balloon():
     cells={}
-    for x in range(-10,11):
-        for y in range(8,26):
-            for z in range(-13,14):
-                outer=(x/10)**2+((y-17)/9)**2+(z/13)**2
-                inner=(x/9)**2+((y-17)/8)**2+(z/12)**2
-                if outer<=1 and inner>=1:
-                    put(cells,x,y,z,"white_wool" if z%6<3 else "light_blue_wool")
+    envelope(cells,0,17,0,10,9,13,("white_wool","red_wool"))
     for x in (-3,3):
         for z in (-4,4):
             for y in range(2,10):
@@ -266,7 +341,27 @@ def scout_balloon():
 
 
 def dock_ship():
-    return wda_ship("heavenly_rider",8)
+    cells=wda_ship("heavenly_rider",8)
+    envelope(cells,31,42,32,21,13,28,("brown_wool","white_wool"))
+    for x,z in ((17,22),(17,42),(45,22),(45,42)):
+        for y in range(22,36):
+            cells.setdefault((x,y,z),b("minecraft:chain",axis="y"))
+    return cells
+
+
+def golden_dome(cells, cx, cy, cz, radius, rise):
+    for x in range(-radius,radius+1):
+        for z in range(-radius,radius+1):
+            radial=math.hypot(x,z)
+            if radial<=radius:
+                angle=math.atan2(z,x)
+                y=cy+round(rise*math.sqrt(1-(radial/(radius+0.5))**2))
+                block="gold_block" if abs(math.sin(6*angle))<0.72 else "yellow_terracotta"
+                put(cells,cx+x,y,cz+z,block)
+                if radial>=radius-1:
+                    put(cells,cx+x,cy,cz+z,"smooth_quartz")
+    for y in range(cy+rise,cy+rise+4):
+        put(cells,cx,y,cz,"gold_block")
 
 
 def gold_exchange():
@@ -307,6 +402,55 @@ def gold_exchange():
     for z in range(20,29):
         for x in range(-4,5):
             put(cells,x,0,z,"smooth_quartz" if x else "gold_block")
+    # The exchange forms the temple-front silhouette of the whole city.
+    golden_dome(cells,0,24,-7,18,13)
+    for cx in (-20,20):
+        for x in range(cx-4,cx+5):
+            for z in range(13,22):
+                edge=x in (cx-4,cx+4) or z in (13,21)
+                if edge:
+                    for y in range(14,27):
+                        put(cells,x,y,z,"quartz_pillar",axis="y")
+        golden_dome(cells,cx,26,17,5,7)
+    for x in range(-18,19):
+        crown=11+round(10*math.sqrt(1-(min(abs(x),17)/18)**2))
+        for y in range(1,23):
+            if abs(x)>12 or y>=crown:
+                put(cells,x,y,21,"smooth_quartz")
+        for y in range(crown,crown+2):
+            put(cells,x,y,22,"gold_block")
+    for x in range(-14,15):
+        for y in range(28,56):
+            radius=math.hypot(x,y-42)
+            if 11.8<=radius<=12.9 or (radius<=12 and (abs(x)<=0 or y==42 or abs(abs(x)-abs(y-42))<0.45)):
+                put(cells,x,y,9,"gold_block")
+    cells={(x,y+7,z):state for (x,y,z),state in cells.items()
+           if not (abs(x)<=4 and 10<=z<=18 and y>7)}
+    for x in range(-24,25):
+        for z in (-19,-6,6,19):
+            if x%6==0 or abs(x)>=22:
+                for y in range(7):
+                    put(cells,x,y,z,"calcite" if y<5 else "quartz_bricks")
+    for z in range(20,45):
+        y=min(7,(44-z)//3)
+        width=12 if z<=26 else 9
+        for x in range(-width,width+1):
+            put(cells,x,y,z,"smooth_quartz" if abs(x)!=width-2 else "gold_block")
+        if z%6==2:
+            for x in (-width,width):
+                put(cells,x,y+1,z,"quartz_bricks")
+                put(cells,x,y+2,z,"lantern")
+    for side in (-1,1):
+        # Lateral porticos meet the residential terraces below the palace plinth.
+        for distance in range(21,32):
+            y=max(2,7-(distance-21)//2)
+            for z in range(-16,18):
+                put(cells,side*distance,y,z,"quartz_bricks" if z%6 else "smooth_quartz")
+        for z in (-15,-5,5,15):
+            for y in range(8):
+                put(cells,side*30,y,z,"quartz_pillar",axis="y")
+            put(cells,side*30,8,z,"gold_block")
+            put(cells,side*30,9,z,"lantern")
     return cells
 
 
@@ -331,7 +475,100 @@ def ring_lookout():
     for x in range(-9,10):
         put(cells,x,1,11,"glass_pane",east="true",west="true")
     put(cells,0,1,6,"barrel",facing="up",open="false")
+    for x in (-7,7):
+        for z in (-3,8):
+            for y in range(1,26):
+                put(cells,x,y,z,"stripped_dark_oak_log",axis="y")
+    for y in (11,22):
+        floor(cells,-7,7,-3,8,y,"spruce_planks")
+        for x in (-7,7):
+            for z in range(-3,9):
+                put(cells,x,y+1,z,"spruce_fence")
+    for y in range(1,23):
+        put(cells,-6,y,-2,"stripped_spruce_log",axis="y")
+        put(cells,-5,y,-2,"ladder",facing="east",waterlogged="false")
+    canopy(cells,0,-4,9,8,25,"red_terracotta")
+    for y in range(29,38):
+        put(cells,0,y,2,"spruce_fence")
+    for x in range(1,9):
+        for y in range(34,38-(x//3)):
+            put(cells,x,y,2,"red_wool")
     return cells
+
+
+def ring_bridge():
+    """Suspended deck with straight sightlines across the opening and two rim approaches."""
+    cells={}
+    for x in range(-83,84):
+        distance=abs(x)
+        y=round(13*(distance/83)**2)
+        for z in range(-2,3):
+            put(cells,x,y,z,"spruce_planks")
+        if distance<68:
+            for z in (-3,3):
+                put(cells,x,y,z,"stripped_dark_oak_log",axis="x")
+                put(cells,x,y+1,z,"oak_fence",east="true",west="true")
+        if distance in (18,42,65,72,80):
+            for z in (-3,3):
+                for extra in range(1,4):
+                    put(cells,x,y+extra,z,"stripped_dark_oak_log",axis="y")
+                put(cells,x,y+4,z,"lantern")
+    for side in (-1,1):
+        for distance in range(73,84):
+            for z in range(3,37):
+                y=12+(z-3)//4
+                put(cells,side*distance,y,side*z,"spruce_planks")
+                if distance==73 and z<31:
+                    put(cells,side*distance,y+1,side*z,"spruce_fence",north="true",south="true")
+        for z in (4,17,30,35):
+            for distance in (73,83):
+                y=12+(z-3)//4
+                for level in range(0,y+2):
+                    put(cells,side*distance,level,side*z,"stripped_dark_oak_log",axis="y")
+                put(cells,side*distance,y+2,side*z,"lantern")
+        for level in range(1,21):
+            put(cells,side*79,level,side*36,"stripped_dark_oak_log",axis="y")
+            put(cells,side*79,level,side*37,"ladder",
+                facing="south" if side>0 else "north",waterlogged="false")
+    return cells
+
+
+def guardian_statue(cells):
+    # A standing, draped figure facing the front stairs, with an outstretched hand and staff.
+    for y in range(37,62):
+        t=(y-37)/25
+        cx=2+round(3*t)
+        half=round(7-4*t+math.sin(t*math.pi))
+        for x in range(cx-half,cx+half+1):
+            for z in range(-9,-1):
+                if ((x-cx)/(half+0.5))**2+((z+5)/4.5)**2<=1:
+                    fold=(x+2*z)%6
+                    put(cells,x,y,z,"smooth_quartz" if fold<4 else "calcite")
+    for x in range(-14,13):
+        if x in range(2,10):
+            continue
+        y=58+max(0,-x-4)//3
+        for dx,dz in ((0,0),(0,1),(0,2),(1,0)):
+            for relief in (0,1,2):
+                put(cells,x+dx,y+relief,-6+dz,"quartz_block" if relief else "calcite")
+    for y in range(60,73):
+        for x in range(0,11):
+            for z in range(-9,0):
+                if ((x-5)/5.4)**2+((y-66)/6.7)**2+((z+4)/4.5)**2<=1:
+                    hair=y>68 or z<-6
+                    put(cells,x,y,z,"chiseled_quartz_block" if hair else "smooth_quartz")
+    for y in range(42,81):
+        put(cells,13,y,-5,"gold_block")
+    for x in range(8,19):
+        for y in range(76,87):
+            if 3.9<=math.hypot(x-13,y-81)<=5.2:
+                put(cells,x,y,-5,"gold_block")
+    put(cells,13,81,-5,"sea_lantern")
+    for x in range(-13,24):
+        for y in range(46,83):
+            distance=math.hypot(x-5,y-64)
+            if 17.2<=distance<=18.2:
+                put(cells,x,y,-12,"gold_block")
 
 
 def sun_court():
@@ -356,10 +593,10 @@ def sun_court():
             if 20<=radius<28:
                 put(cells,x,24,z,"smooth_quartz")
                 if 24<=radius<26:
-                    put(cells,x,25,z,"waxed_weathered_cut_copper")
+                    put(cells,x,25,z,"prismarine_bricks")
             if 12<=radius<24:
                 crown=26+round(20*math.sqrt(max(0,1-(radius/27)**2)))
-                put(cells,x,crown,z,"waxed_weathered_cut_copper" if int(radius)%4 else "smooth_quartz")
+                put(cells,x,crown,z,"prismarine_bricks" if int(radius)%4 else "smooth_quartz")
     for x in range(-10,11):
         for z in range(-11,6):
             if x in (-10,10) or z==-11 or z==5 and abs(x)>3:
@@ -369,12 +606,36 @@ def sun_court():
     for x in (-7,7):
         for z in (-7,1):
             put(cells,x,4,z,"lantern")
-    for z in range(11,38):
-        y=max(0,min(3,(38-z)//4))
-        for x in range(-4,5):
-            put(cells,x,y,z,"blue_terracotta" if x%3 else "smooth_quartz")
+    # A long open approach leads to the arch between blue-and-gold columns.
+    for z in range(26,81):
+        y=max(0,12-(z-26)//4)
+        for x in range(-12,13):
+            put(cells,x,y,z,"prismarine_bricks" if abs(x) in (7,8) else "smooth_quartz")
+        if z%8==2:
+            for x in (-12,12):
+                for level in range(y+1):
+                    put(cells,x,level,z,"quartz_bricks")
+                put(cells,x,y+1,z,"quartz_pillar",axis="y")
+                put(cells,x,y+2,z,"sea_lantern")
+    # Raise the temple and its access as a single placement to retain the stair connection.
+    elevated={(x,y+9,z):state for (x,y,z),state in cells.items() if z<26}
+    elevated.update({(x,y,z):state for (x,y,z),state in cells.items() if z>=26})
+    cells=elevated
+    for x in range(-12,13):
+        for y in range(13,36):
+            crown=23+round(10*math.sqrt(1-(x/13)**2))
+            if abs(x)>=10 or y>=crown:
+                put(cells,x,y,18,"smooth_quartz")
+            if y in (crown,crown+1):
+                put(cells,x,y,19,"prismarine_bricks")
+    for x in (-17,17):
+        for y in range(14,28):
+            put(cells,x,y,21,"blue_terracotta")
+            if y%4==0:
+                put(cells,x,y,22,"gold_block")
+    guardian_statue(cells)
     for x,z in ((0,-8),(-6,-8),(6,-8)):
-        put(cells,x,4,z,"barrel",facing="up",open="false")
+        put(cells,x,13,z,"barrel",facing="up",open="false")
     return cells
 
 
@@ -418,7 +679,7 @@ def rainbow_origin():
 GENERATED={"sky_porto_celeste":port,"claro_aero_hangar":hangar,
            "claro_aero_navio":dock_ship,"claro_aero_balao":scout_balloon,
            "claro_ouro_mercado":gold_exchange,"claro_anel_mirante":ring_lookout,
-           "claro_deus_templo":sun_court,"claro_arco_inicio":rainbow_origin}
+           "claro_anel_ponte":ring_bridge,"claro_deus_templo":sun_court,"claro_arco_inicio":rainbow_origin}
 
 
 def render_model(model,path):

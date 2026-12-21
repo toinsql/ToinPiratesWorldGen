@@ -20,3 +20,15 @@ A referência de acabamento do autor será `docs/smp/references/conceitos/ilha_d
 - `claro_aero_suprimentos` · structory.zip · `harvest/camp/barrels.nbt`.
 
 Os oito módulos WDA são um barco voador completo. O HighWind IV antigo exigiria portar a maquinaria e inventários. O acervo não tinha hangar com pista do porte necessário, e a oficina isolada não substituía o vão do hangar.
+
+## CI-2112-01B · Revisão pelos conceitos do autor
+
+[Conceito do autor](../../references/conceitos/ilha_dos_aeronautas.jpg)
+
+Pórtico curvo de cobre com mostrador, torre de sinalização e guindaste junto da pista. O Heavenly Rider WDA manteve o casco de oito partes e ganhou envelope alongado claro e marrom. O segundo balão tem cesta curta e tecido branco e vermelho. A dependência de Eureka motivou o descarte do modelo do Shulkr. [Dirigível examinado](https://www.shulkr.com/fr/schematics/1uhBAQdgZ68E/airship)
+
+Conferir os dois veículos no mesmo campo de visão, percurso de pista e suprimentos, encaixe da torre no terreno e acesso a partir da oficina.
+
+## CI-2112-QA1 · Retorno da principal
+
+O dirigível sobe para Y185 junto à lateral da pista, o balão leve está do outro lado em Y192 e a oficina, o mirante e os suprimentos foram trazidos para o terreno menor. No salvo, verificar ambos os balões no mesmo panorama, o vão do hangar, as linhas de pouso e a chegada ao mirante.

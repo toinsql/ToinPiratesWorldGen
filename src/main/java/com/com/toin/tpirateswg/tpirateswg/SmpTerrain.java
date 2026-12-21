@@ -235,21 +235,22 @@ final class SmpTerrain {
     /** SKY realm (regions 5..7). Owned by the Sky terrain worker: edit only inside this method. */
     private static Column skyColumn(NaturalBiomeSource src, NaturalIslands.Island island, int x, int z,
                                     int region, double inland, double n) {
-        if (inland < 0) return new Column(0, -1, AIR, AIR, AIR, false);
+        if (!island.occupied()) return new Column(0, -1, AIR, AIR, AIR, false);
         var def = src.chart().definition(island);
         String id = def == null ? "" : def.id();
         String shape = def == null ? "" : def.shape();
         String biome = def == null ? "" : def.preferred().getPath();
         double detail = NaturalIslands.noise(island.salt() ^ 91L, x / 13.0, z / 13.0);
         boolean legacy = src.chart().atlas.version() != 2;
+        boolean ringShape = shape.equals("rosquinha");
+        if (inland < 0 && (legacy || !ringShape)) return new Column(0, -1, AIR, AIR, AIR, false);
         if (legacy && shape.equals("lua")) {
             double radius = island.radius();
             double vertical = Math.min(110, radius * 0.42);
             int half = (int)(vertical * Math.sqrt(Math.max(0, inland * (2 * radius - inland))) / radius);
             return new Column(156 - half, 156 + half, CALCITE, DIORITE, AIR, true);
         }
-        if (legacy || region == 7) {
-            // Retain legacy saves and the light cloud masses of Afrodite.
+        if (legacy) {
             int top = 132 + (int)(6 * n + 2.5 * detail + Math.min(18, inland * 0.14));
             int depth = 5 + (int)Math.min(54, Math.sqrt(inland) * 3.9 + 5 * Math.abs(detail));
             if (region != 7) {
@@ -294,15 +295,54 @@ final class SmpTerrain {
 
         double shelf = NaturalIslands.noise(island.salt() ^ 0x534B595249444745L, dx / 67, dz / 67);
         double pillars = NaturalIslands.noise(island.salt() ^ 0x524F434B4C4547L, dx / 23, dz / 35);
-        if (shape.equals("rosquinha")) {
-            double inner = radius * 0.43 + 5 * shelf;
-            double outer = radius - 5 + 7 * shelf;
+        if (ringShape) {
+            // The through-hole and the outer rim share one annular profile.
+            // Scale the rim with the site radius so compact atlases still read as a ring.
+            double inner = radius * (0.54 + 0.025 * shelf);
+            double outer = radius * (0.985 + 0.030 * shelf);
             double ring = Math.min(distance - inner, outer - distance);
             if (ring <= 0) return new Column(0, -1, AIR, AIR, AIR, false);
             double meaty = Math.clamp(2 * ring / (outer - inner), 0, 1);
-            int top = (int)Math.round(138 + 31 * Math.sqrt(meaty) + 7 * shelf + 3 * detail);
-            int base = (int)Math.round(135 - (48 + 9 * pillars) * Math.pow(meaty, 0.86));
+            int top = (int)Math.round(138 + 30 * Math.sqrt(meaty) + 5 * shelf + 2 * detail);
+            int base = (int)Math.round(135 - (26 + Math.min(radius, 260) * 0.085 + 7 * pillars)
+                    * Math.pow(meaty, 0.86));
             return new Column(base, top, STONE, GRASS_BLOCK, AIR, false);
+        }
+
+        if (region == 7) {
+            // Low, overlapping cloud lobes with small exposed crystal tips.
+            double cloud = NaturalIslands.noise(island.salt() ^ 0x434C4F55444CL, dx / 29, dz / 29);
+            double edge = Math.min(inland, radius - distance + Math.min(11, radius * 0.12) * cloud);
+            if (edge <= 0) return new Column(0, -1, AIR, AIR, AIR, false);
+            boolean mirror = id.contains("espelhos");
+            boolean rainbow = id.contains("arco_iris");
+            double lobe = Math.clamp(edge / (radius * 0.52), 0, 1);
+            int top = (int)Math.round(134 + lobe * (8 + 5 * cloud) + 2 * detail);
+            int depth = (int)Math.round(9 + lobe * (23 + 9 * shelf) + 4 * cloud);
+            int bottom = top - depth;
+            Block core = mirror && n > 0.23 ? PACKED_ICE : WHITE_WOOL;
+            Block face = mirror && n > 0.23 ? BLUE_ICE : cloud > 0.17 ? CALCITE : SNOW_BLOCK;
+            if (edge < radius * 0.44 && edge > 5 && cloud < -0.34 && n > 0.08) face = MOSS_BLOCK;
+
+            // Sparse rooted clusters. Only the exposed caps use crystal blocks.
+            if (def != null && def.repeatable() && edge > 7) {
+                int grid = 24;
+                int cellX = Math.floorDiv(x - island.x(), grid);
+                int cellZ = Math.floorDiv(z - island.z(), grid);
+                double site = NaturalIslands.noise(island.salt() ^ 0x4352595354414CL, cellX, cellZ);
+                if (site > 0.24) {
+                    double ox = cellX * grid + grid * 0.5 + 5 * shelf;
+                    double oz = cellZ * grid + grid * 0.5 + 5 * cloud;
+                    double spike = 1 - Math.hypot(dx - ox, dz - oz) / (3.4 + 2 * site);
+                    if (spike > 0) {
+                        Block crystal = mirror ? BLUE_ICE : rainbow && site < 0.63 ? PRISMARINE : AMETHYST_BLOCK;
+                        int height = 1 + (int)(spike * (5 + 5 * site));
+                        int cap = top + height;
+                        return new Column(bottom, cap, core, crystal, AIR, false, cap - 2, cap - 2, crystal);
+                    }
+                }
+            }
+            return new Column(bottom, top, core, face, AIR, false);
         }
 
         boolean repeatable = def != null && def.repeatable();
@@ -326,7 +366,7 @@ final class SmpTerrain {
         if (edge <= 0) return new Column(0, -1, AIR, AIR, AIR, false);
 
         double interior = Math.clamp(edge / (radius * 0.79), 0, 1);
-        double topFade = Math.clamp(edge / 30, 0, 1);
+        double topFade = Math.clamp(edge / Math.min(30, radius * 0.34), 0, 1);
         boolean chalk = biome.contains("chalk");
         boolean snowy = biome.contains("snow") || id.equals("arena_glacial");
         boolean skyris = id.equals("sky_claro_skyris");
@@ -334,17 +374,25 @@ final class SmpTerrain {
         boolean auroral = id.equals("sky_branco_auroral");
         boolean broadField = id.equals("sky_claro_lavender") || id.equals("sky_claro_flowers");
         double crest = Math.max(0, shelf + 0.28);
-        double ridge = (lush ? 32 : chalk ? 28 : broadField ? 11 : 22) * crest * crest;
+        boolean subduedRidge = lush || id.equals("ilha_das_baleias_voadoras");
+        double ridge = (subduedRidge ? 16 : chalk ? 28 : broadField ? 11 : 22) * crest * crest;
         int altitude = repeatable ? 128 + Math.floorMod(island.salt() >>> 18, 14) : 135;
         int top = (int)Math.round(altitude + topFade * (7 + 12 * interior + ridge
                 + (broadField ? 4 : 7) * n + 2.8 * detail));
 
-        // Thick solid rock through the centre, then recessed faces and uneven
-        // hanging ribs. No terrain is generated under the gaps.
-        double root = Math.max(0, pillars + 0.15);
-        double mass = Math.pow(interior, 0.72);
-        int depth = 5 + (int)Math.round(mass * ((lush ? 105 : 87) + 20 * shelf)
-                + Math.sqrt(interior) * (10 * detail + 27 * root * root));
+        // A rocky shoulder supports the top. Below it, the mass narrows
+        // into an off-centre point with smaller ribs along the flanks.
+        double tipOffset = radius * (0.14 + 0.06 * Math.cos(bearing * 3));
+        double tipDistance = Math.hypot(dx - tipOffset * Math.cos(bearing),
+                dz - tipOffset * Math.sin(bearing));
+        double taper = Math.max(0, 1 - tipDistance / (radius * 0.79));
+        double root = Math.max(0, pillars + 0.19);
+        double shoulder = 15 * Math.sqrt(topFade);
+        double mass = interior * ((lush ? 66 : 55) + 14 * shelf);
+        double point = 49 * taper * taper;
+        double ribs = Math.sqrt(interior) * (8 * detail + 30 * root * root);
+        double depthScale = Math.sqrt(Math.min(1, radius / 105));
+        int depth = 5 + (int)Math.round(depthScale * (shoulder + mass + point + ribs));
         int bottom = Math.max(-16, top - Math.max(4, depth));
         Block core = chalk ? (shelf > -0.25 ? CALCITE : DIORITE)
                 : snowy ? (pillars > 0.24 ? ANDESITE : DIORITE)

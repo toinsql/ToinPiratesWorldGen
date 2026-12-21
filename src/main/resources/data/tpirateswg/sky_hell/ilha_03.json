@@ -1,30 +1,88 @@
 {
   "sky": [
     {
+      "id": "prisao_da_divindade",
+      "loot": "minecraft:chests/stronghold_corridor",
+      "pieces": [
+        {
+          "model": "prisao_coroa_encadeada",
+          "library": "sky_hell_ilha_03",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:polished_blackstone",
+          "supportDepth": 16
+        }
+      ],
+      "discoveries": []
+    },
+    {
+      "id": "ilha_do_deus_de_afrodite",
+      "loot": "minecraft:chests/end_city_treasure",
+      "pieces": [
+        {
+          "model": "afrodite_templo_e_arena",
+          "library": "sky_hell_ilha_03",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 16,
+          "boss": true
+        }
+      ],
+      "discoveries": []
+    },
+    {
+      "id": "ilha_dos_anjos_biblicos",
+      "loot": "minecraft:chests/end_city_treasure",
+      "pieces": [
+        {
+          "model": "anjos_orbes_e_seis_asas",
+          "library": "sky_hell_ilha_03",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 14
+        }
+      ],
+      "discoveries": []
+    },
+    {
       "id": "sky_afrodite_nuvens",
       "loot": "minecraft:chests/ruined_portal",
       "pieces": [],
       "discoveries": [
         {
-          "model": "sul_arco_das_nuvens",
-          "library": "sky_hell_ilha_03",
-          "minRadius": 18,
-          "maxRadius": 35,
-          "turn": -1,
-          "support": "minecraft:smooth_quartz",
-          "supportDepth": 11
-        },
-        {
           "model": "sul_sinal_apagado",
           "library": "sky_hell_ilha_03",
-          "minRadius": 42,
-          "maxRadius": 60,
+          "minRadius": 9,
+          "maxRadius": 22,
           "turn": -1,
           "support": "minecraft:smooth_quartz",
           "supportDepth": 9
+        },
+        {
+          "model": "nuvens_cascata_dourada",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 30,
+          "maxRadius": 42,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 11
+        },
+        {
+          "model": "nuvens_buque_de_ametista",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 27,
+          "maxRadius": 38,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 7
         }
       ],
-      "pickDiscoveries": 2
+      "pickDiscoveries": 3
     },
     {
       "id": "sky_afrodite_espelhos",
@@ -34,23 +92,32 @@
         {
           "model": "leste_geodo_visitavel",
           "library": "sky_hell_ilha_03",
-          "minRadius": 18,
-          "maxRadius": 35,
+          "minRadius": 9,
+          "maxRadius": 22,
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 11
         },
         {
-          "model": "leste_torre_de_amostras",
+          "model": "espelhos_fonte_prismatica",
           "library": "sky_hell_ilha_03",
-          "minRadius": 42,
-          "maxRadius": 60,
+          "minRadius": 30,
+          "maxRadius": 42,
           "turn": -1,
           "support": "minecraft:calcite",
-          "supportDepth": 9
+          "supportDepth": 11
+        },
+        {
+          "model": "espelhos_lascas_refletoras",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 27,
+          "maxRadius": 38,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 7
         }
       ],
-      "pickDiscoveries": 2
+      "pickDiscoveries": 3
     },
     {
       "id": "sky_afrodite_arco_iris",
@@ -60,23 +127,32 @@
         {
           "model": "oeste_poco_das_nuvens",
           "library": "sky_hell_ilha_03",
-          "minRadius": 18,
-          "maxRadius": 35,
+          "minRadius": 9,
+          "maxRadius": 22,
           "turn": -1,
           "support": "minecraft:smooth_quartz",
           "supportDepth": 11
         },
         {
-          "model": "oeste_refugio_partido",
+          "model": "arco_iris_veio_luminoso",
           "library": "sky_hell_ilha_03",
-          "minRadius": 42,
-          "maxRadius": 60,
+          "minRadius": 30,
+          "maxRadius": 42,
           "turn": -1,
-          "support": "minecraft:smooth_quartz",
-          "supportDepth": 9
+          "support": "minecraft:calcite",
+          "supportDepth": 11
+        },
+        {
+          "model": "arco_iris_corredor_de_quartzo",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 27,
+          "maxRadius": 38,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 7
         }
       ],
-      "pickDiscoveries": 2
+      "pickDiscoveries": 3
     }
   ],
   "hell": []
