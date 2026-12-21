@@ -205,6 +205,11 @@ public class ModCommands {
                 .then(Commands.literal("angel")
                         .then(Commands.literal("status").executes(context -> angelStatus(context.getSource())))
                         .then(Commands.literal("locate").requires(s -> s.hasPermission(2)).executes(context -> angelLocate(context.getSource())))
+                        .then(Commands.literal("reset").requires(s -> s.hasPermission(2)).executes(context -> {
+                            SmpAngelPieces.Data.get(context.getSource().getLevel()).resetAll();
+                            context.getSource().sendSuccess(() -> Component.literal("§eEstado das 4 Angel Pieces e da Bênção Celestial resetado."), true);
+                            return 1;
+                        }))
                         .then(Commands.literal("recover").requires(s -> s.hasPermission(2))
                                 .then(Commands.argument("peca", StringArgumentType.word())
                                         .executes(context -> angelRecover(context.getSource(), StringArgumentType.getString(context, "peca"))))))
@@ -367,10 +372,13 @@ public class ModCommands {
 
     private static int angelStatus(CommandSourceStack source) {
         var data = SmpAngelPieces.Data.get(source.getLevel());
-        source.sendSuccess(() -> Component.literal("§6=== Status das 4 Angel Pieces ==="), false);
+        source.sendSuccess(() -> Component.literal("§6=== Status das 4 Angel Pieces (" + data.socketedCount() + "/4 encaixadas) ==="), false);
         for (var p : SmpAngelPieces.Piece.values()) {
             source.sendSuccess(() -> Component.literal("§e• " + p.label + " §7(" + p.origin + ") → §b" + data.status(p)), false);
         }
+        source.sendSuccess(() -> Component.literal(data.isCelestialBlessingActive()
+                ? "§6✦ BÊNÇÃO CELESTIAL ATIVADA! §aA Prisão da Divindade foi liberta."
+                : "§7Prisão da Divindade aguardando as 4 peças nos pedestais."), false);
         return 1;
     }
 

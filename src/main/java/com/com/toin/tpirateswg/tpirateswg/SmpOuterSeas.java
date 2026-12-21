@@ -258,6 +258,18 @@ final class SmpOuterSeas {
                         equipDefender(mob, tier, i);
                         mob.addTag("tpirateswg_defender");
                         mob.addTag("tpirateswg_" + def.id());
+                        if (placed.isLandmark() && i == 0 && (def.id().equals("santuario_da_asa_norte") || def.id().equals("santuario_da_asa_sul"))) {
+                            boolean north = def.id().equals("santuario_da_asa_norte");
+                            mob.addTag(north ? SmpAngelPieces.TAG_BOSS_SILENCIO : SmpAngelPieces.TAG_BOSS_RUINA);
+                            mob.setCustomName(net.minecraft.network.chat.Component.literal(
+                                    north ? "§bGuardião da Asa do Silêncio" : "§2Guardião da Asa da Ruína"));
+                            mob.setCustomNameVisible(true);
+                            mob.setGlowingTag(true);
+                            var hp = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                            if (hp != null) { hp.setBaseValue(140.0); mob.setHealth(140.0f); }
+                            mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE));
+                            mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_SWORD));
+                        }
                         mob.setPersistenceRequired();
                     }
                 }
