@@ -18,6 +18,7 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -213,6 +214,7 @@ public final class SmpVolcanoRide {
         int lonely;
         /** Tripulantes em pé no navio, presos ao convés no cliente logo depois do salto. */
         final Map<ServerPlayer, Vec3> pins = new HashMap<>();
+        final Map<ServerPlayer, net.minecraft.world.entity.decoration.ArmorStand> seats = new HashMap<>();
         boolean unpin;
 
         /** Tripulação fixada no início; só conta quem segue vivo, conectado e perto do veículo. */
@@ -406,35 +408,79 @@ public final class SmpVolcanoRide {
         return true;
     }
 
-    /** Mantém cada tripulante preso ao convés no próprio cliente até o navio aparecer lá. */
+    /**
+     * Cada tripulante em pé no navio vai sentado num assento invisível que o servidor leva junto ao convés,
+     * como um carrinho de mina: o cliente só interpola, sem depender do Sable carregar quem está em pé
+     * (QA18/QA19: na subida da volta o jogador ficava para trás).
+     */
     private static void pin(Ride ride) {
         if (ride.pins.isEmpty()) return;
-        if (!ride.carrier.valid()) { // navio sumiu: solta o jogador onde está, sem prender a um ponto inválido
-            for (var p : ride.pins.keySet()) if (NetworkRegistry.hasChannel(p.connection, SmpVolcanoPath.TYPE.id()))
-                PacketDistributor.sendToPlayer(p, new SmpVolcanoPath(false, p.getX(), p.getY(), p.getZ(), 0, 0, 0));
+        boolean done = ride.unpin || ride.s >= ride.total() || !ride.carrier.valid();
+        Vec3 v = ride.tangent(Math.min(ride.s, ride.total() - 1)).scale(ride.speed / 20.0);
+        if (done) {
+            for (var e : ride.seats.entrySet()) {
+                var p = e.getKey();
+                if (p.getVehicle() == e.getValue()) p.stopRiding();
+                e.getValue().discard();
+                p.fallDistance = 0;
+                if (ride.carrier.valid()) { p.setDeltaMovement(v.x, 0, v.z); p.hurtMarked = true; }
+            }
+            ride.seats.clear();
             ride.pins.clear();
             return;
         }
-        boolean done = ride.unpin || ride.s >= ride.total();
         Vec3 ship = ride.carrier.position();
-        Vec3 v = ride.tangent(ride.s).scale(ride.speed / 20.0);
-        for (var e : ride.pins.entrySet()) {
+        var level = (ServerLevel) ride.crew.getFirst().level();
+        for (var it = ride.pins.entrySet().iterator(); it.hasNext(); ) {
+            var e = it.next();
             var p = e.getKey();
-            if (!NetworkRegistry.hasChannel(p.connection, SmpVolcanoPath.TYPE.id())) continue;
-            Vec3 at = ship.add(e.getValue());
+            Vec3 at = ship.add(e.getValue()).add(0, SEAT_LIFT, 0);
+            var seat = ride.seats.get(p);
+            if (seat == null) {
+                seat = EntityType.ARMOR_STAND.create(level);
+                if (seat == null) { it.remove(); continue; }
+                var tag = new net.minecraft.nbt.CompoundTag();
+                tag.putBoolean("Marker", true);
+                tag.putBoolean("Invisible", true);
+                tag.putBoolean("NoGravity", true);
+                tag.putBoolean("Invulnerable", true);
+                seat.readAdditionalSaveData(tag);
+                seat.setNoGravity(true);
+                seat.setInvulnerable(true);
+                seat.setInvisible(true);
+                seat.addTag("tpirateswg_volcano_seat");
+                seat.moveTo(at.x, at.y, at.z, p.getYRot(), 0);
+                level.addFreshEntity(seat);
+                p.startRiding(seat, true);
+                ride.seats.put(p, seat);
+                continue;
+            }
+            if (p.getVehicle() != seat) { // levantou de propósito: segue a pé
+                seat.discard();
+                ride.seats.remove(p);
+                it.remove();
+                continue;
+            }
             p.fallDistance = 0;
-            // Se o cliente ficou para trás (QA18: na volta, logo após o salto), o servidor o recoloca no convés.
-            if (!done && p.position().distanceToSqr(at) > 4) p.connection.teleport(at.x, at.y, at.z, p.getYRot(), p.getXRot());
-            PacketDistributor.sendToPlayer(p, new SmpVolcanoPath(!done, at.x, at.y, at.z, done ? v.x : 0, done ? v.y : 0, done ? v.z : 0));
+            if (seat.position().distanceToSqr(at) > 256) { // salto da Garganta: leva assento e tripulante juntos
+                p.stopRiding();
+                seat.teleportTo(at.x, at.y, at.z);
+                p.teleportTo(level, at.x, at.y, at.z, p.getYRot(), p.getXRot());
+                p.startRiding(seat, true);
+            } else {
+                seat.setPos(at.x, at.y, at.z);
+            }
         }
-        if (done) ride.pins.clear();
     }
 
-    /** Para o QA: o jogador está preso ao convés de algum navio em viagem e a menos de 3 blocos do ponto. */
+    /** Altura do jogador sentado: o assento sobe o que o corpo desce ao sentar. */
+    private static final double SEAT_LIFT = .6;
+
+    /** Para o QA: o jogador vai sentado no assento do navio em viagem. */
     public static boolean pinned(ServerPlayer p) {
         for (var ride : RIDES.values()) {
-            var off = ride.pins.get(p);
-            if (off != null && p.position().distanceTo(ride.carrier.position().add(off)) < 3) return true;
+            var seat = ride.seats.get(p);
+            if (seat != null && p.getVehicle() == seat) return true;
         }
         return false;
     }
