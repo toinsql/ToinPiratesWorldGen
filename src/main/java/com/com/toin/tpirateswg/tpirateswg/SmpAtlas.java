@@ -107,8 +107,10 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
             case "ilha_tropical", "ilha_da_musica", "ilha_dos_campos", "ilha_das_mulheres",
                     "ilha_dos_homens", "ilha_pirata", "ilha_do_japao", "ilha_da_grecia",
                     "ilha_dos_espadachins", "ilha_do_coliseu", "ilha_dos_peixes" -> rng.nextInt(700,1001);
-            case "ilha_rosquinha" -> 260;
-            case "ilha_da_lua" -> 205;
+            // Autor 21/12 (referencias conceitos/): ilha do Ceu pouco maior que o marco; vizinhas variadas e menores.
+            case "ilha_rosquinha" -> 140;
+            case "ilha_da_lua" -> 110;
+            case "cidade_dourada_celeste" -> rng.nextInt(130, 151);
             case "porto_celeste", "arena_celestial", "arena_glacial", "cidade_dourada_celeste",
                     "ilha_das_baleias_voadoras", "estaleiro_das_nuvens",
                     "ilha_do_deus_do_mar_claro", "ilha_do_deus_do_mar_branco",
@@ -116,7 +118,7 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
             default -> switch (def.sea) {
                 case "americio", "selenio" -> rng.nextInt(1000,1351);
                 case "larimar", "heliotropio" -> rng.nextInt(750,1051);
-                case "claro", "branco", "afrodite" -> def.repeatable ? rng.nextInt(105, 155) : rng.nextInt(145, 195);
+                case "claro", "branco", "afrodite" -> def.repeatable ? rng.nextInt(45, 86) : rng.nextInt(95, 126);
                 case "nucleo" -> 240;
                 case "luxuria", "flegetonte", "cemiterio", "limbo" -> 240;
                 default -> rng.nextInt(500,701);
