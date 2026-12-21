@@ -116,7 +116,8 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                                 feature.unwrapKey().map(key -> key.location().toString()).orElse(""))
                         .thenComparingInt(feature -> anonymous.get(feature.value())))
                         .forEach(feature -> builder.addFeature(destination,
-                                smp ? SmpJacarandaOrchard.coastalFeature(biome,feature) : feature));
+                                smp ? SmpSkyRockFilter.restrict(SmpJacarandaOrchard.coastalFeature(biome,feature))
+                                        : feature));
             }
             fixed.put(biome, builder.build());
         }
