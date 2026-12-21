@@ -15,23 +15,14 @@ from build_sky_hell_nbt import ROOT, b, find_jar, pack_model, read_blocks_from_n
 PROFILE = ROOT / "src/main/resources/data/tpirateswg/sky_hell/ilha_03.json"
 OUTPUT = ROOT / "run/config/tpirateswg/smp-structures/sky_hell_ilha_03.nbt"
 SOURCES = {
-    "sul_arco_das_nuvens": (
-        "aquamirae-", "data/aquamirae/structure/surface/arch.nbt"
-    ),
     "sul_sinal_apagado": (
         "MoogsVoyagerStructures-", "data/mvs/structure/1_21_0/ruins/ruined_beacon.nbt"
     ),
     "leste_geodo_visitavel": (
         "Cataclysm 1.21.1-", "data/cataclysm/structure/amethyst_nest.nbt"
     ),
-    "leste_torre_de_amostras": (
-        "MoogsVoyagerStructures-", "data/mvs/structure/1_21_0/houses/diorite_tower.nbt"
-    ),
     "oeste_poco_das_nuvens": (
         "MoogsSoaringStructures-", "data/mss/structure/1_21_0/desert_well.nbt"
-    ),
-    "oeste_refugio_partido": (
-        "MoogsVoyagerStructures-", "data/mvs/structure/1_21_0/ruins/small_ruin.nbt"
     ),
 }
 
@@ -49,11 +40,6 @@ CLOUD_GROUND = {
     "gravel": "calcite",
 }
 PALETTES = {
-    "sul_arco_das_nuvens": {
-        "packed_ice": "calcite",
-        "snow_block": "white_wool",
-        "ice": "smooth_quartz",
-    },
     "sul_sinal_apagado": {
         "stone": "calcite",
         "stone_bricks": "quartz_bricks",
@@ -69,31 +55,12 @@ PALETTES = {
         "mossy_cobblestone": "calcite",
         "clay": "smooth_quartz",
     },
-    "leste_torre_de_amostras": {
-        "green_terracotta": "purple_terracotta",
-        "green_concrete": "amethyst_block",
-        "cobblestone": "calcite",
-        "barrel": "bookshelf",
-        "spruce_planks": "smooth_quartz",
-        "spruce_slab": "smooth_quartz_slab",
-        "spruce_stairs": "smooth_quartz_stairs",
-        "stripped_spruce_wood": "quartz_pillar",
-        "stripped_oak_wood": "chiseled_quartz_block",
-        "spruce_fence": "iron_bars",
-    },
     "oeste_poco_das_nuvens": {
         "sandstone": "quartz_block",
         "smooth_sandstone": "smooth_quartz",
         "chiseled_sandstone": "chiseled_quartz_block",
         "mangrove_roots": "calcite",
         "cactus": "amethyst_block",
-    },
-    "oeste_refugio_partido": {
-        "stone": "calcite",
-        "stone_bricks": "quartz_bricks",
-        "cracked_stone_bricks": "smooth_quartz",
-        "andesite": "calcite",
-        "mossy_cobblestone": "calcite",
     },
 }
 
@@ -450,6 +417,100 @@ def biblical_angel():
     return cells
 
 
+# Each entry describes a separate outcrop, with the tallest visible crystal first.
+# Crystal tuples contain x, z, base radius, height, x/z lean, and the clear-crystal flag.
+OUTCROPS = {
+    "nuvens_cascata_dourada": (
+        (10, 8, 13),
+        ((-3, 2, 3, 17, -2, 1, False), (3, 3, 2, 13, 2, 1, True),
+         (-5, -2, 2, 9, -2, -1, False), (2, -1, 2, 8, 1, -1, False)),
+        ((-2, -1, 12), (1, 0, 9), (3, 1, 6)),
+    ),
+    "nuvens_buque_de_ametista": (
+        (8, 7, 4),
+        ((-1, 0, 3, 17, 0, 1, False), (3, 1, 2, 12, 2, 1, False),
+         (-4, 2, 2, 10, -2, -1, False), (0, -3, 1, 7, 0, -1, True)),
+        (),
+    ),
+    "espelhos_fonte_prismatica": (
+        (10, 9, 10),
+        ((-5, 2, 2, 15, -2, 1, True), (3, 3, 2, 18, 2, -1, False),
+         (4, -2, 2, 11, 1, -1, True), (-4, -3, 1, 8, -2, 0, False)),
+        ((-3, 0, 8), (0, 1, 9)),
+    ),
+    "espelhos_lascas_refletoras": (
+        (9, 6, 4),
+        ((-3, 0, 2, 11, -2, 0, True), (1, 1, 3, 16, 3, -1, True),
+         (5, 1, 2, 10, 2, 1, False), (-1, -3, 1, 7, -1, -2, False)),
+        (),
+    ),
+    "arco_iris_veio_luminoso": (
+        (11, 7, 12),
+        ((-4, 1, 3, 15, -2, 1, True), (3, 2, 2, 12, 2, -1, True),
+         (-1, -3, 2, 10, 1, -1, False), (6, 0, 1, 7, 2, 0, False)),
+        ((-4, 1, 7), (0, 0, 11), (3, 1, 9)),
+    ),
+    "arco_iris_corredor_de_quartzo": (
+        (11, 7, 3),
+        ((-5, -2, 2, 13, -2, 1, True), (5, 2, 2, 14, 2, 0, True),
+         (-4, 3, 2, 10, -2, 2, False), (5, -2, 1, 8, 2, -1, False)),
+        (),
+    ),
+}
+
+
+def crystal(cells, x, y, z, radius, height, lean_x, lean_z, pale):
+    point = "white_stained_glass" if pale else "magenta_stained_glass"
+    face = "smooth_quartz" if pale else "amethyst_block"
+    shadow = "calcite" if pale else "purple_stained_glass"
+    tip_length = 2 * radius + 1
+    for rise in range(height):
+        t = rise / (height - 1)
+        cx, cz = x + round(t * lean_x), z + round(t * lean_z)
+        tip = rise > height - tip_length
+        width = max(0, min(radius, (height - 1 - rise) // 2)) if tip else radius
+        for dx in range(-width, width + 1):
+            for dz in range(-width, width + 1):
+                if abs(dx) + abs(dz) > width + width // 2:
+                    continue
+                block = point if tip and dx >= 0 else shadow if dx < 0 else face
+                put(cells, cx + dx, y + rise, cz + dz, block)
+
+
+def outcrop(name):
+    (rx, rz, rise), shards, tails = OUTCROPS[name]
+    cells = {}
+    # A compact layered rock foot, with an irregular front and the terrain in the gaps.
+    for y in range(rise + 1):
+        scale = .48 + .52 * math.sin(min(1, y / max(1, rise - 2)) * math.pi / 2)
+        for x in range(-rx, rx + 1):
+            for z in range(-rz, rz + 1):
+                distance = (x / rx) ** 2 + (z / rz) ** 2
+                rim = scale * scale + .045 * math.cos(x * 1.2 + z * .85)
+                if distance > rim:
+                    continue
+                snowy = y >= rise - 2 and (x + 2 * z) % 7 != 1
+                put(cells, x, y, z, "snow_block" if snowy else "calcite")
+    if name.startswith("espelhos_"):
+        disc(cells, 0, rise + 1, -1, 4, 3, "light_blue_stained_glass")
+        put(cells, 0, rise, -1, "sea_lantern")
+    for x, z, width, height, lean_x, lean_z, pale in shards:
+        crystal(cells, x, rise + 1, z, width, height, lean_x, lean_z, pale)
+    for x, z in ((-rx + 2, 0), (-rx // 2, 3), (-2, 4), (2, 4), (rx // 2, -3), (rx - 2, 0)):
+        if (x, rise, z) in cells and (x, rise + 1, z) not in cells:
+            bud = "amethyst_cluster" if x % 2 == 0 else "medium_amethyst_bud"
+            put(cells, x, rise + 1, z, bud, facing="up", waterlogged="false")
+    if tails:
+        for x, offset, length in tails:
+            lip = -rz + 1 + offset
+            put(cells, x, rise, lip, "ochre_froglight")
+            for y in range(rise - length, rise):
+                put(cells, x, y, lip - 1, "ochre_froglight" if (rise - y) % 3 == 1 else "yellow_stained_glass")
+                if (rise - y) % 4 == 2:
+                    put(cells, x, y, lip - 2, "glowstone")
+    return cells
+
+
 LANDMARKS = {
     "prisao_coroa_encadeada": prison,
     "afrodite_templo_e_arena": archangel_temple,
@@ -494,7 +555,7 @@ def generate(vanilla_jar, mods, output):
         p["model"] for profile in profiles["sky"]
         for p in [*profile["pieces"], *profile["discoveries"]]
     ]
-    if len(models) != len(set(models)) or set(models) != (SOURCES.keys() | LANDMARKS.keys()):
+    if len(models) != len(set(models)) or set(models) != (SOURCES.keys() | LANDMARKS.keys() | OUTCROPS.keys()):
         raise ValueError("Every Afrodite model must have one profile entry and one source")
 
     prefix = "assets/minecraft/blockstates/"
@@ -509,8 +570,8 @@ def generate(vanilla_jar, mods, output):
 
     result = nbtlib.File()
     for model in models:
-        if model in LANDMARKS:
-            cells = LANDMARKS[model]()
+        if model in LANDMARKS or model in OUTCROPS:
+            cells = LANDMARKS[model]() if model in LANDMARKS else outcrop(model)
             invalid = {state[0] for state in cells.values()} - known
             if invalid:
                 raise ValueError(f"{model}: unknown blocks {sorted(invalid)}")
