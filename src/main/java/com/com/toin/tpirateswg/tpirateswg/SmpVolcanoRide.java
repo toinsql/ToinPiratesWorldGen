@@ -423,6 +423,8 @@ public final class SmpVolcanoRide {
             if (!NetworkRegistry.hasChannel(p.connection, SmpVolcanoPath.TYPE.id())) continue;
             Vec3 at = ship.add(e.getValue());
             p.fallDistance = 0;
+            // Se o cliente ficou para trás (QA18: na volta, logo após o salto), o servidor o recoloca no convés.
+            if (!done && p.position().distanceToSqr(at) > 4) p.connection.teleport(at.x, at.y, at.z, p.getYRot(), p.getXRot());
             PacketDistributor.sendToPlayer(p, new SmpVolcanoPath(!done, at.x, at.y, at.z, done ? v.x : 0, done ? v.y : 0, done ? v.z : 0));
         }
         if (done) ride.pins.clear();
