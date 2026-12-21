@@ -1,4 +1,83 @@
 {
-  "sky": [],
+  "sky": [
+    {
+      "id": "sky_afrodite_nuvens_sul",
+      "loot": "minecraft:chests/ruined_portal",
+      "pieces": [],
+      "discoveries": [
+        {
+          "model": "sul_arco_das_nuvens",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 18,
+          "maxRadius": 35,
+          "turn": -1,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 11
+        },
+        {
+          "model": "sul_sinal_apagado",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 42,
+          "maxRadius": 60,
+          "turn": -1,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 9
+        }
+      ],
+      "pickDiscoveries": 2
+    },
+    {
+      "id": "sky_afrodite_cristal_leste",
+      "loot": "minecraft:chests/end_city_treasure",
+      "pieces": [],
+      "discoveries": [
+        {
+          "model": "leste_geodo_visitavel",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 18,
+          "maxRadius": 35,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 11
+        },
+        {
+          "model": "leste_torre_de_amostras",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 42,
+          "maxRadius": 60,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 9
+        }
+      ],
+      "pickDiscoveries": 2
+    },
+    {
+      "id": "sky_afrodite_nuvens_oeste",
+      "loot": "minecraft:chests/shipwreck_supply",
+      "pieces": [],
+      "discoveries": [
+        {
+          "model": "oeste_poco_das_nuvens",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 18,
+          "maxRadius": 35,
+          "turn": -1,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 11
+        },
+        {
+          "model": "oeste_refugio_partido",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 42,
+          "maxRadius": 60,
+          "turn": -1,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 9
+        }
+      ],
+      "pickDiscoveries": 2
+    }
+  ],
   "hell": []
 }
