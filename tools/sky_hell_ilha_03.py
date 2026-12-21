@@ -14,7 +14,6 @@ from build_sky_hell_nbt import ROOT, b, find_jar, pack_model, read_blocks_from_n
 
 PROFILE = ROOT / "src/main/resources/data/tpirateswg/sky_hell/ilha_03.json"
 OUTPUT = ROOT / "run/config/tpirateswg/smp-structures/sky_hell_ilha_03.nbt"
-LUNAR_LIBRARY = OUTPUT.with_name("sky_hell_ilha_02.nbt")
 SOURCES = {
     "sul_sinal_apagado": (
         "MoogsVoyagerStructures-", "data/mvs/structure/1_21_0/ruins/ruined_beacon.nbt"
@@ -461,6 +460,45 @@ OUTCROPS = {
 }
 
 
+PINK_CLOUDS = {
+    "nuvens_cerejeira_no_espigao": (7, 5, ((-3, 0, 4, -1), (3, 1, 3, 1))),
+    "espelhos_cerejeira_no_prisma": (6, 6, ((0, -2, 5, 1),)),
+    "arco_iris_cerejeira_no_varadouro": (7, 4, ((-3, 0, 4, -1), (2, 1, 5, 1))),
+}
+
+
+def pink_cloud(name):
+    rx, rz, trees = PINK_CLOUDS[name]
+    cells = {}
+    for y in range(4):
+        for x in range(-rx, rx + 1):
+            for z in range(-rz, rz + 1):
+                radius = (x / rx)**2 + (z / rz)**2
+                edge = .44 + .18 * y + .09 * math.sin(.8 * x + .5 * z)
+                if radius > edge:
+                    continue
+                material = "pink_terracotta" if y == 0 else "pink_wool"
+                if y in (1, 2) and (x - z) % 6 < 2:
+                    material = "magenta_wool"
+                if y == 3 and (radius > .8 or (x + 3*z) % 11 == 0):
+                    material = "white_wool"
+                put(cells, x, y, z, material)
+    for x, z, height, lean in trees:
+        for y in range(4, 4 + height):
+            put(cells, x, y, z, "cherry_log", axis="y")
+        put(cells, x + lean, height + 2, z, "cherry_log", axis="x")
+        put(cells, x + 2*lean, height + 2, z, "cherry_log", axis="x")
+        for cx, cy, cz, span in ((x, height + 4, z, 2), (x + 2*lean, height + 3, z, 2),
+                                  (x - lean, height + 2, z + 1, 1)):
+            for dx in range(-span, span + 1):
+                for dz in range(-span, span + 1):
+                    for dy in (-1, 0, 1):
+                        if abs(dx) + abs(dy) + abs(dz) <= span + 1:
+                            if (cx + dx, cy + dy, cz + dz) not in cells:
+                                put(cells, cx + dx, cy + dy, cz + dz, "cherry_leaves", persistent="true")
+    return cells
+
+
 def crystal(cells, x, y, z, radius, height, lean_x, lean_z, pale):
     point = "white_stained_glass" if pale else "magenta_stained_glass"
     face = "smooth_quartz" if pale else "amethyst_block"
@@ -492,7 +530,13 @@ def outcrop(name):
                 if distance > rim:
                     continue
                 snowy = y >= rise - 2 and (x + 2 * z) % 7 != 1
-                put(cells, x, y, z, "snow_block" if snowy else "calcite")
+                material = "snow_block" if snowy else "calcite"
+                color_band = math.sin(.42 * x + .68 * z) + .55 * math.cos(.9 * y - .31 * z)
+                if y >= rise - 5 and distance >= .40 and color_band > -.32:
+                    material = "pink_wool" if snowy else "pink_terracotta"
+                    if y in (rise - 4, rise - 3) and color_band > .9:
+                        material = "magenta_wool"
+                put(cells, x, y, z, material)
     if name.startswith("espelhos_"):
         disc(cells, 0, rise + 1, -1, 4, 3, "light_blue_stained_glass")
         put(cells, 0, rise, -1, "sea_lantern")
@@ -528,106 +572,6 @@ LANDMARKS = {
 }
 
 
-def lunar_clearance(profile, library, shell):
-    """Return the installed laboratory cells and the headroom under their roofs."""
-    models = nbtlib.load(library)
-    clearance = set()
-    for piece in profile["pieces"]:
-        if piece["library"] != "sky_hell_ilha_02":
-            continue
-        model = models[piece["model"]]
-        width, _, length = map(int, model["size"])
-        turn = piece["turn"]
-        if turn not in (0, 2):
-            raise ValueError("The Lunar laboratory clearance expects a north or south alignment")
-        dx, dz = piece["dx"] - shell["dx"], piece["dz"] - shell["dz"]
-        dy = piece["y"] - shell["y"]
-        for raw in model["pos"]:
-            y, rem = divmod(int(raw), width * length)
-            z, x = divmod(rem, width)
-            if turn == 2:
-                x, z = width - 1 - x, length - 1 - z
-            x, z = x - width // 2 + dx, z - length // 2 + dz
-            cell_y = y + dy
-            clearance.add((x, cell_y, z))
-            if y <= 2:
-                clearance.add((x, cell_y + 1, z))
-                clearance.add((x, cell_y + 2, z))
-    return clearance
-
-
-def moon_shell(clearance):
-    """Shape an eroded hollow Moon around the middle span of the laboratory."""
-    radius = 29
-    craters = []
-    for x, y, z, width, depth in (
-        (-.57, .78, .48, .21, 3.7), (.41, .88, .24, .11, 2.1),
-        (-.91, .21, .45, .13, 2.6), (-.82, -.33, .48, .16, 3.0),
-        (-.44, -.74, .56, .23, 4.0), (.35, -.87, .57, .18, 3.2),
-        (.92, -.36, .29, .15, 2.8), (.78, .45, .50, .15, 2.8),
-        (.69, .61, -.53, .20, 3.7), (-.37, -.13, -.92, .18, 3.0),
-        (.55, -.62, -.56, .13, 2.8), (-.78, .57, -.45, .12, 2.1),
-        (.12, .47, -.88, .22, 3.6), (.03, -.33, -.94, .10, 2.0),
-    ):
-        magnitude = math.sqrt(x*x + y*y + z*z)
-        craters.append((x / magnitude, y / magnitude, z / magnitude, width * width, depth))
-
-    cells = {}
-    for x in range(-radius, radius + 1):
-        for y in range(-radius, radius + 1):
-            for z in range(-radius, radius + 1):
-                r2 = x*x + y*y + z*z
-                if r2 < 20**2 or r2 > radius**2 + 12:
-                    continue
-                local_y = y + radius
-                # The aperture opens to the south above the access stair.
-                aperture = (x / 22)**2 + ((y + 3) / 22)**2
-                frayed = .045 * math.sin(x * .4 + y) + .055 * math.cos(y * .6 - x)
-                if z > 6 and aperture < 1 + frayed:
-                    continue
-                # Side galleries traverse the ring at deck height.
-                if abs(z) <= 10 and -8 <= y <= 0 and abs(x) > 20:
-                    continue
-
-                r = math.sqrt(r2)
-                texture = (.43 * math.sin(x * .44 - y * .31 + z * .24)
-                           + .34 * math.cos(z * .63 + y * .25) + .22 * math.sin(y * .49 - x * .52))
-                hollow = rim = 0.0
-                for ux, uy, uz, width2, depth in craters:
-                    d2 = (2 - 2 * (x*ux + y*uy + z*uz) / r) / width2
-                    if d2 < 1:
-                        hollow = max(hollow, depth * (1 - max(0, d2)) ** .68)
-                    if .72 < d2 < 1.55:
-                        rim = max(rim, 1.25 * (1 - abs(d2 - 1.12) / .43))
-                surface = min(radius + .15, radius + texture + rim - hollow)
-                shell_depth = 5.7 + .5 * math.cos(x * .35 + z * .27)
-                if not surface - shell_depth <= r <= surface:
-                    continue
-                mix = (x * 139 + y * 59 + z * 97) % 19
-                if r <= surface - shell_depth + 1:
-                    material = "polished_andesite" if mix > 6 else "stone"
-                    if z < -16 and y > -5 and mix == 3 and (x + z) % 7 <= 1:
-                        material = "sea_lantern"
-                elif hollow > 1.6:
-                    material = "polished_andesite" if mix < 14 else "smooth_stone"
-                else:
-                    material = "calcite" if mix < 14 else "smooth_stone" if mix < 18 else "diorite"
-                put(cells, x, local_y, z, material)
-    bounds = [(min(p[i] for p in cells), max(p[i] for p in cells)) for i in range(3)]
-    (min_x, max_x), (min_y, _), (min_z, max_z) = bounds
-    center_x, center_z = (min_x + max_x + 1) // 2, (min_z + max_z + 1) // 2
-    fitted = {}
-    for (x, y, z), state in cells.items():
-        dx, dy, dz = x - center_x, y - min_y, z - center_z
-        reactor_headroom = dx*dx + dz*dz < 10**2 and 22 <= dy <= 55
-        if not reactor_headroom and (dx, dy, dz) not in clearance:
-            fitted[x, y, z] = state
-    fitted_bounds = [(min(p[i] for p in fitted), max(p[i] for p in fitted)) for i in range(3)]
-    if fitted_bounds != bounds:
-        raise ValueError("The Lunar laboratory clearance changed the shell placement envelope")
-    return fitted
-
-
 def locate_jar(query, folders):
     for folder in folders:
         candidates = sorted(p for p in folder.glob("*.jar") if query.lower() in p.name.lower())
@@ -659,14 +603,14 @@ def prepare_model(name, cells, known):
     return pack_model(adapted)
 
 
-def generate(vanilla_jar, mods, output, lunar_library):
+def generate(vanilla_jar, mods, output):
     profiles = json.loads(PROFILE.read_text(encoding="utf-8"))
     models = [
         p["model"] for profile in profiles["sky"]
         for p in [*profile["pieces"], *profile["discoveries"]]
         if p["library"] == "sky_hell_ilha_03"
     ]
-    if len(models) != len(set(models)) or set(models) != (SOURCES.keys() | LANDMARKS.keys() | OUTCROPS.keys() | {"lua_casca"}):
+    if len(models) != len(set(models)) or set(models) != (SOURCES.keys() | LANDMARKS.keys() | OUTCROPS.keys() | PINK_CLOUDS.keys()):
         raise ValueError("Every Afrodite model must have one profile entry and one source")
 
     prefix = "assets/minecraft/blockstates/"
@@ -680,16 +624,14 @@ def generate(vanilla_jar, mods, output, lunar_library):
         raise ValueError("Missing vanilla blockstates in the 1.21.1 resources JAR")
 
     result = nbtlib.File()
-    moon = next(profile for profile in profiles["sky"] if profile["id"] == "ilha_da_lua")
-    shell = next(piece for piece in moon["pieces"] if piece["model"] == "lua_casca")
     for model in models:
-        if model == "lua_casca" or model in LANDMARKS or model in OUTCROPS:
-            if model == "lua_casca":
-                cells = moon_shell(lunar_clearance(moon, lunar_library, shell))
-            elif model in LANDMARKS:
+        if model in LANDMARKS or model in OUTCROPS or model in PINK_CLOUDS:
+            if model in LANDMARKS:
                 cells = LANDMARKS[model]()
-            else:
+            elif model in OUTCROPS:
                 cells = outcrop(model)
+            else:
+                cells = pink_cloud(model)
             invalid = {state[0] for state in cells.values()} - known
             if invalid:
                 raise ValueError(f"{model}: unknown blocks {sorted(invalid)}")
@@ -711,5 +653,4 @@ if __name__ == "__main__":
     cli.add_argument("--vanilla-jar", required=True, type=Path)
     cli.add_argument("--mods", action="append", type=Path, default=[])
     cli.add_argument("--output", default=OUTPUT, type=Path)
-    cli.add_argument("--lunar-library", default=LUNAR_LIBRARY, type=Path)
     generate(**vars(cli.parse_args()))

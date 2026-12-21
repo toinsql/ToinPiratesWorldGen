@@ -29,3 +29,9 @@ O catálogo de mods já tinha o geodo aproveitado e o `crystal/base.nbt` usado e
 Cascata dourada (21 × 35 × 23) e buquê (15 × 28 × 21). A queda mais longa tem fios de até 16 blocos. Conferir se ambas aparecem na vista entre as ilhas e se o sinal continua acessível.
 
 Cada afloramento leva agora duas cortinas luminosas em faces opostas, com alturas alternadas. O raio máximo de busca acompanha 80% do raio de cada ilha. O relevo da nuvem no entorno está com a ilha-06. A prova pede vistas de perfil e à noite, além da rota a pé. [Prévia dos modelos corrigidos](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-qa2-comparacao.jpg>) · [Pranchas resumidas do QA](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/qa2-recorte.jpg>).
+
+## CI-2112-03D · Nuvens rosadas
+
+Dois afloramentos receberam bordas de lã rosa e magenta entre a calcita e as cascatas. O novo `nuvens_cerejeira_no_espigao` (15 × 10 × 10) forma uma parada de duas copas perto da crista.
+
+O perfil pede quatro descobertas por ilha, das quais três trazem a paleta rosada. O terreno vem da base da principal. A prova adiciona uma vista lateral das manchas rosadas, das copas e das cascatas, bem como a confirmação em jogo dos quatro encaixes e da rota anterior. [Imagem do autor](../../references/conceitos/sky_afrodite_nuvens.jpg) · [Prévia das nove peças](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-03d-comparacao.jpg>).

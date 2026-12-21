@@ -29,3 +29,9 @@ O catálogo de mods já tinha o geodo aproveitado e o `crystal/base.nbt` usado e
 Fonte prismática (21 × 35 × 25) e lascas (17 × 26 × 19). A queda mais longa tem fios de até 15 blocos. Conferir os reflexos junto à fonte, a leitura do contraste entre âmbar e azul e o acesso ao geodo.
 
 Cada afloramento leva agora duas cortinas luminosas em faces opostas, com alturas alternadas. O raio máximo de busca acompanha 80% do raio de cada ilha. O relevo da nuvem no entorno está com a ilha-06. A prova pede vistas de perfil e à noite, além da rota a pé. [Prévia dos modelos corrigidos](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-qa2-comparacao.jpg>) · [Pranchas resumidas do QA](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/qa2-recorte.jpg>).
+
+## CI-2112-03D · Nuvens rosadas
+
+Faixas rosadas quebram o branco em volta da fonte e das lascas. O novo `espelhos_cerejeira_no_prisma` (12 × 11 × 13) marca uma borda com uma copa isolada entre o terreno azul e a ametista.
+
+O perfil pede quatro descobertas por ilha, das quais três trazem a paleta rosada. O terreno vem da base da principal. A prova adiciona uma vista lateral das manchas rosadas, das copas e das cascatas, bem como a confirmação em jogo dos quatro encaixes e da rota anterior. [Imagem do autor](../../references/conceitos/sky_afrodite_nuvens.jpg) · [Prévia das nove peças](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-03d-comparacao.jpg>).
