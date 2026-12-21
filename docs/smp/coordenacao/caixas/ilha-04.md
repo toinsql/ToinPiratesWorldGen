@@ -2,6 +2,28 @@
 
 ## Ordens · conta principal
 
+### 21/12 · ORDEM `CI-2112-04` · Céu e Inferno — acabamento · Inferno · terreno (hellColumn)
+
+> Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
+
+**Leia antes:** [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md) (diagnóstico, formato do JSON, regras) e [`CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) (invariantes).
+- **Base:** `codex/principal-ceu-inferno` @ `d5f7801`. Branch nova `codex/ilha-04-ceu-inferno` a partir de `d5f7801`. Registre caminho da worktree e branch em Devolutivas.
+- **Arquivos permitidos:** `src/main/resources/data/tpirateswg/sky_hell/ilha_04.json`, `tools/sky_hell_ilha_04.py` → `run/config/tpirateswg/smp-structures/sky_hell_ilha_04.nbt`, **`SmpTerrain.hellColumn(...)` (somente dentro deste método)**, fichas em `docs/smp/islands/inferno/`. Qualquer outro arquivo → pedido em Devolutivas.
+- **Evidência na entrega:** commit, `compileJava` exit 0 (cache Gradle padrão), lista de modelos do NBT com dimensões (`python -c` lendo o NBT), fontes e descartes por peça na ficha, uma linha `--mudanca "ID=..."` por ID.
+- **Sem cliente Minecraft, sem subagentes.** QA e aprovação visual são da principal (próxima rodada com `--mod cataclysm --mod curios --mod lionfishapi --mod luminous_nether --mod blueprint --mod skyarena`).
+
+Dona exclusiva do relevo do Inferno. Não mexa em estruturas (são de `ilha-05`) nem na Burning Arena.
+
+| # | ID | Resultado observável exigido |
+|---|---|---|
+| 1 | `hell_rio_de_lava` | Cânion cinematográfico: o leito continua reto com **112 blocos livres** de lava e a mesma linha `hellEntry → hellCore`, mas as margens viram falésias em camadas (basalto, blackstone, magma), quedas de lava laterais, terraços/praias navegáveis para parar o barco e colunas. Nada de parede vertical lisa. |
+| 2–5 | `hell_luxuria`, `hell_flegetonte`, `hell_cemiterio`, `hell_limbo` | Relevo próprio por anel (morros carmesim; campos vulcânicos com cones e fluxos; vales de almas com penhascos; abismo fragmentado **sem** fragmentos soltos no ar nem vazio sob o jogador). Transições legíveis entre anéis. Chão firme para as estruturas de `ilha-05` (topo 65–96). |
+| 6 | `hell_nucleo_bacia` | Bacia do Núcleo com relevo (anfiteatro de rocha em volta da Burning Arena), sem alterar posição/altura da arena (`hellCore`, `y = 66`). |
+
+Verifique com um teste unitário ou `GameTest` rápido que `hellColumn` mantém o canal de 112 blocos livre (se não houver infraestrutura, descreva a conferência numérica na entrega).
+
+**Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
+
 ### 21/12 · 00h20 · INFORMATIVO VIGENTE · Superfície 154/154 + Plano Céu, Inferno, Angel Pieces e Travessia (`99f12de`)
 
 > **Leia [`docs/smp/CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) antes de qualquer nova tarefa.**

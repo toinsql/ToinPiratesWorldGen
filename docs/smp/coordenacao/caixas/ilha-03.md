@@ -2,6 +2,27 @@
 
 ## Ordens · conta principal
 
+### 21/12 · ORDEM `CI-2112-03` · Céu e Inferno — acabamento · Afrodite · 3 marcos + 3 clusters
+
+> Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
+
+**Leia antes:** [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md) (diagnóstico, formato do JSON, regras) e [`CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) (invariantes).
+- **Base:** `codex/principal-ceu-inferno` @ `d5f7801`. Branch nova `codex/ilha-03-ceu-inferno` a partir de `d5f7801`. Registre caminho da worktree e branch em Devolutivas.
+- **Arquivos permitidos:** `src/main/resources/data/tpirateswg/sky_hell/ilha_03.json`, `tools/sky_hell_ilha_03.py` → `run/config/tpirateswg/smp-structures/sky_hell_ilha_03.nbt`, fichas em `docs/smp/islands/ceu/`. Qualquer outro arquivo → pedido em Devolutivas.
+- **Evidência na entrega:** commit, `compileJava` exit 0 (cache Gradle padrão), lista de modelos do NBT com dimensões (`python -c` lendo o NBT), fontes e descartes por peça na ficha, uma linha `--mudanca "ID=..."` por ID.
+- **Sem cliente Minecraft, sem subagentes.** QA e aprovação visual são da principal (próxima rodada com `--mod cataclysm --mod curios --mod lionfishapi --mod luminous_nether --mod blueprint --mod skyarena`).
+
+| # | ID | Resultado observável exigido |
+|---|---|---|
+| 1 | `prisao_da_divindade` | Prisão monumental (escala cheia) com os **4 pedestais** do encaixe cooperativo. **Restrição de código:** os pedestais clicáveis precisam ficar a **≤ 26 blocos do centro da ilha** e usar um dos blocos `blue_ice`, `emerald_block`, `amethyst_block`, `magma_block`, `end_rod`, `gold_block`, `quartz_pillar` ou `beacon` (`SmpAngelPieces.onPedestalInteract`). |
+| 2 | `ilha_do_deus_de_afrodite` | Templo de Afrodite próprio + arena do Arcanjo. A peça onde o boss nasce leva `"boss": true` (o Arcanjo surge em `y+4` do centro dela, dropando `asa_da_ascensao`). Proibido `sky_god_gate`. |
+| 3 | `ilha_dos_anjos_biblicos` | Monumento angelical (anéis/asas/olhos) em escala cheia, sem repetir `sky_angel_rings` de Afrodite. |
+| 4–6 | `sky_afrodite_nuvens_sul`, `sky_afrodite_cristal_leste`, `sky_afrodite_nuvens_oeste` | Repetíveis de nuvem sólida, quartzo, cristal e ouro: 2–4 descobertas por ilha, diferentes entre os três clusters, **sem arco-íris**. |
+
+Caderno: Afrodite notas 1, 3, 6, 7, 8, 10, 11, 55, 105, 109; foto 1805 (Deus e Prisão). "Nuvens e guardiões, sem terra convencional." Não altere a mecânica das Angel Pieces.
+
+**Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
+
 ### 21/12 · 00h20 · INFORMATIVO VIGENTE · Superfície 154/154 + Plano Céu, Inferno, Angel Pieces e Travessia (`99f12de`)
 
 > **Leia [`docs/smp/CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) antes de qualquer nova tarefa.**

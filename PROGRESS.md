@@ -1716,3 +1716,10 @@ Alterações de construção nas branches, incluindo correções e trabalho post
 - **Build & auditoria do JAR de release (`gradlew.bat build --no-daemon`, `BUILD SUCCESSFUL in 39s`):**
   - Artefato: `build/libs/tpirateswg-1.0.0.jar` (`1.898,97 KB`, `1.092` entradas, **`0` entradas proibidas** — zero QA/GameTest/fotos/mods de terceiros), SHA-256 `A97E54E140C525DA3FE6BAFE69AA1C4174936810BC904A8B977689B78BA40457`.
   - Pacote pronto para instalação copiado para `F:/Minecraft/PiratesWorldGen/release/` (`mods/tpirateswg-1.0.0.jar` + `config/tpirateswg/smp-structures/*.nbt`, `25` arquivos / `8,67 MB`).
+
+
+### 2026-12-21 · OPERAÇÃO CÉU E INFERNO · ACABAMENTO (`CI-2112`) DISTRIBUÍDA
+- **Chefe novo (principal) retomou do ponto de `dedf9e0`.** Conferência pessoal das pranchas `kx0x0e9n`: regras e posições corretas; visual/conteúdo abaixo do padrão Pequeninos/Trevo (rio plano, anéis vazios, clusters do Céu como massa única de base fina, modelos repetidos entre marcos, marcos pequenos, 6 marcos + 9 clusters sem foto). Ver [CEU_INFERNO_ACABAMENTO.md](docs/smp/coordenacao/CEU_INFERNO_ACABAMENTO.md).
+- **Infra sem conflitos:** `codex/principal-ceu-inferno` @ `d5f7801` — `SmpSkyHellData.java` (perfis `sky_hell/ilha_0N.json` + biblioteca `sky_hell_ilha_0N.nbt` por conta), `SmpSkyHell` usa o perfil quando existe (sem perfil = comportamento antigo, mesma sequência de sorteio no Inferno, Núcleo exclusivo), `SmpTerrain.skyColumn`/`hellColumn` separados. `compileJava` exit 0. Nenhuma mudança jogável ainda: sem novo QA.
+- **Ordens `CI-2112-01..06`:** ilha-01 Mar Claro (6 marcos), ilha-02 Mar Branco (7 marcos), ilha-03 Afrodite (3 marcos + 3 clusters), ilha-04 terreno do Inferno, ilha-05 estruturas dos anéis 1–4, ilha-06 terreno do Céu + 10 clusters.
+- **Próximo passo:** confirmar leitura nas caixas, integrar terreno primeiro, um cliente descartável por lote. Disco `F:` 99% (~15 GB): podar rodadas antigas antes do QA. Hora: 0 implementados, 0 testados, 0 aprovados.

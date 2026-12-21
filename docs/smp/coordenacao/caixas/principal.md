@@ -1,5 +1,20 @@
 # principal
 
+## 21/12 · OPERAÇÃO CÉU E INFERNO · ACABAMENTO (`CI-2112`) · chefe novo
+
+- **Diagnóstico pessoal das pranchas `kx0x0e9n`:** posição e regras corretas (Vulcão → Rio → Núcleo, Ignis, Angel Pieces, travessia), visual e conteúdo muito abaixo do padrão Pequeninos/Trevo — rio plano entre paredes lisas, anéis vazios, clusters do Céu como massa única com bases finas, modelos repetidos (`sky_small_tower` 6+, `sky_god_gate` ×3, `sky_rainbow_arch` ×3), marcos pequenos sobre cúpulas, 6 marcos e 9 clusters nunca fotografados. Detalhe em [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md).
+- **Base preparada pela principal:** `codex/principal-ceu-inferno` @ `d5f7801` (worktree `F:/Minecraft/PiratesWorldGen/principal-ceu-inferno`), `compileJava` exit 0. `SmpSkyHellData` + `sky_hell/ilha_0N.json` + biblioteca `sky_hell_ilha_0N.nbt` por conta; `SmpTerrain.skyColumn` (ilha-06) e `hellColumn` (ilha-04) separados. Sem perfil = comportamento antigo.
+- **Lista vigente (responsável · ordem · IDs · situação):**
+  - `ilha-01` · `CI-2112-01` · `porto_celeste`, `ilha_dos_aeronautas`, `cidade_dourada_celeste`, `ilha_rosquinha`, `ilha_do_deus_do_mar_claro`, `inicio_do_arco_iris` · atribuída
+  - `ilha-02` · `CI-2112-02` · `ilha_da_lua`, `ilha_das_baleias_voadoras`, `estaleiro_das_nuvens`, `ilha_do_deus_do_mar_branco`, `arena_celestial`, `arena_glacial`, `final_do_arco_iris` · atribuída
+  - `ilha-03` · `CI-2112-03` · `prisao_da_divindade`, `ilha_do_deus_de_afrodite`, `ilha_dos_anjos_biblicos`, `sky_afrodite_nuvens_sul`, `sky_afrodite_cristal_leste`, `sky_afrodite_nuvens_oeste` · atribuída
+  - `ilha-04` · `CI-2112-04` · terreno do Inferno: `hell_rio_de_lava`, `hell_luxuria`, `hell_flegetonte`, `hell_cemiterio`, `hell_limbo`, `hell_nucleo_bacia` · atribuída
+  - `ilha-05` · `CI-2112-05` · conteúdo dos anéis `luxuria`, `flegetonte`, `cemiterio`, `limbo` + paradas do rio · atribuída
+  - `ilha-06` · `CI-2112-06` · terreno do Céu (`skyColumn`) + 10 clusters de Mar Claro e Mar Branco · atribuída
+- **Integração e QA:** terreno (`ilha-04`, `ilha-06`) entra primeiro em cada lote; um único cliente descartável por lote com `--biomes --mod cataclysm --mod curios --mod lionfishapi --mod luminous_nether --mod blueprint --mod skyarena` e `--mudanca` por ID. Fotografar também os 6 marcos e 9 clusters que nunca tiveram captura.
+- **Atenção a disco:** `F:` com ~15 GB livres (99%) e `C:` com ~22 GB. Podar rodadas antigas antes do próximo cliente, preservando as aprovadas.
+- **Janela:** abertura 21/12. 0 IDs implementados, 0 testados, 0 aprovados.
+
 ## 21/12 · 00h20 · CÉU, INFERNO, ANGEL PIECES E TRAVESSIA IMPLEMENTADOS, VALIDADOS EM QA (`kx0x0e9n`) E PUBLICADOS NO GITHUB
 
 - **Documento-mestre obrigatório para o futuro chefe e todos os trabalhadores:** [**`docs/smp/CEU_INFERNO_PLANO.md`**](../../CEU_INFERNO_PLANO.md).

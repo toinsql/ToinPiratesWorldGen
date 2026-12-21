@@ -2,6 +2,29 @@
 
 ## Ordens · conta principal
 
+### 21/12 · ORDEM `CI-2112-01` · Céu e Inferno — acabamento · Mar Claro · 6 marcos
+
+> Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
+
+**Leia antes:** [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md) (diagnóstico, formato do JSON, regras) e [`CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) (invariantes).
+- **Base:** `codex/principal-ceu-inferno` @ `d5f7801`. Branch nova `codex/ilha-01-ceu-inferno` a partir de `d5f7801`. Registre caminho da worktree e branch em Devolutivas.
+- **Arquivos permitidos:** `src/main/resources/data/tpirateswg/sky_hell/ilha_01.json`, `tools/sky_hell_ilha_01.py` → `run/config/tpirateswg/smp-structures/sky_hell_ilha_01.nbt`, fichas em `docs/smp/islands/ceu/`. Qualquer outro arquivo → pedido em Devolutivas.
+- **Evidência na entrega:** commit, `compileJava` exit 0 (cache Gradle padrão), lista de modelos do NBT com dimensões (`python -c` lendo o NBT), fontes e descartes por peça na ficha, uma linha `--mudanca "ID=..."` por ID.
+- **Sem cliente Minecraft, sem subagentes.** QA e aprovação visual são da principal (próxima rodada com `--mod cataclysm --mod curios --mod lionfishapi --mod luminous_nether --mod blueprint --mod skyarena`).
+
+| # | ID | Resultado observável exigido |
+|---|---|---|
+| 1 | `porto_celeste` | Porto aéreo de chegada (vindo da Cachoeira): cais suspensos sobre o vazio, dirigível/barco celeste atracado, guindaste, armazém, moradores (manter o nome de modelo `sky_porto_celeste` **ou** avisar a principal se trocar, porque os 4 aldeões estão ligados a esse nome). Placa/mapa apontando os outros marcos do Mar Claro. |
+| 2 | `ilha_dos_aeronautas` | Hangar e oficina de aeronaves, pista, balões/dirigíveis flutuando (`mode: floating`), mirante. Atividade: suprimentos e rota de voo. |
+| 3 | `cidade_dourada_celeste` | Cidade dourada **povoada** com linguagem única (ouro, quartzo, calcita) em TODA a povoação: 6–10 edifícios diferentes com interiores, rua que acompanha o relevo, tesouro/saque central. Nenhuma casa genérica. |
+| 4 | `ilha_rosquinha` | Ler como rosquinha do convés: peças distribuídas no aro, lagoa/vazio central com ponte ou mirante. Coordene a forma com `ilha-06` (dona do terreno) via Devolutivas; você entrega só o conteúdo. |
+| 5 | `ilha_do_deus_do_mar_claro` | Santuário divino **próprio** (proibido `sky_god_gate`, que fica só para quem a principal decidir): templo monumental, altar, provação/segredo. |
+| 6 | `inicio_do_arco_iris` | Arco-íris monumental que começa na ilha e lê de longe (escala cheia, não 20 blocos), pote/marco do início, trilha. Diferente do `final_do_arco_iris` (de `ilha-02`). |
+
+Caderno: `python tools/smp_island.py <id>` e notas do Mar Claro em `docs/smp/islands/REFERENCIAS.md` (Rosquinha → foto 1734).
+
+**Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
+
 ### 21/12 · 00h20 · INFORMATIVO VIGENTE · Superfície 154/154 + Plano Céu, Inferno, Angel Pieces e Travessia (`99f12de`)
 
 > **Leia [`docs/smp/CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) antes de qualquer nova tarefa.**

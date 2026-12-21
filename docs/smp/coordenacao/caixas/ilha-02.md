@@ -2,6 +2,30 @@
 
 ## Ordens · conta principal
 
+### 21/12 · ORDEM `CI-2112-02` · Céu e Inferno — acabamento · Mar Branco · 7 marcos
+
+> Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
+
+**Leia antes:** [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md) (diagnóstico, formato do JSON, regras) e [`CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) (invariantes).
+- **Base:** `codex/principal-ceu-inferno` @ `d5f7801`. Branch nova `codex/ilha-02-ceu-inferno` a partir de `d5f7801`. Registre caminho da worktree e branch em Devolutivas.
+- **Arquivos permitidos:** `src/main/resources/data/tpirateswg/sky_hell/ilha_02.json`, `tools/sky_hell_ilha_02.py` → `run/config/tpirateswg/smp-structures/sky_hell_ilha_02.nbt`, fichas em `docs/smp/islands/ceu/`. Qualquer outro arquivo → pedido em Devolutivas.
+- **Evidência na entrega:** commit, `compileJava` exit 0 (cache Gradle padrão), lista de modelos do NBT com dimensões (`python -c` lendo o NBT), fontes e descartes por peça na ficha, uma linha `--mudanca "ID=..."` por ID.
+- **Sem cliente Minecraft, sem subagentes.** QA e aprovação visual são da principal (próxima rodada com `--mod cataclysm --mod curios --mod lionfishapi --mod luminous_nether --mod blueprint --mod skyarena`).
+
+| # | ID | Resultado observável exigido |
+|---|---|---|
+| 1 | `ilha_da_lua` | Lua **oca** com crateras e espaço interior (caderno: foto 1732 — tecnologia, alienígenas, minérios espaciais). Conteúdo interno: base/laboratório, salas, minérios. Coordene a casca/crateras com `ilha-06` (dona do terreno `lua`); você entrega estruturas internas e externas. |
+| 2 | `ilha_das_baleias_voadoras` | Baleias voadoras protagonistas (manter `sky_whale_*` se forem a melhor fonte), ninho/santuário, mirante para observá-las. Remover os pináculos de pedra genéricos do centro (pedido de mudança em Devolutivas se depender de Java). |
+| 3 | `estaleiro_das_nuvens` | Estaleiro aéreo funcional: doca seca suspensa, casco em construção, guindastes, oficina com interior. |
+| 4 | `ilha_do_deus_do_mar_branco` | Templo branco **próprio**, sem reaproveitar `sky_god_gate`/`sky_castle_ruin`. Provação e segredo. |
+| 5 | `arena_celestial` | `skyarena:sky_arena` continua o núcleo; acrescente arquibancada/acesso, chegada e descobertas em volta. |
+| 6 | `arena_glacial` | `skyarena:ice_arena` continua o núcleo; idem, com identidade glacial. |
+| 7 | `final_do_arco_iris` | Fim do arco-íris com tesouro, diferente do `inicio_do_arco_iris` (de `ilha-01`). |
+
+Caderno: `python tools/smp_island.py <id>` e notas do Mar Branco em `docs/smp/islands/REFERENCIAS.md`.
+
+**Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
+
 ### 21/12 · 00h20 · INFORMATIVO VIGENTE · Superfície 154/154 + Plano Céu, Inferno, Angel Pieces e Travessia (`99f12de`)
 
 > **Leia [`docs/smp/CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) antes de qualquer nova tarefa.**
