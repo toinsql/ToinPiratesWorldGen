@@ -1301,7 +1301,7 @@ public final class NaturalClientQa {
                      int rx = chart.hellCoreX, rz = z;
                      views.add(new Shot(id + "-rio", new Vec3(rx + 0.5, 116.0, rz + 58.0), new Vec3(rx + 0.5, 66.0, rz - 75.0), false));
                      views.add(new Shot(id + "-panorama", new Vec3(rx + 96.0, 132.0, rz + 52.0), new Vec3(rx + 18.0, 70.0, rz - 28.0), false));
-                     views.add(new Shot(id + "-chao", new Vec3(rx + 115.0, 84.0, rz + 20.0), new Vec3(rx + 165.0, 72.0, rz - 25.0), false));
+                     int eyeY = generator.getBaseHeight(rx + 115, rz + 20, Types.WORLD_SURFACE_WG, level, random) + 3; int lookY = generator.getBaseHeight(rx + 165, rz - 25, Types.WORLD_SURFACE_WG, level, random) + 1; views.add(new Shot(id + "-chao", new Vec3(rx + 115.0, eyeY, rz + 20.0), new Vec3(rx + 165.0, lookY, rz - 25.0), false));
                   }
                } else {
                   var skyPlaced = generator.skyHell.skyPlan(source, island, outerDef);
