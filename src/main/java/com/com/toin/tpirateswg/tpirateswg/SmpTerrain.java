@@ -339,12 +339,18 @@ final class SmpTerrain {
         int top = (int)Math.round(altitude + topFade * (7 + 12 * interior + ridge
                 + (broadField ? 4 : 7) * n + 2.8 * detail));
 
-        // Thick solid rock through the centre, then recessed faces and uneven
-        // hanging ribs. No terrain is generated under the gaps.
-        double root = Math.max(0, pillars + 0.15);
-        double mass = Math.pow(interior, 0.72);
-        int depth = 5 + (int)Math.round(mass * ((lush ? 105 : 87) + 20 * shelf)
-                + Math.sqrt(interior) * (10 * detail + 27 * root * root));
+        // A rocky shoulder supports the top. Below it, the mass narrows
+        // into an off-centre point with smaller ribs along the flanks.
+        double tipOffset = radius * (0.14 + 0.06 * Math.cos(bearing * 3));
+        double tipDistance = Math.hypot(dx - tipOffset * Math.cos(bearing),
+                dz - tipOffset * Math.sin(bearing));
+        double taper = Math.max(0, 1 - tipDistance / (radius * 0.79));
+        double root = Math.max(0, pillars + 0.19);
+        double shoulder = 15 * Math.sqrt(topFade);
+        double mass = interior * ((lush ? 66 : 55) + 14 * shelf);
+        double point = 49 * taper * taper;
+        double ribs = Math.sqrt(interior) * (8 * detail + 30 * root * root);
+        int depth = 5 + (int)Math.round(shoulder + mass + point + ribs);
         int bottom = Math.max(-16, top - Math.max(4, depth));
         Block core = chalk ? (shelf > -0.25 ? CALCITE : DIORITE)
                 : snowy ? (pillars > 0.24 ? ANDESITE : DIORITE)
