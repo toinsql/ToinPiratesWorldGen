@@ -1,7 +1,7 @@
 {
   "sky": [
     {
-      "id": "sky_afrodite_nuvens_sul",
+      "id": "sky_afrodite_nuvens",
       "loot": "minecraft:chests/ruined_portal",
       "pieces": [],
       "discoveries": [
@@ -27,7 +27,7 @@
       "pickDiscoveries": 2
     },
     {
-      "id": "sky_afrodite_cristal_leste",
+      "id": "sky_afrodite_espelhos",
       "loot": "minecraft:chests/end_city_treasure",
       "pieces": [],
       "discoveries": [
@@ -53,7 +53,7 @@
       "pickDiscoveries": 2
     },
     {
-      "id": "sky_afrodite_nuvens_oeste",
+      "id": "sky_afrodite_arco_iris",
       "loot": "minecraft:chests/shipwreck_supply",
       "pieces": [],
       "discoveries": [
