@@ -251,6 +251,29 @@ def port():
     canopy(cells,-26,3,25,9,9,"dark_oak_planks")
     for x in (-32,-27,-22):
         put(cells,x,1,6,"barrel",facing="up",open="false")
+    # Lift the shore-side wharf above the ridge and connect it to both loading routes.
+    floor(cells,21,31,31,54,0,"spruce_planks")
+    for x in range(22,98):
+        level=min(12,(x-22)//3)
+        edge=55 if x<61 else 70
+        for z in range(47,edge+1):
+            put(cells,x,level,z,"spruce_planks")
+        if x%9==4:
+            put(cells,x,level+1,edge,"dark_oak_fence")
+            put(cells,x,level+2,edge,"lantern")
+    # Direct return lane from the raised wharf to the gangway, beside the ship.
+    for z in range(8,48):
+        level=min(12,5+(z-8)//5)
+        for x in range(62,67):
+            put(cells,x,level,z,"spruce_planks")
+        if z%9==4:
+            put(cells,62,level+1,z,"spruce_fence",north="true",south="true")
+    for x,z in ((31,49),(46,54),(63,64),(79,64),(94,64),(62,39)):
+        level=min(12,(x-22)//3) if z>=47 else min(12,5+(z-8)//5)
+        for y in range(level):
+            put(cells,x,y,z,"quartz_pillar" if y<3 else "stripped_spruce_log",axis="y")
+        put(cells,x,level+1,z,"stripped_spruce_log",axis="y")
+        put(cells,x,level+2,z,"lantern")
     # Keep the donor deck and its proven gangway, adding the red fabric above its sails.
     envelope(cells,ship_x+31,57,ship_z+31,17,9,25,("white_wool","red_wool"))
     for dx,dz in ((23,17),(23,45),(39,17),(39,45)):

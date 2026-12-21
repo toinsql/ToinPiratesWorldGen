@@ -52,7 +52,7 @@
           "model": "claro_aero_observatorio",
           "library": "sky_hell_ilha_01",
           "dx": 43,
-          "dz": -40,
+          "dz": 28,
           "turn": 1,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -70,10 +70,10 @@
           "model": "claro_aero_navio",
           "library": "sky_hell_ilha_01",
           "dx": 68,
-          "dz": 34,
+          "dz": -47,
           "turn": 1,
           "mode": "floating",
-          "y": 185
+          "y": 174
         },
         {
           "model": "claro_aero_balao",

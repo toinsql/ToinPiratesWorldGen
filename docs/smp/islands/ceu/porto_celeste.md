@@ -35,3 +35,7 @@ Cais compacto de 126 × 70 × 126, terminal e navio listrado deslocados em dire�
 Nas capturas da seed 2235, o envelope do Heavenly Conqueror sobrepunha a praça e o cais. O mesmo navio foi deslocado 39 blocos a leste e 39 ao norte no modelo, com envelope mais estreito e passarela ligada ao cais de tábuas ampliado. O cais principal para desembarque continua de frente para a borda e a praça mantém quatro pousos livres para moradores.
 
 A conferência do NBT percorreu 8.024 posições ligadas da praça à ponta do cais e ao convés. Fonte WDA, guindaste, posição dos outros lotes e perfis do restante do lote foram preservados. A principal deve conferir no reteste do Porto a leitura simultânea da fachada, das tábuas e do navio a partir do lado do cais, a aproximação pela Cachoeira e os apoios visíveis no salvo.
+
+## CI-2112-01D · Retorno do QA final
+
+O navio permanece na posição aprovada junto à borda. Modelei um cais de tábuas mais largo, elevado de 0 a 12 blocos, com braços desde o armazém até a passarela do convés, lanterna e apoios na parte construída. Peça sky_porto_celeste, dx 43, dz 25. A malha confirmou 9.896 posições conectadas do armazém até a praça, o extremo elevado do cais e o convés. Conferir no salvo a visão por cima, a ligação dos degraus com o relevo e os quatro moradores.

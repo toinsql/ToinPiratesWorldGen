@@ -32,3 +32,7 @@ Conferir os dois veículos no mesmo campo de visão, percurso de pista e suprime
 ## CI-2112-QA1 · Retorno da principal
 
 O dirigível sobe para Y185 junto à lateral da pista, o balão leve está do outro lado em Y192 e a oficina, o mirante e os suprimentos foram trazidos para o terreno menor. No salvo, verificar ambos os balões no mesmo panorama, o vão do hangar, as linhas de pouso e a chegada ao mirante.
+
+## CI-2112-01D · Retorno do QA final
+
+A faixa marrom no panorama de v4expsxx é a lã do envelope do Heavenly Rider claro_aero_navio. O casco abaixo e o balão vermelho ao fundo confirmam a identificação. Na seed 2235, o centro de implantação muda de (99043, 185, 5287) para (99043, 174, 5206), 81 blocos ao norte e 11 abaixo. O observatório muda para dx 43, dz 28 para liberar o novo espaço. Hangar, pista, suprimentos, balão leve e os próprios modelos ficam como estavam. Conferir juntos no panorama o pórtico, a pista e os dois veículos.
