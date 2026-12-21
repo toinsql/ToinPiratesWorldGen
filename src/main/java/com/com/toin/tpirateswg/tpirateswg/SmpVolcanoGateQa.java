@@ -30,7 +30,7 @@ import org.joml.Vector3d;
 final class SmpVolcanoGateQa {
     private enum Mode { SHIP, BOAT }
     private static Mode mode = Mode.SHIP;
-    private static int stage, ticks, boatId = -1, offDeck;
+    private static int stage, ticks, boatId = -1, offDeck, idle;
     private static ServerSubLevel ship;
     private static boolean done, tunnelShot, smokeShot, vistaShot, chuteShot;
     private static double lowest = 999;
@@ -110,7 +110,8 @@ final class SmpVolcanoGateQa {
                 if (hell && fog < .3f) client.player.setXRot(28f);
                 if (hell && !vistaShot && fog < .15f && player.getY() < 236) { vistaShot = true; grab(client, prefix + "-anel_luxuria-garganta_" + tag + "_vista.png"); }
                 if (hell && !chuteShot && player.getY() < 150) { chuteShot = true; grab(client, prefix + "-anel_luxuria-garganta_" + tag + "_calha.png"); }
-                if (!riding && ticks > 40) {
+                idle = riding ? 0 : idle + 1;
+                if (idle > 30 && ticks > 40) { // o assento é refeito no salto: espera 1,5 s parado
                     if (!hell) return fail(client, tag + ": descida terminou fora do Inferno em " + player.position());
                     if (!smokeShot) return fail(client, tag + ": a fumaca nao apareceu no cliente");
                     LogUtils.getLogger().warn("SMP volcano gate QA {} arrived on the lava river {} after {} ticks, lowest y {}", tag, player.position(), ticks, lowest);
@@ -130,7 +131,8 @@ final class SmpVolcanoGateQa {
             case 7 -> { // volta
                 client.options.keyUp.setDown(false);
                 if (!smokeShot && SmpVolcanoSmokeClient.strength() > .85f) { smokeShot = true; grab(client, prefix + "-anel_luxuria-garganta_" + tag + "_fumaca_volta.png"); }
-                if (!riding && ticks > 40) {
+                idle = riding ? 0 : idle + 1;
+                if (idle > 30 && ticks > 40) {
                     if (hell) return fail(client, tag + ": volta terminou no Inferno em " + player.position());
                     LogUtils.getLogger().warn("SMP volcano gate QA {} returned to the Volcano {} after {} ticks", tag, player.position(), ticks);
                     stage = 8; ticks = 0;

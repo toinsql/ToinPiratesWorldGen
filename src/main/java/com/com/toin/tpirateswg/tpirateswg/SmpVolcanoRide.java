@@ -213,7 +213,7 @@ public final class SmpVolcanoRide {
         int lonely;
         /** Tripulantes em pé no navio, presos ao convés no cliente logo depois do salto. */
         final Map<ServerPlayer, Vec3> pins = new HashMap<>();
-        int pinTicks;
+        boolean unpin;
 
         /** Tripulação fixada no início; só conta quem segue vivo, conectado e perto do veículo. */
         List<ServerPlayer> crew() {
@@ -324,7 +324,7 @@ public final class SmpVolcanoRide {
         for (var it = RIDES.values().iterator(); it.hasNext(); ) {
             Ride ride = it.next();
             if (!advance(level, ride)) {
-                if (ride.s < ride.total()) ride.carrier.release(Vec3.ZERO);
+                if (ride.s < ride.total()) { ride.carrier.release(Vec3.ZERO); ride.unpin = true; pin(ride); }
                 it.remove();
                 COOLDOWN.put(ride.carrier.key(), now + 60);
                 level.getChunkSource().removeRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.getLast())), 3, ride.carrier.key());
@@ -345,6 +345,11 @@ public final class SmpVolcanoRide {
 
     private static void start(ServerLevel level, Ride ride) {
         ride.crew.addAll(ride.carrier.crew());
+        if (ride.carrier instanceof ShipCarrier) {
+            // Tripulante em pé fica preso ao convés no próprio cliente a viagem toda: na subida, na troca e
+            // enquanto o navio ainda não apareceu do outro lado, o Sable sozinho deixava o jogador para trás.
+            for (var p : ride.crew) if (!p.isPassenger()) ride.pins.put(p, p.position().subtract(ride.carrier.position()));
+        }
         RIDES.put(ride.carrier.key(), ride);
         // Destino carregado antes de a proa chegar à fumaça.
         level.getChunkSource().addRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.get(ride.jumpIndex + 1))), 3, ride.carrier.key());
@@ -375,11 +380,6 @@ public final class SmpVolcanoRide {
         if (ride.s < ride.jumpAt() && next >= ride.jumpAt()) {
             Vec3 there = ride.point(ride.jumpAt());
             c.step(there, Vec3.ZERO);
-            if (c instanceof ShipCarrier) {
-                // O cliente ainda não tem o navio no destino: sem isto o tripulante cai pelo convés.
-                for (var p : crew) if (!p.isPassenger()) ride.pins.put(p, p.position().subtract(c.position()));
-                ride.pinTicks = 0;
-            }
             if (!c.jump(ride.shift, crew)) {
                 tpirateswg.LOGGER.warn("SMP volcano ride refused jump {}", c.key());
                 return false;
@@ -396,6 +396,7 @@ public final class SmpVolcanoRide {
         c.step(ride.point(ride.s), velocity);
         sendFog(ride);
         if (ride.s >= ride.total()) {
+            pin(ride); // solta o tripulante com a velocidade do navio
             Vec3 dir = ride.tangent(ride.total() - 1);
             c.release(new Vec3(dir.x, 0, dir.z).scale(6));
             tpirateswg.LOGGER.warn("SMP volcano ride arrived {} at {}", c.key(), c.position());
@@ -407,7 +408,7 @@ public final class SmpVolcanoRide {
     /** Mantém cada tripulante preso ao convés no próprio cliente até o navio aparecer lá. */
     private static void pin(Ride ride) {
         if (ride.pins.isEmpty()) return;
-        boolean done = ride.hold < 0 && ++ride.pinTicks > 40;
+        boolean done = ride.unpin || ride.s >= ride.total();
         Vec3 ship = ride.carrier.position();
         Vec3 v = ride.tangent(ride.s).scale(ride.speed / 20.0);
         for (var e : ride.pins.entrySet()) {
