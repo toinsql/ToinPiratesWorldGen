@@ -801,6 +801,8 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 var key = reg.getKey(structure);
                 if (key != null && key.getNamespace().equals("cataclysm"))
                     chunk.setStartForStructure(structure, net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
+                else if (key != null && chunk.getStartForStructure(structure) != null && chunk.getStartForStructure(structure).isValid())
+                    com.mojang.logging.LogUtils.getLogger().warn("SMP Hell structure {} at {} {}", key, chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ());
             }
             return;
         }
