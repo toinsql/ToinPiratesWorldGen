@@ -508,6 +508,17 @@ final class SmpSkyHell {
                 var active = level.getChunkSource().getChunkNow(cp.x, cp.z);
                 if (active == null) return;
                 var rng = new SplittableRandom(cp.toLong() ^ site.name().hashCode());
+                int residents = SmpSkyHellData.residents(site.name());
+                if (residents > 0) {
+                    for (int i = 0; i < residents; i++) {
+                        int vx = site.x() + rng.nextInt(-3, 4), vz = site.z() + rng.nextInt(-3, 4);
+                        if ((vx >> 4) != cp.x || (vz >> 4) != cp.z) { vx = site.x(); vz = site.z(); }
+                        int vy = active.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, vx & 15, vz & 15) + 1;
+                        var v = EntityType.VILLAGER.spawn(level, new BlockPos(vx, Math.max(vy, site.y() + 1), vz), MobSpawnType.STRUCTURE);
+                        if (v != null) v.setPersistenceRequired();
+                    }
+                    return;
+                }
                 if (site.name().equals("sky_porto_celeste")) {
                     for (int i = 0; i < 4; i++) {
                         var vp = new BlockPos(site.x() + (i - 2) * 3, site.y() + 1, site.z() + 3);
