@@ -1,0 +1,24 @@
+# Cidade Dourada Celeste
+
+## CI-2112-01 · Acabamento do Mar Claro
+
+- **Ilha.** Povoação dourada com identidades de feira, moradia, hospedaria, santuário, fundição e tesouro.
+- **Peças.** Alturas e volumetrias diferentes em ouro, calcita e quartzo, com portas, interiores e ruas nos patamares.
+- **Vistas.** Aproximação pelo alto, horizonte escalonado, rua com moradores, portas e interior do tesouro à noite.
+- **Prova de conclusão.** Ler o caminho entre comércio e fundição, escolher a subida central, encontrar o tesouro e voltar pela rua dos artesãos. Conferir moradores e seis a dez edifícios.
+- **Referências.** [Cidadela em quartzo](https://www.youtube.com/watch?v=h67LJDjPv3o) para a hierarquia de rua, oficina e centro sagrado; material somente como referência.
+
+A referência de acabamento do autor será `docs/smp/references/conceitos/cidade_dourada_celeste.jpg`. O primeiro recorte é baseado no plano e no caderno enquanto ela não estiver disponível.
+
+## Procedência das peças no protótipo
+
+- `claro_ouro_mercado` · Mercado central próprio com duas naves abertas e forte detrás das bancas.
+- `claro_ouro_arquivo` · t_and_t · `village/exclusives/mediterranean/houses/regular/med_cartographer_1.nbt`.
+- `claro_ouro_forja` · t_and_t · `village/exclusives/mediterranean/houses/regular/med_armorer_and_weaponsmith_1.nbt`.
+- `claro_ouro_hospedaria` · t_and_t · `village/exclusives/mediterranean/houses/regular/med_large_house_3.nbt`.
+- `claro_ouro_boticario` · t_and_t · `village/exclusives/mediterranean/houses/regular/med_small_house_4.nbt`.
+- `claro_ouro_estalagem` · t_and_t · `village/exclusives/mediterranean/houses/regular/med_medium_house_2.nbt`.
+- `claro_ouro_biblioteca` · t_and_t · `village/exclusives/mediterranean/houses/regular/med_library_1.nbt`.
+- `claro_ouro_lapidador` · ct-overhaul-village.zip · `village/desert_oasis/jobsite/jewelry_shop.nbt`.
+
+As fachadas T&T são diferentes pelo porte, telhado e ofício. Foram adaptadas para quartzo, calcita, vidro dourado e cobre. A torre Moogs já aparece em outros marcos, e o palácio de Shiraz isolado não satisfaz uma cidade povoada. As sete camas nos modelos ainda dependem do agendamento dos aldeões pela principal.
