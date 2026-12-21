@@ -1,6 +1,55 @@
 {
   "sky": [
     {
+      "id": "prisao_da_divindade",
+      "loot": "minecraft:chests/stronghold_corridor",
+      "pieces": [
+        {
+          "model": "prisao_coroa_encadeada",
+          "library": "sky_hell_ilha_03",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:polished_blackstone",
+          "supportDepth": 16
+        }
+      ],
+      "discoveries": []
+    },
+    {
+      "id": "ilha_do_deus_de_afrodite",
+      "loot": "minecraft:chests/end_city_treasure",
+      "pieces": [
+        {
+          "model": "afrodite_templo_e_arena",
+          "library": "sky_hell_ilha_03",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 16,
+          "boss": true
+        }
+      ],
+      "discoveries": []
+    },
+    {
+      "id": "ilha_dos_anjos_biblicos",
+      "loot": "minecraft:chests/end_city_treasure",
+      "pieces": [
+        {
+          "model": "anjos_orbes_e_seis_asas",
+          "library": "sky_hell_ilha_03",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 14
+        }
+      ],
+      "discoveries": []
+    },
+    {
       "id": "sky_afrodite_nuvens",
       "loot": "minecraft:chests/ruined_portal",
       "pieces": [],
