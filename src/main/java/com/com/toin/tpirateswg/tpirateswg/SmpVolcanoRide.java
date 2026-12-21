@@ -107,7 +107,8 @@ public final class SmpVolcanoRide {
 
     static final class EntityCarrier implements Carrier {
         final Entity root;
-        EntityCarrier(Entity root) { this.root = root; }
+        final boolean wasInvulnerable;
+        EntityCarrier(Entity root) { this.root = root; wasInvulnerable = root.isInvulnerable(); }
         public UUID key() { return root.getUUID(); }
         public Vec3 position() { return root.position(); }
         public boolean valid() { return root.isAlive() && !root.isRemoved(); }
@@ -117,15 +118,41 @@ public final class SmpVolcanoRide {
             for (var e : root.getIndirectPassengers()) if (e instanceof ServerPlayer p) list.add(p);
             return list;
         }
+        /** Quem move o barco, a montaria ou o corpo é o cliente. */
+        private ServerPlayer driver() {
+            if (root instanceof ServerPlayer p) return p;
+            return root.getControllingPassenger() instanceof ServerPlayer p ? p : null;
+        }
+        private void protect() {
+            root.setInvulnerable(true);
+            root.clearFire();
+            root.fallDistance = 0;
+            for (var e : root.getIndirectPassengers()) { e.clearFire(); e.fallDistance = 0; }
+        }
         public void step(Vec3 to, Vec3 velocity) {
-            Vec3 d = to.subtract(root.position());
-            SmpVolcanoGate.translateEntity(root, d.x, d.y, d.z, velocity.scale(1 / 20.0));
+            protect();
+            Vec3 v = velocity.scale(1 / 20.0);
+            var d = driver();
+            if (d != null && NetworkRegistry.hasChannel(d.connection, SmpVolcanoPath.TYPE.id())) {
+                PacketDistributor.sendToPlayer(d, new SmpVolcanoPath(true, to.x, to.y, to.z, v.x, v.y, v.z));
+                // O servidor acompanha o mesmo ponto sem reenviar posição ao cliente que dirige.
+                if (root != d) root.setPos(to.x, to.y, to.z);
+                return;
+            }
+            Vec3 delta = to.subtract(root.position());
+            SmpVolcanoGate.translateEntity(root, delta.x, delta.y, delta.z, v);
         }
         public boolean jump(BlockPos s) {
-            return SmpVolcanoGate.translateEntity(root, s.getX(), s.getY(), s.getZ(), root.getDeltaMovement());
+            protect();
+            return SmpVolcanoGate.translateEntity(root, s.getX(), s.getY(), s.getZ(), Vec3.ZERO);
         }
         public void release(Vec3 velocity) {
-            root.setDeltaMovement(velocity.scale(1 / 20.0));
+            Vec3 v = velocity.scale(1 / 20.0);
+            var d = driver();
+            if (d != null && NetworkRegistry.hasChannel(d.connection, SmpVolcanoPath.TYPE.id()))
+                PacketDistributor.sendToPlayer(d, new SmpVolcanoPath(false, root.getX(), root.getY(), root.getZ(), v.x, v.y, v.z));
+            root.setDeltaMovement(v);
+            root.setInvulnerable(wasInvulnerable);
             root.hurtMarked = true;
         }
     }
@@ -243,6 +270,7 @@ public final class SmpVolcanoRide {
         for (var it = RIDES.values().iterator(); it.hasNext(); ) {
             Ride ride = it.next();
             if (!advance(level, ride)) {
+                if (ride.s < ride.total()) ride.carrier.release(Vec3.ZERO);
                 it.remove();
                 COOLDOWN.put(ride.carrier.key(), now + 60);
                 level.getChunkSource().removeRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.getLast())), 3, ride.carrier.key());
