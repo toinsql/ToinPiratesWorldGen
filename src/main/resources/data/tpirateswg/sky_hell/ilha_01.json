@@ -1,4 +1,297 @@
 {
-  "sky": [],
+  "sky": [
+    {
+      "id": "porto_celeste",
+      "loot": "minecraft:chests/shipwreck_supply",
+      "pieces": [
+        {
+          "model": "sky_porto_celeste",
+          "library": "sky_hell_ilha_01",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:spruce_log",
+          "supportDepth": 16
+        },
+        {
+          "model": "claro_porto_deposito",
+          "library": "sky_hell_ilha_01",
+          "dx": -112,
+          "dz": 31,
+          "turn": 2,
+          "support": "minecraft:spruce_log",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_porto_tenda",
+          "library": "sky_hell_ilha_01",
+          "dx": -74,
+          "dz": -101,
+          "turn": 0,
+          "support": "minecraft:spruce_log",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [],
+      "pickDiscoveries": 0
+    },
+    {
+      "id": "ilha_dos_aeronautas",
+      "loot": "minecraft:chests/shipwreck_supply",
+      "pieces": [
+        {
+          "model": "claro_aero_hangar",
+          "library": "sky_hell_ilha_01",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:andesite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_aero_observatorio",
+          "library": "sky_hell_ilha_01",
+          "dx": 66,
+          "dz": -12,
+          "turn": 1,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_aero_oficina",
+          "library": "sky_hell_ilha_01",
+          "dx": -54,
+          "dz": -19,
+          "turn": 1,
+          "support": "minecraft:spruce_log",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_aero_navio",
+          "library": "sky_hell_ilha_01",
+          "dx": 94,
+          "dz": 109,
+          "turn": 1,
+          "mode": "floating",
+          "y": 174
+        },
+        {
+          "model": "claro_aero_balao",
+          "library": "sky_hell_ilha_01",
+          "dx": -94,
+          "dz": 83,
+          "turn": 0,
+          "mode": "floating",
+          "y": 192
+        }
+      ],
+      "discoveries": [
+        {
+          "model": "claro_aero_suprimentos",
+          "library": "sky_hell_ilha_01",
+          "minRadius": 76,
+          "maxRadius": 169,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 10
+        }
+      ],
+      "pickDiscoveries": 1
+    },
+    {
+      "id": "cidade_dourada_celeste",
+      "loot": "minecraft:chests/buried_treasure",
+      "pieces": [
+        {
+          "model": "claro_ouro_mercado",
+          "library": "sky_hell_ilha_01",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_ouro_arquivo",
+          "library": "sky_hell_ilha_01",
+          "dx": -35,
+          "dz": 32,
+          "turn": 1,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_ouro_forja",
+          "library": "sky_hell_ilha_01",
+          "dx": -47,
+          "dz": 5,
+          "turn": 1,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_ouro_hospedaria",
+          "library": "sky_hell_ilha_01",
+          "dx": 39,
+          "dz": 31,
+          "turn": 3,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_ouro_boticario",
+          "library": "sky_hell_ilha_01",
+          "dx": 39,
+          "dz": -2,
+          "turn": 3,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_ouro_estalagem",
+          "library": "sky_hell_ilha_01",
+          "dx": -43,
+          "dz": -27,
+          "turn": 1,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_ouro_biblioteca",
+          "library": "sky_hell_ilha_01",
+          "dx": 41,
+          "dz": -30,
+          "turn": 3,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_ouro_lapidador",
+          "library": "sky_hell_ilha_01",
+          "dx": 0,
+          "dz": -44,
+          "turn": 2,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [],
+      "pickDiscoveries": 0
+    },
+    {
+      "id": "ilha_rosquinha",
+      "loot": "minecraft:chests/shipwreck_supply",
+      "pieces": [
+        {
+          "model": "claro_anel_mirante",
+          "library": "sky_hell_ilha_01",
+          "dx": 0,
+          "dz": 116,
+          "turn": 2,
+          "support": "minecraft:spruce_log",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_anel_pavilhao",
+          "library": "sky_hell_ilha_01",
+          "dx": 106,
+          "dz": 40,
+          "turn": 3,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_anel_abrigo",
+          "library": "sky_hell_ilha_01",
+          "dx": -107,
+          "dz": -44,
+          "turn": 1,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_anel_calendario",
+          "library": "sky_hell_ilha_01",
+          "dx": 5,
+          "dz": -119,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [],
+      "pickDiscoveries": 0
+    },
+    {
+      "id": "ilha_do_deus_do_mar_claro",
+      "loot": "minecraft:chests/jungle_temple",
+      "pieces": [
+        {
+          "model": "claro_deus_templo",
+          "library": "sky_hell_ilha_01",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_deus_ofertas",
+          "library": "sky_hell_ilha_01",
+          "dx": -37,
+          "dz": 46,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_deus_pouso",
+          "library": "sky_hell_ilha_01",
+          "dx": 42,
+          "dz": 57,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [],
+      "pickDiscoveries": 0
+    },
+    {
+      "id": "inicio_do_arco_iris",
+      "loot": "minecraft:chests/buried_treasure",
+      "pieces": [
+        {
+          "model": "claro_arco_inicio",
+          "library": "sky_hell_ilha_01",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_arco_jardim",
+          "library": "sky_hell_ilha_01",
+          "dx": -45,
+          "dz": 42,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        },
+        {
+          "model": "claro_arco_mirante",
+          "library": "sky_hell_ilha_01",
+          "dx": -44,
+          "dz": -45,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [],
+      "pickDiscoveries": 0
+    }
+  ],
   "hell": []
 }

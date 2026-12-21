@@ -2,6 +2,30 @@
 
 ## Ordens · conta principal
 
+### 21/12 · ORDEM `CI-2112-05` · Céu e Inferno — acabamento · Inferno · conteúdo dos anéis 1–4
+
+> Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
+
+**Leia antes:** [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md) (diagnóstico, formato do JSON, regras) e [`CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) (invariantes).
+- **Base:** `codex/principal-ceu-inferno` @ `d5f7801`. Branch nova `codex/ilha-05-ceu-inferno` a partir de `d5f7801`. Registre caminho da worktree e branch em Devolutivas.
+- **Arquivos permitidos:** `src/main/resources/data/tpirateswg/sky_hell/ilha_05.json`, `tools/sky_hell_ilha_05.py` → `run/config/tpirateswg/smp-structures/sky_hell_ilha_05.nbt`, fichas em `docs/smp/islands/inferno/`. Qualquer outro arquivo → pedido em Devolutivas.
+- **Evidência na entrega:** commit, `compileJava` exit 0 (cache Gradle padrão), lista de modelos do NBT com dimensões (`python -c` lendo o NBT), fontes e descartes por peça na ficha, uma linha `--mudanca "ID=..."` por ID.
+- **Sem cliente Minecraft, sem subagentes.** QA e aprovação visual são da principal (próxima rodada com `--mod cataclysm --mod curios --mod lionfishapi --mod luminous_nether --mod blueprint --mod skyarena`).
+
+Dona exclusiva das estruturas comuns dos 4 anéis externos (`hell` no JSON). O Núcleo continua **só** Burning Arena + Ignis (não aceita perfil).
+
+| # | Anel | Resultado observável exigido |
+|---|---|---|
+| 1 | `luxuria` (`regions_unexplored:infernal_holt`) | Vida piglin: bastiões/postos/mercados diferentes, chegada pelo rio com pontos de interesse visíveis da margem. |
+| 2 | `flegetonte` (`biomesoplenty:erupting_inferno`) | Forjas, fortalezas de blaze, torres vulcânicas — sem repetir modelos dos outros anéis. |
+| 3 | `cemiterio` (`luminous_nether:ash_forest`) | Criptas, ossuários, santuários de almas, campos de lápides. |
+| 4 | `limbo` (`biomesoplenty:withered_abyss`) | Prisões e ruínas negras, cofres com `ancient_debris`, torres sombrias. |
+| 5 | margens do rio | Paradas ao longo do rio em `luxuria`..`limbo` (cais/pontes/postos) — se exigir mudança em `SmpSkyHell.hellNear`, peça em Devolutivas com a especificação. |
+
+Por anel: 6–10 modelos diferentes com peso, `density` coerente (a atual é 42%), suporte e saque próprios. Fontes: `dungeons-and-taverns`, `Luminous Nether`, `adorabuild`, `Cataclysm` (fora a arena), 8 acervos, `F:/Structure Pack`, sites na ordem.
+
+**Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
+
 ### 21/12 · 00h20 · INFORMATIVO VIGENTE · Superfície 154/154 + Plano Céu, Inferno, Angel Pieces e Travessia (`99f12de`)
 
 > **Leia [`docs/smp/CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) antes de qualquer nova tarefa.**

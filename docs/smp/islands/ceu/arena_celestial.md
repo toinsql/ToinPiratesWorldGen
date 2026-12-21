@@ -1,0 +1,9 @@
+# Arena Celestial · CI-2112-02
+
+§9.7, desafio Sky Arena. Ocupação pontual de combate, sem vila. Core `mb_celestial_arena` é estrutura inteira do mod SkyArena 1.3.6 (89×46×52, `data/skyarena/structure/sky_arena.nbt`); dois ângulos comparados no catálogo 24d04d13… . Altares do próprio mod preservados no NBT. Arquibancada em degraus de pedra-negra (`mb_celestial_stands`) e arsenal de descanso, planejamento e equipamento (`mb_celestial_armory`) separados, paleta vulcânica e luz âmbar do core.
+
+- **Fontes e descartes:** SkyArena já é núcleo obrigatório. Moogs `arena_*` jigsaw são segmentos incompatíveis com núcleo inteiro; oito acervos sem arquibancada correspondente, Structure Pack `colosseum-by-ragedsky.nbt` arena completa, composição inadequada para anexar. [Phantom](https://market.phantom-node.com/), [Minecraft Schematics](https://www.minecraft-schematics.com/), [Shulkr](https://www.shulkr.com/en/schematics), [Bloxelizer](https://bloxelizer.com/schematics) consultados para anfiteatros; acessórios próprios sob medida, nenhum outro núcleo importado.
+- **Percurso:** chegada pela tribuna, abastecimento no arsenal sorteado a 85–125 blocos e entrada no desafio. Retornar para ondas e recompensas conforme [wiki Demi's Sky Arena](https://github.com/JrDemiurg/DemisSkyArenaMod/wiki).
+- **Prova:** principal documenta núcleo com altar funcional, chegada e degraus transitáveis, conexão com terreno, arsenal e ativação do desafio. Sem cliente worker. Imagem definitiva pendente.
+
+Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida pela asserção global de 207 IDs do preset; usei REFERENCIAS.md, MASTER_PLAN §9.7/9.8 e preset diretamente. Prévia offline em F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/ci-previews. A aprovação visual no mundo permanece com a principal.

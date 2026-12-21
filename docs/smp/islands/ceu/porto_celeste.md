@@ -1,0 +1,19 @@
+# Porto Celeste
+
+## CI-2112-01 · Acabamento do Mar Claro
+
+- **Ilha.** Vila de chegada da Cachoeira; quatro moradores; função portuária.
+- **Peças.** Convés principal com praça de desembarque, dois braços de cais, guindaste, depósito, cabine de rota e dirigível atracado.
+- **Vistas.** Travessia pela Cachoeira, perfil lateral do cais contra o vazio, passagem de uma pessoa entre porto, armazém e dirigível.
+- **Prova de conclusão.** Chegar pela travessia, ler os destinos junto ao guindaste, escolher o cais, atravessar a passarela e abrir o depósito. Voltar para escolher outro rumo.
+- **Referências.** [Airship Dock](https://chunkwright.com/airship-dock) para a leitura de carga por guindaste e acesso distinto da praça; [Sterculus Isle](https://www.planetminecraft.com/project/sterculus-isle-schematic/) para a relação cais, água e vazio.
+
+A referência de acabamento do autor será `docs/smp/references/conceitos/porto_celeste.jpg`. O primeiro recorte é baseado no plano e no caderno enquanto ela não estiver disponível.
+
+## Procedência das peças no protótipo
+
+- `sky_porto_celeste` · Cais e guindaste de carpintaria própria no terreno + Heavenly Conqueror WDA, unido pelos quatro conectores originais. Caminho do convés provado em geometria.
+- `claro_porto_deposito` · ct-overhaul-village.zip · `village/beach/jobsite/warehouse.nbt`.
+- `claro_porto_tenda` · DungeonsArise · `merchant_campsite/merchant_campsite_tent_1.nbt`.
+
+As quatro peças WDA se encaixaram sem corte do casco. O porto de Steampunk Sky City já traz a ilha e a vila inteira, e não permite manter a chegada central. O Airship 397 × 1 × 190 de Bloxelizer é achatado. O cais separado de madeira foi descartado porque deixava um vão entre porto e navio.

@@ -1,0 +1,20 @@
+# Ilha Rosquinha
+
+## CI-2112-01 · Acabamento do Mar Claro
+
+- **Ilha.** Anel flutuante navegável, com ocupação pontual no aro. Caderno 1734.
+- **Peças.** Mirante em direção ao centro, travessia tangente, margem protegida e pequenos pontos alternados pelo aro.
+- **Vistas.** Vista superior e chegada lateral com abertura central limpa e continuidade da circunferência.
+- **Prova de conclusão.** Encontrar o aro pelo mirante, escolher um lado, percorrer a travessia tangente e voltar pelo outro. Conferir terreno de ilha-06 e não ocupar o vazio central.
+- **Referências.** [Caderno 1734](../../references/notebook/20261216_181734.jpg) para o recorte anelar e a leitura da abertura.
+
+A referência de acabamento do autor será `docs/smp/references/conceitos/ilha_rosquinha.jpg`. O primeiro recorte é baseado no plano e no caderno enquanto ela não estiver disponível.
+
+## Procedência das peças no protótipo
+
+- `claro_anel_mirante` · Passadiço com plataforma voltada para dentro, com extensão curta a partir do aro.
+- `claro_anel_pavilhao` · ct-overhaul-village.zip · `village/plains/jobsite/gazebo.nbt`.
+- `claro_anel_abrigo` · t_and_t · `village/meadow_swiss/houses/meadow_small_house_2.nbt`.
+- `claro_anel_calendario` · structory.zip · `outcast_villager/sundial.nbt`.
+
+A ponte comprida com centro ocupado prejudicava o vazio do caderno. A distribuição de quatro peças protege a leitura circular. Os centros do lote estão a 114–120 blocos do centro, sujeitos ao retorno do terreno de ilha-06.

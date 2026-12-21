@@ -2,6 +2,28 @@
 
 ## Ordens · conta principal
 
+### 21/12 · ORDEM `CI-2112-06` · Céu e Inferno — acabamento · Céu · terreno (skyColumn) + 10 clusters
+
+> Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
+
+**Leia antes:** [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md) (diagnóstico, formato do JSON, regras) e [`CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) (invariantes).
+- **Base:** `codex/principal-ceu-inferno` @ `d5f7801`. Branch nova `codex/ilha-06-ceu-inferno` a partir de `d5f7801`. Registre caminho da worktree e branch em Devolutivas.
+- **Arquivos permitidos:** `src/main/resources/data/tpirateswg/sky_hell/ilha_06.json`, `tools/sky_hell_ilha_06.py` → `run/config/tpirateswg/smp-structures/sky_hell_ilha_06.nbt`, **`SmpTerrain.skyColumn(...)` (somente dentro deste método)**, fichas em `docs/smp/islands/ceu/`. Qualquer outro arquivo → pedido em Devolutivas.
+- **Evidência na entrega:** commit, `compileJava` exit 0 (cache Gradle padrão), lista de modelos do NBT com dimensões (`python -c` lendo o NBT), fontes e descartes por peça na ficha, uma linha `--mudanca "ID=..."` por ID.
+- **Sem cliente Minecraft, sem subagentes.** QA e aprovação visual são da principal (próxima rodada com `--mod cataclysm --mod curios --mod lionfishapi --mod luminous_nether --mod blueprint --mod skyarena`).
+
+Dona exclusiva do relevo do Céu e do conteúdo dos clusters de Mar Claro e Mar Branco.
+
+| # | ID | Resultado observável exigido |
+|---|---|---|
+| 1 | terreno `skyColumn` | Ilhas flutuantes cinematográficas: topo com relevo (morros, lagos, bordas recortadas), **base rochosa profunda e afunilada** com raízes/pingentes (nada de casca fina ou vazio preto nas fotos `-baixo`), e **5–6 ilhas visivelmente separadas por cluster** (vãos de céu entre elas, ilhotas satélites). Formas especiais: `lua` oca com crateras (conteúdo de `ilha-02`), Rosquinha com aro e centro vazio (conteúdo de `ilha-01`). Mantenha Céu em `X = +96.000` e Afrodite de nuvem (region 7). Se a separação depender de `SmpAtlas` (raio/espaçamento), peça em Devolutivas com números. |
+| 2–6 | `sky_claro_skyris`, `sky_claro_sakura`, `sky_claro_lavender`, `sky_claro_flowers`, `sky_claro_chalk` | 2–4 descobertas por cluster, próprias de cada bioma, sem repetir entre clusters. |
+| 7–11 | `sky_branco_mystic`, `sky_branco_enchanted`, `sky_branco_auroral`, `sky_branco_snowblossom`, `sky_branco_lush` | Idem. Hoje `skyris` mostra cerejeiras como `sakura`: garanta paletas distintas. |
+
+Ordem: entregue o terreno primeiro (é dependência visual de todos), depois os clusters.
+
+**Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
+
 ### 21/12 · 00h20 · INFORMATIVO VIGENTE · Superfície 154/154 + Plano Céu, Inferno, Angel Pieces e Travessia (`99f12de`)
 
 > **Leia [`docs/smp/CEU_INFERNO_PLANO.md`](../../CEU_INFERNO_PLANO.md) antes de qualquer nova tarefa.**

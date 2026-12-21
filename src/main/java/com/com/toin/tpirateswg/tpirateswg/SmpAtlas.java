@@ -16,6 +16,24 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
     static final int HELL_RADIUS = 13500;
     static final int HELL_RING = 2700;
     static final int HELL_RIVER_HALF_WIDTH = 56;
+    /** Autor 21/12: bioma das ilhas em volta de cada marco do Ceu (marco sempre no centro do grupo). */
+    static final Map<String, String> SKY_GROUP_BIOME = Map.ofEntries(
+            Map.entry("porto_celeste", "sky_claro_sakura"),
+            Map.entry("inicio_do_arco_iris", "sky_claro_sakura"),
+            Map.entry("ilha_dos_aeronautas", "sky_claro_chalk"),
+            Map.entry("cidade_dourada_celeste", "sky_claro_flowers"),
+            Map.entry("ilha_rosquinha", "sky_claro_skyris"),
+            Map.entry("ilha_do_deus_do_mar_claro", "sky_claro_lavender"),
+            Map.entry("ilha_da_lua", "sky_branco_auroral"),
+            Map.entry("ilha_das_baleias_voadoras", "sky_branco_lush"),
+            Map.entry("estaleiro_das_nuvens", "sky_branco_enchanted"),
+            Map.entry("ilha_do_deus_do_mar_branco", "sky_branco_snowblossom"),
+            Map.entry("arena_glacial", "sky_branco_snowblossom"),
+            Map.entry("arena_celestial", "sky_branco_mystic"),
+            Map.entry("final_do_arco_iris", "sky_afrodite_arco_iris"),
+            Map.entry("ilha_dos_anjos_biblicos", "sky_afrodite_nuvens"),
+            Map.entry("ilha_do_deus_de_afrodite", "sky_afrodite_espelhos"),
+            Map.entry("prisao_da_divindade", "sky_afrodite_nuvens"));
     static final int SKY_BAND_V2 = 3500;
     static final List<String> SEA_NAMES = List.of("Américio","Larimar","Salmoura","Heliotrópio","Selênio",
             "Mar Claro","Mar Branco","Afrodite","Luxúria","Flegetonte","Cemitério","Limbo","Núcleo");
@@ -299,40 +317,43 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                         }
                     }
                     Collections.shuffle(anchors, rng);
-                    // Pin porto_celeste to the center-south hub of Mar Claro
+                    // Autor 21/12: cada grupo do Ceu tem UM marco no centro e ilhas de UM bioma em volta.
+                    // Grupos que compartilham bioma ficam em ancoras vizinhas (bioma nunca espalhado longe).
+                    var byId = new HashMap<String, Definition>();
+                    for (var d : clusters) byId.put(d.id, d);
+                    var biomeAnchor = new HashMap<String, Slot>();
                     for (var def : uniques) {
+                        String biomeId = SKY_GROUP_BIOME.get(def.id);
                         Slot anchor;
                         if (def.id.equals("porto_celeste")) {
                             anchor = anchors.stream().min(Comparator.comparingInt(
                                     a -> Math.abs(a.x - origin) + Math.abs(a.z - 6750))).orElseThrow();
+                        } else if (biomeId != null && biomeAnchor.containsKey(biomeId)) {
+                            var near = biomeAnchor.get(biomeId);
+                            anchor = anchors.stream().min(Comparator.comparingLong(
+                                    a -> (long) (a.x - near.x) * (a.x - near.x) + (long) (a.z - near.z) * (a.z - near.z))).orElseThrow();
                         } else {
                             anchor = anchors.get(0);
                         }
                         anchors.remove(anchor);
-                        int x = anchor.x + rng.nextInt(-120, 121);
-                        int z = anchor.z + rng.nextInt(-120, 121);
-                        int radius = radiusV2(def, rng);
-                        add(x, z, radius, def);
+                        if (biomeId != null) biomeAnchor.putIfAbsent(biomeId, anchor);
+                        int cx = Math.floorDiv(anchor.x + 375, 750);
+                        int cz = Math.floorDiv(anchor.z + 375, 750);
+                        int x = cx * 750 + rng.nextInt(-40, 41);
+                        int z = cz * 750 + rng.nextInt(-40, 41);
+                        add(x, z, radiusV2(def, rng), def);
                         if (def.id.equals("porto_celeste")) { foundPortoX = x; foundPortoZ = z; }
-                    }
-                    // Each repeatable Sky biome owns ONE regional cluster of 5-6 closely grouped floating islands!
-                    for (var def : clusters) {
-                        if (anchors.isEmpty()) break;
-                        var center = anchors.remove(0);
-                        int cx = Math.floorDiv(center.x + 375, 750);
-                        int cz = Math.floorDiv(center.z + 375, 750);
-                        int count = sea.equals("afrodite") ? 5 : 6;
-                        for (int k = 0; k < count; k++) {
+                        var biome = biomeId == null ? null : byId.get(biomeId);
+                        if (biome == null) continue;
+                        int count = sea.equals("afrodite") ? 4 : 5;
+                        for (int k = 1; k <= count; k++) {
                             int ix = cx + clusterOffsets[k][0];
                             int iz = cz + clusterOffsets[k][1];
-                            // Pull sibling islands slightly inward toward cluster center so gaps are 120-280 blocks!
-                            int pullX = -clusterOffsets[k][0] * 145;
-                            int pullZ = -clusterOffsets[k][1] * 145;
-                            int x = ix * 750 + pullX + rng.nextInt(-55, 56);
-                            int z = iz * 750 + pullZ + rng.nextInt(-55, 56);
-                            int radius = radiusV2(def, rng);
-                            if (site(Math.floorDiv(x + 375, 750), Math.floorDiv(z + 375, 750)) == null) {
-                                add(x, z, radius, def);
+                            // Puxa as vizinhas para o marco: vaos de ceu de ~120-280 blocos entre as ilhas do grupo.
+                            int sx = ix * 750 - clusterOffsets[k][0] * 145 + rng.nextInt(-55, 56);
+                            int sz = iz * 750 - clusterOffsets[k][1] * 145 + rng.nextInt(-55, 56);
+                            if (site(Math.floorDiv(sx + 375, 750), Math.floorDiv(sz + 375, 750)) == null) {
+                                add(sx, sz, radiusV2(biome, rng), biome);
                             }
                         }
                     }

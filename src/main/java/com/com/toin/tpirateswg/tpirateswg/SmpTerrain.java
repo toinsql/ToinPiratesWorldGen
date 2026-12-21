@@ -235,28 +235,138 @@ final class SmpTerrain {
     /** SKY realm (regions 5..7). Owned by the Sky terrain worker: edit only inside this method. */
     private static Column skyColumn(NaturalBiomeSource src, NaturalIslands.Island island, int x, int z,
                                     int region, double inland, double n) {
-        if (inland<0) return new Column(0,-1,AIR,AIR,AIR,false);
+        if (inland < 0) return new Column(0, -1, AIR, AIR, AIR, false);
         var def = src.chart().definition(island);
-        if (def != null && def.shape().equals("lua")) {
-            double vertical=Math.min(110, island.radius()*.42);
-            int half=(int)(vertical*Math.sqrt(Math.max(0,inland*(2*island.radius()-inland)))/island.radius());
-            return new Column(156-half,156+half,CALCITE,DIORITE,AIR,true);
+        String id = def == null ? "" : def.id();
+        String shape = def == null ? "" : def.shape();
+        String biome = def == null ? "" : def.preferred().getPath();
+        double detail = NaturalIslands.noise(island.salt() ^ 91L, x / 13.0, z / 13.0);
+        boolean legacy = src.chart().atlas.version() != 2;
+        if (legacy && shape.equals("lua")) {
+            double radius = island.radius();
+            double vertical = Math.min(110, radius * 0.42);
+            int half = (int)(vertical * Math.sqrt(Math.max(0, inland * (2 * radius - inland))) / radius);
+            return new Column(156 - half, 156 + half, CALCITE, DIORITE, AIR, true);
         }
-        double n2 = NaturalIslands.noise(island.salt() ^ 91L, x / 13.0, z / 13.0);
-        int top = 132 + (int)(6 * n + 2.5 * n2 + Math.min(18, inland * 0.14));
-        int depth = 5 + (int)Math.min(54, Math.sqrt(inland) * 3.9 + 5 * Math.abs(n2));
-        if (region == 7) {
-            boolean rainbow = def != null && def.preferred().getPath().contains("rainbow");
-            boolean mirror = def != null && def.id().contains("espelhos");
-            Block core = mirror ? PACKED_ICE : (rainbow ? PRISMARINE : WHITE_WOOL);
-            Block face = mirror ? BLUE_ICE : (rainbow ? CALCITE : (n > 0.35 ? AMETHYST_BLOCK : SNOW_BLOCK));
+        if (legacy || region == 7) {
+            // Retain legacy saves and the light cloud masses of Afrodite.
+            int top = 132 + (int)(6 * n + 2.5 * detail + Math.min(18, inland * 0.14));
+            int depth = 5 + (int)Math.min(54, Math.sqrt(inland) * 3.9 + 5 * Math.abs(detail));
+            if (region != 7) {
+                Block core = biome.contains("chalk") ? CALCITE : STONE;
+                Block face = biome.contains("snow") || id.equals("arena_glacial") ? SNOW_BLOCK : GRASS_BLOCK;
+                return new Column(top - depth, top, core, face, AIR, false);
+            }
+            boolean rainbow = biome.contains("rainbow");
+            boolean mirror = id.contains("espelhos");
+            Block core = mirror ? PACKED_ICE : rainbow ? PRISMARINE : WHITE_WOOL;
+            Block face = mirror ? BLUE_ICE : rainbow ? CALCITE : n > 0.35 ? AMETHYST_BLOCK : SNOW_BLOCK;
             return new Column(top - Math.max(4, depth / 2), top, core, face, AIR, false);
         }
-        boolean snowy = def != null && (def.preferred().getPath().contains("snow") || def.id().equals("arena_glacial"));
-        boolean chalk = def != null && def.preferred().getPath().contains("chalk");
-        Block core = chalk ? CALCITE : STONE;
-        Block face = snowy ? SNOW_BLOCK : GRASS_BLOCK;
-        return new Column(top - depth, top, core, face, AIR, false);
+
+        double dx = x - island.x(), dz = z - island.z(), radius = island.radius();
+        double distance = Math.hypot(dx, dz);
+        if (shape.equals("lua")) {
+            // Ellipsoid with raised crater lips, a continuous chamber floor and
+            // a walkable opening through the southern crater wall.
+            double radial = distance / radius;
+            if (radial >= 1.0) return new Column(0, -1, AIR, AIR, AIR, false);
+            double dome = Math.sqrt(1.0 - radial * radial);
+            int bottom = 153 - (int)(105 * dome);
+            double craters = 0;
+            for (int i = 0; i < 3; i++) {
+                double cx = i == 0 ? -0.27 : i == 1 ? 0.38 : -0.12;
+                double cz = i == 0 ? -0.17 : i == 1 ? 0.21 : 0.57;
+                double width = i == 0 ? 0.34 : i == 1 ? 0.25 : 0.19;
+                double f = Math.hypot(dx / radius - cx, dz / radius - cz) / width;
+                if (f < 1) craters -= (i == 0 ? 29 : 19) * (1 - f * f) * (1 - f * f);
+                craters += Math.max(0, 1 - Math.abs(f - 0.96) / 0.24) * 4;
+            }
+            int top = Math.max(bottom + 3, 156 + (int)(91 * dome + craters + 2 * detail));
+            int floor = 150;
+            int ceiling = top - 8;
+            boolean portal = dz >= radius * 0.60 && Math.abs(dx) <= 8;
+            if (portal) ceiling = 173;
+            if ((radial < 0.82 || portal) && bottom <= floor - 3 && ceiling > floor + 5)
+                return new Column(bottom, top, DIORITE, CALCITE, AIR, false, floor, ceiling, CALCITE);
+            return new Column(bottom, top, DIORITE, CALCITE, AIR, false);
+        }
+
+        double shelf = NaturalIslands.noise(island.salt() ^ 0x534B595249444745L, dx / 67, dz / 67);
+        double pillars = NaturalIslands.noise(island.salt() ^ 0x524F434B4C4547L, dx / 23, dz / 35);
+        if (shape.equals("rosquinha")) {
+            double inner = radius * 0.43 + 5 * shelf;
+            double outer = radius - 5 + 7 * shelf;
+            double ring = Math.min(distance - inner, outer - distance);
+            if (ring <= 0) return new Column(0, -1, AIR, AIR, AIR, false);
+            double meaty = Math.clamp(2 * ring / (outer - inner), 0, 1);
+            int top = (int)Math.round(138 + 31 * Math.sqrt(meaty) + 7 * shelf + 3 * detail);
+            int base = (int)Math.round(135 - (48 + 9 * pillars) * Math.pow(meaty, 0.86));
+            return new Column(base, top, STONE, GRASS_BLOCK, AIR, false);
+        }
+
+        boolean repeatable = def != null && def.repeatable();
+        // A radial cap never lets neighbouring silhouettes meet. Small
+        // satellites stay within the biome footprint and remain separated by air.
+        double edge = Math.min(inland, radius * 0.98 - distance + 9 * shelf + 3 * detail);
+        double bearing = (island.salt() & 63L) * (Math.TAU / 64);
+        if (repeatable && (island.salt() >>> 9 & 3L) == 0 && distance > radius * 0.67) {
+            double ux = Math.cos(bearing), uz = Math.sin(bearing);
+            double along = dx * ux + dz * uz, across = -dx * uz + dz * ux;
+            double satellite = radius * 0.091 - Math.hypot(along - radius * 0.87, across);
+            if (along > radius * 0.66 && Math.abs(across) < radius * 0.28) {
+                edge = Math.min(edge, radius * 0.74 - distance + 2 * detail);
+                if (satellite > 0) {
+                    int top = 117 + (int)(satellite * 0.33 + 3 * detail);
+                    return new Column(top - 4 - (int)(1.8 * satellite), top,
+                            STONE, GRASS_BLOCK, AIR, false);
+                }
+            }
+        }
+        if (edge <= 0) return new Column(0, -1, AIR, AIR, AIR, false);
+
+        double interior = Math.clamp(edge / (radius * 0.79), 0, 1);
+        double topFade = Math.clamp(edge / 30, 0, 1);
+        boolean chalk = biome.contains("chalk");
+        boolean snowy = biome.contains("snow") || id.equals("arena_glacial");
+        boolean skyris = id.equals("sky_claro_skyris");
+        boolean lush = id.equals("sky_branco_lush");
+        boolean auroral = id.equals("sky_branco_auroral");
+        boolean broadField = id.equals("sky_claro_lavender") || id.equals("sky_claro_flowers");
+        double crest = Math.max(0, shelf + 0.28);
+        double ridge = (lush ? 32 : chalk ? 28 : broadField ? 11 : 22) * crest * crest;
+        int altitude = repeatable ? 128 + Math.floorMod(island.salt() >>> 18, 14) : 135;
+        int top = (int)Math.round(altitude + topFade * (7 + 12 * interior + ridge
+                + (broadField ? 4 : 7) * n + 2.8 * detail));
+
+        // Thick solid rock through the centre, then recessed faces and uneven
+        // hanging ribs. No terrain is generated under the gaps.
+        double root = Math.max(0, pillars + 0.15);
+        double mass = Math.pow(interior, 0.72);
+        int depth = 5 + (int)Math.round(mass * ((lush ? 105 : 87) + 20 * shelf)
+                + Math.sqrt(interior) * (10 * detail + 27 * root * root));
+        int bottom = Math.max(-16, top - Math.max(4, depth));
+        Block core = chalk ? (shelf > -0.25 ? CALCITE : DIORITE)
+                : snowy ? (pillars > 0.24 ? ANDESITE : DIORITE)
+                : skyris ? (pillars > 0.05 ? TUFF : STONE)
+                : auroral && pillars > 0.28 ? CALCITE : (pillars > 0.28 ? ANDESITE : STONE);
+        Block face = snowy ? SNOW_BLOCK : skyris && n > 0.24 ? MOSS_BLOCK : GRASS_BLOCK;
+        if (chalk && edge < 13 && detail > 0.02) face = CALCITE;
+        if (auroral && n > 0.52 && edge < 19) face = CALCITE;
+
+        // One shallow tarn on selected open plateaus. The dry, continuous
+        // bank is level with the water and holds it at sky altitude.
+        if (repeatable && (skyris || broadField || lush) && distance < radius * 0.52) {
+            double basin = Math.hypot(dx - radius * 0.23, dz + radius * 0.15) / (radius * 0.115);
+            if (basin < 1.52) {
+                int level = altitude + 11;
+                if (basin < 1) return new Column(bottom, level, core, WATER, AIR, false);
+                double bank = Math.clamp((basin - 1.12) / 0.40, 0, 1);
+                top = Math.max(level, (int)Math.round(level + (top - level) * bank));
+                face = basin < 1.22 ? GRAVEL : face;
+            }
+        }
+        return new Column(bottom, top, core, face, AIR, false);
     }
 
     /** HELL realm (regions 8..12). Owned by the Hell terrain worker: edit only inside this method. */
@@ -269,79 +379,138 @@ final class SmpTerrain {
             Block face = switch (region) { case 8 -> CRIMSON_NYLIUM; case 10 -> SOUL_SAND; case 11 -> BLACKSTONE; case 12 -> n > .45 ? GLOWSTONE : OBSIDIAN; default -> n < -.5 ? MAGMA_BLOCK : BASALT; };
             return new Column(-64, h, core, face, LAVA, false);
         }
-        double dxCore = x - chart.hellCoreX;
-        double dzCore = z - chart.hellCoreZ;
-        double dist = Math.hypot(dxCore, dzCore);
-        double riverAbsX = Math.abs(dxCore);
-        boolean inRiverSpanZ = z >= chart.hellCoreZ + 165 && z <= chart.hellEntryZ + 380;
+        int dx = x - chart.hellCoreX;
+        int dz = z - chart.hellCoreZ;
+        double dist = Math.hypot(dx, dz);
+        int halfRiver = SmpAtlas.HELL_RIVER_HALF_WIDTH;
+        boolean riverSpan = z >= chart.hellCoreZ + 165 && z <= chart.hellEntryZ + 380;
 
-        // 1. Straight navigable Lava River from Volcano entry (south) straight North to the Core moat!
-        if (inRiverSpanZ && riverAbsX <= SmpAtlas.HELL_RIVER_HALF_WIDTH) {
-            int bed = 44 + (int)(3 * n);
-            return new Column(-64, bed, BASALT, MAGMA_BLOCK, LAVA, false);
+        // Block centers put the fixed river axis between two columns: [-56, 56).
+        if (riverSpan && dx >= -halfRiver && dx < halfRiver) {
+            return new Column(-64, 44 + (int) (3 * n), BASALT, MAGMA_BLOCK, LAVA, false);
         }
-        // 2. Arrival dock pad on east bank right at Volcano entry mouth
         if (Math.abs(x - (chart.hellEntryX + 74)) <= 16 && Math.abs(z - chart.hellEntryZ) <= 18) {
             return new Column(-64, 65, OBSIDIAN, POLISHED_BLACKSTONE_BRICKS, LAVA, false);
         }
-        // 3. Core Ignis Arena basin at (hellCoreX, hellCoreZ)
-        if (dist <= 235) {
-            if (dist <= 78) {
-                // Flat obsidian/blackstone foundation for 85x82x85 Cataclysm Burning Arena
-                return new Column(-64, 66, BLACKSTONE, dist > 64 ? OBSIDIAN : POLISHED_BLACKSTONE_BRICKS, LAVA, false);
-            }
-            if (dist <= 182) {
-                // Circular lava moat fed by the Straight Lava River
-                return new Column(-64, 44, BASALT, MAGMA_BLOCK, LAVA, false);
-            }
-            // Volcanic ring rim around Core (open on south river mouth)
-            if (dzCore > 0 && riverAbsX <= SmpAtlas.HELL_RIVER_HALF_WIDTH + 18) {
-                return new Column(-64, 44, BASALT, MAGMA_BLOCK, LAVA, false);
-            }
-            int rimH = 68 + (int)(16 * Math.sin((dist - 182) / 53.0 * Math.PI) + 5 * n);
-            return new Column(-64, rimH, OBSIDIAN, n > 0.3 ? CRYING_OBSIDIAN : BLACKSTONE, LAVA, false);
+        if (dist <= 78) {
+            return new Column(-64, 66, BLACKSTONE, dist > 64 ? OBSIDIAN : POLISHED_BLACKSTONE_BRICKS, LAVA, false);
         }
-        // 4. Outer Lava Sea beyond HELL_RADIUS (13,500)
-        if (dist > SmpAtlas.HELL_RADIUS + 200) {
-            return new Column(-64, 45, NETHERRACK, MAGMA_BLOCK, LAVA, false);
+
+        double seaEdge = SmpAtlas.HELL_RADIUS + 200;
+        if (dist >= seaEdge) return new Column(-64, 45, NETHERRACK, MAGMA_BLOCK, LAVA, false);
+
+        long terrainSalt = chart.hellEntryX * 341873128712L ^ chart.hellEntryZ * 132897987541L;
+        double macro = NaturalIslands.noise(terrainSalt ^ 91234L, dx / 260.0, dz / 230.0);
+        double detail = NaturalIslands.noise(terrainSalt ^ 45678L, dx / 48.0, dz / 57.0);
+        double grain = NaturalIslands.noise(terrainSalt ^ 26931L, dx / 12.0, dz / 16.0);
+        double ridge = 1 - Math.abs(NaturalIslands.noise(terrainSalt ^ 17028L, dx / 150.0, dz / 280.0));
+        double height;
+        Block core;
+        Block face;
+        switch (region) {
+            case 8 -> { // Luxuria: broad crimson hills with corridors between their feet.
+                double hill = Math.max(0, .48 + .58 * macro + .16 * detail);
+                height = 68 + 25 * hill * hill + 2.5 * detail;
+                core = NETHERRACK;
+                face = detail > -.62 ? CRIMSON_NYLIUM : NETHERRACK;
+            }
+            case 9 -> { // Flegetonte: irregular cone fields and lava in their lower runnels.
+                int cellSize = 224;
+                int cellX = Math.floorDiv(dx, cellSize);
+                int cellZ = Math.floorDiv(dz, cellSize);
+                double ventX = Math.floorMod(dx, cellSize) - 112 - 23 * NaturalIslands.noise(terrainSalt ^ 51082L, cellX, cellZ);
+                double ventZ = Math.floorMod(dz, cellSize) - 112 - 23 * NaturalIslands.noise(terrainSalt ^ 71062L, cellX, cellZ);
+                double cone = Math.hypot(ventX, ventZ) / (67 + 15 * NaturalIslands.noise(terrainSalt ^ 45317L, cellX, cellZ));
+                double flank = Math.max(0, 1 - cone);
+                height = 70 + 4 * macro + 3 * detail + 30 * flank - 12 * Math.max(0, 1 - 7 * cone);
+                double runnel = Math.abs(NaturalIslands.noise(terrainSalt ^ 31417L, dx / 114.0, dz / 195.0));
+                if (flank < .15) height -= 14 * (1 - NaturalIslands.fade(Math.clamp(runnel / .16, 0, 1)));
+                core = BASALT;
+                face = height < 65 || grain > .56 ? MAGMA_BLOCK : (detail > .25 ? BLACKSTONE : BASALT);
+            }
+            case 10 -> { // Cemiterio: low soul-soil floors between steep, rounded escarpments.
+                double cliff = NaturalIslands.fade(Math.clamp((ridge - .57) / .24, 0, 1));
+                height = 68 + 24 * cliff + 3.5 * macro + 2 * detail;
+                core = cliff > .46 ? BASALT : NETHERRACK;
+                face = cliff > .73 ? BASALT : (detail > -.3 ? SOUL_SOIL : SOUL_SAND);
+            }
+            case 11 -> { // Limbo: broken shelves with deep clefts on a continuous solid foundation.
+                double crack = NaturalIslands.noise(terrainSalt ^ 82219L, dx / 76.0, dz / 112.0);
+                double disruption = Math.min(Math.abs(crack), Math.abs(detail + .18 * macro));
+                double shelf = NaturalIslands.fade(Math.clamp((disruption - .024) / .15, 0, 1));
+                height = 65 + shelf * (21 + 8 * macro) + 3 * grain;
+                core = detail > .24 ? OBSIDIAN : BLACKSTONE;
+                face = shelf < .3 || grain > .55 ? OBSIDIAN : BLACKSTONE;
+            }
+            default -> { // Crystalline chasm outside the arena basin.
+                height = 72 + 18 * ridge * ridge + 5 * macro + 2 * detail;
+                core = BLACKSTONE;
+                face = grain > .66 ? GLOWSTONE : (detail > .28 ? CRYING_OBSIDIAN : OBSIDIAN);
+            }
         }
-        // 5. River canyon banks flanking the Straight Lava River
-        if (inRiverSpanZ && riverAbsX <= SmpAtlas.HELL_RIVER_HALF_WIDTH + 48) {
-            double t = (riverAbsX - SmpAtlas.HELL_RIVER_HALF_WIDTH) / 48.0;
-            int h = 63 + (int)(t * 14 + 3 * n);
-            Block core = region == 9 ? BASALT : (region == 11 ? BLACKSTONE : NETHERRACK);
-            Block face = switch (region) {
-                case 8 -> CRIMSON_NYLIUM;
-                case 9 -> n < -0.25 ? MAGMA_BLOCK : BASALT;
-                case 10 -> SOUL_SAND;
-                case 11 -> BLACKSTONE;
-                default -> n > 0.35 ? GLOWSTONE : OBSIDIAN;
-            };
-            return new Column(-64, h, core, face, LAVA, false);
+
+        // Blend to shared, traversable passes on both sides of each biome boundary.
+        double ringRemainder = dist % SmpAtlas.HELL_RING;
+        double border = Math.min(ringRemainder, SmpAtlas.HELL_RING - ringRemainder);
+        double ringBlend = NaturalIslands.fade(Math.clamp(border / 180, 0, 1));
+        double ringHeight = Math.clamp(height, region == 9 && height < 63 ? 52 : 65, 96);
+        height = 72 + 4 * macro + 3 * detail;
+        height += (ringHeight - height) * ringBlend;
+        double oceanBlend = NaturalIslands.fade(Math.clamp((seaEdge - dist) / 300, 0, 1));
+        height = 45 + (height - 45) * oceanBlend;
+
+        if (dist < 540) {
+            // Keep the island and moat around the arena, opening the latter into the main river.
+            double moatOuter = 184 + 14 * detail + 9 * macro;
+            if (dist <= moatOuter || (dist <= 235 && dz >= 120 && Math.abs(dx) <= halfRiver + 18)) {
+                return new Column(-64, 44 + (int) (2 * grain), BASALT, MAGMA_BLOCK, LAVA, false);
+            }
+            double rim = dist - moatOuter;
+            double foot = NaturalIslands.fade(Math.clamp(rim / 14, 0, 1));
+            double lower = NaturalIslands.fade(Math.clamp((rim - 24) / 38, 0, 1));
+            double upper = NaturalIslands.fade(Math.clamp((rim - 93) / 65, 0, 1));
+            double shoulder = NaturalIslands.fade(Math.clamp((540 - dist) / 135, 0, 1));
+            double basin = 55 + 11 * foot + 21 * lower + (34 + 18 * detail + 7 * grain) * upper;
+            height += (basin - height) * shoulder;
+            core = OBSIDIAN;
+            face = rim < 24 || detail < .09 ? BLACKSTONE : (grain > .36 ? CRYING_OBSIDIAN : BASALT);
         }
-        // 6. Continuous organic Nether ring terrain with navigable lava channels and ring-border moats
-        double ringMod = dist % SmpAtlas.HELL_RING;
-        double borderDist = Math.min(ringMod, SmpAtlas.HELL_RING - ringMod);
-        double macro = NaturalIslands.noise(91234L ^ region, x / 135.0, z / 135.0);
-        double detail = NaturalIslands.noise(45678L ^ region, x / 34.0, z / 34.0);
-        double outerFade = Math.min(1.0, (SmpAtlas.HELL_RADIUS + 200 - dist) / 260.0);
-        double landSignal = (macro * 0.72 + detail * 0.28 + 0.22) * outerFade;
-        if (borderDist < 34) landSignal -= (34 - borderDist) / 28.0; // subtle lava channel separating rings
-        int h = landSignal < 0 ? 48 + (int)(12 * landSignal) : 64 + (int)(Math.min(30, landSignal * 34) + 3 * n);
-        Block core = switch (region) {
-            case 9 -> BASALT;
-            case 11 -> BLACKSTONE;
-            case 12 -> OBSIDIAN;
-            default -> NETHERRACK;
-        };
-        Block face = switch (region) {
-            case 8 -> h <= 64 ? NETHERRACK : CRIMSON_NYLIUM;
-            case 9 -> n < -0.35 ? MAGMA_BLOCK : BASALT;
-            case 10 -> detail > 0.15 ? SOUL_SOIL : SOUL_SAND;
-            case 11 -> detail > 0.35 ? OBSIDIAN : BLACKSTONE;
-            default -> n > 0.4 ? GLOWSTONE : (detail > 0.2 ? CRYING_OBSIDIAN : BLACKSTONE);
-        };
-        return new Column(-64, h, core, face, LAVA, false);
+
+        // Alternate shelves and buttresses on each bank, with seed-stable side gullies.
+        double bank = Math.abs(dx + .5) - halfRiver;
+        if (riverSpan && bank < 176) {
+            double lane = dz + (dx < 0 ? 117 : 0);
+            double recess = NaturalIslands.noise(terrainSalt ^ 60829L, dx < 0 ? -2 : 2, lane / 95.0);
+            double buttress = NaturalIslands.noise(terrainSalt ^ 33949L, dx / 26.0, lane / 65.0);
+            double beachWidth = 6 + 17 * NaturalIslands.fade(Math.clamp(.5 + recess, 0, 1));
+            double foot = bank - beachWidth;
+            double first = NaturalIslands.fade(Math.clamp(foot / (13 + 6 * recess), 0, 1));
+            double second = NaturalIslands.fade(Math.clamp((foot - 21 - 9 * recess) / 31, 0, 1));
+            double crown = NaturalIslands.fade(Math.clamp((foot - 62) / 35, 0, 1));
+            double spire = Math.max(0, (grain + .62 * buttress - .6) * 29) * first * (1 - crown);
+            double wall = 63 + 14 * first + (36 + 14 * buttress) * second - 10 * crown + spire;
+            double along = NaturalIslands.fade(Math.clamp((dz - 200) / 140, 0, 1))
+                    * NaturalIslands.fade(Math.clamp((chart.hellEntryZ + 380 - z) / 180.0, 0, 1));
+            double blend = along * NaturalIslands.fade(Math.clamp((176 - bank) / 58, 0, 1));
+            height += (wall - height) * blend;
+            if (blend >= .48) {
+                int top = (int) Math.round(height);
+                // Narrow lava falls descend over the terraces and reach the river at its edge.
+                double spillLane = lane + 7 * Math.sin(bank / 15) + 5 * buttress;
+                double spill = spillLane - 267 * Math.rint(spillLane / 267);
+                if (Math.abs(spill) < 3.4 && bank < 91 && blend > .9
+                        && Math.abs(z - chart.hellEntryZ) > 65) {
+                    int spillTop = top - 4;
+                    return new Column(-64, spillTop, BASALT, LAVA, LAVA, false, spillTop - 2, spillTop - 2, LAVA);
+                }
+                core = BASALT;
+                face = foot <= 0 ? BLACKSTONE : (top < 77 && grain < -.29 ? MAGMA_BLOCK : BASALT);
+                // An equal lining floor and ceiling inserts a solid band without carving a cavity.
+                int layer = 75 + (int) (3 * buttress + 2 * recess);
+                return new Column(-64, top, core, face, LAVA, false, layer, layer, BLACKSTONE);
+            }
+        }
+        return new Column(-64, (int) Math.round(height), core, face, LAVA, false);
     }
 
     static boolean hasSkyGround(NaturalBiomeSource src, ChunkAccess chunk) {
