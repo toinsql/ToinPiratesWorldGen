@@ -1,5 +1,7 @@
 
 
+**21/12/2026 · Ponto vigente (Superfície 154/154 + Céu e Inferno implementados e validados em QA `kx0x0e9n`).** Ler primeiro [**`docs/smp/CEU_INFERNO_PLANO.md`**](CEU_INFERNO_PLANO.md), [`docs/smp/NEXT_AGENT_PROMPT.md`](NEXT_AGENT_PROMPT.md) e [`docs/smp/coordenacao/SUPERFICIE_OPERACAO_FLASH.md`](coordenacao/SUPERFICIE_OPERACAO_FLASH.md). Toda a superfície ativa (`154/154`, exceto `ilha_real_larimar` e `ilha_real_heliotropio`), o **Inferno** (5 anéis com 1 bioma real cada, Rio de Lava Reto nascendo exatamente sob `ilha_do_vulcao` até o Núcleo com exclusivamente Burning Arena + `cataclysm:ignis` dropando `asa_das_cinzas`), o **Céu** (3 mares em `X = +96.000` sem sombra na superfície, 13 arquipélagos regionais agrupados por bioma + 16 pontos de referência jogáveis), as **4 Angel Pieces** e a **travessia** (`SmpRealmPortal.java`) já estão integrados em `codex/integracao-salmoura-1912` (`99f12de`) e publicados no remoto GitHub **`github`** (`ToinPiratesWorldGen.git`).
+
 **19/12 · Critério vigente antes de distribuir ou selecionar peças.** Consultar `python tools/smp_coordenacao.py fila` e os quatro itens da ficha (ilha, peças, vistas, prova de conclusão). Esta decisão prevalece sobre orientações gerais e históricos abaixo. Só reabrir uma conclusão por decisão do autor ou defeito efetivo documentado. Ausência de aceite antigo, horário do sol e duração da visita não reabrem uma ilha.
 
 1. **Bloco único**. Conferir no salvo o bloco isolado e a posição, depois a composição da referência. Preguiça encerrada.

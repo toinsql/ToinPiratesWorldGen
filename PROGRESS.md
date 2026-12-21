@@ -1701,3 +1701,9 @@ Alterações de construção nas branches, incluindo correções e trabalho post
   - Alinhamento verificado: `volcano=(-8872,17712)` → `hellEntry=(-104872,17712)` → `hellCore=(-104872,4212)`.
   - Boss verificado vivo na Burning Arena: `{surface/covered/cataclysm:ignis=1, surface/covered/cataclysm:ignited_revenant=2}`.
   - Pranchas inspecionadas: `_MEGA_INFERNO.jpg`, `_MEGA_CEU_1.jpg`, `_MEGA_CEU_2.jpg` em `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-kx0x0e9n/evidence/comparacoes/`.
+
+
+### 2026-12-21 · 00h25 · DOCUMENTADO · Plano vigente de Céu, Inferno, Angel Pieces e Travessia propagado para todos os arquivos de retomada, regras e coordenação
+- **Objetivo do autor:** deixar todo o plano, regras, tabelas, arquitetura e prova de QA (`kx0x0e9n`, `99f12de`) visíveis tanto para todos os trabalhadores (`ilha-01`..`ilha-06`) quanto para qualquer futuro chefe (`principal`).
+- **Arquivos atualizados:** `docs/smp/CEU_INFERNO_PLANO.md` (expandido com tabela dos 13 clusters celestes, 16 marcos, mapa completo de arquivos Java/Python/NBT, invariantes obrigatórias e prova de QA), `AGENTS.md`, `docs/smp/MASTER_PLAN.md` (linha 3 preservando a contagem exata de 1.470 linhas de `REFERENCIAS.md`), `docs/smp/DECISIONS.md`, `docs/smp/README.md`, `docs/smp/PROMPT_RETOMADA.md`, `docs/smp/coordenacao/PROMPT_PRINCIPAL.md`, `docs/smp/coordenacao/PROMPT_TRABALHADOR.md`, `docs/smp/coordenacao/caixas/principal.md` e `docs/smp/coordenacao/caixas/ilha-01.md`..`ilha-06.md`.
+- **Próximo passo:** aguardar escolha do autor (release JAR / merge final na `master` / QA sobrevivência & multiplayer etapa 23 / Celestial Blessing / `ilha_real_larimar` & `ilha_real_heliotropio` / extras adiados).

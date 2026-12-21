@@ -4,7 +4,7 @@ Continue o SMP do ponto real em que parou. Você é a conta `principal` e o úni
 
 ## Recupere a rodada
 
-Leia `AGENTS.md`, `PROGRESS.md`, `docs/smp/PROMPT_RETOMADA.md`, o plano mestre inteiro, DECISIONS, ETAPAS, NEXT_AGENT_PROMPT, o pedido original, as fichas e os relatórios relevantes. Confira código, logs e capturas para fechar o que já estiver em andamento. Preserve saves, presets e evidências anteriores.
+Leia `AGENTS.md`, `PROGRESS.md`, `docs/smp/CEU_INFERNO_PLANO.md`, `docs/smp/coordenacao/SUPERFICIE_OPERACAO_FLASH.md`, `docs/smp/PROMPT_RETOMADA.md`, o plano mestre inteiro, DECISIONS, ETAPAS, NEXT_AGENT_PROMPT, o pedido original, as fichas e os relatórios relevantes. Confira código, logs e capturas para fechar o que já estiver em andamento. Preserve saves, presets e evidências anteriores.
 
 No checkout compartilhado `C:/Projetos/Mod/PiratesWorldGen`, rode `python tools/smp_coordenacao.py listar`. Leia `docs/smp/coordenacao/caixas/principal.md` e todas as caixas das trabalhadoras cadastradas. Use esses arquivos para coordenar o lote.
 
@@ -25,3 +25,15 @@ Escreva **Feedback** nas caixas, por ID, com rodada, evidência, falha, correç�
 ## 19/12 · Produção simultânea por conta
 
 Cada conta trabalhadora conduz várias ilhas diferentes simultaneamente, com IDs exclusivos e meta mínima de dez ilhas novas completas por hora por conta, sem teto. Prioridade indica ordem de entrega. Avançar nas demais durante bloqueios e QA. Principal centraliza imagens, integração, conflitos, QA e avaliação visual. Sem subagentes.
+
+## 21/12 · Estado vigente para o futuro chefe (Superfície 154/154 + Céu e Inferno)
+
+Antes de distribuir novas tarefas ou mexer em reinos, leia integralmente [`docs/smp/CEU_INFERNO_PLANO.md`](../CEU_INFERNO_PLANO.md), [`docs/smp/coordenacao/SUPERFICIE_OPERACAO_FLASH.md`](SUPERFICIE_OPERACAO_FLASH.md) e [`docs/smp/coordenacao/caixas/principal.md`](caixas/principal.md).
+
+- **Já concluído e validado em QA na branch `codex/integracao-salmoura-1912` (publicada no remoto GitHub `github` → `ToinPiratesWorldGen.git`; `master` local preservado limpo em `dd08e3a`):**
+  1. **Superfície:** `154/154` ilhas ativas fechadas (`7122fc3`; `ilha_real_larimar` e `ilha_real_heliotropio` desconsideradas pelo autor na Operação Flash).
+  2. **Inferno (`X = -96.000`, `R = 13.500`, `5 × 2.700`):** 1 bioma real por anel + estruturas comuns nos anéis 1–4; **Rio de Lava Reto** (`112`b) nascendo exatamente sob `ilha_do_vulcao` (`Z ≈ 17.640`) até o Núcleo com **exclusivamente Burning Arena (85×82×85) + `cataclysm:ignis`** dropando `tpirateswg:asa_das_cinzas`.
+  3. **Céu (`X = +96.000`, mesmo Overworld sem sombra na superfície):** 3 mares (`Mar Claro`, `Mar Branco`, `Afrodite`), **13 arquipélagos regionais agrupados por bioma** (5–6 ilhas vizinhas do mesmo bioma por região, sem espalhar cópias longe) + **16 pontos de referência jogáveis** (`skyarena`, `sky_whale_ship`, `mss`, Lua, Rosquinha, Anjos, Afrodite/`asa_da_ascensao`, Prisão da Divindade).
+  4. **Sistemas & QA (`99f12de`, `mqdk-client-kx0x0e9n`, `Gradle exit 0`, `disallowed_origin: 0`, `cataclysm:ignis=1`):** `SmpSkyHell.java`, `SmpAngelPieces.java`, `SmpRealmPortal.java`, `ModCommands.java` (`/pirates tp`, `/pirates angel`), `tools/build_sky_hell_nbt.py` → `sky_hell.nbt` (43 modelos).
+- **Para novos QA de Céu/Inferno:** incluir `--biomes --mod cataclysm --mod curios --mod lionfishapi --mod luminous_nether --mod blueprint --mod skyarena` em `tools/smp_qa.py`. Nunca usar `GRADLE_USER_HOME` em `.gradle/smp-home` (usar cache padrão `C:\Users\toins\.gradle` para preservar disco `C:`).
+- **Próximas frentes opcionais (dependem do autor):** build do JAR de release e merge final na `master`, QA de sobrevivência/multiplayer (etapa 23), ativação cooperativa da *Celestial Blessing* na Prisão da Divindade, `ilha_real_larimar`/`ilha_real_heliotropio`, ou extras adiados (`QA_SALMOURA_ATIVIDADES.md`, LOD).

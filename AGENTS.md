@@ -1,5 +1,11 @@
 # PiratesWorldGen AI Context & Instructions
 
+**20–21/12 · Céu, Inferno, Angel Pieces e Travessia (plano vigente e implementado — leitura obrigatória).** Superfície `154/154` (`7122fc3`) e **Inferno + Céu + 4 Angel Pieces + Travessia** (`99f12de`, QA `mqdk-client-kx0x0e9n`) estão consolidados em `codex/integracao-salmoura-1912` e publicados no remoto GitHub **`github`** (`https://github.com/toinsql/ToinPiratesWorldGen.git`). Antes de qualquer tarefa ou distribuição em Céu/Inferno, ler integralmente [`docs/smp/CEU_INFERNO_PLANO.md`](docs/smp/CEU_INFERNO_PLANO.md) e preservar estas invariantes do autor:
+1. **Mesmo Overworld (`X = -96.000` Inferno, `X = +96.000` Céu):** zero sombra sobre a superfície e chunks vazios 100% descarregados.
+2. **Inferno (`R = 13.500`, `5 × 2.700`):** 1 bioma real por anel (`infernal_holt`, `erupting_inferno`, `ash_forest`, `withered_abyss`, `crystalline_chasm`), estruturas comuns nos anéis 1–4, **Rio de Lava Reto** (`112`b) nascendo exatamente sob `ilha_do_vulcao` `(volcanoX - 96.000, volcanoZ)` até o Núcleo `(volcanoX - 96.000, volcanoZ - 13.500)`, onde existe **apenas** a Burning Arena (85×82×85) + `cataclysm:ignis` dropando `tpirateswg:asa_das_cinzas`.
+3. **Céu (3 mares: Mar Claro, Mar Branco, Afrodite):** **13 arquipélagos regionais agrupados** (5–6 ilhas vizinhas do mesmo bioma por região — nunca espalhar o mesmo bioma longe) + **16 pontos de referência jogáveis** (sem superprodução desnecessária, foco em atividades/exploração/recursos exclusivos + `asa_da_ascensao` e `prisao_da_divindade`).
+4. **Peças, escudo anti-árvore e travessia:** modelos sanitizados via `tools/build_sky_hell_nbt.py` → `sky_hell.nbt`, escudo `SmpSkyHell.afterVegetation`, `SmpAngelPieces.java`, `SmpRealmPortal.java`, `/pirates tp` e `/pirates angel`.
+
 **19/12 · Critério vigente antes de distribuir ou selecionar peças.** Consultar `python tools/smp_coordenacao.py fila` e os quatro itens da ficha (ilha, peças, vistas, prova de conclusão). Esta decisão prevalece sobre orientações gerais e históricos abaixo. Só reabrir uma conclusão por decisão do autor ou defeito efetivo documentado. Ausência de aceite antigo, horário do sol e duração da visita não reabrem uma ilha.
 
 1. **Bloco único**. Conferir no salvo o bloco isolado e a posição, depois a composição da referência. Preguiça encerrada.
