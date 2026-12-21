@@ -482,12 +482,15 @@ final class SmpTerrain {
         double height;
         Block core;
         Block face;
+        Block subsoil = null;
         switch (region) {
             case 8 -> { // Luxuria: broad crimson hills with corridors between their feet.
                 double hill = Math.max(0, .48 + .58 * macro + .16 * detail);
                 height = 68 + 25 * hill * hill + 2.5 * detail;
                 core = NETHERRACK;
-                face = detail > -.62 ? CRIMSON_NYLIUM : NETHERRACK;
+                face = detail > -.62
+                        ? SmpSkyHellData.block("regions_unexplored:brimsprout_nylium", CRIMSON_NYLIUM) : NETHERRACK;
+                subsoil = NETHERRACK;
             }
             case 9 -> { // Flegetonte: irregular cone fields and lava in their lower runnels.
                 int cellSize = 224;
@@ -501,13 +504,15 @@ final class SmpTerrain {
                 double runnel = Math.abs(NaturalIslands.noise(terrainSalt ^ 31417L, dx / 114.0, dz / 195.0));
                 if (flank < .15) height -= 14 * (1 - NaturalIslands.fade(Math.clamp(runnel / .16, 0, 1)));
                 core = BASALT;
-                face = height < 65 || grain > .56 ? MAGMA_BLOCK : (detail > .25 ? BLACKSTONE : BASALT);
+                face = detail > .2 ? NETHERRACK : SmpSkyHellData.block("biomesoplenty:brimstone", NETHERRACK);
+                subsoil = face;
             }
-            case 10 -> { // Cemiterio: low soul-soil floors between steep, rounded escarpments.
+            case 10 -> { // Cemetery: low ash floors between steep, rounded escarpments.
                 double cliff = NaturalIslands.fade(Math.clamp((ridge - .57) / .24, 0, 1));
                 height = 68 + 24 * cliff + 3.5 * macro + 2 * detail;
                 core = cliff > .46 ? BASALT : NETHERRACK;
-                face = cliff > .89 && grain > .14 ? BASALT : (detail > -.3 ? SOUL_SOIL : SOUL_SAND);
+                face = SmpSkyHellData.block("luminous_nether:solid_ash", SOUL_SOIL);
+                subsoil = SmpSkyHellData.block("luminous_nether:charred_netherrack", NETHERRACK);
             }
             case 11 -> { // Limbo: broken shelves with deep clefts on a continuous solid foundation.
                 double crack = NaturalIslands.noise(terrainSalt ^ 82219L, dx / 76.0, dz / 112.0);
@@ -515,7 +520,8 @@ final class SmpTerrain {
                 double shelf = NaturalIslands.fade(Math.clamp((disruption - .024) / .15, 0, 1));
                 height = 65 + shelf * (21 + 8 * macro) + 3 * grain;
                 core = detail > .24 ? OBSIDIAN : BLACKSTONE;
-                face = shelf < .3 || grain > .55 ? OBSIDIAN : BLACKSTONE;
+                face = BLACKSTONE;
+                subsoil = BLACKSTONE;
             }
             default -> { // Crystalline chasm outside the arena basin.
                 height = 72 + 18 * ridge * ridge + 5 * macro + 2 * detail;
@@ -581,16 +587,21 @@ final class SmpTerrain {
                 // The shore keeps its volcanic rock. Beyond the first terrace,
                 // let each ring reach the canyon rim in irregular patches.
                 double exposedBank = 39 + 14 * buttress + 6 * grain;
-                if (region < 12 && foot >= exposedBank) {
-                    return new Column(-64, top, core, face, LAVA, false);
+                if (region == 12 || foot < exposedBank) {
+                    Block bankFace = foot <= 0 ? BLACKSTONE : (top < 77 && grain < -.29 ? MAGMA_BLOCK : BASALT);
+                    // Keep the solid stratum beneath the selected surface block.
+                    int layer = Math.min(top - 3, 75 + (int) (3 * buttress + 2 * recess));
+                    return new Column(-64, top, BASALT, bankFace, LAVA, false, layer, layer, BLACKSTONE);
                 }
-                Block bankFace = foot <= 0 ? BLACKSTONE : (top < 77 && grain < -.29 ? MAGMA_BLOCK : BASALT);
-                // Keep the solid stratum beneath the selected surface block.
-                int layer = Math.min(top - 3, 75 + (int) (3 * buttress + 2 * recess));
-                return new Column(-64, top, BASALT, bankFace, LAVA, false, layer, layer, BLACKSTONE);
             }
         }
-        return new Column(-64, (int) Math.round(height), core, face, LAVA, false);
+        int top = (int) Math.round(height);
+        if (region == 9 && top < 63) {
+            face = MAGMA_BLOCK;
+            subsoil = NETHERRACK;
+        }
+        // Inverted cavity bounds line Y=top-3 through Y=top-1 without opening a void.
+        return new Column(-64, top, core, face, LAVA, false, top - 1, top - 3, subsoil);
     }
 
     static boolean hasSkyGround(NaturalBiomeSource src, ChunkAccess chunk) {
