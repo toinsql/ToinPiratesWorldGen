@@ -434,6 +434,8 @@ public final class NaturalClientQa {
          BlockPos target = BlockPos.containing(shot.subject());
          boolean seaShot = !System.getProperty("tpirateswg.islandsQa", "").isEmpty() && shot.name().endsWith("-mar");
          boolean royalView = royalBackdrop(shot.name());
+         // Inferno: lava animada impede a cena de estabilizar; fotografa apos 20 s em vez de esperar 50-150 s e perder a foto.
+         boolean hellScene = shot.name().startsWith("anel_") || shot.name().startsWith("trono_do_nucleo");
          boolean landscape = royalView
             || shot.name().endsWith("-tracado")
             || shot.name().endsWith("-panorama")
@@ -575,8 +577,9 @@ public final class NaturalClientQa {
                && (
                   arrived && rendered
                      || ticks >= 100 * (!landscape && !shot.name().contains("-posto-") ? (aerial ? 22 : 10) : 30)
+                     || hellScene && ticks >= 400
                )) {
-               if (arrived && rendered) {
+               if (arrived && rendered || hellScene && arrived) {
                   if (!System.getProperty("tpirateswg.islandsQa", "").isEmpty()) {
                      if (shot.name().endsWith("-panorama") || shot.name().endsWith("-noite")) {
                         inspectIsland(client, shot);
