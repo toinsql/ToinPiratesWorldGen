@@ -396,6 +396,38 @@ def golden_dome(cells, cx, cy, cz, radius, rise):
         put(cells,cx,y,cz,"gold_block")
 
 
+CITY_DIRECTION_SIGNS = {
+    (-7,5,31): ("Mercado", "↑ Em frente", "", ""),
+    (-7,3,36): ("Forja", "← À esquerda", "", ""),
+    (7,3,36): ("Biblioteca", "À direita →", "", ""),
+}
+
+
+def city_sign_entities(cells):
+    origin=tuple(min(axis) for axis in zip(*cells))
+
+    def face(lines):
+        return nb.Compound({
+            "messages": nb.List[nb.String](
+                [nb.String(json.dumps({"text": line},ensure_ascii=False)) for line in lines]),
+            "color": nb.String("black"),
+            "has_glowing_text": nb.Byte(1),
+        })
+
+    return nb.List[nb.Compound]([
+        nb.Compound({
+            "pos": nb.List[nb.Int]([nb.Int(value-offset) for value,offset in zip(pos,origin)]),
+            "nbt": nb.Compound({
+                "id": nb.String("minecraft:sign"),
+                "front_text": face(lines),
+                "back_text": face(("", "", "", "")),
+                "is_waxed": nb.Byte(1),
+            }),
+        })
+        for pos,lines in CITY_DIRECTION_SIGNS.items()
+    ])
+
+
 def gold_exchange():
     """Open assay hall with a central strongroom behind the trading floor."""
     cells={}
@@ -483,6 +515,8 @@ def gold_exchange():
                 put(cells,side*30,y,z,"quartz_pillar",axis="y")
             put(cells,side*30,8,z,"gold_block")
             put(cells,side*30,9,z,"lantern")
+    for pos in CITY_DIRECTION_SIGNS:
+        put(cells,*pos,"spruce_sign",rotation="0",waterlogged="false")
     return cells
 
 
@@ -749,7 +783,10 @@ def main():
     models={}
     for name in sorted(names):
         cells=GENERATED[name]() if name in GENERATED else extract(args.game,name)
-        model=pack_model(trim_to_registry(cells,registry))
+        cells=trim_to_registry(cells,registry)
+        model=pack_model(cells)
+        if name=="claro_ouro_mercado":
+            model["block_entities"]=city_sign_entities(cells)
         models[name]=model
         print(name,*map(int,model["size"]),len(model["states"]),flush=True)
         if args.evidence:

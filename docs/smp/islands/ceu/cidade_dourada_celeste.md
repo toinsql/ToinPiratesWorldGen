@@ -34,3 +34,9 @@ Conferi nos blocos o acesso da escadaria ao salão. A principal implementará mo
 ## CI-2112-QA1 · Retorno da principal
 
 A escadaria branca, a cúpula e roda douradas e os lanternins do palácio são o marco principal. Acrescentei a fundação em pilares de calcita, abri o pátio civil ao céu e liguei o plinto a pórticos laterais mais baixos. Os telhados residenciais recebem cobre e terracota amarela, retomando a paleta do palácio. Preservadas as nove vagas de moradores da principal. Conferir a chegada pelo palácio, a ligação dos ofícios e se os aldeões das casas menores aparecem no piso utilizável.
+
+## CI-2112-01E · Direções na escadaria
+
+Três placas pequenas de abeto voltadas para quem sobe. As duas primeiras indicam Forja à esquerda e Biblioteca à direita. A de cima indica Mercado em frente. As tábuas ficam nas laterais da escadaria, com piso sólido e espaço de passagem no meio.
+
+A biblioteca registra frente, verso, mensagens, brilho e cera nos dados das entidades de bloco de claro_ouro_mercado. A leitura das mensagens pela colocação do servidor está com a principal. O QA pode subir a escadaria, ler as três placas antes de entrar e conferir que as indicações levam aos lotes previstos.
