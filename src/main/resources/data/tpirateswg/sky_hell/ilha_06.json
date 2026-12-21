@@ -1,4 +1,300 @@
 {
-  "sky": [],
+  "sky": [
+    {
+      "id": "sky_claro_skyris",
+      "loot": "minecraft:chests/village/village_cartographer",
+      "discoveries": [
+        {
+          "model": "sky_claro_skyris_moinho_de_vento",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 73,
+          "maxRadius": 87,
+          "turn": -1,
+          "support": "minecraft:tuff",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_claro_skyris_posto_de_mapas",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 74,
+          "maxRadius": 90,
+          "turn": -1,
+          "support": "minecraft:tuff",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_claro_skyris_marco_musgoso",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 75,
+          "maxRadius": 93,
+          "turn": -1,
+          "support": "minecraft:tuff",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 3
+    },
+    {
+      "id": "sky_claro_sakura",
+      "loot": "minecraft:chests/village/village_fisher",
+      "discoveries": [
+        {
+          "model": "sky_claro_sakura_balanco_cerejeira",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 35,
+          "maxRadius": 70,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_claro_sakura_pesqueiro_rosado",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 42,
+          "maxRadius": 74,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_claro_sakura_pavilhao_rosado",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 49,
+          "maxRadius": 78,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 3
+    },
+    {
+      "id": "sky_claro_lavender",
+      "loot": "minecraft:chests/village/village_shepherd",
+      "discoveries": [
+        {
+          "model": "sky_claro_lavender_posto_de_essencias",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 73,
+          "maxRadius": 87,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_claro_lavender_estacao_de_secagem",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 74,
+          "maxRadius": 90,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_claro_lavender_pavilhao_da_lavanda",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 75,
+          "maxRadius": 93,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 3
+    },
+    {
+      "id": "sky_claro_flowers",
+      "loot": "minecraft:chests/village/village_plains_house",
+      "discoveries": [
+        {
+          "model": "sky_claro_flowers_canteiro_de_polinizacao",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 73,
+          "maxRadius": 87,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_claro_flowers_deposito_do_campo",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 74,
+          "maxRadius": 90,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 2
+    },
+    {
+      "id": "sky_claro_chalk",
+      "loot": "minecraft:chests/village/village_mason",
+      "discoveries": [
+        {
+          "model": "sky_claro_chalk_observatorio_giz",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 35,
+          "maxRadius": 70,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_claro_chalk_abrigo_giz",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 42,
+          "maxRadius": 74,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 2
+    },
+    {
+      "id": "sky_branco_mystic",
+      "loot": "minecraft:chests/village/village_temple",
+      "discoveries": [
+        {
+          "model": "sky_branco_mystic_santuario_de_ametista",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 35,
+          "maxRadius": 70,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_branco_mystic_cabana_mistica",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 42,
+          "maxRadius": 74,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_branco_mystic_oficina_mistica",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 49,
+          "maxRadius": 78,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 3
+    },
+    {
+      "id": "sky_branco_enchanted",
+      "loot": "minecraft:chests/abandoned_mineshaft",
+      "discoveries": [
+        {
+          "model": "sky_branco_enchanted_refugio_dos_cipos",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 35,
+          "maxRadius": 70,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_branco_enchanted_marco_musgoso",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 49,
+          "maxRadius": 78,
+          "turn": -1,
+          "support": "minecraft:cobblestone",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 2
+    },
+    {
+      "id": "sky_branco_auroral",
+      "loot": "minecraft:chests/ancient_city_ice_box",
+      "discoveries": [
+        {
+          "model": "sky_branco_auroral_laboratorio_auroral",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 35,
+          "maxRadius": 70,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_branco_auroral_cristal_auroral",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 42,
+          "maxRadius": 74,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 2
+    },
+    {
+      "id": "sky_branco_snowblossom",
+      "loot": "minecraft:chests/igloo_chest",
+      "discoveries": [
+        {
+          "model": "sky_branco_snowblossom_cercado_nevado",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 35,
+          "maxRadius": 70,
+          "turn": -1,
+          "support": "minecraft:diorite",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_branco_snowblossom_abrigo_alameda",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 42,
+          "maxRadius": 74,
+          "turn": -1,
+          "support": "minecraft:diorite",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 2
+    },
+    {
+      "id": "sky_branco_lush",
+      "loot": "minecraft:chests/village/village_toolsmith",
+      "discoveries": [
+        {
+          "model": "sky_branco_lush_patamar_verde",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 73,
+          "maxRadius": 87,
+          "turn": -1,
+          "support": "minecraft:andesite",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_branco_lush_moinho_do_pilar",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 74,
+          "maxRadius": 90,
+          "turn": -1,
+          "support": "minecraft:andesite",
+          "supportDepth": 5
+        },
+        {
+          "model": "sky_branco_lush_cabana_florestal",
+          "library": "sky_hell_ilha_06",
+          "minRadius": 75,
+          "maxRadius": 93,
+          "turn": -1,
+          "support": "minecraft:andesite",
+          "supportDepth": 5
+        }
+      ],
+      "pickDiscoveries": 3
+    }
+  ],
   "hell": []
 }
