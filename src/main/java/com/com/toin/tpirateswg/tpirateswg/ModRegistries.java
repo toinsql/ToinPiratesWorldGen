@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
@@ -19,6 +20,12 @@ public class ModRegistries {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("tpirateswg");
     public static final DeferredRegister<MapCodec<? extends net.minecraft.world.level.levelgen.DensityFunction>> DENSITY_TYPES =
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, tpirateswg.MODID);
+
+    public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_TYPES =
+            DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, tpirateswg.MODID);
+
+    static final Supplier<PlacementModifierType<SmpSkyRockFilter>> SKY_ROCK_FILTER =
+            PLACEMENT_TYPES.register("sky_rock_filter", () -> () -> SmpSkyRockFilter.CODEC);
 
     static {
         DENSITY_TYPES.register("tectonic_input", TectonicInput.CODEC::codec);
