@@ -310,18 +310,32 @@ final class SmpTerrain {
         }
 
         if (region == 7) {
-            // Low, overlapping cloud lobes with small exposed crystal tips.
-            double cloud = NaturalIslands.noise(island.salt() ^ 0x434C4F55444CL, dx / 29, dz / 29);
-            double edge = Math.min(inland, radius - distance + Math.min(11, radius * 0.12) * cloud);
+            // Each outer puff shares a wide overlap with the central cloud.
+            double cloud = NaturalIslands.noise(island.salt() ^ 0x434C4F55444CL, dx / 22, dz / 22);
+            double phase = (island.salt() & 31L) * (Math.TAU / 32);
+            double outline = radius * 0.79 - distance;
+            double crown = 0;
+            for (int i = 0; i < 3; i++) {
+                double angle = phase + i * (Math.TAU / 3);
+                double reach = radius * (0.46 + 0.04 * i);
+                double width = radius * (0.43 - 0.03 * i);
+                double separation = Math.hypot(dx - reach * Math.cos(angle), dz - reach * Math.sin(angle));
+                outline = Math.max(outline, width - separation);
+                double cap = Math.max(0, 1 - separation / (width * 1.14));
+                crown = Math.max(crown, (16 - 3 * i) * cap * cap);
+            }
+            double edge = Math.min(inland, outline + radius * 0.045 * cloud);
             if (edge <= 0) return new Column(0, -1, AIR, AIR, AIR, false);
             boolean mirror = id.contains("espelhos");
             boolean rainbow = id.contains("arco_iris");
-            double lobe = Math.clamp(edge / (radius * 0.52), 0, 1);
-            int top = (int)Math.round(134 + lobe * (8 + 5 * cloud) + 2 * detail);
-            int depth = (int)Math.round(9 + lobe * (23 + 9 * shelf) + 4 * cloud);
+            double lobe = Math.clamp(edge / (radius * 0.48), 0, 1);
+            double lip = Math.sqrt(Math.clamp(edge / (radius * 0.20), 0, 1));
+            int top = (int)Math.round(127 + lip * (10 + crown + 6 * cloud) + 2 * detail);
+            int depth = (int)Math.round(5 + 9 * lip + lobe * (21 + 9 * shelf));
             int bottom = top - depth;
             Block core = mirror && n > 0.23 ? PACKED_ICE : WHITE_WOOL;
-            Block face = mirror && n > 0.23 ? BLUE_ICE : cloud > 0.17 ? CALCITE : SNOW_BLOCK;
+            Block face = mirror && n > 0.23 ? BLUE_ICE : cloud > 0.08 ? CALCITE
+                    : cloud < -0.19 ? SMOOTH_QUARTZ : SNOW_BLOCK;
             if (edge < radius * 0.44 && edge > 5 && cloud < -0.34 && n > 0.08) face = MOSS_BLOCK;
 
             // Sparse rooted clusters. Only the exposed caps use crystal blocks.
@@ -399,6 +413,11 @@ final class SmpTerrain {
                 : skyris ? (pillars > 0.05 ? TUFF : STONE)
                 : auroral && pillars > 0.28 ? CALCITE : (pillars > 0.28 ? ANDESITE : STONE);
         Block face = snowy ? SNOW_BLOCK : skyris && n > 0.24 ? MOSS_BLOCK : GRASS_BLOCK;
+        // Snowblossom trees and flowers need soil. Let snow collect in the
+        // exposed strips and leave continuous rootable pockets on the slopes.
+        if (id.equals("sky_branco_snowblossom") && edge > Math.max(4, radius * 0.10)
+                && (distance < radius * 0.41 || shelf + 0.37 * detail + 0.26 * dx / radius > -0.26))
+            face = GRASS_BLOCK;
         if (chalk && edge < 13 && detail > 0.02) face = CALCITE;
         if (auroral && n > 0.52 && edge < 19) face = CALCITE;
 
