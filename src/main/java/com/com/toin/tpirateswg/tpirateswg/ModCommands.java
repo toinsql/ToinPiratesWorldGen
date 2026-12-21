@@ -337,7 +337,7 @@ public class ModCommands {
             switch (key) {
                 case "vulcao", "ilha_do_vulcao" -> { tx = chart.volcanoX; ty = 135; tz = chart.volcanoZ; }
                 case "cachoeira", "ilha_da_cachoeira" -> { tx = chart.waterfallX; ty = 95; tz = chart.waterfallZ; }
-                case "inferno", "rio", "luxuria", "anel_luxuria" -> { tx = chart.hellEntryX + 64; ty = 72; tz = chart.hellEntryZ; }
+                case "inferno", "rio", "luxuria", "anel_luxuria" -> { tx = chart.hellEntryX; ty = 66; tz = chart.hellEntryZ - 20; }
                 case "flegetonte", "anel_flegetonte" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 3 + 600; }
                 case "cemiterio", "anel_cemiterio" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 2 + 600; }
                 case "limbo", "anel_limbo" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING + 600; }

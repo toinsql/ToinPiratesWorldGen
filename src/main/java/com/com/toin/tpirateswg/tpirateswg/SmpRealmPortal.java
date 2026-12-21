@@ -66,16 +66,7 @@ public final class SmpRealmPortal {
             int realm = chart.atlas.realm((int) Math.floor(px));
 
             if (realm == SmpAtlas.SURFACE) {
-                // A. Volcano caldera -> Mouth of Straight Lava River (exactly below Volcano at X - 96000)
-                double dVolc = Math.hypot(px - chart.volcanoX, pz - chart.volcanoZ);
-                if (dVolc <= 130 && (py <= 84 || player.isInLava()
-                        || level.getBlockState(player.blockPosition().below()).is(Blocks.MAGMA_BLOCK))) {
-                    int tx = chart.hellEntryX + 64, ty = 67, tz = chart.hellEntryZ;
-                    transferPlayerOrShip(level, player, tx, ty, tz, true,
-                            "§c✦ Você mergulhou na caldeira do Vulcão e chegou à boca do Rio de Lava (Luxúria)!");
-                    COOLDOWNS.put(player.getUUID(), now + 120L);
-                    continue;
-                }
+                // A. Vulcao -> Inferno: SmpVolcanoGate (translacao exata pelo gemeo da cratera).
 
                 // B. Waterfall updraft -> Mar Claro (Porto Celeste)
                 double dFall = Math.hypot(px - chart.waterfallX, pz - chart.waterfallZ);
@@ -103,15 +94,7 @@ public final class SmpRealmPortal {
                     COOLDOWNS.put(player.getUUID(), now + 120L);
                 }
             } else if (realm == SmpAtlas.HELL) {
-                // D. Return portal arch on the Lava River Arrival Pier -> Surface outside Volcano
-                double dReturn = Math.hypot(px - (chart.hellEntryX + 74), pz - (chart.hellEntryZ + 10));
-                if (dReturn <= 6.5 && py >= 65 && py <= 75) {
-                    int rx = chart.volcanoX;
-                    int rz = chart.volcanoZ + chart.volcanoRadius + 65;
-                    transferPlayerOrShip(level, player, rx, 66, rz, true,
-                            "§e✦ Você emergiu do Inferno de volta às águas de Heliotrópio!");
-                    COOLDOWNS.put(player.getUUID(), now + 120L);
-                }
+                // D. Volta pelo mesmo gemeo da cratera (SmpVolcanoGate).
             } else if (realm == SmpAtlas.SKY) {
                 // E. Falling below clouds (Y <= 4) -> Safe Slow-Falling descent back to Surface ocean
                 if (py <= 4) {

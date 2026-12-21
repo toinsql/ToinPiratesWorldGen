@@ -56,15 +56,8 @@ final class SmpSkyHell {
             return list;
         }
 
-        // 2. Volcano-aligned Lava River Arrival & Return Pier on Luxuria east bank
-        int pierX = chart.hellEntryX + 74, pierZ = chart.hellEntryZ;
-        if (Math.abs(cx - pierX) <= 32 && Math.abs(cz - pierZ) <= 32) {
-            var pier = SmpModels.outer(LIB, "hell_river_pier", 0);
-            if (pier != null) {
-                list.add(new Placed(new SmpRoutes.Site("hell_river_pier", pierX, 65, pierZ, 0, pier),
-                        Blocks.OBSIDIAN, 12, "minecraft:chests/nether_bridge", false));
-            }
-        }
+        // 2. A chegada e o gemeo da cratera do Vulcao (SmpVolcanoGate); sem pier nem arco de retorno.
+        int pierX = chart.hellEntryX, pierZ = chart.hellEntryZ;
 
         // 3. Common ring structures on a deterministic 256-block grid across outer rings (8..11) ONLY
         int gx0 = Math.floorDiv(cx - 48, HELL_GRID);
@@ -87,8 +80,8 @@ final class SmpSkyHell {
                 if (distCore > SmpAtlas.HELL_RADIUS - 120 || distCore < SmpAtlas.HELL_RING + 80) continue;
                 // Never block the Straight Lava River or its canyon banks or arrival pier!
                 if (Math.abs(sx - chart.hellCoreX) < SmpAtlas.HELL_RIVER_HALF_WIDTH + 75
-                        && sz >= chart.hellCoreZ + 120 && sz <= chart.hellEntryZ + 400) continue;
-                if (Math.hypot(sx - pierX, sz - pierZ) < 60) continue;
+                        && sz >= chart.hellCoreZ + 120 && sz <= chart.hellEntryZ) continue;
+                if (SmpVolcanoGate.inHellTwin(chart, sx, sz) || Math.hypot(sx - pierX, sz - pierZ) < SmpVolcanoGate.twinRadius(chart) + 60) continue;
 
                 var col = SmpTerrain.column(src, sx, sz);
                 if (col.top() < 65 || col.top() > 96) continue;

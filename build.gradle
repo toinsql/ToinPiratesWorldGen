@@ -108,6 +108,7 @@ neoForge {
                 systemProperty 'tpirateswg.guideQa', providers.environmentVariable('PIRATES_MQDK_GUIDE').getOrElse('false')
                 systemProperty 'tpirateswg.marketQa', providers.environmentVariable('PIRATES_MQDK_MARKET').getOrElse('false')
                 systemProperty 'tpirateswg.rowQa', providers.environmentVariable('PIRATES_MQDK_ROW').getOrElse('false')
+                systemProperty 'tpirateswg.volcanoGateQa', providers.environmentVariable('PIRATES_MQDK_VOLCANO_GATE').getOrElse('false')
                 systemProperty 'tpirateswg.loftQa', providers.environmentVariable('PIRATES_MQDK_LOFT').getOrElse('false')
                 systemProperty 'tpirateswg.landQa', providers.environmentVariable('PIRATES_MQDK_LAND').getOrElse('false')
                 systemProperty 'tpirateswg.approachesQa', providers.environmentVariable('PIRATES_MQDK_APPROACHES').getOrElse('false')

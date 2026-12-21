@@ -146,7 +146,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         if (chart.atlas.realm(x) != SmpAtlas.HELL) return false;
         double fromCore = Math.hypot(x - chart.hellCoreX, z - chart.hellCoreZ);
         if (fromCore < SmpAtlas.HELL_RING || fromCore > SmpAtlas.HELL_RADIUS) return false;
-        return Math.abs(x - chart.hellCoreX) > SmpAtlas.HELL_RIVER_HALF_WIDTH + 48;
+        return !SmpVolcanoGate.inHellTwin(chart, x, z) && Math.abs(x - chart.hellCoreX) > SmpAtlas.HELL_RIVER_HALF_WIDTH + 48;
     }
 
     private boolean custom(ChunkAccess chunk) {

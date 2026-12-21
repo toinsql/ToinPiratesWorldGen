@@ -13,8 +13,8 @@ import java.util.stream.Stream;
 record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definition> islands) {
     static final int OFFSET = 60000;
     static final int STRAND = 650;
-    static final int HELL_RADIUS = 13500;
-    static final int HELL_RING = 2700;
+    static final int HELL_RADIUS = 5000;
+    static final int HELL_RING = 1000;
     static final int HELL_RIVER_HALF_WIDTH = 56;
     /** Autor 21/12: bioma das ilhas em volta de cada marco do Ceu (marco sempre no centro do grupo). */
     static final Map<String, String> SKY_GROUP_BIOME = Map.ofEntries(
@@ -396,7 +396,7 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
         boolean inLavaRiver(int x, int z) {
             return atlas.version == 2 && atlas.realm(x) == HELL
                     && Math.abs(x - hellCoreX) <= HELL_RIVER_HALF_WIDTH
-                    && z >= hellCoreZ + 165 && z <= hellEntryZ + 380;
+                    && z >= hellCoreZ + 165 && z <= hellEntryZ;
         }
 
         Site findSite(String id) {

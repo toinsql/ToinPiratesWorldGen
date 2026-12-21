@@ -239,6 +239,7 @@ public final class NaturalClientQa {
          return;
       }
       if (client.screen != null) return;
+      if (Boolean.getBoolean("tpirateswg.volcanoGateQa") && SmpVolcanoGateQa.tick(client, server, PREFIX)) return;
       if (SMP_QA && !APPROACHES && !INTERIORS && !DISTRICTS && !BEACHES
             && !(COAST_QA && SmpClientQa.readyForSurvey())) {
          if (freshWorldStarted || System.getProperty("tpirateswg.rejoinHull") != null)
@@ -1297,8 +1298,8 @@ public final class NaturalClientQa {
                      views.add(new Shot(id + "-chao", new Vec3(chart.hellCoreX + 0.5, 78.0, chart.hellCoreZ + 44.0), new Vec3(chart.hellCoreX + 0.5, 84.0, chart.hellCoreZ + 0.5), false));
                   } else if (id.equals("anel_luxuria")) {
                      int ex = chart.hellEntryX, ez = chart.hellEntryZ;
-                     views.add(new Shot(id + "-destino", new Vec3(ex + 32.0, 96.0, ez + 42.0), new Vec3(ex + 74.0, 70.0, ez + 0.5), false));
-                     views.add(new Shot(id + "-rio", new Vec3(ex + 0.5, 116.0, ez + 64.0), new Vec3(ex + 0.5, 65.0, ez - 90.0), false));
+                     views.add(new Shot(id + "-destino", new Vec3(ex + 30.0, 80.0, ez + 34.0), new Vec3(ex + 0.5, 64.0, ez - 40.0), false));
+                     views.add(new Shot(id + "-rio", new Vec3(ex + 0.5, 92.0, ez - chart.volcanoRadius - 60.0), new Vec3(ex + 0.5, 66.0, ez - chart.volcanoRadius - 400.0), false));
                      views.add(new Shot(id + "-panorama", new Vec3(ex + 98.0, 134.0, ez + 58.0), new Vec3(ex + 24.0, 68.0, ez - 36.0), false));
                   } else {
                      int rx = chart.hellCoreX, rz = z;

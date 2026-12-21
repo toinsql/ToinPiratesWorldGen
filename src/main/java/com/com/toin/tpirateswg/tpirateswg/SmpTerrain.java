@@ -214,6 +214,8 @@ final class SmpTerrain {
             case TINY -> h=25;
             case TREE -> h=Math.min(74,h);
             case VOLCANO -> {
+                if (src.chart().atlas.version()==2)
+                    return SmpVolcanoGate.column(x-src.chart().volcanoX,z-src.chart().volcanoZ,src.chart().volcanoRadius,SmpVolcanoGate.salt(src.chart()),false);
                 double r=Math.hypot(x-island.x(),z-island.z())/island.radius();
                 if (r<1) h=(int)(63+118*Math.min((1-r)/.76,.48+2.2*r)+n*5);
                 return new Column(-64,h,BASALT,r<.22?MAGMA_BLOCK:BLACKSTONE,WATER,false);
@@ -455,19 +457,21 @@ final class SmpTerrain {
             Block face = switch (region) { case 8 -> CRIMSON_NYLIUM; case 10 -> SOUL_SAND; case 11 -> BLACKSTONE; case 12 -> n > .45 ? GLOWSTONE : OBSIDIAN; default -> n < -.5 ? MAGMA_BLOCK : BASALT; };
             return new Column(-64, h, core, face, LAVA, false);
         }
+        // Gemeo do Vulcao: a mesma cratera, bloco a bloco, com o canal voltado ao Nucleo.
+        if (SmpVolcanoGate.inHellTwin(chart, x, z))
+            return SmpVolcanoGate.column(x - chart.hellEntryX, z - chart.hellEntryZ, chart.volcanoRadius,
+                    SmpVolcanoGate.salt(chart), true);
         int dx = x - chart.hellCoreX;
         int dz = z - chart.hellCoreZ;
         double dist = Math.hypot(dx, dz);
         int halfRiver = SmpAtlas.HELL_RIVER_HALF_WIDTH;
-        boolean riverSpan = z >= chart.hellCoreZ + 165 && z <= chart.hellEntryZ + 380;
+        boolean riverSpan = z >= chart.hellCoreZ + 165 && z <= chart.hellEntryZ;
 
         // Block centers put the fixed river axis between two columns: [-56, 56).
         if (riverSpan && dx >= -halfRiver && dx < halfRiver) {
             return new Column(-64, 44 + (int) (3 * n), BASALT, MAGMA_BLOCK, LAVA, false);
         }
-        if (Math.abs(x - (chart.hellEntryX + 74)) <= 16 && Math.abs(z - chart.hellEntryZ) <= 18) {
-            return new Column(-64, 65, OBSIDIAN, POLISHED_BLACKSTONE_BRICKS, LAVA, false);
-        }
+
         if (dist <= 78) {
             return new Column(-64, 66, BLACKSTONE, dist > 64 ? OBSIDIAN : POLISHED_BLACKSTONE_BRICKS, LAVA, false);
         }

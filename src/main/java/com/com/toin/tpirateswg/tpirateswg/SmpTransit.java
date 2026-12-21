@@ -306,6 +306,55 @@ final class SmpTransit {
         }
     }
 
+    /**
+     * Portal do Vulcão: translada o conjunto inteiro, sem limite de tamanho, para um destino geometricamente
+     * idêntico. Quem está sentado num assento do navio vive no lote do Sable e acompanha o casco; quem está
+     * em pé no convés recebe um teleporte relativo, mantendo velocidade e olhar. Nada é desmontado.
+     */
+    static boolean translateAssembly(ServerSubLevel ship, int dx, int dy, int dz) {
+        var level = ship.getLevel();
+        if (!level.getServer().isSameThread() || ship.isRemoved()) return false;
+        var parts = assembly(ship);
+        var container = SubLevelContainer.getContainer(level);
+        if (container == null || !parts.contains(ship)) return refused(ship, "missing assembly");
+        for (var part : parts) if (hasUnsupportedLink(part)) return refused(ship, "anchor or rope down");
+        var hull = bounds(parts);
+        var aboard = new ArrayList<net.minecraft.world.entity.Entity>();
+        for (var e : level.getEntities(null, hull.inflate(2, 4, 2))) {
+            if (e.isPassenger()) continue; // assento no lote segue o casco; outro veiculo vai com a raiz
+            var tracked = Sable.HELPER.getTrackingSubLevel(e);
+            if (tracked instanceof ServerSubLevel t && parts.contains(t)) aboard.add(e);
+        }
+        var hulls = new ArrayList<Hull>(parts.size());
+        for (var part : parts) {
+            var body = RigidBodyHandle.of(part);
+            if (!body.isValid()) return refused(ship, "invalid body");
+            var snapshot = new Hull(part, body);
+            if (!snapshot.finite()) return refused(ship, "nonfinite physics");
+            hulls.add(snapshot);
+        }
+        for (var snapshot : hulls) snapshot.place(dx, dy, dz);
+        for (var e : aboard) {
+            if (e instanceof ServerPlayer p) {
+                if (NetworkRegistry.hasChannel(p.connection, SmpHullSync.TYPE.id())) {
+                    for (var h : hulls) {
+                        var pos = h.part.logicalPose().position();
+                        PacketDistributor.sendToPlayer(p, new SmpHullSync(h.part.getUniqueId(), pos.x(), pos.y(), pos.z()));
+                    }
+                }
+                SmpVolcanoGate.relativeTeleport(p, dx, dz);
+            } else {
+                SmpVolcanoGate.translateEntity(e, dx, dz);
+            }
+        }
+        // Jogadores sentados no lote: a posicao no mundo mudou com o casco; atualiza o rastreio de chunks.
+        for (var p : level.players()) {
+            if (Sable.HELPER.getVehicleSubLevel(p) instanceof ServerSubLevel v && parts.contains(v))
+                p.serverLevel().getChunkSource().move(p);
+        }
+        return true;
+    }
+
     private static void placeHull(ServerSubLevel ship, RigidBodyHandle body, Vector3d position,
                                   Quaterniond orientation, Vector3d linear, Vector3d angular) {
         body.teleport(position, orientation);
