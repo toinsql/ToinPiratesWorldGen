@@ -16,3 +16,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## CI-2112-QA1 · correção em raio 110
 
 Rodada whb54818 reprovou o exterior lunar na base 237b1d9 (a abertura não aparece e a câmera mostra o laboratório escuro). O radiotelescópio foi incorporado à passarela do complexo interior; o tanque mudou de lado, o conjunto fica centralizado e as balizas foram encurtadas a 49 blocos, centradas em dz=72. A câmera deve ver toda a esfera pelo exterior do recorte frontal, e visitar a cavidade iluminada. O novo raio não comporta o observatório separado em dx=106, retirado. O pedido de abertura larga permanece a cargo da principal/ilha-06.
+
+## QA2 · interior parcial
+
+_QA2_2 confirma laboratório iluminado parcial e mostra câmera de baixo/interior sem casca visível. O ajuste de raio e encaixe interno de 4d5e5bd não entrou nessa base. A esfera e crateras são do terreno; requer abertura larga para o sul e vista exterior acima/à frente da esfera, decisão pendente da principal/ilha-06. Não criar esfera duplicada no NBT.

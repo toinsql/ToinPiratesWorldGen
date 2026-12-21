@@ -15,3 +15,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## CI-2112-QA1 · correção em raio 95–125
 
 O QA da revisão 02A mostrou arena pequena e escura. A arena branca-dourada de 02B foi ampliada a raio construído 84, ocupando 67–88% do diâmetro nominal da ilha, com recinto único e ponte. O armorial passa a ser alcova sob a arquibancada, evitando descoberta fora do raio. O altar SkyArena e fundação nativa permanecem, verificar ondas e percurso real.
+
+## QA2 · APROVADA, restauração exata
+
+Prancha _QA2_1, whb54818 → 6hjnppjo, base e30c6fb: coliseu branco-ouro aprovado pela principal. A versão 02C tinha ampliado a arena antes da resposta, mas não foi integrada nessa rodada. Restauro o perfil, arena e arsenal da versão 1845251 efetivamente testada, sem alteração dos blocos, para manter a aprovação. Reteste excluído.

@@ -135,8 +135,18 @@
           "supportDepth": 12
         }
       ],
-      "discoveries": [],
-      "pickDiscoveries": 0
+      "discoveries": [
+        {
+          "model": "mb_celestial_armory",
+          "library": "sky_hell_ilha_02",
+          "minRadius": 95,
+          "maxRadius": 135,
+          "turn": -1,
+          "support": "minecraft:stone_bricks",
+          "supportDepth": 10
+        }
+      ],
+      "pickDiscoveries": 1
     },
     {
       "id": "arena_glacial",
@@ -192,8 +202,8 @@
         {
           "model": "mb_rainbow_grove",
           "library": "sky_hell_ilha_02",
-          "minRadius": 60,
-          "maxRadius": 82,
+          "minRadius": 72,
+          "maxRadius": 110,
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 10

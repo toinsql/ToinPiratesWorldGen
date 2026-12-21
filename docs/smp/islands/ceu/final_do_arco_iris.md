@@ -15,3 +15,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## CI-2112-QA1 · correção em raio 95–125, Afrodite
 
 QA 02A: arco aprovado parcialmente, ilha branca vasta e sem baú visível. 02B substituiu plataforma de quartzo pelo baú aberto gigante e tesouros, e 02C colocou uma árvore viva diretamente ao lado do baú, com copa florida e galhos. A descoberta do bosque foi aproximada a 60–82 blocos, mantendo aura e recursos. Confirmar que o baú pode ser acessado e que a árvore não encobre o arco. O terreno branco fora do marco é de responsabilidade do perfil Afrodite.
+
+## QA2 · APROVADO, restauração exata
+
+Base e30c6fb, rodada 6hjnppjo, _QA2_1: arco e baú aprovados. A árvore integrada de 02C chegou depois do binário usado pela principal. Para respeitar o aceite, restauro os modelos e o perfil da versão 1845251 efetivamente testada. Sem reteste.

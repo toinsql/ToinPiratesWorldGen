@@ -15,3 +15,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## CI-2112-QA1 · correção em raio 95–125
 
 Rodada whb54818 confirmou casco e guindaste da revisão 02A, faltavam oficina e posição à borda. A revisão 02B já acrescentou oficina de telhado vermelho de tijolos, guindastes de madeira e doca de tábuas escoradas. Após o raio reduzido, movi a âncora do cais a dz=55, com extensão aproximadamente até dz115, de modo que a parte externa fique suspensa e o centro ainda sobre terreno. Verificar rampas, bancadas e apoio.
+
+## QA2 · correção de implantação já preparada
+
+Base e30c6fb ainda contém dz=108 (excede o raio mínimo95); imagem _QA2_1 sem a doca. A versão posterior 4d5e5bd a move a dz=55. Nessa posição, mesmo no raio95 com o máximo ruído negativo do contorno (23+9), a margem interna é pelo menos 8 blocos. O limite radial de skyColumn é pelo menos 95×0,98 − 55 − 9 − 3 = 26,1 blocos. O topo continua maior que 100, satisfazendo a condição de chão em placeData. O modelo e a âncora devem sobreviver à redução de raio; a parte externa ainda projeta além da borda (z115). Reaproveitar a correção existente para o QA3.

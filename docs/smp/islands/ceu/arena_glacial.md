@@ -15,3 +15,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## CI-2112-QA1 · APROVADA, preservação
 
 A principal aprovou visualmente a coroa de gelo da versão 02A no QA whb54818. A revisão 02B tinha sido entregue antes dessa confirmação. Restaurei o perfil e os três modelos exatos da revisão aprovada (núcleo Ice Arena, tribuna e refúgio de gelo), sem alteração de blocos pelo worker. Este ID não entra nas justificativas de reteste da ilha-02.
+
+## QA2 · regressão observada na versão 02B
+
+Base e30c6fb usou o recipiente circular grande da 02B e não o restauro de 02C. _QA2_1 mostra borda baixa e área branca. A solução pedida (voltar ao modelo anterior) já foi feita em 4d5e5bd: os três NBTs e perfil JSON de 02A foram restaurados bloco a bloco. Agora o reteste do ID é justificado pela regressão registrada e restauração efetiva em relação ao QA2.

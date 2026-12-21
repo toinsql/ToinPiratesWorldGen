@@ -16,3 +16,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## CI-2112-QA1 · correção em raio 95–125
 
 Rodada whb54818 mostrou espigões do bioma lush e nenhuma baleia na câmera. Reposicionei a baleia adulta sobre a ilha (dx=-50 dz=-8 Y211, sem sobrepor a árvore), juvenil dx57/dz-65 Y201 e outra azul em dx123/dz60 Y210. A árvore com ninhos fica dx39/dz32 e o mirante fica dx-17/dz79, compatível com o menor raio nominal. Os corpos azuis independentes já estão na revisão, sem o antigo dirigível ou qualquer pináculo. Verificar vista aérea com altitude suficiente para incluir a baleia adulta inteira. Espigões lush e lago/água do terreno permanecem pedido para ilha-06.
+
+## QA2 · parcial
+
+_QA2_2 mostra o ninho e parte de uma baleia, mas a paisagem ainda tem espigões do bioma. 4d5e5bd já aproxima a adulta do centro; QA2 ainda usou dx125/dz-65/Y195. O worker não controla os espigões de lush, a principal e ilha-06 receberam a correção. A próxima vista deve incluir a baleia adulta em dx-50/dz-8/Y211 e o ninho.
