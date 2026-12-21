@@ -143,10 +143,13 @@ def lunar_lab():
         timber(c,(sx*7,26,0),(sx*20,26,0),1,"cut_copper")
         timber(c,(sx*20,26,0),(sx*20,12,0),1,"cut_copper")
         fill(c,sx*20-2,sx*20+2,12,12,-2,2,"oxidized_copper")
-    ellipsoid(c,(-48,13,0),(8,10,8),"white_concrete",hollow=True)
-    ellipsoid(c,(-48,14,0),(4,6,4),"yellow_stained_glass")
-    for x in (-54,-42):
+    ellipsoid(c,(48,13,0),(8,10,8),"white_concrete",hollow=True)
+    ellipsoid(c,(48,14,0),(4,6,4),"yellow_stained_glass")
+    for x in (42,54):
         fill(c,x-1,x+1,1,10,-1,1,"iron_block")
+    # At radius 110 the dish needs to share the lab platform, inside the chamber.
+    for (x,y,z),state in lunar_observatory().items():
+        c[x-46,y,z]=state
     # Front access stairs rise to a viewing platform above the lab roof.
     for z in range(-36,-12):
         y=(z+36)//2
@@ -181,7 +184,7 @@ def lunar_observatory():
 def lunar_corridor():
     c = {}
     # Sparse light poles mark the natural cave floor between the southern opening and lab.
-    for z in range(-52, 53, 13):
+    for z in range(-24, 25, 12):
         for x in (-4, 4):
             c[x, 0, z] = block("iron_block")
             c[x, 1, z] = block("iron_bars")
@@ -490,7 +493,7 @@ def thunder_temple():
     return c
 
 
-def core_cells(raw, ice):
+def core_cells(raw):
     """Keep the native arena and altar at their original relative locations, changing decorative materials."""
     _,cells=shared.read_blocks_from_nbt(raw)
     xs,ys,zs=zip(*cells)
@@ -502,10 +505,7 @@ def core_cells(raw, ice):
         name,props=state
         if name.startswith("minecraft:"):
             plain=name.split(":")[1]
-            if ice:
-                swap={"obsidian":"blue_ice","andesite":"packed_ice","cobblestone":"packed_ice"}
-            else:
-                swap={"obsidian":"stone_bricks","blackstone":"stone_bricks","polished_blackstone":"polished_andesite",
+            swap={"obsidian":"stone_bricks","blackstone":"stone_bricks","polished_blackstone":"polished_andesite",
                       "polished_blackstone_bricks":"stone_bricks","basalt":"polished_andesite",
                       "magma_block":"smooth_quartz","red_nether_bricks":"stone_bricks",
                       "netherrack":"stone","deepslate":"stone_bricks","cobbled_deepslate":"cobblestone"}
@@ -515,17 +515,17 @@ def core_cells(raw, ice):
     return out
 
 
-def enclosed_arena(raw, ice=False):
-    floor=26 if ice else 16
-    radius=96 if ice else 67
+def enclosed_arena(raw):
+    floor=16
+    radius=84
     inner=radius-19
-    paving="blue_ice" if ice else "smooth_quartz"
-    wall="packed_ice" if ice else "stone_bricks"
-    column="blue_ice" if ice else "quartz_pillar"
-    accent="blue_stained_glass" if ice else "gold_block"
+    paving="smooth_quartz"
+    wall="stone_bricks"
+    column="quartz_pillar"
+    accent="gold_block"
     # The native arena foundation and battle altar remain. Its former visible
     # inner wall is replaced by the single enclosed bowl in the author's image.
-    c={pos:state for pos,state in core_cells(raw,ice).items()
+    c={pos:state for pos,state in core_cells(raw).items()
        if pos[1]<=floor or state[0] in shared.PRESERVE_OPTIONAL_MOD_BLOCKS}
     # Circular arena shell, protected central native altar, stepped seating and contiguous approach.
     for x in range(-radius,radius+1):
@@ -540,20 +540,19 @@ def enclosed_arena(raw, ice=False):
                 tier=floor+int((r-inner)//3)
                 for y in range(0,tier):
                     if r>radius-3 or y>=tier-2:c.setdefault((x,y,z),block(wall))
-                c.setdefault((x,tier,z),block("smooth_quartz_slab" if ice else "stone_brick_slab",type="bottom"))
+                c.setdefault((x,tier,z),block("stone_brick_slab",type="bottom"))
                 if radius-2.5<=r<=radius:
                     for y in range(tier,tier+8):c.setdefault((x,y,z),block(column if (x+z)%5==0 else wall))
                     c[x,tier+8,z]=block(paving)
-    if not ice:
-        for x in range(-inner+1,inner):
-            for z in range(-inner+1,inner):
-                r=math.hypot(x,z)
-                if r>inner-1:continue
-                # Compass rose on the walkable core floor.
-                if (abs(x)<=1 and abs(z)<inner*.75) or (abs(z)<=1 and abs(x)<inner*.75) or abs(abs(x)-abs(z))<=1 and r<inner*.52 or abs(r-inner*.62)<.7:
-                    c[x,floor,z]=block("polished_andesite")
-                elif (x+z)%7==0:
-                    c.setdefault((x,floor,z),block(paving))
+    for x in range(-inner+1,inner):
+        for z in range(-inner+1,inner):
+            r=math.hypot(x,z)
+            if r>inner-1:continue
+            # Compass rose on the walkable core floor.
+            if (abs(x)<=1 and abs(z)<inner*.75) or (abs(z)<=1 and abs(x)<inner*.75) or abs(abs(x)-abs(z))<=1 and r<inner*.52 or abs(r-inner*.62)<.7:
+                c[x,floor,z]=block("polished_andesite")
+            elif (x+z)%7==0:
+                c.setdefault((x,floor,z),block(paving))
     for i in range(24):
         a=2*math.pi*i/24
         x,z=round((radius-1)*math.cos(a)),round((radius-1)*math.sin(a))
@@ -562,19 +561,7 @@ def enclosed_arena(raw, ice=False):
             fill(c,x-1,x+1,y,y,z-1,z+1,column)
         fill(c,x-2,x+2,floor+19,floor+20,z-2,z+2,accent)
         c[x,floor+21,z]=block("sea_lantern")
-        if not ice:
-            c[x,floor+18,z]=block("red_banner",rotation=str((i*16//24)%16))
-        else:
-            # Tapered blue ice spires radiate outward around the bowls, as in the image.
-            height=22+(i*7)%20
-            for h in range(height):
-                radius2=max(1,4-int(h*4/height))
-                xx=x+round(math.cos(a)*h*.20)
-                zz=z+round(math.sin(a)*h*.20)
-                for dx in range(-radius2,radius2+1):
-                    for dz in range(-radius2,radius2+1):
-                        if dx*dx+dz*dz<=radius2*radius2:
-                            c[xx+dx,floor+9+h,zz+dz]=block("blue_ice" if (dx+dz+h)%5 else "packed_ice")
+        c[x,floor+18,z]=block("red_banner",rotation=str((i*16//24)%16))
     # Wide open arch, ornamented gate flanks, bridge with a walkable rise from outer landing.
     for x in (-8,8):
         fill(c,x-2,x+2,floor,floor+18,radius-3,radius+2,column)
@@ -593,16 +580,46 @@ def enclosed_arena(raw, ice=False):
             c[x,y+1,z]=block("quartz_slab",type="bottom")
             if z%8==0:
                 c[x,y+2,z]=block("sea_lantern")
+    # Armory is now an accessible alcove under the wide grandstand, rather
+    # than a shed outside the shortened island radius.
+    for x in range(radius-16,radius-5):
+        for z in range(-8,9):
+            for y in range(floor+1,floor+5):
+                c.pop((x,y,z),None)
+            c[x,floor,z]=block("stone_bricks")
+    for x in range(radius-17,radius-5):
+        for z in (-9,9):
+            fill(c,x,x,floor+1,floor+4,z,z,"quartz_pillar")
+    for x in range(radius-15,radius-6):
+        c[x,floor+5,0]=block("polished_andesite")
+    c[radius-7,floor+1,-5]=block("smithing_table")
+    c[radius-7,floor+1,0]=block("anvil")
+    c[radius-7,floor+1,5]=block("chest",facing="west")
+    c[radius-12,floor+4,7]=block("lantern",hanging="true")
     return c
 
 
-def celestial_armory():
+def glacial_stands():
     c={}
-    shell(c,-10,10,-8,8,6,"stone_bricks","polished_andesite","red_stained_glass",0)
-    for x in (-8,-4,4,8):
-        c[x,1,5]=block("anvil" if x<0 else "smithing_table")
-        c[x,2,7]=block("lantern")
-    c[7,1,0]=block("chest")
+    # Crescent-shaped spectator tiers of packed ice and quartz with lantern-lined approaches.
+    for x in range(-32,33):
+        for z in range(-18,19):
+            r=math.hypot(x,z+12)
+            if 16<=r<=34 and z>=-6:
+                y=int((r-16)//3)
+                fill(c,x,x,0,y,z,z,"packed_ice")
+                c[x,y+1,z]=block("smooth_quartz_slab",type="bottom")
+                if r>32 and (x+z)%6==0:
+                    c[x,y+2,z]=block("sea_lantern")
+    for x,z in ((-28,6),(28,6),(-24,11),(24,11)):
+        for y in range(1,14):
+            c[x,y,z]=block("blue_ice" if y%3 else "quartz_block")
+        c[x,14,z]=block("sea_lantern")
+    fill(c,-4,4,0,0,-18,4,"quartz_bricks")
+    for z in range(-17,4,4):
+        c[-4,1,z]=block("sea_lantern")
+        c[4,1,z]=block("sea_lantern")
+    c[0,1,-17]=block("chest")
     return c
 
 
@@ -664,6 +681,12 @@ def rainbow_end():
     for x,z in ((-26,7),(15,9),(-25,28),(14,29)):
         c[x,1,z]=block("amethyst_block")
         c[x,2,z]=block("amethyst_cluster",facing="up")
+    # Living tree directly beside the open treasury, visible in the approach photo.
+    timber(c,(-31,0,24),(-30,12,25),1,"oak_log")
+    for x,z in ((-36,21),(-27,20),(-31,31)):
+        timber(c,(-30,8,25),(x,13,z),1,"oak_log")
+        ellipsoid(c,(x,15,z),(6,4,5),"oak_leaves")
+    ellipsoid(c,(-30,18,25),(7,4,6),"flowering_azalea_leaves")
     return c
 
 
@@ -721,17 +744,21 @@ def main():
     }
     for name,(jar,path) in sources.items():
         with zipfile.ZipFile(shared.find_jar(jar)) as archive:
-            cells=enclosed_arena(archive.read(path),ice=name=="mb_ice_arena")
+            raw=archive.read(path)
+            if name=="mb_ice_arena":
+                _,cells=shared.read_blocks_from_nbt(raw)
+            else:
+                cells=enclosed_arena(raw)
         root[name]=shared.pack_model(sanitize(cells,valid))
     for name,func in {
-        "mb_lunar_lab":lunar_lab,"mb_lunar_observatory":lunar_observatory,
+        "mb_lunar_lab":lunar_lab,
         "mb_lunar_corridor":lunar_corridor,
         "mb_whale_sanctuary":whale_sanctuary,"mb_whale_lookout":whale_lookout,
         "mb_whale_north":lambda:blue_whale(125,22,18,39,6),
         "mb_whale_south":lambda:blue_whale(104,19,15,35,-5),
         "mb_whale_young":lambda:blue_whale(79,13,11,25,3),
         "mb_cloud_dock":cloud_dock,
-        "mb_white_temple":thunder_temple,"mb_celestial_armory":celestial_armory,
+        "mb_white_temple":thunder_temple,"mb_glacial_stands":glacial_stands,
         "mb_glacial_refuge":glacial_refuge,"mb_rainbow_end":rainbow_end,
         "mb_rainbow_grove":rainbow_grove,
     }.items():

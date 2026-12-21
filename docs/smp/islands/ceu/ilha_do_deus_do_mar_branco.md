@@ -11,3 +11,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## 21/12 · CI-2112-02B · Referência definitiva
 
 [Imagem do autor](../../references/conceitos/ilha_do_deus_do_mar_branco.jpg). Templo do trovão, muito mais vertical que o Parthenon, arco monumental aberto, colunas altas, halo dourado, relâmpago dourado na fachada e torres com para-raios de cobre, caminho de degraus de nuvem. A geometria clássica antiga e o pátio separado saíram. O templo próprio agora reproduz esses elementos, com altares internos, provação física dos degraus, capela lateral e baú secreto. As escadas são integradas ao mesmo modelo, com vãos curtos. Chegada em z negativo; confirmar degraus transitáveis, arco aberto, halo e prova de entrada em relação à referência. O templo será comparado em jogo pela principal.
+
+## CI-2112-QA1 · correção
+
+QA anterior a 02B mostrou templo clássico em terreno verde. A revisão 02B substituiu inteiramente o marco por templo de trovão branco com halo de ouro, raio, torres de para-raios e escada-provação. O modelo 99×86×123 cabe no raio central reduzido. Solicitei à principal/ilha-06 superfície de mármore/calcite e neve na ilha, pois esse verde é terreno e não peça. A obra não raspa o entorno.

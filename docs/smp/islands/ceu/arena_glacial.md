@@ -11,3 +11,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## 21/12 · CI-2112-02B · Referência definitiva
 
 [Imagem do autor](../../references/conceitos/arena_glacial.jpg). Arena circular contínua de gelo com ponte de acesso, arco de entrada, piso azul e espinhos gigantes de gelo apontados para fora. A fundação nativa Ice Arena e altares permanecem no núcleo; os antigos espinhos internos foram substituídos pelos espinhos no perímetro e pela arquibancada única em gelo compacto/azul, arquibancadas contínuas e estacas afuniladas no perímetro. Ponte e arco conectados ao mesmo modelo, tribuna avulsa removida. Refúgio separado permanece descoberta. QA: confirmar altar, piso, escada/ponte, espinhos ao redor e vista sem lacunas de estrutura; atenção ao encaixe das grandes fundações com terreno real.
+
+## CI-2112-QA1 · APROVADA, preservação
+
+A principal aprovou visualmente a coroa de gelo da versão 02A no QA whb54818. A revisão 02B tinha sido entregue antes dessa confirmação. Restaurei o perfil e os três modelos exatos da revisão aprovada (núcleo Ice Arena, tribuna e refúgio de gelo), sem alteração de blocos pelo worker. Este ID não entra nas justificativas de reteste da ilha-02.

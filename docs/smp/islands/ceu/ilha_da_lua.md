@@ -12,3 +12,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## 21/12 · CI-2112-02B · Referência definitiva
 
 [Imagem do autor](../../references/conceitos/ilha_da_lua.jpg). A composição é uma esfera craterada com abertura frontal ampla revelando uma instalação industrial luminosa, um reator central em ciano, tanques, antena lateral e plataformas com escada. A fachada anterior de pequenas salas era insuficiente. Acrescentei a passarela de metal de 131 blocos, tanque à esquerda, reator envidraçado ciano com aros e condutos de cobre, escada frontal e movi o radiotelescópio para dentro da Lua (Y=151, x=106/dz=-15), sem retirar as quatro alas laboratoriais e balizas. A abertura da casca é responsabilidade do terreno, solicitação registrada à principal/ilha-06. A prova exige vista de fora com instalação visível e percurso de dentro. A fonte de referência específica é agora a imagem do autor.
+
+## CI-2112-QA1 · correção em raio 110
+
+Rodada whb54818 reprovou o exterior lunar na base 237b1d9 (a abertura não aparece e a câmera mostra o laboratório escuro). O radiotelescópio foi incorporado à passarela do complexo interior; o tanque mudou de lado, o conjunto fica centralizado e as balizas foram encurtadas a 49 blocos, centradas em dz=72. A câmera deve ver toda a esfera pelo exterior do recorte frontal, e visitar a cavidade iluminada. O novo raio não comporta o observatório separado em dx=106, retirado. O pedido de abertura larga permanece a cargo da principal/ilha-06.

@@ -11,3 +11,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## 21/12 · CI-2112-02B · Referência definitiva
 
 [Imagem do autor](../../references/conceitos/estaleiro_das_nuvens.jpg). Doca projetada para fora da encosta em madeira escura escorada, casco aberto de ripas, proa curva com voluta branca, guindastes de braço de madeira com caixas suspensas, telhado vermelho e oficina aberta à chegada. Substituí a doca central de cobre por cais cantilever com escoras, rampas, dois guindastes de madeira, casco em construção, carpintaria de teto vermelho e pilhas de madeira cortada. Modelo pousado em dz=108, com entrada para o interior da ilha por rampa; a borda se projeta em direção a z positivo. Principal deve comparar a posição na encosta e o casco com a imagem, verificar rampas, sapatas e bancadas. Nenhum mundo de usuário foi carregado.
+
+## CI-2112-QA1 · correção em raio 95–125
+
+Rodada whb54818 confirmou casco e guindaste da revisão 02A, faltavam oficina e posição à borda. A revisão 02B já acrescentou oficina de telhado vermelho de tijolos, guindastes de madeira e doca de tábuas escoradas. Após o raio reduzido, movi a âncora do cais a dz=55, com extensão aproximadamente até dz115, de modo que a parte externa fique suspensa e o centro ainda sobre terreno. Verificar rampas, bancadas e apoio.

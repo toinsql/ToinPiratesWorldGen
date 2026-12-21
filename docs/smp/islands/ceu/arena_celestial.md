@@ -11,3 +11,7 @@ Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida 
 ## 21/12 · CI-2112-02B · Referência definitiva
 
 [Imagem do autor](../../references/conceitos/arena_celestial.jpg). Coliseu circular de pedra cinza-clara e quartzo, borda e arquibancadas contínuas, pilares, ouro, bandeiras vermelhas e ponte frontal, piso com rosa dos ventos. Fundação e altar SkyArena preservados no NBT único; substituí as antigas bordas elevadas por uma única arquibancada em volta do piso contínuo, para eliminar a aparência de duas arenas aninhadas, com arco, ponte e desenho de bússola no piso. A antiga tribuna avulsa saiu. Arsenal em pedra-cinza e vidro vermelho permanece descoberta aleatória. QA: ponte contínua, circulação da arquibancada, recinto fechado e altar funcional, comparar fachada e piso com a referência.
+
+## CI-2112-QA1 · correção em raio 95–125
+
+O QA da revisão 02A mostrou arena pequena e escura. A arena branca-dourada de 02B foi ampliada a raio construído 84, ocupando 67–88% do diâmetro nominal da ilha, com recinto único e ponte. O armorial passa a ser alcova sob a arquibancada, evitando descoberta fora do raio. O altar SkyArena e fundação nativa permanecem, verificar ondas e percurso real.
