@@ -25,8 +25,8 @@
         {
           "model": "claro_porto_tenda",
           "library": "sky_hell_ilha_01",
-          "dx": -74,
-          "dz": -101,
+          "dx": -112,
+          "dz": -59,
           "turn": 0,
           "support": "minecraft:spruce_log",
           "supportDepth": 12
@@ -114,8 +114,8 @@
         {
           "model": "claro_ouro_arquivo",
           "library": "sky_hell_ilha_01",
-          "dx": -35,
-          "dz": 32,
+          "dx": -40,
+          "dz": 42,
           "turn": 1,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -132,8 +132,8 @@
         {
           "model": "claro_ouro_hospedaria",
           "library": "sky_hell_ilha_01",
-          "dx": 39,
-          "dz": 31,
+          "dx": 40,
+          "dz": 40,
           "turn": 3,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -169,7 +169,7 @@
           "model": "claro_ouro_lapidador",
           "library": "sky_hell_ilha_01",
           "dx": 0,
-          "dz": -44,
+          "dz": -53,
           "turn": 2,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -183,19 +183,28 @@
       "loot": "minecraft:chests/shipwreck_supply",
       "pieces": [
         {
-          "model": "claro_anel_mirante",
+          "model": "claro_anel_ponte",
           "library": "sky_hell_ilha_01",
           "dx": 0,
-          "dz": 116,
-          "turn": 2,
+          "dz": 0,
+          "turn": 0,
+          "mode": "floating",
+          "y": 139
+        },
+        {
+          "model": "claro_anel_mirante",
+          "library": "sky_hell_ilha_01",
+          "dx": 148,
+          "dz": 106,
+          "turn": 1,
           "support": "minecraft:spruce_log",
           "supportDepth": 12
         },
         {
           "model": "claro_anel_pavilhao",
           "library": "sky_hell_ilha_01",
-          "dx": 106,
-          "dz": 40,
+          "dx": 0,
+          "dz": 184,
           "turn": 3,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -203,8 +212,8 @@
         {
           "model": "claro_anel_abrigo",
           "library": "sky_hell_ilha_01",
-          "dx": -107,
-          "dz": -44,
+          "dx": -154,
+          "dz": -95,
           "turn": 1,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -212,8 +221,8 @@
         {
           "model": "claro_anel_calendario",
           "library": "sky_hell_ilha_01",
-          "dx": 5,
-          "dz": -119,
+          "dx": 0,
+          "dz": -181,
           "turn": 0,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -238,8 +247,8 @@
         {
           "model": "claro_deus_ofertas",
           "library": "sky_hell_ilha_01",
-          "dx": -37,
-          "dz": 46,
+          "dx": -52,
+          "dz": 44,
           "turn": 0,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -247,8 +256,8 @@
         {
           "model": "claro_deus_pouso",
           "library": "sky_hell_ilha_01",
-          "dx": 42,
-          "dz": 57,
+          "dx": 54,
+          "dz": 47,
           "turn": 0,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -273,8 +282,8 @@
         {
           "model": "claro_arco_jardim",
           "library": "sky_hell_ilha_01",
-          "dx": -45,
-          "dz": 42,
+          "dx": -76,
+          "dz": 58,
           "turn": 0,
           "support": "minecraft:calcite",
           "supportDepth": 12
@@ -282,8 +291,8 @@
         {
           "model": "claro_arco_mirante",
           "library": "sky_hell_ilha_01",
-          "dx": -44,
-          "dz": -45,
+          "dx": -74,
+          "dz": -53,
           "turn": 0,
           "support": "minecraft:calcite",
           "supportDepth": 12

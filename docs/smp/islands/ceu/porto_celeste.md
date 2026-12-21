@@ -17,3 +17,11 @@ A referência de acabamento do autor será `docs/smp/references/conceitos/porto_
 - `claro_porto_tenda` · DungeonsArise · `merchant_campsite/merchant_campsite_tent_1.nbt`.
 
 As quatro peças WDA se encaixaram sem corte do casco. O porto de Steampunk Sky City já traz a ilha e a vila inteira, e não permite manter a chegada central. O Airship 397 × 1 × 190 de Bloxelizer é achatado. O cais separado de madeira foi descartado porque deixava um vão entre porto e navio.
+
+## CI-2112-01B · Revisão pelos conceitos do autor
+
+[Conceito do autor](../../references/conceitos/porto_celeste.jpg)
+
+O Heavenly Conqueror manteve o casco e a rampa, com envelope listrado branco e vermelho, amarras, terminal coberto e píer frontal de madeira e quartzo. O dirigível de Shulkr exige componentes Eureka e não substitui o casco WDA. [Dirigível examinado](https://www.shulkr.com/fr/schematics/1uhBAQdgZ68E/airship)
+
+A verificação dos blocos confirmou as quatro posições de moradores e o caminho da praça ao convés. Conferir a chegada pela Cachoeira, a borda natural, o armazém e o navio na mesma vista das sakuras. Sinalização textual adiada pela principal.

@@ -22,3 +22,11 @@ A referência de acabamento do autor será `docs/smp/references/conceitos/cidade
 - `claro_ouro_lapidador` · ct-overhaul-village.zip · `village/desert_oasis/jobsite/jewelry_shop.nbt`.
 
 As fachadas T&T são diferentes pelo porte, telhado e ofício. Foram adaptadas para quartzo, calcita, vidro dourado e cobre. A torre Moogs já aparece em outros marcos, e o palácio de Shiraz isolado não satisfaz uma cidade povoada. As sete camas nos modelos ainda dependem do agendamento dos aldeões pela principal.
+
+## CI-2112-01B · Revisão pelos conceitos do autor
+
+[Conceito do autor](../../references/conceitos/cidade_dourada_celeste.jpg)
+
+A bolsa recebeu escadaria processional, pórtico de ouro e quartzo, cúpula dourada, lanternins e roda solar. Os sete edifícios dos acervos preservam interiores e ofícios. O palácio decorativo do Structure Pack ficou fora por não oferecer a composição de um mercado habitado com oito funções distintas.
+
+Conferi nos blocos o acesso da escadaria ao salão. A principal implementará moradores sem guardas hostis nas áreas civis. Conferir no salvo a densidade de arcadas e sacadas, as rotas entre as cotas dos lotes e o encontro com a rocha e as quedas de água do conceito.
