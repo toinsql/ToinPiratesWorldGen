@@ -376,11 +376,22 @@ final class SmpSkyHell {
             int z1 = Math.min(cMaxZ, oz + model.length() + 1);
             if (x0 > x1 || z0 > z1) continue;
             int mh = 8;
-            for (var c : model.cells()) if (c.y() > mh) mh = c.y();
+            // Ilha-03 / autor 18/12: limpar so as colunas efetivas da peca (+1 de folga), nunca o retangulo.
+            boolean[][] used = new boolean[model.width() + 2][model.length() + 2];
+            for (var c : model.cells()) {
+                if (c.y() > mh) mh = c.y();
+                if (c.state().isAir()) continue;
+                for (int ux = -1; ux <= 1; ux++) for (int uz = -1; uz <= 1; uz++) {
+                    int ix = c.x() + 1 + ux, iz = c.z() + 1 + uz;
+                    if (ix >= 0 && iz >= 0 && ix < used.length && iz < used[0].length) used[ix][iz] = true;
+                }
+            }
             int y0 = Math.max(chunk.getMinBuildHeight() + 1, site.y());
             int y1 = Math.min(chunk.getMaxBuildHeight() - 1, site.y() + mh + 4);
             for (int bx = x0; bx <= x1; bx++) {
                 for (int bz = z0; bz <= z1; bz++) {
+                    int ux = bx - ox + 1, uz = bz - oz + 1;
+                    if (ux < 0 || uz < 0 || ux >= used.length || uz >= used[0].length || !used[ux][uz]) continue;
                     for (int by = y0; by <= y1; by++) {
                         var st = chunk.getBlockState(pos.set(bx, by, bz));
                         if (!st.isAir() && (st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES)

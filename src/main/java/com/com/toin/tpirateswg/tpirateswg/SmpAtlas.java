@@ -352,8 +352,8 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                             int ix = cx + clusterOffsets[k][0];
                             int iz = cz + clusterOffsets[k][1];
                             // Puxa as vizinhas para o marco: vaos de ceu de ~120-280 blocos entre as ilhas do grupo.
-                            int sx = ix * 750 - clusterOffsets[k][0] * 145 + rng.nextInt(-55, 56);
-                            int sz = iz * 750 - clusterOffsets[k][1] * 145 + rng.nextInt(-55, 56);
+                            int sx = ix * 750 - clusterOffsets[k][0] * 230 + rng.nextInt(-55, 56);
+                            int sz = iz * 750 - clusterOffsets[k][1] * 230 + rng.nextInt(-55, 56);
                             if (site(Math.floorDiv(sx + 375, 750), Math.floorDiv(sz + 375, 750)) == null) {
                                 add(sx, sz, radiusV2(biome, rng), biome);
                             }
