@@ -26,7 +26,7 @@
     },
     {
       "ring": "cemiterio",
-      "density": 43,
+      "density": 48,
       "models": [
         {"model": "cemiterio_lapides", "library": "sky_hell_ilha_05", "weight": 3, "support": "minecraft:soul_soil", "loot": "minecraft:chests/nether_bridge"},
         {"model": "cemiterio_santuario", "library": "sky_hell_ilha_05", "weight": 3, "support": "minecraft:soul_soil", "loot": "minecraft:chests/nether_bridge"},
@@ -38,7 +38,7 @@
     },
     {
       "ring": "limbo",
-      "density": 40,
+      "density": 62,
       "models": [
         {"model": "limbo_carceres", "library": "sky_hell_ilha_05", "weight": 3, "support": "minecraft:blackstone", "loot": "minecraft:chests/bastion_other"},
         {"model": "limbo_torre_abismo", "library": "sky_hell_ilha_05", "weight": 2, "support": "minecraft:blackstone", "loot": "minecraft:chests/bastion_other"},
