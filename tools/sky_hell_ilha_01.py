@@ -559,6 +559,20 @@ def ring_lookout():
     for x in range(1,9):
         for y in range(34,38-(x//3)):
             put(cells,x,y,2,"red_wool")
+    # Local southeast points into the opening after the lookout's half turn.
+    put(cells,3,1,7,"chiseled_quartz_block")
+    put(cells,3,2,7,"tinted_glass")
+    for x,z in ((4,7),(4,8),(5,8),(6,8),(6,9),(7,9)):
+        put(cells,x,2,z,"waxed_cut_copper")
+    put(cells,7,2,10,"light_blue_stained_glass")
+    put(cells,6,1,9,"polished_andesite_wall",up="true")
+    put(cells,5,2,9,"lightning_rod",facing="south",waterlogged="false",powered="false")
+
+    for x,z in ((-5,10),(-4,9),(-3,8)):
+        put(cells,x,1,z,"spruce_slab",type="bottom",waterlogged="false")
+        put(cells,x-1,1,z-1,"stripped_spruce_log",axis="y")
+        put(cells,x-1,2,z-1,"spruce_trapdoor",facing="north",
+            half="bottom",open="true",powered="false",waterlogged="false")
     return cells
 
 

@@ -30,3 +30,9 @@ Percorri os dois acessos na malha do NBT. Conferir a conexão dos desembarques c
 ## CI-2112-QA1 · Retorno da principal
 
 A revisão do atlas 0040092 mudou o raio de 260 para 140. O ramo do terreno consultado dá borda interna de 60,2 ± 5 e externa de 135 ± 7 antes dos recortes. Encurtei a ponte para 167 blocos, com faixa central em Y143 e dois acessos altos em torno de Y163. Torre e três pontos no aro entre 86 e 96 blocos do centro. A malha passa de um desembarque ao outro. A leitura do furo e a integração dos desembarques com terreno e vegetação pertencem à conferência da principal e de ilha-06.
+
+## CI-2112-01F · Luneta e banco do mirante
+
+A plataforma interna da torre recebe uma luneta fixa de cobre com lentes de vidro e um banco diagonal de abeto. O modelo claro_anel_mirante conserva a implantação existente. A rotação 2 põe o eixo da luneta e a frente do banco na direção do centro do aro. O acesso central, a escada e a ponte mantêm seus blocos.
+
+No salvo, seguir do aro ao piso inferior da torre e olhar pelo lado das lentes para o vão. Conferir a composição com as copas e o acesso ao banco sem desviar para a borda.
