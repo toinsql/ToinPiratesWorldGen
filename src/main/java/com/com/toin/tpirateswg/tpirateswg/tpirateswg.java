@@ -74,6 +74,7 @@ public class tpirateswg {
         modEventBus.addListener(StudioBiomeStore::registerPack);
         modEventBus.addListener(StudioTransfers::register);
         modEventBus.addListener(SmpHullSync::register);
+        modEventBus.addListener(SmpVolcanoSmoke::register);
         modEventBus.addListener(SmpCartography::register);
         modEventBus.addListener(SmpSkyline::register);
 

@@ -81,7 +81,7 @@ final class SmpSkyHell {
                 // Never block the Straight Lava River or its canyon banks or arrival pier!
                 if (Math.abs(sx - chart.hellCoreX) < SmpAtlas.HELL_RIVER_HALF_WIDTH + 75
                         && sz >= chart.hellCoreZ + 120 && sz <= chart.hellEntryZ) continue;
-                if (SmpVolcanoGate.inHellTwin(chart, sx, sz) || Math.hypot(sx - pierX, sz - pierZ) < SmpVolcanoGate.twinRadius(chart) + 60) continue;
+                if (SmpVolcanoGate.inHellGorge(chart, sx, sz)) continue;
 
                 var col = SmpTerrain.column(src, sx, sz);
                 if (col.top() < 65 || col.top() > 96) continue;

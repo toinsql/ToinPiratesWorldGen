@@ -146,7 +146,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         if (chart.atlas.realm(x) != SmpAtlas.HELL) return false;
         double fromCore = Math.hypot(x - chart.hellCoreX, z - chart.hellCoreZ);
         if (fromCore < SmpAtlas.HELL_RING || fromCore > SmpAtlas.HELL_RADIUS) return false;
-        return !SmpVolcanoGate.inHellTwin(chart, x, z) && Math.abs(x - chart.hellCoreX) > SmpAtlas.HELL_RIVER_HALF_WIDTH + 48;
+        return !SmpVolcanoGate.inHellGorge(chart, x, z) && Math.abs(x - chart.hellCoreX) > SmpAtlas.HELL_RIVER_HALF_WIDTH + 48;
     }
 
     private boolean custom(ChunkAccess chunk) {
@@ -526,6 +526,12 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
 
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
+        decorate(level, chunk, structures);
+        // Garganta do Vulcao: tuneis e lava da calha por ultimo, sobre a decoracao do bioma.
+        if (source.chart() != null && source.chart().atlas.version() == 2) SmpVolcanoGate.carve(source.chart(), chunk);
+    }
+
+    private void decorate(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
         if (custom(chunk)) {
             if (source.chart() != null && source.chart().atlas.version() == 2) {
                 var cp = chunk.getPos();

@@ -342,9 +342,9 @@ final class SmpTransit {
                         PacketDistributor.sendToPlayer(p, new SmpHullSync(h.part.getUniqueId(), pos.x(), pos.y(), pos.z()));
                     }
                 }
-                SmpVolcanoGate.relativeTeleport(p, dx, dz);
+                SmpVolcanoGate.relativeTeleport(p, dx, dy, dz);
             } else {
-                SmpVolcanoGate.translateEntity(e, dx, dz);
+                SmpVolcanoGate.translateEntity(e, dx, dy, dz, e.getDeltaMovement());
             }
         }
         // Jogadores sentados no lote: a posicao no mundo mudou com o casco; atualiza o rastreio de chunks.
