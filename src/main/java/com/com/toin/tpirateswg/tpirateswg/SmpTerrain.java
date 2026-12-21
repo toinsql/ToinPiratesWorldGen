@@ -268,29 +268,37 @@ final class SmpTerrain {
         double dx = x - island.x(), dz = z - island.z(), radius = island.radius();
         double distance = Math.hypot(dx, dz);
         if (shape.equals("lua")) {
-            // Ellipsoid with raised crater lips, a continuous chamber floor and
-            // a walkable opening through the southern crater wall.
+            // Principal 21/12 (autor reprovou a casca cinza lisa): esfera lunar com mares
+            // escuros, muitas crateras em cima e embaixo e uma boca larga ao sul que mostra o laboratorio.
             double radial = distance / radius;
             if (radial >= 1.0) return new Column(0, -1, AIR, AIR, AIR, false);
             double dome = Math.sqrt(1.0 - radial * radial);
-            int bottom = 153 - (int)(105 * dome);
-            double craters = 0;
-            for (int i = 0; i < 3; i++) {
-                double cx = i == 0 ? -0.27 : i == 1 ? 0.38 : -0.12;
-                double cz = i == 0 ? -0.17 : i == 1 ? 0.21 : 0.57;
-                double width = i == 0 ? 0.34 : i == 1 ? 0.25 : 0.19;
+            double craterTop = 0, craterBottom = 0;
+            java.util.Random cr = new java.util.Random(island.salt() ^ 0x4C554E41L);
+            for (int i = 0; i < 16; i++) {
+                double cx = cr.nextDouble() * 1.6 - 0.8, cz = cr.nextDouble() * 1.6 - 0.8;
+                double width = 0.07 + cr.nextDouble() * (i < 4 ? 0.22 : 0.10);
+                double depth = 6 + width * 70;
+                boolean under = i % 3 == 2;
                 double f = Math.hypot(dx / radius - cx, dz / radius - cz) / width;
-                if (f < 1) craters -= (i == 0 ? 29 : 19) * (1 - f * f) * (1 - f * f);
-                craters += Math.max(0, 1 - Math.abs(f - 0.96) / 0.24) * 4;
+                double cut = f < 1 ? -depth * (1 - f * f) : 0;
+                double lip = Math.max(0, 1 - Math.abs(f - 1.0) / 0.25) * (2 + width * 12);
+                if (under) craterBottom += cut + lip; else craterTop += cut + lip;
             }
-            int top = Math.max(bottom + 3, 156 + (int)(91 * dome + craters + 2 * detail));
+            int bottom = 153 - (int)(radius * 0.95 * dome + craterBottom * dome);
+            int top = Math.max(bottom + 3, 156 + (int)(radius * 0.85 * dome + craterTop * dome + 2 * detail));
+            double maria = NaturalIslands.noise(island.salt() ^ 0x4D415245L, dx / 31.0, dz / 31.0) + 0.35 * detail;
+            Block face = maria > 0.45 ? TUFF : maria > 0.15 ? ANDESITE : maria < -0.4 ? CALCITE : DIORITE;
+            Block core = maria > 0.3 ? ANDESITE : maria < -0.2 ? CALCITE : DIORITE;
             int floor = 150;
             int ceiling = top - 8;
-            boolean portal = dz >= radius * 0.60 && Math.abs(dx) <= 8;
-            if (portal) ceiling = 173;
-            if ((radial < 0.82 || portal) && bottom <= floor - 3 && ceiling > floor + 5)
-                return new Column(bottom, top, DIORITE, CALCITE, AIR, false, floor, ceiling, CALCITE);
-            return new Column(bottom, top, DIORITE, CALCITE, AIR, false);
+            // Boca larga ao sul: janela em arco de ~60% do raio que revela o laboratorio iluminado.
+            double mouth = Math.hypot(dx / (radius * 0.42), 0) ;
+            boolean portal = dz >= radius * 0.35 && mouth <= 1.0;
+            if (portal) ceiling = Math.min(top - 4, floor + 10 + (int)(34 * Math.sqrt(Math.max(0, 1 - mouth * mouth))));
+            if ((radial < 0.86 || portal) && bottom <= floor - 3 && ceiling > floor + 5)
+                return new Column(bottom, top, core, face, AIR, false, floor, ceiling, CALCITE);
+            return new Column(bottom, top, core, face, AIR, false);
         }
 
         double shelf = NaturalIslands.noise(island.salt() ^ 0x534B595249444745L, dx / 67, dz / 67);

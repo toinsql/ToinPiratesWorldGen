@@ -171,15 +171,6 @@
           "mode": "floating",
           "y": 151,
           "turn": 0
-        },
-        {
-          "model": "lua_casca",
-          "library": "sky_hell_ilha_03",
-          "dx": 0,
-          "dz": 0,
-          "mode": "floating",
-          "y": 129,
-          "turn": 0
         }
       ],
       "discoveries": [],

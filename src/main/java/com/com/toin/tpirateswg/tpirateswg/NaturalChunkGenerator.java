@@ -134,6 +134,17 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         return super.createState(structures, random, seed);
     }
 
+    /** Aneis externos do Inferno (fora do Nucleo e do canal do rio). */
+    private boolean hellRing(net.minecraft.world.level.ChunkPos cp) {
+        var chart = source.chart();
+        if (chart == null || chart.atlas.version() != 2) return false;
+        int x = cp.getMiddleBlockX(), z = cp.getMiddleBlockZ();
+        if (chart.atlas.realm(x) != SmpAtlas.HELL) return false;
+        double fromCore = Math.hypot(x - chart.hellCoreX, z - chart.hellCoreZ);
+        if (fromCore < SmpAtlas.HELL_RING || fromCore > SmpAtlas.HELL_RADIUS) return false;
+        return Math.abs(x - chart.hellCoreX) > SmpAtlas.HELL_RIVER_HALF_WIDTH + 48;
+    }
+
     private boolean custom(ChunkAccess chunk) {
         return SmpTerrain.custom(source,chunk.getPos().getMiddleBlockX(),chunk.getPos().getMiddleBlockZ());
     }
@@ -430,7 +441,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
 
     @Override
     public void spawnOriginalMobs(WorldGenRegion region) {
-        if (source.chart()==null) super.spawnOriginalMobs(region);
+        if (source.chart()==null || hellRing(region.getCenter())) super.spawnOriginalMobs(region);
     }
 
     record CloverSample(String name, BlockPos foot, int turn, int height) {}
@@ -781,6 +792,18 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     public void createStructures(net.minecraft.core.RegistryAccess registries, ChunkGeneratorStructureState state,
                                  StructureManager manager, ChunkAccess chunk,
                                  net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates) {
+        if (hellRing(chunk.getPos())) {
+            // Autor 21/12: aneis = biomas reais dos mods com estruturas geradas normalmente.
+            // O Nucleo fica so com a Burning Arena; nenhuma estrutura de chefe do Cataclysm nos aneis.
+            super.createStructures(registries, state, manager, chunk, templates);
+            var reg = registries.registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+            for (var structure : java.util.List.copyOf(chunk.getAllStarts().keySet())) {
+                var key = reg.getKey(structure);
+                if (key != null && key.getNamespace().equals("cataclysm"))
+                    chunk.setStartForStructure(structure, net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
+            }
+            return;
+        }
         if (custom(chunk)) return;
         if (source.chart()!=null) {
             var site=source.layout().cellAt(chunk.getPos().getMiddleBlockX(),chunk.getPos().getMiddleBlockZ());
