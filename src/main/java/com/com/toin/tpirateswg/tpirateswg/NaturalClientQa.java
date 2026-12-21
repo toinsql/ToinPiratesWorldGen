@@ -435,7 +435,7 @@ public final class NaturalClientQa {
          boolean seaShot = !System.getProperty("tpirateswg.islandsQa", "").isEmpty() && shot.name().endsWith("-mar");
          boolean royalView = royalBackdrop(shot.name());
          // Inferno: lava animada impede a cena de estabilizar; fotografa apos 20 s em vez de esperar 50-150 s e perder a foto.
-         boolean hellScene = shot.name().startsWith("anel_") || shot.name().startsWith("trono_do_nucleo");
+         boolean hellScene = shot.name().startsWith("anel_") || shot.name().startsWith("trono_do_nucleo") || shot.name().startsWith("ilha_da_lua");
          boolean landscape = royalView
             || shot.name().endsWith("-tracado")
             || shot.name().endsWith("-panorama")
@@ -1333,11 +1333,11 @@ public final class NaturalClientQa {
                      // Esfera 3D (SmpMoon): todas as vistas de fora, enquadrando a esfera inteira e a boca sul.
                      double rr = SmpMoon.radius(island), mx = island.x() + 0.5, mz = island.z() + 0.5, my = SmpMoon.CENTER_Y;
                      views.removeIf(v -> v.name().startsWith(id + "-"));
-                     views.add(new Shot(id + "-destino", new Vec3(mx + rr * 0.35, my + 8, mz + rr * 2.7), new Vec3(mx, my - 2, mz), false));
-                     views.add(new Shot(id + "-panorama", new Vec3(mx + rr * 2.0, my + rr * 1.3, mz + rr * 2.0), new Vec3(mx, my, mz), false));
-                     views.add(new Shot(id + "-baixo", new Vec3(mx - rr * 1.9, my - rr * 1.1, mz + rr * 1.9), new Vec3(mx, my, mz), false));
+                     views.add(new Shot(id + "-destino", new Vec3(mx + rr * 0.35, my + 8, mz + rr * 1.75), new Vec3(mx, my - 2, mz), false));
+                     views.add(new Shot(id + "-panorama", new Vec3(mx + rr * 1.35, my + rr * 0.95, mz + rr * 1.35), new Vec3(mx, my, mz), false));
+                     views.add(new Shot(id + "-baixo", new Vec3(mx - rr * 1.3, my - rr * 0.85, mz + rr * 1.3), new Vec3(mx, my, mz), false));
                      views.add(new Shot(id + "-interior", new Vec3(mx, SmpMoon.FLOOR_Y + 9, mz + rr * 0.78), new Vec3(mx, SmpMoon.FLOOR_Y + 3, mz - rr * 0.3), false));
-                     views.add(new Shot(id + "-noite", new Vec3(mx - rr * 0.6, my + 14, mz + rr * 2.5), new Vec3(mx, my - 2, mz), false));
+                     views.add(new Shot(id + "-noite", new Vec3(mx - rr * 0.6, my + 14, mz + rr * 1.7), new Vec3(mx, my - 2, mz), false));
                   }
                }
                continue;

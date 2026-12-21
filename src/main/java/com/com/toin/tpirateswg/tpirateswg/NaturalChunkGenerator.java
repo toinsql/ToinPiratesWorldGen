@@ -531,11 +531,12 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 var cp = chunk.getPos();
                 int realm = source.chart().atlas.realm(cp.getMiddleBlockX());
                 if (realm == SmpAtlas.SKY) {
-                    SmpMoon.draw(source, chunk);
                     if (!SmpTerrain.hasSkyGround(source, chunk)) return;
                     skyHell.beforeVegetation(source, chunk);
                     super.applyBiomeDecoration(level, chunk, structures);
                     skyHell.afterVegetation(source, chunk);
+                    // Lua por ultimo: o ar dos modelos do laboratorio nao pode apagar a casca.
+                    SmpMoon.draw(source, chunk);
                     SmpEcology.ores(source, chunk);
                     return;
                 }
