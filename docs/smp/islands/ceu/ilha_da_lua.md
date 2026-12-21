@@ -20,3 +20,13 @@ Rodada whb54818 reprovou o exterior lunar na base 237b1d9 (a abertura não apare
 ## QA2 · interior parcial
 
 _QA2_2 confirma laboratório iluminado parcial e mostra câmera de baixo/interior sem casca visível. O ajuste de raio e encaixe interno de 4d5e5bd não entrou nessa base. A esfera e crateras são do terreno; requer abertura larga para o sul e vista exterior acima/à frente da esfera, decisão pendente da principal/ilha-06. Não criar esfera duplicada no NBT.
+
+## CI-2112-03C · Casca interna da Lua
+
+O perfil passou para `ilha_03.json`. `mb_lunar_lab` (131 × 32 × 67) e `mb_lunar_corridor` (9 × 3 × 49) mantêm os modelos da ilha-02, as posições, a rotação e o piso do laboratório. A casca `lua_casca` (59 × 59 × 52) enquadra o reator e a escada no miolo. As quatro alas, o tanque e a antena ocupam a câmara da Lua de raio 110. A abertura do modelo está voltada para sul, com calcita nas bordas, depressões crateradas de andesito e pedra clara e pontos ciano no interior. O gerador ajusta a casca aos blocos existentes da biblioteca da ilha-02, incluindo a folga para circulação e para o reator.
+
+A releitura do NBT confirmou a transferência de um único perfil, os modelos das duas bibliotecas e zero blocos da casca nas posições protegidas do laboratório. `SmpSkyHell.placeData` ainda bloqueia a sobreposição horizontal entre as duas peças. A parede sul da Lua exterior ainda precisa expor a câmara de frente. Os dois ajustes estão solicitados na caixa ilha-03.
+
+**Prova em jogo após integração.** Fotografar primeiro a Lua de fora a sul, com a silhueta completa e a abertura iluminada, e depois em três quartos para ler a casca e as crateras. Seguir as balizas pelo piso Y=150 até a escada, passar sob a borda da casca sem salto no vazio e visitar as quatro alas, os suprimentos, o reator e a antena.
+
+[Referência do autor](../../references/conceitos/ilha_da_lua.jpg) · [Prévia combinada da casca e do laboratório](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/lua-03c-comparacao.jpg>).

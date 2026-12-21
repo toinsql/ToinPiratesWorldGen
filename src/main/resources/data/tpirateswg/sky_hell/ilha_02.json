@@ -1,34 +1,6 @@
 {
   "sky": [
     {
-      "id": "ilha_da_lua",
-      "loot": "minecraft:chests/end_city_treasure",
-      "pieces": [
-        {
-          "model": "mb_lunar_lab",
-          "library": "sky_hell_ilha_02",
-          "dx": 0,
-          "dz": 0,
-          "turn": 2,
-          "support": "minecraft:smooth_quartz",
-          "supportDepth": 12,
-          "mode": "floating",
-          "y": 151
-        },
-        {
-          "model": "mb_lunar_corridor",
-          "library": "sky_hell_ilha_02",
-          "dx": 0,
-          "dz": 72,
-          "mode": "floating",
-          "y": 151,
-          "turn": 0
-        }
-      ],
-      "discoveries": [],
-      "pickDiscoveries": 0
-    },
-    {
       "id": "ilha_das_baleias_voadoras",
       "loot": "minecraft:chests/shipwreck_supply",
       "pieces": [
