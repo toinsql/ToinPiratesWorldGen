@@ -151,8 +151,8 @@ public final class SmpVolcanoRide {
             var d = driver();
             if (d != null && NetworkRegistry.hasChannel(d.connection, SmpVolcanoPath.TYPE.id())) {
                 PacketDistributor.sendToPlayer(d, new SmpVolcanoPath(true, to.x, to.y, to.z, v.x, v.y, v.z));
-                // O servidor acompanha o mesmo ponto sem reenviar posição ao cliente que dirige.
-                if (root != d) root.setPos(to.x, to.y, to.z);
+                // O servidor recebe a posição do próprio cliente. Mover o barco aqui também fazia o servidor
+                // somar o passo duas vezes e recusar cada pacote ('moved wrongly', milhões de avisos).
                 return;
             }
             Vec3 delta = to.subtract(root.position());
@@ -419,6 +419,15 @@ public final class SmpVolcanoRide {
             PacketDistributor.sendToPlayer(p, new SmpVolcanoPath(!done, at.x, at.y, at.z, done ? v.x : 0, done ? v.y : 0, done ? v.z : 0));
         }
         if (done) ride.pins.clear();
+    }
+
+    /** Para o QA: o jogador está preso ao convés de algum navio em viagem e a menos de 3 blocos do ponto. */
+    public static boolean pinned(ServerPlayer p) {
+        for (var ride : RIDES.values()) {
+            var off = ride.pins.get(p);
+            if (off != null && p.position().distanceTo(ride.carrier.position().add(off)) < 3) return true;
+        }
+        return false;
     }
 
     private static boolean crewHasTerrain(List<ServerPlayer> crew) {

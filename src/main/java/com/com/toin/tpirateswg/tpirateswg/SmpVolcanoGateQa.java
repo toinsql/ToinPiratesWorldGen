@@ -49,7 +49,10 @@ final class SmpVolcanoGateQa {
         ticks++;
         String tag = mode == Mode.SHIP ? "navio" : "barco";
         boolean hell = chart.atlas.realm((int) Math.floor(player.getX())) == SmpAtlas.HELL;
-        boolean aboard = mode == Mode.SHIP ? ship != null && !ship.isRemoved() && Sable.HELPER.getTrackingOrVehicleSubLevel(player) == ship
+        boolean onShip = ship != null && !ship.isRemoved();
+        // Durante o trilho o tripulante fica preso ao convés pelo cliente; fora dele vale o rastreio do Sable.
+        boolean aboard = mode == Mode.SHIP ? onShip && (Sable.HELPER.getTrackingOrVehicleSubLevel(player) == ship
+                || SmpVolcanoRide.riding(ship.getUniqueId()) && SmpVolcanoRide.pinned(player))
                 : player.getVehicle() != null && player.getVehicle().getId() == boatId;
         java.util.UUID key = mode == Mode.SHIP ? (ship == null ? null : ship.getUniqueId())
                 : player.getVehicle() == null ? null : player.getVehicle().getUUID();
