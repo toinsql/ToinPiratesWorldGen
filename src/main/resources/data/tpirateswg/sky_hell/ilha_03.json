@@ -66,8 +66,7 @@
         {
           "model": "nuvens_cascata_dourada",
           "library": "sky_hell_ilha_03",
-          "minRadius": 30,
-          "maxRadius": 42,
+          "minRadius": 33,
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 11
@@ -75,8 +74,7 @@
         {
           "model": "nuvens_buque_de_ametista",
           "library": "sky_hell_ilha_03",
-          "minRadius": 27,
-          "maxRadius": 38,
+          "minRadius": 28,
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 7
@@ -101,8 +99,7 @@
         {
           "model": "espelhos_fonte_prismatica",
           "library": "sky_hell_ilha_03",
-          "minRadius": 30,
-          "maxRadius": 42,
+          "minRadius": 33,
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 11
@@ -110,8 +107,7 @@
         {
           "model": "espelhos_lascas_refletoras",
           "library": "sky_hell_ilha_03",
-          "minRadius": 27,
-          "maxRadius": 38,
+          "minRadius": 28,
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 7
@@ -136,8 +132,7 @@
         {
           "model": "arco_iris_veio_luminoso",
           "library": "sky_hell_ilha_03",
-          "minRadius": 30,
-          "maxRadius": 42,
+          "minRadius": 33,
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 11
@@ -145,8 +140,7 @@
         {
           "model": "arco_iris_corredor_de_quartzo",
           "library": "sky_hell_ilha_03",
-          "minRadius": 27,
-          "maxRadius": 38,
+          "minRadius": 28,
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 7
