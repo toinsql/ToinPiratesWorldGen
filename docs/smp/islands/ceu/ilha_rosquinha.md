@@ -26,3 +26,7 @@ A ponte comprida com centro ocupado prejudicava o vazio do caderno. A distribui�
 A ilha-06 confirmou raio de 260 e abertura aproximada de 107 a 117 blocos. A ponte estreita e arqueada tem 255 blocos de comprimento, guarda-corpos e dois acessos que avançam sobre a borda do aro. Quatro lotes de terra foram recuados à faixa de cerca de 183 blocos do centro. O mirante recebe torre transitável e bandeira vermelha. Golden Bridge Ca U Va Ng with Stone Hands, da biblioteca F:/Structure Pack, foi examinado em 3D (93 × 48 × 68) e descartado pelo terreno embutido, vão menor e caráter de ponte monumental de pedra. Permissão de redistribuição não verificada.
 
 Percorri os dois acessos na malha do NBT. Conferir a conexão dos desembarques com o aro natural, pois o modelo usa altura absoluta e a borda varia com a seed.
+
+## CI-2112-QA1 · Retorno da principal
+
+A revisão do atlas 0040092 mudou o raio de 260 para 140. O ramo do terreno consultado dá borda interna de 60,2 ± 5 e externa de 135 ± 7 antes dos recortes. Encurtei a ponte para 167 blocos, com faixa central em Y143 e dois acessos altos em torno de Y163. Torre e três pontos no aro entre 86 e 96 blocos do centro. A malha passa de um desembarque ao outro. A leitura do furo e a integração dos desembarques com terreno e vegetação pertencem à conferência da principal e de ilha-06.

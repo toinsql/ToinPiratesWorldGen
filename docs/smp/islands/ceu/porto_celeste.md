@@ -25,3 +25,7 @@ As quatro peças WDA se encaixaram sem corte do casco. O porto de Steampunk Sky 
 O Heavenly Conqueror manteve o casco e a rampa, com envelope listrado branco e vermelho, amarras, terminal coberto e píer frontal de madeira e quartzo. O dirigível de Shulkr exige componentes Eureka e não substitui o casco WDA. [Dirigível examinado](https://www.shulkr.com/fr/schematics/1uhBAQdgZ68E/airship)
 
 A verificação dos blocos confirmou as quatro posições de moradores e o caminho da praça ao convés. Conferir a chegada pela Cachoeira, a borda natural, o armazém e o navio na mesma vista das sakuras. Sinalização textual adiada pela principal.
+
+## CI-2112-QA1 · Retorno da principal
+
+Cais compacto de 126 × 70 × 126, terminal e navio listrado deslocados em direção à borda, com quatro posições de aldeões no patamar e acesso da praça até a ponta do cais e o convés. A aproximação passa por só um acesso estreito no lado de terra. Conferir a visão a partir da Cachoeira, o patamar em relação à borda e a silhueta a partir do lado do dirigível.

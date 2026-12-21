@@ -30,3 +30,7 @@ As fachadas T&T são diferentes pelo porte, telhado e ofício. Foram adaptadas p
 A bolsa recebeu escadaria processional, pórtico de ouro e quartzo, cúpula dourada, lanternins e roda solar. Os sete edifícios dos acervos preservam interiores e ofícios. O palácio decorativo do Structure Pack ficou fora por não oferecer a composição de um mercado habitado com oito funções distintas.
 
 Conferi nos blocos o acesso da escadaria ao salão. A principal implementará moradores sem guardas hostis nas áreas civis. Conferir no salvo a densidade de arcadas e sacadas, as rotas entre as cotas dos lotes e o encontro com a rocha e as quedas de água do conceito.
+
+## CI-2112-QA1 · Retorno da principal
+
+A escadaria branca, a cúpula e roda douradas e os lanternins do palácio são o marco principal. Acrescentei a fundação em pilares de calcita, abri o pátio civil ao céu e liguei o plinto a pórticos laterais mais baixos. Os telhados residenciais recebem cobre e terracota amarela, retomando a paleta do palácio. Preservadas as nove vagas de moradores da principal. Conferir a chegada pelo palácio, a ligação dos ofícios e se os aldeões das casas menores aparecem no piso utilizável.
