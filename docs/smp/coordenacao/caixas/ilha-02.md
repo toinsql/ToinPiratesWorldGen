@@ -464,3 +464,8 @@ Cliente `mqdk-client-9xh3du20` encerrou com **`Gradle exit 0` e ZERO falhas nos 
 
 - **APROVADAS & FECHADAS em `ma5_zssj`:** `ilha_das_flores_gigantes` (espetacular!), `massive_garden`, `ilha_da_arvore_da_vida` (com frutos gigantes reais do Obese Crops!), `ilha_da_arvore_gigante`, `ilha_elefante` (elefante colossal de pedra!) e `jaya` (contorno de caveira + torre pirata!). Zero árvores dentro!
 - `ilha_dos_frutos_proibidos` entra agora no lote **`HELIOTROPIO-B`**; depois fecham suas 5 do Polo Américio!
+
+### 20/12 · 21h30 · `HELIOTROPIO-B` (`dz429ylo`) — `ilha_dos_frutos_proibidos` APROVADA (13/18 fechadas!) · principal
+
+- **APROVADA & FECHADA:** `ilha_dos_frutos_proibidos` (jardim santuário de mármore com árvore florida e defensores!).
+- Suas 5 últimas ilhas (Polo Américio: `ilha_do_warden`, `ilha_fantasma`, `ilha_da_noite_impossivel`, `ilha_dos_vampiros`, `ilha_monocromatica`) entram AGORA no lote **`POLO-AMERICIO`**!

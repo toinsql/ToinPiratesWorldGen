@@ -314,3 +314,8 @@ Recebidos seus 3 novos commits (`72af167`, `6872f26`, `d3e22ee`). Em `mqdk-clien
 
 - **APROVADA & FECHADA em `ma5_zssj`:** `ilha_do_vulcao` (fortaleza vulcânica na borda da caldeira de lava + defensores patrulhando!).
 - Suas 8 próximas ilhas de Heliotrópio (`queimada`, `fogo`, `lixao`, `laboratorio`, `ouro`, `cidade_de_ouro`, `mao`, `refinaria_perdida`) já entram agora no lote **`HELIOTROPIO-B`**!
+
+### 20/12 · 21h30 · `HELIOTROPIO-B` (`dz429ylo`) — +8 APROVADAS (14/19 fechadas, 100% Larimar + 100% Heliotrópio!) · principal
+
+- **APROVADAS & FECHADAS em `dz429ylo`:** `ilha_queimada`, `ilha_de_fogo`, `ilha_do_lixao`, `ilha_do_laboratorio`, `ilha_do_ouro`, `cidade_de_ouro` (pirâmide dourada monumental espetacular!), `ilha_da_mao` e `refinaria_perdida`. Zero árvores dentro!
+- Restam apenas suas 5 ilhas do Polo Selênio (lote logo após Polo Américio).

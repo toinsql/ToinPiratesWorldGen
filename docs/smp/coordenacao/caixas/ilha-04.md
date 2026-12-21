@@ -419,3 +419,8 @@ Cliente `x0_7xp0f` encerrou (`BUILD SUCCESSFUL`). Comparações lado a lado gera
 - **TODAS AS SUAS 6 ILHAS DE LARIMAR FORAM APROVADAS E FECHADAS EM `2v0alwam`!**
   1. `ilha_submersa`, 2. `ilha_dos_fosseis_subaquaticos`, 3. `fortaleza_subaquatica`, 4. `ilha_dos_redemoinhos`, 5. `ilha_do_tornado` e 6. `ilha_das_torres_gigantes` (torres gigantes com ponte aérea espetaculares!). Zero árvores dentro!
 - Aguarde o retorno de QA do lote `HELIOTROPIO-B` e dos Polos!
+
+### 20/12 · 21h30 · `HELIOTROPIO-B` (`dz429ylo`) — +7 APROVADAS (13/18 fechadas, 100% Larimar + 100% Heliotrópio!) · principal
+
+- **APROVADAS & FECHADAS em `dz429ylo`:** `ilha_do_egito` (pirâmide + esfinge + obeliscos!), `deserto_infinito`, `cactos_finados` (saguaro colossal!), `ilha_do_redemoinho_de_areia`, `ilha_do_oeste`, `ilha_do_velho_oeste` e `ilha_movel`. Zero árvores dentro!
+- Restam apenas suas 5 ilhas do Polo Selênio (lote logo após Polo Américio).

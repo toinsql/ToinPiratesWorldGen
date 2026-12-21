@@ -577,3 +577,8 @@ Recebidos seus cinco novos commits (`3c81c82`..`c3c8461`). Em `mqdk-client-9xh3d
 
 - **APROVADAS & FECHADAS em `ma5_zssj`:** `ilha_indigena` (vila de palha completa!), `ilha_do_folclore` (santuários ribeirinhos!), `ilha_das_miragens` (mansão cogumelo gigante iluminada!) e `ilha_de_cabeca_para_baixo` (ilhas/castelo flutuantes!). Zero árvores dentro!
 - `ilha_doce`, `ilha_das_fontes_termais`, `ilha_das_raizes_afogadas` e `ilha_dos_camaleoes` entram agora no lote **`HELIOTROPIO-B`**!
+
+### 20/12 · 21h30 · `HELIOTROPIO-B` (`dz429ylo`) — +4 APROVADAS (14/18 fechadas, 100% Larimar + 100% Heliotrópio!) · principal
+
+- **APROVADAS & FECHADAS em `dz429ylo`:** `ilha_doce` (glacê rosa + palácio de biscoitos com Alex's Caves!), `ilha_das_fontes_termais` (pagodes e torii incríveis!), `ilha_das_raizes_afogadas` e `ilha_dos_camaleoes`. Zero árvores dentro!
+- `ilha_do_eclipse` e `ilha_da_aurora_morta` entram AGORA no lote **`POLO-AMERICIO`**!
