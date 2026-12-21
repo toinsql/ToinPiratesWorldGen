@@ -160,7 +160,27 @@ public final class SmpVolcanoRide {
         }
         public boolean jump(BlockPos s, List<ServerPlayer> crew) {
             protect();
-            boolean ok = SmpVolcanoGate.translateEntity(root, s.getX(), s.getY(), s.getZ(), Vec3.ZERO);
+            boolean ok;
+            if (root instanceof ServerPlayer) {
+                ok = SmpVolcanoGate.translateEntity(root, s.getX(), s.getY(), s.getZ(), Vec3.ZERO);
+            } else {
+                // Como o /tp do jogo com veículo: no mesmo tick move o veículo, leva cada jogador e o
+                // recoloca no mesmo assento. Na fumaça, o cliente não chega a desenhar um tick fora do barco.
+                var riders = new ArrayList<Entity>(root.getPassengers());
+                var level = (ServerLevel) root.level();
+                root.ejectPassengers();
+                root.teleportTo(root.getX() + s.getX(), root.getY() + s.getY(), root.getZ() + s.getZ());
+                for (var rider : riders) {
+                    if (rider instanceof ServerPlayer p) {
+                        p.teleportTo(level, p.getX() + s.getX(), p.getY() + s.getY(), p.getZ() + s.getZ(), p.getYRot(), p.getXRot());
+                    } else {
+                        rider.teleportTo(rider.getX() + s.getX(), rider.getY() + s.getY(), rider.getZ() + s.getZ());
+                    }
+                    rider.startRiding(root, true);
+                    rider.fallDistance = 0;
+                }
+                ok = true;
+            }
             var d = driver();
             // O cliente que dirige recebe a nova posicao antes de relatar a antiga de novo.
             if (d != null && NetworkRegistry.hasChannel(d.connection, SmpVolcanoPath.TYPE.id()))

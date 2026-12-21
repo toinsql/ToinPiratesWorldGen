@@ -229,7 +229,11 @@ public final class NaturalClientQa {
          client.stop();
          return;
       }
-      if (client.screen != null && !guide && !market) return;
+      if (client.screen != null && !guide && !market) {
+         if (Boolean.getBoolean("tpirateswg.volcanoGateQa") && client.level != null && client.level.getGameTime() % 40 == 0)
+            LogUtils.getLogger().warn("SMP volcano gate QA screen open: {}", client.screen.getClass().getName());
+         return;
+      }
       if (market && (client.screen == null || client.screen instanceof MerchantScreen)) {
          SmpClientQaMarket.tick(client, server);
          return;
@@ -238,7 +242,11 @@ public final class NaturalClientQa {
          SmpClientQaGuide.tick(client, server);
          return;
       }
-      if (client.screen != null) return;
+      if (client.screen != null) {
+         if (Boolean.getBoolean("tpirateswg.volcanoGateQa") && client.level != null && client.level.getGameTime() % 40 == 0)
+            LogUtils.getLogger().warn("SMP volcano gate QA screen open: {}", client.screen.getClass().getName());
+         return;
+      }
       if (Boolean.getBoolean("tpirateswg.volcanoGateQa") && SmpVolcanoGateQa.tick(client, server, PREFIX)) return;
       if (SMP_QA && !APPROACHES && !INTERIORS && !DISTRICTS && !BEACHES
             && !(COAST_QA && SmpClientQa.readyForSurvey())) {
