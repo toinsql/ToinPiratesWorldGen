@@ -396,7 +396,7 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
         boolean inLavaRiver(int x, int z) {
             return atlas.version == 2 && atlas.realm(x) == HELL
                     && Math.abs(x - hellCoreX) <= HELL_RIVER_HALF_WIDTH
-                    && z >= hellCoreZ + 165 && z <= hellEntryZ - 790;
+                    && z >= hellCoreZ + 165 && z <= hellEntryZ - 700;
         }
 
         Site findSite(String id) {

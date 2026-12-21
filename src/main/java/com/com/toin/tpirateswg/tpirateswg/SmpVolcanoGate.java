@@ -32,7 +32,6 @@ final class SmpVolcanoGate {
     static final int TUBE_HEIGHT = 14;
     static final double DECK = 63.2;
     static final int SPIRE_RADIUS = 64;
-    static final int DOCK_RADIUS = 36;
 
     private SmpVolcanoGate() {}
 
@@ -56,11 +55,10 @@ final class SmpVolcanoGate {
     static Vec3 b1(SmpAtlas.Chart c) { return new Vec3(c.hellEntryX + .5, 240, c.hellEntryZ - 24); }
     /** Pé da calha. */
     static Vec3 b2(SmpAtlas.Chart c) { return new Vec3(c.hellEntryX + .5, 66, c.hellEntryZ - 700); }
-    /** Dentro da doca. */
-    static Vec3 b3(SmpAtlas.Chart c) { return new Vec3(c.hellEntryX + .5, DECK, c.hellEntryZ - 728); }
-    static double dockZ(SmpAtlas.Chart c) { return c.hellEntryZ - 740; }
-    /** O Rio de Lava começa ao norte da doca. */
-    static int riverStartZ(SmpAtlas.Chart c) { return c.hellEntryZ - 790; }
+    /** Já no Rio de Lava reto, rumo ao Núcleo. */
+    static Vec3 b3(SmpAtlas.Chart c) { return new Vec3(c.hellEntryX + .5, DECK, c.hellEntryZ - 740); }
+    /** O Rio de Lava começa no pé da calha. */
+    static int riverStartZ(SmpAtlas.Chart c) { return c.hellEntryZ - 700; }
 
     static BlockPos shift(SmpAtlas.Chart c) {
         Vec3 d = b0(c).subtract(a2(c));
@@ -105,22 +103,16 @@ final class SmpVolcanoGate {
             int top = (int) (272 + 14 * n - 30 * Math.max(0, ds - edge + 18) / 18);
             return new SmpTerrain.Column(-64, top, Blocks.BASALT, n > .35 ? Blocks.MAGMA_BLOCK : Blocks.BLACKSTONE, Blocks.LAVA, false);
         }
-        // Doca de água ao pé da calha
-        double dd = Math.hypot(dx, z - dockZ(c));
-        if (dd <= DOCK_RADIUS || Math.abs(dx) <= TUBE && z >= dockZ(c) && z <= b2(c).z)
-            return new SmpTerrain.Column(-64, 50, Blocks.OBSIDIAN, Blocks.BLACKSTONE, Blocks.WATER, false);
-        if (dd <= DOCK_RADIUS + 6)
-            return new SmpTerrain.Column(-64, 67, Blocks.OBSIDIAN, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.LAVA, false);
         // Crista com a calha no topo
         Vec3 top = b1(c), foot = b2(c);
         if (z <= top.z && z >= foot.z) {
             int deck = (int) Math.floor(chuteY(c, z));
             int ax = Math.abs(dx);
             if (ax <= TUBE) return new SmpTerrain.Column(-64, deck - 2, Blocks.BASALT, Blocks.MAGMA_BLOCK, Blocks.LAVA, false);
-            if (ax <= TUBE + 3) return new SmpTerrain.Column(-64, deck + 2, Blocks.BASALT, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.LAVA, false);
+            if (ax <= TUBE + 2) return new SmpTerrain.Column(-64, deck, Blocks.BASALT, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.LAVA, false); // borda baixa: a vista passa por cima
             double spread = 10 + 8 * (deck - 66) / 174.0;
-            if (ax <= TUBE + 3 + spread) {
-                double f = (ax - TUBE - 3) / spread;
+            if (ax <= TUBE + 2 + spread) {
+                double f = (ax - TUBE - 2) / spread;
                 int h = (int) (deck - 1 - (deck - 70) * f * f + 3 * n);
                 return new SmpTerrain.Column(-64, h, Blocks.BASALT, Blocks.BASALT, Blocks.LAVA, false);
             }

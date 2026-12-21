@@ -34,12 +34,12 @@ import org.joml.Vector3d;
  * Descida em trilho pela Garganta do Vulcão. Quem entra no lago de lava pelo canal é conduzido pelo túnel,
  * para dentro da fumaça; ali o conjunto inteiro é transladado para a agulha do Inferno e fica parado na
  * fumaça até o cliente de cada tripulante ter o terreno ao redor. Depois sai pela face da agulha e desce a
- * calha até a doca. A volta é o mesmo trajeto ao contrário, entrando na calha pela doca.
+ * calha direto para o Rio de Lava reto até o Núcleo. A volta é o mesmo trajeto ao contrário, entrando na calha pelo rio.
  */
 @EventBusSubscriber(modid = tpirateswg.MODID)
 public final class SmpVolcanoRide {
     private static final TicketType<UUID> RIDE = TicketType.create("tpirateswg:volcano_ride", UUID::compareTo, 200);
-    private static final double FOG_BEFORE = 110, FOG_AFTER = 100;
+    private static final double FOG_BEFORE = 170, FOG_AFTER = 120;
     private static final Map<UUID, Ride> RIDES = new HashMap<>();
     private static final Map<UUID, Vec3> LAST = new HashMap<>();
     private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
@@ -63,9 +63,22 @@ public final class SmpVolcanoRide {
     static final class ShipCarrier implements Carrier {
         final ServerSubLevel ship;
         final Quaterniond orientation;
+        final Quaterniond tilt = new Quaterniond();
         ShipCarrier(ServerSubLevel ship) {
             this.ship = ship;
             orientation = new Quaterniond(ship.logicalPose().orientation());
+        }
+        /** Inclina o casco na direção da rampa, suavemente. */
+        private Quaterniond pose(Vec3 velocity) {
+            var target = new Quaterniond();
+            double h = Math.hypot(velocity.x, velocity.z);
+            if (h > 1e-3 && velocity.length() > 1e-3) {
+                var flat = new Vector3d(velocity.x / h, 0, velocity.z / h);
+                var along = new Vector3d(velocity.x, velocity.y, velocity.z).normalize();
+                target.rotationTo(flat, along);
+            }
+            tilt.slerp(target, .12);
+            return new Quaterniond(tilt).mul(orientation);
         }
         public UUID key() { return ship.getUniqueId(); }
         public Vec3 position() { var p = ship.logicalPose().position(); return new Vec3(p.x(), p.y(), p.z()); }
@@ -88,11 +101,12 @@ public final class SmpVolcanoRide {
         public void step(Vec3 to, Vec3 velocity) {
             Vec3 d = to.subtract(position());
             var lin = new Vector3d(velocity.x, velocity.y, velocity.z);
+            var shipPose = pose(velocity);
             for (var part : parts()) {
                 var body = RigidBodyHandle.of(part);
                 if (!body.isValid()) continue;
                 var p = part.logicalPose().position();
-                var o = part == ship ? orientation : new Quaterniond(part.logicalPose().orientation());
+                var o = part == ship ? shipPose : new Quaterniond(part.logicalPose().orientation());
                 body.teleport(new Vector3d(p.x() + d.x, p.y() + d.y, p.z() + d.z), o);
                 part.updateBoundingBox();
                 part.forceUpdateGlobalBounds();
@@ -102,7 +116,7 @@ public final class SmpVolcanoRide {
             }
         }
         public boolean jump(BlockPos s) { return SmpTransit.translateAssembly(ship, s.getX(), s.getY(), s.getZ()); }
-        public void release(Vec3 velocity) { step(position(), velocity); }
+        public void release(Vec3 velocity) { tilt.identity(); step(position(), velocity); }
     }
 
     static final class EntityCarrier implements Carrier {
@@ -123,11 +137,13 @@ public final class SmpVolcanoRide {
             if (root instanceof ServerPlayer p) return p;
             return root.getControllingPassenger() instanceof ServerPlayer p ? p : null;
         }
+        /** Sem imunidade: so evita dano de queda falso por ser movido pelo trilho. */
         private void protect() {
-            root.setInvulnerable(true);
-            root.clearFire();
+            // Sem fisica no servidor durante o trilho: o servidor aceita a posicao que o cliente que dirige
+            // relata, em vez de recalcular colisao e devolver o barco (os avisos 'moved wrongly').
+            root.noPhysics = true;
             root.fallDistance = 0;
-            for (var e : root.getIndirectPassengers()) { e.clearFire(); e.fallDistance = 0; }
+            for (var e : root.getIndirectPassengers()) e.fallDistance = 0;
         }
         public void step(Vec3 to, Vec3 velocity) {
             protect();
@@ -144,15 +160,20 @@ public final class SmpVolcanoRide {
         }
         public boolean jump(BlockPos s) {
             protect();
-            return SmpVolcanoGate.translateEntity(root, s.getX(), s.getY(), s.getZ(), Vec3.ZERO);
+            boolean ok = SmpVolcanoGate.translateEntity(root, s.getX(), s.getY(), s.getZ(), Vec3.ZERO);
+            var d = driver();
+            // O cliente que dirige recebe a nova posicao antes de relatar a antiga de novo.
+            if (d != null && NetworkRegistry.hasChannel(d.connection, SmpVolcanoPath.TYPE.id()))
+                PacketDistributor.sendToPlayer(d, new SmpVolcanoPath(true, root.getX(), root.getY(), root.getZ(), 0, 0, 0));
+            return ok;
         }
         public void release(Vec3 velocity) {
             Vec3 v = velocity.scale(1 / 20.0);
             var d = driver();
             if (d != null && NetworkRegistry.hasChannel(d.connection, SmpVolcanoPath.TYPE.id()))
                 PacketDistributor.sendToPlayer(d, new SmpVolcanoPath(false, root.getX(), root.getY(), root.getZ(), v.x, v.y, v.z));
+            root.noPhysics = false;
             root.setDeltaMovement(v);
-            root.setInvulnerable(wasInvulnerable);
             root.hurtMarked = true;
         }
     }
@@ -167,7 +188,7 @@ public final class SmpVolcanoRide {
         final BlockPos shift;
         double s, speed = 6;
         int hold = -1;
-        float fog = -1;
+        float fog = -1, shake = -1;
         final Set<UUID> notified = new HashSet<>();
 
         Ride(Carrier carrier, List<Vec3> points, int jumpIndex, BlockPos shift) {
@@ -259,7 +280,7 @@ public final class SmpVolcanoRide {
                     && p.z <= chart.volcanoZ + SmpVolcanoGate.PIT + 10 && p.z >= chart.volcanoZ + SmpVolcanoGate.PIT + 2
                     && p.z < last.z) {
                 start(level, forward(chart, carrier));
-            } else if (hell && Math.abs(p.x - chart.hellEntryX) <= SmpVolcanoGate.TUBE + 1 && p.y > 56 && p.y < 74
+            } else if (hell && Math.abs(p.x - chart.hellEntryX) <= SmpVolcanoGate.TUBE + 1 && p.y > 40 && p.y < 74
                     && p.z >= SmpVolcanoGate.b2(chart).z - 16 && p.z <= SmpVolcanoGate.b2(chart).z - 4 && p.z > last.z) {
                 start(level, back(chart, carrier));
             }
@@ -274,7 +295,7 @@ public final class SmpVolcanoRide {
                 it.remove();
                 COOLDOWN.put(ride.carrier.key(), now + 60);
                 level.getChunkSource().removeRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.getLast())), 3, ride.carrier.key());
-                for (var p : ride.carrier.crew()) smoke(p, 0);
+                for (var p : ride.carrier.crew()) smoke(p, 0, 0);
             }
         }
     }
@@ -294,23 +315,20 @@ public final class SmpVolcanoRide {
         // Destino carregado antes de a proa chegar à fumaça.
         level.getChunkSource().addRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.get(ride.jumpIndex + 1))), 3, ride.carrier.key());
         level.getChunkSource().addRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.getLast())), 3, ride.carrier.key());
-        tpirateswg.LOGGER.info("SMP volcano ride start {} {} m", ride.carrier.key(), (int) ride.total());
+        tpirateswg.LOGGER.warn("SMP volcano ride start {} {} m", ride.carrier.key(), (int) ride.total());
     }
 
     /** @return false quando a descida terminou ou foi abandonada. */
     private static boolean advance(ServerLevel level, Ride ride) {
         Carrier c = ride.carrier;
         if (!c.valid() || c.crew().isEmpty()) return false;
-        for (var p : c.crew()) {
-            p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 80, 0, false, false));
-            p.fallDistance = 0;
-        }
+        for (var p : c.crew()) p.fallDistance = 0;
         if (ride.hold >= 0) {
             // Parado na fumaça até cada cliente ter recebido os chunks em volta.
             ride.hold++;
             c.step(ride.point(ride.s), Vec3.ZERO);
             if (ride.hold < 10 || (ride.hold < 120 && !crewHasTerrain(c.crew()))) return true;
-            tpirateswg.LOGGER.info("SMP volcano ride terrain ready after {} ticks", ride.hold);
+            tpirateswg.LOGGER.warn("SMP volcano ride terrain ready after {} ticks", ride.hold);
             ride.hold = -1;
             ride.speed = 4;
         }
@@ -336,7 +354,7 @@ public final class SmpVolcanoRide {
         if (ride.s >= ride.total()) {
             Vec3 dir = ride.tangent(ride.total() - 1);
             c.release(new Vec3(dir.x, 0, dir.z).scale(6));
-            tpirateswg.LOGGER.info("SMP volcano ride arrived {} at {}", c.key(), c.position());
+            tpirateswg.LOGGER.warn("SMP volcano ride arrived {} at {}", c.key(), c.position());
             return false;
         }
         return true;
@@ -355,14 +373,19 @@ public final class SmpVolcanoRide {
 
     private static void sendFog(Ride ride) {
         float f = ride.fog(ride.s);
-        if (Math.abs(f - ride.fog) < .02f && f != 0 && f != 1) return;
+        // Tremor: forte na fumaça, médio nas rampas, leve no lago e na doca.
+        Vec3 t = ride.tangent(ride.s);
+        float slope = (float) Math.min(1, Math.abs(t.y) * 3);
+        float shake = ride.hold >= 0 ? .7f : Math.max(f, .25f + .45f * slope * (float) (ride.speed / 16));
+        if (Math.abs(f - ride.fog) < .02f && Math.abs(shake - ride.shake) < .04f && f != 0 && f != 1) return;
         ride.fog = f;
-        for (var p : ride.carrier.crew()) smoke(p, f);
+        ride.shake = shake;
+        for (var p : ride.carrier.crew()) smoke(p, f, shake);
     }
 
-    static void smoke(ServerPlayer p, float strength) {
+    static void smoke(ServerPlayer p, float strength, float shake) {
         if (NetworkRegistry.hasChannel(p.connection, SmpVolcanoSmoke.TYPE.id()))
-            PacketDistributor.sendToPlayer(p, new SmpVolcanoSmoke(strength));
+            PacketDistributor.sendToPlayer(p, new SmpVolcanoSmoke(strength, shake));
     }
 
     static boolean riding(UUID key) {
