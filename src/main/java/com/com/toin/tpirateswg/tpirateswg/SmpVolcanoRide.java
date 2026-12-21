@@ -191,6 +191,9 @@ public final class SmpVolcanoRide {
         float fog = -1, shake = -1;
         final List<ServerPlayer> crew = new ArrayList<>();
         int lonely;
+        /** Tripulantes em pé no navio, presos ao convés no cliente logo depois do salto. */
+        final Map<ServerPlayer, Vec3> pins = new HashMap<>();
+        int pinTicks;
 
         /** Tripulação fixada no início; só conta quem segue vivo, conectado e perto do veículo. */
         List<ServerPlayer> crew() {
@@ -338,6 +341,7 @@ public final class SmpVolcanoRide {
             if (++ride.lonely > 40) { tpirateswg.LOGGER.warn("SMP volcano ride lost its crew {}", c.key()); return false; }
         } else ride.lonely = 0;
         for (var p : crew) p.fallDistance = 0;
+        pin(ride);
         if (ride.hold >= 0) {
             // Parado na fumaça até cada cliente ter recebido os chunks em volta.
             ride.hold++;
@@ -351,6 +355,11 @@ public final class SmpVolcanoRide {
         if (ride.s < ride.jumpAt() && next >= ride.jumpAt()) {
             Vec3 there = ride.point(ride.jumpAt());
             c.step(there, Vec3.ZERO);
+            if (c instanceof ShipCarrier) {
+                // O cliente ainda não tem o navio no destino: sem isto o tripulante cai pelo convés.
+                for (var p : crew) if (!p.isPassenger()) ride.pins.put(p, p.position().subtract(c.position()));
+                ride.pinTicks = 0;
+            }
             if (!c.jump(ride.shift, crew)) {
                 tpirateswg.LOGGER.warn("SMP volcano ride refused jump {}", c.key());
                 return false;
@@ -373,6 +382,22 @@ public final class SmpVolcanoRide {
             return false;
         }
         return true;
+    }
+
+    /** Mantém cada tripulante preso ao convés no próprio cliente até o navio aparecer lá. */
+    private static void pin(Ride ride) {
+        if (ride.pins.isEmpty()) return;
+        boolean done = ride.hold < 0 && ++ride.pinTicks > 40;
+        Vec3 ship = ride.carrier.position();
+        Vec3 v = ride.tangent(ride.s).scale(ride.speed / 20.0);
+        for (var e : ride.pins.entrySet()) {
+            var p = e.getKey();
+            if (!NetworkRegistry.hasChannel(p.connection, SmpVolcanoPath.TYPE.id())) continue;
+            Vec3 at = ship.add(e.getValue());
+            p.fallDistance = 0;
+            PacketDistributor.sendToPlayer(p, new SmpVolcanoPath(!done, at.x, at.y, at.z, done ? v.x : 0, done ? v.y : 0, done ? v.z : 0));
+        }
+        if (done) ride.pins.clear();
     }
 
     private static boolean crewHasTerrain(List<ServerPlayer> crew) {

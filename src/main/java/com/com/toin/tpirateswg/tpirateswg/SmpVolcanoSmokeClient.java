@@ -10,6 +10,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
 /**
@@ -42,9 +43,9 @@ public final class SmpVolcanoSmokeClient {
             mc.level.playLocalSound(eye.x, eye.y - 3, eye.z, RANDOM.nextBoolean() ? SoundEvents.LAVA_AMBIENT : SoundEvents.BASALT_BREAK,
                     SoundSource.AMBIENT, .6f + shake, .5f + RANDOM.nextFloat() * .3f, false);
         if (current < .03f) return;
-        int n = (int) (current * 30);
+        int n = (int) (current * 70);
         for (int i = 0; i < n; i++) {
-            double r = 1.5 + RANDOM.nextDouble() * 9;
+            double r = .6 + RANDOM.nextDouble() * 6;
             double a = RANDOM.nextDouble() * Math.PI * 2;
             double x = eye.x + Math.cos(a) * r, y = eye.y + (RANDOM.nextDouble() - .45) * 7, z = eye.z + Math.sin(a) * r;
             var type = i % 5 == 0 ? ParticleTypes.CAMPFIRE_SIGNAL_SMOKE : i % 2 == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.LARGE_SMOKE;
@@ -52,6 +53,27 @@ public final class SmpVolcanoSmokeClient {
                     (RANDOM.nextDouble() - .5) * .04);
             if (i % 6 == 0) mc.level.addParticle(ParticleTypes.LAVA, x, y - 1, z, 0, 0, 0);
             if (i % 9 == 0) mc.level.addParticle(ParticleTypes.ASH, x, y, z, 0, 0, 0);
+        }
+    }
+
+    /** Camada de fumaça sobre a tela: quase opaca no auge, ondulando como fumaça que passa. */
+    @SubscribeEvent
+    static void onGui(RenderGuiEvent.Pre event) {
+        if (current < .02f) return;
+        var mc = Minecraft.getInstance();
+        double t = (mc.level == null ? 0 : mc.level.getGameTime()) + event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        float k = current * current * (3 - 2 * current);
+        float swirl = (float) (Math.sin(t * .21) * .5 + Math.sin(t * .53 + 1.7) * .3 + Math.sin(t * 1.1) * .2);
+        float alpha = Math.clamp(k * (.9f + .07f * swirl), 0f, .97f);
+        int a = (int) (alpha * 255), r = 66 + (int) (8 * swirl), g = 50, b = 44;
+        var gui = event.getGuiGraphics();
+        int w = gui.guiWidth(), h = gui.guiHeight();
+        gui.fill(0, 0, w, h, a << 24 | r << 16 | g << 8 | b);
+        // Faixas mais densas que sobem devagar, para a fumaça não parecer uma cor chapada.
+        for (int i = 0; i < 6; i++) {
+            int y = (int) (Math.floorMod((long) (t * (3 + i)) + i * 97L, h + 80) - 40);
+            int ba = (int) (alpha * 60) << 24;
+            gui.fill(0, h - y, w, h - y + 24 + i * 6, ba | 0x2A2220);
         }
     }
 

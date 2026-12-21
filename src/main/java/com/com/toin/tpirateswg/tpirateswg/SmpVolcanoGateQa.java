@@ -203,6 +203,11 @@ final class SmpVolcanoGateQa {
     private static boolean fail(Minecraft client, String why) {
         client.options.keyUp.setDown(false);
         LogUtils.getLogger().error("SMP volcano gate QA failed: {}", why);
+        if (mode == Mode.SHIP) { // o barco ainda roda mesmo se o navio reprovar
+            mode = Mode.BOAT; stage = 0; ticks = 0; lowest = 999; offDeck = 0;
+            tunnelShot = smokeShot = vistaShot = chuteShot = false;
+            return true;
+        }
         done = true;
         return false;
     }
