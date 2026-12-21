@@ -135,6 +135,9 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         return super.createState(structures, random, seed);
     }
 
+    private static final net.minecraft.resources.ResourceLocation OVERWORLD_RUINED_PORTAL =
+            net.minecraft.resources.ResourceLocation.withDefaultNamespace("ruined_portal");
+
     /** Aneis externos do Inferno (fora do Nucleo e do canal do rio). */
     private boolean hellRing(net.minecraft.world.level.ChunkPos cp) {
         var chart = source.chart();
@@ -800,7 +803,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
             var reg = registries.registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
             for (var structure : java.util.List.copyOf(chunk.getAllStarts().keySet())) {
                 var key = reg.getKey(structure);
-                if (key != null && key.getNamespace().equals("cataclysm"))
+                if (key != null && (key.getNamespace().equals("cataclysm") || key.equals(OVERWORLD_RUINED_PORTAL)))
                     chunk.setStartForStructure(structure, net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
                 else if (key != null && chunk.getStartForStructure(structure) != null && chunk.getStartForStructure(structure).isValid())
                     com.mojang.logging.LogUtils.getLogger().warn("SMP Hell structure {} at {} {}", key, chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ());
