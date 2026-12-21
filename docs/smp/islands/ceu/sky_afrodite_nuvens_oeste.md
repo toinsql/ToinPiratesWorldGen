@@ -1,13 +1,25 @@
-# Nuvens Oeste de Afrodite
+# Nuvens do Arco-Íris de Afrodite
 
-- **Ilha** · Arquipélago repetível elevado. Uma cisterna de nuvem e um refúgio partido dão motivo para buscar água e abrigo longe do desembarque.
-- **Peças** · Poço com patamar claro em lugar da massa de arenito flutuante e ruína acessível com baú.
-- **Vistas** · Vista superior entre ilhas brancas, aproximação de perfil ao poço e entrada da ruína.
-- **Prova de conclusão** · Percorrer entre poço e refúgio, encontrar o baú, verificar contenção da água, piso e apoios. Conferir que as outras ilhas do cluster continuam próximas e separadas.
+ID no preset `sky_afrodite_arco_iris`.
 
-## Seleção
+- **Ilha** · A cisterna é a parada central. O quartzo claro enquadra o caminho, e o veio dourado orienta a chegada.
+- **Peças** · Poço recortado de Moog’s Soaring, veio de cascatas âmbar e corredor entre dois grupos minerais.
+- **Vistas** · Aproximação passando pelo veio, vista da água do poço e caminho entre os cristais.
+- **Prova de conclusão** · Localizar o poço e os dois afloramentos, atravessar o corredor, verificar contenção da água e conferir os apoios nas bordas.
+
+## Seleção anterior e descartes
 
 - `oeste_poco_das_nuvens` · Moog’s Soaring Structures 2.3.1, `data/mss/structure/1_21_0/desert_well.nbt`, prévia `489d6154`. Recorte no plano inferior do reservatório. Removidos o maciço aéreo de pedra e os galhos de acácia. Superfície de quartzo e calcita.
 - `oeste_refugio_partido` · Moog’s Voyager Structures 5.2.1, `data/mvs/structure/1_21_0/ruins/small_ruin.nbt`, prévia `b2fdf00d`. 17×14×13, com peça parcialmente aberta, baú e contraste claro da nuvem.
 
 Comparei o poço desértico, os jardins suspensos e a mansão Witchisland em dois ângulos. Somente o poço funciona como parada pequena, e a ruína preserva o perfil de descoberta. Não foi importado terreno de outro mapa.
+
+## Correção após o QA `whb54818`
+
+`arco_iris_veio_luminoso` (23 × 28 × 16) e `arco_iris_corredor_de_quartzo` (23 × 18 × 15). A ruína saiu para liberar a circulação. A descoberta mantém o poço sem introduzir um segundo arco-íris.
+
+Os afloramentos foram construídos a partir da imagem que o autor enviou. Os montes de calcita e neve assentam só nas posições das peças e as cascatas usam vidro e blocos luminosos fixos. O solver escolhe posição e rotação por seed, pede três descobertas por ilha e preserva a geração compartilhada entre as peças.
+
+O catálogo de mods já tinha o geodo aproveitado e o `crystal/base.nbt` usado em outra ilha. Nos acervos de construções predominavam portais, ruínas ou peças para prospecção. A torre cristalina de `F:/Structure Pack` (21 × 44 × 29) apareceu nas duas vistas como construção com telhado azul sobre terreno gramado. Para a leitura de nuvem e cristal, descartei a árvore de praça do Phantom Node, o palácio pago identificado no Minecraft Schematics, a amostra 9 × 5 × 9 e a pagoda do Shulkr e a ilha maciça com dragão do Bloxelizer. Nenhum arquivo externo dessas páginas foi incorporado. [Phantom Node](https://market.phantom-node.com/post/amethyst-tree-a-3pi5kbb2) · [Minecraft Schematics](https://www.minecraft-schematics.com/schematic/29556/) · [Shulkr](https://www.shulkr.com/en/schematics/dMn2YxZciiDU/ametysth-build) · [Pagoda do Shulkr](https://www.shulkr.com/en/schematics/27PSen5IcTyb/floating-pagoda) · [Bloxelizer](https://bloxelizer.com/es/schematics/island-with-dragon)
+
+[Referência do autor](../../references/conceitos/sky_afrodite_nuvens.jpg) · [Prévia dos seis afloramentos](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-qa1-comparacao.jpg>) · [Prancha do QA anterior](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/qa1-recorte.jpg>). Validar o encaixe na nova base das ilhas em jogo.
