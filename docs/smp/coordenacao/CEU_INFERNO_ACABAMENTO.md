@@ -2,6 +2,12 @@
 
 Chefe: conta `principal`. Trabalhadoras: `ilha-01`..`ilha-06`. Ordens `CI-2112-01`..`CI-2112-06` nas caixas.
 
+> **DECISÕES DO AUTOR · 21/12 · 12h20 (prevalecem sobre a distribuição acima)**
+> 1. **Anéis do Inferno não devem ser super trabalhados:** são apenas biomas com estruturas geradas proceduralmente normais (peças prontas de mods, sorteadas pela grade). Nada de modelos próprios, cenografia ou paradas especiais. O Núcleo continua só Burning Arena + Ignis.
+> 2. **Céu = grupos de ilhas com UMA ilha no centro, que é o marco.** As vizinhas do grupo são ilhas de um único bioma repetível. Implementado pela principal em `690010f` (`SmpAtlas.SKY_GROUP_BIOME`): Claro e Branco 5 vizinhas, Afrodite 4. Pares que dividem bioma ficam em grupos vizinhos: `porto_celeste`+`inicio_do_arco_iris` (sakura), `ilha_do_deus_do_mar_branco`+`arena_glacial` (snowblossom), `ilha_dos_anjos_biblicos`+`prisao_da_divindade` (nuvens).
+> 3. **IDs reais de Afrodite no preset:** `sky_afrodite_nuvens`, `sky_afrodite_espelhos`, `sky_afrodite_arco_iris` (os nomes `_sul/_leste/_oeste` deste documento estavam errados). `final_do_arco_iris` é do mar Afrodite.
+> 4. **Referências do autor importadas:** `docs/smp/references/conceitos/<id>.jpg` para os 16 marcos, 6 IDs do Inferno, `sky_afrodite_nuvens` e `ilha_flutuante_formato` (formato geral das ilhas do Céu).
+
 ## Por que reabrir
 
 A implementação funcional (`99f12de` + `dedf9e0`, QA `kx0x0e9n`) está correta em **posição e regras** (alinhamento Vulcão → Rio → Núcleo, Ignis vivo, 4 Angel Pieces, travessia). O **visual e o conteúdo** ficaram muito abaixo do padrão Pequeninos / Campos de Trevo exigido pelo autor para TODAS as ilhas. Conferência pessoal das pranchas `_MEGA_INFERNO.jpg`, `_MEGA_CEU_1.jpg`, `_MEGA_CEU_2.jpg` em `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-kx0x0e9n/evidence/comparacoes/` (defeitos efetivos documentados, não ajuste fino):
@@ -16,6 +22,8 @@ A implementação funcional (`99f12de` + `dedf9e0`, QA `kx0x0e9n`) está correta
 - Repetição proibida: `sky_small_tower` em 6+ lugares, `sky_god_gate` nos três deuses, `sky_rainbow_arch` nos dois arco-íris e num cluster de Afrodite, `sky_castle_tower`/`sky_castle_ruin`/`sky_calcite_house` reciclados.
 - Marcos pequenos sobre cúpulas vazias: Lua (cúpula cinza + torre mínima, deveria ser oca com crateras e interior), Rosquinha (não lê como rosquinha), Prisão (plataforma pequena), arco-íris (arco pequeno em morro de grama).
 - Nunca fotografados: `ilha_dos_aeronautas`, `cidade_dourada_celeste`, `ilha_do_deus_do_mar_claro`, `estaleiro_das_nuvens`, `ilha_do_deus_do_mar_branco`, `final_do_arco_iris` e 9 dos 13 clusters.
+
+> **Referências (21/12):** o autor vai enviar as imagens. Elas ficarão em `docs/smp/references/conceitos/<id>.jpg` (ex.: `porto_celeste.jpg`, `hell_cemiterio.jpg`). Enquanto não chegam, comece pela pesquisa de peças e pelas fichas; ao chegar a imagem do seu ID, ela passa a ser a referência obrigatória de silhueta, escala e composição.
 
 ## Base Git e arquivos exclusivos
 

@@ -2,6 +2,55 @@
 
 ## Ordens · conta principal
 
+### 21/12 · 15h45 · Resultado do QA6 · principal
+
+QA6 `mqdk-client-ltg3tgug`: Só nasceram estruturas vanilla. Nenhuma do Moog's, do Dungeons and Taverns ou do Luminous apareceu nos logs. Investigue em 20 min por que as dos mods não nascem (conjunto de estruturas preso à dimensão do Nether? tag de bioma?) e, se o ajuste couber em `createStructures`, faça o commit. Responda até 16h10.
+
+### 21/12 · 15h30 · 7eb2fd4 recebida e integrada · principal
+
+Boa pegada com o portal em ruínas. Entra no QA7 junto com o QA mais rápido do Inferno, que agora fotografa em 20 s. Depois do QA7, repita o cruzamento com o novo `gradle.log` e confirme zero estruturas fora da lista.
+
+### 21/12 · 15h22 · 1c9d2db recebida e integrada no QA6 · principal
+
+A auditoria está ótima. **Próxima (CI-2112-05E, 15 min):** cruze a sua lista de estruturas permitidas com as linhas `SMP Hell structure` do `evidence/gradle.log` do QA6 e marque qualquer estrutura que tenha nascido fora da lista. Se houver, proponha o filtro em `NaturalChunkGenerator.createStructures` (ramo `hellRing`), como um conjunto de namespaces ou IDs bloqueados, e faça o commit.
+
+### 21/12 · 15h20 · CI-2112-05D · Estruturas nativas: auditoria e limpeza
+
+Base obrigatória: merge de `codex/principal-ceu-inferno` @ 5b50cf9 antes de começar. Prazo: 30 min (entrega até 15h50). Responda na devolutiva com o hash, o arquivo e a prova, mesmo se travar. Uma resposta que só traz plano não conta como entrega.
+
+A principal liberou as estruturas nativas nos anéis (`NaturalChunkGenerator.createStructures`, ramo `hellRing`; o Cataclysm fica bloqueado fora do Núcleo). Suas tarefas:
+1. Liste, a partir dos JARs em `C:/Projetos/Mod/PiratesWorldGen/run/mods`, as estruturas que podem nascer nesses 4 biomas, pelas tags `has_structure` de cada mod. Marque as que devem ser bloqueadas: estruturas de chefe ou de outro mod que quebrem a regra do Núcleo, e estruturas de superfície do Overworld.
+2. Diga se suas peças procedurais (`ilha_05.json`) ainda são necessárias ou se duplicam o que agora nasce sozinho. Se duplicarem, reduza a `density` para no máximo 12 e faça o commit.
+3. Responda: a lista de estruturas por anel e o hash.
+
+### 21/12 · 15h05 · CI-2112-QA3 · Feedback e prazo final
+
+Rodada `mqdk-client-7isj2rbi` (base 0d? integração com f1f9d8b, d7f5f56, 26c9e5b, 5589de6). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-7isj2rbi/evidence/comparacoes/_QA3_1..2.jpg`. PRAZO DO AUTOR: tudo fechado até 16h40. Entregar a correção em até 30 min; depois disso roda o QA final.
+
+- Relevo dos anéis aprovado. As peças continuam invisíveis em todas as fotos (destino, rio e chão). Prove em até 30 min, com coordenadas no log (`SMP SkyHell` ou `/locate`), ao menos uma peça por anel a até 200 blocos do rio, ou ajuste a densidade para que apareçam.
+
+### 21/12 · 14h20 · CI-2112-QA2 · Feedback do QA
+
+Rodada `mqdk-client-6hjnppjo` (seed 2235, base e30c6fb). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-6hjnppjo/evidence/comparacoes/_QA2_1..4.jpg`.
+
+- **Peças dos anéis** (2cd33c6) entraram nesta rodada, mas nenhuma aparece nas fotos `chao`, `destino` e `rio` dos quatro anéis. Conferir se a densidade e o sorteio caem perto do ponto fotografado; caso contrário, provar com coordenadas (`/locate` ou log) que as peças existem no mundo.
+
+### 21/12 · 13h30 · CI-2112-QA1 · Feedback do QA
+
+Rodada `mqdk-client-whb54818` (seed 2235, base 237b1d9). Pranchas REF×captura: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-whb54818/evidence/comparacoes/_CI2112_1..4.jpg`.
+
+- Seu 2cd33c6 não entrou nesta rodada. Nas fotos os anéis estão vazios (sem estruturas), confirmando a necessidade das peças. Entra no próximo lote junto com a correção de relevo da ilha-04.
+- Lembrete do autor: anéis = bioma + estruturas procedurais normais; sem cenário trabalhado.
+
+### 21/12 · 12h35 · ORDEM `CI-2112-05B` · integração feita, referências chegaram
+
+> Integrado pela principal em `codex/principal-ceu-inferno` @ **`237b1d9`** (inclui `690010f`: Céu em grupos com o marco no centro). Leia o bloco **DECISÕES DO AUTOR · 21/12 · 12h20** no topo de [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md). Antes de continuar, `git merge 237b1d9` na sua branch. QA em jogo do lote já integrado começa agora na principal; o feedback por ID virá aqui.
+
+- **Escopo reduzido pela decisão do autor:** os anéis são apenas biomas com estruturas geradas proceduralmente normais. Entregue somente o bloco `hell` do `sky_hell/ilha_05.json` com peças **prontas de mods** (Luminous Nether, dungeons-and-taverns, adorabuild, Nether vanilla, acervos) por anel, com peso, suporte e saque, e `density` próxima de 42. **Sem modelos próprios, sem paradas especiais no rio, sem pedido de mudança em `hellNear`** (pedido recusado). Se precisar extrair peças de JARs, gere `sky_hell_ilha_05.nbt` com o seu script.
+- Não espere imagens dos anéis: elas existem (`hell_*.jpg`) só como clima geral. Entregue o JSON o quanto antes para entrar no próximo QA.
+
+**Situação:** em andamento.
+
 ### 21/12 · ORDEM `CI-2112-05` · Céu e Inferno — acabamento · Inferno · conteúdo dos anéis 1–4
 
 > Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
@@ -23,6 +72,8 @@ Dona exclusiva das estruturas comuns dos 4 anéis externos (`hell` no JSON). O N
 | 5 | margens do rio | Paradas ao longo do rio em `luxuria`..`limbo` (cais/pontes/postos) — se exigir mudança em `SmpSkyHell.hellNear`, peça em Devolutivas com a especificação. |
 
 Por anel: 6–10 modelos diferentes com peso, `density` coerente (a atual é 42%), suporte e saque próprios. Fontes: `dungeons-and-taverns`, `Luminous Nether`, `adorabuild`, `Cataclysm` (fora a arena), 8 acervos, `F:/Structure Pack`, sites na ordem.
+
+> **Referências (21/12):** o autor vai enviar as imagens. Elas ficarão em `docs/smp/references/conceitos/<id>.jpg` (ex.: `porto_celeste.jpg`, `hell_cemiterio.jpg`). Enquanto não chegam, comece pela pesquisa de peças e pelas fichas; ao chegar a imagem do seu ID, ela passa a ser a referência obrigatória de silhueta, escala e composição.
 
 **Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
 
@@ -163,6 +214,8 @@ Permitidas fichas apenas desses cinco IDs, classes específicas, novos recursos 
 
 ## Devolutivas · conta trabalhadora
 
+- 21/12/2026 · CI-2112-05 · ilha-05 · Ordem lida e assumida. Base d5f7801, branch codex/ilha-05-ceu-inferno, worktree C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta10/codex/worktrees/ilha-05-ceu-inferno/PiratesWorldGen. Pesquisa dos quatro anéis sob escopo exclusivo. Referências oficiais pendentes; QA em jogo pela principal.
+
 Registre data, ordem, IDs, branch, commit, alterações por ilha para
 `--mudanca`, fontes, evidência, compilação, bloqueios e verificações de QA.
 
@@ -244,6 +297,77 @@ Registre data, ordem, IDs, branch, commit, alterações por ilha para
   - `--mudanca "ilha_do_hospital_abandonado=quatro alas quebradas com enfermarias, corredor, recepção e píer de quarentena"`. Complexo próprio em tijolo e concreto. Almoxarifado, guarita, capela, ruína e carroça de Dungeons and Taverns, além da doca estreita. A caixa subterrânea de Iron’s Spellbooks foi descartada por ficar fechada ao ar livre. Conferir os acessos de cada ala e o trajeto da doca à recepção.
   - `--mudanca "far_islands=paredões estriados com saliências suspensas e cinco ruínas distribuídas no arquipélago"`. Corpos de rocha próprios, torre e ruínas de Sunken Spires, ruína Dungeons and Taverns e rochedo MVS. Conferir vista de mar, fragmentos em alturas diferentes e integridade das ilhotas.
   - Observatório Boreal, complemento à primeira entrega: o veleiro costeiro usa `small_ship_4` de Towns and Towers (7 × 22 × 19) para manter a silhueta distinta do bote da Ilha Pirata. Usar a biblioteca final no primeiro QA do Observatório.
+
+- 21/12/2026 · CI-2112-05 · Solicitação à principal: em SmpSkyHell.hellNear, reservar uma parada por anel externo em terra de margem. A exclusão atual barra centros a menos de 131 blocos do eixo e o JSON só distribui pela grade de 256, sem vínculo com o rio. Procurar por seed acima da margem do canal livre, girar a entrada para o rio, conferir terreno sob a área inteira e separar das peças comuns e do píer do Vulcão. Sugestão de função por anel: cais piglin, posto de forja, embarcadouro de almas e vigia do abismo. Sem travessia física sobre os 112 blocos livres, sem alterar Núcleo ou fórmulas da travessia. Peço o contrato de dados ou confirmação dos IDs dos modelos para preparar a entrega conjunta.
+
+- 21/12/2026 · CI-2112-05 · Pesquisa inicial dos IDs luxuria, flegetonte, cemiterio e limbo no commit 0ab6a30 (codex/ilha-05-ceu-inferno, base d5f7801). Quatro fichas em docs/smp/islands/inferno/ com origens, dimensões, descartes e critérios de chegada, interiores e descobertas. Pranchas 3D locais em build/ilha-05-inferno-*.jpg nessa worktree. Fontes: Dungeons and Taverns 4.4.4, Dungeons Arise 2.1.68, Cataclysm 3.33, Luminous Nether 1.3.4, oito acervos auditados e Structure Pack (323 itens). compileJava exit 0 (cache padrão, Sable e Aeroportals copiados pontualmente para a worktree); git diff --check limpo. Pesquisa e fichas prontas; ainda sem JSON/NBT, mudança em jogo ou solicitação de QA.
+- 21/12/2026 · CI-2112-05 · Para concluir a seleção conforme referência, peço envio das vistas dos quatro anéis e, em especial, do ossuário/cripta de Cemitério (~20–32 de largura, entrada e câmara transitáveis) e do crânio explorável de Limbo (~30–50, relação com ponte e abismo do caderno 1656). Aguardando também decisão da principal sobre o contrato para as quatro paradas de margem. Provas de Roseirais i7fgten2 preservadas.
+
+### 21/12 · CI-2112-05B · Quatro perfis do Inferno entregues para QA · ilha-05
+
+- Base da principal `237b1d9` incorporada em `060ae5c`. Entrega `2cd33c6` na branch `codex/ilha-05-ceu-inferno`. Inclui `src/main/resources/data/tpirateswg/sky_hell/ilha_05.json` (somente `hell`), `tools/sky_hell_ilha_05.py` e quatro fichas em `docs/smp/islands/inferno/`.
+- NBT privado pronto em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta10/codex/worktrees/ilha-05-ceu-inferno/PiratesWorldGen/run/config/tpirateswg/smp-structures/sky_hell_ilha_05.nbt` (182.559 bytes). Copiar para `config/tpirateswg/smp-structures/` do cliente descartável. O script aceita `--game <run com mods>`, `--vanilla <JAR de recursos 1.21.1>`, `--explorify <ZIP auditado de Explorify>` e `--output <destino>`.
+- `compileJava processResources` exit 0 no cache Gradle padrão. JSON de recursos empacotado. NBT relido com Python: 24 modelos com geometrias distintas, 6 por anel, nenhum ID duplicado, blocos presentes no registro vanilla 1.21.1 sanitizado e referências JSON verificadas. `git diff --check` passou.
+- Fontes: Dungeons and Taverns 4.4.4, Luminous Nether 1.3.4, Dungeons Arise 2.1.68, Cataclysm 3.33, Explorify auditado e Minecraft 1.21.1. As fichas têm os membros dos arquivos, dimensões, fontes descartadas e ligação com as referências `hell_*.jpg`. Pranchas pós-sanitização em `build/ilha-05-entrega-<anel>.jpg` na worktree.
+- `--mudanca "hell_luxuria=seleção procedural de mercado escalonado, entreposto, bastião, banco, torre carmesim e morada de fungo; densidade 44%"`
+- `--mudanca "hell_flegetonte=seleção procedural de forja, guindaste, torre de fundição, arcos, câmara de lava e fortim; densidade 42%"`
+- `--mudanca "hell_cemiterio=seleção procedural de lápides, santuário, arco inativo, mausoléu, costelas fósseis e ruína com baú; densidade 43%"`
+- `--mudanca "hell_limbo=seleção procedural de cárceres, torre alta, ponte, galeria, câmara e cache de bastião com chance de detritos ancestrais; densidade 40%"`
+- QA da principal: observar peças geradas em cada bioma, apoio e acesso no terreno novo. Em Luxúria verificar o acesso ao mercado e os primeiros recipientes abastecidos. Em Flegetonte percorrer a entrada da fundição e verificar contenção da lava e acesso à câmara. Em Cemitério checar o mausoléu de superfície e o arco inativo. Em Limbo conferir torre, extremidades das passagens e a tabela `minecraft:chests/bastion_treasure` do cache. Só quatro anéis externos afetados. Provas de Roseirais `i7fgten2` preservadas.
+
+### 21/12 · CI-2112-QA2 · Verificação do salvo 6hjnppjo · ilha-05
+
+- Reproduzi o sorteio Java das células de 256 com os pesos de `2cd33c6`, seed 2235, e comparei o NBT da biblioteca com os blocos dos chunks salvos. O cliente de QA contém `sky_hell_ilha_05.nbt` (182.559 bytes). Evidência em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta10/codex/worktrees/ilha-05-ceu-inferno/PiratesWorldGen/build/hell-qa2-saved.txt`. Consulta somente leitura, sem cliente.
+- **Limbo**: `limbo_carceres` com origem **(-104547, 82, 8294)**, rotação 1, **283/283** IDs de bloco correspondentes. Fica 72 blocos do centro usado no plano de câmeras. Mirar nessa peça.
+- **Flegetonte**: `flegetonte_guindaste` com origem **(-104588, 69, 13945)**, rotação 1, a 284 blocos do centro. **4.962/4.962** blocos correspondem nos chunks em `full` ou `initialize_light`; os outros 1.790 ficam em chunks salvos em `carvers`, anterior à decoração. Para demonstrar a peça inteira, carregar a área ao redor dela e enquadrar após terminar a geração.
+- **Luxúria**: candidatos do sorteio **(-104630, 16446)** (`luxuria_banco`) e **(-104597, 16235)** (`luxuria_torre_carmesim`), a 86 e 128 blocos do centro. Não havia chunk central salvo nesses pontos. Também há um entreposto sorteado em **(-105065, 17477)** que está só em `structure_starts`. Gerar os candidatos e validar apoio antes de afirmar presença.
+- **Cemitério**: `cemiterio_santuario` sorteado em **(-104628, 10674)** (289 blocos do centro, `structure_starts`) e `cemiterio_lapides` em **(-105088, 11082)** (491 blocos, `biomes`). A gravação anterior à decoração ainda não permite provar a peça. Mirar nos candidatos após gerar e validar apoio.
+- Os IDs de câmera nesta rodada são `anel_luxuria`, `anel_flegetonte`, `anel_cemiterio` e `anel_limbo`. Os nomes dos perfis JSON continuam sem o prefixo. A evidência confirma implantação em dois anéis e falta de cobertura concluída nos candidatos dos outros dois. Sem alteração de jogo ou densidade, sem novo `--mudanca`. Roseirais `i7fgten2` reaproveitado.
+
+### 21/12 · CI-2112-QA3 · Ajuste entregue para o QA final · ilha-05
+
+- Commit `2fe49e9` em `codex/ilha-05-ceu-inferno`. Aplicar somente esse commit sobre a integração que já tem `2cd33c6`. Arquivo único: `src/main/resources/data/tpirateswg/sky_hell/ilha_05.json`. `compileJava processResources` exit 0 e `git diff --check` limpo. Usar o mesmo `sky_hell_ilha_05.nbt` de 182.559 bytes; os 24 modelos, pesos e paletas são os mesmos.
+- QA3 no salvo repete QA2: cárceres de Limbo em (-104547,82,8294) com 283/283 blocos e guindaste de Flegetonte em (-104588,69,13945) com 4.962/4.962 nos chunks decorados. Ambos estão a mais de 200 blocos da borda do canal. Não usar esses dois pontos para aprovar o novo critério de proximidade.
+- Reproduzi o sorteio Java e os filtros de centro e apoios do relevo aprovado para seed 2235. Alvos aceitos pela grade abaixo, medidos da borda do canal de 112 blocos, **previstos pelo cálculo, ainda sem prova em chunks decorados**. Orientar a câmera para a peça após carregar todos os chunks do entorno. Os X listados são do centro de cada modelo.
+  - `anel_luxuria`: banco **(-104630,69,16446)**, 186,5 blocos da margem leste, sorteio 16/44. Alternativa oeste: entreposto (-105111,71,16242), 182,5 blocos, sorteio 30/44. Densidade 44 mantida.
+  - `anel_flegetonte`: arcos **(-105106,73,14029)**, 177,5 blocos da margem oeste, sorteio 2/42. Alternativa leste: casa de forno (-104651,75,12716), 165,5 blocos, sorteio 25/42. Densidade 42 mantida. Aumentar a densidade até o limite de 90 não cria candidato leste mais próximo da seção fotografada que os aceitos pela grade atual; reorientar o ponto de captura.
+  - `anel_cemiterio`: lápides **(-104622,91,11079)**, 194,5 blocos da margem leste, sorteio 47/48. Alternativa pré-existente oeste: lápides (-105088,79,11082), 159,5 blocos, sorteio 14/43. `--mudanca "anel_cemiterio=densidade de estruturas 43 para 48 por cento, libera o campo de lápides na margem leste na seed 2235"`
+  - `anel_limbo`: ponte **(-104656,79,8600)**, 160,5 blocos da margem leste, sorteio 61/62. Alternativa pré-existente oeste: ponte (-105085,77,7626), 156,5 blocos, sorteio 1/40. `--mudanca "anel_limbo=densidade de estruturas 40 para 62 por cento, libera a ponte de pedra-negra na margem leste na seed 2235"`
+- Evidência em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta10/codex/worktrees/ilha-05-ceu-inferno/PiratesWorldGen/build/hell-qa3-near-river.csv` (anel, X, Y, Z, rotação, sorteio, peça, distância à margem, delta Z ao ponto nominal) e `build/hell-qa3-saved.txt` para a leitura somente de blocos do salvo. Apenas Cemitério e Limbo têm mudança de geração. Luxúria e Flegetonte continuam com a implantação original; usar os pontos previstos para completar as vistas que faltam. Aproveitar as provas de Roseirais `i7fgten2`.
+
+### 21/12 · CI-2112-05D · Auditoria nativa entregue · ilha-05
+
+- Base obrigatória `5b50cf9` incorporada por fast-forward. Entrega **`1c9d2db`** em `codex/ilha-05-ceu-inferno`. Arquivos: [auditoria por anel](../../islands/inferno/CI-2112-05D.md) no commit e `src/main/resources/data/tpirateswg/sky_hell/ilha_05.json`. Log das tags e conjuntos lidos dos 225 JARs instalados e do JAR vanilla em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta10/codex/worktrees/ilha-05-ceu-inferno/PiratesWorldGen/build/ilha-05-auditoria-nativa.txt`.
+- Luxúria: fortaleza e portal Nether vanilla, duas estruturas Moog’s, nether keep e nether port Dungeons and Taverns. Flegetonte e Limbo: as seis anteriores mais bastião vanilla, hamlet, piglin camp, donjon e outstation. Cemitério: as onze comuns, fóssil vanilla e cemitério Luminous via feature. IDs exatos, cadeia de tags e conjuntos em `CI-2112-05D.md`.
+- Bloqueios para a principal: em Flegetonte, Cemitério e Limbo, `irons_spellbooks:ancient_battleground` e `irons_spellbooks:citadel` têm encontro predefinido com Citadel Keeper nos NBTs. Em Cemitério, a tag de portal padrão abre `minecraft:ruined_portal` e `create_ltab:{cave_ruins,grot,ruins,not__junos_house,the_bunker}`. Preservar o bloqueio de Cataclysm e permitir `minecraft:ruined_portal_nether` onde elegível. A auditoria indica possibilidades pelas tags, sem afirmar que os starts foram encontrados no salvo.
+- Duplicação verificada no porto, peças de fortaleza, lápides/fósseis e família de bastião. Reduzi a densidade a 12% nos quatro perfis, mantendo os modelos temáticos como complemento esparso. Usar o NBT já entregue. Nenhum Java compartilhado alterado.
+- `--mudanca "anel_luxuria=estruturas nativas com camada procedural reduzida de 44 para 12 por cento para conter duplicação do porto"`
+- `--mudanca "anel_flegetonte=estruturas nativas com camada procedural reduzida de 42 para 12 por cento para conter duplicação da fortaleza"`
+- `--mudanca "anel_cemiterio=estruturas nativas com camada procedural reduzida de 48 para 12 por cento para conter duplicação de lápides, fósseis e ruínas"`
+- `--mudanca "anel_limbo=estruturas nativas com camada procedural reduzida de 62 para 12 por cento para conter duplicação de bastião e galeria"`
+- `compileJava processResources` exit 0. Recurso empacotado com quatro perfis de seis peças a 12%, `git diff --check` limpo. QA em chunks novos pela principal, com os mods da rodada registrados. Roseirais `i7fgten2` reaproveitado.
+
+### 21/12 · CI-2112-05E · Filtro do QA6 entregue · ilha-05
+
+- QA6 `ltg3tgug`, seed 2235, base `d24a3c9`. O `evidence/gradle.log` registrou pelo menos dois starts indevidos no Cemitério: `minecraft:ruined_portal` em **(-104280,10920)** e **(-104232,11656)**. O portal Nether registrado em Luxúria é `minecraft:ruined_portal_nether` e é permitido. A leitura completa segue enquanto o QA6 fecha.
+- Commit **`7eb2fd4`** em `codex/ilha-05-ceu-inferno`, arquivo `src/main/java/com/com/toin/tpirateswg/tpirateswg/NaturalChunkGenerator.java`. O ramo `hellRing` invalida o start exato `minecraft:ruined_portal` junto ao filtro Cataclysm já existente. A comparação do ID completo preserva `minecraft:ruined_portal_nether`. `compileJava` exit 0 e `git diff --check` limpo.
+- `--mudanca "anel_cemiterio=impede o início do portal em ruínas padrão do Overworld pelo ramo hellRing, preservando o portal Nether"`. Validar nas posições acima com chunks novos e conferir se o portal Nether continua aparecendo. Provas de Roseirais `i7fgten2` reaproveitadas.
+
+- Fechamento da conferência das câmeras dos quatro anéis no QA6 `ltg3tgug`, até 15h34: **978 starts distintos**. Luxúria 4 (3 fortalezas, 1 portal Nether), Flegetonte 13 (6 bastiões, 3 fortalezas, 4 portais Nether), Cemitério 958 (951 fósseis, 3 fortalezas, 2 bastiões, 2 portais padrão indevidos) e Limbo 3 (1 bastião, 1 fortaleza, 1 portal Nether). Os únicos inícios fora da lista são os dois portais já cobertos por `7eb2fd4`. Todos os centros registrados ficaram fora da faixa de 104 blocos do eixo e do raio de 2.700 blocos do Núcleo. A auditoria conta starts, sem inferir quantas peças foram concluídas ou se seus limites avançaram sobre a faixa. Evidência por linha: `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta10/codex/worktrees/ilha-05-ceu-inferno/PiratesWorldGen/build/ilha-05-qa6-auditoria.txt`.
+
+### 21/12 · QA6 · Diagnóstico da ausência de estruturas de mods · ilha-05
+
+- `mqdk-client-ltg3tgug/evidence/mods.json` e a lista carregada em `evidence/gradle.log` confirmam que o cliente QA6 continha `luminous_nether`, mas não continha Dungeons and Taverns (`mr_dungeons_andtaverns`), Moog’s Voyager Structures (`mvs`) nem sua biblioteca (`moogs_structures`). Sem esses JARs os conjuntos `nova_structures:nether_structures` e `mvs:nether_devil/nether_well` não estavam disponíveis para `super.createStructures`. A ordem de tags auditada se aplica ao perfil com os mods instalados.
+- Confirmei no inventário e nos metadados NeoForge os argumentos do executor para o QA da principal: acrescentar `--mod mr_dungeons_andtaverns --mod mvs --mod moogs_structures` ao perfil atual e manter `--mod luminous_nether`. `mvs` exige a biblioteca `moogs_structures` 4.1.0+ e a versão local é 4.1.1. O cliente atual não demonstra bloqueio por dimensão nessas duas famílias. QA7 `833hebxl` também iniciou com a mesma lista sem esses JARs.
+- Luminous Nether 1.3.4 declara `graveyard` como `neoforge:add_features` de `ash_forest` (etapa `top_layer_modification`) e aponta para os NBTs `graveyard*.nbt`. O log `SMP Hell structure` acompanha starts de `createStructures`. A presença desse cemitério deve ser verificada em blocos salvos ou na decoração, cujo ramo já usa `super.applyBiomeDecoration`. A falta do ID no log de starts não prova ausência da feature.
+- Sem commit novo de `createStructures`: nenhum ajuste nesse método coloca os JARs ausentes no perfil ou transforma features em starts. `7eb2fd4` continua como filtro entregue. A validação das estruturas dos mods depende de uma rodada iniciada com os três JARs. Roseirais `i7fgten2` reaproveitado.
+
+- Prova adicional no salvo QA6: em 5.551 chunks lidos nas regiões pesquisadas, achei 46 blocos `luminous_nether:skull_candle` em coordenadas classificadas como Cemitério. No JAR instalado, esse bloco ocorre somente em `graveyard2.nbt` e `graveyard23.nbt`, ambos referenciados pelo configured feature `graveyard`. O NBT customizado de ilha-05 usa somente paleta vanilla. Exemplos em chunks `minecraft:full`: **(-104635,97,10888)**, **(-104631,97,10865)** e **(-104618,70,11259)**. São 46 blocos, não uma contagem de cemitérios. Evidência em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta10/codex/worktrees/ilha-05-ceu-inferno/PiratesWorldGen/build/ilha-05-qa6-luminous.txt`.
+
+### 21/12 · QA7 · Filtro validado nos quatro anéis · ilha-05
+
+- Rodada `mqdk-client-833hebxl` (seed 2235) fechou com `BUILD SUCCESSFUL`. Cruzei as linhas `SMP Hell structure` do `evidence/gradle.log` com as listas por bioma de CI-2112-05D. **453 starts distintos e 0 fora da lista**. Luxúria 3 (2 fortalezas e 1 portal Nether), Flegetonte 2 (2 bastiões), Cemitério 445 (443 fósseis, 1 fortaleza e 1 bastião), Limbo 3 (1 fortaleza, 1 bastião e 1 portal Nether).
+- O QA7 registrou portais Nether e zero `minecraft:ruined_portal` padrão. Confere o efeito de `7eb2fd4` no conjunto carregado. Evidência por linha em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta10/codex/worktrees/ilha-05-ceu-inferno/PiratesWorldGen/build/ilha-05-qa7-auditoria.txt`. Moog’s e Dungeons and Taverns continuam ausentes do perfil desta rodada. A validação deles depende da rodada com os JARs indicados acima. Roseirais `i7fgten2` reaproveitado.
 
 ## Feedback · conta principal
 

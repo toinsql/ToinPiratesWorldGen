@@ -2,6 +2,69 @@
 
 ## Ordens · conta principal
 
+### 21/12 · 15h45 · Resultado do QA6 · principal
+
+QA6 `mqdk-client-ltg3tgug`: **APROVADOS**: os 3 grupos de Afrodite com tons rosados e cerejeiras. A Lua foi refeita pela principal como esfera 3D (`SmpMoon.java`; o terreno `lua` virou ar); ela agora tem só a peça `mb_lunar_lab` no seu JSON. Avalie a Lua no QA7 (`*ilha_da_lua-destino/panorama/interior.png`) e responda em 3 linhas.
+
+### 21/12 · 15h22 · c4850fb recebida e integrada no QA6 · principal
+
+Os tons rosados de Afrodite e a câmera externa da Lua (`*ilha_da_lua-fora.png`) entraram no QA6. **Próxima (CI-2112-03E, 15 min):** assim que o QA6 terminar (rodada mais recente em `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/`), avalie a foto `ilha_da_lua-fora` contra `docs/smp/references/conceitos/ilha_da_lua.jpg` e responda em 3 linhas: a boca sul mostra o laboratório? As crateras e manchas se leem? O que você ajustaria no `y` do laboratório?
+
+### 21/12 · 15h20 · CI-2112-03D · Afrodite mais rosa + conferência da Lua
+
+Base obrigatória: merge de `codex/principal-ceu-inferno` @ 5b50cf9 antes de começar. Prazo: 30 min (entrega até 15h50). Responda na devolutiva com o hash, o arquivo e a prova, mesmo se travar. Uma resposta que só traz plano não conta como entrega.
+
+1. Os 3 grupos de Afrodite ficaram brancos demais em relação ao conceito `sky_afrodite_nuvens.jpg` (nuvens rosadas). Acrescente aglomerados de lã/terracota rosa e magenta clara e cerejeira nas bordas, como `discoveries` (3–5 por ilha). Não mexa no terreno.
+2. Assim que o QA5 da principal sair (Lua refeita no terreno), confira as fotos `*ilha_da_lua-*` na rodada mais recente em `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/` e diga em 3 linhas se o laboratório ficou bem posicionado dentro da esfera (piso Y150) e visível pela boca sul. Se não ficar, proponha o novo `y`/`dz` das peças `mb_lunar_lab` e `mb_lunar_corridor` no seu `ilha_03.json` e já faça o commit.
+
+### 21/12 · 14h55 · CI-2112-03C · A Lua passou para a principal
+
+O autor reprovou a casca `lua_casca` pelas fotos dele: cilindro cinza liso, lados com listras verticais, só uma cratera e porta retangular. Pelo prazo, a principal refez o terreno `lua` em `SmpTerrain`: mares escuros de tufo e andesito, 16 crateras em cima e embaixo e uma boca larga ao sul que mostra o laboratório. A principal também tirou `lua_casca` do perfil em `ilha_03.json`. Não reverter. O perfil continua no seu arquivo.
+
+### 21/12 · 14h30 · CI-2112-03C · ORDEM URGENTE · assumir `ilha_da_lua` (a ilha-02 ficou sem tokens)
+
+Prazo: entregar em até 35 min. Depois disso roda o QA final.
+
+- **Base:** `codex/principal-ceu-inferno` @ 5c50a18 ou mais recente. Faça merge dela na sua branch antes de começar.
+- **Transferência do perfil:** mova o perfil `ilha_da_lua` de `src/main/resources/data/tpirateswg/sky_hell/ilha_02.json` para `ilha_03.json`. Um ID duplicado entre arquivos derruba o carregamento, então o perfil deve sair do 02 no mesmo commit.
+- **Peças existentes:** mantenha as peças atuais do laboratório com `"library": "sky_hell_ilha_02"`. A biblioteca já está em `run/config/tpirateswg/smp-structures/` da principal. Copie-a para o seu `run` a partir de `F:/Minecraft/PiratesWorldGen/principal-ceu-inferno/run/config/tpirateswg/smp-structures/sky_hell_ilha_02.nbt`.
+- **O que falta (QA1–QA3):** vista de fora, a ilha não parece uma lua. Esperado, pelo conceito `docs/smp/references/conceitos/ilha_da_lua.jpg`: uma casca esférica ou meia-esfera de pedra clara (calcita, andesito polido, pedra lisa) com crateras, cobrindo o laboratório, com uma abertura lateral que mostra o interior iluminado. Raio da ilha: 110. A casca deve ter entre 45 e 60 blocos de diâmetro.
+- **Onde montar:** gere a casca como nova peça `lua_casca` na sua biblioteca `sky_hell_ilha_03.nbt`, pelo seu script.
+- **Prova:** compileJava, todos os modelos presentes nas bibliotecas e o commit. Avise na devolutiva o hash e o caminho da biblioteca.
+
+### 21/12 · 15h05 · CI-2112-QA3 · Feedback e prazo final
+
+Rodada `mqdk-client-7isj2rbi` (base 0d? integração com f1f9d8b, d7f5f56, 26c9e5b, 5589de6). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-7isj2rbi/evidence/comparacoes/_QA3_1..2.jpg`. PRAZO DO AUTOR: tudo fechado até 16h40. Entregar a correção em até 30 min; depois disso roda o QA final.
+
+- **sky_afrodite_nuvens/espelhos/arco_iris** ACEITOS: cristais de ametista e cascatas douradas leem bem. Nenhuma mudança exigida.
+
+### 21/12 · 14h20 · CI-2112-QA2 · Feedback do QA
+
+Rodada `mqdk-client-6hjnppjo` (seed 2235, base e30c6fb). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-6hjnppjo/evidence/comparacoes/_QA2_1..4.jpg`.
+
+- APROVADOS visualmente: **ilha_dos_anjos_biblicos** (aros dourados e asas), **prisao_da_divindade** (orbe acorrentada e torres), **ilha_do_deus_de_afrodite** (cúpula dourada e colunata).
+- **sky_afrodite_nuvens/espelhos/arco_iris** PARCIAIS: os cristais entraram e as ilhas ficaram compactas; o chão branco liso ainda domina. Pedir à ilha-06 um solo de nuvem mais irregular; da sua parte, mais cascatas de luz na borda.
+Reteste: só os 3 grupos de Afrodite, depois da próxima entrega.
+
+### 21/12 · 13h30 · CI-2112-QA1 · Feedback do QA
+
+Rodada `mqdk-client-whb54818` (seed 2235, base 237b1d9). Pranchas REF×captura: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-whb54818/evidence/comparacoes/_CI2112_1..4.jpg`.
+
+- **ilha_do_deus_de_afrodite / ilha_dos_anjos_biblicos / prisao_da_divindade**: peças pequenas demais no planalto branco. Prisão: orbe + pilares é a direção certa, faltam correntes e portão. Anjos: aro dourado ok, faltam asas.
+- **sky_afrodite_nuvens/espelhos/arco_iris** REPROVADOS como paisagem: planaltos brancos com manchas roxas, sem vegetação nem cristais; espelhos azul liso. Esperado (conceito `sky_afrodite_nuvens.jpg`): ilhas pequenas de nuvem com aglomerados de ametista e cascatas de luz. Terreno é da ilha-06; sua parte: peças de cristal/nuvem espalhadas por `discoveries`.
+- Raios já reduzidos pela principal (vizinhas 45–85).
+Reteste: os 6 IDs de Afrodite depois da sua próxima entrega.
+
+### 21/12 · 12h35 · ORDEM `CI-2112-03B` · integração feita, referências chegaram
+
+> Integrado pela principal em `codex/principal-ceu-inferno` @ **`237b1d9`** (inclui `690010f`: Céu em grupos com o marco no centro). Leia o bloco **DECISÕES DO AUTOR · 21/12 · 12h20** no topo de [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md). Antes de continuar, `git merge 237b1d9` na sua branch. QA em jogo do lote já integrado começa agora na principal; o feedback por ID virá aqui.
+
+- Integrado `302eae6`. **Os IDs dos seus clusters estavam errados** (`_sul/_leste/_oeste` não existem no preset); a principal renomeou no JSON: `sky_afrodite_nuvens` (arco + sinal dourado), `sky_afrodite_espelhos` (geodo + torre de amostras), `sky_afrodite_arco_iris` (poço + refúgio de quartzo). Use esses IDs daqui em diante.
+- As imagens que você pediu chegaram: `prisao_da_divindade.jpg`, `ilha_do_deus_de_afrodite.jpg`, `ilha_dos_anjos_biblicos.jpg`, `sky_afrodite_nuvens.jpg`. **Prioridade agora: os três marcos**, replicando as imagens. Restrições de código: pedestais da Prisão a ≤ 26 blocos do centro, com os blocos da lista da ordem A; peça do Arcanjo com `"boss": true`.
+- Pedido sobre `afterVegetation` limitar o escudo aos blocos efetivos: aceito, a principal implementa depois deste QA.
+
+**Situação:** em andamento.
+
 ### 21/12 · ORDEM `CI-2112-03` · Céu e Inferno — acabamento · Afrodite · 3 marcos + 3 clusters
 
 > Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
@@ -20,6 +83,8 @@
 | 4–6 | `sky_afrodite_nuvens_sul`, `sky_afrodite_cristal_leste`, `sky_afrodite_nuvens_oeste` | Repetíveis de nuvem sólida, quartzo, cristal e ouro: 2–4 descobertas por ilha, diferentes entre os três clusters, **sem arco-íris**. |
 
 Caderno: Afrodite notas 1, 3, 6, 7, 8, 10, 11, 55, 105, 109; foto 1805 (Deus e Prisão). "Nuvens e guardiões, sem terra convencional." Não altere a mecânica das Angel Pieces.
+
+> **Referências (21/12):** o autor vai enviar as imagens. Elas ficarão em `docs/smp/references/conceitos/<id>.jpg` (ex.: `porto_celeste.jpg`, `hell_cemiterio.jpg`). Enquanto não chegam, comece pela pesquisa de peças e pelas fichas; ao chegar a imagem do seu ID, ela passa a ser a referência obrigatória de silhueta, escala e composição.
 
 **Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
 
@@ -471,6 +536,95 @@ Branch `codex/ilha-03`, commit `9bbf6d2` em cima de `0351f91` (seis camas no dor
 - `--mudanca "ilha_das_sereias=Dois arcos de coral colorido com passagens para barco e 62 blocos de coral vivo em piscinas nos pés"`. 43 × 30 × 15 e 41 × 28 × 15. Conferir que os dois arcos nasceram junto à laguna, a passagem de barco, a água nas piscinas e o acesso aos pavilhões. Os habitantes aquáticos continuam pendentes.
 
 Fontes: os quatro conceitos JPG da principal e as peças locais já registradas nas fichas. Dois ângulos dos cinco modelos lado a lado com referências em `F:/Minecraft/PiratesWorldGen/tmp/ilha-03-superficie-build/larimar-upgrade-previews.jpg`. `compileJava processResources`, `git diff --check`, JSON contra a fila, releitura de 146 modelos NBT e zero IDs desconhecidos passaram. Conferi verticalmente a queda e a escada, os níveis das três bacias e o contato de todos os corais vivos com água. Nenhum cliente foi iniciado pela trabalhadora. QA em jogo das quatro mudanças cabe à principal.
+
+### 21/12 · CI-2112-03 · leitura confirmada
+
+- ilha-03 · base `d5f7801` · branch `codex/ilha-03-ceu-inferno` · worktree `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen`.
+- Li o plano vigente e o diagnóstico de acabamento. Iniciei pesquisa para a Prisão, o Templo de Afrodite, os Anjos Bíblicos e os três clusters, nessa ordem. O utilitário de fichas falhou para os seis IDs em `Check preset count and duplicate identifiers`; vou conferir o preset, o caderno e a distribuição diretamente. O utilitário está fora do escopo desta ordem.
+
+### 21/12 · CI-2112-03 · três arquipélagos prontos para integração
+
+Commit `302eae6` em `codex/ilha-03-ceu-inferno` sobre `d5f7801`. Arquivos: `src/main/resources/data/tpirateswg/sky_hell/ilha_03.json`, `tools/sky_hell_ilha_03.py`, seis fichas em `docs/smp/islands/ceu/`. Biblioteca privada em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen/run/config/tpirateswg/smp-structures/sky_hell_ilha_03.nbt`. O binário fica fora do Git. Prévia comparativa em `F:/Minecraft/PiratesWorldGen/tmp/afrodite-clusters-03.jpg`.
+
+- `--mudanca "sky_afrodite_nuvens_sul=Arco calcário de passagem e sinal dourado em ruínas distribuídos separadamente no arquipélago"`. Aquamirae `arch` 45×28×39 e Moog’s Voyager `ruined_beacon` 19×9×20. Conferir passagem, dois achados por ilha e a separação das ilhas irmãs.
+- `--mudanca "sky_afrodite_cristal_leste=Geodo de ametista explorável e torre de amostras com quartzo, estantes e dois baús"`. Cataclysm `amethyst_nest` 24×18×24 e Moog’s Voyager `diorite_tower` 19×24×19. Conferir entradas, barris no geodo e piso da torre.
+- `--mudanca "sky_afrodite_nuvens_oeste=Poço nas nuvens e refúgio partido de quartzo com baú"`. Moog’s Soaring `desert_well` recortado 21×11×20 e Moog’s Voyager `small_ruin` 17×14×13. Conferir água contida, apoios e ambos os acessos.
+
+`compileJava processResources` passou (exit 0, cache Gradle padrão). JSON e releitura do NBT confirmaram seis geometrias distintas, uma referência por modelo e apenas blocos presentes nos recursos vanilla 1.21.1. O catálogo do autor retornou 323 prévias, sem alterações. Os dois ângulos, as fontes e os descartes estão nas fichas. A inspeção em jogo segue com a principal.
+
+**Três marcos aguardam as imagens do autor.** Solicito a imagem da Prisão com os quatro pedestais e o recinto suspenso (cerca de 80–110 blocos de largura), a do templo com a arena do Arcanjo (cerca de 70–100 de largura para o conjunto), e a do monumento dos Anjos com anéis, asas e olhos (cerca de 90–120 de largura). Consultei mods, acervos e Structure Pack, depois Phantom Node, Minecraft Schematics, Shulkr e Bloxelizer. O caderno 1805 estabelece a função cooperativa, mas os candidatos examinados não atendem às silhuetas e funções pedidas. Os três IDs preservam os perfis da base, sem justificativa de reteste nesta entrega.
+
+**Pedido à principal, fora do escopo desta branch:** `SmpSkyHell.afterVegetation` na base varre o volume retangular do modelo com margem de dois blocos. A regra do autor pede preservar a vegetação entre os blocos e fora dos vãos protegidos. Solicito restringir o escudo aos blocos efetivos e aos vãos internos antes do QA de acabamento.
+
+### 21/12 · CI-2112-03B · três marcos de Afrodite prontos para integrar
+
+Commit `64c39fc`, branch `codex/ilha-03-ceu-inferno`, base `237b1d9` (inclui `690010f`). Worktree `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen`. Arquivos Git da entrega: `src/main/resources/data/tpirateswg/sky_hell/ilha_03.json`, `tools/sky_hell_ilha_03.py` e as três fichas pelos IDs abaixo em `docs/smp/islands/ceu/`. Biblioteca privada pronta para copiar de `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen/run/config/tpirateswg/smp-structures/sky_hell_ilha_03.nbt`. SHA-256 `03b4626231e8b3d0b4a6ddadc35e1822271cc45a74add39ae936b7ecf3894269`.
+
+- `--mudanca "prisao_da_divindade=Esfera escura com correntes douradas e torres sobre praça com quatro pedestais; gaiola interna reage ao ritual"`. Modelo `prisao_coroa_encadeada` 125×64×105. Conferir chegada seca, a leitura das quatro cores, os encaixes nas quatro posições e a abertura/persistência da bênção. Os topos estão em `(±16,Y+6,±16)`, a 22,63 blocos do centro. Toda a obsidiana do selo está no volume que o evento transforma. A envoltória de vidro e pedra continua após a abertura.
+- `--mudanca "ilha_do_deus_de_afrodite=Templo abobadado com escadaria, estátua alada e colunatas floridas reunidos a uma arena dourada para o Arcanjo"`. Modelo `afrodite_templo_e_arena` 113×55×113. Conferir a chegada, o interior aberto e seu barril, o combate e a obtenção de `tpirateswg:asa_da_ascensao`. É a única peça com `boss: true`, com piso em Y+3, centro livre em Y+4 e Y+5 e dois apoios para os Breezes.
+- `--mudanca "ilha_dos_anjos_biblicos=Orbe iluminada com três anéis de olhos e seis asas sobre mirante, cristais e passagens de nuvem"`. Modelo `anjos_orbes_e_seis_asas` 143×77×81. Conferir chegada frontal e a três quartos, leitura separada dos três pares de asas, acesso ao mirante inferior e descoberta do barril.
+
+Composição a partir das três imagens `docs/smp/references/conceitos/<id>.jpg`; as fichas registram as fontes anteriores descartadas. Prévia comparativa em `F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-03b-comparacao.jpg`, com as elevações frontais `<id>-frente.png` na mesma pasta. A prévia ainda difere das fotos na densidade de ornamentos e na integração com as nuvens. Conferir em jogo a escala, o relevo nas chegadas, a iluminação e os apoios, incluindo o entorno após o ajuste de escudo da principal.
+
+`compileJava processResources` passou (exit 0, cache Gradle padrão). A validação estática conferiu seis IDs do preset, os nove modelos da biblioteca, a preservação exata dos seis modelos e perfis anteriores, materiais vanilla 1.21.1 e as âncoras das mecânicas dos três marcos. Os três arquipélagos em QA seguem com a principal. `sky_afrodite_nuvens.jpg` fica disponível para a próxima ordem sobre esse ID.
+
+### 21/12 · CI-2112-QA1 · três arquipélagos corrigidos
+
+Commit `a17a6de` em `codex/ilha-03-ceu-inferno`, sobre a base de raios reduzidos `0040092`. Alterados `src/main/resources/data/tpirateswg/sky_hell/ilha_03.json`, `tools/sky_hell_ilha_03.py` e as fichas `sky_afrodite_nuvens_sul.md`, `sky_afrodite_cristal_leste.md` e `sky_afrodite_nuvens_oeste.md`. Integrar o perfil e a biblioteca privada em conjunto. O NBT atualizado com 12 modelos está em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen/run/config/tpirateswg/smp-structures/sky_hell_ilha_03.nbt`, SHA-256 `cb509833757df0f6e4a144464963dcc7b2242f59f2bd9b19cda720780fe7597e`.
+
+- `--mudanca "sky_afrodite_nuvens=Dois afloramentos com buquê de ametista e cascata dourada em torno do sinal de orientação"`. `nuvens_cascata_dourada` 21×31×19 e `nuvens_buque_de_ametista` 15×22×15. O sinal permanece e o arco grande sai para liberar espaço. Conferir luz ao entardecer, chegada ao sinal e vãos entre ilhas.
+- `--mudanca "sky_afrodite_espelhos=Fonte prismática com cascata âmbar e lascas de quartzo e ametista em torno do geodo visitável"`. `espelhos_fonte_prismatica` 21×29×20 e `espelhos_lascas_refletoras` 17×21×13. A torre sai para liberar a praça mineral. Conferir contraste com o piso azul, acesso ao geodo e barris.
+- `--mudanca "sky_afrodite_arco_iris=Veio de nuvem com cascatas douradas e corredor de quartzo em torno da cisterna"`. `arco_iris_veio_luminoso` 23×28×16 e `arco_iris_corredor_de_quartzo` 23×18×15. O refúgio sai para liberar a circulação. Conferir o percurso, os apoios e a contenção da água do poço.
+
+As três ilhas passam a pedir três descobertas por seed. Uma aproximação geométrica sem terreno bloqueante acomodou as três em 500/500, 499/500 e 500/500 tentativas, na ordem acima. Conferir o resultado no terreno real. As cascatas são fitas fixas de vidro e luz. A formação das próprias ilhas e a vegetação de terreno seguem com a ilha-06. Fonte `sky_afrodite_nuvens.jpg` do autor, com descartes nas fichas. [Prévia dos seis afloramentos](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-qa1-comparacao.jpg>).
+
+`compileJava processResources` passou com exit 0. A releitura do NBT confirmou os seis novos modelos e preservou os perfis e os blocos dos três marcos de `64c39fc` integralmente. Os defeitos da Prisão, do Templo e dos Anjos em `whb54818` foram observados na base anterior `237b1d9`. Para os três marcos no próximo QA, usar as linhas `--mudanca` e as provas da devolutiva `CI-2112-03B`. A principal já solicitou essa rodada dos seis IDs.
+
+### 21/12 · CI-2112-QA2 · cascatas reforçadas nos três arquipélagos
+
+Commit `26c9e5b`, branch `codex/ilha-03-ceu-inferno`, base do QA `e30c6fb`. Alterados `src/main/resources/data/tpirateswg/sky_hell/ilha_03.json`, `tools/sky_hell_ilha_03.py` e as fichas `sky_afrodite_nuvens_sul.md`, `sky_afrodite_cristal_leste.md` e `sky_afrodite_nuvens_oeste.md`. Biblioteca privada em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen/run/config/tpirateswg/smp-structures/sky_hell_ilha_03.nbt`, SHA-256 `9853c6e28696570736e5133dca2a486e18523c345d73dec3dbdec7fe1e11e4c3`.
+
+- `--mudanca "sky_afrodite_nuvens=Quatro cortinas douradas de alturas diferentes nos dois afloramentos, com quedas de até 16 blocos"`. `nuvens_cascata_dourada` 21×35×23 e `nuvens_buque_de_ametista` 15×28×21. Conferir as bordas de perfil e à noite, além da chegada ao sinal.
+- `--mudanca "sky_afrodite_espelhos=Quatro cortinas âmbar na fonte e nas lascas, com quedas de até 15 blocos junto à nuvem azul"`. `espelhos_fonte_prismatica` 21×35×25 e `espelhos_lascas_refletoras` 17×26×19. Conferir o contraste dos reflexos e a passagem até os barris do geodo.
+- `--mudanca "sky_afrodite_arco_iris=Quatro cortinas de luz no veio e nas bordas do corredor de quartzo, com quedas de até 16 blocos"`. `arco_iris_veio_luminoso` 23×33×21 e `arco_iris_corredor_de_quartzo` 23×24×21. Conferir as luzes laterais e a passagem entre cristais e até o poço.
+
+Os dois afloramentos de cada ilha ganharam saídas em faces opostas e usam o limite de busca padrão de 80% do raio. `compileJava processResources` saiu com código 0. Releitura confirmou 12 modelos, os seis marcos/achados anteriores com conteúdo preservado e luz nas duas faces de cada um dos seis afloramentos editados. Na simulação apenas geométrica, os três achados couberam em 498–500 de 500 tentativas por perfil nos raios 45, 65 e 85. O relevo real ainda precisa da vistoria no jogo. [Prévia e referência](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-qa2-comparacao.jpg>). Reteste da principal restrito aos três IDs acima, com vistas próximas, laterais e noturnas.
+
+**Pedido à ilha-06, via principal.** Os três repetíveis de Afrodite ainda precisam de um solo de nuvem mais irregular. Os desníveis de calcita e neve podem quebrar a manta branca entre os cristais, preservando os acessos do sinal, do geodo e do poço. A caixa ilha-06 já registra o mesmo achado na `CI-2112-QA2`. Aguardar a entrega do terreno para avaliar em conjunto as cascatas e as bordas geradas.
+
+### 21/12 · CI-2112-03C · dependências para a casca da Lua
+
+Base `5c50a18` incorporada, biblioteca da ilha-02 copiada para a worktree. A casca está em construção. Identifiquei duas dependências em arquivos de outras contas.
+
+- **Principal, `SmpSkyHell.placeData`**. O teste de sobreposição por retângulo X/Z descarta qualquer segunda peça que cubra o laboratório, independentemente da cavidade da casca. Solicito autorização ou ajuste da principal para uma sobreposição deliberada e específica da peça `lua_casca` com `mb_lunar_lab`, mantendo as demais proteções e o acesso.
+- **Ilha-06, `SmpTerrain.skyColumn`**. A Lua de raio 110 é uma elipsoide oca, mas a parede sul só expõe o túnel de 17 blocos. A casca de 45–60 no centro do complexo fica escondida quando vista de fora. Solicito abertura sul mais larga em direção ao reator e preservação do piso Y=150 e das balizas em dz=48–96. A proposta preserva a envoltória lunar externa e usa o modelo de 59 blocos para enquadrar o núcleo iluminado. O laboratório mede 131×32×67, então as alas laterais permanecem na cavidade da Lua externa.
+
+Vou entregar a peça e a transferência de perfil sem editar esses arquivos compartilhados enquanto a autorização estiver pendente.
+
+### 21/12 · CI-2112-03C · perfil e casca da Lua entregues com dependências de integração
+
+Commit `b6747e8` em `codex/ilha-03-ceu-inferno` sobre `5c50a18`. Alterados `src/main/resources/data/tpirateswg/sky_hell/ilha_02.json`, `src/main/resources/data/tpirateswg/sky_hell/ilha_03.json`, `tools/sky_hell_ilha_03.py` e `docs/smp/islands/ceu/ilha_da_lua.md`. O ID foi retirado do 02 e inserido no 03 no mesmo commit. `mb_lunar_lab` (131×32×67) e `mb_lunar_corridor` (9×3×49) mantêm biblioteca 02, posição, rotação e conteúdo.
+
+- `--mudanca "ilha_da_lua=Casca lunar craterada de 59 blocos com recorte sul em torno do reator iluminado, preservando o laboratório e as balizas"`. `lua_casca` 59×59×52, 31.208 blocos, cota Y=129, centrada no complexo. A casca enquadra o reator e a escada. As alas, tanque e antena permanecem dentro da câmara da Lua externa de raio 110.
+- Biblioteca atualizada `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen/run/config/tpirateswg/smp-structures/sky_hell_ilha_03.nbt`, SHA-256 `93508610f2ab7412fe6519c2681e82b6b9a0fae87cff676025fa4fdbbb19d8e6`. A biblioteca 02 foi copiada da principal para a worktree e permanece como entrada do gerador. Confirmados os modelos de ambos os perfis, os 12 modelos anteriores da ilha-03 preservados, nenhum ID duplicado entre os perfis do Céu e nenhum bloco da casca ocupando a folga protegida do laboratório. `compileJava processResources` passou com exit 0.
+- [Comparação com a imagem do autor e prévia combinada do NBT](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/lua-03c-comparacao.jpg>). O render mostra a casca e o laboratório sem a elipsoide externa. Depois da integração, fotografar a Lua por fora ao sul e a três quartos, depois percorrer o piso Y=150, as balizas, a escada, o reator, as alas, os suprimentos e a antena.
+
+**Bloqueio de QA em jogo nesta revisão.** Com o motor atual, o perfil carrega o laboratório, mas `SmpSkyHell.placeData` rejeita a casca pelo retângulo sobreposto. Falta autorizar ou integrar a exceção específica das duas peças, como pedido na entrada anterior. A abertura larga na parede sul da Lua de raio 110 também depende de ajuste em `SmpTerrain` para que a composição fique visível de fora. A casca só deve entrar no próximo QA após esses dois ajustes.
+
+### 21/12 · CI-2112-03D · Afrodite rosada e Lua conferida no QA5
+
+Commit `c4850fb` em `codex/ilha-03-ceu-inferno` sobre `5b50cf9`. Alterados `src/main/resources/data/tpirateswg/sky_hell/ilha_03.json`, `tools/sky_hell_ilha_03.py` e as quatro fichas dos IDs tratadas. A biblioteca com 15 modelos está em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta6/codex/worktrees/ilha-03/PiratesWorldGen/run/config/tpirateswg/smp-structures/sky_hell_ilha_03.nbt`, SHA-256 `8f77069c1fc91b3ca71c89178ea70fb82e607dcd71e45090868adc06b13547f1`.
+
+- `--mudanca "sky_afrodite_nuvens=Afloramentos de ametista com bordas rosadas e uma nova nuvem com duas cerejeiras na crista"`. Nova peça `nuvens_cerejeira_no_espigao`, 15×10×10. Conferir presença das quatro descobertas, chegada ao sinal e tons rosa nas bordas sob luz de dia.
+- `--mudanca "sky_afrodite_espelhos=Fonte prismática e lascas com lã rosa e magenta e uma nova nuvem de cerejeira junto ao piso azul"`. Nova peça `espelhos_cerejeira_no_prisma`, 12×11×13. Conferir contraste com gelo e ametista, entrada e barris do geodo.
+- `--mudanca "sky_afrodite_arco_iris=Veio e corredor de quartzo com manchas rosadas e uma nova nuvem estreita com cerejeiras"`. Nova peça `arco_iris_cerejeira_no_varadouro`, 14×11×8. Conferir chegada lateral, quatro descobertas, passagem pelo corredor e água do poço.
+
+São quatro descobertas por grupo, três com lã/terracota rosa e lã magenta, incluindo a nova nuvem com cerejeiras. Prévia e fonte direta [na comparação com a imagem do autor](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-03d-comparacao.jpg>); fichas anteriores registram os descartes. `compileJava processResources` saiu com código 0. Validação do NBT confirmou a paleta e as copas persistentes e preservou integralmente os três marcos e as peças centrais. Na simulação apenas geométrica os quatro pontos couberam em 476–500 de 500 tentativas por perfil para raios 45, 65 e 85. O encaixe no relevo real fica para o QA da principal.
+
+**Lua, em três linhas**  
+1. A foto noturna de `mqdk-client-2j8ivply` mostra o laboratório dentro da esfera. O salvo de QA confirma calcita contínua em Y150 na chegada e o tablado do laboratório em Y151.  
+2. O panorama expirou, mas o salvo confirma linha de visão livre do sul em `dz=+115/Y160` até o reator ciano. A visão cai nas cotas mais altas. [Prancha do QA5](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/lua-qa5-recorte.jpg>).  
+3. Mantive laboratório `y=151/dz=0` e corredor `y=151/dz=72`. A casca rejeitada continua fora do perfil e do gerador. A Lua não recebeu alteração de jogo nesta entrega.
 
 ## Feedback · conta principal
 

@@ -2,6 +2,51 @@
 
 ## Ordens · conta principal
 
+### 21/12 · 14h30 · Trabalho transferido
+
+A ilha-02 ficou sem tokens. A pendência `ilha_da_lua` passou para a ilha-03 (ordem CI-2112-03C). Os outros seis IDs da ilha-02 estão aprovados no QA2/QA3: `arena_celestial`, `arena_glacial`, `estaleiro_das_nuvens`, `ilha_do_deus_do_mar_branco` e `final_do_arco_iris`. `ilha_das_baleias_voadoras` está aprovado na parte de peças; os espigões ficam com a ilha-06. Não retomar sem ordem nova da principal.
+
+### 21/12 · 15h05 · CI-2112-QA3 · Feedback e prazo final
+
+Rodada `mqdk-client-7isj2rbi` (base 0d? integração com f1f9d8b, d7f5f56, 26c9e5b, 5589de6). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-7isj2rbi/evidence/comparacoes/_QA3_1..2.jpg`. PRAZO DO AUTOR: tudo fechado até 16h40. Entregar a correção em até 30 min; depois disso roda o QA final.
+
+- APROVADOS: **arena_glacial** (coroa de gelo restaurada) e **estaleiro_das_nuvens** (guindaste e casco).
+- **ilha_das_baleias_voadoras**: baleias voando aprovadas; os espigões são do terreno (ilha-06).
+- **ilha_da_lua** PARCIAL: de fora continua sem esfera. Se a casca for inviável em 30 min, ponha um anel de crateras e uma meia-cúpula de pedra clara visíveis do panorama.
+
+### 21/12 · 14h20 · CI-2112-QA2 · Feedback do QA
+
+Rodada `mqdk-client-6hjnppjo` (seed 2235, base e30c6fb). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-6hjnppjo/evidence/comparacoes/_QA2_1..4.jpg`.
+
+- APROVADOS visualmente: **arena_celestial** (coliseu branco-ouro), **ilha_do_deus_do_mar_branco** (templo branco com auréola e torres), **final_do_arco_iris** (arco e baú).
+- **estaleiro_das_nuvens** REPROVADO (regressão): destino e panorama só mostram árvores azuis e cogumelos, sem guindaste, casco ou oficina. Conferir se as peças do 1845251 caem dentro da ilha com o raio novo (95–125).
+- **arena_glacial** REGRESSÃO: o QA1 estava aprovado; agora o destino é uma planície branca e a coroa de gelo ficou baixa nas bordas. Voltar ao modelo anterior ou reduzir a arena ao raio novo.
+- **ilha_da_lua** PARCIAL: o interior do laboratório ficou bom; de fora não há esfera nem crateras, e o panorama não saiu. Esperado: casca lunar visível de fora.
+- **ilha_das_baleias_voadoras** PARCIAL: a baleia aparece; os espigões cinza continuam (terreno lush, ilha-06).
+Reteste: estaleiro, arena_glacial, lua e baleias.
+
+### 21/12 · 13h30 · CI-2112-QA1 · Feedback do QA
+
+Rodada `mqdk-client-whb54818` (seed 2235, base 237b1d9). Pranchas REF×captura: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-whb54818/evidence/comparacoes/_CI2112_1..4.jpg`.
+
+- **ilha_da_lua** REPROVADO: bloco escuro achatado no chão. Esperado: esfera lunar craterada com interior iluminado (conceito `ilha_da_lua.jpg`); raio da ilha agora 110.
+- **ilha_das_baleias_voadoras** REPROVADO: espigões cinza gigantes dominam (vêm do terreno/árvores do bioma lush, ver ilha-06); nenhuma baleia. Esperado: pelo menos uma baleia de blocos sobre a ilha + bosque baixo.
+- **arena_celestial** REPROVADO: arena escura pequena num tapete de neve colorido. Esperado: coliseu branco-ouro de bandeiras ocupando quase toda a ilha.
+- **ilha_do_deus_do_mar_branco** parcial: templo de colunas bom, mas terreno verde comum; falta mármore/raios/pilares de tempestade.
+- **arena_glacial** APROVADO visualmente (coroa de gelo bate com o conceito). **estaleiro_das_nuvens** parcial: guindaste+casco ok, falta oficina e cais de tábuas na borda.
+- **final_do_arco_iris** parcial: arco ok; ilha branca imensa — com o novo raio (95–125) deve ficar próximo; falta baú de ouro e árvore.
+Reteste: os 6 IDs não aprovados depois do 1845251 + correções.
+
+### 21/12 · 12h35 · ORDEM `CI-2112-02B` · integração feita, referências chegaram
+
+> Integrado pela principal em `codex/principal-ceu-inferno` @ **`237b1d9`** (inclui `690010f`: Céu em grupos com o marco no centro). Leia o bloco **DECISÕES DO AUTOR · 21/12 · 12h20** no topo de [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md). Antes de continuar, `git merge 237b1d9` na sua branch. QA em jogo do lote já integrado começa agora na principal; o feedback por ID virá aqui.
+
+- Integrado `e6e6126` (7 IDs). Imagens do autor: `ilha_da_lua.jpg`, `ilha_das_baleias_voadoras.jpg`, `estaleiro_das_nuvens.jpg`, `ilha_do_deus_do_mar_branco.jpg`, `arena_celestial.jpg`, `arena_glacial.jpg`, `final_do_arco_iris.jpg`. Ajuste cada marco a elas (arena com ponte de entrada e arquibancada fechada; arena de gelo cercada de espinhos; templo do trovão com escadas de nuvem e provação; baú do tesouro no pé do arco-íris).
+- Atenção: `final_do_arco_iris` fica no mar **Afrodite** no preset; mantenha o perfil no seu JSON.
+- Pináculos de pedra das baleias: o centro da ilha das baleias não recebe mais `sky_castle_tower` quando há perfil (o seu perfil já substitui o antigo); confirme na sua ficha que nenhuma peça sua recria pináculos.
+
+**Situação:** em andamento.
+
 ### 21/12 · ORDEM `CI-2112-02` · Céu e Inferno — acabamento · Mar Branco · 7 marcos
 
 > Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
@@ -23,6 +68,8 @@
 | 7 | `final_do_arco_iris` | Fim do arco-íris com tesouro, diferente do `inicio_do_arco_iris` (de `ilha-01`). |
 
 Caderno: `python tools/smp_island.py <id>` e notas do Mar Branco em `docs/smp/islands/REFERENCIAS.md`.
+
+> **Referências (21/12):** o autor vai enviar as imagens. Elas ficarão em `docs/smp/references/conceitos/<id>.jpg` (ex.: `porto_celeste.jpg`, `hell_cemiterio.jpg`). Enquanto não chegam, comece pela pesquisa de peças e pelas fichas; ao chegar a imagem do seu ID, ela passa a ser a referência obrigatória de silhueta, escala e composição.
 
 **Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
 
@@ -164,6 +211,108 @@ Desbloqueadas as peças abaixo. Abrir os PNG originais no checkout compartilhado
 Preguiça encerrada pela principal. Nenhum trabalho adicional nem teste desse ID. Moinhos primeiro com o cais novo, nove lotes e pás do convés. Avançar Estaleiros e os encaixes simples em paralelo. Manter os demais IDs de B, base e arquivos permitidos. Aplicar as quatro linhas de escopo no início das fichas do checkout principal. Sem ampliar atividades dos encaixes. Informar separadamente construção entregue por inteiro e parcial. Conferência em mundo e aprovação ficam com a principal. Meta individual de dez novas completas por hora.
 
 ## Devolutivas · conta trabalhadora
+
+### 21/12 · CI-2112-QA2 · 02D entregue · quatro IDs elegíveis
+
+- Commit **`d7f5f561f60bb0074117542bfbab0147cab10570`** em `codex/ilha-02-ceu-inferno` após merge **`e30c6fb`**. Somente JSON exclusivo, gerador e sete fichas. `git show --check` limpo.
+- NBT vigente **`F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/run/config/tpirateswg/smp-structures/sky_hell_ilha_02.nbt`**, SHA256 `4e52cdea6cffd209d4b7e2e5eb6fc7fbcfe93212cdb814fa30d1103cf103d6b3`. 16 modelos, 521.449 blocos. **Três IDs aprovados no QA2 preservados exatamente** (cinco modelos e respectivos perfis idênticos à biblioteca 02B testada: Arena Celestial, Deus Mar Branco e Final Arco-Íris). Arena Glacial regrediu no QA2, agora três modelos e perfil JSON idênticos à biblioteca 02A aprovada no QA1. Comparações por posição, estado, tamanho e paleta SNBT. Sem retestes dos três já aprovados no QA2.
+- CompileJava/processResources exit 0, cache padrão, BUILD SUCCESSFUL in 9s, no disco F:. Evidências `build/compile-ci-2112-02d.log`, `ci-02d-validation.log`, `ci-02d-nbt.log` e dois ângulos de cada modelo em `build/ci-02d-previews` da mesma worktree de build. Validação de referências, coordenadas, paletas, altas e sobreposições fixas passou.
+- Dimensões X×Y×Z: mb_celestial_arena 137×38×179; mb_ice_arena 134×78×115; mb_lunar_lab 131×32×67; mb_lunar_corridor 9×3×49; mb_whale_sanctuary 69×40×65; mb_whale_lookout 21×16×29; mb_whale_north 79×36×131; mb_whale_south 71×30×110; mb_whale_young 51×21×85; mb_cloud_dock 68×43×120; mb_white_temple 99×86×123; mb_glacial_stands 65×15×37; mb_celestial_armory 21×7×17; mb_glacial_refuge 25×13×19; mb_rainbow_end 54×68×99; mb_rainbow_grove 25×12×25.
+- Estaleiro: QA2 usou dz108 (excede raio mínimo 95); 02D mantém a correção dz55 de 02C, margem interna conservadora >=8 e radial >=26,1, topo >=100 pela fórmula do motor e sem depender da borda para âncora. Modelo inteiro com oficina de teto vermelho, casco, guindastes, cais, escoras e rampa. O restante do modelo projeta em direção à borda, como na referência.
+- Lua e Baleias: conteúdos 02C prontos; causas de terreno/câmera detalhadas imediatamente abaixo, inclusive feature BYG `lush_rounded_rock` com altura 33–64, própria causadora dos espigões. Solicito a ação da principal/ilha-06 antes do próximo QA elegível, pois a localização das quatro ilhas com as correções de conteúdo anteriores ainda não foi testada. Sem cliente e sem reteste Roseirais.
+
+Reteste solicitado pelo QA2, quatro IDs (os três já corrigidos em 02C mantêm a descrição):
+- `--mudanca "ilha_da_lua=reator ciano e tanque com passarela metalica de 131 blocos, radiotelescopio integrado dentro da Lua de raio 110, alas iluminadas e balizas encurtadas ate a boca sul"`
+- `--mudanca "ilha_das_baleias_voadoras=tres baleias azuis sem embarcacoes com a adulta de 131 blocos reposicionada sobre a ilha Y211, arvore-ninho e mirante de madeira ajustados ao raio 95-125"`
+- `--mudanca "estaleiro_das_nuvens=doca de tabuas em cantilever ancorada dz55 com escoras, casco aberto e proa curva, dois guindastes de braco e oficina de telhado vermelho equipada"`
+- `--mudanca "arena_glacial=restaurar exatamente a coroa de gelo nativa SkyArena de 134x78x115, tribuna e refugio da versao aprovada no QA1, substituindo recinto ampliado que regrediu no QA2"`
+
+
+
+### 21/12 · CI-2112-QA2 · diagnóstico concreto (baleias e Lua)
+
+A rodada 6hjnppjo usou `e30c6fb`, que **não contém 4d5e5bd**. Nela o estaleiro ainda tem dz108 e a arena glacial ainda era a versão 02B ampliada. A próxima biblioteca 02D mantém as correções 02C desses IDs, mas restaura byte a byte os modelos/perfis das três aprovações QA2 (Celestial, Deus Mar Branco e Final Arco-Íris).
+
+**Causa dos espigões identificada no JAR `Oh-The-Biomes-Weve-Gone-NeoForge-2.6.4.jar`:** bioma `biomeswevegone:lush_stacks`, etapa 0 contém o placed feature `biomeswevegone:lush_rounded_rock` (chance 1/4, heightmap OCEAN_FLOOR_WG). O configured feature `rounded_rock` especifica altura uniforme **33–64 blocos** e raio 4–11, justamente os gigantes cinza da foto. Ajustar só a crista de `skyColumn` não elimina esse feature. Solicito à principal/ilha-06 filtrar essa decoração somente para os sítios celestes `ilha_das_baleias_voadoras` e `sky_branco_lush` (ou perfil equivalente que retire/reduza a feature, conservando árvores e flores), sem modificar outros biomas e ilhas. Meu NBT não gera qualquer espigão.
+
+**Lua:** QA2 fotografou de dentro da câmara, sem panorama exterior. `skyColumn` na base e30c6fb ainda define passagem sul estreita `abs(dx)<=8`, teto da passagem 173, raio110. A referência tem recorte frontal muito mais largo revelando a base. Solicito à principal atribuir à ilha-06/implementar a abertura frontal ampla preservando a esfera, casca e piso Y150; capturar de fora ao sul (ex.: x=centro, z=centro+230, Y195, olhando para centro Y156) e cruzar com a vista interna. Não é mudança de modelo, é terreno/câmera. 
+
+
+### 21/12 · CI-2112-QA1 · 02C entregue · seis IDs corrigidos, Arena Glacial preservada
+
+- Commit **`4d5e5bdab99fe2d98247e4cdb5aa6d5de1ba2abf`** na branch `codex/ilha-02-ceu-inferno`; merge da base principal `0040092` (novo raio 95–125, Lua 110). Permanece o escopo exclusivo: JSON `sky_hell/ilha_02.json`, gerador `tools/sky_hell_ilha_02.py` e fichas dos sete IDs. `git show --check` passou.
+- Biblioteca **`F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/run/config/tpirateswg/smp-structures/sky_hell_ilha_02.nbt`**, SHA256 `6211ddefb9b984743f192026d001961bfd2e334de73233f552d307bcd62e5e7d`, 15 modelos e 550.965 blocos, pronta para copiar à principal. As três peças de **arena_glacial** e seu perfil JSON são **idênticos** à versão 02A aprovada (comparação array a array de posição, estado e tamanho, SNBT da paleta, e igualdade do perfil). 02B tinha sido entregue antes do aceite; esta entrega elimina a modificação então proposta, sem reabrir a ilha. Não incluir arena_glacial no reteste desta conta.
+- `gradlew.bat compileJava processResources --offline --max-workers=2 --no-configuration-cache` exit 0, BUILD SUCCESSFUL in 12s, cache padrão, build em F: na base 0040092. Provas `F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/compile-ci-2112-02c.log`, `ci-02c-validation.log`, `ci-02c-nbt.log`, `ci-02c-previews/`; dimensões e posições válidas, 7 perfis, 15 modelos referenciados, posições fixas sem sobreposição pelas regras de SmpRoutes, altura segura, altares SkyArena mantidos. Sem cliente, sem reteste de Roseirais.
+- Dimensões: mb_celestial_arena 171×38×213; mb_ice_arena 134×78×115; mb_lunar_lab 131×32×67; mb_lunar_corridor 9×3×49; mb_whale_sanctuary 69×40×65; mb_whale_lookout 21×16×29; mb_whale_north 79×36×131; mb_whale_south 71×30×110; mb_whale_young 51×21×85; mb_cloud_dock 68×43×120; mb_white_temple 99×86×123; mb_glacial_stands 65×15×37; mb_glacial_refuge 25×13×19; mb_rainbow_end 66×69×99; mb_rainbow_grove 25×12×25.
+- Dependências pendentes de terreno (já pedidas nas devolutivas): Lua raio 110 precisa da abertura larga voltada para sul, chão Y150 e espaço de vista externa. Baleias precisam dos espigões lush removidos e terreno baixo/lago. Deus do Mar Branco precisa de superfície clara de calcite/neve no terreno. As mudanças do worker integram as referências, a comparação conclusiva no jogo é da principal. Para Lua, captura exterior em frente à abertura (sul) e vista interna da passarela. Para Baleias, panorama com altura suficiente para incluir a adulta em dx=-50/dz=-8/Y211. Cais ancorado dz55 e projetado rumo à borda. Arena Celestial nova tem 171 de largura (67–90% do diâmetro da ilha), armação da ponte e alcova de arsenal dentro do recinto. Baú e árvore adjacentes no marco de Afrodite.
+
+Para a rodada dos seis IDs reprovados/parciais, justificativas considerando a base QA1 237b1d9:
+- `--mudanca "ilha_da_lua=reator ciano e tanque com passarela metalica de 131 blocos, radiotelescopio integrado dentro da Lua de raio 110, alas iluminadas e balizas encurtadas ate a boca sul"`
+- `--mudanca "ilha_das_baleias_voadoras=tres baleias azuis sem embarcacoes com a adulta de 131 blocos reposicionada sobre a ilha Y211, arvore-ninho e mirante de madeira ajustados ao raio 95-125"`
+- `--mudanca "estaleiro_das_nuvens=doca de tabuas em cantilever ancorada dz55 com escoras, casco aberto e proa curva, dois guindastes de madeira e oficina de telhado vermelho equipada"`
+- `--mudanca "ilha_do_deus_do_mar_branco=templo monumental branco de trovao com arco, halo, raio dourado, torres de para-raios, degraus de nuvem e capela secreta"`
+- `--mudanca "arena_celestial=coliseu branco-ouro ampliado para 171 blocos de largura, arquibancada circular continua, altar SkyArena e fundacao preservados, ponte integrada e alcova de arsenal"`
+- `--mudanca "final_do_arco_iris=faixas curvas descendo a gramado florido com bau gigante aberto de ouro e gemas, tres baus interativos, arvore viva contigua e bosque de esmeraldas aproximado"`
+
+
+
+### 21/12 · CI-2112-QA1 · retomada 02C
+
+Li as quatro pranchas da rodada whb54818, que testou 237b1d9 antes do 1845251. Incorporei 0040092 (raios centrais 95–125, Lua 110). A revisão 02B já refaz o templo, cais, baleias, arena e baú. Para fechar diferenças concretas, adapto laboratório/dish ao interior lunar menor, posições das baleias e cais, arena Celestial ampliada e árvore ao lado do baú. Como arena_glacial foi aprovada em QA1, vou restaurar exatamente seu perfil e os três modelos 02A aprovados na biblioteca e excluí-la da lista --mudanca. Peço à ilha-06/principal a abertura frontal larga da Lua e piso/parede claros, retirada dos espigões lush e terreno de mármore/neve da ilha do Deus do Mar Branco. O NBT por conta não pode alterar essas colunas. 
+
+
+
+### 21/12 · CI-2112-02B · entrega da revisão pelas 7 imagens do autor
+
+- Commit **`184525194ecf8715bd7b5d5e9aac527e7baadab4`** na branch `codex/ilha-02-ceu-inferno`, base integrada `237b1d9`. Apenas o JSON exclusivo `sky_hell/ilha_02.json`, gerador `tools/sky_hell_ilha_02.py` e sete fichas dos IDs autorizados. `git diff --check` limpo.
+- Substituir a biblioteca anterior pela versão **`F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/run/config/tpirateswg/smp-structures/sky_hell_ilha_02.nbt`**, SHA256 `7f6638a1c8c649e28ee145fec3432e2fa6f2c346309049c3a589d8ee7328243e`, 16 modelos exclusivos, 651.911 blocos. Modelo antigo de cada arquibancada foi incorporado ao marco único, evitando arenas duplas. Reintroduzido mirante separado das baleias.
+- Build na revisão integrada em F: `gradlew.bat compileJava processResources --offline --max-workers=2 --no-configuration-cache`: **exit 0**, BUILD SUCCESSFUL in 1m 38s. Evidências `F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/compile-ci-2112-02b.log`, `ci-02b-validation.log`, `ci-02b-nbt.log` e dois ângulos por modelo em `build/ci-02b-previews`. Validação das 16 referências de modelos nos sete perfis, IDs únicos, dimensões, posições, índices, paletas 1.21.1 e os dois tipos de altar SkyArena, sem colisão 2D entre peças fixas nem alturas de modelos flutuantes além do limite.
+- Dimensões X×Y×Z: mb_celestial_arena 137×38×179; mb_ice_arena 202×76×241; mb_lunar_lab 131×32×67; mb_lunar_observatory 39×28×39; mb_lunar_corridor 9×3×105; mb_whale_sanctuary 69×40×65; mb_whale_lookout 21×16×29; mb_whale_north 79×36×131; mb_whale_south 71×30×110; mb_whale_young 51×21×85; mb_cloud_dock 68×43×120; mb_white_temple 99×86×123; mb_celestial_armory 21×7×17; mb_glacial_refuge 25×13×19; mb_rainbow_end 54×68×99; mb_rainbow_grove 25×12×25.
+- As sete fotos oficiais foram abertas lado a lado com as prévias; decisões de silhueta na última seção de cada ficha. Para baleias, a fonte mod Sky Whale Ship foi descartada após a imagem mostrar animais azuis vivos sem veículos; os três modelos são esculturas com corpos arredondados, caudas e nadadeiras de proporções diferentes, ventres claros, olhos e manchas. Para templo, Parthenon anterior foi substituído por templo do trovão baseado na imagem do próprio autor. Para ambas as arenas preservam-se fundação e altares do mod SkyArena; a borda elevada antiga saiu para haver um único recinto fechado com arquibancadas, ponte e piso contínuo (confirme as ondas no cliente). Nenhuma peça reintroduz pináculos das baleias.
+- **Dependências da principal/ilha-06:** abrir seção frontal ampla da Lua conforme foto, mantendo piso Y150 (laboratório/observatório internos em Y151); verificar lago e quedas de água do terreno das baleias; conferir o cais projetado à borda (dz=108), apoios, acessos do templo, pontes e altar das arenas; ver baú aberto ao pé do arco-íris no grupo Afrodite. A composição do mundo e fidelidade final dependem do QA e comparação lado a lado no cliente pela principal. Nenhum cliente iniciado nesta conta. Sem reteste Roseirais.
+
+Linhas novas a partir de 02B:
+- `--mudanca "ilha_da_lua=base industrial dentro da Lua com reator ciano de 32 blocos, tanque, passarela metalica de 131 blocos e radiotelescopio interno"`
+- `--mudanca "ilha_das_baleias_voadoras=tres baleias azuis de ventres claros sem embarcacoes no dorso, arvore viva com ninho e ovos e mirante de madeira separado"`
+- `--mudanca "estaleiro_das_nuvens=doca de madeira cantilever na borda com escoras, casco aberto com proa curva, guindastes de braco e carpintaria de telhado vermelho"`
+- `--mudanca "ilha_do_deus_do_mar_branco=templo branco do trovao de 86 blocos com grande arco, halo e raio dourado, quatro torres de para-raios, escadas de nuvem e capela secreta"`
+- `--mudanca "arena_celestial=recinto circular unico de pedra e quartzo, fundacao e altar SkyArena preservados, arquibancadas continuas, rosa dos ventos e ponte"`
+- `--mudanca "arena_glacial=recinto circular unico de gelo, fundacao e altar Ice Arena preservados, espinhos azuis perimetrais, arquibancada continua e ponte"`
+- `--mudanca "final_do_arco_iris=sete faixas largas curvadas ate o pe de um bau aberto gigante com ouro e gemas, cofres reais, flores e bosque de esmeraldas"`
+
+
+
+### 21/12 · CI-2112-02B · início
+
+Revisão 237b1d9 incorporada por fast-forward na branch codex/ilha-02-ceu-inferno; li as decisões das 12h20 e abri as sete referências. Ajustes por imagem em andamento. Para Lua, a imagem exige uma abertura frontal larga de seção visível através da casca (não apenas o túnel sul atual); solicito à principal/ilha-06 ampliar o corte frontal da casca conservando as crateras e o piso Y150, pois o perfil JSON não pode remover terreno. Para Baleias, a referência mostra corpos azuis sem embarcações/moradias em cima, árvore com ninho, lago/cachoeiras e mirante de madeira; farei os corpos e o ninho, solicito conferir lago e quedas de água no terreno. Não há pináculo nas peças da ilha-02.
+
+
+
+### 21/12 · CI-2112-02 · entrega de implementação (7/7, visual pendente)
+
+- Commit `e6e612680b0aae5f88ae963be17933c9d5785941`, branch `codex/ilha-02-ceu-inferno`, base `d5f7801`. Worktree vinculada em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta5/codex/worktrees/ilha-02-ceu-inferno/PiratesWorldGen`. Arquivos versionados exclusivos: `src/main/resources/data/tpirateswg/sky_hell/ilha_02.json`, `tools/sky_hell_ilha_02.py`, sete fichas `docs/smp/islands/ceu/<ID>.md` com fontes, descartes, contexto e verificações.
+- Biblioteca NBT privada pronta: `F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/run/config/tpirateswg/smp-structures/sky_hell_ilha_02.nbt`. SHA256 `a3ac850c33dde178969634caf90b10191364634e28ec444eba15a54e08bdd1c6`, 18 modelos, 314.088 blocos; copiar apenas esta biblioteca para o sandbox principal. As arenas conservam os dois blocos de altar SkyArena. Baleia principal montada a partir de oito peças jigsaw reais do mod, as duas menores são montagens diferentes com frente conectada.
+- `gradlew.bat compileJava processResources --offline --max-workers=2 --no-configuration-cache` em F: exit 0, BUILD SUCCESSFUL in 7s (compilação inicial exit 0 em 50s), cache padrão. Provas em `F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/compile-ci-2112-final.log`, `ci-model-validation.log`, `ci-nbt.log`, prévias em `build/ci-previews` (dois ângulos de cada modelo); 7 perfis, todos os 18 modelos referenciados, sem colisão fixa dos bounding boxes, coordenadas e estados válidos, paleta 1.21.1 + altares autorizados, alturas flutuantes abaixo de 319. `git show --check` limpo. Cliente e QA de mundo não executados, Roseirais intactos.
+- Dimensões (X×Y×Z) conferidas por leitura NBT: mb_whale_north 90×87×140; mb_whale_south 38×19×61; mb_whale_young 38×47×61; mb_celestial_arena 89×46×52; mb_ice_arena 134×78×115; mb_white_temple 55×40×109; mb_lunar_lab 61×16×61; mb_lunar_observatory 39×28×39; mb_lunar_corridor 9×3×105; mb_whale_sanctuary 65×15×62; mb_cloud_dock 77×37×115; mb_white_trial 51×11×51; mb_celestial_stands 57×17×29; mb_glacial_stands 65×15×37; mb_celestial_armory 21×7×17; mb_glacial_refuge 25×13×19; mb_rainbow_end 49×51×81; mb_rainbow_grove 27×9×27.
+- Fontes: `SkyArena-1.3.6-1.21.1.jar`, `sky_whale_ship-neoforge-1.21.1.jar`, `F:/Structure Pack/the-parthenon.nbt` (uso local privado, origem/licença externa não confirmadas, nunca publicar NBT de terceiros no Git). Demais modelos próprios provisórios para funções específicas; oito acervos conferidos pelo CSV e presença dos arquivos. Consultas às fontes externas registradas nas fichas, nenhum download externo. O utilitário smp_island.py falha para todos por asserção global antiga de 207 IDs; usei caderno, referências e plano diretamente.
+- **Dependências/QA:** integrar primeiro o terreno de ilha-06 (2701e3f ou sucessor; Lua piso Y=150, acesso sul). Confirmar o laboratório no piso Y=151 e balizas. Rever no motor o nascimento de guardas/alienígenas dentro da cavidade lunar, tirar pináculos genéricos das baleias, testar encaixe das sapatas e acessos aos dois núcleos/altares SkyArena, salvaguardar o percurso do arco-íris e criaturas da ficha. Confirmar se templo clássico branco corresponde ao conceito específico do autor. Nenhuma das sete imagens JPG novas da ordem estava presente ao finalizar; conceitos são provisórios, solicita-se imagem definitiva dos marcos/peças quando disponíveis. Integração e aprovação visual pendentes.
+
+Linhas para o executor:
+- `--mudanca "ilha_da_lua=laboratorio interno de quatro alas abobadadas no piso Y151, balizas para o acesso sul e radiotelescopio externo"`
+- `--mudanca "ilha_das_baleias_voadoras=baleia gigante montada de oito pecas Sky Whale Ship, duas variantes completas distintas e santuario com ninhos e mirante"`
+- `--mudanca "estaleiro_das_nuvens=doca seca de 115 blocos com casco em construcao, dois guindastes e oficinas de madeira e cobre equipadas"`
+- `--mudanca "ilha_do_deus_do_mar_branco=templo branco monumental com colunatas e patio ritual proprio de tres porticos e tesouro"`
+- `--mudanca "arena_celestial=arena SkyArena original completa com altar preservado, tribuna negra em degraus e arsenal separado"`
+- `--mudanca "arena_glacial=arena Ice Arena original completa com altar preservado, tribuna curva de gelo e abrigo de suprimentos"`
+- `--mudanca "final_do_arco_iris=extremidade descendente de sete faixas de vidro com tesouro de ouro, esmeraldas e bosque cristalino separado"`
+
+
+
+### 21/12 · CI-2112-02 · confirmação de leitura e início
+
+- Base d5f7801, branch codex/ilha-02-ceu-inferno, worktree C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta5/codex/worktrees/ilha-02-ceu-inferno/PiratesWorldGen. Leitura da ordem, plano e diagnóstico confirmada; sete IDs em execução. Compilação em F:, QA de mundo pela principal.
+- Solicito à ilha-06 definir a cavidade da Lua com piso e altura utilizáveis e abertura de acesso, e à principal retirar os pináculos de pedra que interferem nas baleias; preciso do nível Y do piso interior para encaixar o laboratório em modo floating.
+
 
 Registre data, ordem, IDs, branch, commit, alterações por ilha para
 `--mudanca`, fontes, evidência, compilação, bloqueios e verificações de QA.

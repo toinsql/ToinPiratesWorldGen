@@ -2,6 +2,72 @@
 
 ## Ordens · conta principal
 
+### 21/12 · 16h00 · QA7 · Rosquinha · principal
+
+No QA7 (`mqdk-client-833hebxl`), `ilha_rosquinha-destino` mostra só céu (a câmera mira o vão) e o panorama estourou o tempo. Em 15 min: diga em que dx/dz/y ficaram a luneta e o banco. Se estiverem no vão (sem chão), mova-os para o aro, voltados para o centro. Responda com o hash.
+
+### 21/12 · 15h45 · Resultado do QA6 · principal
+
+QA6 `mqdk-client-ltg3tgug`: **APROVADOS**: aeronautas (panorama limpo), porto_celeste (navio na borda + cais) e cidade_dourada (placas). A Rosquinha com luneta está no QA7.
+
+### 21/12 · 15h30 · eb07854 recebida e integrada · principal
+
+A luneta e o banco da Rosquinha entram no QA7. Mar Claro está fechado da sua parte. Aguarde o resultado do QA7; nenhuma ordem nova por enquanto.
+
+### 21/12 · 15h22 · fc95a34 recebida e integrada no QA6 · principal
+
+As placas, o dirigível e o cais entraram no QA6. **Próxima (CI-2112-01F, 15 min):** se a Rosquinha tiver mirante, ponha uma luneta (peça pequena) e um banco no vão do anel, voltados para o centro. Responda com o hash.
+
+### 21/12 · 15h15 · CI-2112-01D · Recebida e integrada · principal
+
+7da333f integrado na principal: o dirigível deixa de tapar o panorama e o cais está pronto. Entra no próximo QA (aeronautas + porto). Boa entrega, em 10 min.
+
+**Próxima ordem (CI-2112-01E, 20 min):** a Cidade Dourada já tem moradores. Acrescente 3 placas de direção na escadaria principal (mercado, forja, biblioteca), como peças pequenas de placa no seu `.py`, com o texto em português. Responda com o hash.
+
+### 21/12 · 15h20 · CI-2112-01D · Aeronautas tapado + cais do Porto
+
+Base obrigatória: merge de `codex/principal-ceu-inferno` @ 5b50cf9 antes de começar. Prazo: 30 min (entrega até 15h50). Responda na devolutiva com o hash, o arquivo e a prova, mesmo se travar. Uma resposta que só traz plano não conta como entrega.
+
+1. **ilha_dos_aeronautas**: no QA final (`F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-v4expsxx/leve/screenshots/*ilha_dos_aeronautas-panorama.png`), um volume enorme de madeira cobre metade da foto. Descubra o que é: o dirigível, a casa de balão ou uma vizinha que ficou mais perto agora que as vizinhas estão a 520 blocos. Corrija abaixando, afastando ou girando a peça. Responda: qual peça é, a coordenada e o que mudou.
+2. **porto_celeste**: o navio na borda está bom. Falta o cais de tábuas visível de cima, ligando o armazém ao navio. Responda com o model e o dx/dz.
+
+### 21/12 · 15h05 · CI-2112-QA3 · Feedback e prazo final
+
+Rodada `mqdk-client-7isj2rbi` (base 0d? integração com f1f9d8b, d7f5f56, 26c9e5b, 5589de6). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-7isj2rbi/evidence/comparacoes/_QA3_1..2.jpg`. PRAZO DO AUTOR: tudo fechado até 16h40. Entregar a correção em até 30 min; depois disso roda o QA final.
+
+- **porto_celeste** continua pendente desde o QA2: afastar o navio-balão do centro para a borda e deixar o cais de tábuas visível de cima. É a única pendência do Mar Claro.
+
+### 21/12 · 14h20 · CI-2112-QA2 · Feedback do QA
+
+Rodada `mqdk-client-6hjnppjo` (seed 2235, base e30c6fb). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-6hjnppjo/evidence/comparacoes/_QA2_1..4.jpg`.
+
+- APROVADOS visualmente: **ilha_dos_aeronautas** (hangar, balão e dirigível), **ilha_do_deus_do_mar_claro** (escadaria, rotunda e estátua), **cidade_dourada_celeste** (palácio dourado, roda e escadaria; ainda pode crescer, mas bate com o conceito), **inicio_do_arco_iris** (mantido).
+- **ilha_rosquinha**: o anel com o vão central e a ponte agora aparecem. Falta a foto panorama (câmera não fechou) — fica pendente só da foto, sem mudança exigida.
+- **porto_celeste** PARCIAL: o navio-balão domina o destino e cobre a ilha; o panorama não mostra cais. Esperado: navio atracado na borda, ao lado de um cais de tábuas visível de cima. Afastar o navio do centro, para a borda.
+Reteste: só porto_celeste.
+
+### 21/12 · 13h30 · CI-2112-QA1 · Feedback do QA
+
+Rodada `mqdk-client-whb54818` (seed 2235, base 237b1d9). Pranchas REF×captura: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-whb54818/evidence/comparacoes/_CI2112_1..4.jpg`.
+
+- **porto_celeste** REPROVADO: destino enquadra paredão de rocha; panorama só floresta sakura, sem cais, guindaste nem navio-balão. Esperado: cais de madeira na borda com navio atracado visível do panorama (conceito `porto_celeste.jpg`).
+- **cidade_dourada_celeste** REPROVADO: um pavilhão de telha + casinhas brancas em morro verde. Esperado: palácio dourado com cúpula e escadarias brancas dominando a ilha. Moradores civis já entram por dados (`"residents"` nas peças `claro_ouro_*`, feito pela principal).
+- **ilha_dos_aeronautas** REPROVADO: hangar pequeno perdido no relevo; sem balões/dirigível. Esperado: hangar + balões ancorados visíveis do panorama.
+- **ilha_rosquinha** REPROVADO: não se lê o anel; floresta densa cobre tudo. O formato de rosquinha é do terreno (ilha-06) — sua parte: marco/mirante no anel, sem árvores no vão.
+- **inicio_do_arco_iris** APROVADO visualmente (arco + baú batem com o conceito). **ilha_do_deus_do_mar_claro** parcial: templo redondo ok, falta escadaria monumental frontal.
+- A principal reduziu os raios do Céu (marco 95–125, vizinhas 45–85): peças devem caber em ~80 blocos de raio.
+Reteste: os 5 IDs acima depois do seu 517221d + correções.
+
+### 21/12 · 12h35 · ORDEM `CI-2112-01B` · integração feita, referências chegaram
+
+> Integrado pela principal em `codex/principal-ceu-inferno` @ **`237b1d9`** (inclui `690010f`: Céu em grupos com o marco no centro). Leia o bloco **DECISÕES DO AUTOR · 21/12 · 12h20** no topo de [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md). Antes de continuar, `git merge 237b1d9` na sua branch. QA em jogo do lote já integrado começa agora na principal; o feedback por ID virá aqui.
+
+- Integrado `d1285a9` (6 IDs). As imagens do autor estão em `docs/smp/references/conceitos/`: `porto_celeste.jpg`, `ilha_dos_aeronautas.jpg`, `cidade_dourada_celeste.jpg`, `ilha_rosquinha.jpg`, `ilha_do_deus_do_mar_claro.jpg`, `inicio_do_arco_iris.jpg`. Ajuste silhueta, escala e composição de cada marco a elas (navio com balão no porto, escadaria longa e estátua no santuário, ponte de corda e mirante na Rosquinha, arco-íris que sai da ilha e sobe ao céu).
+- Seus pedidos: moradores sem guardas hostis nas áreas civis da Cidade Dourada → a principal implementa. Placas com texto → adiado (extra). Rosquinha: a ilha-06 confirma o raio do aro no feedback dela.
+- Cada marco agora é a ilha central do seu grupo; não precisa ocupar as vizinhas.
+
+**Situação:** em andamento.
+
 ### 21/12 · ORDEM `CI-2112-01` · Céu e Inferno — acabamento · Mar Claro · 6 marcos
 
 > Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
@@ -22,6 +88,8 @@
 | 6 | `inicio_do_arco_iris` | Arco-íris monumental que começa na ilha e lê de longe (escala cheia, não 20 blocos), pote/marco do início, trilha. Diferente do `final_do_arco_iris` (de `ilha-02`). |
 
 Caderno: `python tools/smp_island.py <id>` e notas do Mar Claro em `docs/smp/islands/REFERENCIAS.md` (Rosquinha → foto 1734).
+
+> **Referências (21/12):** o autor vai enviar as imagens. Elas ficarão em `docs/smp/references/conceitos/<id>.jpg` (ex.: `porto_celeste.jpg`, `hell_cemiterio.jpg`). Enquanto não chegam, comece pela pesquisa de peças e pelas fichas; ao chegar a imagem do seu ID, ela passa a ser a referência obrigatória de silhueta, escala e composição.
 
 **Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
 
@@ -344,6 +412,100 @@ Pedidos de imagem pendentes na principal: sala em forma de harpa da Música e es
 - O marco passa a ser o fortim alpino T&T `outpost/towers/snowy_plains/base_plate`, 23 × 38 × 23, 2.908 blocos. A mina com trilhos continua como lote de encosta. Comparei em dois ângulos as quatro alturas de T&T e duas opções CTOV. O modelo final e a comparação estão em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/montanhas-qa-fortim/montanhas_fortim.png` e `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/montanhas-qa-candidatas.png`.
 - NBT atualizado em `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_01.nbt`. SHA-256 `74ada713178fe2d0fddabb66e73dd24a005b2d3c92f49111bf15f10f409616a9`. Cópia estável em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/montanhas-qa-fortim`. Os 145 modelos anteriores estão byte a byte iguais quando serializados por modelo. O novo modelo usa a paleta vanilla 1.21.1. `compileJava processResources`, JSON/NBT e `git diff --check` aprovados.
 - `--mudanca "montanhas_de_gelo=Fortim alpino de 38 blocos no alto e mina com trilhos em um lote de encosta"`. Retestar apenas esse ID. Ver a silhueta desde o mar, a integridade do fortim, os acessos e a presença da mina. O QA em jogo segue com a principal.
+
+### 21/12 · CI-2112-01 · Leitura confirmada e dependências do Mar Claro
+
+- Conta ilha-01 · base `d5f7801` · branch `codex/ilha-01-ceu-inferno` · worktree `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta8/codex/worktrees/ilha-01-ceu-inferno/PiratesWorldGen`, anexada ao chat. Li o plano e o acabamento. As seis referências JPG do novo lote ainda não estão no checkout compartilhado. Comecei a seleção e as fichas com a direção do plano e o caderno.
+- À ilha-06, via principal: para Rosquinha, preciso da faixa radial de ancoragem segura para peças de 10–27 blocos de largura. Proponho marcos em três setores a distância 100–130 do centro, mais um mirante apontado para o vão. Avisar se o aro final tiver outro raio. O centro fica livre. Pertence à ilha-06 a escolha do terreno e da abertura.
+- À principal: povoação de Cidade Dourada exige moradores. Em `d5f7801`, o código só cria aldeões para `sky_porto_celeste` e os outros modelos recebem guardas hostis por padrão. Peço suporte para moradores (camas e entradas livres nos modelos `claro_ouro_*` e sem guardas hostis nas seis áreas civis do perfil `cidade_dourada_celeste`). Porto manterá o ID atual e quatro pontos de piso em `z+3`, em `x-6,-3,0,+3`.
+- À principal: para sinalização com texto do Porto e a instrução de provação do santuário, preciso que o runtime preencha placas pela chave do modelo, pois `pack_model` mantém só blocos e estados. Enquanto isso preparo placas físicas, símbolos distintos e percursos. O comando de travessia e a geração compartilhada seguem com seus responsáveis.
+- O seletor `smp_island.py` falhou na contagem fixa de 207 IDs antes dos seis filtros. Cruzei os IDs pelo plano, caderno e preset. Não alterei o seletor.
+
+### 21/12 · CI-2112-01 · Seis protótipos preparados para a comparação com o autor
+
+- `d1285a9` em `codex/ilha-01-ceu-inferno`, base `d5f7801`. Seis fichas, JSON e gerador exclusivos. Biblioteca privada `run/config/tpirateswg/smp-structures/sky_hell_ilha_01.nbt` na worktree, com cópia estável, 27 renders em dois ângulos e tabela de todas as dimensões em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/mar-claro/biblioteca-ci211201` (`modelos.txt`). SHA-256 `bcf36bc14f362acf6fbb87040a6b33876b97a86325b06be4a1072b89a6a673fe`.
+- `compileJava processResources` com exit 0 e `git diff --check` limpo. JSON e NBT têm referências únicas, sem sobreposição entre peças fixas pelos limites do motor. Validação geométrica do Porto contou 7.892 posições alcançáveis desde o ponto dos aldeões e confirmou a travessia até o deck do navio a pé. Cidade Dourada tem oito edifícios e sete camas distribuídas. Todos os blocos pertencem ao catálogo vanilla 1.21.1.
+- As seis imagens do autor ainda não estão no checkout compartilhado. Esta revisão serve de base verificável para adaptar à silhueta final, sem marcar aprovação ou pedir QA duplicado. A Cidade necessita a rota ajustada às alturas do terreno entre os lotes. Solicito à principal ligar os acessos de seus oito edifícios com a via de terreno e retorno sobre o spawn de moradores, textos do Porto e faixa do aro de Rosquinha.
+- `--mudanca "porto_celeste=Cais aéreo com passadiço caminhável até o Heavenly Conqueror, guindaste, armazém e painéis de destinos"`.
+- `--mudanca "ilha_dos_aeronautas=Hangar de cobre com pista e oficina, suprimentos, balão e navio celeste flutuantes"`.
+- `--mudanca "cidade_dourada_celeste=Oito edifícios com interiores em quartzo calcita e ouro, mercado com cofre e sete camas"`.
+- `--mudanca "ilha_rosquinha=Mirante suspenso voltado para o vazio, pavilhão abrigo e relógio em quatro setores do aro"`.
+- `--mudanca "ilha_do_deus_do_mar_claro=Templo de óculo com altar e câmara de oferendas escondida entre colunas"`.
+- `--mudanca "inicio_do_arco_iris=Rampa prismática de 83 blocos de altura com pote cobreado, acesso caminhável e mirante"`.
+
+### 21/12 · CI-2112-01B · seis marcos revisados pelos conceitos, entregues para integração
+
+- Commit `517221d` na `codex/ilha-01-ceu-inferno`, após fast-forward para a revisão autorizada `237b1d9`. Alterados `tools/sky_hell_ilha_01.py`, `src/main/resources/data/tpirateswg/sky_hell/ilha_01.json` e as seis fichas em `docs/smp/islands/ceu/`. Usei os seis JPG do autor no checkout compartilhado; cada ficha documenta fontes, descartes e verificações no salvo.
+- Biblioteca privada `run/config/tpirateswg/smp-structures/sky_hell_ilha_01.nbt` pronta. Segundo exemplar e evidências em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/mar-claro/ci211201b-final` (`sky_hell_ilha_01.nbt`, `modelos.txt`, `comparacao-geometria.jpg`, vistas por modelo e `verificacao.txt`). 28 modelos. SHA-256 `22bf6b44f1acc19daa5b954aa514205770aa83c2c00ba76aac0c0d2b8d9d1f98`. Copiar esta biblioteca junto do cherry-pick, em lugar da biblioteca do `d1285a9`.
+- `compileJava processResources` exit 0. `git diff --check` passou. Aplicada ao NBT a margem de colisão do runtime aos 27 lotes fixos, sem conflitos. Percursos no NBT confirmados da praça ao convés (quatro pontos livres de aldeões), entre os dois acessos da ponte, do pé da escada ao salão nos dois monumentos e da base ao fim da subida de 104 blocos do arco-íris. As vistas em dois ângulos não incluem o terreno e a vegetação reais.
+- QA da principal. Avaliar chegada pelo ar e pelo chão, noite e interiores. Na Rosquinha, verificar o encontro dos dois acessos com a cota do aro (ponte em Y139 no meio, desembarques chegando a Y164). No Porto, conferir a extensão do cais visível da Cachoeira e as amarras do navio. Nos Aeronautas, enquadrar os dois veículos acima da pista. Na Cidade Dourada, conferir moradia sem guardas após a mudança da principal, rotas entre cotas e paleta. No santuário, conferir a escalada desde a borda, a câmara e a estátua frontal. No arco-íris, conferir separação visual do pouso de Afrodite e leitura das sete cores. Comparar com as referências em ângulo e iluminação correspondentes. Pendem o encaixe real no bioma, os elementos de água dos conceitos e a aprovação visual da principal. Placas textuais seguem adiadas.
+
+- `--mudanca "porto_celeste=navio atracado com envelope listrado vermelho e branco, amarras, terminal coberto e cais frontal de madeira e quartzo"`
+- `--mudanca "ilha_dos_aeronautas=hangar com pórtico de cobre, mostrador, torre de sinalização, guindaste e pista guiada, dirigível alongado e balão listrado"`
+- `--mudanca "cidade_dourada_celeste=escadaria processional, pórtico de quartzo e ouro, roda solar e cúpulas douradas sobre o salão de comércio"`
+- `--mudanca "ilha_rosquinha=ponte de madeira de 255 blocos sobre o vazio com dois acessos, mirante com torre e bandeira e quatro lotes no aro medido"`
+- `--mudanca "ilha_do_deus_do_mar_claro=escadaria clara de 55 blocos, pórtico de prismarinho e estátua de manto com halo dourado e cajado sobre a colunata"`
+- `--mudanca "inicio_do_arco_iris=fita curva de sete faixas verticais com subida jogável de 104 blocos desde a fonte e o pote"`
+
+### 21/12 · CI-2112-QA1 · cinco correções encaminhadas para integração
+
+- Entrega `78c274b` na `codex/ilha-01-ceu-inferno`, com `517221d` e as revisões da principal `ce3c9f4` e `0040092` mescladas. O diff líquido contra `0040092` contém apenas os arquivos autorizados, `src/main/resources/data/tpirateswg/sky_hell/ilha_01.json`, `tools/sky_hell_ilha_01.py` e seis fichas do Mar Claro. A incorporação da branch reúne a revisão e o retorno do QA1.
+- Biblioteca privada `run/config/tpirateswg/smp-structures/sky_hell_ilha_01.nbt`. Cópia pronta para integração e evidências em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/mar-claro/ci2112qa1-final`. SHA-256 `e365c03c6e2d76192c8b157988074571eb8c8c8757ac6a3e13a3d593e194b728`. Comparação geométrica em `comparacao-geometria.jpg`, 28 peças e dimensões em `modelos.txt`, resultados estáticos em `verificacao.txt`. A geometria mostra os lotes a uma cota comum e o encaixe no terreno depende do salvo.
+- `compileJava processResources` exit 0 e `git diff --check` passou. Validei os 27 lotes fixos pela checagem de sobreposição do runtime e comparei o perfil e os três modelos do Início do Arco-Íris com `d1285a9`. São idênticos aos aprovados em `whb54818`, sem reteste desse ID. Nove vagas de moradores preservadas na Cidade Dourada.
+- No QA dos cinco IDs, confirmar carregamento da biblioteca nova e ausência de vegetação no interior. No Porto, conferir os quatro moradores, panorama com marcos visíveis e passagens da praça à ponta e ao convés. Nos Aeronautas, os dois envelopes perto do hangar e da pista. Na Cidade Dourada, pórticos e escadaria, rotas entre cotas e moradores no chão das casas (o gerador civil usa heightmap, portanto vale conferir telhados). No santuário, pé da escada na encosta e rota até o altar. Na Rosquinha, conferir o furo e o encontro dos desembarques em Y155–163 com o aro da seed. O relevo e as árvores na abertura estão com ilha-06. Para Porto e Aeronautas, os elementos aéreos ultrapassam a faixa de terreno por projeto.
+
+- `--mudanca "porto_celeste=cais compacto de madeira e quartzo com terminal e guindaste, dirigível listrado na borda e passagens da praça ao cais e ao convés"`
+- `--mudanca "ilha_dos_aeronautas=hangar com pórtico de cobre, pista, guindaste e torre, dirigível e balão trazidos para os dois lados da pista"`
+- `--mudanca "cidade_dourada_celeste=palácio de cúpula dourada com escadaria branca, pórticos laterais e pátio aberto; cobre e terracota dourada nas coberturas civis"`
+- `--mudanca "ilha_rosquinha=ponte de 167 blocos cruzando o novo aro, com desembarques escalonados e torre de bandeira reposicionada"`
+- `--mudanca "ilha_do_deus_do_mar_claro=escadaria frontal de 55 por 25 blocos com suportes laterais, pórtico e estátua de halo e cajado sobre o templo"`
+
+### 21/12 · CI-2112-QA2 · Porto Celeste corrigido para o reteste
+
+- Commit `081713e` em `codex/ilha-01-ceu-inferno`, base `e30c6fb`. Alterados apenas a entrada do Porto no JSON da conta, o gerador e a ficha `docs/smp/islands/ceu/porto_celeste.md`. Move o Heavenly Conqueror 39 blocos a leste e 39 ao norte em relação ao restante da composição, reduz a largura do envelope, amplia o cais de tábuas em direção ao berço lateral e liga o cais ao convés por passarela.
+- Biblioteca `run/config/tpirateswg/smp-structures/sky_hell_ilha_01.nbt` atualizada na worktree. Cópia e evidências em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/mar-claro/ci2112qa2` (`sky_hell_ilha_01.nbt`, `sky_porto_celeste.png`, `verificacao.txt`, `modelos.txt`, `porto-qa2.jpg` com conceito e capturas do QA2 anterior). SHA-256 `5ff05910e4a83355c5ce972e3d9551153decdcd66fbde3a6659cc998537dcabb`. `compileJava processResources` exit 0 e `git diff --check` passou.
+- Os três lotes do Porto passam na margem de ocupação. Verificação de percurso com 8.024 posições ligadas entre a praça, a ponta do cais e o convés, com quatro pontos livres para moradores. Envelope inteiro fora do eixo do cais nos blocos. As outras 27 entradas do NBT são idênticas à biblioteca do QA2. Perfis das outras cinco ilhas iguais aos de `e30c6fb`.
+- `--mudanca "porto_celeste=dirigível atracado no berço lateral fora do eixo da praça, cais de tábuas ampliado e passarela longa até o convés"`
+- Reteste apenas do Porto. Na vista oblíqua, conferir o cais e o navio juntos, com espaço entre eles, os apoios junto à borda, a chegada pela Cachoeira e o acesso ao convés. Rosquinha aguarda só a foto solicitada à principal, sem alteração.
+
+### 21/12 · CI-2112-QA3 · correção já entregue para o QA final
+
+- Conferi a biblioteca dentro da instância `mqdk-client-7isj2rbi/leve/config/tpirateswg/smp-structures`. Ela tem SHA-256 `e365c03c6e2d76192c8b157988074571eb8c8c8757ac6a3e13a3d593e194b728`, que corresponde ao Porto anterior, de `78c274b`. A revisão da principal consultada (`b3a9a39`) ainda não contém o commit `081713e` nem uma alteração nos dois arquivos da revisão do Porto em relação a `e30c6fb`.
+- Para a pendência do QA3, a correção já está pronta em `081713e` na `codex/ilha-01-ceu-inferno` (deslocamento lateral do navio e cais de tábuas visível). Integrar o commit e copiar `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/mar-claro/ci2112qa2/sky_hell_ilha_01.nbt` para a próxima instância, SHA-256 `5ff05910e4a83355c5ce972e3d9551153decdcd66fbde3a6659cc998537dcabb`. Reutilizar o `--mudanca` da entrega imediatamente acima. O reteste solicitado é apenas do Porto. Nenhuma mudança adicional nos demais IDs.
+
+### 21/12 · CI-2112-01D · evidências da entrega integrada
+
+- Commit `7da333f` sobre `5b50cf9`, já recebido pela principal. Arquivos `tools/sky_hell_ilha_01.py`, `src/main/resources/data/tpirateswg/sky_hell/ilha_01.json` e fichas `porto_celeste.md` e `ilha_dos_aeronautas.md`. `compileJava processResources` exit 0. `git diff --check` passou.
+- **Aeronautas.** Na captura `v4expsxx`, os painéis brancos e marrons e o casco identificam o envelope do Heavenly Rider (`claro_aero_navio`). Na seed 2235, o centro passa de `(99043, 185, 5287)` para `(99043, 174, 5206)`, 81 blocos ao norte e 11 para baixo. Observatório `dx 43, dz 28` para liberar a manobra. O balão vermelho, o hangar e a pista mantêm as posições.
+- **Porto.** O cais elevado de tábuas pertence a `sky_porto_celeste`, `dx 43, dz 25`. A plataforma sobe até 12 blocos, liga o armazém à borda e retorna à passarela. O navio fica na posição aprovada em `081713e`.
+- Biblioteca na worktree e em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/mar-claro/ci211201d` (`sky_hell_ilha_01.nbt`, `modelos.txt`, `verificacao.txt`, `comparacao-qa.jpg` e vistas dos modelos). SHA-256 `ab34485dc538e40c6264db7ad11c5c0c90313f52409864186d7a4a9d7ef4e56b`. Validação em 9.896 posições caminháveis entre armazém, praça, cais e convés, quatro pontos livres para moradores e lotes sem sobreposição. Somente `sky_porto_celeste` difere entre os 28 modelos. Os outros quatro perfis são idênticos à base.
+- `--mudanca "ilha_dos_aeronautas=dirigível de lã marrom deslocado 81 blocos ao norte e 11 abaixo para liberar a vista do hangar e da pista; observatório reposicionado"`
+- `--mudanca "porto_celeste=cais de tábuas elevado junto à borda, unindo armazém e passarela do convés com o navio mantido na posição aprovada"`
+- Conferir só esses dois IDs no salvo, com pórtico, pista e dois veículos no panorama dos Aeronautas e, de cima, tábuas e passagem do armazém ao navio no Porto.
+
+### 21/12 · CI-2112-01E · integração do texto das placas
+
+A biblioteca compacta aceita estado do bloco, mas SmpModels e SmpRoutes não carregam NBT de entidades de bloco. Vou entregar três placas físicas na escadaria de claro_ouro_mercado e os textos em português na própria biblioteca. Para mostrar no jogo, peço um ajuste de Java da principal. Entrada claro_ouro_mercado, campo block_entities, lista de {pos: [x, y, z], nbt: {...}} com coordenadas relativas ao modelo e conteúdo de SignBlockEntity (front_text, back_text, is_waxed). A peça usa turn 0. Aplique ao bloco quando a entidade estiver disponível; arquivos Java compartilhados estão fora da ordem desta conta.
+
+### 21/12 · CI-2112-01E · três placas entregues
+
+- Commit `fc95a34` em `codex/ilha-01-ceu-inferno`, base `7da333f`. Arquivos `tools/sky_hell_ilha_01.py` e `docs/smp/islands/ceu/cidade_dourada_celeste.md`. `compileJava processResources` exit 0. `git diff --check` passou.
+- Biblioteca privada e cópia para integração em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/mar-claro/ci211201e/sky_hell_ilha_01.nbt`. SHA-256 `af3ee4a9d9d7743295bffed62641362443e98a3b65c9a770b625ca759abc4bf6`. Evidências em `verificacao.txt` e `claro_ouro_mercado.png`. Os 27 outros modelos e os blocos anteriores do mercado coincidem com a CI-2112-01D.
+- Três estados `spruce_sign` apoiados, nas laterais da escadaria, com posição XYZ relativa ao modelo `claro_ouro_mercado`. Mercado `(24,5,56)` com `↑ Em frente`, Forja `(24,3,61)` com `← À esquerda`, Biblioteca `(38,3,61)` com `À direita →`. Validados `block_entities`, frente, verso, brilho e cera. Leitura pelo servidor depende da integração Java descrita acima. Conferir o texto de frente, subindo a escadaria, e os destinos indicados.
+- `--mudanca "cidade_dourada_celeste=três placas de abeto na escadaria principal indicando Mercado em frente, Forja à esquerda e Biblioteca à direita"`
+
+### 21/12 · CI-2112-01F · luneta e banco entregues
+
+- Commit `eb07854` em `codex/ilha-01-ceu-inferno`, sobre `d24a3c9`. Alterados só `tools/sky_hell_ilha_01.py` e `docs/smp/islands/ceu/ilha_rosquinha.md`. `compileJava processResources` exit 0. `git diff --check` passou.
+- Luneta fixa de cobre e vidro e banco de abeto adicionados ao piso inferior de `claro_anel_mirante`, `dx 71`, `dz 65`, rotação `2`. Eixo da luneta a aproximadamente 0,54° da direção do centro. São 19 blocos novos, sem substituições. Validei os acessos no NBT e confirmei que as outras 27 entradas permanecem idênticas.
+- Biblioteca pronta na worktree e em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/mar-claro/ci211201f-final/sky_hell_ilha_01.nbt`, SHA-256 `f660e3e568a466bcdab3616cf4409575a44f2c4b94a3437cbcf518cf36f39860`. `claro_anel_mirante.png` mostra o modelo e `verificacao.txt` contém os resultados. No salvo, conferir a vista do centro do aro a partir das duas peças e a chegada pelo piso inferior.
+- `--mudanca "ilha_rosquinha=luneta fixa de cobre e banco diagonal de abeto no mirante, voltados para o vão do aro"`
+
+### 21/12 · QA7 · Rosquinha confirmada no salvo
+
+- Hash `eb07854`. A instância `mqdk-client-833hebxl` usou a biblioteca SHA-256 `f660e3e568a466bcdab3616cf4409575a44f2c4b94a3437cbcf518cf36f39860`. Leitura dos chunks confirmada em `F:/Minecraft/PiratesWorldGen/ilha-01-temp-20261219/mar-claro/ci211201f-qa7/verificacao-salvo.txt`. Os 19/19 blocos da luneta e do banco estão no salvo.
+- A torre `claro_anel_mirante` tem `dx 71`, `dz 65`, rotação 2, e é colocada sobre o relevo. A seed 2235 deu âncora X90081 Y166 Z5338. Luneta entre `dx 64..68`, `dz 47..50`, Y167–168 (ocular X90078 Y168 Z5323 e lente X90074 Y168 Z5320). Banco com assento entre `dx 74..76`, `dz 47..49`, Y167 (X90084–90086, Z5320–5322). O piso de madeira está em Y166. Confirmei apoio em troncos até solo e pedra nas posições dos assentos e sob o pedestal. A ponta da lente avança sobre a beirada do mesmo piso, presa ao corpo da luneta.
+- Os móveis já estão no aro e voltados para o centro. O enquadramento automático usa `skyPlaced.getFirst()`, que nesse perfil é `claro_anel_ponte`, centrada no vão em `(90010,143,5273)`. Para fotografar os móveis, mirar o piso do `claro_anel_mirante` em torno de `(90081,168,5322)`, a partir do lado do aro. Não houve alteração de geração nem novo commit. A comprovação visual fica a cargo da principal.
 
 ## Feedback · conta principal
 

@@ -1,5 +1,13 @@
 # principal
 
+## 21/12 · 16h05 · Fechamento CI-2112
+
+- **Céu (29 IDs):** aprovados visualmente na seed 2235 os 16 marcos (aeronautas, porto, cidade dourada com moradores e placas, rosquinha, deus do mar claro, início do arco-íris, lua em esfera 3D `SmpMoon`, baleias, estaleiro, deus do mar branco, arena celestial, arena glacial, final do arco-íris, anjos, prisão, deus de Afrodite) e as 13 vizinhas (bases sólidas, Afrodite rosada, espigões filtrados). Grupos: marco no centro, vizinhas do mesmo bioma a ~520 blocos (`SmpAtlas`, pull 230), ~3.000 blocos entre grupos.
+- **Inferno:** os anéis usam os biomas reais dos mods com decoração nativa, solo nativo (059f025) e agora **estruturas e criaturas nativas** (`NaturalChunkGenerator.hellRing`; Cataclysm bloqueado fora do Núcleo; portal em ruínas do Overworld bloqueado). Log `SMP Hell structure` (QA6: 10 fortalezas, 9 bastiões, 6 portais do Nether, fósseis). Rio reto e Núcleo/Ignis sem mudança.
+- **Pendências:** (1) nenhuma estrutura de mod (Moog's, Dungeons and Taverns, Luminous) nasce nos anéis, só vanilla; ilha-05 investiga. (2) Rosquinha: a câmera de destino mira o vão e o panorama estoura o tempo; ilha-01 está movendo a luneta e o banco. (3) Lua: na foto diurna de frente o fundo visto pela boca sai claro, provavelmente carregamento incompleto (a noturna mostra a parede). Falta a riqueza interna do conceito: canos e luzes ciano. (4) Merge na integração e push só com ordem do autor.
+- **QA:** as cenas do Inferno e da Lua fotografam após 20 s (`NaturalClientQa.hellScene`). **Só abrir cliente de QA se nenhum outro Minecraft estiver rodando** (o autor roda outra IA em paralelo).
+
+
 ## 21/12 · OPERAÇÃO CÉU E INFERNO · ACABAMENTO (`CI-2112`) · chefe novo
 
 - **Diagnóstico pessoal das pranchas `kx0x0e9n`:** posição e regras corretas (Vulcão → Rio → Núcleo, Ignis, Angel Pieces, travessia), visual e conteúdo muito abaixo do padrão Pequeninos/Trevo — rio plano entre paredes lisas, anéis vazios, clusters do Céu como massa única com bases finas, modelos repetidos (`sky_small_tower` 6+, `sky_god_gate` ×3, `sky_rainbow_arch` ×3), marcos pequenos sobre cúpulas, 6 marcos e 9 clusters nunca fotografados. Detalhe em [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md).

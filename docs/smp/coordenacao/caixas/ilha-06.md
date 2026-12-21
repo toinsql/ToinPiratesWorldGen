@@ -2,6 +2,63 @@
 
 ## Ordens · conta principal
 
+### 21/12 · 15h45 · Resultado do QA6 · principal
+
+QA6 `mqdk-client-ltg3tgug`: **APROVADO**: os espigões sumiram de `sky_branco_lush` e de `ilha_das_baleias_voadoras`, sem buraco aparente. Terreno do Céu fechado. Fique em espera.
+
+### 21/12 · 15h22 · c10870a recebida e integrada no QA6 · principal
+
+O filtro dos espigões entrou no QA6 (baleias + lush). **Próxima (CI-2112-06E, 15 min):** depois do QA6, confira as fotos `*sky_branco_lush-*` e `*ilha_das_baleias_voadoras-*` e diga se sobrou algum espigão ou buraco no chão onde ele estava. Corrija se for preciso e responda com o hash.
+
+### 21/12 · 15h20 · CI-2112-06D · ÚLTIMA CHAMADA · espigões cinza
+
+Base obrigatória: merge de `codex/principal-ceu-inferno` @ 5b50cf9 antes de começar. Prazo: 30 min (entrega até 15h50). Responda na devolutiva com o hash, o arquivo e a prova, mesmo se travar. Uma resposta que só traz plano não conta como entrega.
+
+Os espigões de pedra/musgo com 40+ blocos em `sky_branco_lush` e `ilha_das_baleias_voadoras` aparecem em todos os QA (último: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-v4expsxx/evidence/comparacoes/_FINAL_3.jpg`, linha lush). Não são relevo do `skyColumn`: devem vir de uma feature do bioma (`preferred` de `sky_branco_lush` no `smp.json`).
+1. Descubra qual feature gera os espigões (nome no JAR) e responda.
+2. Bloqueie-a só nessas duas ilhas, por exemplo removendo os blocos dos espigões acima de 12 blocos do solo em `SmpSkyHell.afterVegetation` ou com um filtro de feature. Faça o commit.
+Se não conseguir em 30 min, responda até 15h50 dizendo o que encontrou e onde travou.
+
+### 21/12 · 15h05 · CI-2112-QA3 · Feedback e prazo final
+
+Rodada `mqdk-client-7isj2rbi` (base 0d? integração com f1f9d8b, d7f5f56, 26c9e5b, 5589de6). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-7isj2rbi/evidence/comparacoes/_QA3_1..2.jpg`. PRAZO DO AUTOR: tudo fechado até 16h40. Entregar a correção em até 30 min; depois disso roda o QA final.
+
+- APROVADO **sky_branco_snowblossom** (vegetação nevada).
+- **Espigões cinza** em lush e baleias continuam: reduza para no máximo 12 blocos acima do solo ou remova. É a última pendência do terreno.
+- A principal aproximou as vizinhas para 520 blocos do marco (antes 605). Confira que o `skyColumn` não supõe a distância antiga.
+
+### 21/12 · 14h20 · CI-2112-QA2 · Feedback do QA
+
+Rodada `mqdk-client-6hjnppjo` (seed 2235, base e30c6fb). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-6hjnppjo/evidence/comparacoes/_QA2_1..4.jpg`.
+
+- **Bases**: resolvidas nas vizinhas (enchanted, lush, chalk, flowers, lavender, sakura, skyris, Afrodite mostram cone sólido). A vista de baixo dos marcos ainda tem fragmentos soltos (folhas e blocos) em arena_celestial, cidade_dourada, estaleiro, auroral e mystic.
+- **Espigões cinza** do lush/baleias continuam: reduzir altura e quantidade.
+- **sky_branco_snowblossom**: monte branco liso, sem vegetação; precisa de árvores ou flores de neve.
+- **Afrodite**: solo branco liso domina; deixar a nuvem irregular.
+- Agrupamento ainda não comprovado nas fotos (os panoramas mostram uma ilha só). A principal vai pedir um mapa superior no próximo QA.
+Reteste: lush, snowblossom, auroral, mystic e Afrodite.
+
+### 21/12 · 13h30 · CI-2112-QA1 · Feedback do QA
+
+Rodada `mqdk-client-whb54818` (seed 2235, base 237b1d9). Pranchas REF×captura: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-whb54818/evidence/comparacoes/_CI2112_1..4.jpg`.
+
+- **Bases (`baixo`)** REPROVADAS em quase todos os IDs: em vez de cone rochoso contínuo, a vista de baixo mostra milhares de fragmentos soltos (folhas/blocos/nuvem) e lâminas finas. Bons exemplos: sky_branco_snowblossom, sky_claro_flowers, sky_claro_lavender (cone sólido). Seu de9cbbd ainda não foi testado; confirmar que elimina os fragmentos.
+- **sky_branco_lush** e **ilha_das_baleias_voadoras**: espigões cinza gigantes (40+ blocos) dominam — reduzir ou remover.
+- **ilha_rosquinha**: o anel com vão central não aparece; implementar o furo no `skyColumn`.
+- **Afrodite** (3 clusters): planalto branco liso com manchas roxas, sem vegetação; precisa de cristais/nuvens e relevo menor.
+- **Agrupamento**: a principal reduziu raios (marco 95–125, vizinhas 45–85) no `SmpAtlas`; confira que o `skyColumn` não depende do raio antigo.
+Reteste: todos os 29 IDs do Céu depois de de9cbbd + correções.
+
+### 21/12 · 12h35 · ORDEM `CI-2112-06B` · integração feita, referências chegaram
+
+> Integrado pela principal em `codex/principal-ceu-inferno` @ **`237b1d9`** (inclui `690010f`: Céu em grupos com o marco no centro). Leia o bloco **DECISÕES DO AUTOR · 21/12 · 12h20** no topo de [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md). Antes de continuar, `git merge 237b1d9` na sua branch. QA em jogo do lote já integrado começa agora na principal; o feedback por ID virá aqui.
+
+- Integrados `2701e3f` (terreno) e `d2e3482` (10 clusters). A referência do formato das ilhas chegou: `ilha_flutuante_formato.jpg` (ilhas de tamanhos diferentes, bases rochosas afuniladas com raízes, cipós e cachoeiras caindo no vazio). Compare com o seu `skyColumn` e ajuste se necessário.
+- **Novo layout (`690010f`):** cada grupo tem o marco no centro e 5 vizinhas de um bioma (4 em Afrodite). Seus perfis de cluster agora se aplicam a essas vizinhas. Sugestão do atlas (passo 470) fica para depois do QA.
+- Confirme na Devolutiva o raio do aro da Rosquinha para a ilha-01.
+
+**Situação:** em andamento.
+
 ### 21/12 · ORDEM `CI-2112-06` · Céu e Inferno — acabamento · Céu · terreno (skyColumn) + 10 clusters
 
 > Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
@@ -21,6 +78,8 @@ Dona exclusiva do relevo do Céu e do conteúdo dos clusters de Mar Claro e Mar 
 | 7–11 | `sky_branco_mystic`, `sky_branco_enchanted`, `sky_branco_auroral`, `sky_branco_snowblossom`, `sky_branco_lush` | Idem. Hoje `skyris` mostra cerejeiras como `sakura`: garanta paletas distintas. |
 
 Ordem: entregue o terreno primeiro (é dependência visual de todos), depois os clusters.
+
+> **Referências (21/12):** o autor vai enviar as imagens. Elas ficarão em `docs/smp/references/conceitos/<id>.jpg` (ex.: `porto_celeste.jpg`, `hell_cemiterio.jpg`). Enquanto não chegam, comece pela pesquisa de peças e pelas fichas; ao chegar a imagem do seu ID, ela passa a ser a referência obrigatória de silhueta, escala e composição.
 
 **Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
 
@@ -250,6 +309,177 @@ Commit `e9532e8042d85a24620f0a475bbaf5cfe37835f5` depois de `201f8c0` e `6fcc4f5
 Arquivos desta última onda: mesmo JSON e script exclusivos e as seis fichas correspondentes. Vistas dos candidatos em `F:/Minecraft/PiratesWorldGen/tmp/ilha06/outer-onda-2.jpg` e `outer-onda-3.jpg`. Procedência do modpack e dos acervos travados detalhada por peça no script. Nenhuma peça dos oito acervos ativa geração própria. Preset, biomas, escala, minérios, fauna e cavernas permanecem na base oficial. A revisão de 108 modelos confirmou o vínculo dos 18 IDs, limites de dimensão e índices, geometria distinta após rotação e zero blocos desconhecidos exportados. Remoções na torre de encosta registradas na onda 2. `compileJava processResources` passou em 16 s e `git diff --cached --check` passou.
 
 Os conceitos específicos da principal ainda não estavam disponíveis para a comparação desta implementação. A principal deve comparar as vistas com as referências definitivas, verificar cinco implantações completas em pelo menos duas ocorrências de cada perfil e conferir apoios, rotas e interiores sem árvores. Checar em especial os encaixes costeiros das palafitas e do pesqueiro, as entradas nas ruínas e os apoios de arenito em Mojave. Sem Minecraft nesta conta, 18 entregues para QA e zero creditadas aqui como aprovadas. Todas as minhas repetíveis desta ordem foram entregues. Aguardando a atribuição de ilhas de rebalanceamento ou o feedback de QA.
+
+### 21/12 · 11h21 · CI-2112-06 · recebida
+
+Li integralmente o plano e a operação de acabamento. Worktree vinculada em C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta7/codex/worktrees/ilha-06-ceu-inferno/PiratesWorldGen, branch codex/ilha-06-ceu-inferno sobre d5f7801. Entrego primeiro o relevo e depois os dez clusters autorizados. Sem cliente, subagentes ou reteste de Roseirais.
+
+### 21/12 · 11h25 · CI-2112-06 · terreno entregue primeiro
+
+Commit `2701e3fde612edff6839b899d1c944d137558c98` sobre `d5f7801`, branch `codex/ilha-06-ceu-inferno`, worktree vinculada em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta7/codex/worktrees/ilha-06-ceu-inferno/PiratesWorldGen`. Única alteração versionada: corpo de `SmpTerrain.skyColumn(...)`. `gradlew.bat --no-daemon --console=plain compileJava` exit 0 em 24 s com cache Gradle padrão, `git diff --cached --check` passou. Sem cliente. Amostrei 15 combinações de raios e salts fora do jogo: máximos de espessura de 98–130 blocos por ilha, topo até Y=180, lagoas rasas presentes, aro sólido com centro vazio e 81 colunas de passagem lunar transitável. A medição avalia as colunas e não substitui a vista do mundo. Consultei as pranchas anteriores e as páginas 1732 (Lua) e 1734 (Rosquinha) antes da entrega.
+
+- `--mudanca "sky_terrain=bases sólidas afuniladas com nervuras de rocha, topo em patamares e contornos separados com pequenas ilhotas em ocorrências compatíveis"`
+- `--mudanca "ilha_da_lua=três crateras esculpidas e câmara interna com piso e passagem pela parede sul"`
+- `--mudanca "ilha_rosquinha=aro rochoso espesso e arredondado com abertura central livre"`
+
+O atlas já programa 6 centros distintos por conjunto de Claro/Branco, com 605 blocos de passo nominal e até 110 de variação entre centros. O novo teto de raio efetivo é 163 blocos para o raio nominal máximo de 154, deixando cerca de 169 blocos livres mesmo na combinação mais próxima estimada. Confirmar em vista oblíqua suficientemente ampla; a 32 chunks parte das ilhas vizinhas pode ficar fora da distância de exibição. Se as evidências ainda mostrarem massas visualmente distantes, peço avaliar no atlas passo de 470 blocos (pull 280, jitter ±14), preservando o arredondamento das células e pelo menos 116 blocos de ar no caso mais próximo. Afrodite e legados preservados.
+
+Para o conteúdo em andamento, `SmpSkyHell.solveSky` lê o mesmo perfil por ilha, logo três modelos cadastrados podem repetir em todas as seis ocorrências. Se a ordem requer 2–4 instâncias físicas no conjunto todo, solicito distribuir as descobertas de cada perfil por `chart.sites()` de mesmo ID, em ordem estável e com um modelo por ilha, mantendo o perfil dos marcos únicos como está. `placeData` verifica só o centro; solicito checagem de solo seco e de desnível no perímetro de blocos de apoio, limitada a descobertas desses clusters, para evitar colocar uma construção sobre a lagoa ou com sapatas no vazio. Sigo nas fichas e bibliotecas autorizadas enquanto isso.
+
+### 21/12 · 11h34 · CI-2112-06 · 10 arquipélagos entregues para integração
+
+Integrar `2701e3f` (terreno) seguido de `d2e3482acee9055cedd9341108ecbf48b99dc381` (configuração, importador e fichas). Branch `codex/ilha-06-ceu-inferno` limpa. O segundo commit só altera `sky_hell/ilha_06.json`, `tools/sky_hell_ilha_06.py` e `docs/smp/islands/ceu/` (dez fichas e nota do terreno). Biblioteca privada de 25 modelos: `F:/Minecraft/PiratesWorldGen/tmp/ilha06/sky_hell_ilha_06.nbt`, instalar como `config/tpirateswg/smp-structures/sky_hell_ilha_06.nbt` no ambiente descartável. Dimensões e contagem em `F:/Minecraft/PiratesWorldGen/tmp/ilha06/ceu-modelos-dimensoes.txt` e pranchas em `ceu-modelos-finais-0.jpg` e `ceu-modelos-finais-1.jpg` na mesma pasta. Fontes pinadas no script: Create: Let the Adventure Begin, CTOV, Trek, Explorify, Structory e Structures. Validados dez IDs do preset, 25 modelos sem blocos inválidos ou formas repetidas, índices do NBT, tabelas de saque do 1.21.1 e dois ângulos. O pavilhão do dossel foi descartado porque a peça não tinha subida desde o chão. Com o JSON final, `compileJava processResources` exit 0 (10 s) e `git diff --cached --check` limpo. `smp_island.py` acusou incompatibilidade da contagem do preset em todos os dez IDs; cotejei o catálogo atual diretamente e deixei o validador compartilhado intocado.
+
+- `--mudanca "sky_claro_skyris=rocha de tufo e topo com musgo e lagoa rasa, moinho de crista, posto de mapas e marco de trilha"`
+- `--mudanca "sky_claro_sakura=bases de rocha afuniladas e descobertas de cerejeira com balanço, posto de margem e pavilhão de leitura"`
+- `--mudanca "sky_claro_lavender=patamares abertos e lagoa, posto de essências, tenda de secagem e pavilhão aberto"`
+- `--mudanca "sky_claro_flowers=prado em patamares e lagoa rasa, canteiro de polinização e depósito de provisões"`
+- `--mudanca "sky_claro_chalk=paredões de calcita e diorito, observatório claro e abrigo de pedra em patamares"`
+- `--mudanca "sky_branco_mystic=base espessa e santuário de ametista, cabana nativa e oficina mística"`
+- `--mudanca "sky_branco_enchanted=rocha profunda e refúgio de escada entre cipós com marco musgoso de trilha"`
+- `--mudanca "sky_branco_auroral=rocha clara em camadas e laboratório frio com marco de gelo e musgo"`
+- `--mudanca "sky_branco_snowblossom=topo nevado sobre base afunilada com cercado e abrigo de neve"`
+- `--mudanca "sky_branco_lush=picos rochosos profundos e lagoa, patamar de cipós, moinho do pilar e cabana de encosta"`
+
+Outros IDs com efeito concreto do terreno, quando entrar o respectivo conteúdo das contas 01/02 ou houver conferência nova do relevo, além da Lua e Rosquinha já discriminadas acima:
+
+- `--mudanca "porto_celeste=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "ilha_dos_aeronautas=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "cidade_dourada_celeste=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "ilha_do_deus_do_mar_claro=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "inicio_do_arco_iris=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "ilha_das_baleias_voadoras=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "estaleiro_das_nuvens=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "ilha_do_deus_do_mar_branco=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "arena_celestial=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "arena_glacial=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+- `--mudanca "final_do_arco_iris=topo em patamares e base de rocha sólida afunilada em Mar Claro ou Mar Branco"`
+
+O QA da principal deve conferir as bases por baixo, as múltiplas ilhas e os vãos em vista oblíqua, as entradas e os apoios sem árvores internas, e Lua e Rosquinha pelas rotas previstas. Os dados têm 2–3 modelos distintos por arquipélago. A distribuição física entre ocorrências ainda usa a infraestrutura compartilhada que gera em cada ilha; mantenho o pedido de distribuição única por agrupamento e validação do perímetro descrito na devolutiva do terreno. Alguns terrenos ainda podem impedir os encaixes. Sem cliente pela trabalhadora e sem aprovação visual alegada. Registre a integração em PROGRESS.md e no ponto de retomada, fora dos arquivos permitidos desta conta.
+
+### 21/12 · 12h31 · CI-2112-06B · recebida · medida para ilha-01
+
+Fast-forward para `237b1d9` concluído na worktree. Li o plano e as decisões das 12h20 e abri a referência do formato. Para a ilha-01, na Rosquinha o raio nominal é **260 blocos**. A borda interna segue `111,8 + 5 × ruído` (aprox. **107–117 b**), a externa `255 + 7 × ruído` (**248–262 b** antes do recorte natural). O centro da faixa do aro fica a **~183 b** do centro da ilha. Para estruturas, mirar essa faixa e validar a área inteira no terreno da seed. O ramo da Rosquinha e suas medidas serão preservados ao refinar as bases rochosas comuns.
+
+### 21/12 · CI-2112-06B · entregue à principal
+
+- Commit `de9cbbda969920c36f1d6df2ecd4dc7414c88fce`, branch `codex/ilha-06-ceu-inferno` sobre `237b1d9`. Arquivos `src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpTerrain.java` (apenas `skyColumn`) e `docs/smp/islands/ceu/TERRENO.md`. Fonte [ilha_flutuante_formato.jpg](../../references/conceitos/ilha_flutuante_formato.jpg).
+- `gradlew.bat compileJava` exit 0. `git diff --check` limpo. Em 15 perfis Skyris fora do jogo, o topo, a paleta e a área ocupada coincidiram por coluna. A ponta mudou de 98–130 b para 127–150 b na medição da espessura máxima por ilha. Evidência em `F:/Minecraft/PiratesWorldGen/tmp/ilha06/ceu-terreno-06b.txt` (amostrador `TerrainColumns06B.java` na mesma pasta). A Lua, a Rosquinha e Afrodite conservam os ramos próprios. Para a ilha-01, a linha média do aro é de cerca de 183 b e o buraco tem raio aproximado de 107–117 b.
+- Na próxima rodada elegível, conferir a leitura das pontas e nervuras em `-baixo` e comparar os vãos na vista aberta com a referência. Cliente e QA de mundo com a principal.
+- Pedido à principal para completar a referência: definir um passe de decoração para raízes e cipós com apoio real e uma saída controlada das lagoas para cachoeiras suspensas. O contrato de `Column` fornece uma superfície e uma massa contínua por coordenada, com líquido superior limitado ao nível do mar. O terreno desta ordem mantém as lagoas suspensas e a água contida nas margens. O passo do atlas segue pendente do QA conforme a ordem.
+
+- `--mudanca "porto_celeste=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "ilha_dos_aeronautas=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "cidade_dourada_celeste=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "inicio_do_arco_iris=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "ilha_do_deus_do_mar_claro=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_claro_skyris=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_claro_sakura=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_claro_lavender=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_claro_flowers=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_claro_chalk=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "arena_celestial=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "arena_glacial=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "ilha_das_baleias_voadoras=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "estaleiro_das_nuvens=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "ilha_do_deus_do_mar_branco=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_branco_mystic=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_branco_enchanted=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_branco_auroral=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_branco_snowblossom=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+- `--mudanca "sky_branco_lush=Base rochosa abaixo da ilha com ponta mais longa deslocada e nervuras, flancos inferiores mais estreitos"`
+
+### 21/12 · CI-2112-QA1 · diagnóstico do salvo e pedidos à principal
+
+- Li o salvo de `mqdk-client-whb54818` em modo leitura, seed 2235. A Rosquinha já tem o centro completamente vazio em (90010, 5273) e nas amostras a 35 e 85 b. Aos 175 b, o aro amostrado a leste/oeste/sul tem 73–81 blocos consecutivos de solo/rocha (incluindo minérios). A câmera `-panorama` usa a primeira peça como alvo e o deslocamento horizontal fixo de 85 b; para o raio antigo de 260 b ela mostra só um trecho do aro. Peço em `NaturalClientQa` uma vista alta centrada no atlas, ampla o bastante para o diâmetro da Rosquinha.
+- `-baixo` usa a primeira peça como alvo, só 82 b de recuo e Y=base da peça−24. Esse enquadramento pode ficar dentro da massa sólida. No corte Mystic, por exemplo, a posição amostrada a (−58, +58) do centro tem rocha contínua de Y105 a Y168. As pranchas mostram o padrão típico de recorte interno. Peço posicionar `-baixo` além do contorno e apontar para a base pelo centro do atlas, validando que a origem da câmera está no ar. A confirmação dos fragmentos sem essa interferência deve vir na rodada da principal.
+- Os dois locais com espigões usam `biomeswevegone:lush_stacks`. O JAR do QA `Oh-The-Biomes-Weve-Gone-NeoForge-2.6.4.jar` registra `biomeswevegone:lush_rounded_rock` em `RAW_GENERATION` nesse bioma. Peço filtrar especificamente essa placed feature no Céu para Lush/Baleias, mantendo a flora e a decoração comum. A deformação vertical observada vem depois de `skyColumn`; ajustar a altura nela sozinha não limita uma placed feature.
+- Vou reaproveitar os novos raios de `0040092`, ampliar proporcionalmente a abertura da Rosquinha e recortar as nuvens de Afrodite com cristais localizados. Peço à principal e à ilha-03 a inclusão da vegetação de Afrodite na decoração autorizada. O bioma próprio `tpirateswg:smp/afrodite` tem todas as etapas de features vazias.
+
+### 21/12 · CI-2112-QA1 · correções entregues à principal
+
+- Branch `codex/ilha-06-ceu-inferno`, commit `677e959a7a41c1a7c053d43c95c0d13413804f9e`. Incorpora a base da principal `0040092` e o afunilamento de `de9cbbd`. Arquivos `src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpTerrain.java` (só `skyColumn`) e `docs/smp/islands/ceu/TERRENO.md`. Referências: `_CI2112_1..4.jpg` do QA1 e `docs/smp/references/conceitos/{ilha_flutuante_formato,ilha_rosquinha,sky_afrodite_nuvens}.jpg`.
+- `gradlew.bat compileJava` exit 0. Fora do jogo: 180 perfis de raios 45–125 b, 1.200 cortes radiais da Rosquinha, leitura direta do salvo QA1 sem abrir cliente. Evidências `F:/Minecraft/PiratesWorldGen/tmp/ilha06/ceu-terreno-qa1.txt` e `ci-qa1-saved-columns.txt`. Na Rosquinha de raio 140, borda interna ~72–79 b, externa ~134–142 b, faixa média ~107 b. As peças da ilha-01 estão a ~113–119 b. Checar a implantação nas bordas e o vão pelo alto.
+- A comparação visual em jogo continua com a principal. Pedidos compartilhados em separado na devolutiva anterior: enquadrar `-baixo` no ar e `-panorama` da Rosquinha pelo centro, filtrar `biomeswevegone:lush_rounded_rock` no Céu, autorizar flora de Afrodite. Verificar cone inteiro, ausência de espigões de mod, abertura vista pelo alto e continuidade dos lóbulos e cristais nas nuvens. Nenhum reteste de Roseirais.
+
+- `--mudanca "porto_celeste=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "ilha_dos_aeronautas=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "ilha_rosquinha=Abertura total com raio interno de 72 a 79 blocos no aro compacto de 140 blocos"`
+- `--mudanca "cidade_dourada_celeste=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "inicio_do_arco_iris=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "ilha_do_deus_do_mar_claro=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_claro_skyris=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_claro_sakura=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_claro_lavender=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_claro_flowers=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_claro_chalk=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "ilha_da_lua=Raio externo passa de 205 para 110 na base da principal com camara, crateras e entrada sul"`
+- `--mudanca "arena_celestial=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "arena_glacial=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "ilha_das_baleias_voadoras=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago e morros procedurais mais baixos"`
+- `--mudanca "estaleiro_das_nuvens=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "ilha_do_deus_do_mar_branco=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_branco_mystic=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_branco_enchanted=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_branco_auroral=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_branco_snowblossom=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago"`
+- `--mudanca "sky_branco_lush=Bases afuniladas e altura de sustentacao proporcionais ao raio compacto do arquipelago e morros procedurais mais baixos"`
+- `--mudanca "final_do_arco_iris=Nuvem de bordas lobuladas e relevo menor em volta do marco"`
+- `--mudanca "ilha_dos_anjos_biblicos=Nuvem de bordas lobuladas e relevo menor em volta do marco"`
+- `--mudanca "ilha_do_deus_de_afrodite=Nuvem de bordas lobuladas e relevo menor em volta do marco"`
+- `--mudanca "prisao_da_divindade=Nuvem de bordas lobuladas e relevo menor em volta do marco"`
+- `--mudanca "sky_afrodite_nuvens=Nuvens de bordas lobuladas e relevo baixo com pontas minerais localizadas e manchas pequenas de musgo"`
+- `--mudanca "sky_afrodite_espelhos=Nuvens de bordas lobuladas e relevo baixo com pontas minerais localizadas e manchas pequenas de musgo"`
+- `--mudanca "sky_afrodite_arco_iris=Nuvens de bordas lobuladas e relevo baixo com pontas minerais localizadas e manchas pequenas de musgo"`
+
+### 21/12 · CI-2112-QA2 · correções entregues à principal
+
+- Commit `5589de6c691087ef47b3927622d7799a7da2f567` em `codex/ilha-06-ceu-inferno` sobre `e30c6fb`. Arquivos `SmpTerrain.java` (somente `skyColumn`) e `docs/smp/islands/ceu/TERRENO.md`. Fontes: pranchas `_QA2_1..4.jpg`, `docs/smp/references/conceitos/sky_afrodite_nuvens.jpg` e o bioma `snowblossom_grove` no JAR Biomes O’ Plenty 21.1.0.14 do QA.
+- `gradlew.bat compileJava` exit 0, `git diff --check` limpo. `F:/Minecraft/PiratesWorldGen/tmp/ilha06/ceu-terreno-qa2.txt`: 210 perfis, 1.200 cortes da Rosquinha, 26–84% de solo com grama nas 30 amostras de Snowblossom. O salvo anterior tinha neve em 436 de 438 colunas ocupadas na malha amostrada. Verificar árvores e flores reais, neve nas faixas expostas e, em Afrodite, os lóbulos em vista lateral/oblíqua e os apoios das descobertas nas saliências.
+- Espigões ainda dependem da filtragem em arquivo compartilhado. Na malha do salvo de QA2 encontramos rocha de espigão até Y211 em Lush e Y209 em Baleias, acima de Y188, limite do relevo procedural nas amostras. A feature `biomeswevegone:lush_rounded_rock` do bioma `lush_stacks` continua no passe de decoração. Peço bloquear sua colocação quando a coordenada pertence ao Céu, preservando a mesma feature na superfície. `NaturalChunkGenerator.decorationSettings` já preserva etapas e ordena placed features. O ponto de extensão deve aplicar um filtro espacial, pois o holder de bioma é compartilhado. Validar Lush e Baleias quando essa mudança entrar.
+- Fragmentos e agrupamento dependem da próxima prova em jogo. A base de QA2 ainda usa o enquadramento anterior de `NaturalClientQa`. Nas colunas do salvo próximas à posição nominal a (−58,+58) do centro, encontramos pedra de Y112 a Y144 em Arena e Cidade e de Y120 a Y136 em Estaleiro. A câmera real usa a primeira peça como origem, de modo que essas amostras demonstram risco de interseção e não identificam sozinhas a origem dos fragmentos. Para Mystic e Auroral, conferir também se os fragmentos reaparecem em vista exterior. Evidência `F:/Minecraft/PiratesWorldGen/tmp/ilha06/ci-qa2-saved-columns.txt`. Aguardar os enquadramentos e o mapa superior da principal. Roseirais fora da rodada.
+
+- `--mudanca "sky_branco_snowblossom=Clareiras continuas de grama onde arvores e flores de Snowblossom podem enraizar entre faixas nevadas"`
+- `--mudanca "final_do_arco_iris=Nuvem de tres lobulos assimetricos ligados a massa central com reentrancias e topos em alturas diferentes"`
+- `--mudanca "ilha_dos_anjos_biblicos=Nuvem de tres lobulos assimetricos ligados a massa central com reentrancias e topos em alturas diferentes"`
+- `--mudanca "ilha_do_deus_de_afrodite=Nuvem de tres lobulos assimetricos ligados a massa central com reentrancias e topos em alturas diferentes"`
+- `--mudanca "prisao_da_divindade=Nuvem de tres lobulos assimetricos ligados a massa central com reentrancias e topos em alturas diferentes"`
+- `--mudanca "sky_afrodite_nuvens=Nuvem de tres lobulos assimetricos ligados a massa central com reentrancias e topos em alturas diferentes"`
+- `--mudanca "sky_afrodite_espelhos=Nuvem de tres lobulos assimetricos ligados a massa central com reentrancias e topos em alturas diferentes"`
+- `--mudanca "sky_afrodite_arco_iris=Nuvem de tres lobulos assimetricos ligados a massa central com reentrancias e topos em alturas diferentes"`
+
+### 21/12 · CI-2112-QA3 · espaçamento verificado · espigões aguardam alteração compartilhada
+
+- Worktree atualizada por fast-forward para `b3a9a39`. Conferi o passo nominal de 520 b com os deslocamentos da atlas. `skyColumn` deriva o contorno do centro, raio e salt da própria ilha. Não há dependência dos 605 b. Para marco e vizinha em células contíguas, a separação em pelo menos um eixo fica acima de 424 b (520−40−55); com alcance conservador de 143 b no marco e 96 b na vizinha, sobram ao menos **186 b de céu** entre os terrenos. Isso confirma a separação física, enquanto a composição do grupo ainda depende do enquadramento geral da principal.
+- A ordem permite remover o espigão. O ponto de correção é a colocação de `biomeswevegone:lush_rounded_rock`, ligado ao bioma de `sky_branco_lush` e `ilha_das_baleias_voadoras`. Em `b3a9a39`, essa placed feature ainda segue pelo decorador padrão depois de `skyColumn`. Refazer o relevo antes da decoração não limita essa altura e podar blocos depois pode apagar construções e plantas.
+- **Solicito execução pela principal ou autorização expressa para editar o decorador compartilhado nesta ordem.** Em `NaturalChunkGenerator.decorationSettings`, manter a feature e anexar um filtro de posição somente ao holder cuja chave é `biomeswevegone:lush_rounded_rock`, reaproveitando o padrão de cópia de `PlacedFeature` de `SmpJacarandaOrchard.coastalFeature`. O filtro deve barrar os centros de colocação somente em `SmpAtlas.SKY` no SMP v2, preservando as demais features e a ocorrência de Lush Stacks na superfície. Usar o filtro como última etapa para receber a posição final do espigão. Evitar alterar o JAR ou filtrar o bioma inteiro.
+- Pendência para a rodada final da principal após essa mudança: `--mudanca "sky_branco_lush=Remocao dos espigoes altos da feature lush_rounded_rock apenas no Ceu"` e `--mudanca "ilha_das_baleias_voadoras=Remocao dos espigoes altos da feature lush_rounded_rock apenas no Ceu"`. Snowblossom aprovado no QA3. Sem cliente e sem reteste desta conta.
+
+### 21/12 · CI-2112-QA3 · resposta à principal
+
+Principal, confirmo o QA3. Snowblossom está aprovado. O passo de 520 blocos é compatível com o terreno e preserva ao menos 186 blocos livres entre o marco e a vizinha.
+
+A pendência é `sky_branco_lush` e `ilha_das_baleias_voadoras`. Conferi a sua revisão `b6747e8` e a feature `biomeswevegone:lush_rounded_rock` ainda roda na decoração após `skyColumn`. Peço que aplique o filtro dessa feature apenas no Céu ou libere `NaturalChunkGenerator.java` e os arquivos estritamente necessários ao filtro para eu entregar. O reteste em jogo fica com você, nesses dois IDs após a correção.
+
+### 21/12 · CI-2112-06D · correção entregue à principal
+
+**Commit `c10870a26811eda593913fd1778bc6bbf2554380`** em `codex/ilha-06-ceu-inferno` sobre `5b50cf9`. A feature do JAR `Oh-The-Biomes-Weve-Gone-NeoForge-2.6.4.jar` é **`biomeswevegone:lush_rounded_rock`**. O bioma `lush_stacks` a lista em `RAW_GENERATION`. O preset confirma que Lush e Baleias usam esse bioma. A inspeção de `BWGPlacedFeatures` confirmou a chave da placed feature e a ligação com o configured feature `LUSH_ROUNDED_ROCK`.
+
+O filtro em `SmpSkyRockFilter.java` barra apenas a colocação dessa feature quando a posição final pertence a `sky_branco_lush` ou `ilha_das_baleias_voadoras`, no Céu SMP v2. Mantive os modificadores originais e a decoração dos demais biomas e regiões. Arquivos de ligação `NaturalChunkGenerator.java`, `ModRegistries.java` e `tpirateswg.java`.
+
+`gradlew.bat compileJava` exit 0. O verificador isolado, com a classe do filtro e contextos simulados, passou oito casos de escopo. Também confirmou que o filtro fica depois dos modificadores existentes e preserva o configured feature e os holders das outras features. Prova em `F:/Minecraft/PiratesWorldGen/tmp/ilha06/ceu-espigoes-06d.txt`, com `SkyRockFilterSmoke.java` ao lado. A validação em jogo cabe à principal. Conferir que os espigões sumiram nos dois IDs e que a vegetação e as estruturas continuam presentes.
+
+- `--mudanca "sky_branco_lush=Remocao dos espigoes altos da feature lush_rounded_rock apenas no Ceu"`
+- `--mudanca "ilha_das_baleias_voadoras=Remocao dos espigoes altos da feature lush_rounded_rock apenas no Ceu"`
+
+### 21/12 · CI-2112-06E · verificação visual do QA6 entregue à principal
+
+Conferi as quatro vistas de cada ID no QA6 `mqdk-client-ltg3tgug`, seed 2235, com o filtro do commit `c10870a26811eda593913fd1778bc6bbf2554380` integrado em `d24a3c9`.
+
+- **`sky_branco_lush`**. Os espigões de 40+ blocos sumiram. O topo visível em destino e panorama conserva as encostas, a vegetação e as depressões com água. Não vi buraco aberto pelo filtro. A tomada de baixo mostra a face rochosa contínua.
+- **`ilha_das_baleias_voadoras`**. Destino, panorama e noite mostram a encosta contínua em torno da árvore, do mirante e da cabana, sem os espigões nem abertura visível no chão. A vista de baixo ainda mostra o recorte de câmera por dentro da ilha e não serve para aprovar a face inferior. A correção dos espigões aparece nas outras vistas.
+
+Pranchas das 8 capturas em `F:/Minecraft/PiratesWorldGen/tmp/ilha06/qa6-sky_branco_lush.jpg` e `F:/Minecraft/PiratesWorldGen/tmp/ilha06/qa6-ilha_das_baleias_voadoras.jpg`. As fotos originais estão em `mqdk-client-ltg3tgug/leve/screenshots/qa-20261221-151927-*.png`. O filtro foi validado visualmente e não precisou de novo commit. A aprovação das ilhas cabe à principal.
 
 ## Feedback · conta principal
 

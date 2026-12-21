@@ -1723,3 +1723,41 @@ Alterações de construção nas branches, incluindo correções e trabalho post
 - **Infra sem conflitos:** `codex/principal-ceu-inferno` @ `d5f7801` — `SmpSkyHellData.java` (perfis `sky_hell/ilha_0N.json` + biblioteca `sky_hell_ilha_0N.nbt` por conta), `SmpSkyHell` usa o perfil quando existe (sem perfil = comportamento antigo, mesma sequência de sorteio no Inferno, Núcleo exclusivo), `SmpTerrain.skyColumn`/`hellColumn` separados. `compileJava` exit 0. Nenhuma mudança jogável ainda: sem novo QA.
 - **Ordens `CI-2112-01..06`:** ilha-01 Mar Claro (6 marcos), ilha-02 Mar Branco (7 marcos), ilha-03 Afrodite (3 marcos + 3 clusters), ilha-04 terreno do Inferno, ilha-05 estruturas dos anéis 1–4, ilha-06 terreno do Céu + 10 clusters.
 - **Próximo passo:** confirmar leitura nas caixas, integrar terreno primeiro, um cliente descartável por lote. Disco `F:` 99% (~15 GB): podar rodadas antigas antes do QA. Hora: 0 implementados, 0 testados, 0 aprovados.
+
+### 2026-12-21 · Limpeza do F: e prompts de imagem do Céu/Inferno
+- Autorizado pelo autor: apagadas 125 rodadas `mqdk-client/light` anteriores à Operação Flash (antes de 20/12 09h00) em `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura`. Preservadas as 17 rodadas de fechamento de 20/12 (`9xh3du20` … `kx0x0e9n`) e as de referência `6q708grk`, `rseyqb22`, `dcdwllx1`, `yyf337_u`, `svuic17x`, `_dtgh95f`, `dd5z87h0`, `sr8b0tor`. Galeria, `tmp/` e builds das contas intocados. Livre no F: 13,7 → 22,6 GB. Links antigos para as rodadas apagadas ficam sem destino nos históricos.
+- Autor vai gerar as referências: 24 prompts em 4 grupos de 6 em [PROMPTS_CEU_INFERNO.md](docs/smp/references/PROMPTS_CEU_INFERNO.md), destino `docs/smp/references/conceitos/<id>.jpg`.
+
+## 21/12/2026 · 13h35 · principal · CI-2112 QA1 (`mqdk-client-whb54818`)
+- 34 IDs fotografados (126 capturas) na base 237b1d9 + ajustes. Pranchas REF×captura em `evidence/comparacoes/_CI2112_1..4.jpg`.
+- Aprovados visualmente: `inicio_do_arco_iris`, `arena_glacial`. Rio reto do Inferno OK. Arena de Ignis no Núcleo OK funcionalmente.
+- Reprovados (feedback nas caixas, bloco CI-2112-QA1): bases do Céu fragmentadas (ilha-06); marcos pequenos em ilhas grandes demais; porto, cidade dourada, aeronautas, rosquinha (ilha-01); lua, baleias, arena celestial (ilha-02); paisagem de Afrodite (ilha-03/06); anéis com faixas suspensas e sem bioma visível (ilha-04/05).
+- Principal: moradores civis por dados (`"residents"`) nas 8 peças `claro_ouro_*`; raios do Céu reduzidos (marcos 95–125, vizinhas 45–85, lua 110, rosquinha 140, cidade 130–150). Commits ce3c9f4 e 0040092; compileJava OK.
+- Contagem da hora: implementados 0 novos IDs pela principal; testados 34; aprovados 2.
+- Próximo: integrar 517221d (01), 1845251 (02), de9cbbd (06), 2cd33c6 (05) e as correções do QA1, e então rodar o QA2 com `--mudanca` por ID.
+
+## 21/12/2026 · 14h20 · principal · CI-2112 QA2 (`mqdk-client-6hjnppjo`)
+- 33 IDs (29 Céu + 4 anéis), 122 capturas; integração e30c6fb (78c274b, 1845251, a17a6de, 677e959, de9cbbd, 2cd33c6). Pranchas `evidence/comparacoes/_QA2_1..4.jpg`.
+- Aprovados visualmente: aeronautas, deus_do_mar_claro, cidade_dourada, inicio_do_arco_iris, arena_celestial, deus_do_mar_branco, final_do_arco_iris, anjos_biblicos, prisao_da_divindade, deus_de_afrodite (10). Bases sólidas nas vizinhas.
+- Regressões: estaleiro_das_nuvens (sem peças) e arena_glacial. Parciais: porto, lua, baleias, rosquinha (sem panorama), Afrodite (3 grupos), snowblossom.
+- Inferno: anéis iguais ao QA1 (ilha-04 sem entrega); peças da ilha-05 não aparecem nas fotos.
+- Grupos (marco no centro) ainda não comprovados por mapa superior.
+
+## 21/12/2026 · principal · CI-2112 QA3 (`7isj2rbi`) e QA final (`v4expsxx`)
+- QA3: a câmera de chão dos anéis passou para o terreno real. Ela estava em Y84, dentro do basalto, e era isso que criava as "faixas soltas". O relevo e os biomas dos 4 anéis foram aprovados. Aprovados também: arena_glacial (restaurada), estaleiro, snowblossom e os 3 grupos de Afrodite.
+- Principal: vizinhas a 520 blocos do marco (antes 605; ainda dentro da célula de 750). Escudo anti-árvore só nas colunas efetivas da peça. Grupos confirmados pelas coordenadas dos mapas: marco no centro e vizinhas do mesmo bioma a ~520–690 blocos; os grupos ficam a ~3.000 blocos um do outro.
+- ilha-02 ficou sem tokens. A Lua passou para a ilha-03 (b6747e8), mas o autor reprovou a casca cinza pelas fotos dele. A principal refez o terreno `lua`: mares de tufo e andesito, 16 crateras e boca larga ao sul. `lua_casca` foi removida.
+- QA final (31 IDs): os 10 marcos aprovados no QA2 continuam bons. Porto Celeste melhorou (navio na borda). Aeronautas: câmera tapada por um volume de madeira (verificar). Espigões de lush e baleias continuam (decoração do bioma; ilha-06 sem entrega).
+- Inferno: os anéis usam os biomas reais (regions_unexplored:infernal_holt, biomesoplenty:erupting_inferno, luminous_nether:ash_forest, biomesoplenty:withered_abyss; Núcleo biomesoplenty:crystalline_chasm) com a decoração nativa. As estruturas e criaturas nativas estavam desligadas por `custom(chunk)` em `createStructures`/`spawnOriginalMobs`. A principal liberou as duas nos anéis (fora do Núcleo e do canal do rio), removendo qualquer estrutura do Cataclysm fora do Núcleo. QA5 em andamento.
+
+## 21/12/2026 · 15h45 · principal · QA5 (`2j8ivply`) e QA6 (`ltg3tgug`)
+- QA6 aprovados: aeronautas (dirigível deslocado), porto_celeste (cais), cidade_dourada (placas), 3 grupos de Afrodite (rosados), lush e baleias (espigões filtrados, c10870a).
+- Estruturas nativas nos anéis confirmadas no log: 10 fortalezas, 9 bastiões, 6 portais em ruínas do Nether, 951 fósseis e 2 portais em ruínas do Overworld (bloqueados em 7eb2fd4). Nenhuma estrutura de mod apareceu (ilha-05 investiga).
+- QA mais rápido: as cenas do Inferno fotografam após 20 s (antes esperavam 50–150 s e descartavam a foto), em 14818c6.
+- Lua: o autor reprovou a versão feita em colunas (listras e monotonia). A principal criou `SmpMoon`: esfera 3D com 46 crateras em toda a superfície, mares, boca sul limpa, piso iluminado e câmeras externas próprias. QA7 em andamento.
+
+## 21/12/2026 · 16h05 · principal · QA7 (`833hebxl`) e QA8 (`1pp68oxn`) · fechamento
+- QA7: panoramas dos anéis capturados com o QA rápido; solo nativo visível. Lua 3D lida como esfera de crateras.
+- QA8: Lua aprovada visualmente (de frente, de cima, de baixo, à noite e por dentro). A casca é desenhada depois das peças (dcec000).
+- Contagem do turno: implementados pela principal Lua 3D, estruturas e criaturas nativas no Inferno, grupos mais juntos, escudo restrito, moradores, QA rápido e câmera de chão; testados 34 IDs em 8 rodadas; aprovados visualmente 29/29 do Céu e o relevo e os biomas dos 4 anéis + Núcleo.
+- Pendências em NEXT_AGENT_PROMPT.md (estruturas de mods nos anéis, câmera da Rosquinha, interior da Lua).

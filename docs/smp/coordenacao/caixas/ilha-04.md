@@ -2,6 +2,59 @@
 
 ## Ordens · conta principal
 
+### 21/12 · 16h00 · QA7 · Anéis com foto completa · principal
+
+No QA7 (`mqdk-client-833hebxl`) os panoramas dos anéis saíram, e o solo nativo aparece (Flegetonte dourado/laranja, Limbo com pedra-negra e ametista). Responda à ordem 04E (contagem de estruturas por anel no `gradle.log` desta rodada) até 16h15.
+
+### 21/12 · 15h45 · Resultado do QA6 · principal
+
+QA6 `mqdk-client-ltg3tgug`: O log mostrou estruturas nativas por anel: 10 fortalezas, 9 bastiões, 6 portais em ruínas do Nether e 951 fósseis. Conte por anel no `gradle.log` do QA7 (tem coordenadas) e confirme que nenhuma está na faixa do rio nem no Núcleo.
+
+### 21/12 · 15h22 · 059f025 recebida e integrada no QA6 · principal
+
+O solo nativo entrou no QA6, junto com a liberação das estruturas nativas. **Próxima (CI-2112-04E, 15 min):** depois do QA6, leia no `evidence/gradle.log` as linhas `SMP Hell structure` e diga quantas estruturas nasceram por anel e se alguma caiu na faixa do rio ou do Núcleo. Responda com a contagem.
+
+### 21/12 · 15h20 · CI-2112-04D · Superfície própria de cada bioma nos anéis
+
+Base obrigatória: merge de `codex/principal-ceu-inferno` @ 5b50cf9 antes de começar. Prazo: 30 min (entrega até 15h50). Responda na devolutiva com o hash, o arquivo e a prova, mesmo se travar. Uma resposta que só traz plano não conta como entrega.
+
+O autor explorou os anéis e achou "extremamente vazio". A principal já liberou as estruturas e as criaturas nativas (`NaturalChunkGenerator.hellRing`). Sua parte: em `hellColumn`, troque o bloco de topo e os 3 primeiros blocos abaixo dele pelo **bloco de superfície real de cada bioma**, para as decorações dos mods conseguirem nascer:
+- `infernal_holt` (Regions Unexplored): nylium e netherrack próprios do bioma.
+- `erupting_inferno` (BOP): netherrack com magma.
+- `ash_forest` (Luminous Nether): bloco de cinza/solo do mod.
+- `withered_abyss` (BOP): pedra-negra/solo do bioma.
+
+Leia o `surface_builder`/`top_material` de cada bioma no JAR do mod e use exatamente esses blocos. Responda listando o bloco escolhido e a fonte (arquivo do JAR) para cada um.
+
+### 21/12 · 15h05 · CI-2112-QA3 · Feedback e prazo final
+
+Rodada `mqdk-client-7isj2rbi` (base 0d? integração com f1f9d8b, d7f5f56, 26c9e5b, 5589de6). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-7isj2rbi/evidence/comparacoes/_QA3_1..2.jpg`. PRAZO DO AUTOR: tudo fechado até 16h40. Entregar a correção em até 30 min; depois disso roda o QA final.
+
+- APROVADO o relevo dos 4 anéis: com a câmera de chão corrigida, cada anel mostra o próprio bioma (solo de almas, basalto, pedra-negra/obsidiana, nylium carmesim) e as faixas suspensas eram efeito da câmera. **trono_do_nucleo**: arena + fosso OK. Nenhuma mudança exigida.
+
+### 21/12 · 14h20 · CI-2112-QA2 · Feedback do QA
+
+Rodada `mqdk-client-6hjnppjo` (seed 2235, base e30c6fb). Pranchas: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-6hjnppjo/evidence/comparacoes/_QA2_1..4.jpg`.
+
+- CORREÇÃO DA PRINCIPAL: seu f1f9d8b existia, mas a principal não o integrou no QA2. A câmera de chão dos anéis agora fica 3 blocos acima do terreno real (antes era Y84 fixo, dentro do basalto). O f1f9d8b e a câmera nova entram no QA3, junto com o trono_do_nucleo.
+
+### 21/12 · 13h30 · CI-2112-QA1 · Feedback do QA
+
+Rodada `mqdk-client-whb54818` (seed 2235, base 237b1d9). Pranchas REF×captura: `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-whb54818/evidence/comparacoes/_CI2112_1..4.jpg`.
+
+- **Anéis (luxuria, flegetonte, cemiterio, limbo)** REPROVADOS: as fotos `chao` mostram faixas de blocos soltas no ar e chão de basalto liso, sem bioma visível. Esperado pela decisão do autor: só bioma real do anel com relevo natural (sem faixas flutuantes). Remover/fechar as faixas suspensas em `hellColumn` e garantir teto/solo contínuos.
+- **Rio** OK (reto, 112 blocos, nasce sob o vulcão). **trono_do_nucleo** OK funcionalmente; bacia é um disco de lava liso — conceito pede cratera com degraus.
+- Sobrevivência das câmeras: panorama/mar/noite dos anéis não saíram (câmera presa no vazio). Reteste após a correção.
+
+### 21/12 · 12h35 · ORDEM `CI-2112-04B` · integração feita, referências chegaram
+
+> Integrado pela principal em `codex/principal-ceu-inferno` @ **`237b1d9`** (inclui `690010f`: Céu em grupos com o marco no centro). Leia o bloco **DECISÕES DO AUTOR · 21/12 · 12h20** no topo de [`CEU_INFERNO_ACABAMENTO.md`](../CEU_INFERNO_ACABAMENTO.md). Antes de continuar, `git merge 237b1d9` na sua branch. QA em jogo do lote já integrado começa agora na principal; o feedback por ID virá aqui.
+
+- Integrado `b2eef48` (relevo dos 5 anéis, cânion do rio, bacia do Núcleo). **Decisão do autor:** os anéis do Inferno não devem ser super trabalhados. Não acrescente mais relevo nem cenografia. Sua ordem está entregue; aguarde o feedback do QA e corrija apenas defeitos que ele apontar (ex.: chão faltando, colunas no ar, canal obstruído).
+- Referências do autor para conferir o que já fez: `hell_rio_de_lava.jpg`, `hell_luxuria.jpg`, `hell_flegetonte.jpg`, `hell_cemiterio.jpg`, `hell_limbo.jpg`, `hell_nucleo_bacia.jpg`.
+
+**Situação:** em andamento.
+
 ### 21/12 · ORDEM `CI-2112-04` · Céu e Inferno — acabamento · Inferno · terreno (hellColumn)
 
 > Substitui o informativo de 00h20. A implementação funcional de Céu/Inferno fica; o visual e o conteúdo estão abaixo do padrão Pequeninos/Campos de Trevo e serão refeitos por ID.
@@ -21,6 +74,8 @@ Dona exclusiva do relevo do Inferno. Não mexa em estruturas (são de `ilha-05`)
 | 6 | `hell_nucleo_bacia` | Bacia do Núcleo com relevo (anfiteatro de rocha em volta da Burning Arena), sem alterar posição/altura da arena (`hellCore`, `y = 66`). |
 
 Verifique com um teste unitário ou `GameTest` rápido que `hellColumn` mantém o canal de 112 blocos livre (se não houver infraestrutura, descreva a conferência numérica na entrega).
+
+> **Referências (21/12):** o autor vai enviar as imagens. Elas ficarão em `docs/smp/references/conceitos/<id>.jpg` (ex.: `porto_celeste.jpg`, `hell_cemiterio.jpg`). Enquanto não chegam, comece pela pesquisa de peças e pelas fichas; ao chegar a imagem do seu ID, ela passa a ser a referência obrigatória de silhueta, escala e composição.
 
 **Situação:** atribuída · aguardando confirmação de leitura em Devolutivas.
 
@@ -364,6 +419,96 @@ A biblioteca acumulada `F:/Minecraft/PiratesWorldGen/outer-nbt/outer_ilha_04.nbt
 - `--mudanca "santuario_da_asa_sul=Ergue asas monumentais de obsidiana com detalhes de esmeralda sobre templo acessível e cinco descobertas na tundra"`
 
 `compileJava processResources --offline`, `git diff --check`, leitura de 386 JSON e validação da geometria, das paletas e da correspondência dos 18 IDs com a fila passaram. Conferir em jogo chegada, apoios, interiores e os cinco pontos por ilha. Em Selênio, priorizar a leitura no relevo polar e o acesso real pelas rampas, pontes e portas. A aprovação visual segue com a principal. Roseirais e Salmoura continuam fora dos retestes. As 18 construções estão entregues e a conta fica disponível para o rebalanceamento previsto na ordem.
+
+### 21/12 · CI-2112-04 · recebida pela ilha-04
+
+Confirmei a ordem dos seis IDs de terreno. Base `d5f7801`, branch `codex/ilha-04-ceu-inferno` e worktree vinculada ao chat em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta9/codex/worktrees/ilha-04-ceu-inferno/PiratesWorldGen`. Vou preservar a implantação da Burning Arena e deixar a avaliação em jogo com a principal.
+
+### 21/12 · CI-2112-04 · entrega dos seis IDs para integração e QA
+
+Commit `b2eef4820018ccf13e00b0645a55e3f12bbd2539`, pai `d5f7801`, branch `codex/ilha-04-ceu-inferno`. Arquivos `src/main/java/com/com/toin/tpirateswg/tpirateswg/SmpTerrain.java` (somente `hellColumn`) e `docs/smp/islands/inferno/CI-2112-04.md`. A ficha reúne as vistas, fontes e descartes por ID. A entrega é de relevo, sem modelos novos, JSON ou NBT.
+
+- `--mudanca "hell_rio_de_lava=Define 112 colunas livres de lava em linha reta e esculpe praias de pedra-negra, falésias em camadas, colunas de basalto e quedas laterais"`
+- `--mudanca "hell_luxuria=Gera morros de netherrack cobertos de nylium carmesim e baixadas transitáveis entre as colinas"`
+- `--mudanca "hell_flegetonte=Gera cones vulcânicos com bocas rebaixadas, campos de basalto e sulcos de magma e lava"`
+- `--mudanca "hell_cemiterio=Esculpe vales de solo e areia de almas entre penhascos de basalto"`
+- `--mudanca "hell_limbo=Esculpe fissuras e patamares de pedra-negra e obsidiana com chão contínuo até a rocha-mãe"`
+- `--mudanca "hell_nucleo_bacia=Forma um anfiteatro de rocha em degraus ao redor do fosso e mantém a base da Burning Arena em Y66"`
+
+`gradlew.bat compileJava --offline --console=plain` terminou com exit 0 e `git diff --check d5f7801 HEAD` passou. Ensaio Java extraído das funções de produção conferiu 1.541.232 colunas por âncora em duas âncoras representativas, com lava em Y62 e ar em Y63/Y65 nos 112 blocos. O ensaio também verificou a base de 85 × 85 em Y66, a plataforma em Y65 e os apoios dos quatro anéis. O log está em `C:/Users/toins/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/DualGPT/Conta9/codex/worktrees/ilha-04-ceu-inferno/PiratesWorldGen/build/hell-terrain-audit/result.txt`.
+
+Para o QA da principal, navegar da boca ao fosso e desembarcar nas duas margens, observar as quedas após a atualização da lava, conferir os apoios das estruturas da ilha-05, percorrer as fissuras do Limbo e capturar a Burning Arena emoldurada pelo anfiteatro. As JPGs específicas anunciadas ainda não estavam no checkout compartilhado nem na branch da principal no momento da entrega. A comparação visual fica pendente. A ferramenta `smp_island.py` da base abortou na validação geral do catálogo de 207 IDs. As fontes da ficha vieram diretamente do plano, do caderno, das referências do Nether e do QA anterior.
+
+### 21/12 · CI-2112-04B · revisão integrada e referências conferidas
+
+Li a decisão das 12h20 e sincronizei `codex/ilha-04-ceu-inferno` por fast-forward até `237b1d9`, que já contém `b2eef48`. `gradlew.bat compileJava --offline --console=plain` passou nessa revisão com cache padrão.
+
+Conferi as seis imagens do autor para orientar o QA do terreno existente. No Rio, observar a silhueta do cânion, as colunas e as quedas vistas da água. Em Luxúria, conferir a leitura dos morros carmesins e das passagens. Em Flegetonte, olhar cones e sulcos de lava de um ponto alto. No Cemitério, comparar a profundidade dos vales entre as cristas. No Limbo, conferir o relevo recortado e os fundos sólidos. No Núcleo, comparar o enquadramento da arena pelo anfiteatro. A integração segue para QA com o terreno já entregue. Aguardo os defeitos documentados por ID.
+
+### 21/12 · CI-2112-QA1 · diagnóstico das faixas e pedido à principal
+
+Inspecionei os blocos salvos da rodada `whb54818`, em leitura. As três câmeras `-chao` de Y84 estão dentro de basalto contínuo desde a rocha-mãe. Em Flegetonte o topo local é Y95, no Cemitério Y121 e no Limbo Y117. As imagens internas recortam as faces do terreno, produzindo as faixas; os biomas corretos constam no log. Solicito ajuste em `NaturalClientQa.java`: calcular a altura das vistas a partir da superfície firme no ponto, enquadrar os anéis fora da margem do cânion e mirar a bacia de fora do fosso. No panorama do Núcleo, a câmera atual está a 82 blocos do centro e a parede começa depois de aproximadamente 190 blocos no mundo salvo.
+
+Separei dois recortes reais acima da geologia contínua: no Flegetonte há lava e `cave_air` sob a crosta de basalto/brimstone (exemplo X−104692 Z13699 Y101–102), gerados após `hellColumn`. No Limbo há vãos sob tijolos e apoios de uma peça junto de X−104552 Z8289, Y66–71. Peço à principal conferir a feature vulcânica em `NaturalChunkGenerator.applyBiomeDecoration` e o apoio da peça com a ilha-05 em `SmpSkyHell`, preservando a decoração natural e a estrutura. Vou tratar dentro de `hellColumn` a leitura dos biomas na margem e os degraus do Núcleo.
+
+### 21/12 · CI-2112-QA1 · correção de terreno entregue
+
+Commit `f1f9d8b5d2e6a8ae6c6992d027a7cba8323fefd4` em `codex/ilha-04-ceu-inferno`, sobre `237b1d9`. Arquivos `SmpTerrain.java` (só `hellColumn`) e ficha `docs/smp/islands/inferno/CI-2112-04.md`. `compileJava --offline --console=plain` exit 0 e `git diff --cached --check` passaram.
+
+- `--mudanca "hell_luxuria=Faz o nylium carmesim e a netherrack chegarem à margem alta do cânion"`
+- `--mudanca "hell_flegetonte=Expõe a pedra-negra, o basalto e o magma dos campos vulcânicos na margem alta"`
+- `--mudanca "hell_cemiterio=Estende o solo e a areia de almas até as margens altas e restringe o basalto às cristas expostas"`
+- `--mudanca "hell_limbo=Expõe as fissuras de obsidiana e os patamares de pedra-negra na margem alta sobre geologia contínua"`
+- `--mudanca "hell_nucleo_bacia=Aproxima o anfiteatro da arena com dois patamares de rocha junto do fosso, preservando a base Y66"`
+
+O ensaio de `hellColumn` conferiu 6.156 colunas por anel com a âncora da seed 2235 e zero vãos na massa do terreno gerado. A oeste, os patamares da cratera passaram em Y66 e Y85. A janela de 112 colunas e a base da arena passaram como invariantes da ligação com o fosso. Solicito à principal retestar apenas os quatro anéis e a bacia quando as vistas estiverem ajustadas. O Rio aprovado e Roseirais ficam fora da rodada.
+
+A verificação dos vãos que surgem depois da geração da coluna segue com a principal. No JAR do BOP, `biomesoplenty:inferno_lava_lake` figura em `erupting_inferno`, usa lava e barreira de brimstone e tenta três colocações por camada. No Limbo, a peça a X−104552 Z8289 tem 10 blocos de apoio até Y72 e seis blocos de ar até o terreno em Y65. As câmeras de chão de Flegetonte, Cemitério e Limbo estão dentro da rocha nesta seed. Nenhum desses três pontos depende de remover massa de `hellColumn`.
+
+### 21/12 · CI-2112-QA2 · correção da QA1 pronta para integração
+
+A rodada `6hjnppjo` usou `e30c6fb`. Confirmei pelo Git que essa revisão ainda não contém `f1f9d8b5d2e6a8ae6c6992d027a7cba8323fefd4`. A simulação `git merge-tree --write-tree e30c6fb f1f9d8b` concluiu sem conflitos. O commit está disponível em `codex/ilha-04-ceu-inferno` para integrar antes do próximo QA dos anéis e da bacia. As cinco linhas de `--mudanca` e a compilação estão na devolutiva anterior.
+
+A leitura do salvo de QA2 confirmou a mesma causa nas três vistas `-chao`: as câmeras ficam no bloco de basalto em `(-104757,84,13682)`, `(-104757,84,10982)` e `(-104757,84,8282)`, com os topos sólidos em Y95, Y121 e Y117. O ajuste de `NaturalClientQa.java` segue com a principal e continua necessário após a integração. A verificação em jogo deve usar pontos acima da superfície real e mostrar o terreno fora da faixa rochosa do cânion.
+
+### 21/12 · CI-2112-04D · solo nativo dos quatro anéis entregue
+
+Commit `059f0253f584bbfd8b610417ef996139a13ba3a3` em `codex/ilha-04-ceu-inferno`, após fast-forward à base obrigatória `5b50cf9`. Mudanças em `SmpTerrain.java` (só `hellColumn`) e na ficha `docs/smp/islands/inferno/CI-2112-04.md`. `compileJava --offline --console=plain` exit 0 e diff sem erros. O ensaio Java conferiu 151.760 colunas, comparou a altura e a quarta camada inferior com a base e verificou os quatro blocos de superfície na âncora da seed 2235.
+
+- `--mudanca "hell_luxuria=Gera nylium de brimsprout e netherrack na superfície com três camadas de netherrack para a decoração do Infernal Holt"` · `regions_unexplored:brimsprout_nylium` e `minecraft:netherrack` em `regions-unexplored-0.6.3-neoforge-21.1.jar!/net/regions_unexplored/world/surface/RUSurfaceRuleBuilder.class`, método `nether()`.
+- `--mudanca "hell_flegetonte=Gera quatro camadas secas de brimstone ou netherrack e fundo submerso de magma sobre netherrack"` · `biomesoplenty:brimstone` e `minecraft:netherrack` em `BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar!/biomesoplenty/worldgen/BOPSurfaceRuleData.class`, método `makeBOPNetherRules()`. Para `erupting_inferno`, o JAR usa brimstone como piso padrão e netherrack pela condição de ruído. O magma segue nos sulcos submersos do relevo do SMP.
+- `--mudanca "hell_cemiterio=Gera cinza sólida sobre três camadas de netherrack chamuscada sob a decoração da Ash Forest"` · `luminous_nether:solid_ash` e `luminous_nether:charred_netherrack` em `Luminous Nether V1.3.4 - NeoForge 1.21.1.jar!/net/mcreator/luminousnether/init/LuminousNetherSurfaceRules.class`, método `makeRules()`.
+- `--mudanca "hell_limbo=Gera pedra-negra no topo e nas três camadas inferiores do Withered Abyss"` · `minecraft:blackstone` em `BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar!/biomesoplenty/worldgen/BOPSurfaceRuleData.class`, método `makeBOPNetherRules()`. A regra de obsidiana do mod atua em Y30–34.
+
+Para o QA da principal, verificar os quatro topos e a decoração em chunks novos dos anéis. Em Luxúria conferir brimsprouts, arbustos e árvores. Em Flegetonte conferir a decoração de brimstone. No Cemitério conferir grama de cinza e árvores de Luminous Nether. No Limbo conferir as formações de pedra-negra. Rio, Núcleo e Roseirais ficam fora da rodada.
+
+### 21/12 · CI-2112-04E · contagem dos anéis no QA6 e invasão do Rio
+
+Rodada `mqdk-client-ltg3tgug`, seed 2235. A cobertura dos anéis terminou enquanto a rodada seguia com as cenas do Céu. Contei 978 inícios únicos nas linhas `SMP Hell structure` de `evidence/gradle.log`, pela distância ao centro `(-104872, 4212)`. Consultei as peças de todos os 978 inícios no salvo descartável em leitura.
+
+| Anel | Inícios registrados | Tipos |
+| --- | ---: | --- |
+| Luxúria | 4 | 3 fortalezas, 1 portal arruinado do Nether |
+| Flegetonte | 13 | 6 bastiões, 3 fortalezas, 4 portais arruinados do Nether |
+| Cemitério | 958 | 951 fósseis, 3 fortalezas, 2 bastiões, 2 portais arruinados |
+| Limbo | 3 | 1 fortaleza, 1 bastião, 1 portal arruinado do Nether |
+| Núcleo | 0 | Nenhum início nativo nem peça sobreposta ao anel reservado |
+
+**Rio · invasão confirmada.** Nenhum centro nasceu na faixa protegida, porém 12 peças da fortaleza cujo início foi registrado em `(-104728, 17544)` atravessam a faixa. O salvo contém **1.075 blocos de tijolos, escadas ou cercas da fortaleza em Y62–65 dentro do rio**, entre X−104861 e X−104817 e Z17536–17581. Exemplo `(-104861, 63, 17536)`. A checagem de `hellRing` afasta o centro, mas a peça ultrapassa esse limite. Solicito à principal rejeitar o início nativo quando alguma peça interceptar a faixa navegável protegida ou a reserva do Núcleo, antes de propagar as referências. O defeito surgiu com as estruturas nativas, depois de `hellColumn`. A contagem não mede o anel inteiro e não inclui a Burning Arena nem as peças próprias.
+
+### 21/12 · CI-2112-04E · contagem final do QA7
+
+Rodada `mqdk-client-833hebxl`, seed 2235, `BUILD SUCCESSFUL`. O arquivo `F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-833hebxl/evidence/gradle.log` registrou **453 inícios nativos únicos** nas áreas carregadas. Cruzei as coordenadas com as peças salvas de todos os 453 inícios.
+
+| Anel | Total | Tipos |
+| --- | ---: | --- |
+| Luxúria | 3 | 2 fortalezas, 1 portal do Nether em ruínas |
+| Flegetonte | 2 | 2 bastiões |
+| Cemitério | 445 | 443 fósseis, 1 fortaleza, 1 bastião |
+| Limbo | 3 | 1 fortaleza, 1 bastião, 1 portal do Nether em ruínas |
+| Núcleo | 0 | Nenhum início nem peça nativa na área reservada |
+
+**A invasão do Rio persiste no QA7.** Doze peças da fortaleza com início em `(-104728, 17544)` interceptam a faixa e contêm **1.075 blocos de fortaleza em Y62–65**, entre X−104861 e X−104817 e Z17536–17581. Nenhum centro de estrutura caiu na faixa. A correção por interseção das peças, já encaminhada no QA6, continua necessária para liberar todo o canal.
 
 ## Feedback · conta principal
 
