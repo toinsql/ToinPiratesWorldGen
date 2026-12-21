@@ -7,3 +7,7 @@
 - **Prova:** conferir terreno, acesso ao interior, cofre, guardas e silhueta branca. Imagem definitiva do autor ainda pendente; pedir confirmação de que a linguagem clássica corresponde ao segundo deus.
 
 Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida pela asserção global de 207 IDs do preset; usei REFERENCIAS.md, MASTER_PLAN §9.7/9.8 e preset diretamente. Prévia offline em F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/ci-previews. A aprovação visual no mundo permanece com a principal.
+
+## 21/12 · CI-2112-02B · Referência definitiva
+
+[Imagem do autor](../../references/conceitos/ilha_do_deus_do_mar_branco.jpg). Templo do trovão, muito mais vertical que o Parthenon, arco monumental aberto, colunas altas, halo dourado, relâmpago dourado na fachada e torres com para-raios de cobre, caminho de degraus de nuvem. A geometria clássica antiga e o pátio separado saíram. O templo próprio agora reproduz esses elementos, com altares internos, provação física dos degraus, capela lateral e baú secreto. As escadas são integradas ao mesmo modelo, com vãos curtos. Chegada em z negativo; confirmar degraus transitáveis, arco aberto, halo e prova de entrada em relação à referência. O templo será comparado em jogo pela principal.

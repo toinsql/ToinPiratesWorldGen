@@ -8,3 +8,7 @@ Caderno [1732](../../references/notebook/20261216_181732.jpg), nota 60, §9.7 do
 - **Prova de conclusão:** principal percorre acesso sul, todas as alas, minério e saques e captura a Lua vista do céu e de dentro. Solicitar que guardas internos não sejam todos gerados sobre a casca. Os altos do observatório podem exigir rota adicional após QA.
 
 Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida pela asserção global de 207 IDs do preset; usei REFERENCIAS.md, MASTER_PLAN §9.7/9.8 e preset diretamente. Prévia offline em F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/ci-previews. A aprovação visual no mundo permanece com a principal.
+
+## 21/12 · CI-2112-02B · Referência definitiva
+
+[Imagem do autor](../../references/conceitos/ilha_da_lua.jpg). A composição é uma esfera craterada com abertura frontal ampla revelando uma instalação industrial luminosa, um reator central em ciano, tanques, antena lateral e plataformas com escada. A fachada anterior de pequenas salas era insuficiente. Acrescentei a passarela de metal de 131 blocos, tanque à esquerda, reator envidraçado ciano com aros e condutos de cobre, escada frontal e movi o radiotelescópio para dentro da Lua (Y=151, x=106/dz=-15), sem retirar as quatro alas laboratoriais e balizas. A abertura da casca é responsabilidade do terreno, solicitação registrada à principal/ilha-06. A prova exige vista de fora com instalação visível e percurso de dentro. A fonte de referência específica é agora a imagem do autor.

@@ -7,3 +7,7 @@
 - **Prova:** inspeção do altar, borda de gelo, acessos e desníveis, abrigo, nenhuma estrutura enterrada ou árvore dentro, comparar com a arena Celestial e referência do autor quando chegar.
 
 Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida pela asserção global de 207 IDs do preset; usei REFERENCIAS.md, MASTER_PLAN §9.7/9.8 e preset diretamente. Prévia offline em F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/ci-previews. A aprovação visual no mundo permanece com a principal.
+
+## 21/12 · CI-2112-02B · Referência definitiva
+
+[Imagem do autor](../../references/conceitos/arena_glacial.jpg). Arena circular contínua de gelo com ponte de acesso, arco de entrada, piso azul e espinhos gigantes de gelo apontados para fora. A fundação nativa Ice Arena e altares permanecem no núcleo; os antigos espinhos internos foram substituídos pelos espinhos no perímetro e pela arquibancada única em gelo compacto/azul, arquibancadas contínuas e estacas afuniladas no perímetro. Ponte e arco conectados ao mesmo modelo, tribuna avulsa removida. Refúgio separado permanece descoberta. QA: confirmar altar, piso, escada/ponte, espinhos ao redor e vista sem lacunas de estrutura; atenção ao encaixe das grandes fundações com terreno real.

@@ -7,3 +7,7 @@ Afrodite, §9.8 e caderno [1656](../../references/notebook/20261216_181656.jpg),
 - **Prova:** foto do arco chegando ao chão, baús reais, guardas e bosque, comparar lado a lado com início do arco por ilha-01.
 
 Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida pela asserção global de 207 IDs do preset; usei REFERENCIAS.md, MASTER_PLAN §9.7/9.8 e preset diretamente. Prévia offline em F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/ci-previews. A aprovação visual no mundo permanece com a principal.
+
+## 21/12 · CI-2112-02B · Referência definitiva
+
+[Imagem do autor](../../references/conceitos/final_do_arco_iris.jpg). Faixas largas e luminosas descem em curva ao nível de relva florida, com enorme baú aberto de madeira repleto de ouro, gemas e recursos no pé do arco. Substituí a montanha circular de ouro sobre plataforma de quartzo pelo baú esculpido de tampa aberta, tesouros visíveis e três baús interativos ao alcance, arco mais largo, solo florido, cristais nas bordas. Bosque de descoberta passou a usar árvores naturais, flores e veio de esmeralda. Perfil preservado em Afrodite, conforme o preset. QA: pôr a vista do baú ao pé do arco lado a lado com a imagem, acessar cofres e verificar guardas/recursos da ficha.

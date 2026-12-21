@@ -7,3 +7,7 @@
 - **Prova:** confirmar doca inteira, guindastes e acesso aos dois interiores, casco, pisos e bancadas em jogo, sem árvores dentro. Referência definitiva do autor pendente.
 
 Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida pela asserção global de 207 IDs do preset; usei REFERENCIAS.md, MASTER_PLAN §9.7/9.8 e preset diretamente. Prévia offline em F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/ci-previews. A aprovação visual no mundo permanece com a principal.
+
+## 21/12 · CI-2112-02B · Referência definitiva
+
+[Imagem do autor](../../references/conceitos/estaleiro_das_nuvens.jpg). Doca projetada para fora da encosta em madeira escura escorada, casco aberto de ripas, proa curva com voluta branca, guindastes de braço de madeira com caixas suspensas, telhado vermelho e oficina aberta à chegada. Substituí a doca central de cobre por cais cantilever com escoras, rampas, dois guindastes de madeira, casco em construção, carpintaria de teto vermelho e pilhas de madeira cortada. Modelo pousado em dz=108, com entrada para o interior da ilha por rampa; a borda se projeta em direção a z positivo. Principal deve comparar a posição na encosta e o casco com a imagem, verificar rampas, sapatas e bancadas. Nenhum mundo de usuário foi carregado.

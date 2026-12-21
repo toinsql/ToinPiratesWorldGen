@@ -27,11 +27,11 @@
         {
           "model": "mb_lunar_observatory",
           "library": "sky_hell_ilha_02",
-          "dx": 100,
-          "dz": -20,
+          "dx": 106,
+          "dz": -15,
           "turn": 0,
-          "support": "minecraft:calcite",
-          "supportDepth": 12
+          "mode": "floating",
+          "y": 151
         }
       ],
       "discoveries": [],
@@ -44,10 +44,19 @@
         {
           "model": "mb_whale_sanctuary",
           "library": "sky_hell_ilha_02",
-          "dx": 0,
-          "dz": 0,
+          "dx": 25,
+          "dz": 15,
           "turn": 0,
-          "support": "minecraft:stripped_birch_log",
+          "support": "minecraft:oak_log",
+          "supportDepth": 12
+        },
+        {
+          "model": "mb_whale_lookout",
+          "library": "sky_hell_ilha_02",
+          "dx": -64,
+          "dz": -25,
+          "turn": 0,
+          "support": "minecraft:spruce_log",
           "supportDepth": 12
         },
         {
@@ -95,9 +104,9 @@
           "model": "mb_cloud_dock",
           "library": "sky_hell_ilha_02",
           "dx": 0,
-          "dz": 0,
+          "dz": 108,
           "turn": 0,
-          "support": "minecraft:polished_andesite",
+          "support": "minecraft:stripped_spruce_log",
           "supportDepth": 24
         }
       ],
@@ -116,15 +125,6 @@
           "turn": 0,
           "support": "minecraft:smooth_quartz",
           "supportDepth": 12
-        },
-        {
-          "model": "mb_white_trial",
-          "library": "sky_hell_ilha_02",
-          "dx": 0,
-          "dz": -96,
-          "turn": 0,
-          "support": "minecraft:smooth_quartz",
-          "supportDepth": 12
         }
       ],
       "discoveries": [],
@@ -140,16 +140,7 @@
           "dx": 0,
           "dz": 0,
           "turn": 0,
-          "support": "minecraft:polished_blackstone_bricks",
-          "supportDepth": 12
-        },
-        {
-          "model": "mb_celestial_stands",
-          "library": "sky_hell_ilha_02",
-          "dx": 0,
-          "dz": 58,
-          "turn": 0,
-          "support": "minecraft:polished_blackstone_bricks",
+          "support": "minecraft:stone_bricks",
           "supportDepth": 12
         }
       ],
@@ -157,10 +148,10 @@
         {
           "model": "mb_celestial_armory",
           "library": "sky_hell_ilha_02",
-          "minRadius": 85,
-          "maxRadius": 125,
+          "minRadius": 95,
+          "maxRadius": 135,
           "turn": -1,
-          "support": "minecraft:polished_blackstone_bricks",
+          "support": "minecraft:stone_bricks",
           "supportDepth": 10
         }
       ],
@@ -178,23 +169,14 @@
           "turn": 0,
           "support": "minecraft:packed_ice",
           "supportDepth": 20
-        },
-        {
-          "model": "mb_glacial_stands",
-          "library": "sky_hell_ilha_02",
-          "dx": 0,
-          "dz": 94,
-          "turn": 0,
-          "support": "minecraft:packed_ice",
-          "supportDepth": 12
         }
       ],
       "discoveries": [
         {
           "model": "mb_glacial_refuge",
           "library": "sky_hell_ilha_02",
-          "minRadius": 100,
-          "maxRadius": 137,
+          "minRadius": 126,
+          "maxRadius": 150,
           "turn": -1,
           "support": "minecraft:packed_ice",
           "supportDepth": 10
