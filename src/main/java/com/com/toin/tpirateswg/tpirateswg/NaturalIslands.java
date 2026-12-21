@@ -103,7 +103,7 @@ final class NaturalIslands {
     }
 
     int climate(int x, int z) {
-        if (chart != null) return chart.atlas.region(x,z);
+        if (chart != null) return chart.regionAt(x, z);
         if (classic) {
             if (z < -13000) return 0;
             if (z < -2000) return 1;

@@ -2926,952 +2926,6 @@
                 ]
               },
               {
-                "id": "porto_celeste",
-                "name": "Porto Celeste",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "createpropulsion:platinum_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_dos_aeronautas",
-                "name": "Ilha dos Aeronautas",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:iron_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_dos_pegasos",
-                "name": "Ilha dos Pégasos",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:copper_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_dos_unicornios",
-                "name": "Ilha dos Unicórnios",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "inicio_do_arco_iris",
-                "name": "Início do Arco-Íris",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_das_nuvens",
-                "name": "Ilha das Nuvens",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_rosquinha",
-                "name": "Ilha Rosquinha",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:copper_ore"
-                ],
-                "shape": "rosquinha",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_das_cachoeiras_suspensas",
-                "name": "Ilha das Cachoeiras Suspensas",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:iron_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "cidade_dourada_celeste",
-                "name": "Cidade Dourada Celeste",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:gold_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_dos_engenheiros",
-                "name": "Ilha dos Engenheiros",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:copper_ore",
-                  "createpropulsion:platinum_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_das_minas_celestes",
-                "name": "Ilha das Minas Celestes",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "createpropulsion:platinum_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_vazia_do_ceu",
-                "name": "Ilha Vazia do Céu",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:coal_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "cidade_dos_habitantes_do_ceu",
-                "name": "Cidade dos Habitantes do Céu",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:iron_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_do_deus_do_mar_claro",
-                "name": "Ilha do Deus do Mar Claro",
-                "sea": "claro",
-                "preferred": "tpirateswg:smp/claro",
-                "base": "tpirateswg:smp/claro",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:chicken",
-                  "minecraft:sheep"
-                ],
-                "cave_mobs": [
-                  "minecraft:bat"
-                ]
-              },
-              {
-                "id": "ilha_da_lua",
-                "name": "Ilha da Lua",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:redstone_ore"
-                ],
-                "shape": "lua",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "ilha_do_sol",
-                "name": "Ilha do Sol",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:gold_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "ilha_das_ruinas_celestes",
-                "name": "Ilha das Ruínas Celestes",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:lapis_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "ilha_das_baleias_voadoras",
-                "name": "Ilha das Baleias Voadoras",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:coal_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "ilha_das_torres_de_vento",
-                "name": "Ilha das Torres de Vento",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "create:zinc_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "ilha_do_trovao_branco",
-                "name": "Ilha do Trovão Branco",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:redstone_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "ilha_dos_motores_eternos",
-                "name": "Ilha dos Motores Eternos",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:iron_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "arena_celestial",
-                "name": "Arena Celestial",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "arena_glacial",
-                "name": "Arena Glacial",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "estaleiro_das_nuvens",
-                "name": "Estaleiro das Nuvens",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:iron_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "ilha_da_tempestade_perpetua",
-                "name": "Ilha da Tempestade Perpétua",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [
-                  "minecraft:redstone_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "ilha_do_deus_do_mar_branco",
-                "name": "Ilha do Deus do Mar Branco",
-                "sea": "branco",
-                "preferred": "tpirateswg:smp/branco",
-                "base": "tpirateswg:smp/branco",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:goat",
-                  "minecraft:stray"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "final_do_arco_iris",
-                "name": "Final do Arco-Íris",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_dos_anjos_biblicos",
-                "name": "Ilha dos Anjos Bíblicos",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_dos_deuses",
-                "name": "Ilha dos Deuses",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_das_lagrimas",
-                "name": "Ilha das Lágrimas",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_dos_espelhos",
-                "name": "Ilha dos Espelhos",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_da_coroa",
-                "name": "Ilha da Coroa",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_do_silencio",
-                "name": "Ilha do Silêncio",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_dos_mil_olhos",
-                "name": "Ilha dos Mil Olhos",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_omni",
-                "name": "Ilha Omni",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_do_tesouro",
-                "name": "Ilha do Tesouro",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "ilha_do_deus_de_afrodite",
-                "name": "Ilha do Deus de Afrodite",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "prisao_da_divindade",
-                "name": "Prisão da Divindade",
-                "sea": "afrodite",
-                "preferred": "tpirateswg:smp/afrodite",
-                "base": "tpirateswg:smp/afrodite",
-                "cave": "minecraft:lush_caves",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman"
-                ],
-                "cave_mobs": []
-              },
-              {
-                "id": "porto_dos_piglins",
-                "name": "Porto dos Piglins",
-                "sea": "luxuria",
-                "preferred": "biomesoplenty:undergrowth",
-                "base": "tpirateswg:smp/luxuria",
-                "cave": "biomesoplenty:undergrowth",
-                "ores": [
-                  "minecraft:nether_gold_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:piglin",
-                  "minecraft:hoglin"
-                ],
-                "cave_mobs": [
-                  "minecraft:zombified_piglin"
-                ]
-              },
-              {
-                "id": "bosque_carmesim",
-                "name": "Bosque Carmesim",
-                "sea": "luxuria",
-                "preferred": "regions_unexplored:infernal_holt",
-                "base": "tpirateswg:smp/luxuria",
-                "cave": "regions_unexplored:infernal_holt",
-                "ores": [
-                  "minecraft:nether_gold_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:piglin",
-                  "minecraft:hoglin"
-                ],
-                "cave_mobs": [
-                  "minecraft:zombified_piglin"
-                ]
-              },
-              {
-                "id": "feira_de_quartzo",
-                "name": "Feira de Quartzo",
-                "sea": "luxuria",
-                "preferred": "regions_unexplored:glistering_meadow",
-                "base": "tpirateswg:smp/luxuria",
-                "cave": "regions_unexplored:glistering_meadow",
-                "ores": [
-                  "minecraft:nether_quartz_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:piglin",
-                  "minecraft:hoglin"
-                ],
-                "cave_mobs": [
-                  "minecraft:zombified_piglin"
-                ]
-              },
-              {
-                "id": "ilha_dos_geiseres",
-                "name": "Ilha dos Gêiseres",
-                "sea": "flegetonte",
-                "preferred": "biomesoplenty:erupting_inferno",
-                "base": "tpirateswg:smp/flegetonte",
-                "cave": "biomesoplenty:erupting_inferno",
-                "ores": [
-                  "minecraft:nether_quartz_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:magma_cube",
-                  "minecraft:strider"
-                ],
-                "cave_mobs": [
-                  "minecraft:blaze"
-                ]
-              },
-              {
-                "id": "caldeira_dos_striders",
-                "name": "Caldeira dos Striders",
-                "sea": "flegetonte",
-                "preferred": "regions_unexplored:blackstone_basin",
-                "base": "tpirateswg:smp/flegetonte",
-                "cave": "regions_unexplored:blackstone_basin",
-                "ores": [
-                  "minecraft:nether_quartz_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:magma_cube",
-                  "minecraft:strider"
-                ],
-                "cave_mobs": [
-                  "minecraft:blaze"
-                ]
-              },
-              {
-                "id": "forja_vulcanica",
-                "name": "Forja Vulcânica",
-                "sea": "flegetonte",
-                "preferred": "minecraft:basalt_deltas",
-                "base": "tpirateswg:smp/flegetonte",
-                "cave": "minecraft:basalt_deltas",
-                "ores": [
-                  "minecraft:nether_gold_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:magma_cube",
-                  "minecraft:strider"
-                ],
-                "cave_mobs": [
-                  "minecraft:blaze"
-                ]
-              },
-              {
-                "id": "necropole_das_almas",
-                "name": "Necrópole das Almas",
-                "sea": "cemiterio",
-                "preferred": "luminous_nether:ash_forest",
-                "base": "tpirateswg:smp/cemiterio",
-                "cave": "luminous_nether:ash_forest",
-                "ores": [
-                  "minecraft:nether_quartz_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:skeleton",
-                  "minecraft:ghast"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "fortaleza_espectral",
-                "name": "Fortaleza Espectral",
-                "sea": "cemiterio",
-                "preferred": "minecraft:soul_sand_valley",
-                "base": "tpirateswg:smp/cemiterio",
-                "cave": "minecraft:soul_sand_valley",
-                "ores": [],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:skeleton",
-                  "minecraft:ghast"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "rio_dos_mortos",
-                "name": "Rio dos Mortos",
-                "sea": "cemiterio",
-                "preferred": "minecraft:soul_sand_valley",
-                "base": "tpirateswg:smp/cemiterio",
-                "cave": "minecraft:soul_sand_valley",
-                "ores": [
-                  "minecraft:coal_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:skeleton",
-                  "minecraft:ghast"
-                ],
-                "cave_mobs": [
-                  "minecraft:skeleton"
-                ]
-              },
-              {
-                "id": "cranio_do_limbo",
-                "name": "Cranio do Limbo",
-                "sea": "limbo",
-                "preferred": "biomesoplenty:withered_abyss",
-                "base": "tpirateswg:smp/limbo",
-                "cave": "biomesoplenty:withered_abyss",
-                "ores": [
-                  "minecraft:ancient_debris"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman",
-                  "minecraft:wither_skeleton"
-                ],
-                "cave_mobs": [
-                  "minecraft:magma_cube"
-                ]
-              },
-              {
-                "id": "ponte_dos_vultos",
-                "name": "Ponte dos Vultos",
-                "sea": "limbo",
-                "preferred": "regions_unexplored:mycotoxic_undergrowth",
-                "base": "tpirateswg:smp/limbo",
-                "cave": "regions_unexplored:mycotoxic_undergrowth",
-                "ores": [
-                  "minecraft:ancient_debris"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman",
-                  "minecraft:wither_skeleton"
-                ],
-                "cave_mobs": [
-                  "minecraft:magma_cube"
-                ]
-              },
-              {
-                "id": "abismo_ancestral",
-                "name": "Abismo Ancestral",
-                "sea": "limbo",
-                "preferred": "regions_unexplored:redstone_abyss",
-                "base": "tpirateswg:smp/limbo",
-                "cave": "regions_unexplored:redstone_abyss",
-                "ores": [
-                  "minecraft:ancient_debris"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:enderman",
-                  "minecraft:wither_skeleton"
-                ],
-                "cave_mobs": [
-                  "minecraft:magma_cube"
-                ]
-              },
-              {
-                "id": "trono_do_nucleo",
-                "name": "Trono do Núcleo",
-                "sea": "nucleo",
-                "preferred": "biomesoplenty:crystalline_chasm",
-                "base": "tpirateswg:smp/nucleo",
-                "cave": "biomesoplenty:crystalline_chasm",
-                "ores": [
-                  "minecraft:nether_gold_ore",
-                  "minecraft:gold_ore"
-                ],
-                "shape": "natural",
-                "repeatable": false,
-                "surface_mobs": [
-                  "minecraft:blaze",
-                  "minecraft:magma_cube"
-                ],
-                "cave_mobs": [
-                  "minecraft:wither_skeleton"
-                ]
-              },
-              {
                 "id": "bioma_lavender_field",
                 "name": "Lavandais",
                 "sea": "salmoura",
@@ -4397,6 +3451,683 @@
                 "cave_mobs": [
                   "minecraft:cave_spider",
                   "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "porto_celeste",
+                "name": "Porto Celeste",
+                "sea": "claro",
+                "preferred": "biomeswevegone:skyris_vale",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "createpropulsion:platinum_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep",
+                  "minecraft:allay"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_dos_aeronautas",
+                "name": "Ilha dos Aeronautas",
+                "sea": "claro",
+                "preferred": "regions_unexplored:chalk_cliffs",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "createpropulsion:platinum_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_rosquinha",
+                "name": "Ilha Rosquinha",
+                "sea": "claro",
+                "preferred": "biomeswevegone:skyris_vale",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore",
+                  "createpropulsion:platinum_ore"
+                ],
+                "shape": "rosquinha",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "cidade_dourada_celeste",
+                "name": "Cidade Dourada Celeste",
+                "sea": "claro",
+                "preferred": "regions_unexplored:flower_fields",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep",
+                  "minecraft:bee"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "inicio_do_arco_iris",
+                "name": "Início do Arco-Íris",
+                "sea": "claro",
+                "preferred": "biomeswevegone:rainbow_beach",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:rabbit",
+                  "minecraft:allay"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_do_deus_do_mar_claro",
+                "name": "Ilha do Deus do Mar Claro",
+                "sea": "claro",
+                "preferred": "tpirateswg:smp/claro",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "createpropulsion:platinum_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:allay",
+                  "minecraft:vex"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "sky_claro_skyris",
+                "name": "Arquipélago Skyris",
+                "sea": "claro",
+                "preferred": "biomeswevegone:skyris_vale",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "createpropulsion:platinum_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:chicken",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "sky_claro_sakura",
+                "name": "Nuvens de Cerejeira",
+                "sea": "claro",
+                "preferred": "biomeswevegone:sakura_grove",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:copper_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:bee",
+                  "minecraft:rabbit",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "sky_claro_lavender",
+                "name": "Jardins de Lavanda Celeste",
+                "sea": "claro",
+                "preferred": "biomesoplenty:lavender_field",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:bee",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "sky_claro_flowers",
+                "name": "Pradaria dos Ventos",
+                "sea": "claro",
+                "preferred": "regions_unexplored:flower_fields",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:bee",
+                  "minecraft:rabbit"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "sky_claro_chalk",
+                "name": "Falésias de Giz Aéreas",
+                "sea": "claro",
+                "preferred": "regions_unexplored:chalk_cliffs",
+                "base": "tpirateswg:smp/claro",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "create:zinc_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:bat"
+                ]
+              },
+              {
+                "id": "ilha_da_lua",
+                "name": "Ilha da Lua",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:redstone_ore",
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "lua",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "arena_celestial",
+                "name": "Arena Celestial",
+                "sea": "branco",
+                "preferred": "biomesoplenty:auroral_garden",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "arena_glacial",
+                "name": "Arena Glacial",
+                "sea": "branco",
+                "preferred": "biomesoplenty:snowblossom_grove",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_das_baleias_voadoras",
+                "name": "Ilha das Baleias Voadoras",
+                "sea": "branco",
+                "preferred": "biomeswevegone:lush_stacks",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:coal_ore",
+                  "create:zinc_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:allay"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "estaleiro_das_nuvens",
+                "name": "Estaleiro das Nuvens",
+                "sea": "branco",
+                "preferred": "biomesoplenty:mystic_grove",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:iron_ore",
+                  "createpropulsion:platinum_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:sheep",
+                  "minecraft:goat"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "ilha_do_deus_do_mar_branco",
+                "name": "Ilha do Deus do Mar Branco",
+                "sea": "branco",
+                "preferred": "tpirateswg:smp/branco",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:stray",
+                  "minecraft:breeze"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "sky_branco_mystic",
+                "name": "Bosque Místico Suspenso",
+                "sea": "branco",
+                "preferred": "biomesoplenty:mystic_grove",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:lapis_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:fox",
+                  "minecraft:allay"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "sky_branco_enchanted",
+                "name": "Emaranhado Encantado",
+                "sea": "branco",
+                "preferred": "biomeswevegone:enchanted_tangle",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:emerald_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:fox",
+                  "minecraft:rabbit"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "sky_branco_auroral",
+                "name": "Jardim Auroral Celeste",
+                "sea": "branco",
+                "preferred": "biomesoplenty:auroral_garden",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:redstone_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:fox",
+                  "minecraft:goat"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "sky_branco_snowblossom",
+                "name": "Alameda Nevada Celeste",
+                "sea": "branco",
+                "preferred": "biomesoplenty:snowblossom_grove",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:stray",
+                  "minecraft:rabbit"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "sky_branco_lush",
+                "name": "Pilares Verdejantes",
+                "sea": "branco",
+                "preferred": "biomeswevegone:lush_stacks",
+                "base": "tpirateswg:smp/branco",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "create:zinc_ore",
+                  "minecraft:iron_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:goat",
+                  "minecraft:sheep"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "final_do_arco_iris",
+                "name": "Final do Arco-Íris",
+                "sea": "afrodite",
+                "preferred": "biomeswevegone:rainbow_beach",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:allay"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_dos_anjos_biblicos",
+                "name": "Ilha dos Anjos Bíblicos",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:vex"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "ilha_do_deus_de_afrodite",
+                "name": "Ilha do Deus de Afrodite",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:evoker"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "prisao_da_divindade",
+                "name": "Prisão da Divindade",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "sky_afrodite_nuvens",
+                "name": "Nuvens de Ametista",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:allay"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "sky_afrodite_arco_iris",
+                "name": "Recifes do Arco-Íris",
+                "sea": "afrodite",
+                "preferred": "biomeswevegone:rainbow_beach",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:diamond_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:allay"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "sky_afrodite_espelhos",
+                "name": "Cume dos Espelhos Celestes",
+                "sea": "afrodite",
+                "preferred": "tpirateswg:smp/afrodite",
+                "base": "tpirateswg:smp/afrodite",
+                "cave": "minecraft:lush_caves",
+                "ores": [
+                  "minecraft:emerald_ore"
+                ],
+                "shape": "natural",
+                "repeatable": true,
+                "surface_mobs": [
+                  "minecraft:enderman",
+                  "minecraft:breeze"
+                ],
+                "cave_mobs": []
+              },
+              {
+                "id": "anel_luxuria",
+                "name": "Anel de Luxúria",
+                "sea": "luxuria",
+                "preferred": "regions_unexplored:infernal_holt",
+                "base": "minecraft:crimson_forest",
+                "cave": "regions_unexplored:infernal_holt",
+                "ores": [
+                  "minecraft:nether_gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:piglin",
+                  "minecraft:hoglin",
+                  "minecraft:piglin_brute"
+                ],
+                "cave_mobs": [
+                  "minecraft:zombified_piglin"
+                ]
+              },
+              {
+                "id": "anel_flegetonte",
+                "name": "Anel de Flegetonte",
+                "sea": "flegetonte",
+                "preferred": "biomesoplenty:erupting_inferno",
+                "base": "minecraft:basalt_deltas",
+                "cave": "biomesoplenty:erupting_inferno",
+                "ores": [
+                  "minecraft:nether_quartz_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:blaze",
+                  "minecraft:magma_cube",
+                  "minecraft:strider"
+                ],
+                "cave_mobs": [
+                  "minecraft:blaze"
+                ]
+              },
+              {
+                "id": "anel_cemiterio",
+                "name": "Anel do Cemitério",
+                "sea": "cemiterio",
+                "preferred": "luminous_nether:ash_forest",
+                "base": "minecraft:soul_sand_valley",
+                "cave": "minecraft:soul_sand_valley",
+                "ores": [
+                  "minecraft:nether_quartz_ore",
+                  "minecraft:coal_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:skeleton",
+                  "minecraft:ghast",
+                  "minecraft:wither_skeleton"
+                ],
+                "cave_mobs": [
+                  "minecraft:skeleton"
+                ]
+              },
+              {
+                "id": "anel_limbo",
+                "name": "Anel do Limbo",
+                "sea": "limbo",
+                "preferred": "biomesoplenty:withered_abyss",
+                "base": "minecraft:warped_forest",
+                "cave": "biomesoplenty:withered_abyss",
+                "ores": [
+                  "minecraft:ancient_debris"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:wither_skeleton",
+                  "minecraft:enderman"
+                ],
+                "cave_mobs": [
+                  "minecraft:wither_skeleton"
+                ]
+              },
+              {
+                "id": "trono_do_nucleo",
+                "name": "Núcleo Infernal — Arena de Ignis",
+                "sea": "nucleo",
+                "preferred": "biomesoplenty:crystalline_chasm",
+                "base": "tpirateswg:smp/nucleo",
+                "cave": "biomesoplenty:crystalline_chasm",
+                "ores": [
+                  "minecraft:nether_gold_ore",
+                  "minecraft:gold_ore"
+                ],
+                "shape": "natural",
+                "repeatable": false,
+                "surface_mobs": [
+                  "minecraft:blaze",
+                  "minecraft:magma_cube"
+                ],
+                "cave_mobs": [
+                  "minecraft:wither_skeleton"
                 ]
               }
             ]

@@ -63,6 +63,10 @@ public class tpirateswg {
                 ModRegistries.LOG_POSES.forEach(pose -> output.accept(pose.get()));
                 output.accept(ModRegistries.STUDIO_ITEM.get());
                 output.accept(ModRegistries.STRUCTURE_DETECTOR.get());
+                output.accept(ModRegistries.ASA_DO_SILENCIO.get());
+                output.accept(ModRegistries.ASA_DA_RUINA.get());
+                output.accept(ModRegistries.ASA_DA_ASCENSAO.get());
+                output.accept(ModRegistries.ASA_DAS_CINZAS.get());
             }).build());
 
     public tpirateswg(IEventBus modEventBus, ModContainer modContainer) {

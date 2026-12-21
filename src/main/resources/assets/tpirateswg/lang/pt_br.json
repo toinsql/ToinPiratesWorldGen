@@ -123,5 +123,9 @@
   "logpose.hud.searching": "Buscando campo magnético…",
   "logpose.hud.visited": "Ilhas registradas · %s",
   "item.tpirateswg.pirate_studio": "Estúdio de Biomas Pirata",
+  "item.tpirateswg.asa_do_silencio": "Angel Piece — Asa do Silêncio",
+  "item.tpirateswg.asa_da_ruina": "Angel Piece — Asa da Ruína",
+  "item.tpirateswg.asa_da_ascensao": "Angel Piece — Asa da Ascensão",
+  "item.tpirateswg.asa_das_cinzas": "Angel Piece — Asa das Cinzas",
   "market.tpirateswg.hint_dojo": "Troque ferro ou bambu. Consulte o mestre com a mão livre."
 }

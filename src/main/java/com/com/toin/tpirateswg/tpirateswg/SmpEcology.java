@@ -35,9 +35,14 @@ final class SmpEcology {
 
     static List<ResourceLocation> species(NaturalBiomeSource source, BlockPos pos) {
         int x = pos.getX(), z = pos.getZ();
+        int realm = source.chart().atlas.realm(x);
+        if (realm == SmpAtlas.HELL && source.chart().atlas.version() == 2) {
+            var ringDef = source.chart().hellRingDef(source.chart().regionAt(x, z));
+            return ringDef == null ? List.of() : ringDef.surfaceMobs();
+        }
         var island = source.layout().cellAt(x,z);
         var def = source.chart().definition(island);
-        if (def == null) return source.chart().atlas.realm(x)==SmpAtlas.SURFACE ? null : List.of();
+        if (def == null) return realm==SmpAtlas.SURFACE ? null : List.of();
         if (def.beach() && (pos.getY() < 50 || island.interior(x,z) < -25)) return List.of();
         return caveHabitat(island,pos) ? def.caveMobs() : def.surfaceMobs();
     }
@@ -120,6 +125,10 @@ final class SmpEcology {
         if(source.chart()==null) return;
         var cp=event.getChunk().getPos();
         int x=cp.getMiddleBlockX(), z=cp.getMiddleBlockZ();
+        if (source.chart().atlas.version() == 2 && source.chart().atlas.realm(x) != SmpAtlas.SURFACE) {
+            SmpSkyHell.onChunkLoad(level, generator, cp);
+            return;
+        }
         var island=source.layout().cellAt(x,z);
         int k=island.biomeIndex();
         var outerDef=source.chart().definition(island);
@@ -268,17 +277,26 @@ final class SmpEcology {
     static void ores(NaturalBiomeSource source, ChunkAccess chunk) {
         var cp = chunk.getPos();
         int x = cp.getMiddleBlockX(), z = cp.getMiddleBlockZ();
+        int realm = source.chart().atlas.realm(x);
         var owner = source.layout().cellAt(x,z);
-        var def = source.chart().definition(owner);
-        if (def==null || def.ores().isEmpty() || owner.interior(x,z)<0) return;
+        SmpAtlas.Definition def;
+        long oreSalt;
+        if (realm == SmpAtlas.HELL && source.chart().atlas.version() == 2) {
+            def = source.chart().hellRingDef(source.chart().regionAt(x, z));
+            oreSalt = 0x48454C4C4F5245L ^ cp.toLong();
+        } else {
+            def = source.chart().definition(owner);
+            oreSalt = owner.salt();
+            if (def==null || def.ores().isEmpty() || owner.interior(x,z)<0) return;
+        }
+        if (def==null || def.ores().isEmpty()) return;
         if (owner.biomeIndex()==SmpTerrain.BEACH || owner.biomeIndex()==SmpTerrain.HUB) return;
         var pos = new BlockPos.MutableBlockPos();
         double danger = source.chart().atlas.danger(x,z);
-        int realm = source.chart().atlas.realm(x);
         for (var id : def.ores()) {
             var block = BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
             if (block==null) continue;
-            var rng = new XoroshiroRandomSource(owner.salt() ^ cp.toLong() ^ (long) id.hashCode()*341873128712L);
+            var rng = new XoroshiroRandomSource(oreSalt ^ cp.toLong() ^ (long) id.hashCode()*341873128712L);
             boolean rare = switch(id.getPath()) {
                 case "coal_ore","copper_ore","iron_ore","nether_quartz_ore","zinc_ore" -> false;
                 default -> true;
@@ -286,13 +304,13 @@ final class SmpEcology {
             int attempts = rare ? 1+(int)(danger/3) : 7+(int)danger;
             for (int n=0;n<attempts;n++) {
                 int bx=cp.getBlockX(rng.nextInt(16)), bz=cp.getBlockZ(rng.nextInt(16));
-                int by=realm==SmpAtlas.SKY ? rng.nextInt(95,129) : rng.nextInt(-53,rare?15:57);
+                int by=realm==SmpAtlas.SKY ? rng.nextInt(100,136) : rng.nextInt(-53,rare?15:57);
                 for (int k=0;k<(rare?5:13);k++) {
                     if (cp.getMinBlockX()>bx || cp.getMaxBlockX()<bx || cp.getMinBlockZ()>bz || cp.getMaxBlockZ()<bz
-                            || owner.interior(bx,bz)<8) break;
+                            || (realm != SmpAtlas.HELL && owner.interior(bx,bz)<8)) break;
                     pos.set(bx,by,bz);
                     var host=chunk.getBlockState(pos);
-                    if (host.is(Blocks.STONE) || host.is(Blocks.DEEPSLATE) || host.is(Blocks.TUFF)
+                    if (host.is(Blocks.STONE) || host.is(Blocks.DEEPSLATE) || host.is(Blocks.TUFF) || host.is(Blocks.CALCITE)
                             || host.is(Blocks.NETHERRACK) || host.is(Blocks.BASALT) || host.is(Blocks.BLACKSTONE))
                         chunk.setBlockState(pos,block.defaultBlockState(),false);
                     switch (rng.nextInt(6)) {

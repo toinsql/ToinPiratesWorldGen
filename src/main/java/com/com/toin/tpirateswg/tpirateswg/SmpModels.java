@@ -168,7 +168,7 @@ final class SmpModels {
             return Map.of();
         }
         try {
-            var root=NbtIo.readCompressed(path,NbtAccounter.create(32L<<20));
+            var root=NbtIo.readCompressed(path,NbtAccounter.create(128L<<20));
             var models=new HashMap<String, Model[]>();
             if(library.equals("salmoura")) {
                 models.putAll(load("ilha_da_grecia"));
@@ -197,6 +197,9 @@ final class SmpModels {
                             case "farmersdelight:stove" -> Blocks.SMOKER.defaultBlockState();
                             case "farmersdelight:cutting_board" -> Blocks.OAK_PRESSURE_PLATE.defaultBlockState();
                             case "farmersdelight:cooking_pot" -> Blocks.CAULDRON.defaultBlockState();
+                            case "cataclysm:altar_of_fire" -> Blocks.RESPAWN_ANCHOR.defaultBlockState();
+                            case "skyarena:altar_battle" -> Blocks.ENCHANTING_TABLE.defaultBlockState();
+                            case "skyarena:altar_battle_top" -> Blocks.BEACON.defaultBlockState();
                             default -> throw new IOException(name+" unknown block "+entry);
                         };
                         if (state.is(Blocks.LAVA_CAULDRON)) state=Blocks.CAULDRON.defaultBlockState();

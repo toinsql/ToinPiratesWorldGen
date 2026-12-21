@@ -1256,7 +1256,8 @@ public final class NaturalClientQa {
                   site -> site.definition().id().equals(id)
                         && (site.definition().sea().equals("salmoura")
                             || SmpOuterSeas.isOuterSurface(site.definition())
-                            || site.definition().regionalKingdom())
+                            || site.definition().regionalKingdom()
+                            || source.chart().atlas.realm(site.island().x()) != SmpAtlas.SURFACE)
                )
                .findFirst()
                .orElseThrow()
@@ -1273,13 +1274,61 @@ public final class NaturalClientQa {
             boolean tiny = r == 1.0;
             ResourceLocation actual = ((ResourceKey)source.islandBiome(island).unwrapKey().orElseThrow()).location();
             ResourceLocation expected = source.chart().definition(island).preferred();
-            if (!actual.equals(expected)) {
+            int qaRealm = source.chart().atlas.realm(x);
+            if (qaRealm == SmpAtlas.SURFACE && !actual.equals(expected)) {
                throw new IllegalStateException(id + " biome " + actual + " expected " + expected);
             }
 
-            LogUtils.getLogger().warn("SMP native biome {} {}", id, actual);
+            LogUtils.getLogger().warn("SMP native biome {} {} (expected {})", id, actual, expected);
             SmpPorts district = SmpPorts.get(island.biomeIndex());
             var outerDef = source.chart().definition(island);
+            if (qaRealm != SmpAtlas.SURFACE) {
+               var chart = source.chart();
+               LogUtils.getLogger().warn("SMP SkyHell {} realm={} volcano=({},{}) hellEntry=({},{}) hellCore=({},{})",
+                       id, qaRealm, chart.volcanoX, chart.volcanoZ, chart.hellEntryX, chart.hellEntryZ, chart.hellCoreX, chart.hellCoreZ);
+               if (qaRealm == SmpAtlas.HELL) {
+                  if (id.equals("trono_do_nucleo")) {
+                     views.add(new Shot(id + "-destino", new Vec3(chart.hellCoreX + 52.0, 118.0, chart.hellCoreZ + 62.0), new Vec3(chart.hellCoreX + 0.5, 84.0, chart.hellCoreZ + 0.5), false));
+                     views.add(new Shot(id + "-panorama", new Vec3(chart.hellCoreX - 56.0, 148.0, chart.hellCoreZ + 60.0), new Vec3(chart.hellCoreX + 0.5, 76.0, chart.hellCoreZ + 0.5), false));
+                     views.add(new Shot(id + "-rio", new Vec3(chart.hellCoreX + 0.5, 115.0, chart.hellCoreZ + 225.0), new Vec3(chart.hellCoreX + 0.5, 74.0, chart.hellCoreZ + 20.0), false));
+                     views.add(new Shot(id + "-chao", new Vec3(chart.hellCoreX + 0.5, 78.0, chart.hellCoreZ + 44.0), new Vec3(chart.hellCoreX + 0.5, 84.0, chart.hellCoreZ + 0.5), false));
+                  } else if (id.equals("anel_luxuria")) {
+                     int ex = chart.hellEntryX, ez = chart.hellEntryZ;
+                     views.add(new Shot(id + "-destino", new Vec3(ex + 32.0, 96.0, ez + 42.0), new Vec3(ex + 74.0, 70.0, ez + 0.5), false));
+                     views.add(new Shot(id + "-rio", new Vec3(ex + 0.5, 116.0, ez + 64.0), new Vec3(ex + 0.5, 65.0, ez - 90.0), false));
+                     views.add(new Shot(id + "-panorama", new Vec3(ex + 98.0, 134.0, ez + 58.0), new Vec3(ex + 24.0, 68.0, ez - 36.0), false));
+                  } else {
+                     int rx = chart.hellCoreX, rz = z;
+                     views.add(new Shot(id + "-rio", new Vec3(rx + 0.5, 116.0, rz + 58.0), new Vec3(rx + 0.5, 66.0, rz - 75.0), false));
+                     views.add(new Shot(id + "-panorama", new Vec3(rx + 96.0, 132.0, rz + 52.0), new Vec3(rx + 18.0, 70.0, rz - 28.0), false));
+                     views.add(new Shot(id + "-chao", new Vec3(rx + 115.0, 84.0, rz + 20.0), new Vec3(rx + 165.0, 72.0, rz - 25.0), false));
+                  }
+               } else {
+                  var skyPlaced = generator.skyHell.skyPlan(source, island, outerDef);
+                  int lx = x, ly = 144, lz = z, span = 34, mh = 24;
+                  if (!skyPlaced.isEmpty()) {
+                     var first = skyPlaced.getFirst().site();
+                     lx = first.x(); ly = first.y(); lz = first.z();
+                     span = Math.max(first.model().width(), first.model().length());
+                     mh = 10;
+                     for (var c : first.model().cells()) if (c.y() > mh) mh = c.y();
+                  }
+                  double dDist = Math.min(64.0, Math.max(30.0, span * 0.65 + 16.0));
+                  views.add(new Shot(id + "-destino",
+                          new Vec3(lx + dDist * 0.62, Math.min(306.0, ly + Math.max(18.0, mh * 0.62 + 10.0)), lz + dDist),
+                          new Vec3(lx + 0.5, Math.min(300.0, ly + Math.max(6.0, mh * 0.35)), lz + 0.5), false));
+                  views.add(new Shot(id + "-panorama",
+                          new Vec3(lx + 60.0, Math.min(308.0, ly + Math.max(58.0, mh + 36.0)), lz + 60.0),
+                          new Vec3(lx + 0.5, ly + 4.0, lz + 0.5), false));
+                  views.add(new Shot(id + "-baixo",
+                          new Vec3(lx - 58.0, Math.max(76.0, ly - 24.0), lz + 58.0),
+                          new Vec3(lx + 0.5, ly + 8.0, lz + 0.5), false));
+                  views.add(new Shot(id + "-noite",
+                          new Vec3(lx + dDist * 0.58, Math.min(306.0, ly + Math.max(20.0, mh * 0.55 + 10.0)), lz + dDist * 0.88),
+                          new Vec3(lx + 0.5, Math.min(300.0, ly + Math.max(6.0, mh * 0.35)), lz + 0.5), false));
+               }
+               continue;
+            }
             if (SmpOuterSeas.isOuterSurface(outerDef)) {
                java.util.List<SmpOuterSeas.Placed> outerPlaced = generator.outerSeas.plan(generator, island, outerDef, level, random);
                int lx = x, lz = z;

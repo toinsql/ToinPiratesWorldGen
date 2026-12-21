@@ -251,7 +251,8 @@ def main():
         preset = ROOT / "src/main/resources/data/tpirateswg/worldgen/world_preset/smp.json"
         source = json.loads(preset.read_text("utf-8"))["dimensions"]["minecraft:overworld"]["generator"]["biome_source"]
         known = {site["id"] for site in source["smp"]["catalog"]
-                 if site["sea"] in ("salmoura", "larimar", "heliotropio", "americio", "selenio")}
+                 if site["sea"] in ("salmoura", "larimar", "heliotropio", "americio", "selenio",
+                                    "claro", "branco", "afrodite", "luxuria", "flegetonte", "cemiterio", "limbo", "nucleo")}
         unknown = sorted(set(args.island) - known)
         if unknown:
             parser.error(f"Unknown island QA sites: {unknown}")

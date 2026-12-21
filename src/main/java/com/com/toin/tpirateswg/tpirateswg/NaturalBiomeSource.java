@@ -342,6 +342,12 @@ public final class NaturalBiomeSource extends BiomeSource {
         // The two hand-shaped coasts have their own seabed. Do not tint the
         // hundred-block generation margin with the land biome's water colour.
         // Tidal reefs can be tens of thousands of blocks from the starter beaches.
+        if (chart() != null && chart().atlas.version() == 2 && chart().atlas.realm(x) == SmpAtlas.HELL) {
+            int hr = chart().regionAt(x, z);
+            var ringDef = chart().hellRingDef(hr);
+            if (ringDef != null) return resolved.getOrDefault(ringDef.preferred(), ringDef.base());
+            return studioBiomes.get(hr - 5);
+        }
         boolean starter=SmpTerrain.inStartingSea(x,z);
         if (smp.isPresent() && (starter || y>=48 && y<=68 && chart().atlas.version()==2)) {
             var island=layout.cellAt(x,z);

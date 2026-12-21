@@ -53,6 +53,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     final SmpMangroveLanding mangrove = new SmpMangroveLanding();
     private final SmpFlashDiscoveries flashDiscoveries = new SmpFlashDiscoveries();
     final SmpOuterSeas outerSeas = new SmpOuterSeas();
+    final SmpSkyHell skyHell = new SmpSkyHell();
     private final boolean seaBarriers;
     private final SmpCasinoShore casinoShore=new SmpCasinoShore();
     private final SmpPirateCove.Paths piratePaths=new SmpPirateCove.Paths();
@@ -511,16 +512,35 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
         if (custom(chunk)) {
-            SmpLandmarks.decorate(source,chunk);
-            if(source.chart()!=null && source.chart().atlas.version()==2) {
-                var cp=chunk.getPos();
-                var island=source.layout().cellAt(cp.getMiddleBlockX(),cp.getMiddleBlockZ());
-                var definition=source.chart().definition(island);
-                if(SmpOuterSeas.isOuterSurface(definition))
-                    outerSeas.beforeVegetation(this,island,definition,level,
-                            level.getLevel().getChunkSource().randomState(),chunk);
+            if (source.chart() != null && source.chart().atlas.version() == 2) {
+                var cp = chunk.getPos();
+                int realm = source.chart().atlas.realm(cp.getMiddleBlockX());
+                if (realm == SmpAtlas.SKY) {
+                    if (!SmpTerrain.hasSkyGround(source, chunk)) return;
+                    skyHell.beforeVegetation(source, chunk);
+                    super.applyBiomeDecoration(level, chunk, structures);
+                    skyHell.afterVegetation(source, chunk);
+                    SmpEcology.ores(source, chunk);
+                    return;
+                }
+                if (realm == SmpAtlas.HELL) {
+                    skyHell.beforeVegetation(source, chunk);
+                    super.applyBiomeDecoration(level, chunk, structures);
+                    skyHell.afterVegetation(source, chunk);
+                    SmpEcology.ores(source, chunk);
+                    return;
+                }
+                var island = source.layout().cellAt(cp.getMiddleBlockX(), cp.getMiddleBlockZ());
+                var definition = source.chart().definition(island);
+                SmpLandmarks.decorate(source, chunk);
+                if (SmpOuterSeas.isOuterSurface(definition))
+                    outerSeas.beforeVegetation(this, island, definition, level,
+                            level.getLevel().getChunkSource().randomState(), chunk);
+                SmpEcology.ores(source, chunk);
+                return;
             }
-            SmpEcology.ores(source,chunk);
+            SmpLandmarks.decorate(source, chunk);
+            SmpEcology.ores(source, chunk);
             return;
         }
         if (source.chart()!=null) {

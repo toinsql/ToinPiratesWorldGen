@@ -13,6 +13,10 @@ import java.util.stream.Stream;
 record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definition> islands) {
     static final int OFFSET = 60000;
     static final int STRAND = 650;
+    static final int HELL_RADIUS = 13500;
+    static final int HELL_RING = 2700;
+    static final int HELL_RIVER_HALF_WIDTH = 56;
+    static final int SKY_BAND_V2 = 3500;
     static final List<String> SEA_NAMES = List.of("Américio","Larimar","Salmoura","Heliotrópio","Selênio",
             "Mar Claro","Mar Branco","Afrodite","Luxúria","Flegetonte","Cemitério","Limbo","Núcleo");
     static final int SKY = 1, HELL = -1, SURFACE = 0;
@@ -79,25 +83,34 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
             case "ilha_das_mares" -> 500 + rng.nextInt(500,701);
             case "ilha_coco", "ilha_do_queijo" -> rng.nextInt(125,221);
             case "ilha_real_larimar", "ilha_real_heliotropio",
-                    "ilha_real", "ilha_real_dominada", "cidade_de_ouro", "cidade_dourada_celeste",
-                    "cidade_dos_habitantes_do_ceu", "ilha_do_vulcao", "ilha_da_arvore_da_vida",
+                    "ilha_real", "ilha_real_dominada", "cidade_de_ouro",
+                    "ilha_do_vulcao", "ilha_da_arvore_da_vida",
                     "ilha_da_arvore_gigante", "santuario_da_asa_norte", "santuario_da_asa_sul" -> rng.nextInt(1000,1451);
             case "ilha_tropical", "ilha_da_musica", "ilha_dos_campos", "ilha_das_mulheres",
                     "ilha_dos_homens", "ilha_pirata", "ilha_do_japao", "ilha_da_grecia",
-                    "ilha_dos_espadachins", "ilha_do_coliseu", "ilha_dos_peixes", "porto_celeste" -> rng.nextInt(700,1001);
+                    "ilha_dos_espadachins", "ilha_do_coliseu", "ilha_dos_peixes" -> rng.nextInt(700,1001);
+            case "ilha_rosquinha" -> 260;
+            case "ilha_da_lua" -> 205;
+            case "porto_celeste", "arena_celestial", "arena_glacial", "cidade_dourada_celeste",
+                    "ilha_das_baleias_voadoras", "estaleiro_das_nuvens",
+                    "ilha_do_deus_do_mar_claro", "ilha_do_deus_do_mar_branco",
+                    "ilha_do_deus_de_afrodite", "prisao_da_divindade" -> rng.nextInt(165, 225);
             default -> switch (def.sea) {
                 case "americio", "selenio" -> rng.nextInt(1000,1351);
                 case "larimar", "heliotropio" -> rng.nextInt(750,1051);
+                case "claro", "branco", "afrodite" -> def.repeatable ? rng.nextInt(105, 155) : rng.nextInt(145, 195);
+                case "nucleo" -> 240;
+                case "luxuria", "flegetonte", "cemiterio", "limbo" -> 240;
                 default -> rng.nextInt(500,701);
             };
         };
     }
 
     int region(int x, int z) {
-        int skyBand = version == 2 ? 8820 : 4500;
+        int skyBand = version == 2 ? SKY_BAND_V2 : 4500;
         return switch (realm(x)) {
             case SKY -> z < -skyBand ? 7 : z > skyBand ? 5 : 6;
-            case HELL -> 12 - Math.min(4,(int)(Math.hypot(x+offset(),z) * 5 / extent));
+            case HELL -> 12 - Math.min(4,(int)(Math.hypot(x+offset(),z) * 5 / (version == 2 ? HELL_RADIUS : extent)));
             default -> z < -polarStart ? 0 : z < -barrier() ? 1 :
                     z <= barrier() ? 2 : z <= polarStart ? 3 : 4;
         };
@@ -117,7 +130,12 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
         final SmpAtlas atlas;
         private final Map<Long, Site> cells = new HashMap<>();
         private final Map<Long, List<NaturalIslands.Island>> neighbors = new HashMap<>();
+        private final Map<Integer, Definition> hellRings = new HashMap<>();
         private final long seed;
+        final int volcanoX, volcanoZ, volcanoRadius;
+        final int waterfallX, waterfallZ;
+        final int portoCelesteX, portoCelesteZ;
+        final int hellEntryX, hellEntryZ, hellCoreX, hellCoreZ;
 
         private volatile SmpTown town;
         SmpTown town() {
@@ -149,11 +167,6 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                             slots.get(2+2*sign).add(new Slot(x,sign*(30240+row*step),0));
                     }
                 }
-                for (int x=-3*step; x<=3*step; x+=step)
-                    for (int z=-5*step; z<=5*step; z+=step) {
-                        if (Math.abs(z)==2*step) continue;
-                        slots.get(atlas.region(origin+x,z)).add(new Slot(origin+x,z,0));
-                    }
             } else {
                 int edge = atlas.extent - 650;
                 int polar = atlas.polarStart;
@@ -173,13 +186,13 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                         if (Math.abs(z)==4500) continue;
                         slots.get(atlas.region(OFFSET+x,z)).add(new Slot(OFFSET+x,z,120));
                     }
-            }
-            for (int r=0; r<5; r++) {
-                int count = r==0 ? 1 : 8*r;
-                for (int n=0;n<count;n++) {
-                    double angle = n*Math.PI*2/count;
-                    double radius = r==0 ? 0 : (r+.5)*atlas.extent/5;
-                    slots.get(12-r).add(new Slot(-origin+(int)(radius*Math.cos(angle)),(int)(radius*Math.sin(angle)),190));
+                for (int r=0; r<5; r++) {
+                    int count = r==0 ? 1 : 8*r;
+                    for (int n=0;n<count;n++) {
+                        double angle = n*Math.PI*2/count;
+                        double radius = r==0 ? 0 : (r+.5)*atlas.extent/5;
+                        slots.get(12-r).add(new Slot(-origin+(int)(radius*Math.cos(angle)),(int)(radius*Math.sin(angle)),190));
+                    }
                 }
             }
             var central = atlas.islands.stream().filter(Definition::hub).findFirst().orElseThrow();
@@ -189,7 +202,11 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                 add(STRAND*s,0,24,beach);
                 add(0,STRAND*s,24,beach);
             }
-            for (int r=0;r<slots.size();r++) {
+            int foundVolcX = 0, foundVolcZ = 17640, foundVolcR = 1200;
+            int foundFallX = 0, foundFallZ = -13230;
+            int foundPortoX = origin, foundPortoZ = 6750;
+            int limitRegions = atlas.version == 2 ? 5 : slots.size();
+            for (int r=0;r<limitRegions;r++) {
                 String sea = SEAS.get(r);
                 List<Definition> pool = atlas.islands.stream().filter(d -> d.sea.equals(sea) && !d.hub() && !d.beach()).toList();
                 var available = slots.get(r);
@@ -210,8 +227,17 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                         available.remove(edge);
                     }
                 }
+                // Reserve Volcano on Heliotropio middle row (Z=17640, |X|<=13230): midpoint between entrance and Polo Selenio.
+                if (atlas.version == 2 && sea.equals("heliotropio")) {
+                    for (var def : pool) if (def.id.equals("ilha_do_vulcao")) {
+                        var midRow = available.stream().filter(t -> t.z == 17640 && Math.abs(t.x) <= 13230).toList();
+                        var pick = midRow.isEmpty() ? available.get(0) : midRow.get(rng.nextInt(midRow.size()));
+                        assigned.put(pick, def);
+                        available.remove(pick);
+                    }
+                }
                 for (var def : pool) {
-                    if (def.repeatable || (def.fallenKingdom() && assigned.containsValue(def))) continue;
+                    if (def.repeatable || assigned.containsValue(def)) continue;
                     // Preserve the progression order for first occurrences. Separate shared templates.
                     var slot = farthest(available, assigned, def);
                     assigned.put(slot,def);
@@ -236,8 +262,123 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                     if (r==12) { x=-origin; z=0; }
                     if (def.id.equals("ilha_da_preguica")) radius=1;
                     add(x,z,radius,def);
+                    if (def.id.equals("ilha_do_vulcao")) { foundVolcX = x; foundVolcZ = z; foundVolcR = radius; }
+                    if (def.id.equals("ilha_da_cachoeira")) { foundFallX = x; foundFallZ = z; }
                 }
             }
+            this.volcanoX = foundVolcX;
+            this.volcanoZ = foundVolcZ;
+            this.volcanoRadius = foundVolcR;
+            this.waterfallX = foundFallX;
+            this.waterfallZ = foundFallZ;
+            this.hellEntryX = foundVolcX - origin;
+            this.hellEntryZ = foundVolcZ;
+            this.hellCoreX = hellEntryX;
+            this.hellCoreZ = hellEntryZ - HELL_RADIUS;
+
+            if (atlas.version == 2) {
+                // === SKY (3 seas: Mar Claro, Mar Branco, Afrodite) with clustered regional biome archipelagos ===
+                // Anchors spaced by 3000 blocks (4 cells of 750) so every repeatable cluster (3x3 cell footprint) never overlaps!
+                int[][] skyBands = {
+                        {5, 5250, 9750},    // Mar Claro (south)
+                        {6, -2250, 2250},   // Mar Branco (center)
+                        {7, -9750, -5250}   // Afrodite (north)
+                };
+                int[][] clusterOffsets = {{0,0}, {1,0}, {-1,0}, {0,1}, {0,-1}, {1,1}};
+                for (var band : skyBands) {
+                    int r = band[0];
+                    String sea = SEAS.get(r);
+                    var pool = atlas.islands.stream().filter(d -> d.sea.equals(sea)).toList();
+                    var uniques = pool.stream().filter(d -> !d.repeatable).toList();
+                    var clusters = pool.stream().filter(Definition::repeatable).toList();
+                    var rng = new Random(seed ^ (r + 31L) * 0x517cc1b727220a95L);
+                    var anchors = new ArrayList<Slot>();
+                    for (int gx = -6000; gx <= 6000; gx += 3000) {
+                        for (int gz = band[1]; gz <= band[2]; gz += 2250) {
+                            anchors.add(new Slot(origin + gx, gz, 0));
+                        }
+                    }
+                    Collections.shuffle(anchors, rng);
+                    // Pin porto_celeste to the center-south hub of Mar Claro
+                    for (var def : uniques) {
+                        Slot anchor;
+                        if (def.id.equals("porto_celeste")) {
+                            anchor = anchors.stream().min(Comparator.comparingInt(
+                                    a -> Math.abs(a.x - origin) + Math.abs(a.z - 6750))).orElseThrow();
+                        } else {
+                            anchor = anchors.get(0);
+                        }
+                        anchors.remove(anchor);
+                        int x = anchor.x + rng.nextInt(-120, 121);
+                        int z = anchor.z + rng.nextInt(-120, 121);
+                        int radius = radiusV2(def, rng);
+                        add(x, z, radius, def);
+                        if (def.id.equals("porto_celeste")) { foundPortoX = x; foundPortoZ = z; }
+                    }
+                    // Each repeatable Sky biome owns ONE regional cluster of 5-6 closely grouped floating islands!
+                    for (var def : clusters) {
+                        if (anchors.isEmpty()) break;
+                        var center = anchors.remove(0);
+                        int cx = Math.floorDiv(center.x + 375, 750);
+                        int cz = Math.floorDiv(center.z + 375, 750);
+                        int count = sea.equals("afrodite") ? 5 : 6;
+                        for (int k = 0; k < count; k++) {
+                            int ix = cx + clusterOffsets[k][0];
+                            int iz = cz + clusterOffsets[k][1];
+                            // Pull sibling islands slightly inward toward cluster center so gaps are 120-280 blocks!
+                            int pullX = -clusterOffsets[k][0] * 145;
+                            int pullZ = -clusterOffsets[k][1] * 145;
+                            int x = ix * 750 + pullX + rng.nextInt(-55, 56);
+                            int z = iz * 750 + pullZ + rng.nextInt(-55, 56);
+                            int radius = radiusV2(def, rng);
+                            if (site(Math.floorDiv(x + 375, 750), Math.floorDiv(z + 375, 750)) == null) {
+                                add(x, z, radius, def);
+                            }
+                        }
+                    }
+                }
+                // === INFERNO (5 concentric rings aligned directly beneath ilha_do_vulcao) ===
+                for (int r = 8; r <= 12; r++) {
+                    String sea = SEAS.get(r);
+                    var def = atlas.islands.stream().filter(d -> d.sea.equals(sea)).findFirst().orElse(null);
+                    if (def == null) continue;
+                    hellRings.put(r, def);
+                    if (r == 12) {
+                        add(hellCoreX, hellCoreZ, 240, def);
+                    } else {
+                        // Anchor waypoint along the east bank of the Straight Lava River inside each ring
+                        int ringIdx = 12 - r; // 1=Limbo, 2=Cemiterio, 3=Flegetonte, 4=Luxuria
+                        int wz = hellCoreZ + ringIdx * HELL_RING + HELL_RING / 2;
+                        int wx = hellCoreX + 260;
+                        add(wx, wz, 220, def);
+                    }
+                }
+            }
+            this.portoCelesteX = foundPortoX;
+            this.portoCelesteZ = foundPortoZ;
+        }
+
+        int regionAt(int x, int z) {
+            if (atlas.version == 2 && atlas.realm(x) == HELL) {
+                double d = Math.hypot(x - hellCoreX, z - hellCoreZ);
+                return 12 - Math.min(4, (int) (d / HELL_RING));
+            }
+            return atlas.region(x, z);
+        }
+
+        Definition hellRingDef(int region) {
+            return hellRings.get(region);
+        }
+
+        boolean inLavaRiver(int x, int z) {
+            return atlas.version == 2 && atlas.realm(x) == HELL
+                    && Math.abs(x - hellCoreX) <= HELL_RIVER_HALF_WIDTH
+                    && z >= hellCoreZ + 165 && z <= hellEntryZ + 380;
+        }
+
+        Site findSite(String id) {
+            for (var s : cells.values()) if (s.definition.id.equals(id)) return s;
+            return null;
         }
 
         private static long separation(Slot slot, Slot exclude, Definition def, Map<Slot,Definition> assigned) {
@@ -285,7 +426,7 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
         private void add(int x,int z,int radius,Definition def) {
             int cx=Math.floorDiv(x+375,750), cz=Math.floorDiv(z+375,750);
             long key=NaturalIslands.key(cx,cz);
-            var island = new NaturalIslands.Island(x,z,cx,cz,atlas.region(x,z),true,
+            var island = new NaturalIslands.Island(x,z,cx,cz,regionAt(x,z),true,
                     seed ^ (x*341873128712L) ^ (z*132897987541L),radius,1,1,0,
                     atlas.version==2 && (def.id().equals("ilha_tropical") || SmpTerrain.shape(def)==SmpTerrain.MUSIC) ? SmpPorts.kind(def.id()) :
                     atlas.version==1 && SmpTerrain.shape(def)<=SmpTerrain.GUITAR ? 0 : SmpTerrain.shape(def),0);

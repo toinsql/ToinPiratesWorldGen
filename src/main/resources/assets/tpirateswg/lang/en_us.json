@@ -123,5 +123,9 @@
   "logpose.hud.searching": "Searching for a magnetic field…",
   "logpose.hud.visited": "Islands recorded · %s",
   "item.tpirateswg.pirate_studio": "Pirate World Studio",
+  "item.tpirateswg.asa_do_silencio": "Angel Piece — Wing of Silence",
+  "item.tpirateswg.asa_da_ruina": "Angel Piece — Wing of Ruin",
+  "item.tpirateswg.asa_da_ascensao": "Angel Piece — Wing of Ascension",
+  "item.tpirateswg.asa_das_cinzas": "Angel Piece — Wing of Ashes",
   "market.tpirateswg.hint_dojo": "Trade iron or bamboo. Talk to the master with an empty hand."
 }

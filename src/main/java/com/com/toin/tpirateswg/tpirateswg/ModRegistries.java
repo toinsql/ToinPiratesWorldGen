@@ -56,4 +56,14 @@ public class ModRegistries {
     // Registrando o Detector de Estruturas
     public static final Supplier<Item> STRUCTURE_DETECTOR = ITEMS.register("structure_detector",
             () -> new StructureDetectorItem(new Item.Properties().stacksTo(1)));
+
+    // As 4 Angel Pieces únicas do SMP (Américio, Selênio, Afrodite, Núcleo do Inferno)
+    public static final Supplier<Item> ASA_DO_SILENCIO = ITEMS.register("asa_do_silencio",
+            () -> new SmpAngelPieces.AngelPieceItem(SmpAngelPieces.Piece.SILENCIO));
+    public static final Supplier<Item> ASA_DA_RUINA = ITEMS.register("asa_da_ruina",
+            () -> new SmpAngelPieces.AngelPieceItem(SmpAngelPieces.Piece.RUINA));
+    public static final Supplier<Item> ASA_DA_ASCENSAO = ITEMS.register("asa_da_ascensao",
+            () -> new SmpAngelPieces.AngelPieceItem(SmpAngelPieces.Piece.ASCENSAO));
+    public static final Supplier<Item> ASA_DAS_CINZAS = ITEMS.register("asa_das_cinzas",
+            () -> new SmpAngelPieces.AngelPieceItem(SmpAngelPieces.Piece.CINZAS));
 }

@@ -198,6 +198,16 @@ public class ModCommands {
                                 })
                         )
                 )
+                .then(Commands.literal("tp")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("destino", StringArgumentType.word())
+                                .executes(context -> tpDestination(context.getSource(), StringArgumentType.getString(context, "destino")))))
+                .then(Commands.literal("angel")
+                        .then(Commands.literal("status").executes(context -> angelStatus(context.getSource())))
+                        .then(Commands.literal("locate").requires(s -> s.hasPermission(2)).executes(context -> angelLocate(context.getSource())))
+                        .then(Commands.literal("recover").requires(s -> s.hasPermission(2))
+                                .then(Commands.argument("peca", StringArgumentType.word())
+                                        .executes(context -> angelRecover(context.getSource(), StringArgumentType.getString(context, "peca"))))))
         );
 
         dispatcher.register(Commands.literal("tpirates")
@@ -306,5 +316,88 @@ public class ModCommands {
             source.sendFailure(Component.literal("§cErro ao invocar estrutura: " + e.getMessage()));
             return 0;
         }
+    }
+
+    private static int tpDestination(CommandSourceStack source, String dest) {
+        try {
+            ServerPlayer player = source.getPlayerOrException();
+            ServerLevel level = source.getServer().overworld();
+            if (!(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen) || gen.naturalBiomes().chart() == null) {
+                source.sendFailure(Component.literal("§cComando disponível apenas no preset SMP."));
+                return 0;
+            }
+            var chart = gen.naturalBiomes().chart();
+            String key = dest.toLowerCase(java.util.Locale.ROOT);
+            int tx, ty, tz;
+            switch (key) {
+                case "vulcao", "ilha_do_vulcao" -> { tx = chart.volcanoX; ty = 135; tz = chart.volcanoZ; }
+                case "cachoeira", "ilha_da_cachoeira" -> { tx = chart.waterfallX; ty = 95; tz = chart.waterfallZ; }
+                case "inferno", "rio", "luxuria", "anel_luxuria" -> { tx = chart.hellEntryX + 64; ty = 72; tz = chart.hellEntryZ; }
+                case "flegetonte", "anel_flegetonte" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 3 + 600; }
+                case "cemiterio", "anel_cemiterio" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 2 + 600; }
+                case "limbo", "anel_limbo" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING + 600; }
+                case "nucleo", "ignis", "trono_do_nucleo" -> { tx = chart.hellCoreX; ty = 82; tz = chart.hellCoreZ + 95; }
+                case "ceu", "porto_celeste" -> { tx = chart.portoCelesteX; ty = 152; tz = chart.portoCelesteZ; }
+                default -> {
+                    String mapped = switch (key) {
+                        case "lua" -> "ilha_da_lua";
+                        case "baleias" -> "ilha_das_baleias_voadoras";
+                        case "afrodite" -> "ilha_do_deus_de_afrodite";
+                        case "prisao" -> "prisao_da_divindade";
+                        default -> key;
+                    };
+                    var site = chart.findSite(mapped);
+                    if (site == null) {
+                        source.sendFailure(Component.literal("§cDestino desconhecido: " + dest));
+                        return 0;
+                    }
+                    tx = site.island().x();
+                    tz = site.island().z();
+                    ty = chart.atlas.realm(tx) == SmpAtlas.SKY ? 156 : 85;
+                }
+            }
+            player.teleportTo(level, tx + 0.5, ty, tz + 0.5, player.getYRot(), player.getXRot());
+            source.sendSuccess(() -> Component.literal("§aTeleportado para §e" + dest + " §f(" + tx + ", " + ty + ", " + tz + ")"), false);
+            return 1;
+        } catch (Exception e) {
+            source.sendFailure(Component.literal("§cErro no teleporte: " + e.getMessage()));
+            return 0;
+        }
+    }
+
+    private static int angelStatus(CommandSourceStack source) {
+        var data = SmpAngelPieces.Data.get(source.getLevel());
+        source.sendSuccess(() -> Component.literal("§6=== Status das 4 Angel Pieces ==="), false);
+        for (var p : SmpAngelPieces.Piece.values()) {
+            source.sendSuccess(() -> Component.literal("§e• " + p.label + " §7(" + p.origin + ") → §b" + data.status(p)), false);
+        }
+        return 1;
+    }
+
+    private static int angelLocate(CommandSourceStack source) {
+        var level = source.getServer().overworld();
+        source.sendSuccess(() -> Component.literal("§6=== Santuários das 4 Angel Pieces ==="), false);
+        for (var p : SmpAngelPieces.Piece.values()) {
+            var pos = SmpAngelPieces.locate(level, p);
+            String coords = pos == null ? "indisponível" : (pos.getX() + ", " + pos.getY() + ", " + pos.getZ());
+            source.sendSuccess(() -> Component.literal("§e• " + p.label + " §f→ " + coords), false);
+        }
+        return 1;
+    }
+
+    private static int angelRecover(CommandSourceStack source, String id) {
+        var piece = SmpAngelPieces.Piece.byId(id);
+        if (piece == null) {
+            source.sendFailure(Component.literal("§cPeça inválida. Use: silencio, ruina, ascensao ou cinzas."));
+            return 0;
+        }
+        var data = SmpAngelPieces.Data.get(source.getLevel());
+        data.markReturned(piece);
+        if (source.getPlayer() != null) {
+            source.getPlayer().getInventory().add(new ItemStack(piece.item()));
+            data.markClaimed(piece, "recuperada por " + source.getPlayer().getGameProfile().getName());
+        }
+        source.sendSuccess(() -> Component.literal("§aAngel Piece §e" + piece.label + " §arecuperada com auditoria."), true);
+        return 1;
     }
 }
