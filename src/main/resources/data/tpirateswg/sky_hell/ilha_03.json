@@ -78,9 +78,17 @@
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 7
+        },
+        {
+          "model": "nuvens_cerejeira_no_espigao",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 30,
+          "turn": -1,
+          "support": "minecraft:pink_terracotta",
+          "supportDepth": 6
         }
       ],
-      "pickDiscoveries": 3
+      "pickDiscoveries": 4
     },
     {
       "id": "sky_afrodite_espelhos",
@@ -111,9 +119,17 @@
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 7
+        },
+        {
+          "model": "espelhos_cerejeira_no_prisma",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 30,
+          "turn": -1,
+          "support": "minecraft:pink_terracotta",
+          "supportDepth": 6
         }
       ],
-      "pickDiscoveries": 3
+      "pickDiscoveries": 4
     },
     {
       "id": "sky_afrodite_arco_iris",
@@ -144,9 +160,17 @@
           "turn": -1,
           "support": "minecraft:calcite",
           "supportDepth": 7
+        },
+        {
+          "model": "arco_iris_cerejeira_no_varadouro",
+          "library": "sky_hell_ilha_03",
+          "minRadius": 30,
+          "turn": -1,
+          "support": "minecraft:pink_terracotta",
+          "supportDepth": 6
         }
       ],
-      "pickDiscoveries": 3
+      "pickDiscoveries": 4
     },
     {
       "id": "ilha_da_lua",

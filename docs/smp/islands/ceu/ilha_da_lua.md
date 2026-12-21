@@ -30,3 +30,9 @@ A releitura do NBT confirmou a transferência de um único perfil, os modelos da
 **Prova em jogo após integração.** Fotografar primeiro a Lua de fora a sul, com a silhueta completa e a abertura iluminada, e depois em três quartos para ler a casca e as crateras. Seguir as balizas pelo piso Y=150 até a escada, passar sob a borda da casca sem salto no vazio e visitar as quatro alas, os suprimentos, o reator e a antena.
 
 [Referência do autor](../../references/conceitos/ilha_da_lua.jpg) · [Prévia combinada da casca e do laboratório](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/lua-03c-comparacao.jpg>).
+
+## CI-2112-03D · Conferência do QA5
+
+- `mqdk-client-2j8ivply` mostra as alas e o reator iluminado no interior. A leitura do salvo de QA confirma uma faixa contínua de calcita em Y150 sob a chegada e a plataforma em Y151.
+- O panorama da rodada expirou. A leitura dos blocos confirma linha de visão externa para o reator a partir do eixo sul em `dz=+115, Y160`.
+- Manter `mb_lunar_lab` em `y=151/dz=0` e `mb_lunar_corridor` em `y=151/dz=72`. O terreno refeito pela principal está vigente e o perfil segue com as duas peças originais. [Capturas e mapa parcial do QA5](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/lua-qa5-recorte.jpg>).
