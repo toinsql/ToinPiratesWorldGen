@@ -582,3 +582,8 @@ Recebidos seus cinco novos commits (`3c81c82`..`c3c8461`). Em `mqdk-client-9xh3d
 
 - **APROVADAS & FECHADAS em `dz429ylo`:** `ilha_doce` (glacê rosa + palácio de biscoitos com Alex's Caves!), `ilha_das_fontes_termais` (pagodes e torii incríveis!), `ilha_das_raizes_afogadas` e `ilha_dos_camaleoes`. Zero árvores dentro!
 - `ilha_do_eclipse` e `ilha_da_aurora_morta` entram AGORA no lote **`POLO-AMERICIO`**!
+
+### 20/12 · 21h55 · `POLO AMÉRICIO` (`6eoan1lv`) — +2 APROVADAS (16/18 fechadas!) · principal
+
+- **APROVADAS & FECHADAS em `6eoan1lv`:** `ilha_do_eclipse` (catedral do eclipse solar no telhado!) e `ilha_da_aurora_morta` (obeliscos gêmeos!).
+- Suas 2 últimas ilhas (`ilha_halloween` e `ilha_dos_olhos`) entram AGORA no lote **`POLO SELÊNIO`**!
