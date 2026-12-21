@@ -7,7 +7,7 @@
         {
           "model": "sky_porto_celeste",
           "library": "sky_hell_ilha_01",
-          "dx": 24,
+          "dx": 43,
           "dz": 25,
           "turn": 0,
           "support": "minecraft:spruce_log",

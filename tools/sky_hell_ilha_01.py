@@ -200,20 +200,28 @@ def port():
     for x, z in ((-16, 11), (15, 11), (-18, -6), (18, -6)):
         put(cells,x,1,z,"barrel",facing="up",open="false")
     nautical_crane(cells, 24, 21, 1)
+    # Put the berth beside the island, with open sky between the balloon and the square.
+    ship_x, ship_z = 67, -15
     ship = wda_ship("heavenly_conqueror", 4)
     for (x,y,z), material in ship.items():
-        cells[x + 28,y + 2,z + 24] = material
-    # The dock and ship share one placement and elevation. The gangway lands inside the deck.
-    for x in range(25,66):
-        y=min(13,(x-25)//2)
-        for z in range(43,48):
+        cells[x+ship_x,y+2,z+ship_z] = material
+
+    floor(cells,29,65,4,31,0,"spruce_planks")
+    floor(cells,62,73,6,37,0,"spruce_planks")
+    for x in (34,47,60,72):
+        for z in (16,30):
+            put(cells,x,1,z,"quartz_pillar",axis="y")
+            put(cells,x,2,z,"lantern")
+    for x in range(41,66+ship_x-28):
+        y=min(13,(x-41)//4)
+        for z in range(ship_z+19,ship_z+24):
             put(cells,x,y,z,"spruce_planks")
-            if 40<=x<=54 and 44<=z<=46:
+            if ship_x+12<=x<=ship_x+26 and ship_z+20<=z<=ship_z+22:
                 cells.pop((x,y+1,z),None)
                 cells.pop((x,y+2,z),None)
-        if x<52:
-            for z in (43,47):
-                put(cells,x,y+1,z,"spruce_fence")
+        if x<ship_x+24:
+            for z in (ship_z+19,ship_z+23):
+                put(cells,x,y+1,z,"spruce_fence",east="true",west="true")
     # The inland approach leaves the sakuras on either side of one narrow landing route.
     floor(cells,-3,3,-39,-20,0,"spruce_planks")
     for z in (-38,-29,-21):
@@ -244,10 +252,11 @@ def port():
     for x in (-32,-27,-22):
         put(cells,x,1,6,"barrel",facing="up",open="false")
     # Keep the donor deck and its proven gangway, adding the red fabric above its sails.
-    envelope(cells,59,58,55,21,11,28,("white_wool","red_wool"))
-    for x,z in ((49,41),(49,69),(69,41),(69,69)):
+    envelope(cells,ship_x+31,57,ship_z+31,17,9,25,("white_wool","red_wool"))
+    for dx,dz in ((23,17),(23,45),(39,17),(39,45)):
+        x,z=ship_x+dx,ship_z+dz
         deck=max((y for px,y,pz in cells if px==x and pz==z and y<48),default=14)
-        for y in range(deck+1,53):
+        for y in range(deck+1,52):
             put(cells,x,y,z,"chain",axis="y")
     x0=(min(x for x,y,z in cells)+max(x for x,y,z in cells)+1)//2
     z0=(min(z for x,y,z in cells)+max(z for x,y,z in cells)+1)//2
