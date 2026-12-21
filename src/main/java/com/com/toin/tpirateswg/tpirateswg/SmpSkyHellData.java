@@ -28,7 +28,8 @@ final class SmpSkyHellData {
      * discoveries use {@code minRadius..maxRadius} from the island centre, picked per seed.
      */
     record Piece(String model, String library, String mode, int dx, int dz, int y, int turn,
-                 int minRadius, int maxRadius, String support, int supportDepth, String loot, boolean boss) {
+                 int minRadius, int maxRadius, String support, int supportDepth, String loot, boolean boss,
+                 int residents) {
         String lib() { return library == null || library.isBlank() ? SmpSkyHell.LIB : library; }
         boolean floating() { return "floating".equals(mode); }
         int depth() { return supportDepth > 0 ? supportDepth : 8; }
@@ -56,6 +57,8 @@ final class SmpSkyHellData {
 
     private static final Map<String, SkyProfile> SKY = new HashMap<>();
     private static final Map<Integer, HellRing> HELL = new HashMap<>();
+    /** Civil models: villagers instead of hostile guards ({@code "residents": n} in a piece). */
+    private static final Map<String, Integer> RESIDENTS = new HashMap<>();
 
     static {
         var gson = new Gson();
@@ -67,6 +70,8 @@ final class SmpSkyHellData {
                 if (data == null) continue;
                 if (data.sky() != null) for (var p : data.sky()) {
                     if (p == null || p.id() == null || p.id().isBlank()) continue;
+                    for (var q : p.pieceList()) if (q.residents() > 0) RESIDENTS.merge(q.model(), q.residents(), Math::max);
+                    for (var q : p.discoveryList()) if (q.residents() > 0) RESIDENTS.merge(q.model(), q.residents(), Math::max);
                     if (SKY.put(p.id(), p) != null)
                         throw new IllegalArgumentException("Duplicate sky_hell sky profile: " + p.id() + " in " + file);
                 }
@@ -92,6 +97,8 @@ final class SmpSkyHellData {
     static SkyProfile sky(String id) { return id == null ? null : SKY.get(id); }
 
     static HellRing hell(int region) { return HELL.get(region); }
+
+    static int residents(String model) { return model == null ? 0 : RESIDENTS.getOrDefault(model, 0); }
 
     static int ringRegion(String ring) {
         return switch (ring) {
