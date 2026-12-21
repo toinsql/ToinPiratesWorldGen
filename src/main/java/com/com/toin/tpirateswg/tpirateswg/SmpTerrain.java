@@ -267,7 +267,8 @@ final class SmpTerrain {
 
         double dx = x - island.x(), dz = z - island.z(), radius = island.radius();
         double distance = Math.hypot(dx, dz);
-        if (shape.equals("lua")) {
+        if (shape.equals("lua")) return new Column(0, -1, AIR, AIR, AIR, false); // esfera 3D em SmpMoon
+        if (shape.equals("lua_coluna_antiga")) {
             // Principal 21/12 (autor reprovou a casca cinza lisa): esfera lunar com mares
             // escuros, muitas crateras em cima e embaixo e uma boca larga ao sul que mostra o laboratorio.
             double radial = distance / radius;

@@ -1330,10 +1330,14 @@ public final class NaturalClientQa {
                           new Vec3(lx + dDist * 0.58, Math.min(306.0, ly + Math.max(20.0, mh * 0.55 + 10.0)), lz + dDist * 0.88),
                           new Vec3(lx + 0.5, Math.min(300.0, ly + Math.max(6.0, mh * 0.35)), lz + 0.5), false));
                   if (id.equals("ilha_da_lua")) {
-                     // Esfera de ~220 blocos: a lua so se le de fora, de frente para a boca sul.
-                     double rr = island.radius();
-                     views.add(new Shot(id + "-fora", new Vec3(island.x() + rr * 0.9, 190.0, island.z() + rr * 2.6),
-                             new Vec3(island.x() + 0.5, 158.0, island.z() + 0.5), false));
+                     // Esfera 3D (SmpMoon): todas as vistas de fora, enquadrando a esfera inteira e a boca sul.
+                     double rr = SmpMoon.radius(island), mx = island.x() + 0.5, mz = island.z() + 0.5, my = SmpMoon.CENTER_Y;
+                     views.removeIf(v -> v.name().startsWith(id + "-"));
+                     views.add(new Shot(id + "-destino", new Vec3(mx + rr * 0.35, my + 8, mz + rr * 2.7), new Vec3(mx, my - 2, mz), false));
+                     views.add(new Shot(id + "-panorama", new Vec3(mx + rr * 2.0, my + rr * 1.3, mz + rr * 2.0), new Vec3(mx, my, mz), false));
+                     views.add(new Shot(id + "-baixo", new Vec3(mx - rr * 1.9, my - rr * 1.1, mz + rr * 1.9), new Vec3(mx, my, mz), false));
+                     views.add(new Shot(id + "-interior", new Vec3(mx, SmpMoon.FLOOR_Y + 9, mz + rr * 0.78), new Vec3(mx, SmpMoon.FLOOR_Y + 3, mz - rr * 0.3), false));
+                     views.add(new Shot(id + "-noite", new Vec3(mx - rr * 0.6, my + 14, mz + rr * 2.5), new Vec3(mx, my - 2, mz), false));
                   }
                }
                continue;

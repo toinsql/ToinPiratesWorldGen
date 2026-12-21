@@ -183,18 +183,9 @@
           "dz": 0,
           "turn": 2,
           "support": "minecraft:smooth_quartz",
-          "supportDepth": 12,
+          "supportDepth": 0,
           "mode": "floating",
           "y": 151
-        },
-        {
-          "model": "mb_lunar_corridor",
-          "library": "sky_hell_ilha_02",
-          "dx": 0,
-          "dz": 72,
-          "mode": "floating",
-          "y": 151,
-          "turn": 0
         }
       ],
       "discoveries": [],
