@@ -1326,6 +1326,12 @@ public final class NaturalClientQa {
                   views.add(new Shot(id + "-noite",
                           new Vec3(lx + dDist * 0.58, Math.min(306.0, ly + Math.max(20.0, mh * 0.55 + 10.0)), lz + dDist * 0.88),
                           new Vec3(lx + 0.5, Math.min(300.0, ly + Math.max(6.0, mh * 0.35)), lz + 0.5), false));
+                  if (id.equals("ilha_da_lua")) {
+                     // Esfera de ~220 blocos: a lua so se le de fora, de frente para a boca sul.
+                     double rr = island.radius();
+                     views.add(new Shot(id + "-fora", new Vec3(island.x() + rr * 0.9, 190.0, island.z() + rr * 2.6),
+                             new Vec3(island.x() + 0.5, 158.0, island.z() + 0.5), false));
+                  }
                }
                continue;
             }
