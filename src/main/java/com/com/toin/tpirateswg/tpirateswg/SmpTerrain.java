@@ -432,7 +432,7 @@ final class SmpTerrain {
                 double cliff = NaturalIslands.fade(Math.clamp((ridge - .57) / .24, 0, 1));
                 height = 68 + 24 * cliff + 3.5 * macro + 2 * detail;
                 core = cliff > .46 ? BASALT : NETHERRACK;
-                face = cliff > .73 ? BASALT : (detail > -.3 ? SOUL_SOIL : SOUL_SAND);
+                face = cliff > .89 && grain > .14 ? BASALT : (detail > -.3 ? SOUL_SOIL : SOUL_SAND);
             }
             case 11 -> { // Limbo: broken shelves with deep clefts on a continuous solid foundation.
                 double crack = NaturalIslands.noise(terrainSalt ^ 82219L, dx / 76.0, dz / 112.0);
@@ -461,19 +461,19 @@ final class SmpTerrain {
 
         if (dist < 540) {
             // Keep the island and moat around the arena, opening the latter into the main river.
-            double moatOuter = 184 + 14 * detail + 9 * macro;
+            double moatOuter = 136 + 11 * detail + 7 * macro;
             if (dist <= moatOuter || (dist <= 235 && dz >= 120 && Math.abs(dx) <= halfRiver + 18)) {
                 return new Column(-64, 44 + (int) (2 * grain), BASALT, MAGMA_BLOCK, LAVA, false);
             }
             double rim = dist - moatOuter;
-            double foot = NaturalIslands.fade(Math.clamp(rim / 14, 0, 1));
-            double lower = NaturalIslands.fade(Math.clamp((rim - 24) / 38, 0, 1));
-            double upper = NaturalIslands.fade(Math.clamp((rim - 93) / 65, 0, 1));
+            double foot = NaturalIslands.fade(Math.clamp(rim / 12, 0, 1));
+            double lower = NaturalIslands.fade(Math.clamp((rim - 31) / 24, 0, 1));
+            double upper = NaturalIslands.fade(Math.clamp((rim - 77) / 56, 0, 1));
             double shoulder = NaturalIslands.fade(Math.clamp((540 - dist) / 135, 0, 1));
-            double basin = 55 + 11 * foot + 21 * lower + (34 + 18 * detail + 7 * grain) * upper;
+            double basin = 53 + 13 * foot + 19 * lower + (34 + 18 * detail + 7 * grain) * upper;
             height += (basin - height) * shoulder;
             core = OBSIDIAN;
-            face = rim < 24 || detail < .09 ? BLACKSTONE : (grain > .36 ? CRYING_OBSIDIAN : BASALT);
+            face = rim <= 31 ? BLACKSTONE : (rim <= 77 || grain > .36 ? BASALT : OBSIDIAN);
         }
 
         // Alternate shelves and buttresses on each bank, with seed-stable side gullies.
@@ -503,11 +503,16 @@ final class SmpTerrain {
                     int spillTop = top - 4;
                     return new Column(-64, spillTop, BASALT, LAVA, LAVA, false, spillTop - 2, spillTop - 2, LAVA);
                 }
-                core = BASALT;
-                face = foot <= 0 ? BLACKSTONE : (top < 77 && grain < -.29 ? MAGMA_BLOCK : BASALT);
-                // An equal lining floor and ceiling inserts a solid band without carving a cavity.
-                int layer = 75 + (int) (3 * buttress + 2 * recess);
-                return new Column(-64, top, core, face, LAVA, false, layer, layer, BLACKSTONE);
+                // The shore keeps its volcanic rock. Beyond the first terrace,
+                // let each ring reach the canyon rim in irregular patches.
+                double exposedBank = 39 + 14 * buttress + 6 * grain;
+                if (region < 12 && foot >= exposedBank) {
+                    return new Column(-64, top, core, face, LAVA, false);
+                }
+                Block bankFace = foot <= 0 ? BLACKSTONE : (top < 77 && grain < -.29 ? MAGMA_BLOCK : BASALT);
+                // Keep the solid stratum beneath the selected surface block.
+                int layer = Math.min(top - 3, 75 + (int) (3 * buttress + 2 * recess));
+                return new Column(-64, top, BASALT, bankFace, LAVA, false, layer, layer, BLACKSTONE);
             }
         }
         return new Column(-64, (int) Math.round(height), core, face, LAVA, false);
