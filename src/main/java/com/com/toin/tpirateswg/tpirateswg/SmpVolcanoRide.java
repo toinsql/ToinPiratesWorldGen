@@ -56,7 +56,7 @@ public final class SmpVolcanoRide {
         /** Passo pequeno: o Sable leva quem está em pé no convés. */
         void step(Vec3 to, Vec3 velocity);
         /** Salto da troca de reino, sem desmontar ninguém. */
-        boolean jump(BlockPos shift);
+        boolean jump(BlockPos shift, List<ServerPlayer> crew);
         void release(Vec3 velocity);
     }
 
@@ -115,7 +115,7 @@ public final class SmpVolcanoRide {
                 body.addLinearAndAngularVelocity(dv, dw);
             }
         }
-        public boolean jump(BlockPos s) { return SmpTransit.translateAssembly(ship, s.getX(), s.getY(), s.getZ()); }
+        public boolean jump(BlockPos s, List<ServerPlayer> crew) { return SmpTransit.translateAssembly(ship, s.getX(), s.getY(), s.getZ(), crew); }
         public void release(Vec3 velocity) { tilt.identity(); step(position(), velocity); }
     }
 
@@ -158,7 +158,7 @@ public final class SmpVolcanoRide {
             Vec3 delta = to.subtract(root.position());
             SmpVolcanoGate.translateEntity(root, delta.x, delta.y, delta.z, v);
         }
-        public boolean jump(BlockPos s) {
+        public boolean jump(BlockPos s, List<ServerPlayer> crew) {
             protect();
             boolean ok = SmpVolcanoGate.translateEntity(root, s.getX(), s.getY(), s.getZ(), Vec3.ZERO);
             var d = driver();
@@ -189,7 +189,17 @@ public final class SmpVolcanoRide {
         double s, speed = 6;
         int hold = -1;
         float fog = -1, shake = -1;
-        final Set<UUID> notified = new HashSet<>();
+        final List<ServerPlayer> crew = new ArrayList<>();
+        int lonely;
+
+        /** Tripulação fixada no início; só conta quem segue vivo, conectado e perto do veículo. */
+        List<ServerPlayer> crew() {
+            Vec3 at = carrier.position();
+            var live = new ArrayList<ServerPlayer>();
+            for (var p : crew)
+                if (p.isAlive() && !p.hasDisconnected() && p.position().distanceTo(at) < 24) live.add(p);
+            return live;
+        }
 
         Ride(Carrier carrier, List<Vec3> points, int jumpIndex, BlockPos shift) {
             this.carrier = carrier;
@@ -295,7 +305,7 @@ public final class SmpVolcanoRide {
                 it.remove();
                 COOLDOWN.put(ride.carrier.key(), now + 60);
                 level.getChunkSource().removeRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.getLast())), 3, ride.carrier.key());
-                for (var p : ride.carrier.crew()) smoke(p, 0, 0);
+                for (var p : ride.crew) smoke(p, 0, 0);
             }
         }
     }
@@ -311,6 +321,7 @@ public final class SmpVolcanoRide {
     }
 
     private static void start(ServerLevel level, Ride ride) {
+        ride.crew.addAll(ride.carrier.crew());
         RIDES.put(ride.carrier.key(), ride);
         // Destino carregado antes de a proa chegar à fumaça.
         level.getChunkSource().addRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.get(ride.jumpIndex + 1))), 3, ride.carrier.key());
@@ -321,13 +332,17 @@ public final class SmpVolcanoRide {
     /** @return false quando a descida terminou ou foi abandonada. */
     private static boolean advance(ServerLevel level, Ride ride) {
         Carrier c = ride.carrier;
-        if (!c.valid() || c.crew().isEmpty()) return false;
-        for (var p : c.crew()) p.fallDistance = 0;
+        if (!c.valid()) { tpirateswg.LOGGER.warn("SMP volcano ride vehicle gone {}", c.key()); return false; }
+        var crew = ride.crew();
+        if (crew.isEmpty()) {
+            if (++ride.lonely > 40) { tpirateswg.LOGGER.warn("SMP volcano ride lost its crew {}", c.key()); return false; }
+        } else ride.lonely = 0;
+        for (var p : crew) p.fallDistance = 0;
         if (ride.hold >= 0) {
             // Parado na fumaça até cada cliente ter recebido os chunks em volta.
             ride.hold++;
             c.step(ride.point(ride.s), Vec3.ZERO);
-            if (ride.hold < 10 || (ride.hold < 120 && !crewHasTerrain(c.crew()))) return true;
+            if (ride.hold < 10 || (ride.hold < 120 && !crewHasTerrain(crew))) return true;
             tpirateswg.LOGGER.warn("SMP volcano ride terrain ready after {} ticks", ride.hold);
             ride.hold = -1;
             ride.speed = 4;
@@ -336,7 +351,7 @@ public final class SmpVolcanoRide {
         if (ride.s < ride.jumpAt() && next >= ride.jumpAt()) {
             Vec3 there = ride.point(ride.jumpAt());
             c.step(there, Vec3.ZERO);
-            if (!c.jump(ride.shift)) {
+            if (!c.jump(ride.shift, crew)) {
                 tpirateswg.LOGGER.warn("SMP volcano ride refused jump {}", c.key());
                 return false;
             }
@@ -380,7 +395,7 @@ public final class SmpVolcanoRide {
         if (Math.abs(f - ride.fog) < .02f && Math.abs(shake - ride.shake) < .04f && f != 0 && f != 1) return;
         ride.fog = f;
         ride.shake = shake;
-        for (var p : ride.carrier.crew()) smoke(p, f, shake);
+        for (var p : ride.crew()) smoke(p, f, shake);
     }
 
     static void smoke(ServerPlayer p, float strength, float shake) {

@@ -312,6 +312,11 @@ final class SmpTransit {
      * em pé no convés recebe um teleporte relativo, mantendo velocidade e olhar. Nada é desmontado.
      */
     static boolean translateAssembly(ServerSubLevel ship, int dx, int dy, int dz) {
+        return translateAssembly(ship, dx, dy, dz, List.of());
+    }
+
+    /** {@code crew}: tripulantes da viagem que o Sable pode ter deixado de rastrear por um instante. */
+    static boolean translateAssembly(ServerSubLevel ship, int dx, int dy, int dz, java.util.Collection<ServerPlayer> crew) {
         var level = ship.getLevel();
         if (!level.getServer().isSameThread() || ship.isRemoved()) return false;
         var parts = assembly(ship);
@@ -324,6 +329,10 @@ final class SmpTransit {
             if (e.isPassenger()) continue; // assento no lote segue o casco; outro veiculo vai com a raiz
             var tracked = Sable.HELPER.getTrackingSubLevel(e);
             if (tracked instanceof ServerSubLevel t && parts.contains(t)) aboard.add(e);
+        }
+        for (var p : crew) {
+            if (!aboard.contains(p) && p.isAlive() && p.level() == level && !p.isPassenger()
+                    && p.position().distanceTo(hull.getCenter()) < 24) aboard.add(p);
         }
         var hulls = new ArrayList<Hull>(parts.size());
         for (var part : parts) {

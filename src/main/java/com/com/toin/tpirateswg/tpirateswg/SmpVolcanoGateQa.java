@@ -30,7 +30,7 @@ import org.joml.Vector3d;
 final class SmpVolcanoGateQa {
     private enum Mode { SHIP, BOAT }
     private static Mode mode = Mode.SHIP;
-    private static int stage, ticks, boatId = -1;
+    private static int stage, ticks, boatId = -1, offDeck;
     private static ServerSubLevel ship;
     private static boolean done, tunnelShot, smokeShot, vistaShot, chuteShot;
     private static double lowest = 999;
@@ -57,7 +57,9 @@ final class SmpVolcanoGateQa {
         if (stage >= 3) {
             lowest = Math.min(lowest, player.getY());
             if (player.getY() < -60) return fail(client, tag + " caiu abaixo do mapa em " + player.position());
-            if (!aboard) return fail(client, tag + ": tripulante saiu do veiculo em " + player.position());
+            offDeck = aboard ? 0 : offDeck + 1;
+            // O Sable pode perder o rastreio por um instante; reprova se durar mais de 2 s.
+            if (offDeck > 40) return fail(client, tag + ": tripulante saiu do veiculo em " + player.position());
             if (ticks % 40 == 0)
                 LogUtils.getLogger().warn("SMP volcano gate QA {} stage {} at {} riding={} fog={} shake={}", tag, stage, player.position(),
                         riding, SmpVolcanoSmokeClient.strength(), SmpVolcanoSmokeClient.shake());
