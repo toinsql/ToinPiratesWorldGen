@@ -29,3 +29,9 @@ A verificação dos blocos confirmou as quatro posições de moradores e o camin
 ## CI-2112-QA1 · Retorno da principal
 
 Cais compacto de 126 × 70 × 126, terminal e navio listrado deslocados em direção à borda, com quatro posições de aldeões no patamar e acesso da praça até a ponta do cais e o convés. A aproximação passa por só um acesso estreito no lado de terra. Conferir a visão a partir da Cachoeira, o patamar em relação à borda e a silhueta a partir do lado do dirigível.
+
+## CI-2112-QA2 · Berço lateral do Porto
+
+Nas capturas da seed 2235, o envelope do Heavenly Conqueror sobrepunha a praça e o cais. O mesmo navio foi deslocado 39 blocos a leste e 39 ao norte no modelo, com envelope mais estreito e passarela ligada ao cais de tábuas ampliado. O cais principal para desembarque continua de frente para a borda e a praça mantém quatro pousos livres para moradores.
+
+A conferência do NBT percorreu 8.024 posições ligadas da praça à ponta do cais e ao convés. Fonte WDA, guindaste, posição dos outros lotes e perfis do restante do lote foram preservados. A principal deve conferir no reteste do Porto a leitura simultânea da fachada, das tábuas e do navio a partir do lado do cais, a aproximação pela Cachoeira e os apoios visíveis no salvo.
