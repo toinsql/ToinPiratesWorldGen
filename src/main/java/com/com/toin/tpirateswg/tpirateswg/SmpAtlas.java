@@ -111,10 +111,10 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
             case "ilha_rosquinha" -> 140;
             case "ilha_da_lua" -> 110;
             case "cidade_dourada_celeste" -> rng.nextInt(130, 151);
-            case "porto_celeste", "arena_celestial", "arena_glacial", "cidade_dourada_celeste",
+            case "porto_celeste", "arena_celestial", "arena_glacial",
                     "ilha_das_baleias_voadoras", "estaleiro_das_nuvens",
                     "ilha_do_deus_do_mar_claro", "ilha_do_deus_do_mar_branco",
-                    "ilha_do_deus_de_afrodite", "prisao_da_divindade" -> rng.nextInt(165, 225);
+                    "ilha_do_deus_de_afrodite", "prisao_da_divindade" -> rng.nextInt(95, 126);
             default -> switch (def.sea) {
                 case "americio", "selenio" -> rng.nextInt(1000,1351);
                 case "larimar", "heliotropio" -> rng.nextInt(750,1051);
