@@ -38,7 +38,7 @@ import org.joml.Vector3d;
  */
 @EventBusSubscriber(modid = tpirateswg.MODID)
 public final class SmpVolcanoRide {
-    private static final TicketType<UUID> RIDE = TicketType.create("tpirateswg:volcano_ride", UUID::compareTo, 200);
+    private static final TicketType<UUID> RIDE = TicketType.create("tpirateswg:volcano_ride", UUID::compareTo); // sem prazo: com 200 ticks expirava antes do salto e o Sable descarregava o navio
     private static final double FOG_BEFORE = 170, FOG_AFTER = 120;
     private static final Map<UUID, Ride> RIDES = new HashMap<>();
     private static final Map<UUID, Vec3> LAST = new HashMap<>();
@@ -328,6 +328,7 @@ public final class SmpVolcanoRide {
                 it.remove();
                 COOLDOWN.put(ride.carrier.key(), now + 60);
                 level.getChunkSource().removeRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.getLast())), 3, ride.carrier.key());
+                level.getChunkSource().removeRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.get(ride.jumpIndex + 1))), 3, ride.carrier.key());
                 for (var p : ride.crew) smoke(p, 0, 0);
             }
         }
@@ -408,6 +409,12 @@ public final class SmpVolcanoRide {
     /** Mantém cada tripulante preso ao convés no próprio cliente até o navio aparecer lá. */
     private static void pin(Ride ride) {
         if (ride.pins.isEmpty()) return;
+        if (!ride.carrier.valid()) { // navio sumiu: solta o jogador onde está, sem prender a um ponto inválido
+            for (var p : ride.pins.keySet()) if (NetworkRegistry.hasChannel(p.connection, SmpVolcanoPath.TYPE.id()))
+                PacketDistributor.sendToPlayer(p, new SmpVolcanoPath(false, p.getX(), p.getY(), p.getZ(), 0, 0, 0));
+            ride.pins.clear();
+            return;
+        }
         boolean done = ride.unpin || ride.s >= ride.total();
         Vec3 ship = ride.carrier.position();
         Vec3 v = ride.tangent(ride.s).scale(ride.speed / 20.0);
