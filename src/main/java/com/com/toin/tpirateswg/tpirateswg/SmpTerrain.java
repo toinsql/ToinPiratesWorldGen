@@ -235,28 +235,138 @@ final class SmpTerrain {
     /** SKY realm (regions 5..7). Owned by the Sky terrain worker: edit only inside this method. */
     private static Column skyColumn(NaturalBiomeSource src, NaturalIslands.Island island, int x, int z,
                                     int region, double inland, double n) {
-        if (inland<0) return new Column(0,-1,AIR,AIR,AIR,false);
+        if (inland < 0) return new Column(0, -1, AIR, AIR, AIR, false);
         var def = src.chart().definition(island);
-        if (def != null && def.shape().equals("lua")) {
-            double vertical=Math.min(110, island.radius()*.42);
-            int half=(int)(vertical*Math.sqrt(Math.max(0,inland*(2*island.radius()-inland)))/island.radius());
-            return new Column(156-half,156+half,CALCITE,DIORITE,AIR,true);
+        String id = def == null ? "" : def.id();
+        String shape = def == null ? "" : def.shape();
+        String biome = def == null ? "" : def.preferred().getPath();
+        double detail = NaturalIslands.noise(island.salt() ^ 91L, x / 13.0, z / 13.0);
+        boolean legacy = src.chart().atlas.version() != 2;
+        if (legacy && shape.equals("lua")) {
+            double radius = island.radius();
+            double vertical = Math.min(110, radius * 0.42);
+            int half = (int)(vertical * Math.sqrt(Math.max(0, inland * (2 * radius - inland))) / radius);
+            return new Column(156 - half, 156 + half, CALCITE, DIORITE, AIR, true);
         }
-        double n2 = NaturalIslands.noise(island.salt() ^ 91L, x / 13.0, z / 13.0);
-        int top = 132 + (int)(6 * n + 2.5 * n2 + Math.min(18, inland * 0.14));
-        int depth = 5 + (int)Math.min(54, Math.sqrt(inland) * 3.9 + 5 * Math.abs(n2));
-        if (region == 7) {
-            boolean rainbow = def != null && def.preferred().getPath().contains("rainbow");
-            boolean mirror = def != null && def.id().contains("espelhos");
-            Block core = mirror ? PACKED_ICE : (rainbow ? PRISMARINE : WHITE_WOOL);
-            Block face = mirror ? BLUE_ICE : (rainbow ? CALCITE : (n > 0.35 ? AMETHYST_BLOCK : SNOW_BLOCK));
+        if (legacy || region == 7) {
+            // Retain legacy saves and the light cloud masses of Afrodite.
+            int top = 132 + (int)(6 * n + 2.5 * detail + Math.min(18, inland * 0.14));
+            int depth = 5 + (int)Math.min(54, Math.sqrt(inland) * 3.9 + 5 * Math.abs(detail));
+            if (region != 7) {
+                Block core = biome.contains("chalk") ? CALCITE : STONE;
+                Block face = biome.contains("snow") || id.equals("arena_glacial") ? SNOW_BLOCK : GRASS_BLOCK;
+                return new Column(top - depth, top, core, face, AIR, false);
+            }
+            boolean rainbow = biome.contains("rainbow");
+            boolean mirror = id.contains("espelhos");
+            Block core = mirror ? PACKED_ICE : rainbow ? PRISMARINE : WHITE_WOOL;
+            Block face = mirror ? BLUE_ICE : rainbow ? CALCITE : n > 0.35 ? AMETHYST_BLOCK : SNOW_BLOCK;
             return new Column(top - Math.max(4, depth / 2), top, core, face, AIR, false);
         }
-        boolean snowy = def != null && (def.preferred().getPath().contains("snow") || def.id().equals("arena_glacial"));
-        boolean chalk = def != null && def.preferred().getPath().contains("chalk");
-        Block core = chalk ? CALCITE : STONE;
-        Block face = snowy ? SNOW_BLOCK : GRASS_BLOCK;
-        return new Column(top - depth, top, core, face, AIR, false);
+
+        double dx = x - island.x(), dz = z - island.z(), radius = island.radius();
+        double distance = Math.hypot(dx, dz);
+        if (shape.equals("lua")) {
+            // Ellipsoid with raised crater lips, a continuous chamber floor and
+            // a walkable opening through the southern crater wall.
+            double radial = distance / radius;
+            if (radial >= 1.0) return new Column(0, -1, AIR, AIR, AIR, false);
+            double dome = Math.sqrt(1.0 - radial * radial);
+            int bottom = 153 - (int)(105 * dome);
+            double craters = 0;
+            for (int i = 0; i < 3; i++) {
+                double cx = i == 0 ? -0.27 : i == 1 ? 0.38 : -0.12;
+                double cz = i == 0 ? -0.17 : i == 1 ? 0.21 : 0.57;
+                double width = i == 0 ? 0.34 : i == 1 ? 0.25 : 0.19;
+                double f = Math.hypot(dx / radius - cx, dz / radius - cz) / width;
+                if (f < 1) craters -= (i == 0 ? 29 : 19) * (1 - f * f) * (1 - f * f);
+                craters += Math.max(0, 1 - Math.abs(f - 0.96) / 0.24) * 4;
+            }
+            int top = Math.max(bottom + 3, 156 + (int)(91 * dome + craters + 2 * detail));
+            int floor = 150;
+            int ceiling = top - 8;
+            boolean portal = dz >= radius * 0.60 && Math.abs(dx) <= 8;
+            if (portal) ceiling = 173;
+            if ((radial < 0.82 || portal) && bottom <= floor - 3 && ceiling > floor + 5)
+                return new Column(bottom, top, DIORITE, CALCITE, AIR, false, floor, ceiling, CALCITE);
+            return new Column(bottom, top, DIORITE, CALCITE, AIR, false);
+        }
+
+        double shelf = NaturalIslands.noise(island.salt() ^ 0x534B595249444745L, dx / 67, dz / 67);
+        double pillars = NaturalIslands.noise(island.salt() ^ 0x524F434B4C4547L, dx / 23, dz / 35);
+        if (shape.equals("rosquinha")) {
+            double inner = radius * 0.43 + 5 * shelf;
+            double outer = radius - 5 + 7 * shelf;
+            double ring = Math.min(distance - inner, outer - distance);
+            if (ring <= 0) return new Column(0, -1, AIR, AIR, AIR, false);
+            double meaty = Math.clamp(2 * ring / (outer - inner), 0, 1);
+            int top = (int)Math.round(138 + 31 * Math.sqrt(meaty) + 7 * shelf + 3 * detail);
+            int base = (int)Math.round(135 - (48 + 9 * pillars) * Math.pow(meaty, 0.86));
+            return new Column(base, top, STONE, GRASS_BLOCK, AIR, false);
+        }
+
+        boolean repeatable = def != null && def.repeatable();
+        // A radial cap never lets neighbouring silhouettes meet. Small
+        // satellites stay within the biome footprint and remain separated by air.
+        double edge = Math.min(inland, radius * 0.98 - distance + 9 * shelf + 3 * detail);
+        double bearing = (island.salt() & 63L) * (Math.TAU / 64);
+        if (repeatable && (island.salt() >>> 9 & 3L) == 0 && distance > radius * 0.67) {
+            double ux = Math.cos(bearing), uz = Math.sin(bearing);
+            double along = dx * ux + dz * uz, across = -dx * uz + dz * ux;
+            double satellite = radius * 0.091 - Math.hypot(along - radius * 0.87, across);
+            if (along > radius * 0.66 && Math.abs(across) < radius * 0.28) {
+                edge = Math.min(edge, radius * 0.74 - distance + 2 * detail);
+                if (satellite > 0) {
+                    int top = 117 + (int)(satellite * 0.33 + 3 * detail);
+                    return new Column(top - 4 - (int)(1.8 * satellite), top,
+                            STONE, GRASS_BLOCK, AIR, false);
+                }
+            }
+        }
+        if (edge <= 0) return new Column(0, -1, AIR, AIR, AIR, false);
+
+        double interior = Math.clamp(edge / (radius * 0.79), 0, 1);
+        double topFade = Math.clamp(edge / 30, 0, 1);
+        boolean chalk = biome.contains("chalk");
+        boolean snowy = biome.contains("snow") || id.equals("arena_glacial");
+        boolean skyris = id.equals("sky_claro_skyris");
+        boolean lush = id.equals("sky_branco_lush");
+        boolean auroral = id.equals("sky_branco_auroral");
+        boolean broadField = id.equals("sky_claro_lavender") || id.equals("sky_claro_flowers");
+        double crest = Math.max(0, shelf + 0.28);
+        double ridge = (lush ? 32 : chalk ? 28 : broadField ? 11 : 22) * crest * crest;
+        int altitude = repeatable ? 128 + Math.floorMod(island.salt() >>> 18, 14) : 135;
+        int top = (int)Math.round(altitude + topFade * (7 + 12 * interior + ridge
+                + (broadField ? 4 : 7) * n + 2.8 * detail));
+
+        // Thick solid rock through the centre, then recessed faces and uneven
+        // hanging ribs. No terrain is generated under the gaps.
+        double root = Math.max(0, pillars + 0.15);
+        double mass = Math.pow(interior, 0.72);
+        int depth = 5 + (int)Math.round(mass * ((lush ? 105 : 87) + 20 * shelf)
+                + Math.sqrt(interior) * (10 * detail + 27 * root * root));
+        int bottom = Math.max(-16, top - Math.max(4, depth));
+        Block core = chalk ? (shelf > -0.25 ? CALCITE : DIORITE)
+                : snowy ? (pillars > 0.24 ? ANDESITE : DIORITE)
+                : skyris ? (pillars > 0.05 ? TUFF : STONE)
+                : auroral && pillars > 0.28 ? CALCITE : (pillars > 0.28 ? ANDESITE : STONE);
+        Block face = snowy ? SNOW_BLOCK : skyris && n > 0.24 ? MOSS_BLOCK : GRASS_BLOCK;
+        if (chalk && edge < 13 && detail > 0.02) face = CALCITE;
+        if (auroral && n > 0.52 && edge < 19) face = CALCITE;
+
+        // One shallow tarn on selected open plateaus. The dry, continuous
+        // bank is level with the water and holds it at sky altitude.
+        if (repeatable && (skyris || broadField || lush) && distance < radius * 0.52) {
+            double basin = Math.hypot(dx - radius * 0.23, dz + radius * 0.15) / (radius * 0.115);
+            if (basin < 1.52) {
+                int level = altitude + 11;
+                if (basin < 1) return new Column(bottom, level, core, WATER, AIR, false);
+                double bank = Math.clamp((basin - 1.12) / 0.40, 0, 1);
+                top = Math.max(level, (int)Math.round(level + (top - level) * bank));
+                face = basin < 1.22 ? GRAVEL : face;
+            }
+        }
+        return new Column(bottom, top, core, face, AIR, false);
     }
 
     /** HELL realm (regions 8..12). Owned by the Hell terrain worker: edit only inside this method. */
