@@ -75,11 +75,14 @@ final class SmpSkyHell {
             for (int gz = gz0; gz <= gz1; gz++) {
                 long cellSalt = (gx * 341873128712L) ^ (gz * 132897987541L) ^ 0x48454C4CL;
                 var rng = new SplittableRandom(cellSalt);
-                if (rng.nextInt(100) >= 42) continue; // ~42% of grid cells get a common Nether structure
+                int roll = rng.nextInt(100);
                 int sx = gx * HELL_GRID + 48 + rng.nextInt(HELL_GRID - 96);
                 int sz = gz * HELL_GRID + 48 + rng.nextInt(HELL_GRID - 96);
                 int region = chart.regionAt(sx, sz);
                 if (region < 8 || region > 11) continue; // NEVER inside Core (12)
+                var ringData = SmpSkyHellData.hell(region);
+                int density = ringData != null && ringData.density() > 0 ? Math.min(90, ringData.density()) : 42;
+                if (roll >= density) continue; // share of 256-block grid cells with a common Nether structure
                 double distCore = Math.hypot(sx - chart.hellCoreX, sz - chart.hellCoreZ);
                 if (distCore > SmpAtlas.HELL_RADIUS - 120 || distCore < SmpAtlas.HELL_RING + 80) continue;
                 // Never block the Straight Lava River or its canyon banks or arrival pier!
@@ -89,9 +92,10 @@ final class SmpSkyHell {
 
                 var col = SmpTerrain.column(src, sx, sz);
                 if (col.top() < 65 || col.top() > 96) continue;
-                String modelName = pickHellModel(region, rng);
+                SmpSkyHellData.HellModel picked = ringData != null ? pickHellData(ringData, rng) : null;
+                String modelName = picked != null ? picked.model() : pickHellModel(region, rng);
                 int turn = rng.nextInt(4);
-                var model = SmpModels.outer(LIB, modelName, turn);
+                var model = SmpModels.outer(picked != null ? picked.lib() : LIB, modelName, turn);
                 if (model == null) continue;
                 if (Math.abs(sx - cx) > model.width() / 2 + 12 || Math.abs(sz - cz) > model.length() / 2 + 12) continue;
                 // Check corners stay on solid Nether land (not hanging over open lava)
@@ -101,11 +105,28 @@ final class SmpSkyHell {
                 Block sup = region == 9 ? Blocks.BASALT : (region == 11 ? Blocks.BLACKSTONE : Blocks.NETHER_BRICKS);
                 String loot = region == 11 ? "minecraft:chests/bastion_treasure"
                         : (region == 8 ? "minecraft:chests/bastion_other" : "minecraft:chests/nether_bridge");
+                if (picked != null) {
+                    sup = SmpSkyHellData.block(picked.support(), sup);
+                    if (picked.loot() != null && !picked.loot().isBlank()) loot = picked.loot();
+                }
                 list.add(new Placed(new SmpRoutes.Site(modelName, sx, col.top() + 1, sz, turn, model),
                         sup, 10, loot, false));
             }
         }
         return list;
+    }
+
+    private static SmpSkyHellData.HellModel pickHellData(SmpSkyHellData.HellRing ring, SplittableRandom rng) {
+        var models = ring.modelList();
+        if (models.isEmpty()) return null;
+        int total = 0;
+        for (var m : models) total += m.w();
+        int roll = rng.nextInt(total);
+        for (var m : models) {
+            roll -= m.w();
+            if (roll < 0) return m;
+        }
+        return models.get(models.size() - 1);
     }
 
     private static String pickHellModel(int region, SplittableRandom rng) {
@@ -152,6 +173,27 @@ final class SmpSkyHell {
                 : (def.sea().equals("branco") ? "minecraft:chests/ancient_city" : "minecraft:chests/bastion_treasure");
         Block support = def.sea().equals("afrodite") ? Blocks.SMOOTH_QUARTZ
                 : (def.preferred().getPath().contains("snow") ? Blocks.SNOW_BLOCK : Blocks.STONE_BRICKS);
+
+        var data = SmpSkyHellData.sky(id);
+        if (data != null) {
+            String dataLoot = data.loot() != null && !data.loot().isBlank() ? data.loot() : loot;
+            for (var p : data.pieceList()) placeData(src, island, p, p.dx(), p.dz(), support, dataLoot, result);
+            var pool = new ArrayList<>(data.discoveryList());
+            int want = data.pickDiscoveries() > 0 ? Math.min(data.pickDiscoveries(), pool.size()) : pool.size();
+            for (int placed = 0; placed < want && !pool.isEmpty(); ) {
+                var p = pool.remove(rng.nextInt(pool.size()));
+                int before = result.size();
+                int lo = Math.max(0, p.minRadius());
+                int hi = Math.max(lo + 1, p.maxRadius() > 0 ? p.maxRadius() : (int) (island.radius() * 0.8));
+                for (int attempt = 0; attempt < 24 && result.size() == before; attempt++) {
+                    double ang = rng.nextDouble(Math.TAU);
+                    int r = lo + rng.nextInt(hi - lo);
+                    placeData(src, island, p, (int) (r * Math.cos(ang)), (int) (r * Math.sin(ang)), support, dataLoot, result);
+                }
+                if (result.size() > before) placed++;
+            }
+            return List.copyOf(result);
+        }
 
         if (def.repeatable()) {
             // Clustered biome island: 1-2 light scenic structures so each floating archipelago feels alive & fast
@@ -266,6 +308,29 @@ final class SmpSkyHell {
         int y = col.top() >= 100 ? col.top() + 1 : 142;
         if (out.stream().anyMatch(o -> o.site().overlaps(sx, sz, model))) return;
         out.add(new Placed(new SmpRoutes.Site(modelName, sx, y, sz, turn, model), support, 8, loot, boss));
+    }
+
+    /** Data-driven piece: ground pieces need real Sky ground (top >= 100) under the centre; turn -1 = per-seed. */
+    private static void placeData(NaturalBiomeSource src, NaturalIslands.Island island, SmpSkyHellData.Piece p,
+                                  int dx, int dz, Block fallbackSupport, String loot, List<Placed> out) {
+        int turn = p.turn() < 0 ? (int) Math.floorMod(island.salt() ^ p.model().hashCode() ^ dx * 31L ^ dz, 4L) : p.turn();
+        var model = SmpModels.outer(p.lib(), p.model(), turn);
+        if (model == null) {
+            LogUtils.getLogger().warn("SMP sky model missing: {}/{}", p.lib(), p.model());
+            return;
+        }
+        int sx = island.x() + dx, sz = island.z() + dz;
+        if (out.stream().anyMatch(o -> o.site().overlaps(sx, sz, model))) return;
+        String pieceLoot = p.loot() != null && !p.loot().isBlank() ? p.loot() : loot;
+        if (p.floating()) {
+            int y = p.y() > 0 ? p.y() : 160;
+            out.add(new Placed(new SmpRoutes.Site(p.model(), sx, y, sz, turn, model), Blocks.AIR, 0, pieceLoot, p.boss()));
+            return;
+        }
+        var col = SmpTerrain.column(src, sx, sz);
+        if (col.top() < 100) return; // never hang a ground piece over the void
+        out.add(new Placed(new SmpRoutes.Site(p.model(), sx, col.top() + 1, sz, turn, model),
+                p.supportBlock(fallbackSupport), p.depth(), pieceLoot, p.boss()));
     }
 
     private static void placeFloatingSky(NaturalIslands.Island island, String modelName, int dx, int dz, int y,

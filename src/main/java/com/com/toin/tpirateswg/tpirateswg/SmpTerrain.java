@@ -183,30 +183,7 @@ final class SmpTerrain {
         if (region>=8) {
             return hellColumn(src, x, z, region, n);
         }
-        if (region>=5) {
-            if (inland<0) return new Column(0,-1,AIR,AIR,AIR,false);
-            var def = src.chart().definition(island);
-            if (def != null && def.shape().equals("lua")) {
-                double vertical=Math.min(110, island.radius()*.42);
-                int half=(int)(vertical*Math.sqrt(Math.max(0,inland*(2*island.radius()-inland)))/island.radius());
-                return new Column(156-half,156+half,CALCITE,DIORITE,AIR,true);
-            }
-            double n2 = NaturalIslands.noise(island.salt() ^ 91L, x / 13.0, z / 13.0);
-            int top = 132 + (int)(6 * n + 2.5 * n2 + Math.min(18, inland * 0.14));
-            int depth = 5 + (int)Math.min(54, Math.sqrt(inland) * 3.9 + 5 * Math.abs(n2));
-            if (region == 7) {
-                boolean rainbow = def != null && def.preferred().getPath().contains("rainbow");
-                boolean mirror = def != null && def.id().contains("espelhos");
-                Block core = mirror ? PACKED_ICE : (rainbow ? PRISMARINE : WHITE_WOOL);
-                Block face = mirror ? BLUE_ICE : (rainbow ? CALCITE : (n > 0.35 ? AMETHYST_BLOCK : SNOW_BLOCK));
-                return new Column(top - Math.max(4, depth / 2), top, core, face, AIR, false);
-            }
-            boolean snowy = def != null && (def.preferred().getPath().contains("snow") || def.id().equals("arena_glacial"));
-            boolean chalk = def != null && def.preferred().getPath().contains("chalk");
-            Block core = chalk ? CALCITE : STONE;
-            Block face = snowy ? SNOW_BLOCK : GRASS_BLOCK;
-            return new Column(top - depth, top, core, face, AIR, false);
-        }
+        if (region>=5) return skyColumn(src, island, x, z, region, inland, n);
         int h=(int)Math.floor(Math.max(25,62+inland*.65));
         switch(island.biomeIndex()) {
             case BEACH -> {
@@ -255,6 +232,34 @@ final class SmpTerrain {
         return new Column(-64,h,STONE,h<=64 || island.biomeIndex()==BEACH ? SAND:GRASS_BLOCK,WATER,false);
     }
 
+    /** SKY realm (regions 5..7). Owned by the Sky terrain worker: edit only inside this method. */
+    private static Column skyColumn(NaturalBiomeSource src, NaturalIslands.Island island, int x, int z,
+                                    int region, double inland, double n) {
+        if (inland<0) return new Column(0,-1,AIR,AIR,AIR,false);
+        var def = src.chart().definition(island);
+        if (def != null && def.shape().equals("lua")) {
+            double vertical=Math.min(110, island.radius()*.42);
+            int half=(int)(vertical*Math.sqrt(Math.max(0,inland*(2*island.radius()-inland)))/island.radius());
+            return new Column(156-half,156+half,CALCITE,DIORITE,AIR,true);
+        }
+        double n2 = NaturalIslands.noise(island.salt() ^ 91L, x / 13.0, z / 13.0);
+        int top = 132 + (int)(6 * n + 2.5 * n2 + Math.min(18, inland * 0.14));
+        int depth = 5 + (int)Math.min(54, Math.sqrt(inland) * 3.9 + 5 * Math.abs(n2));
+        if (region == 7) {
+            boolean rainbow = def != null && def.preferred().getPath().contains("rainbow");
+            boolean mirror = def != null && def.id().contains("espelhos");
+            Block core = mirror ? PACKED_ICE : (rainbow ? PRISMARINE : WHITE_WOOL);
+            Block face = mirror ? BLUE_ICE : (rainbow ? CALCITE : (n > 0.35 ? AMETHYST_BLOCK : SNOW_BLOCK));
+            return new Column(top - Math.max(4, depth / 2), top, core, face, AIR, false);
+        }
+        boolean snowy = def != null && (def.preferred().getPath().contains("snow") || def.id().equals("arena_glacial"));
+        boolean chalk = def != null && def.preferred().getPath().contains("chalk");
+        Block core = chalk ? CALCITE : STONE;
+        Block face = snowy ? SNOW_BLOCK : GRASS_BLOCK;
+        return new Column(top - depth, top, core, face, AIR, false);
+    }
+
+    /** HELL realm (regions 8..12). Owned by the Hell terrain worker: edit only inside this method. */
     private static Column hellColumn(NaturalBiomeSource src, int x, int z, int region, double n) {
         var chart = src.chart();
         if (chart.atlas.version() != 2) {
