@@ -28,3 +28,11 @@ O perfil novo usa a escala dos raios das vizinhas e mantém o afunilamento medid
 Em Lush e Baleias os morros procedurais têm menos altura. Os espigões da captura são compatíveis com `biomeswevegone:lush_rounded_rock`, feature de `lush_stacks` executada durante a decoração. A principal recebeu a identificação da feature para filtragem exclusiva no Céu. Em Afrodite, as nuvens passam a ter bordas lobuladas e relevos baixos, com pontas minerais e manchas pequenas de musgo em vez de grandes áreas roxas. A vegetação do bioma próprio foi encaminhada à principal.
 
 As 180 amostras de terreno fora do jogo cobriram raios de 45 a 125 blocos, com pelo menos 95% dos blocos de cada projeção ligados à massa principal em todos os perfis testados. Nas amostras de Baleias e Afrodite, todas as colunas ficaram ligadas à massa. Os 1.200 cortes radiais da Rosquinha confirmaram o furo e o aro nos dois raios testados, 140 e 260 blocos. A prova em jogo cabe à principal.
+
+## CI-2112-QA2 · Vegetação de Snowblossom e contorno de Afrodite
+
+O salvo `mqdk-client-6hjnppjo` confirma a seleção de `biomesoplenty:snowblossom_grove`. O JAR do Biomes O’ Plenty usado no QA traz as features `trees_snowblossom_grove` e `flower_snowblossom_grove`. O perfil anterior cobria a ilha com blocos sólidos de neve. O novo deixa solo contínuo no interior e em áreas abrigadas das encostas, com neve nas faixas expostas. Em 30 perfis de cinco sais e seis raios, de 26% a 84% das colunas de Snowblossom passaram a ter grama no topo. Conferir em jogo a ocorrência de árvores e flores do bioma e a continuidade das áreas nevadas.
+
+Afrodite passa a ter três lóbulos assimétricos conectados à nuvem principal, reentrâncias no contorno, alturas variadas nas extremidades e camadas claras de neve, calcita e quartzo. O interior continua conectado para permitir a implantação dos marcos e o acesso aos cristais. Comparar a [referência do autor para as Nuvens](../../references/conceitos/sky_afrodite_nuvens.jpg) com uma vista oblíqua alta e outra lateral. Conferir a sustentação das descobertas nas saliências menores.
+
+O amostrador executou 210 perfis, incluindo 30 de Snowblossom, além dos 1.200 cortes radiais da Rosquinha. A filtragem dos espigões de Lush/Baleias e o enquadramento de baixo dos marcos dependem da principal. O QA2 ainda usou a câmera anterior e a feature apontada no QA1.
