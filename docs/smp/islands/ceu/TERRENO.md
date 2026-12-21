@@ -18,3 +18,13 @@ A comparação de 15 perfis Skyris fora do jogo manteve a área ocupada, a palet
 Na Rosquinha, o raio nominal é de 260 blocos. A borda interna fica aproximadamente entre 107 e 117 blocos do centro. A borda externa é calculada entre 248 e 262 blocos antes do recorte pela forma do terreno. A linha média do aro fica a cerca de 183 blocos. Use o terreno da seed para assentar a área completa da peça.
 
 A imagem do autor também mostra raízes vegetais, cipós suspensos e cachoeiras com saída para o vazio. O relevo nesta ordem resolve a forma rochosa. A implantação desses elementos precisa de uma etapa de decoração que confira apoios e controle o percurso da água. A pendência foi encaminhada à principal.
+
+## CI-2112-QA1 · Correções com os raios compactos
+
+A amostra do salvo `mqdk-client-whb54818` (seed 2235) confirma o centro vazio da Rosquinha e a continuidade da rocha nos pontos medidos do aro e de Mystic. Em Mystic, a coluna a (−58, +58) do centro contém rocha entre Y105 e Y168. O enquadramento do QA recuava 82 blocos a partir da primeira peça e baixava 24 blocos, o que pode colocar a câmera dentro do terreno. A principal recebeu um pedido para enquadrar as bases do lado de fora e incluir uma vista da Rosquinha centrada no atlas.
+
+O perfil novo usa a escala dos raios das vizinhas e mantém o afunilamento medido. Na Rosquinha de raio 140, a borda interna agora varia aproximadamente de 72 a 79 blocos. A externa varia de 134 a 142 blocos e a faixa média passa a cerca de 107. Os modelos de aro estão posicionados a cerca de 113–119 blocos do centro. Confirmar a área ocupada pelas peças na seed do QA.
+
+Em Lush e Baleias os morros procedurais têm menos altura. Os espigões da captura são compatíveis com `biomeswevegone:lush_rounded_rock`, feature de `lush_stacks` executada durante a decoração. A principal recebeu a identificação da feature para filtragem exclusiva no Céu. Em Afrodite, as nuvens passam a ter bordas lobuladas e relevos baixos, com pontas minerais e manchas pequenas de musgo em vez de grandes áreas roxas. A vegetação do bioma próprio foi encaminhada à principal.
+
+As 180 amostras de terreno fora do jogo cobriram raios de 45 a 125 blocos, com pelo menos 95% dos blocos de cada projeção ligados à massa principal em todos os perfis testados. Nas amostras de Baleias e Afrodite, todas as colunas ficaram ligadas à massa. Os 1.200 cortes radiais da Rosquinha confirmaram o furo e o aro nos dois raios testados, 140 e 260 blocos. A prova em jogo cabe à principal.
