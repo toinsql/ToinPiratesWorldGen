@@ -419,42 +419,43 @@ def biblical_angel():
 
 # Each entry describes a separate outcrop, with the tallest visible crystal first.
 # Crystal tuples contain x, z, base radius, height, x/z lean, and the clear-crystal flag.
+# Cascade tuples contain the z face, the x centre, the number of threads, and drop length.
 OUTCROPS = {
     "nuvens_cascata_dourada": (
-        (10, 8, 13),
+        (10, 8, 17),
         ((-3, 2, 3, 17, -2, 1, False), (3, 3, 2, 13, 2, 1, True),
          (-5, -2, 2, 9, -2, -1, False), (2, -1, 2, 8, 1, -1, False)),
-        ((-2, -1, 12), (1, 0, 9), (3, 1, 6)),
+        ((-1, -2, 4, 16), (1, 2, 3, 13)),
     ),
     "nuvens_buque_de_ametista": (
-        (8, 7, 4),
+        (8, 7, 10),
         ((-1, 0, 3, 17, 0, 1, False), (3, 1, 2, 12, 2, 1, False),
          (-4, 2, 2, 10, -2, -1, False), (0, -3, 1, 7, 0, -1, True)),
-        (),
+        ((1, -1, 3, 9), (-1, 2, 2, 7)),
     ),
     "espelhos_fonte_prismatica": (
-        (10, 9, 10),
+        (10, 9, 16),
         ((-5, 2, 2, 15, -2, 1, True), (3, 3, 2, 18, 2, -1, False),
          (4, -2, 2, 11, 1, -1, True), (-4, -3, 1, 8, -2, 0, False)),
-        ((-3, 0, 8), (0, 1, 9)),
+        ((-1, -3, 3, 15), (1, 3, 4, 12)),
     ),
     "espelhos_lascas_refletoras": (
-        (9, 6, 4),
+        (9, 6, 9),
         ((-3, 0, 2, 11, -2, 0, True), (1, 1, 3, 16, 3, -1, True),
          (5, 1, 2, 10, 2, 1, False), (-1, -3, 1, 7, -1, -2, False)),
-        (),
+        ((1, -2, 3, 8), (-1, 2, 2, 6)),
     ),
     "arco_iris_veio_luminoso": (
-        (11, 7, 12),
+        (11, 7, 17),
         ((-4, 1, 3, 15, -2, 1, True), (3, 2, 2, 12, 2, -1, True),
          (-1, -3, 2, 10, 1, -1, False), (6, 0, 1, 7, 2, 0, False)),
-        ((-4, 1, 7), (0, 0, 11), (3, 1, 9)),
+        ((-1, -3, 4, 16), (1, 3, 3, 14)),
     ),
     "arco_iris_corredor_de_quartzo": (
-        (11, 7, 3),
+        (11, 7, 9),
         ((-5, -2, 2, 13, -2, 1, True), (5, 2, 2, 14, 2, 0, True),
          (-4, 3, 2, 10, -2, 2, False), (5, -2, 1, 8, 2, -1, False)),
-        (),
+        ((-1, -4, 3, 8), (1, 4, 3, 7)),
     ),
 }
 
@@ -500,14 +501,22 @@ def outcrop(name):
         if (x, rise, z) in cells and (x, rise + 1, z) not in cells:
             bud = "amethyst_cluster" if x % 2 == 0 else "medium_amethyst_bud"
             put(cells, x, rise + 1, z, bud, facing="up", waterlogged="false")
-    if tails:
-        for x, offset, length in tails:
-            lip = -rz + 1 + offset
-            put(cells, x, rise, lip, "ochre_froglight")
+    # From the outer ledge, solid bands of glass trace the fall without placing water.
+    for face, center, threads, drop in tails:
+        for i in range(threads):
+            x = center - threads // 2 + i
+            edge = max(z for z in range(rz + 1) if (x, rise, face * z) in cells)
+            lip = face * (edge + 2 + i % 2)
+            for z in range(edge, abs(lip) + 1):
+                put(cells, x, rise, face * z, "ochre_froglight")
+            length = drop - (i + 1) % 3
             for y in range(rise - length, rise):
-                put(cells, x, y, lip - 1, "ochre_froglight" if (rise - y) % 3 == 1 else "yellow_stained_glass")
-                if (rise - y) % 4 == 2:
-                    put(cells, x, y, lip - 2, "glowstone")
+                material = "yellow_stained_glass"
+                if (rise - y + 2 * i) % 5 == 1:
+                    material = "ochre_froglight"
+                put(cells, x, y, lip, material)
+                if (rise - y + i) % 6 == 3:
+                    put(cells, x, y, lip + face, "glowstone")
     return cells
 
 
