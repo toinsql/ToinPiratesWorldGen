@@ -260,11 +260,29 @@ Cliente descartável `mqdk-client-x0_7xp0f` (seed 2235) iniciado com **23 IDs ef
 
 ## Rodada vigente
 
-### 20/12 · 18h40 · 109/109 INTEGRADAS (793 MODELOS) + 20 NOVOS CONCEITOS `PRINCIPALVEJA` + QA `LARIMAR-A` INICIADO
+### 20/12 · 23h05 · OPERAÇÃO FLASH SUPERFÍCIE 100% CONCLUÍDA — 154/154 ILHAS ATIVAS FECHADAS EM QA!
 
-- **Mar de Salmoura:** 45/45 CONCLUÍDAS (100%).
-- **Superfície Externa (Larimar + Heliotrópio + Américio + Selênio):** **109/109 IMPLEMENTADAS E INTEGRADAS** (`ilha-01` 18/18, `ilha-02` 18/18, `ilha-03` 18/18, `ilha-04` 18/18, `ilha-05` 19/19, `ilha-06` 18/18; 793 modelos únicos em `run/config/tpirateswg/smp-structures/outer_ilha_01..06.nbt`, 0 duplicatas, 0 modelos faltando, 0 blocos inválidos para MC 1.21.1).
-- **Patches integrados pela principal:** `NaturalChunkGenerator.applyBiomeDecoration` (`custom(chunk)` agora dispara `outerSeas.beforeVegetation` em `ilha_da_arvore_da_vida` e `ilha_do_vulcao`) + câmera dinâmica `NaturalClientQa.java` escalada por largura/altura do marco (9 fotos por ilha, sem câmera presa dentro de estruturas monumentais).
-- **Referências (`PRINCIPALVEJA`):** 20 novos conceitos de Heliotrópio importados para `docs/smp/references/conceitos/` (total: **38/91** conceitos prontos; originais 64 MB arquivados em `F:/Minecraft/PiratesWorldGen/conceitos-flow/principalveja_originais/`).
-- **Upgrade paralelo autorizado:** `FLASH-SUP-UPGRADE-03` (`ilha-03`) construindo 4 marcos próprios cinemáticos (`ilha_da_fonte`, `ilha_da_cachoeira`, `ilha_de_poseidon`, `ilha_das_sereias`), seguradas fora de `LARIMAR-A` para evitar reteste.
-- **Lote QA `LARIMAR-A` (14 ilhas, seed 2235, `--biomes`):** `ilha_de_gelo`, `ilha_iceberg`, `montanhas_de_gelo`, `ilha_nevada`, `ilha_de_neve`, `ilha_de_natal`, `ilha_da_nevoa`, `ilha_da_escalada`, `ilha_da_tempestade`, `ilha_eletrica`, `ilha_do_relogio`, `ilha_opalina`, `ilha_dos_magos`, `ilha_da_estrela`.
+- **RESULTADO GLOBAL DA SUPERFÍCIE:** **154 / 154 ilhas ativas concluídas, testadas em clientes descartáveis (`seed 2235`, `Gradle exit 0`, `0` retestes indevidos) e inspecionadas visualmente lado a lado:**
+  - **Mar de Salmoura:** **45 / 45** (`100%`, `fila-salmoura.json` — `9xh3du20`, `ukdlx2hk`, `5jw_xgrz`, `0swdpabv`, `ksguboy3`).
+  - **Mar de Larimar (únicas):** **29 / 29** (`100%`, excluída `ilha_real_larimar` por ordem do autor).
+  - **Mar de Heliotrópio (únicas):** **38 / 38** (`100%`, excluída `ilha_real_heliotropio` por ordem do autor).
+  - **Polo Américio:** **12 / 12** (`100%`).
+  - **Polo Selênio:** **12 / 12** (`100%`).
+  - **Repetíveis Larimar + Heliotrópio (`bioma_*`):** **18 / 18** (`100%`).
+- **Todas as 6 contas trabalhadoras (`ilha-01`..`ilha-06`) 100% encerradas:** `ilha-01` (`18/18`), `ilha-02` (`18/18`), `ilha-03` (`18/18`), `ilha-04` (`18/18`), `ilha-05` (`19/19`), `ilha-06` (`18/18`).
+- **Referências visuais (`docs/smp/references/conceitos/*.jpg`):** **91 / 91** conceitos únicos importados (18 Flow + 73 `PRINCIPALVEJA`; originais arquivados em `F:/Minecraft/PiratesWorldGen/conceitos-flow/principalveja_originais/`).
+- **Diretrizes específicas do autor (20/12) validadas em jogo:**
+  1. **Obese Crops na Árvore da Vida (`ilha_da_arvore_da_vida`):** frutos gigantes reais (`obese_crops:obese_apple`, `obese_golden_apple`, `obese_cocoa`) em `SmpLandmarks.tree()` validados em `ma5_zssj` (`--mod obese_crops --mod macu_lib`).
+  2. **Contorno de Caveira em `jaya`:** `SmpTerrain.SKULL` atualizado (crânio arredondado, duas baías oculares, lagoa nasal e mandíbula sul) validado em `ma5_zssj`.
+  3. **Desafio escalonado:** `SmpOuterSeas.spawnDefenders` ativo em todas as 109 ilhas externas (Larimar Tier 1 → Heliotrópio Tier 2 + `bastion_treasure` → Polos Tier 3 com Evokers/Wither Skeletons/Vindicators/Strays em diamante + Warden em `ilha_do_warden` + Elder Guardians nas abissais/submersas + `ancient_city`).
+  4. **Proteção anti-árvore universal pós-vegetação:** `SmpOuterSeas.afterVegetation` + `NaturalChunkGenerator.applyBiomeDecoration` eliminou árvores dentro de estruturas em 100% dos lotes.
+- **Os 7 lotes de QA da Superfície Externa (`seed 2235`, `Gradle exit 0`, `disallowed_origin: 0`):**
+  1. `LARIMAR-A` (`mqdk-client-phogz_j4`): 12 fechadas (`ilha_iceberg`, `ilha_de_natal`, `ilha_da_nevoa`, `ilha_da_escalada`, `ilha_do_relogio`, `ilha_opalina`, `ilha_dos_magos`, `ilha_da_estrela`, `ilha_da_fonte`, `ilha_da_cachoeira`, `ilha_de_poseidon`, `ilha_das_sereias`).
+  2. `LARIMAR-B` (`mqdk-client-2v0alwam`): 16/16 fechadas (11 restantes + 5 revalidadas pós-escudo anti-árvore / `icy_heights` em `ilha_de_gelo`).
+  3. `HELIOTROPIO-A` (`mqdk-client-ma5_zssj`, `--mod obese_crops --mod macu_lib`): 19/19 fechadas (`montanhas_de_gelo` fechando 29/29 Larimar + 18 Heliotrópio).
+  4. `HELIOTROPIO-B` (`mqdk-client-dz429ylo`, `--mod alexscaves --mod citadel`): 20/20 fechadas (`ilha_doce` até `ilha_dos_frutos_proibidos`, fechando 38/38 Heliotrópio).
+  5. `POLO AMÉRICIO` (`mqdk-client-6eoan1lv`): 12/12 fechadas (`ilha_do_warden` até `santuario_da_asa_norte`).
+  6. `POLO SELÊNIO` (`mqdk-client-i9lcft1z`): 12/12 fechadas (`ilha_radioativa` até `santuario_da_asa_sul`, fechando 91/91 únicas).
+  7. `REPETÍVEIS-06` (`mqdk-client-b6mft8u3`): 18/18 fechadas (9 Larimar + 9 Heliotrópio, pranchas `_MEGA_REPETIVEIS_LARIMAR_9.jpg` e `_MEGA_REPETIVEIS_HELIOTROPIO_9.jpg`).
+- **Atlas final:** `F:/Minecraft/PiratesWorldGen/smp-qa/galeria/index.html` (`3.296` imagens totais). `master` preservado limpo em `dd08e3a`; todas as entregas integradas em `codex/integracao-salmoura-1912`.
+- **Itens mantidos adiados por decisão explícita do autor:** `ilha_real_larimar`, `ilha_real_heliotropio`, `ilha_do_queijo`, `ilha_coco`, extras de `QA_SALMOURA_ATIVIDADES.md`, LOD/mapas completos e reinos não-superfície (Céu/Inferno). Aguardando decisão do autor sobre o próximo passo (merge na `master` / build JAR / próximos reinos).

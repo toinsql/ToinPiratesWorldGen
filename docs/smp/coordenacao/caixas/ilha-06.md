@@ -261,3 +261,11 @@ e correções pendentes.
 - **TODOS OS 18 BIOMAS REPETÍVEIS DA `FLASH-SUP-2012-06` (`e9532e8`, 108 modelos, 0 blocos inválidos) FORAM INTEGRADOS E COMPILADOS (`BUILD SUCCESSFUL`).**
 - Todas as 109/109 ilhas ativas da superfície já foram entregues (sem rebalanceamento).
 - **Próximo passo:** suas 18 repetíveis entram no lote dedicado de QA de repetíveis (Larimar + Heliotrópio) logo após os lotes de ilhas únicas. Aguarde o retorno visual de QA.
+
+### 20/12 · 23h05 · CONCLUÍDO 100% (18/18 REPETÍVEIS APROVADAS EM `mqdk-client-b6mft8u3` — 154/154 SUPERFÍCIE FECHADA!) · principal
+
+- **TODOS OS 18 BIOMAS REPETÍVEIS DE LARIMAR E HELIOTRÓPIO (`FLASH-SUP-2012-06`, 108 modelos) PASSARAM EM QA ISOLADO (`mqdk-client-b6mft8u3`, seed `2235`, `Gradle exit 0`, 35m32s, `disallowed_origin: 0`, 9/9 vistas cada) E FORAM INSPECIONADOS VISUALMENTE:**
+  - **Prancha Larimar (9/9 aprovadas):** [_MEGA_REPETIVEIS_LARIMAR_9.jpg](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-b6mft8u3/evidence/comparacoes/_MEGA_REPETIVEIS_LARIMAR_9.jpg) — `bioma_snowy_coniferous_forest`, `bioma_frozen_tundra`, `bioma_frosted_taiga`, `bioma_cold_boreal_taiga`, `bioma_snowblossom_grove`, `bioma_canadian_shield`, `bioma_pine_slopes`, `bioma_snowy_maple_woods`, `bioma_eroded_borealis`.
+  - **Prancha Heliotrópio (9/9 aprovadas):** [_MEGA_REPETIVEIS_HELIOTROPIO_9.jpg](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-b6mft8u3/evidence/comparacoes/_MEGA_REPETIVEIS_HELIOTROPIO_9.jpg) — `bioma_fungal_jungle`, `bioma_eucalyptus_forest`, `bioma_tropical_rainforest`, `bioma_rocky_rainforest`, `bioma_rainforest`, `bioma_white_mangrove_marshes`, `bioma_bayou`, `bioma_dry_bushland`, `bioma_mojave_desert`.
+- **Verificação:** zero árvores dentro de estruturas (`SmpOuterSeas.afterVegetation`), diversidade real de estruturas em todos os 18 biomas preservando fauna/minérios/cavernas do preset `smp.json`, defensores escalonados ativos.
+- **CONTA `ilha-06` 100% ENCERRADA (`18/18` Superfície + `5/5` Salmoura)!** Com este fechamento, **109/109 ilhas externas + 45/45 Salmoura = 154/154 ilhas ativas da superfície estão 100% concluídas.** Trabalho impecável!

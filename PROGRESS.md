@@ -1666,3 +1666,23 @@ Alterações de construção nas branches, incluindo correções e trabalho post
 - **Correções da principal no motor:** `NaturalChunkGenerator.applyBiomeDecoration` agora dispara `outerSeas.beforeVegetation` também nas ilhas `custom` da superfície (`ilha_da_arvore_da_vida` e `ilha_do_vulcao`); `NaturalClientQa.java` ganhou enquadramento dinâmico para `outerSeas` (9 vistas por ilha escaladas pelo tamanho do marco).
 - **Conceitos (`PRINCIPALVEJA`):** 20 novas imagens de Heliotrópio (`ilha_do_vulcao` até `ilha_do_egito`) importadas em `docs/smp/references/conceitos/*.jpg` (total 38/91; 64 MB originais arquivados em `F:/Minecraft/PiratesWorldGen/conceitos-flow/principalveja_originais/`).
 - **Próxima ação:** `ilha-03` executando upgrade rápido de 4 marcos cinemáticos (`ilha_da_fonte`, `ilha_da_cachoeira`, `ilha_de_poseidon`, `ilha_das_sereias`); principal rodando QA `LARIMAR-A` (14 ilhas, seed `2235`) em ciclo de 5 minutos.
+
+
+### 2026-12-20 · 23h05 · OPERAÇÃO FLASH SUPERFÍCIE 100% CONCLUÍDA — 154/154 ILHAS ATIVAS FECHADAS EM QA!
+- **FECHAMENTO GLOBAL DA SUPERFÍCIE (`154/154` ativas — `100%`):**
+  - **Mar de Salmoura:** `45/45` fechadas (`fila-salmoura.json`, 5 lotes QA: `9xh3du20`, `ukdlx2hk`, `5jw_xgrz`, `0swdpabv`, `ksguboy3`).
+  - **Mar de Larimar (únicas):** `29/29` fechadas (`phogz_j4`, `2v0alwam`, `ma5_zssj`; `ilha_real_larimar` excluída pelo autor).
+  - **Mar de Heliotrópio (únicas):** `38/38` fechadas (`ma5_zssj`, `dz429ylo`; `ilha_real_heliotropio` excluída pelo autor).
+  - **Polo Américio:** `12/12` fechadas (`6eoan1lv`, 17m26s).
+  - **Polo Selênio:** `12/12` fechadas (`i9lcft1z`, 19m00s — fechando `91/91` únicas externas).
+  - **Repetíveis Larimar + Heliotrópio (`bioma_*`):** `18/18` fechadas (`b6mft8u3`, 35m32s, `Gradle exit 0`, `disallowed_origin: 0`, 9/9 vistas cada; pranchas `_MEGA_REPETIVEIS_LARIMAR_9.jpg` e `_MEGA_REPETIVEIS_HELIOTROPIO_9.jpg` inspecionadas visualmente com 0 árvores dentro de estruturas).
+- **Diretrizes específicas do autor (20/12) entregues e verificadas em jogo (`2fd6563` → final):**
+  - **91/91 referências únicas** importadas (`docs/smp/references/conceitos/*.jpg`, originais arquivados em `F:/Minecraft/PiratesWorldGen/conceitos-flow/principalveja_originais/`).
+  - **Proteção anti-árvore universal pós-vegetação (`SmpOuterSeas.afterVegetation` + `NaturalChunkGenerator.applyBiomeDecoration`):** zero árvores dentro de estruturas em todos os 109 perfis externos.
+  - **Obese Crops em `ilha_da_arvore_da_vida` (`SmpLandmarks.tree`):** `obese_crops:obese_apple`, `obese_golden_apple` e `obese_cocoa` verificados com `--mod obese_crops --mod macu_lib` em `ma5_zssj`.
+  - **Contorno de caveira em `jaya` (`SmpTerrain.SKULL`):** crânio arredondado, baías oculares, lagoa nasal e mandíbula sul verificados em `ma5_zssj`.
+  - **Desafio escalonado (`SmpOuterSeas.spawnDefenders` + `SmpEcology`):** defensores hostis persistentes por mar (Larimar Tier 1 → Heliotrópio Tier 2 + `bastion_treasure` → Polos Tier 3 com armadura de diamante + Warden em `ilha_do_warden` + Elder Guardians nas abissais/submersas + `ancient_city`).
+  - **Solo glacial em `ilha_de_gelo` (`smp.json`):** `regions_unexplored:icy_heights` validado em `2v0alwam`.
+  - **Câmera dinâmica outerSeas (`NaturalClientQa.java`):** enquadramento proporcional ao marco dentro do raio de 11 chunks (`pDist <= 62`, `seaLookZ <= 82`), zero timeouts.
+- **Todas as 6 contas (`ilha-01`..`ilha-06`) 100% encerradas.** Atlas final: `F:/Minecraft/PiratesWorldGen/smp-qa/galeria/index.html` (`3.296` imagens). `master` preservado limpo em `dd08e3a`; tudo consolidado em `codex/integracao-salmoura-1912`.
+- **Pendências deliberadamente adiadas pelo autor:** `ilha_real_larimar`, `ilha_real_heliotropio`, `ilha_do_queijo`, `ilha_coco`, extras de `docs/smp/qa/reports/QA_SALMOURA_ATIVIDADES.md`, LOD/mapas completos e reinos não-superfície (Céu e Inferno). Próximo passo: decisão do autor (merge na `master` / build release JAR / testes em jogo / próximos reinos).
