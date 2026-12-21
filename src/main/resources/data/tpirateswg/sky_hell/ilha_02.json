@@ -1,4 +1,234 @@
 {
-  "sky": [],
+  "sky": [
+    {
+      "id": "ilha_da_lua",
+      "loot": "minecraft:chests/end_city_treasure",
+      "pieces": [
+        {
+          "model": "mb_lunar_lab",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 0,
+          "turn": 2,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 12,
+          "mode": "floating",
+          "y": 151
+        },
+        {
+          "model": "mb_lunar_corridor",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 97,
+          "mode": "floating",
+          "y": 151,
+          "turn": 0
+        },
+        {
+          "model": "mb_lunar_observatory",
+          "library": "sky_hell_ilha_02",
+          "dx": 100,
+          "dz": -20,
+          "turn": 0,
+          "support": "minecraft:calcite",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [],
+      "pickDiscoveries": 0
+    },
+    {
+      "id": "ilha_das_baleias_voadoras",
+      "loot": "minecraft:chests/shipwreck_supply",
+      "pieces": [
+        {
+          "model": "mb_whale_sanctuary",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:stripped_birch_log",
+          "supportDepth": 12
+        },
+        {
+          "model": "mb_whale_north",
+          "library": "sky_hell_ilha_02",
+          "dx": 125,
+          "dz": -65,
+          "turn": 0,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 12,
+          "mode": "floating",
+          "y": 195
+        },
+        {
+          "model": "mb_whale_south",
+          "library": "sky_hell_ilha_02",
+          "dx": -125,
+          "dz": 55,
+          "turn": 2,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 12,
+          "mode": "floating",
+          "y": 202
+        },
+        {
+          "model": "mb_whale_young",
+          "library": "sky_hell_ilha_02",
+          "dx": 15,
+          "dz": 135,
+          "turn": 1,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 12,
+          "mode": "floating",
+          "y": 190
+        }
+      ],
+      "discoveries": [],
+      "pickDiscoveries": 0
+    },
+    {
+      "id": "estaleiro_das_nuvens",
+      "loot": "minecraft:chests/shipwreck_supply",
+      "pieces": [
+        {
+          "model": "mb_cloud_dock",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:polished_andesite",
+          "supportDepth": 24
+        }
+      ],
+      "discoveries": [],
+      "pickDiscoveries": 0
+    },
+    {
+      "id": "ilha_do_deus_do_mar_branco",
+      "loot": "minecraft:chests/end_city_treasure",
+      "pieces": [
+        {
+          "model": "mb_white_temple",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 12
+        },
+        {
+          "model": "mb_white_trial",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": -96,
+          "turn": 0,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [],
+      "pickDiscoveries": 0
+    },
+    {
+      "id": "arena_celestial",
+      "loot": "minecraft:chests/bastion_treasure",
+      "pieces": [
+        {
+          "model": "mb_celestial_arena",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:polished_blackstone_bricks",
+          "supportDepth": 12
+        },
+        {
+          "model": "mb_celestial_stands",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 58,
+          "turn": 0,
+          "support": "minecraft:polished_blackstone_bricks",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [
+        {
+          "model": "mb_celestial_armory",
+          "library": "sky_hell_ilha_02",
+          "minRadius": 85,
+          "maxRadius": 125,
+          "turn": -1,
+          "support": "minecraft:polished_blackstone_bricks",
+          "supportDepth": 10
+        }
+      ],
+      "pickDiscoveries": 1
+    },
+    {
+      "id": "arena_glacial",
+      "loot": "minecraft:chests/ancient_city",
+      "pieces": [
+        {
+          "model": "mb_ice_arena",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:packed_ice",
+          "supportDepth": 20
+        },
+        {
+          "model": "mb_glacial_stands",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 94,
+          "turn": 0,
+          "support": "minecraft:packed_ice",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [
+        {
+          "model": "mb_glacial_refuge",
+          "library": "sky_hell_ilha_02",
+          "minRadius": 100,
+          "maxRadius": 137,
+          "turn": -1,
+          "support": "minecraft:packed_ice",
+          "supportDepth": 10
+        }
+      ],
+      "pickDiscoveries": 1
+    },
+    {
+      "id": "final_do_arco_iris",
+      "loot": "minecraft:chests/buried_treasure",
+      "pieces": [
+        {
+          "model": "mb_rainbow_end",
+          "library": "sky_hell_ilha_02",
+          "dx": 0,
+          "dz": 0,
+          "turn": 0,
+          "support": "minecraft:smooth_quartz",
+          "supportDepth": 12
+        }
+      ],
+      "discoveries": [
+        {
+          "model": "mb_rainbow_grove",
+          "library": "sky_hell_ilha_02",
+          "minRadius": 72,
+          "maxRadius": 110,
+          "turn": -1,
+          "support": "minecraft:calcite",
+          "supportDepth": 10
+        }
+      ],
+      "pickDiscoveries": 1
+    }
+  ],
   "hell": []
 }

@@ -1,0 +1,10 @@
+# Ilha das Baleias Voadoras · CI-2112-02
+
+§9.7 e referência do autor pendente. Ocupação pontual de observação e ninho, sem cidade. Baía aérea com baleia adulta colossal e duas formas menores diferentes.
+
+- **Peças:** `mb_whale_north` reconstruída com oito segmentos genuínos do mod Sky Whale Ship (body1/2, back1/2, front1/2, top1/2); `mb_whale_south` de whalelight + whalelightfront; `mb_whale_young` de whaleship + whaleshipfront. Conectores opostos do NBT determinam deslocamentos de 48 blocos, braços superiores deslocados x=22/y=48. Não são clones de uma aeronave. `mb_whale_sanctuary` contém ninho duplo, pavilhão, mirante com passarela aberta para observação e suprimentos.
+- **Fontes:** mod `sky_whale_ship-neoforge-1.21.1.jar` (prévia da variante antiga 9d7499e0…; faltava a criatura inteira). Hybrid Aquatic `whale_fall_1` é ossada de fundo marinho, descartada. Nos oito acervos e Structure Pack não localizei santuário de baleia aérea. As consultas [Phantom](https://market.phantom-node.com/), [Minecraft Schematics](https://www.minecraft-schematics.com/), [Shulkr](https://www.shulkr.com/en/schematics), [Bloxelizer Airship](https://bloxelizer.com/schematics/category/vehicles/page/2) retornaram sobretudo veículos e plataformas comuns; não importados. Santuário próprio provisório em madeira clara, toldo e vegetação.
+- **Percurso:** chegar no pavilhão e escolher mirante ou ninho; identificar e visitar diferentes baleias com transporte do céu. Voltar para coleta de suprimentos.
+- **Prova:** confirmar no jogo a continuidade de cada montagem, altura, separação das três estruturas, ausência de pináculos genéricos cortando a silhueta e vista desobstruída do mirante. A principal/ilha-06 deve tratar o relevo em Java.
+
+Ferramenta de ficha `tools/smp_island.py` executada para este ID e interrompida pela asserção global de 207 IDs do preset; usei REFERENCIAS.md, MASTER_PLAN §9.7/9.8 e preset diretamente. Prévia offline em F:/Minecraft/PiratesWorldGen/ilha-02-ceu-build/build/ci-previews. A aprovação visual no mundo permanece com a principal.
