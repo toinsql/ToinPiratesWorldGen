@@ -156,6 +156,16 @@ public class tpirateswg {
         }
     }
 
+    /** O Inferno fica no Overworld, onde piglins, brutes e hoglins virariam zumbis em 15 s. */
+    @SubscribeEvent
+    public void onHellNative(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (!(event.getLevel() instanceof net.minecraft.server.level.ServerLevel level)
+                || !(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen)
+                || !SmpHell.active(gen.naturalBiomes(), event.getEntity().getBlockX())) return;
+        if (event.getEntity() instanceof net.minecraft.world.entity.monster.piglin.AbstractPiglin piglin) piglin.setImmuneToZombification(true);
+        else if (event.getEntity() instanceof net.minecraft.world.entity.monster.hoglin.Hoglin hoglin) hoglin.setImmuneToZombification(true);
+    }
+
     @SubscribeEvent
     public void onLevelTick(net.neoforged.neoforge.event.tick.LevelTickEvent.Post event) {
         if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel serverLevel) {

@@ -30,7 +30,7 @@ import org.joml.Vector3d;
 final class SmpVolcanoGateQa {
     private enum Mode { SHIP, BOAT }
     private static Mode mode = Mode.SHIP;
-    private static int stage, ticks, boatId = -1, offDeck, idle;
+    private static int stage, ticks, boatId = -1, offDeck, idle, serverTick;
     private static ServerSubLevel ship;
     private static boolean done, tunnelShot, smokeShot, vistaShot, chuteShot;
     private static double lowest = 999;
@@ -61,7 +61,10 @@ final class SmpVolcanoGateQa {
         if (stage >= 3) {
             lowest = Math.min(lowest, player.getY());
             if (player.getY() < -60) return fail(client, tag + " caiu abaixo do mapa em " + player.position());
-            offDeck = aboard ? 0 : offDeck + 1;
+            // Conta ticks do servidor: com ele travado, o rastreio do jogador nao tem como atualizar.
+            if (aboard) offDeck = 0;
+            else if (serverTick != server.getTickCount()) offDeck++;
+            serverTick = server.getTickCount();
             // O Sable pode perder o rastreio por um instante; reprova se durar mais de 2 s.
             if (offDeck > 40) return fail(client, tag + ": tripulante saiu do veiculo em " + player.position());
             if (ticks % 40 == 0)
@@ -145,7 +148,7 @@ final class SmpVolcanoGateQa {
             }
             case 8 -> {
                 if (ticks == 40) grab(client, prefix + "-ilha_do_vulcao-garganta_" + tag + "_volta.png");
-                if (ticks > 50) {
+                if (ticks > 160) {
                     LogUtils.getLogger().warn("SMP volcano gate QA {} passed (lowest y {})", tag, lowest);
                     if (mode == Mode.SHIP) {
                         mode = Mode.BOAT; stage = 0; ticks = 0; lowest = 999;

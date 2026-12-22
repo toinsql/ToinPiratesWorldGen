@@ -371,6 +371,10 @@ public class ModCommands {
                     by = SmpVolcanoGate.inHellGorge(chart, bx, bz) ? 62 : SmpHell.floor(gen.naturalBiomes(), bx, bz);
                     for (int[] s : new int[][]{{2, 0}, {-2, 0}, {0, 2}, {0, -2}})
                         if (by >= 64 && Math.abs(SmpHell.floor(gen.naturalBiomes(), bx + s[0], bz + s[1]) - by) > 2) by = 62;
+                    // Longe dos moradores: nenhuma estrutura no ponto nem a 32 blocos (fosseis nao contam).
+                    for (int[] s : new int[][]{{0, 0}, {32, 0}, {-32, 0}, {0, 32}, {0, -32}})
+                        if (by >= 64 && level.structureManager().getAllStructuresAt(new net.minecraft.core.BlockPos(bx + s[0], by, bz + s[1])).keySet().stream()
+                                .anyMatch(st -> !(st instanceof net.minecraft.world.level.levelgen.structure.structures.NetherFossilStructure))) by = 62;
                 }
                 tx = bx; tz = bz; ty = by + 1;
             }

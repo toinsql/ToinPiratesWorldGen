@@ -447,7 +447,8 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     @Override
     public WeightedRandomList<SpawnerData> getMobsAt(Holder<Biome> biome, StructureManager structures,
                                                        MobCategory category, BlockPos pos) {
-        if (source.chart()!=null) {
+        // Aneis do Inferno: criaturas do proprio bioma e das estruturas (blazes e esqueletos wither na fortaleza).
+        if (source.chart()!=null && !hellRing(new net.minecraft.world.level.ChunkPos(pos))) {
             var ids = SmpEcology.species(source,pos);
             if (ids!=null) return ecology.spawns(ids,category,biome.value().getMobSettings());
         }
