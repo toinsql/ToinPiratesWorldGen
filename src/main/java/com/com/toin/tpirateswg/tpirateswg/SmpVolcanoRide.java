@@ -337,6 +337,8 @@ public final class SmpVolcanoRide {
     }
 
     private static Carrier carrier(ServerPlayer player) {
+        // Quem vai no assento invisível de um navio em viagem já está sendo levado por essa viagem.
+        if (player.getVehicle() != null && player.getVehicle().getTags().contains("tpirateswg_volcano_seat")) return null;
         if (ModList.get().isLoaded("sable")) {
             try {
                 if (Sable.HELPER.getTrackingOrVehicleSubLevel(player) instanceof ServerSubLevel ship) return new ShipCarrier(ship);
