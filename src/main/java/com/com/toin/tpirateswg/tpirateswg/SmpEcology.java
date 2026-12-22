@@ -236,7 +236,8 @@ final class SmpEcology {
         var candidates=source.chart().definition(island).surfaceMobs();
         // As lendas já moram na ilha: Saci, Mapinguari, Cuca, Mula e Capelobo aparecem de dia e de noite.
         boolean legends=source.chart().definition(island).id().equals("ilha_do_folclore") && Math.floorMod(salt>>20,3)!=0;
-        if(legends) candidates=candidates.stream().filter(c->c.getNamespace().equals("brazil_legends")).toList();
+        if(legends) candidates=candidates.stream().filter(c->c.getNamespace().equals("brazil_legends"))
+                .flatMap(c->java.util.Collections.nCopies(c.getPath().equals("saci_perere")?3:1,c).stream()).toList();
         if(candidates.isEmpty()) return;
         var id=switch(k) {
             case SmpTerrain.MAPLES -> ResourceLocation.parse("crittersandcompanions:red_panda");

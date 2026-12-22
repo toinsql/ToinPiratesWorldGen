@@ -14,7 +14,8 @@
     "SmpOutpostGuardMixin",
     "StudioListPoolAccessor",
     "StudioPoolElementAccessor",
-    "StudioTemplatePieceAccessor"
+    "StudioTemplatePieceAccessor",
+    "UnloadLoopMixin"
   ],
   "client": [
     "HellLightMixin",

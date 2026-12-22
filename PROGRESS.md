@@ -1775,3 +1775,10 @@ Alterações de construção nas branches, incluindo correções e trabalho post
 - Fotos fora do alvo (câmera errada, ilha igual) de palhaços, pirata, fortaleza e Poseidon foram movidas para `evidence/fora-do-alvo/` das rodadas `3wuynjbn`, `_bnb971g` e `h3kz_zx7`, e refeitas com a câmera certa. Não houve mudança nas ilhas entre as duas fotos.
 - Pendente de desempenho: o planejador dos Palhaços leva cerca de 90 s em segundo plano (`SmpClownPlacement`), e três peças pequenas não acharam encaixe (bilheteria, máscara, cogumelo).
 - Não exercitado em sobrevivência: avalanches, frio, doenças, tração dos redemoinhos, placas de teleporte, guardas de ouro, log pose lento e sons.
+
+## 22/12/2026 · 19h15 · principal · Remake da superfície (fechamento)
+- Vistos depois da correção: Dunas vermelhas, Little Garden, Selva Exótica, miragens, parque, árvore da vida, mão, cabeça para baixo, redemoinho de areia, cactos finados, arco-íris. Folclore com 11 Sacis, Mapinguari, Cuca, Mula e Capelobo no mundo salvo.
+- O tornado foi visto só na primeira rodada, de câmera baixa. O horário maluco e o log pose da Ilha do Relógio não foram cronometrados.
+- **Travamento ao sair do mundo.** Dois clientes ficaram presos em "Saving worlds" (`1aterezm` e `qcn8stme`). O laço de `ChunkMap.processUnloads` nunca termina quando um chunk ainda está gerando na hora de fechar. `UnloadLoopMixin` limita cada passada ao que já estava na fila.
+- Quedas `c6qhcb2p` e `kcqyjvpe` foram falta de memória virtual do Windows. O disco C: tinha 1 a 3 GB livres.
+- Fechamento retestado com `UnloadLoopMixin` no Folclore (`_r37red2`): mundo salvo em 6 s, sem travar. Um teste só.
