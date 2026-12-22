@@ -139,6 +139,12 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     static final ThreadLocal<Boolean> HELL_HEIGHT_READ = ThreadLocal.withInitial(() -> false);
 
     /** Aneis externos do Inferno (fora do Nucleo e do canal do rio). */
+    /** Todo o Inferno fora do Nucleo, com as margens do rio e a garganta. */
+    private boolean nativeHellMobs(BlockPos pos) {
+        return SmpHell.active(source, pos.getX())
+                && Math.hypot(pos.getX() - source.chart().hellCoreX, pos.getZ() - source.chart().hellCoreZ) >= SmpAtlas.HELL_RING;
+    }
+
     boolean hellRing(net.minecraft.world.level.ChunkPos cp) {
         var chart = source.chart();
         if (chart == null || chart.atlas.version() != 2) return false;
@@ -448,7 +454,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     public WeightedRandomList<SpawnerData> getMobsAt(Holder<Biome> biome, StructureManager structures,
                                                        MobCategory category, BlockPos pos) {
         // Aneis do Inferno: criaturas do proprio bioma e das estruturas (blazes e esqueletos wither na fortaleza).
-        if (source.chart()!=null && !hellRing(new net.minecraft.world.level.ChunkPos(pos))) {
+        if (source.chart()!=null && !nativeHellMobs(pos)) {
             var ids = SmpEcology.species(source,pos);
             if (ids!=null) return ecology.spawns(ids,category,biome.value().getMobSettings());
         }

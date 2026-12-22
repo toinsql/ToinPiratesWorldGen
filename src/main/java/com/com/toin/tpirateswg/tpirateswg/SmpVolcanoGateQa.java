@@ -30,7 +30,8 @@ import org.joml.Vector3d;
 final class SmpVolcanoGateQa {
     private enum Mode { SHIP, BOAT }
     private static Mode mode = Mode.SHIP;
-    private static int stage, ticks, boatId = -1, offDeck, idle, serverTick;
+    /** TPQA=1 no ambiente: confere só o teleporte, sem refazer a travessia. */
+    private static int stage = System.getenv("TPQA") != null ? 20 : 0, ticks, boatId = -1, offDeck, idle, serverTick;
     private static ServerSubLevel ship;
     private static boolean done, tunnelShot, smokeShot, vistaShot, chuteShot;
     private static double lowest = 999;
@@ -229,7 +230,13 @@ final class SmpVolcanoGateQa {
             server.getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(4), "pirates tp inferno");
             LogUtils.getLogger().warn("SMP tp inferno sent to {}", player.position());
         });
-        if (ticks == 200) {
+        if (ticks % 10 == 0) server.execute(() -> {
+            var hit = player.getLastDamageSource();
+            LogUtils.getLogger().warn("SMP tp inferno t={} server={} client={} v={} hp={} hit={} by={} vehicle={} effects={}", ticks, player.position(),
+                    client.player.position(), client.player.getDeltaMovement(), player.getHealth(), hit == null ? null : hit.getMsgId(),
+                    hit == null ? null : hit.getEntity(), player.getVehicle(), player.getActiveEffects());
+        });
+        if (ticks == 160) { // antes de a fauna poder interferir: aqui se confere o lugar, não o combate
             grab(client, prefix + "-anel_luxuria-tp_inferno.png");
             server.execute(() -> {
                 var level = player.serverLevel();
