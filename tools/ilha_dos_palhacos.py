@@ -180,107 +180,156 @@ def arena():
 
 
 def face(z, interior=False):
-    for x in range(-10, 11):
-        for y in range(1, 20):
-            if (x / 10.5) ** 2 + ((y - 10) / 10.5) ** 2 > 1:
+    art = ["....RRRRRRRRRRR....", "..RRRWWWWWWWWWRRR..", ".RRWWWWWWWWWWWWWRR.", ".RWWWKKWWWWWKKWWWR.", "RRWWWWKKWWWKKWWWWRR", "RWWKKKKWWWWWKKKKWWR",
+           "RWWKKLKWRRRWKLKKWWR", "RWWWKKWRRRRRWKKWWWR", "RWWWWWWRRRRRWWWWWWR", "RRWWWWWWRRRWWWWWWRR", ".RWWWWWWWWWWWWWWWR.", ".RRWWTWTWTWTWTWWRR.", "..RRR.........RRR.."]
+    colors = {"R": PURPLE if interior else RED, "W": "white_concrete", "K": "black_concrete", "L": "shroomlight", "T": "smooth_quartz"}
+    for r, line in enumerate(art):
+        for c, ch in enumerate(line):
+            if ch == ".":
                 continue
-            if y <= 7 and abs(x) <= (5 if y > 4 else 6):
-                continue
-            state = "white_concrete" if abs(x) < 9 else RED
-            if 8 <= y <= 10 and abs(x) < 8:
-                state = "red_nether_bricks" if y == 10 else RED
-                if y == 8 and x in (-5, -3, -1, 1, 3, 5):
-                    state = "smooth_quartz"
-            if 12 <= y <= 14 and 3 <= abs(x) <= 7:
-                state = STONE if y != 13 or abs(x) != 5 else ("redstone_block" if interior else "shroomlight")
-            if 12 <= y <= 15 and abs(x) <= 2:
-                state = "red_concrete"
-            if y >= 16:
-                state = PURPLE if interior else RED
-            if interior and y == 16:
-                state = GOLD
-            put(x, y, z, state)
-            if abs(x) <= 2 and 12 <= y <= 15:
-                put(x, y, z + 1, state)
-    for x in (-7, 7):
-        for y in (2, 5, 9):
-            put(x, y, z + 1, "shroomlight")
+            x, y = c - 9, 20 - r
+            nose = ch == "R" and abs(x) <= 2 and 10 <= y <= 14
+            put(x, y, z, "red_concrete" if nose else colors[ch])
+            if z < 38 and (nose or ch == "K" and y == 17):
+                put(x, y, z + 1, "red_concrete" if nose else "white_concrete")
+    for x in (-8, 8):
+        for y in range(1, 9):
+            put(x, y, z, BEAM)
+        put(x, 5, z + 1, "shroomlight")
 
 
 def facade():
+    """Fachada da prancha do autor: rosto na boca de cena, lona em gomos, torres, arco e esfera negra."""
+    for x in range(-12, 13):
+        for z in range(27, 38):
+            put(x, 0, z, "deepslate_bricks" if abs(x) >= 5 else "red_terracotta" if abs(x) >= 3 else "polished_andesite")
+    # Corredor iluminado atras do rosto.
+    for z in range(29, 36):
+        for x in range(-9, 10):
+            for y in range(1, 12):
+                d = max(abs(x) / 8.4, 0) ** 2.6 + (y / 10.4) ** 2.6
+                if .8 < d <= 1.35:
+                    put(x, y, z, BEAM if (z % 3 == 0) else TRIM)
+        if z % 3 == 0:
+            for x in (-6, 6):
+                put(x, 5, z, "shroomlight")
+            put(0, 9, z, "lantern;hanging=true")
+    # Lona em gomos: desce do alto da fachada para a barra dourada em cada vao.
     for x in range(-37, 38):
-        wing = abs(x)
-        if wing >= 9:
-            for z in range(21, min(38, 37 - max(0, (wing - 29) // 2)) + 1):
-                rise = round(17 - 4 * ((wing - 26) / 16) ** 2 - (z - 24) * .32)
-                cloth = RED if (wing + (z - 21) // 2) // 3 % 2 == 0 else WHITE
-                put(x, rise, z, cloth)
-                put(x, rise - 1, z, cloth)
-                if z >= 34:
-                    put(x, rise - 2, z, GOLD if (x + z) % 4 else TRIM)
-        if abs(x) <= 12:
-            for z in range(27, 38):
-                put(x, 0, z, "deepslate_bricks" if abs(x) >= 5 else "red_terracotta")
-        if 10 <= wing <= 34:
-            for y in range(2, 11):
-                if wing in (13, 14, 22, 23, 32, 33):
-                    put(x, y, 35, TRIM if wing % 2 == 0 else BEAM)
-                elif wing <= 20:
-                    put(x, y, 35, WHITE if wing % 4 < 2 else RED)
-            if wing % 5 == 0:
-                put(x, 4, 35, "lantern")
+        w = abs(x)
+        if w < 9:
+            continue
+        if w <= 23:
+            t = (w - 9) / 14
+            top = 23 - 5.5 * sin(pi * t) + 1.5 * t
+            hem = 13.5 - 5 * t
+        else:
+            t = (w - 23) / 14
+            top = 24.5 - 11 * t ** .8 - 2.4 * sin(pi * t)
+            hem = 8.5 + 3.8 * t
+        top, hem = round(top), round(hem)
+        for y in range(hem, top + 1):
+            k = (y - hem) / max(1, top - hem)
+            z = round(37 - 7 * k ** 1.5 - max(0, w - 24) * .26)
+            slant = w + round((top - y) * (.55 if w <= 23 else -.4))
+            cloth = GOLD if y == hem else RED if slant // 3 % 2 == 0 else WHITE
+            put(x, y, z, cloth)
+            put(x, y, z - 1, cloth)
+        # Parede funda em pedra e madeira, vista por baixo da lona.
+        for y in range(1, hem):
+            put(x, y, 33 - max(0, w - 28) // 3, BEAM if w % 6 == 0 else STONE if w > 24 else TRIM)
+        if w % 6 == 3:
+            put(x, 4, 34 - max(0, w - 28) // 3, "lantern")
+            put(x, 3, 34 - max(0, w - 28) // 3, "spruce_fence")
+        if 25 <= w <= 34:
+            put(x, 1, 36, "spruce_fence")
+            if w % 4 == 1:
+                put(x, 1, 36, BEAM)
+                put(x, 2, 36, "lantern")
+    # Capuz listrado em volta do rosto.
+    for z in range(31, 38):
+        grow = (37 - z) * .22
+        for x in range(-13, 14):
+            for y in range(1, 23):
+                d = hypot(x / (12.2 - grow * .4), max(0, y - 9) / (11.2 + grow))
+                if .9 < d <= 1.07:
+                    seg = round(atan2(max(0, y - 9), x) * 13 / pi) if y > 9 else y // 2 + 40
+                    put(x, y, z, RED if seg % 2 == 0 else WHITE)
     face(37)
-    for x in (-23, 23):
-        upright(x, 35, 28, BEAM)
-        upright(x - 1, 35, 25, TRIM, 17)
-        upright(x + 1, 35, 25, TRIM, 17)
-        for y in (6, 10, 20, 26):
-            put(x, y, 36, "shroomlight")
-        for dx in range(-3, 4):
-            for y in range(5, 17):
-                if abs(dx) + max(0, 7 - y) > 3:
-                    continue
-                skull = abs(dx) <= 2 and 8 <= y <= 12
-                color = GOLD if abs(dx) == 3 or y in (5, 16) else WHITE if skull else PURPLE
-                if skull and (abs(dx) == 1 and y == 11 or dx == 0 and y == 9):
-                    color = RED
-                put(x + dx, y, 37, color)
-        for fx in range(0, 8):
-            put(x + fx, 31 - fx // 4, 35, RED)
-            if fx < 6:
-                put(x + fx, 30 - fx // 4, 35, "red_terracotta")
-    for x in range(-15, 16):
-        h = round(31 - 10 * (abs(x) / 15) ** 2)
-        put(x, h, 32, TRIM)
-        put(x, h - 1, 32, BEAM)
-        if x % 5 == 0:
-            put(x, h - 2, 32, "lantern;hanging=true")
-    for x in (-15, 15):
-        upright(x, 32, 22)
-        put(x, 22, 33, "shroomlight")
+    for side in (-1, 1):
+        # Colunas de cortina listrada ao lado da entrada, com capitel dourado e lampioes.
+        for w in range(11, 17):
+            for y in range(1, 13):
+                put(side * w, y, 37, RED if w % 2 else WHITE)
+        for w in range(10, 18):
+            put(side * w, 13, 37, GOLD)
+            put(side * w, 14, 37, BEAM if w % 3 else "shroomlight")
+        for w in (10, 17):
+            upright(side * w, 37, 12, BEAM)
+            put(side * w, 9, 38, "shroomlight")
+        # Torres internas que sustentam o arco.
+        for w in (13, 15):
+            for z in (33, 35):
+                upright(side * w, z, 27, BEAM, 14)
+        for y in range(15, 28, 3):
+            for w in range(12, 17):
+                put(side * w, y, 36, GOLD if y in (15, 18) else TRIM)
+            put(side * 14, y + 1, 36, "shroomlight" if y != 21 else "red_terracotta")
+        # Torres externas com cesto da gavea e bandeira.
+        for w in (22, 24):
+            for z in (34, 36):
+                upright(side * w, z, 26, BEAM if (w + z) % 4 else TRIM)
+        for y in range(5, 26, 4):
+            for w in range(22, 25):
+                put(side * w, y, 36, TRIM)
+        for y in (18, 24):
+            for w in range(20, 27):
+                put(side * w, y, 37, GOLD if y == 18 else "red_terracotta")
+                put(side * w, y, 33, TRIM)
+            for w in (20, 26):
+                put(side * w, y + 1, 37, "shroomlight")
+        upright(side * 23, 35, 31, BEAM, 25)
+        for k in range(1, 9):
+            for dy in range(3):
+                put(side * 23 + k, 30 - dy - (k // 3) % 2, 35, RED if (k + dy) % 5 else "red_terracotta")
+        # Estandarte roxo com o rosto do palhaco.
+        art = ["GGGGGGGGG", "GPPPPPPPG", "GPRPPPRPG", "GRRWWWRRG", "GRWWWWWRG", "GPWKWKWPG", "GPWWRWWPG", "GPWRWRWPG", "GPPWRWPPG", "GPPPPPPPG", "GPPPPPPPG", ".GPPPPPG.", "..GPPPG..", "...GGG..."]
+        for r, line in enumerate(art):
+            for c, ch in enumerate(line):
+                if ch != ".":
+                    put(side * 23 + c - 4, 17 - r, 38, {"G": "gold_block" if r == 0 else GOLD, "P": PURPLE, "R": "red_concrete", "W": "white_concrete", "K": "black_concrete"}[ch])
+        # Cordoes de lampadas entre as torres.
+        for w in range(16, 23):
+            y = round(26 - 4 * sin(pi * (w - 15) / 8))
+            put(side * w, y, 35, "shroomlight" if w % 2 else "red_terracotta")
+        for w in range(25, 35):
+            put(side * w, round(25 - (w - 24) * .75 - 2 * sin(pi * (w - 24) / 11)), 35, "shroomlight" if w % 2 else "orange_terracotta")
+    # Arco de madeira por cima de tudo.
+    for n in range(200):
+        a = pi * n / 199
+        for r, state in ((14.5, BEAM), (13.4, TRIM)):
+            x, y = round(r * cos(a)), round(20 + (r - 3.6) * sin(a))
+            for z in (33, 34, 35):
+                put(x, min(31, y), z, state)
+        if n % 25 == 12:
+            put(round(14.5 * cos(a)), min(31, round(20 + 10.9 * sin(a))), 36, "shroomlight")
+    # Esfera negra oca presa por correntes, com rachaduras roxas.
     for x in range(-6, 7):
         for y in range(18, 31):
-            for z in range(25, 38):
-                d = hypot(x, y - 24, z - 31)
-                if 5 <= d <= 6:
-                    put(x, y, z, "crying_obsidian" if abs(x) >= 4 and (x+y+z) % 7 == 0
-                        else "blackstone" if (x+y+z) % 4 else "polished_blackstone")
-    put(0, 31, 31, "chain")
-    for side in (-1,1):
-        for step in range(5):
-            x=side*(4+step)
-            put(x,27+step//2,33,"chain")
-        for x,y in ((side*9,29),(side*12,27),(side*15,24)):
-            put(x,y,33,TRIM)
-            put(x,y-1,33,"lantern;hanging=true")
-        # Each pennant has a gold hem leading into its dark tip.
-        for dy in range(3):
-            put(side*23,4-dy,37,GOLD if dy<2 else PURPLE)
-        for dx in (-2,2):
-            put(side*23+dx,10,38,GOLD)
-        for y in (8,12):
-            put(side*23,y,38,"white_concrete")
-        put(side*23,10,38,"shroomlight")
+            for z in range(27, 38):
+                d = hypot(x, y - 25, z - 32)
+                if 3.7 <= d <= 4.9:
+                    crack = (x * 3 + y * 5 + z) % 17 < 2 and abs(x) >= 2
+                    put(x, y, z, "purple_concrete" if crack else "blackstone" if (x * 7 + y * 3 + z) % 5 == 0 else "black_concrete")
+    put(0, 30, 32, "chain")
+    put(0, 31, 32, BEAM)
+    for side in (-1, 1):
+        for y in range(24, 29):
+            put(side * 7, y, 34, "chain")
+        put(side * 7, 23, 34, "lantern;hanging=true")
+        for w in range(5, 13):
+            put(side * w, round(27.5 - 3 * sin(pi * (w - 4) / 9)), 35, "chain;axis=x")
+    put(0, 31, 36, "red_concrete")
 
 
 def obstacles():

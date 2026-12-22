@@ -258,7 +258,7 @@ final class SmpOuterSeas {
                         equipDefender(mob, tier, i);
                         mob.addTag("tpirateswg_defender");
                         mob.addTag("tpirateswg_" + def.id());
-                        if (placed.isLandmark() && i == 0 && (def.id().equals("santuario_da_asa_norte") || def.id().equals("santuario_da_asa_sul"))) {
+                        if (placed.isLandmark() && i == 0 && def.id().equals("santuario_da_asa_norte")) {
                             boolean north = def.id().equals("santuario_da_asa_norte");
                             mob.addTag(north ? SmpAngelPieces.TAG_BOSS_SILENCIO : SmpAngelPieces.TAG_BOSS_RUINA);
                             mob.setCustomName(net.minecraft.network.chat.Component.literal(
@@ -450,6 +450,7 @@ final class SmpOuterSeas {
             maxR = Math.max(maxR, (int) island.radius() + 120);
         }
 
+        var remade = SmpRemake.of(gen.naturalBiomes(), island);
         Placed best = null;
         double bestScore = Double.POSITIVE_INFINITY;
         for (int n = 0; n < attempts; n++) {
@@ -479,6 +480,8 @@ final class SmpOuterSeas {
             if (existing.stream().anyMatch(other -> other.site().overlaps(x, z, testModel))) continue;
 
             double inland = island.interior(x, z);
+            // Nas ilhas refeitas, a costa ja diz onde nao ha agua: evita medir milhares de colunas de ruido a toa.
+            if (remade != null && (mode.equals("floating") && inland > 6 || mode.equals("tidal") && Math.abs(inland) > 34)) continue;
             int y = switch (mode) {
                 case "floating" -> openWater(model, x, z, seabed) ? 63 - spec.waterline : Integer.MIN_VALUE;
                 case "submerged" -> submergedFloor(model, x, z, seabed, spec.slopeLimit());

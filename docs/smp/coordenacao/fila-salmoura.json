@@ -4,11 +4,6 @@
     "conta": null,
     "estado": "Concluída na Operação Flash (0swdpabv)"
   },
-  "ilha_dos_peixes": {
-    "tipo": "destino",
-    "conta": null,
-    "estado": "Concluída na Operação Flash (0swdpabv)"
-  },
   "ilha_do_farol": {
     "tipo": "encaixe",
     "conta": null,
@@ -66,13 +61,13 @@
   },
   "ilha_das_estacoes": {
     "tipo": "encaixe",
-    "conta": null,
-    "estado": "Concluída na Operação Flash (ukdlx2hk)"
+    "conta": "principal",
+    "estado": "em construção"
   },
   "ilha_do_japao": {
     "tipo": "destino",
-    "conta": null,
-    "estado": "Concluída na Operação Flash (ukdlx2hk)"
+    "conta": "principal",
+    "estado": "em construção"
   },
   "ilha_dos_pandas": {
     "tipo": "encaixe",
@@ -106,8 +101,8 @@
   },
   "ilha_do_parque": {
     "tipo": "destino",
-    "conta": null,
-    "estado": "Concluída na Operação Flash (ukdlx2hk)"
+    "conta": "principal",
+    "estado": "em construção"
   },
   "ilha_da_favela": {
     "tipo": "destino",
@@ -171,8 +166,8 @@
   },
   "ilha_pirata": {
     "tipo": "destino",
-    "conta": null,
-    "estado": "Concluída na Operação Flash (5jw_xgrz)"
+    "conta": "principal",
+    "estado": "em construção"
   },
   "ilha_real_dominada": {
     "tipo": "destino",
@@ -181,8 +176,8 @@
   },
   "ilha_dos_palhacos": {
     "tipo": "destino",
-    "conta": null,
-    "estado": "Concluída na Operação Flash (5jw_xgrz)"
+    "conta": "principal",
+    "estado": "em construção"
   },
   "ilha_dos_pequeninos": {
     "tipo": "destino",

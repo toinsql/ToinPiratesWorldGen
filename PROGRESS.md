@@ -1761,3 +1761,17 @@ Alterações de construção nas branches, incluindo correções e trabalho post
 - QA8: Lua aprovada visualmente (de frente, de cima, de baixo, à noite e por dentro). A casca é desenhada depois das peças (dcec000).
 - Contagem do turno: implementados pela principal Lua 3D, estruturas e criaturas nativas no Inferno, grupos mais juntos, escudo restrito, moradores, QA rápido e câmera de chão; testados 34 IDs em 8 rodadas; aprovados visualmente 29/29 do Céu e o relevo e os biomas dos 4 anéis + Núcleo.
 - Pendências em NEXT_AGENT_PROMPT.md (estruturas de mods nos anéis, câmera da Rosquinha, interior da Lua).
+
+## 22/12/2026 · 16h40 · principal · Remake da superfície (em andamento)
+- Pedido do autor de 22/12 (lista completa em DECISIONS.md). Núcleo em `SmpSculpt`, `SmpRemake*`, `SmpFarLands`, `SmpAbyss`, `SmpRainbow`, `SmpDriftIsland`, `SmpRemakeClient` e `SmpRemakeWorld`.
+- Rodada `mqdk-client-draxwc0y` (seed 2235). Bons nas fotos: escalada (topo a 452), cactos finados, elefante, formato da mão, arena das Far Islands, cabeça para baixo, redemoinho de areia com salão secreto, rosquinha, arco-íris, redemoinhos e Reino dos Homens-Peixe.
+- Corrigido após as fotos: peças de descoberta flutuando (o planejador media o relevo antigo, `SmpRouteHeights`), breu sob a árvore da vida e sob a ilha invertida, cavernas verdes no funil de areia, olhos enterrados na mata, arco-íris atravessando a Lua, palma da mão sem mata.
+- O mar que some longe da câmera nas fotos vem do mod de ondas (Toin-Pirate-Sable-Seas). A água existe no mundo salvo.
+
+## 22/12/2026 · 18h15 · principal · Remake da superfície (conferência por lotes)
+- QA em clientes curtos (4 a 8 ilhas), seed 2235. Um cliente longo enchia os 3 GB de memória. `SmpModels` agora guarda o acervo por ilha em `SoftReference` e `SmpRemake` descarta modelos distantes.
+- Bons nas fotos: cidade de ouro, cachoeira, aranhas, Jaya, árvore gigante, massive garden, fonte, montanhas de gelo, cemitério das baleias, fósseis, fortaleza subaquática, aurora, olhos, deserto infinito, névoa, flores gigantes, insetos, agulhas, velho oeste, fogo, monocromática, Halloween, noite impossível, fantasma, estações, Japão, palhaços, pirata, Poseidon, Ilha Móvel (ciclo completo).
+- Corrigido depois das fotos: miragens (nasciam em cima dos cogumelos e surgiam por quadro), Little Garden (planícies abertas), Selva Exótica (três andares de mata), Dunas vermelhas (dunas de areia vermelha com mesas), folclore (lendas nascem com a ilha), pterossauros (376 para cerca de 100), parque (sem decoração do bioma na área).
+- Fotos fora do alvo (câmera errada, ilha igual) de palhaços, pirata, fortaleza e Poseidon foram movidas para `evidence/fora-do-alvo/` das rodadas `3wuynjbn`, `_bnb971g` e `h3kz_zx7`, e refeitas com a câmera certa. Não houve mudança nas ilhas entre as duas fotos.
+- Pendente de desempenho: o planejador dos Palhaços leva cerca de 90 s em segundo plano (`SmpClownPlacement`), e três peças pequenas não acharam encaixe (bilheteria, máscara, cogumelo).
+- Não exercitado em sobrevivência: avalanches, frio, doenças, tração dos redemoinhos, placas de teleporte, guardas de ouro, log pose lento e sons.

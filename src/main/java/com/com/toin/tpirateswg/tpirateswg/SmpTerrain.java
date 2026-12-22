@@ -22,7 +22,8 @@ final class SmpTerrain {
         if (def.hub()) return HUB;
         if (def.beach()) return BEACH;
         if (def.id().equals("ilha_dos_campos")) return FIELDS;
-        if (def.id().equals("ilha_da_arvore_da_vida")) return TREE;
+        int remade = SmpRemake.contourCode(def.id());
+        if (remade != 0) return remade;
         int outerShape = SmpOuterSeas.contourCode(def.id());
         if (outerShape != 0) return outerShape;
         return switch (def.shape()) {
@@ -52,6 +53,7 @@ final class SmpTerrain {
     }
 
     static double contour(int shape, double x, double z, double distance, double radius, long salt) {
+        if (shape <= SmpRemake.PLAIN) return SmpRemake.contour(shape, x, z, distance, radius, salt);
         double n = NaturalIslands.noise(salt,x/42,z/42);
         return switch (shape) {
             case HUB -> SmpTown.shore(salt,x,z);
@@ -136,6 +138,7 @@ final class SmpTerrain {
         x=(x & ~15)+8;
         z=(z & ~15)+8;
         if (source.chart().atlas.realm(x)!=SmpAtlas.SURFACE) return true;
+        if (SmpAbyss.inside(source.chart(),x,z)) return true;
         var island=source.layout().cellAt(x,z);
         return switch (island.biomeIndex()) {
             case HUB -> Math.abs(x)<=376 && Math.abs(z)<=376;

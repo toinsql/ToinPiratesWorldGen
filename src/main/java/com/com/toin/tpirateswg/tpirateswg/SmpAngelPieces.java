@@ -50,7 +50,7 @@ public final class SmpAngelPieces {
 
     public enum Piece {
         SILENCIO("asa_do_silencio", "Asa do Silêncio", "Polo Américio · Santuário da Asa Norte", "santuario_da_asa_norte"),
-        RUINA("asa_da_ruina", "Asa da Ruína", "Polo Selênio · Santuário da Asa Sul", "santuario_da_asa_sul"),
+        RUINA("asa_da_ruina", "Asa da Ruína", "Polo Selênio · fim das Far Islands", "far_islands"),
         ASCENSAO("asa_da_ascensao", "Asa da Ascensão", "Afrodite · Ilha do Deus de Afrodite", "ilha_do_deus_de_afrodite"),
         CINZAS("asa_das_cinzas", "Asa das Cinzas", "Núcleo do Inferno · Arena de Ignis", "trono_do_nucleo");
 

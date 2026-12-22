@@ -123,7 +123,7 @@ neoForge {
             if (qaWorld == null) {
                 jvmArguments.addAll('-Xms512m', '-Xmx3G')
             } else {
-                jvmArguments.addAll('-Xms512m', freshRoot ? (providers.environmentVariable('PIRATES_MQDK_FULL').getOrElse('false') == 'true' ? '-Xmx6G' : '-Xmx3G') : '-Xmx2500m', '-XX:+UseG1GC', '-XX:ActiveProcessorCount=6')
+                jvmArguments.addAll('-Xms512m', freshRoot ? (providers.environmentVariable('PIRATES_MQDK_FULL').getOrElse('false') == 'true' ? '-Xmx6G' : '-Xmx3584m') : '-Xmx2500m', '-XX:+UseG1GC', '-XX:ActiveProcessorCount=6')
             }
             jvmArguments.add("-Djava.io.tmpdir=${gameDirectory.get().asFile}/tmp")
             if (qaWorld != null) {

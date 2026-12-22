@@ -185,14 +185,7 @@
     "id": "montanhas_de_gelo",
     "library": "outer_ilha_01",
     "contour": "natural",
-    "landmark": {
-      "model": "montanhas_fortim",
-      "ground": "peak",
-      "maxSlope": 7,
-      "supportDepth": 10,
-      "supportBlock": "minecraft:stone",
-      "turn": -1
-    },
+    "landmark": null,
     "cluster": [
       {
         "model": "montanhas_forja",
@@ -896,17 +889,7 @@
     "id": "little_garden",
     "library": "outer_ilha_01",
     "contour": "natural",
-    "landmark": {
-      "model": "garden_vale",
-      "ground": "land",
-      "minRadius": 5,
-      "maxRadius": 420,
-      "maxSlope": 8,
-      "supportDepth": 9,
-      "supportBlock": "minecraft:cobblestone",
-      "turn": -1,
-      "minInland": 60
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {
@@ -1060,17 +1043,7 @@
     "id": "ilha_dos_insetos",
     "library": "outer_ilha_01",
     "contour": "natural",
-    "landmark": {
-      "model": "inseto_cupinzeiros",
-      "ground": "land",
-      "minRadius": 5,
-      "maxRadius": 420,
-      "maxSlope": 8,
-      "supportDepth": 9,
-      "supportBlock": "minecraft:cobblestone",
-      "turn": -1,
-      "minInland": 60
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {
@@ -1142,17 +1115,7 @@
     "id": "ilha_das_aranhas",
     "library": "outer_ilha_01",
     "contour": "natural",
-    "landmark": {
-      "model": "aranhas_camara",
-      "ground": "land",
-      "minRadius": 5,
-      "maxRadius": 470,
-      "maxSlope": 9,
-      "supportDepth": 10,
-      "supportBlock": "minecraft:stone_bricks",
-      "turn": -1,
-      "minInland": 42
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {

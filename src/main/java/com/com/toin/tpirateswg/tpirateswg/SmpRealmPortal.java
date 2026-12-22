@@ -69,9 +69,9 @@ public final class SmpRealmPortal {
                 // A. Vulcao -> Inferno: SmpVolcanoGate (translacao exata pelo gemeo da cratera).
 
                 // B. Waterfall updraft -> Mar Claro (Porto Celeste)
-                double dFall = Math.hypot(px - chart.waterfallX, pz - chart.waterfallZ);
-                if (dFall <= 145) {
-                    if (py >= 72 && py < 258 && (player.isInWater() || !player.onGround())) {
+                double dFall = Math.hypot(px - chart.waterfallX - 46.5, pz - chart.waterfallZ - 22.5); // coluna de luz ao lado do lago
+                if (dFall <= 12) {
+                    if (py >= 62 && py < 258 && !player.isShiftKeyDown()) {
                         var v = player.getDeltaMovement();
                         player.setDeltaMovement(v.x, Math.min(0.65, Math.max(v.y + 0.16, 0.25)), v.z);
                         player.hurtMarked = true;
@@ -86,7 +86,7 @@ public final class SmpRealmPortal {
                 }
 
                 // C. High-altitude free flight -> Sky (X + 96000)
-                if (py >= 295) {
+                if (py >= (SmpRemakeWorld.tall(px, pz) ? 497 : 295)) {
                     int skyX = chart.atlas.offset() + Mth.clamp((int) Math.round(px / 4.0), -7000, 7000);
                     int skyZ = Mth.clamp((int) Math.round(pz / 3.0), -10000, 10000);
                     transferPlayerOrShip(level, player, skyX, 152, skyZ, false,

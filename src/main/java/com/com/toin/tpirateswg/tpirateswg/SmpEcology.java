@@ -40,6 +40,7 @@ final class SmpEcology {
             var ringDef = source.chart().hellRingDef(source.chart().regionAt(x, z));
             return ringDef == null ? List.of() : ringDef.surfaceMobs();
         }
+        if (SmpAbyss.inside(source.chart(),x,z)) return SmpAbyss.SPECIES;
         var island = source.layout().cellAt(x,z);
         var def = source.chart().definition(island);
         if (def == null) return realm==SmpAtlas.SURFACE ? null : List.of();
@@ -133,8 +134,10 @@ final class SmpEcology {
         int k=island.biomeIndex();
         var outerDef=source.chart().definition(island);
         boolean outerSurface=source.chart().atlas.version()==2 && SmpOuterSeas.isOuterSurface(outerDef);
+        if(SmpAbyss.inside(source.chart(),x,z)) { SmpAbyss.populate(level,cp); return; }
+        SmpRemake.spawn(level,generator,cp);
         if(!SmpSalmoura.natural(k) && !outerSurface) return;
-        if(outerSurface) {
+        if(outerSurface && SmpRemake.keepOuter(source,island)) {
             SmpOuterSeas.spawnVillagers(level,generator,island,outerDef,cp);
             SmpOuterSeas.spawnDefenders(level,generator,island,outerDef,cp);
         }
@@ -231,6 +234,9 @@ final class SmpEcology {
                 k==SmpTerrain.EGG && source.chart().atlas.version()==2?54:k==SmpTerrain.EGG?18:35;
         if(Math.floorMod(salt,frequency)!=0) return;
         var candidates=source.chart().definition(island).surfaceMobs();
+        // As lendas já moram na ilha: Saci, Mapinguari, Cuca, Mula e Capelobo aparecem de dia e de noite.
+        boolean legends=source.chart().definition(island).id().equals("ilha_do_folclore") && Math.floorMod(salt>>20,3)!=0;
+        if(legends) candidates=candidates.stream().filter(c->c.getNamespace().equals("brazil_legends")).toList();
         if(candidates.isEmpty()) return;
         var id=switch(k) {
             case SmpTerrain.MAPLES -> ResourceLocation.parse("crittersandcompanions:red_panda");
@@ -241,14 +247,14 @@ final class SmpEcology {
         };
         if(!candidates.contains(id)) return;
         var type=BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
-        if(type==null || type.getCategory()!=MobCategory.CREATURE) return;
+        if(type==null || !legends && type.getCategory()!=MobCategory.CREATURE) return;
         // Queue after the FULL transition even if the load notification runs on the server thread.
         var server=level.getServer();
         server.tell(new net.minecraft.server.TickTask(server.getTickCount(),()-> {
             var chunk=level.getChunkSource().getChunkNow(cp.x,cp.z);
             if(chunk==null || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)) return;
             var rng=new XoroshiroRandomSource(salt);
-            int remaining=k==SmpTerrain.EGG && source.chart().atlas.version()!=2?4:2;
+            int remaining=k==SmpTerrain.EGG && source.chart().atlas.version()!=2?4:legends?1:2;
             for(int attempt=0;attempt<32 && remaining>0;attempt++) {
                 int u=x+rng.nextInt(12)-6,v=z+rng.nextInt(12)-6;
                 int y=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,u,v);
@@ -268,7 +274,10 @@ final class SmpEcology {
                         || !species(source,feet).contains(id)) continue;
                 var box=type.getDimensions().makeBoundingBox(u+.5,y+1,v+.5);
                 if(!level.noCollision(box) || !level.getEntities(null,box).isEmpty()) continue;
-                if(type.spawn(level,feet,MobSpawnType.CHUNK_GENERATION)!=null) remaining--;
+                var born=type.spawn(level,feet,MobSpawnType.CHUNK_GENERATION);
+                if(born==null) continue;
+                if(legends && born instanceof net.minecraft.world.entity.Mob legend) legend.setPersistenceRequired();
+                remaining--;
             }
         }));
     }

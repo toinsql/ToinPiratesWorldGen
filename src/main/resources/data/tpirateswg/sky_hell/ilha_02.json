@@ -159,17 +159,7 @@
     {
       "id": "final_do_arco_iris",
       "loot": "minecraft:chests/buried_treasure",
-      "pieces": [
-        {
-          "model": "mb_rainbow_end",
-          "library": "sky_hell_ilha_02",
-          "dx": 0,
-          "dz": 0,
-          "turn": 0,
-          "support": "minecraft:smooth_quartz",
-          "supportDepth": 12
-        }
-      ],
+      "pieces": [],
       "discoveries": [
         {
           "model": "mb_rainbow_grove",

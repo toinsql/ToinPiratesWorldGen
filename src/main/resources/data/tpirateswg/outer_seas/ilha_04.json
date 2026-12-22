@@ -106,22 +106,6 @@
         "supportDepth": 16,
         "turn": -1,
         "supportBlock": "minecraft:prismarine"
-      },
-      {
-        "model": "fosseis_acampamento",
-        "ground": "coast",
-        "maxSlope": 12,
-        "supportDepth": 16,
-        "turn": -1,
-        "supportBlock": "minecraft:stone_bricks"
-      },
-      {
-        "model": "fosseis_transporte",
-        "ground": "floating",
-        "maxSlope": 6,
-        "supportDepth": 12,
-        "turn": -1,
-        "waterline": 1
       }
     ],
     "pickDiscoveries": 0,
@@ -140,18 +124,7 @@
       "turn": -1,
       "supportBlock": "minecraft:prismarine"
     },
-    "cluster": [
-      {
-        "model": "fortaleza_doca",
-        "ground": "tidal",
-        "maxSlope": 6,
-        "supportDepth": 12,
-        "turn": -1,
-        "minRadius": 35,
-        "maxRadius": 160,
-        "supportBlock": "minecraft:dark_prismarine"
-      }
-    ],
+    "cluster": [],
     "discoveries": [
       {
         "model": "fortaleza_forja",
@@ -176,13 +149,6 @@
         "supportDepth": 16,
         "turn": -1,
         "supportBlock": "minecraft:prismarine"
-      },
-      {
-        "model": "fortaleza_posto",
-        "ground": "tidal",
-        "maxSlope": 6,
-        "supportDepth": 12,
-        "turn": -1
       },
       {
         "model": "fortaleza_arsenal",
@@ -259,14 +225,7 @@
     "id": "ilha_do_tornado",
     "library": "outer_ilha_04",
     "contour": "natural",
-    "landmark": {
-      "model": "tornado_torre",
-      "ground": "peak",
-      "maxSlope": 12,
-      "supportDepth": 16,
-      "turn": -1,
-      "supportBlock": "minecraft:stone_bricks"
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {
@@ -568,14 +527,7 @@
     "id": "cactos_finados",
     "library": "outer_ilha_04",
     "contour": "split",
-    "landmark": {
-      "model": "cactos_arvoredo",
-      "ground": "land",
-      "maxSlope": 9,
-      "supportDepth": 12,
-      "turn": -1,
-      "supportBlock": "minecraft:red_sandstone"
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {
@@ -624,14 +576,7 @@
     "id": "ilha_do_redemoinho_de_areia",
     "library": "outer_ilha_04",
     "contour": "ring",
-    "landmark": {
-      "model": "areia_vortice",
-      "ground": "land",
-      "maxSlope": 10,
-      "supportDepth": 12,
-      "turn": -1,
-      "supportBlock": "minecraft:sandstone"
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {

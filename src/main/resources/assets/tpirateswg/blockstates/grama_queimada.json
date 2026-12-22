@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "tpirateswg:block/grama_queimada"
+      },
+      {
+        "model": "tpirateswg:block/grama_queimada",
+        "y": 90
+      },
+      {
+        "model": "tpirateswg:block/grama_queimada",
+        "y": 180
+      }
+    ]
+  }
+}

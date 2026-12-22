@@ -425,6 +425,11 @@ public final class NaturalClientQa {
                || shot.name().equals("ilha_das_mares-panorama")
                || shot.name().endsWith("-aerea") && !shot.name().startsWith("ilha_da_preguica-");
             client.options.fov().set(wide ? 100 : 70);
+            int remake = shot.name().lastIndexOf("-rk");
+            if (remake > 0) {
+               client.options.renderDistance().set(Integer.parseInt(shot.name().substring(remake + 3)));
+               client.options.broadcastOptions();
+            }
          }
 
          dispatched = true;
@@ -439,6 +444,21 @@ public final class NaturalClientQa {
             client.player.lookAt(Anchor.EYES, shot.subject());
          }
 
+         if (shot.name().contains("-rk")) {
+            // Espera todos os chunks em volta da câmera, com limite de 100 s por vista.
+            int far = (Integer)client.options.renderDistance().get() - 1, missing = 0;
+            var eye = new net.minecraft.world.level.ChunkPos(BlockPos.containing(shot.camera()));
+            for (int u = -far; u <= far; u++) for (int w = -far; w <= far; w++)
+               if (u * u + w * w <= far * far && !client.level.getChunkSource().hasChunk(eye.x + u, eye.z + w)) missing++;
+            stableTicks = arrived && missing == 0 ? stableTicks + 1 : 0;
+            if (stableTicks < 60 && ticks < (shot.name().endsWith("-rk26") ? 2800 : 1300)) return;
+            LogUtils.getLogger().warn("SMP remake QA {} ticks={} faltam={}", shot.name(), ticks, missing);
+            pendingFrames++;
+            Screenshot.grab(client.gameDirectory, PREFIX + "-" + shot.name().substring(0, shot.name().lastIndexOf("-rk")) + ".png", client.getMainRenderTarget(), outcome -> client.execute(() -> pendingFrames--));
+            next++;
+            dispatched = false;
+            return;
+         }
          boolean wall = shot.name().contains("muralha");
          BlockPos target = BlockPos.containing(shot.subject());
          boolean seaShot = !System.getProperty("tpirateswg.islandsQa", "").isEmpty() && shot.name().endsWith("-mar");
@@ -1284,6 +1304,11 @@ public final class NaturalClientQa {
                r = Math.min(92.0, r * 0.53);
             }
 
+            if (SmpRemakeQa.ON) {
+               for (var v : SmpRemakeQa.views(level, generator, id, island))
+                  views.add(new Shot(id + "-" + v.name(), new Vec3(v.v()[0], v.v()[1], v.v()[2]), new Vec3(v.v()[3], v.v()[4], v.v()[5]), false));
+               continue;
+            }
             boolean tiny = r == 1.0;
             ResourceLocation actual = ((ResourceKey)source.islandBiome(island).unwrapKey().orElseThrow()).location();
             ResourceLocation expected = source.chart().definition(island).preferred();

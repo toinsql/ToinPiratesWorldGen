@@ -152,8 +152,16 @@ public final class NaturalBiomeSource extends BiomeSource {
     private static final ResourceLocation SUMMER=ResourceLocation.parse("regions_unexplored:grassland");
     private static final ResourceLocation WINTER=ResourceLocation.parse("biomesoplenty:snowy_coniferous_forest");
 
+    private static final String[] FAR = {"biomesoplenty:lavender_field", "regions_unexplored:clover_plains", "biomesoplenty:snowy_coniferous_forest", "biomeswevegone:pale_bog", "biomesoplenty:woodland",
+            "biomesoplenty:hot_springs", "regions_unexplored:baobab_savanna", "biomeswevegone:mojave_desert", "biomeswevegone:sakura_grove", "regions_unexplored:fungal_fen", "biomeswevegone:jacaranda_jungle", "minecraft:badlands", "regions_unexplored:autumnal_maple_forest"};
+
     Holder<Biome> islandBiome(int x, int z) {
         var island=layout.cellAt(x,z);
+        if(chart()!=null && chart().atlas.version()==2 && island.occupied() && chart().definition(island).id().equals("far_islands")) {
+            // Biomas trocados em faixas curtas, sem transição.
+            int cell=(int)Math.floorMod(Mth.getSeed(x>>6,3,z>>5)>>13,(long)FAR.length);
+            for(int k=0;k<FAR.length;k++) { var b=resolved.get(ResourceLocation.parse(FAR[(cell+k)%FAR.length])); if(b!=null) return b; }
+        }
         var base=islandBiome(island);
         if(chart()!=null && chart().atlas.version()==2 && island.occupied()
                 && island.biomeIndex()==SmpTerrain.EGG && SmpEggPasture.green(island,x,z))
@@ -348,6 +356,7 @@ public final class NaturalBiomeSource extends BiomeSource {
             if (ringDef != null) return resolved.getOrDefault(ringDef.preferred(), ringDef.base());
             return studioBiomes.get(hr - 5);
         }
+        if (SmpAbyss.inside(chart(), x, z)) return oceans.get(2);
         boolean starter=SmpTerrain.inStartingSea(x,z);
         if (smp.isPresent() && (starter || y>=48 && y<=68 && chart().atlas.version()==2)) {
             var island=layout.cellAt(x,z);

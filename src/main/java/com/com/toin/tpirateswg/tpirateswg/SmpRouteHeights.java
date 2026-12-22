@@ -37,7 +37,9 @@ final class SmpRouteHeights {
         int u=Math.floorMod(x,width), v=Math.floorMod(z,width);
         var grid=cells.computeIfAbsent(ChunkPos.asLong(x-u,z-v),k->
                 new SurfaceCell(random,x-u,z-v,noise,settings).sample(x-u,z-v,noise,settings));
-        return grid[v*width+u];
+        // Ilhas refeitas trocam o relevo depois do ruido: as pecas assentam no chao novo.
+        double remade=SmpRemake.height(generator.naturalBiomes(),x,z,grid[v*width+u]);
+        return Double.isNaN(remade) ? grid[v*width+u] : (int)Math.floor(remade);
     }
 
     int verify(java.util.Set<SmpPathfinder.Point> points) {

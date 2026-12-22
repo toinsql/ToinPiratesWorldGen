@@ -78,7 +78,6 @@
   "market.tpirateswg.music": "Bandstand Records",
   "market.tpirateswg.fishing": "Fishing Supplies",
   "market.tpirateswg.harvest": "Harvest Market",
-
   "market.tpirateswg.title": "East Pier Market",
   "market.tpirateswg.tip": "Use the fletching table at %s, %s, %s with an empty main hand to trade fish, wheat, sugar cane or wood for supplies.",
   "message.tpirateswg.chart.tip": "Sneak and use a cartography table with empty hands to see kingdom gates and your discoveries.",
@@ -127,5 +126,7 @@
   "item.tpirateswg.asa_da_ruina": "Angel Piece — Wing of Ruin",
   "item.tpirateswg.asa_da_ascensao": "Angel Piece — Wing of Ascension",
   "item.tpirateswg.asa_das_cinzas": "Angel Piece — Wing of Ashes",
-  "market.tpirateswg.hint_dojo": "Trade iron or bamboo. Talk to the master with an empty hand."
+  "market.tpirateswg.hint_dojo": "Trade iron or bamboo. Talk to the master with an empty hand.",
+  "block.tpirateswg.grama_queimada": "Burnt Grass",
+  "block.tpirateswg.trilha_arco_iris": "Rainbow Trail"
 }

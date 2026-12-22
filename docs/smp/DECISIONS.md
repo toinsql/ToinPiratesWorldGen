@@ -265,3 +265,16 @@ S11-1912-03E · ilha_do_guarda_chuva · correção prioritária do autor. A form
 45 IDs conferidos contra o preset. Consulte `python tools/smp_coordenacao.py fila` no checkout compartilhado. Os três critérios e os quatro itens da ficha regem a distribuição. A confirmação do autor encerra Pequeninos e Coliseu. Preguiça encerrada pelo bloco único. Preservar também Reino Central e Náufragos da etapa 09, Campos de Trevo como referência e as vistorias adiadas de Queijo e Coco. A conta 03 confirmou a transferência de Cassino e Pirata. A 05 confirmou 05C. Roseirais só em conferência de evidências, fora do cliente até falha concreta e mudança efetiva.
 
 Parcial de 21h até 21h30 desta revisão, por conta 01, 02, 03, 04 e 05. Nenhum ID novo creditado como implementado, testado completo ou aprovado nesta aplicação de critérios. Faltam 10 por conta para a meta da hora ainda aberta. Sem reteste em jogo.
+
+## 22/12/2026 · Remake das ilhas da superfície · decisão do autor
+
+Prevalece sobre as fichas antigas das ilhas citadas. O código fica em `SmpRemake*.java`, `SmpFarLands`, `SmpAbyss`, `SmpRainbow`, `SmpDriftIsland` e `SmpSculpt`.
+
+- **Excluídas:** Profundezas, Mar Infinito, Refinaria Perdida, Ilha do Ouro e Ilha dos Peixes. A Ilha Móvel saiu do mapa fixo e virou um lugar que troca de posição entre Salmoura, Larimar e Heliotrópio (nunca com alguém em cima; some quando sai da vista).
+- **Hora própria:** Olhos e Fantasma sempre noite, Noite Impossível sempre dia, Relógio instável (e Log Pose três vezes mais lento), polos com 5 min de dia e 5 de noite, Far Islands com 2 e 2. Nos polos os monstros nascem e atacam a qualquer hora e não queimam.
+- **Far Islands:** ruído esticado como nas Far Lands, biomas e blocos misturados, placas de teleporte em sequência e o chefe da Asa da Ruína no fim. O chefe saiu do Santuário da Asa Sul.
+- **Redemoinhos:** só um anel de terra com o funil; a ilha de verdade é o Reino dos Homens-Peixe, no mesmo Overworld (x=8, z=62008). Entrar sem capacete de mergulho causa dano; as colunas de bolhas são a saída. Unifica a Ilha dos Peixes.
+- **Fortaleza Subaquática e Fósseis Subaquáticos:** sem ilha, em mar aberto. **Tornado e redemoinho de areia:** fenômenos que puxam o jogador, não construções.
+- **Altura do Overworld:** 544 blocos (antes 384), para a montanha da Escalada, as árvores e as Far Islands. O ruído nativo continua até 319.
+- **Folclore:** mod Brazil Legends 1.7.0 (Modrinth), dependência opcional.
+- **Arco-íris do Céu:** faixa física desenhada por efeito visual, ligando as ilhas entre si.

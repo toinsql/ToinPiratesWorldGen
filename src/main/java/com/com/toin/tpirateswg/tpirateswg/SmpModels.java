@@ -103,19 +103,34 @@ final class SmpModels {
         static final Map<String, Model[]> MODELS = load("ilha_do_circo");
     }
 
-    private static final Map<String,Map<String,Model[]>> FLASH = new java.util.concurrent.ConcurrentHashMap<>();
-    private static final Map<String,Map<String,Model[]>> OUTER = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<String,java.lang.ref.SoftReference<Map<String,Model[]>>> FLASH = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<String,java.lang.ref.SoftReference<Map<String,Model[]>>> OUTER = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Acervo por ilha: fica guardado enquanto houver memória e é relido do JAR se o jogo precisar dela. */
+    private static Map<String,Model[]> shelf(Map<String,java.lang.ref.SoftReference<Map<String,Model[]>>> cache,String library) {
+        var held=cache.get(library);
+        var models=held==null?null:held.get();
+        if(models!=null)return models;
+        var out=new Object(){ Map<String,Model[]> value; };
+        cache.compute(library,(key,old)->{
+            out.value=old==null?null:old.get();
+            if(out.value!=null)return old;
+            out.value=load(key);
+            return new java.lang.ref.SoftReference<>(out.value);
+        });
+        return out.value;
+    }
 
     static Model outer(String library,String name,int turn) {
         if(library==null || name==null)return null;
-        var variants=OUTER.computeIfAbsent(library,SmpModels::load).get(name);
+        var variants=shelf(OUTER,library).get(name);
         return variants==null?null:variants[Math.floorMod(turn,4)];
     }
 
     static Model flash(String id,String name,int turn) {
         var ilha01=Descobertas01.MODELS.get(id+"_descoberta_"+name);
         if(ilha01!=null)return ilha01[Math.floorMod(turn,4)];
-        var variants=FLASH.computeIfAbsent(id,key->load(key+"_flash")).get(name);
+        var variants=shelf(FLASH,id+"_flash").get(name);
         return variants==null?null:variants[Math.floorMod(turn,4)];
     }
 

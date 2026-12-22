@@ -191,15 +191,6 @@
       "loot": "minecraft:chests/shipwreck_supply",
       "pieces": [
         {
-          "model": "claro_anel_ponte",
-          "library": "sky_hell_ilha_01",
-          "dx": 0,
-          "dz": 0,
-          "turn": 0,
-          "mode": "floating",
-          "y": 143
-        },
-        {
           "model": "claro_anel_mirante",
           "library": "sky_hell_ilha_01",
           "dx": 71,
@@ -278,15 +269,6 @@
       "id": "inicio_do_arco_iris",
       "loot": "minecraft:chests/buried_treasure",
       "pieces": [
-        {
-          "model": "claro_arco_inicio",
-          "library": "sky_hell_ilha_01",
-          "dx": 0,
-          "dz": 0,
-          "turn": 0,
-          "support": "minecraft:calcite",
-          "supportDepth": 12
-        },
         {
           "model": "claro_arco_jardim",
           "library": "sky_hell_ilha_01",

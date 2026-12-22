@@ -78,7 +78,6 @@
   "market.tpirateswg.music": "Discos do Coreto",
   "market.tpirateswg.fishing": "Casa de Pesca",
   "market.tpirateswg.harvest": "Feira da Colheita",
-
   "market.tpirateswg.title": "Mercado do Cais Leste",
   "market.tpirateswg.tip": "Use a mesa de flechas em %s, %s, %s com a mão principal vazia para trocar peixe, trigo, cana ou madeira por provisões.",
   "message.tpirateswg.chart.tip": "Agache e use uma mesa de cartografia com as mãos vazias para ver os acessos do Reino e suas descobertas.",
@@ -127,5 +126,7 @@
   "item.tpirateswg.asa_da_ruina": "Angel Piece — Asa da Ruína",
   "item.tpirateswg.asa_da_ascensao": "Angel Piece — Asa da Ascensão",
   "item.tpirateswg.asa_das_cinzas": "Angel Piece — Asa das Cinzas",
-  "market.tpirateswg.hint_dojo": "Troque ferro ou bambu. Consulte o mestre com a mão livre."
+  "market.tpirateswg.hint_dojo": "Troque ferro ou bambu. Consulte o mestre com a mão livre.",
+  "block.tpirateswg.grama_queimada": "Grama Queimada",
+  "block.tpirateswg.trilha_arco_iris": "Trilha de Arco-Íris"
 }

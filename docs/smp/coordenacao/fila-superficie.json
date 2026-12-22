@@ -417,13 +417,6 @@
     "estado": "Concluída Flash em QA (dz429ylo, seed 2235, 9/9 vistas, anti-árvore + defensores)",
     "repetivel": false
   },
-  "ilha_do_ouro": {
-    "mar": "heliotropio",
-    "tipo": "encaixe",
-    "conta": "ilha-05",
-    "estado": "Concluída Flash em QA (dz429ylo, seed 2235, 9/9 vistas, anti-árvore + defensores)",
-    "repetivel": false
-  },
   "cidade_de_ouro": {
     "mar": "heliotropio",
     "tipo": "destino",
@@ -435,13 +428,6 @@
     "mar": "heliotropio",
     "tipo": "encaixe",
     "conta": "ilha-05",
-    "estado": "Concluída Flash em QA (dz429ylo, seed 2235, 9/9 vistas, anti-árvore + defensores)",
-    "repetivel": false
-  },
-  "ilha_movel": {
-    "mar": "heliotropio",
-    "tipo": "encaixe",
-    "conta": "ilha-04",
     "estado": "Concluída Flash em QA (dz429ylo, seed 2235, 9/9 vistas, anti-árvore + defensores)",
     "repetivel": false
   },
@@ -463,13 +449,6 @@
     "mar": "heliotropio",
     "tipo": "encaixe",
     "conta": "ilha-03",
-    "estado": "Concluída Flash em QA (dz429ylo, seed 2235, 9/9 vistas, anti-árvore + defensores)",
-    "repetivel": false
-  },
-  "refinaria_perdida": {
-    "mar": "heliotropio",
-    "tipo": "encaixe",
-    "conta": "ilha-05",
     "estado": "Concluída Flash em QA (dz429ylo, seed 2235, 9/9 vistas, anti-árvore + defensores)",
     "repetivel": false
   },
@@ -596,20 +575,6 @@
     "mar": "selenio",
     "tipo": "encaixe",
     "conta": "ilha-03",
-    "estado": "Concluída Flash em QA (i9lcft1z, seed 2235, 9/9 vistas, anti-árvore + defensores diamante)",
-    "repetivel": false
-  },
-  "ilha_do_mar_infinito": {
-    "mar": "selenio",
-    "tipo": "encaixe",
-    "conta": "ilha-05",
-    "estado": "Concluída Flash em QA (i9lcft1z, seed 2235, 9/9 vistas, anti-árvore + defensores diamante)",
-    "repetivel": false
-  },
-  "ilha_das_profundezas": {
-    "mar": "selenio",
-    "tipo": "encaixe",
-    "conta": "ilha-04",
     "estado": "Concluída Flash em QA (i9lcft1z, seed 2235, 9/9 vistas, anti-árvore + defensores diamante)",
     "repetivel": false
   },

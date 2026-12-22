@@ -150,7 +150,9 @@ public class LoguePoseItem extends Item {
         data.putLong("RechargeStart", now);
         var random = RandomSource.create(now ^ player.getUUID().getLeastSignificantBits()
                 ^ Mth.getSeed(island.cellX(), 0, island.cellZ()));
-        data.putLong("RechargeDuration", 12000 + random.nextInt(36001));
+        // O campo da Ilha do Relógio é instável: gravar leva o triplo do tempo.
+        long duration = 12000 + random.nextInt(36001);
+        data.putLong("RechargeDuration", SmpRemakeWorld.clockwork(player.getX(), player.getZ()) ? duration * 3 : duration);
     }
 
     private static void complete(CompoundTag data, IslandNavigation.Island island) {

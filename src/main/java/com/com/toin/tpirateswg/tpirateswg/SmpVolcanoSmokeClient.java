@@ -125,7 +125,7 @@ public final class SmpVolcanoSmokeClient {
         draw(puffs, event.getCamera().getLeftVector(), event.getCamera().getUpVector());
     }
 
-    private static double hash(int i, int salt) {
+    static double hash(int i, int salt) {
         return Mth.frac(Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453);
     }
 
@@ -184,7 +184,7 @@ public final class SmpVolcanoSmokeClient {
         }
     }
 
-    private static void add(List<Puff> out, double x, double y, double z, double size, double spin, int variant, float alpha,
+    static void add(List<Puff> out, double x, double y, double z, double size, double spin, int variant, float alpha,
                             float shade, float glow, double pull, double nearFade) {
         double d = Math.sqrt(x * x + y * y + z * z);
         // Some ao encostar na câmera, senão um rolo só cobriria a tela de repente.
@@ -194,7 +194,7 @@ public final class SmpVolcanoSmokeClient {
                 variant & 3, alpha, shade, glow, (float) (d * pull)));
     }
 
-    private static void draw(List<Puff> puffs, Vector3f left, Vector3f up) {
+    static void draw(List<Puff> puffs, Vector3f left, Vector3f up) {
         RenderSystem.enableBlend();
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
                 GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);

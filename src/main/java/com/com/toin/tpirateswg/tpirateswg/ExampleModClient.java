@@ -96,6 +96,11 @@ public class ExampleModClient {
         Level level = clientLevel == null ? reference.level() : clientLevel;
         CompoundTag data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         long time = level.getGameTime();
+        if (level.isClientSide && SmpRemakeClient.clockwork(reference.getX(), reference.getZ())) {
+            // Ilha do Relógio: a agulha dispara, trava e volta.
+            long beat = Mth.getSeed((int) (time / 14), head, 77) >> 11;
+            return Math.floorMod((int) (beat % 3 == 0 ? beat / 3 : time * (beat % 2 == 0 ? 3 : -2)), FRAME_COUNT);
+        }
         boolean triple = stack.getItem() instanceof LoguePoseItem pose && pose.heads() == 3;
         if (!triple && data.contains("RechargeDuration")) {
             long remaining = LoguePoseItem.remaining(data, time);

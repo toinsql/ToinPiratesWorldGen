@@ -77,11 +77,13 @@ public class tpirateswg {
         modEventBus.addListener(SmpVolcanoSmoke::register);
         modEventBus.addListener(SmpVolcanoPath::register);
         modEventBus.addListener(SmpVolcanoScene::register);
+        modEventBus.addListener(SmpRemakeScene::register);
         modEventBus.addListener(SmpCartography::register);
         modEventBus.addListener(SmpSkyline::register);
 
         BLOCKS.register(modEventBus);
         SmpPastureNest.REGISTER.register(modEventBus);
+        SmpBlocks.REGISTER.register(modEventBus);
         ITEMS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
         PIECE_TYPES.register(modEventBus);

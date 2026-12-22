@@ -486,16 +486,7 @@
     "id": "ilha_das_flores_gigantes",
     "library": "outer_ilha_02",
     "contour": "natural",
-    "landmark": {
-      "model": "das_flores_gigantes_marco",
-      "ground": "coast",
-      "maxSlope": 8,
-      "supportDepth": 10,
-      "supportBlock": "minecraft:cobblestone",
-      "turn": -1,
-      "minInland": 20,
-      "maxInland": 220
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {
@@ -567,15 +558,7 @@
     "id": "massive_garden",
     "library": "outer_ilha_02",
     "contour": "natural",
-    "landmark": {
-      "model": "massive_garden_marco",
-      "ground": "land",
-      "maxSlope": 9,
-      "supportDepth": 12,
-      "supportBlock": "minecraft:cobblestone",
-      "turn": -1,
-      "minInland": 45
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {
@@ -647,17 +630,7 @@
     "id": "ilha_da_arvore_da_vida",
     "library": "outer_ilha_02",
     "contour": "natural",
-    "landmark": {
-      "model": "da_arvore_da_vida_marco",
-      "ground": "land",
-      "maxSlope": 4,
-      "supportDepth": 4,
-      "supportBlock": "minecraft:cobblestone",
-      "turn": -1,
-      "minInland": 20,
-      "minRadius": 0,
-      "maxRadius": 18
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {
@@ -729,16 +702,7 @@
     "id": "ilha_da_arvore_gigante",
     "library": "outer_ilha_02",
     "contour": "natural",
-    "landmark": {
-      "model": "da_arvore_gigante_marco",
-      "ground": "coast",
-      "maxSlope": 10,
-      "supportDepth": 12,
-      "supportBlock": "minecraft:cobblestone",
-      "turn": -1,
-      "minInland": 55,
-      "maxInland": 260
-    },
+    "landmark": null,
     "cluster": [
       {
         "model": "da_arvore_gigante_nucleo_1",

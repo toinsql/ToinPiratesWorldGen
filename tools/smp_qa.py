@@ -82,6 +82,8 @@ def island_mods(requested):
                    if any(module.get("modId") == mod_id for module in data["modules"])]
         if len(matches) != 1:
             raise SystemExit(f"Expected one inventoried JAR for {mod_id}: {matches}")
+        if mod_id == "hybrid_aquatic":  # Kotlin language provider, without a mod ID of its own
+            names.append("kotlinforforge-5.13.0-all.jar")
         name = matches[0]
         if Path(name).name != name or not name.endswith(".jar") or not (ROOT / "run/mods" / name).is_file():
             raise SystemExit(f"Missing local mod: {name}")
@@ -223,6 +225,7 @@ def main():
     parser.add_argument("--entrances",action="store_true",help="only check changed landmark doorways")
     parser.add_argument("--voyage",action="store_true",help="survival scenarios in the isolated client")
     parser.add_argument("--paths-only",action="store_true",help="inspect changed procedural routes and their saved entrances")
+    parser.add_argument("--remake",action="store_true",help="only the remade islands' own cameras (SmpRemakeQa), no survey approval")
     args = parser.parse_args()
     if args.paths_only:
         if args.entrances or args.voyage or set(args.island)-{"ilha_dos_correios","ilha_dos_moinhos"}:
@@ -394,6 +397,7 @@ def main():
         prepare_naval(game, files)
     # CTOV pools and templates are already imported in salmoura.nbt. Avoid global village and loot injection.
     env = os.environ.copy()
+    env["PIRATES_QA_REMAKE"] = "1" if args.remake else "0"
     env["PIRATES_QA_VOYAGE"] = "1" if args.voyage else "0"
     env["PIRATES_QA_ENTRANCES"] = "1" if args.entrances else "0"
     env["PIRATES_QA_PATHS"] = "1" if args.paths_only else "0"
@@ -511,6 +515,11 @@ def main():
             raise SystemExit(f"Requested client mods absent from resource reload: {missing}")
     if not (game / "logs/latest.log").is_file():
         raise SystemExit("Missing isolated server log")
+    if args.remake:
+        if "SMP coast completed" not in log:
+            raise SystemExit("Remake cameras did not finish")
+        print("Remake cameras finished; photos need visual review")
+        return
     if args.activity_only:
         if "SMP coast completed" not in log or "não terminou de renderizar" in log:
             raise SystemExit("Incomplete activity render")

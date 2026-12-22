@@ -216,16 +216,7 @@
     "id": "ilha_da_fonte",
     "library": "outer_ilha_03",
     "contour": "natural",
-    "landmark": {
-      "model": "fonte_terracos_minerais",
-      "ground": "land",
-      "minRadius": 28,
-      "maxRadius": 425,
-      "maxSlope": 7,
-      "supportDepth": 10,
-      "supportBlock": "minecraft:calcite",
-      "turn": -1
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {
@@ -307,16 +298,7 @@
     "id": "ilha_da_cachoeira",
     "library": "outer_ilha_03",
     "contour": "cove",
-    "landmark": {
-      "model": "cachoeira_falesia_da_queda",
-      "ground": "tidal",
-      "minRadius": 28,
-      "maxRadius": 425,
-      "maxSlope": 7,
-      "supportDepth": 9,
-      "supportBlock": "minecraft:tuff",
-      "turn": 0
-    },
+    "landmark": null,
     "cluster": [],
     "discoveries": [
       {

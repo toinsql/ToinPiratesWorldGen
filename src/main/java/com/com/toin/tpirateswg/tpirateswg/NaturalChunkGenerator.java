@@ -155,6 +155,10 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         return !SmpVolcanoGate.inHellGorge(chart, x, z) && Math.abs(x - chart.hellCoreX) > SmpAtlas.HELL_RIVER_HALF_WIDTH + 48;
     }
 
+    java.util.List<net.minecraft.core.HolderSet<net.minecraft.world.level.levelgen.placement.PlacedFeature>> features(Holder<Biome> biome) {
+        return generationSettingsGetter.apply(biome).features();
+    }
+
     private boolean custom(ChunkAccess chunk) {
         return SmpTerrain.custom(source,chunk.getPos().getMiddleBlockX(),chunk.getPos().getMiddleBlockZ());
     }
@@ -163,14 +167,31 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     public java.util.concurrent.CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random,
             StructureManager structures, ChunkAccess chunk) {
         if (!custom(chunk)) return super.fillFromNoise(blender,random,structures,chunk);
-        if (SmpHell.active(source,chunk.getPos().getMiddleBlockX())) SmpHell.fill(source,skyHell,structures,chunk);
+        if (SmpAbyss.inside(source.chart(),chunk.getPos().getMiddleBlockX(),chunk.getPos().getMiddleBlockZ())) SmpAbyss.fill(source,chunk);
+        else if (SmpHell.active(source,chunk.getPos().getMiddleBlockX())) SmpHell.fill(source,skyHell,structures,chunk);
         else SmpTerrain.fill(source,chunk);
         return java.util.concurrent.CompletableFuture.completedFuture(chunk);
     }
 
     @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
-        if (!SmpTerrain.custom(source,x,z)) return super.getBaseHeight(x,z,type,level,random);
+        if (!SmpTerrain.custom(source,x,z)) {
+            if (source.chart()!=null) {
+                var remade=SmpRemake.of(source,source.layout().cellAt(x & ~15 | 8,z & ~15 | 8));
+                if (remade!=null && remade.relief!=null) {
+                    // No miolo o relevo nao depende do ruido nativo; so a borda paga a amostragem cara.
+                    double top=SmpRemake.height(source,x,z,40), alt=SmpRemake.height(source,x,z,110);
+                    if (Double.isNaN(top)!=Double.isNaN(alt) || Math.abs(top-alt)>.01)
+                        top=SmpRemake.height(source,x,z,super.getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1);
+                    if (!Double.isNaN(top)) {
+                        int h=(int)Math.floor(top)+1;
+                        return type==Heightmap.Types.OCEAN_FLOOR || type==Heightmap.Types.OCEAN_FLOOR_WG ? h : Math.max(63,h);
+                    }
+                }
+            }
+            return super.getBaseHeight(x,z,type,level,random);
+        }
+        if (SmpAbyss.inside(source.chart(),x,z)) return SmpAbyss.floor(source.chart(),x,z)+1;
         if (SmpHell.active(source,x)) {
             // O chao sob o teto, para casas, cameras e estruturas nao subirem no bedrock.
             HELL_HEIGHT_READ.set(true);
@@ -186,6 +207,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     @Override
     public net.minecraft.world.level.NoiseColumn getBaseColumn(int x,int z,LevelHeightAccessor level,RandomState random) {
         if (!SmpTerrain.custom(source,x,z)) return super.getBaseColumn(x,z,level,random);
+        if (SmpAbyss.inside(source.chart(),x,z)) return SmpAbyss.column(source.chart(),x,z,level);
         if (SmpHell.active(source,x)) {
             HELL_HEIGHT_READ.set(true);
             return SmpHell.column(source,x,z,level);
@@ -253,6 +275,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         }
         super.applyCarvers(region, seed, random, biomes, structures, chunk, step);
         if(source.chart()!=null && step==GenerationStep.Carving.AIR) {
+            SmpRemake.carve(this,chunk,region,random);
             var cp=chunk.getPos();
             var island=source.layout().cellAt(cp.getMiddleBlockX(),cp.getMiddleBlockZ());
             if(SmpClownPlacement.active(source,island))
@@ -353,7 +376,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 SmpFlashIslands02.beforeVegetation(this,island,region,random,chunk);
             if(source.chart().atlas.version()==2) {
                 var outerDef=source.chart().definition(island);
-                if(SmpOuterSeas.isOuterSurface(outerDef))
+                if(SmpOuterSeas.isOuterSurface(outerDef) && SmpRemake.keepOuter(source,island))
                     outerSeas.beforeVegetation(this,island,outerDef,region,random,chunk);
             }
         }
@@ -553,14 +576,16 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         if (custom(chunk)) {
             if (source.chart() != null && source.chart().atlas.version() == 2) {
                 var cp = chunk.getPos();
+                if (SmpAbyss.inside(source.chart(), cp.getMiddleBlockX(), cp.getMiddleBlockZ())) return;
                 int realm = source.chart().atlas.realm(cp.getMiddleBlockX());
                 if (realm == SmpAtlas.SKY) {
-                    if (!SmpTerrain.hasSkyGround(source, chunk)) return;
+                    if (!SmpTerrain.hasSkyGround(source, chunk)) { SmpRainbow.draw(source, chunk); return; }
                     skyHell.beforeVegetation(source, chunk);
                     super.applyBiomeDecoration(level, chunk, structures);
                     skyHell.afterVegetation(source, chunk);
                     // Lua por ultimo: o ar dos modelos do laboratorio nao pode apagar a casca.
                     SmpMoon.draw(source, chunk);
+                    SmpRainbow.draw(source, chunk);
                     SmpEcology.ores(source, chunk);
                     return;
                 }
@@ -800,16 +825,18 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 return;
             }
         }
-        super.applyBiomeDecoration(level, chunk, structures);
+        // Zona de vista livre: os pilares nativos nem nascem, em vez de serem cortados depois.
+        if (!SmpRemake.open(source, chunk.getPos())) super.applyBiomeDecoration(level, chunk, structures);
         if (source.chart()!=null && source.chart().atlas.version()==2) {
             var cp=chunk.getPos();
             var island=source.layout().cellAt(cp.getMiddleBlockX(),cp.getMiddleBlockZ());
             var outerDef=source.chart().definition(island);
-            if (SmpOuterSeas.isOuterSurface(outerDef)) {
+            if (SmpOuterSeas.isOuterSurface(outerDef) && SmpRemake.keepOuter(source,island)) {
                 outerSeas.afterVegetation(this,island,outerDef,level,
                         level.getLevel().getChunkSource().randomState(),chunk);
             }
         }
+        if (source.chart()!=null) SmpRemake.after(this,level,chunk);
         PiratesChunkGenerator.registerDungeonStarts(level, chunk, true);
         if (source.chart()!=null) {
             SmpEcology.ores(source,chunk);
@@ -834,7 +861,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
             // Reserve the royal coasts for individually selected structures. Native
             // biome features still run, but default villages must not supply a town.
             var profile = source.chart().definition(site);
-            if (profile!=null && profile.regionalKingdom()) return;
+            if (profile!=null && (profile.regionalKingdom() || SmpRemake.ALL.containsKey(profile.id()))) return;
             if (SmpSalmoura.natural(site.biomeIndex())) {
                 if (source.chart().atlas.version()==2)
                     encounters.start(this, site, registries, state, chunk, templates);

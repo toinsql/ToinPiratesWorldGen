@@ -7,6 +7,10 @@
     "KingdomCreateMixin",
     "KingdomFireMixin",
     "KingdomFlowMixin",
+    "PolarSpawnMixin",
+    "PolarSpiderMixin",
+    "PolarSunMixin",
+    "RegionFlowMixin",
     "SmpOutpostGuardMixin",
     "StudioListPoolAccessor",
     "StudioPoolElementAccessor",
@@ -15,7 +19,8 @@
   "client": [
     "HellLightMixin",
     "HellSkyMixin",
-    "OverworldEffectsMixin"
+    "OverworldEffectsMixin",
+    "RegionDayTimeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
