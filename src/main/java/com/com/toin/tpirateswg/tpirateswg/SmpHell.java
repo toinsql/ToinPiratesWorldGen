@@ -294,6 +294,25 @@ final class SmpHell {
         return best;
     }
 
+    /** Câmera de QA para uma estrutura: o ponto ao redor com mais vão livre até ela. {x,y,z, alvo x,y,z}. */
+    static double[] facing(NaturalBiomeSource src, BoundingBox box) {
+        var c = box.getCenter();
+        double reach = Math.max(box.getXSpan(), box.getZSpan()) * .5, bestScore = -1;
+        double[] best = null;
+        for (int a = 0; a < 24; a++) for (double up = 6; up <= 46; up += 10) for (double out = 24; out <= 60; out += 18) {
+            double ux = Math.cos(a * Math.PI / 12), uz = Math.sin(a * Math.PI / 12), d = reach + out;
+            double y = c.getY() + up, free = 0;
+            for (double t = d; t >= 0; t -= 4) {
+                double ly = c.getY() + up * t / d;
+                if (blocks(src, (int) (c.getX() + ux * t), (int) (c.getZ() + uz * t), -64, 384)[(int) ly + 64] != AIR) break;
+                free += 4;
+            }
+            double score = free / d - out / 400 - Math.abs(up - 26) / 200;
+            if (score > bestScore) { bestScore = score; best = new double[]{c.getX() + ux * d, y, c.getZ() + uz * d, c.getX(), c.getY(), c.getZ()}; }
+        }
+        return best;
+    }
+
     /** Câmera de QA: num raio de 90 blocos, o ponto e o rumo com a vista livre mais longa. {x,y,z, alvo x,y,z}. */
     static double[] vista(NaturalBiomeSource src, int x, int z, int eye) {
         double[] best = {x + .5, 90, z + .5, x + 60.5, 80, z + .5};
@@ -325,14 +344,14 @@ final class SmpHell {
         var random = new XoroshiroRandomSource(SmpVolcanoGate.salt(c) ^ cp.toLong() * 0x9E3779B97F4A7C15L);
         int region = c.regionAt(cp.getMiddleBlockX(), cp.getMiddleBlockZ());
         var pos = new BlockPos.MutableBlockPos();
-        for (int n = 0; n < 14; n++) {
+        for (int n = 0; n < 5; n++) {
             pos.set(cp.getMinBlockX() + random.nextInt(16), 0, cp.getMinBlockZ() + random.nextInt(16));
             int y = 90 + random.nextInt(60);
             while (y < 290 && level.getBlockState(pos.setY(y)).isAir()) y++;
             if (y >= 290 || !level.getBlockState(pos.setY(y)).isSolid()) continue;
             var under = new BlockPos(pos.getX(), y - 1, pos.getZ());
-            if (!level.getBlockState(under).isAir()) continue;
-            Feature<NoneFeatureConfiguration> what = region == 8 && n % 2 == 0 ? Feature.WEEPING_VINES : Feature.GLOWSTONE_BLOB;
+            if (!level.getBlockState(under).isAir() || n > 3 && random.nextInt(3) > 0) continue;
+            Feature<NoneFeatureConfiguration> what = region == 8 && n < 3 ? Feature.WEEPING_VINES : Feature.GLOWSTONE_BLOB;
             if (what == Feature.GLOWSTONE_BLOB) glow(level, chunk, under, random);
             else what.place(NoneFeatureConfiguration.INSTANCE, level, gen, random, under);
         }
@@ -342,7 +361,7 @@ final class SmpHell {
     private static void glow(WorldGenLevel level, ChunkAccess chunk, BlockPos root, XoroshiroRandomSource random) {
         var glow = Blocks.GLOWSTONE.defaultBlockState();
         level.setBlock(root, glow, 2);
-        for (int i = 0; i < 420; i++) {
+        for (int i = 90 + random.nextInt(330); i > 0; i--) {
             var at = root.offset(random.nextInt(7) - random.nextInt(7), -random.nextInt(10), random.nextInt(7) - random.nextInt(7));
             if (!level.isEmptyBlock(at)) continue;
             int touching = 0;

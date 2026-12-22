@@ -1305,10 +1305,10 @@ public final class NaturalClientQa {
                        id, qaRealm, chart.volcanoX, chart.volcanoZ, chart.hellEntryX, chart.hellEntryZ, chart.hellCoreX, chart.hellCoreZ);
                if (qaRealm == SmpAtlas.HELL) {
                   if (id.equals("trono_do_nucleo")) {
-                     views.add(new Shot(id + "-destino", new Vec3(chart.hellCoreX + 52.0, 118.0, chart.hellCoreZ + 62.0), new Vec3(chart.hellCoreX + 0.5, 84.0, chart.hellCoreZ + 0.5), false));
+                     views.add(new Shot(id + "-destino", new Vec3(chart.hellCoreX + 14.0, 124.0, chart.hellCoreZ + 34.0), new Vec3(chart.hellCoreX + 0.5, 109.0, chart.hellCoreZ + 4.0), false));
                      views.add(new Shot(id + "-panorama", new Vec3(chart.hellCoreX - 56.0, 148.0, chart.hellCoreZ + 60.0), new Vec3(chart.hellCoreX + 0.5, 76.0, chart.hellCoreZ + 0.5), false));
-                     views.add(new Shot(id + "-rio", new Vec3(chart.hellCoreX + 0.5, 115.0, chart.hellCoreZ + 225.0), new Vec3(chart.hellCoreX + 0.5, 74.0, chart.hellCoreZ + 20.0), false));
-                     views.add(new Shot(id + "-chao", new Vec3(chart.hellCoreX + 0.5, 78.0, chart.hellCoreZ + 44.0), new Vec3(chart.hellCoreX + 0.5, 84.0, chart.hellCoreZ + 0.5), false));
+                     views.add(new Shot(id + "-rio", new Vec3(chart.hellCoreX + 0.5, 100.0, chart.hellCoreZ + 150.0), new Vec3(chart.hellCoreX + 0.5, 98.0, chart.hellCoreZ + 20.0), false));
+                     views.add(new Shot(id + "-chao", new Vec3(chart.hellCoreX - 9.0, 111.0, chart.hellCoreZ + 26.0), new Vec3(chart.hellCoreX + 0.5, 111.0, chart.hellCoreZ + 8.0), false));
                   } else {
                      // Inferno com teto: cameras no vao da caverna, achadas no relevo real.
                      if (id.equals("anel_luxuria")) {
@@ -1318,12 +1318,25 @@ public final class NaturalClientQa {
                      }
                      int rx = chart.hellCoreX, ring = (int) Math.hypot(x - rx, z - chart.hellCoreZ);
                      int k = Math.clamp(Math.round(ring / 1000f - .5f), 1, 4), mid = k * 1000 + 500;
-                     views.add(new Shot(id + "-rio", new Vec3(rx + 0.5, 98.0, chart.hellCoreZ + mid + 60.0), new Vec3(rx + 0.5, 78.0, chart.hellCoreZ + mid - 90.0), false));
+                     views.add(new Shot(id + "-rio", new Vec3(rx + 0.5, 98.0, chart.hellCoreZ + (k == 4 ? 4250 : mid + 60.0)), new Vec3(rx + 0.5, 78.0, chart.hellCoreZ + (k == 4 ? 4100 : mid - 90.0)), false));
                      int[][] spots = {{-1, mid}, {1, mid - 150}, {-1, mid + 190}};
                      String[] names = {"-destino", "-panorama", "-chao"};
                      for (int i = 0; i < 3; i++) {
                         double[] v = SmpHell.vista(source, chart.hellCoreX + spots[i][0] * spots[i][1], chart.hellCoreZ + 60 + i * 140, i == 2 ? 3 : 14);
                         views.add(new Shot(id + names[i], new Vec3(v[0], v[1], v[2]), new Vec3(v[3], v[4], v[5]), false));
+                     }
+                     String[] wanted = switch (id) {
+                        case "anel_luxuria" -> new String[]{"minecraft:fortress", "minecraft:bastion_remnant", "nova_structures:hamlet", "irons_spellbooks:citadel", "mvs:crimson_enchanting_table"};
+                        case "anel_flegetonte" -> new String[]{"cataclysm:soul_black_smith", "nova_structures:piglin_outstation", "nova_structures:nether_port", "irons_spellbooks:ancient_battleground"};
+                        case "anel_cemiterio" -> new String[]{"nova_structures:nether_keep", "nova_structures:nether_skeleton_tower_soul", "mvs:nether_devil"};
+                        default -> new String[]{"nova_structures:piglin_donjon", "minecraft:ruined_portal_nether"};
+                     };
+                     for (String name : wanted) {
+                        var box = SmpHellStructures.example(level, generator, name, chart.hellCoreX - mid, chart.hellCoreZ);
+                        LogUtils.getLogger().warn("SMP Hell example {} {}", name, box);
+                        if (box == null) continue;
+                        double[] v = SmpHell.facing(source, box);
+                        views.add(new Shot(id + "-est-" + name.substring(name.indexOf(':') + 1), new Vec3(v[0], v[1], v[2]), new Vec3(v[3], v[4], v[5]), false));
                      }
                      int wallZ = chart.hellCoreZ + 40;
                      views.add(new Shot(id + "-fosso", new Vec3(chart.hellCoreX - k * 1000 - 34.0, 88.0, wallZ), new Vec3(chart.hellCoreX - k * 1000 + 14.0, 74.0, wallZ + 90.0), false));
@@ -2276,7 +2289,7 @@ public final class NaturalClientQa {
                  COAST_QA && (gallery || shot.name().endsWith("-noite") || shot.name().endsWith("-luzes-atividade")) ? 16000L : 6000L);
          level.setWeatherParameters(6000, 0, false, false);
          boolean fauna = !System.getProperty("tpirateswg.islandsQa", "").isEmpty() && shot.name().endsWith("-noite");
-         if (shot.name().equals("trono_do_nucleo-chao")) SmpSkyHell.auditCore(level);
+         if (shot.name().startsWith("trono_do_nucleo-") || shot.name().equals("ilha_do_vulcao-mar")) SmpSkyHell.auditCore(level);
          player.setGameMode(fauna ? GameType.CREATIVE : GameType.SPECTATOR);
          if (fauna) {
             player.getAbilities().flying = true;

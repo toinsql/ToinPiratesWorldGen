@@ -89,9 +89,11 @@ public final class SmpVolcanoSmokeClient {
         var eye = mc.gameRenderer.getMainCamera().getPosition();
         if (inHell()) { // a cor muda devagar de um anel para o outro
             int c = mc.level.getBiome(BlockPos.containing(eye)).value().getFogColor();
-            fogR += ((c >> 16 & 255) / 255f - fogR) * .03f;
-            fogG += ((c >> 8 & 255) / 255f - fogG) * .03f;
-            fogB += ((c & 255) / 255f - fogB) * .03f;
+            // Biomas de névoa clara pareceriam céu aberto: limita o brilho e mantém a cor.
+            float dim = Math.min(1, 74f / Math.max(1, Math.max(c >> 16 & 255, Math.max(c >> 8 & 255, c & 255)))) / 255f;
+            fogR += ((c >> 16 & 255) * dim - fogR) * .03f;
+            fogG += ((c >> 8 & 255) * dim - fogG) * .03f;
+            fogB += ((c & 255) * dim - fogB) * .03f;
         }
         if (shake > .05f && RANDOM.nextFloat() < .04f + .08f * shake)
             mc.level.playLocalSound(eye.x, eye.y - 3, eye.z, RANDOM.nextBoolean() ? SoundEvents.LAVA_AMBIENT : SoundEvents.BASALT_BREAK,
@@ -142,7 +144,7 @@ public final class SmpVolcanoSmokeClient {
             double y = 68 + 400 * up - cam.y;
             double z = oz + Math.sin(a) * ring + 40 * up * up;
             float alpha = (float) (Math.min(1, age / .04) * Math.min(1, (1 - age) / .3));
-            float shade = (float) (.26 + .34 * up + .1 * hash(i, 3)) * day;
+            float shade = (float) (.22 + .2 * up + .09 * hash(i, 3)) * day;
             float glow = (float) Math.max(0, 1 - up / .16) * .8f;
             add(out, x, y, z, 20 + (46 + 50 * hash(i, 17)) * up, (hash(i, 4) - .5) * .9 + Math.sin(t * .1 + i) * .12, i, alpha, shade, glow, pull, 9);
         }

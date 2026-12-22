@@ -216,6 +216,8 @@ public final class SmpVolcanoRide {
         final Map<ServerPlayer, Vec3> pins = new HashMap<>();
         final Map<ServerPlayer, net.minecraft.world.entity.decoration.ArmorStand> seats = new HashMap<>();
         boolean unpin;
+        /** Chunks presos agora: em volta do veículo, à frente dele, no salto e na chegada. */
+        final java.util.Set<ChunkPos> held = new java.util.HashSet<>();
 
         /** Tripulação fixada no início; só conta quem segue vivo, conectado e perto do veículo. */
         List<ServerPlayer> crew() {
@@ -342,8 +344,8 @@ public final class SmpVolcanoRide {
                 if (ride.s < ride.total()) { ride.carrier.release(Vec3.ZERO); ride.unpin = true; pin(ride); }
                 it.remove();
                 COOLDOWN.put(ride.carrier.key(), now + 60);
-                level.getChunkSource().removeRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.getLast())), 3, ride.carrier.key());
-                level.getChunkSource().removeRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.get(ride.jumpIndex + 1))), 3, ride.carrier.key());
+                for (var held : ride.held) level.getChunkSource().removeRegionTicket(RIDE, held, 3, ride.carrier.key());
+                ride.held.clear();
                 for (var p : ride.crew) smoke(p, 0, 0);
             }
         }
@@ -369,10 +371,36 @@ public final class SmpVolcanoRide {
             for (var p : ride.crew) if (!p.isPassenger()) ride.pins.put(p, p.position().subtract(ride.carrier.position()));
         }
         RIDES.put(ride.carrier.key(), ride);
-        // Destino carregado antes de a proa chegar à fumaça.
-        level.getChunkSource().addRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.get(ride.jumpIndex + 1))), 3, ride.carrier.key());
-        level.getChunkSource().addRegionTicket(RIDE, new ChunkPos(BlockPos.containing(ride.points.getLast())), 3, ride.carrier.key());
+        hold(level, ride);
         tpirateswg.LOGGER.warn("SMP volcano ride start {} {} m", ride.carrier.key(), (int) ride.total());
+    }
+
+    /**
+     * Prende os chunks do trecho. Só o destino preso não bastava: no meio do túnel o navio dependia da visão do
+     * jogador, que logo depois do salto ainda está carregando, e o Sable descarregava o navio.
+     */
+    private static void hold(ServerLevel level, Ride ride) {
+        var want = new java.util.HashSet<ChunkPos>();
+        for (double ahead = 0; ahead <= 128; ahead += 64)
+            want.add(new ChunkPos(BlockPos.containing(ride.point(Math.min(ride.total(), ride.s + ahead)))));
+        want.add(new ChunkPos(BlockPos.containing(ride.points.getLast())));
+        if (ride.s <= ride.jumpAt()) for (double after = 0; after <= 128; after += 64)
+            want.add(new ChunkPos(BlockPos.containing(ride.point(ride.at[ride.jumpIndex + 1] + .01 + after))));
+        for (var cp : want) if (ride.held.add(cp)) level.getChunkSource().addRegionTicket(RIDE, cp, 3, ride.carrier.key());
+        ride.held.removeIf(cp -> {
+            if (want.contains(cp)) return false;
+            level.getChunkSource().removeRegionTicket(RIDE, cp, 3, ride.carrier.key());
+            return true;
+        });
+    }
+
+    /** Terreno pronto sob o próximo trecho? */
+    private static boolean loadedAhead(ServerLevel level, Ride ride) {
+        for (double ahead = 8; ahead <= 40; ahead += 16) {
+            var at = BlockPos.containing(ride.point(Math.min(ride.total(), ride.s + ahead)));
+            if (!level.isPositionEntityTicking(at)) return false;
+        }
+        return true;
     }
 
     /** @return false quando a descida terminou ou foi abandonada. */
@@ -385,14 +413,23 @@ public final class SmpVolcanoRide {
         } else ride.lonely = 0;
         for (var p : crew) p.fallDistance = 0;
         pin(ride);
+        if (level.getGameTime() % 10 == 0) hold(level, ride);
         if (ride.hold >= 0) {
             // Parado na fumaça até cada cliente ter recebido os chunks em volta.
             ride.hold++;
             c.step(ride.point(ride.s), Vec3.ZERO);
-            if (ride.hold < 10 || (ride.hold < 120 && !crewHasTerrain(crew))) return true;
+            if (ride.hold < 10 || (ride.hold < 200 && !(crewHasTerrain(crew) && loadedAhead(level, ride)))) return true;
             tpirateswg.LOGGER.warn("SMP volcano ride terrain ready after {} ticks", ride.hold);
             ride.hold = -1;
             ride.speed = 4;
+        }
+        if (!loadedAhead(level, ride)) { // freia e espera o terreno em vez de entrar no vazio
+            ride.speed = Math.max(0, ride.speed - .8);
+            if (ride.speed < .5) {
+                c.step(ride.point(ride.s), Vec3.ZERO);
+                sendFog(ride);
+                return true;
+            }
         }
         double next = ride.s + ride.speed / 20.0;
         if (ride.s < ride.jumpAt() && next >= ride.jumpAt()) {

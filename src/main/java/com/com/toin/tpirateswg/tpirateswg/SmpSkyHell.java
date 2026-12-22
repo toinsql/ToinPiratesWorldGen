@@ -470,7 +470,8 @@ final class SmpSkyHell {
                 server.tell(new net.minecraft.server.TickTask(server.getTickCount() + 5, () -> {
                     var active = level.getChunkSource().getChunkNow(cp.x, cp.z);
                     if (active == null) return;
-                    var bossPos = new BlockPos(site.x(), site.y() + 10, site.z());
+                    // Piso de luta da Burning Arena: 43 acima da base, ao lado do altar. Embaixo dele ha uma coluna de lava.
+                    var bossPos = new BlockPos(site.x(), site.y() + ARENA_FLOOR, site.z() + 10);
                     var ignisType = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse("cataclysm:ignis")).orElse(null);
                     Mob boss;
                     if (ignisType != null && ignisType.create(level) instanceof Mob m) {
@@ -487,12 +488,13 @@ final class SmpSkyHell {
                         boss.setCustomName(Component.literal("§6Ignis — Guardião da Asa das Cinzas"));
                         boss.addTag(SmpAngelPieces.TAG_BOSS_IGNIS);
                         boss.setPersistenceRequired();
-                        LogUtils.getLogger().info("SMP spawned Inferno Core Boss {} at {}", BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType()), bossPos);
+                        setHome(boss, level, bossPos);
+                        LogUtils.getLogger().warn("SMP spawned Inferno Core Boss {} at {}", BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType()), bossPos);
                     }
                     // 2 Ignited Revenants / Blaze Honor Guards flanking the arena
                     var revType = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse("cataclysm:ignited_revenant")).orElse(null);
-                    for (int side : new int[]{-10, 10}) {
-                        var gp = new BlockPos(site.x() + side, site.y() + 10, site.z() + 8);
+                    for (int side : new int[]{-14, 14}) {
+                        var gp = new BlockPos(site.x() + side, site.y() + ARENA_FLOOR, site.z() + 14);
                         var g = (revType != null ? revType : EntityType.BLAZE).spawn(level, gp, MobSpawnType.STRUCTURE);
                         if (g instanceof Mob gm) {
                             gm.addTag("tpirateswg_core_guard");
@@ -574,11 +576,24 @@ final class SmpSkyHell {
         }
     }
 
+    /** Altura do piso de luta da Burning Arena acima da base do modelo. */
+    static final int ARENA_FLOOR = 43;
+
+    /** Os chefes do Cataclysm voltam para casa quando perdem o alvo; sem casa eles vagam para fora da arena. */
+    private static void setHome(Mob boss, ServerLevel level, BlockPos pos) {
+        try {
+            boss.getClass().getMethod("setHomePos", net.minecraft.core.GlobalPos.class)
+                    .invoke(boss, net.minecraft.core.GlobalPos.of(level.dimension(), pos));
+        } catch (ReflectiveOperationException e) {
+            LogUtils.getLogger().debug("Boss without home position: {}", boss.getType());
+        }
+    }
+
     /** QA do Nucleo: chefe, guardas e integridade da arena, bloco a bloco. */
     static void auditCore(ServerLevel level) {
         if (!(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen)) return;
         var c = gen.naturalBiomes().chart();
-        var box = new net.minecraft.world.phys.AABB(c.hellCoreX - 80, 50, c.hellCoreZ - 80, c.hellCoreX + 80, 200, c.hellCoreZ + 80);
+        var box = new net.minecraft.world.phys.AABB(c.hellCoreX - 200, -64, c.hellCoreZ - 200, c.hellCoreX + 200, 320, c.hellCoreZ + 200);
         for (var m : level.getEntitiesOfClass(Mob.class, box))
             LogUtils.getLogger().warn("SMP core audit mob {} at {} health={} tags={}", BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()), m.blockPosition(), m.getHealth(), m.getTags());
         for (var p : gen.skyHell.hellNear(gen.naturalBiomes(), new ChunkPos(c.hellCoreX >> 4, c.hellCoreZ >> 4))) {

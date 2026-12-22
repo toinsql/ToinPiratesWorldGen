@@ -84,10 +84,22 @@ final class SmpHellStructures {
         }
     }
 
+    /**
+     * O espaçamento da própria estrutura. As raras (40 chunks ou mais) foram feitas para um Nether infinito: aqui
+     * valem também os sorteios de duas outras regiões da mesma malha, cerca de três vezes mais.
+     */
+    private static boolean chosen(StructureSet set, ChunkGeneratorStructureState state, ChunkPos cp) {
+        var place = set.placement();
+        if (place.isStructureChunk(state, cp.x, cp.z)) return true;
+        return place instanceof net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement spread
+                && spread.spacing() >= 40
+                && (place.isStructureChunk(state, cp.x + 40013, cp.z) || place.isStructureChunk(state, cp.x, cp.z + 40013));
+    }
+
     private static StructureStart start(NaturalChunkGenerator gen, Group group, RegistryAccess registries,
                                         ChunkGeneratorStructureState state, ChunkPos cp, LevelHeightAccessor level,
                                         StructureTemplateManager templates) {
-        if (!group.set.placement().isStructureChunk(state, cp.x, cp.z)) return null;
+        if (!chosen(group.set, state, cp)) return null;
         var src = gen.naturalBiomes();
         var kin = kin(src.chart().regionAt(cp.getMiddleBlockX(), cp.getMiddleBlockZ()));
         var options = new ArrayList<Member>();
@@ -160,6 +172,23 @@ final class SmpHellStructures {
             for (var m : models) if (b.intersects(m)) return false;
         }
         return true;
+    }
+
+    /** QA: a ocorrência de {@code id} mais perto do ponto, procurada chunk a chunk até 2.200 blocos. */
+    static BoundingBox example(net.minecraft.server.level.ServerLevel level, NaturalChunkGenerator gen, String id, int x, int z) {
+        var state = level.getChunkSource().getGeneratorState();
+        var templates = level.getServer().getStructureManager();
+        for (var g : groups(level.registryAccess())) {
+            if (g.members.stream().noneMatch(m -> m.id.equals(id))) continue;
+            for (int r = 0; r <= 138; r++) for (int i = -r; i <= r; i++) for (int k = -r; k <= r; k += Math.abs(i) == r ? 1 : Math.max(1, 2 * r)) {
+                var cp = new ChunkPos((x >> 4) + i, (z >> 4) + k);
+                if (!gen.hellRing(cp)) continue;
+                var s = start(gen, g, level.registryAccess(), state, cp, level, templates);
+                if (s != null && level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(s.getStructure()).toString().equals(id))
+                    return s.getBoundingBox();
+            }
+        }
+        return null;
     }
 
     /** Censo de QA: quantas de cada estrutura o Inferno inteiro recebe. Roda fora das threads de geração. */

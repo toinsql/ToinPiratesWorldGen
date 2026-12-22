@@ -341,7 +341,8 @@ public class ModCommands {
                 case "flegetonte", "anel_flegetonte" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 3 + 600; }
                 case "cemiterio", "anel_cemiterio" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 2 + 600; }
                 case "limbo", "anel_limbo" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING + 600; }
-                case "nucleo", "ignis", "trono_do_nucleo" -> { tx = chart.hellCoreX; ty = 67; tz = chart.hellCoreZ + 70; }
+                case "ignis" -> { tx = chart.hellCoreX; ty = 66 + SmpSkyHell.ARENA_FLOOR; tz = chart.hellCoreZ + 26; }
+                case "nucleo", "trono_do_nucleo" -> { tx = chart.hellCoreX; ty = 67; tz = chart.hellCoreZ + 70; }
                 case "ceu", "porto_celeste" -> { tx = chart.portoCelesteX; ty = 152; tz = chart.portoCelesteZ; }
                 default -> {
                     String mapped = switch (key) {
