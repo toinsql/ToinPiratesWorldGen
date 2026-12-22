@@ -47,6 +47,7 @@ final class SmpVolcanoGateQa {
         ServerPlayer player = server.getPlayerList().getPlayer(client.player.getUUID());
         if (chart == null || player == null) return true;
         ticks++;
+        if (stage == 20) return teleport(client, server, gen, player, prefix);
         String tag = mode == Mode.SHIP ? "navio" : "barco";
         boolean hell = chart.atlas.realm((int) Math.floor(player.getX())) == SmpAtlas.HELL;
         boolean onShip = ship != null && !ship.isRemoved();
@@ -152,8 +153,7 @@ final class SmpVolcanoGateQa {
                         server.execute(() -> { if (ship != null && !ship.isRemoved()) SubLevelContainer.getContainer(level).removeSubLevel(ship, dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason.REMOVED); });
                     } else {
                         server.execute(player::stopRiding);
-                        done = true;
-                        return false;
+                        stage = 20; ticks = 0;
                     }
                 }
             }
@@ -213,6 +213,31 @@ final class SmpVolcanoGateQa {
             tunnelShot = smokeShot = vistaShot = chuteShot = false;
             return true;
         }
+        stage = 20; ticks = 0;
+        return true;
+    }
+
+    /** Usa o comando do jogador e confere chão firme, ar livre e que ele continua lá 5 s depois. */
+    private static boolean teleport(Minecraft client, IntegratedServer server, NaturalChunkGenerator gen, ServerPlayer player, String prefix) {
+        if (ticks == 1) server.execute(() -> {
+            player.stopRiding();
+            player.removeAllEffects();
+            player.setHealth(player.getMaxHealth());
+            server.getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(4), "pirates tp inferno");
+            LogUtils.getLogger().warn("SMP tp inferno sent to {}", player.position());
+        });
+        if (ticks == 200) {
+            grab(client, prefix + "-anel_luxuria-tp_inferno.png");
+            server.execute(() -> {
+                var level = player.serverLevel();
+                var at = player.blockPosition();
+                boolean ok = gen.naturalBiomes().chart().atlas.realm(at.getX()) == SmpAtlas.HELL && player.onGround() && !player.isInLava()
+                        && !player.isInWall() && player.isAlive();
+                LogUtils.getLogger().warn("SMP tp inferno {} at {} on {} health={} onGround={} lava={}", ok ? "passed" : "FAILED", player.position(),
+                        level.getBlockState(player.getOnPos()), player.getHealth(), player.onGround(), player.isInLava());
+            });
+        }
+        if (ticks < 240) return true;
         done = true;
         return false;
     }

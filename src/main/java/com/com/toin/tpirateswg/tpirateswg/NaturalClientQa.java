@@ -444,7 +444,8 @@ public final class NaturalClientQa {
          boolean seaShot = !System.getProperty("tpirateswg.islandsQa", "").isEmpty() && shot.name().endsWith("-mar");
          boolean royalView = royalBackdrop(shot.name());
          // Inferno: lava animada impede a cena de estabilizar; fotografa apos 20 s em vez de esperar 50-150 s e perder a foto.
-         boolean hellScene = shot.name().startsWith("anel_") || shot.name().startsWith("trono_do_nucleo") || shot.name().startsWith("ilha_da_lua");
+         boolean hellScene = shot.name().startsWith("anel_") || shot.name().startsWith("trono_do_nucleo") || shot.name().startsWith("ilha_da_lua")
+            || shot.name().contains("-fumaca-"); // o alvo da pluma fica alem dos chunks carregados
          boolean landscape = royalView
             || shot.name().endsWith("-tracado")
             || shot.name().endsWith("-panorama")

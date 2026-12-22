@@ -216,6 +216,7 @@ public final class SmpVolcanoRide {
         final Map<ServerPlayer, Vec3> pins = new HashMap<>();
         final Map<ServerPlayer, net.minecraft.world.entity.decoration.ArmorStand> seats = new HashMap<>();
         boolean unpin;
+        int waited;
         /** Chunks presos agora: em volta do veículo, à frente dele, no salto e na chegada. */
         final java.util.Set<ChunkPos> held = new java.util.HashSet<>();
 
@@ -381,10 +382,11 @@ public final class SmpVolcanoRide {
      */
     private static void hold(ServerLevel level, Ride ride) {
         var want = new java.util.HashSet<ChunkPos>();
-        for (double ahead = 0; ahead <= 128; ahead += 64)
+        // A cada 2 chunks: o nível que mantém navio e entidades vivos só alcança 1 chunk em volta de cada reserva.
+        for (double ahead = 0; ahead <= 128; ahead += 32)
             want.add(new ChunkPos(BlockPos.containing(ride.point(Math.min(ride.total(), ride.s + ahead)))));
         want.add(new ChunkPos(BlockPos.containing(ride.points.getLast())));
-        if (ride.s <= ride.jumpAt()) for (double after = 0; after <= 128; after += 64)
+        if (ride.s <= ride.jumpAt()) for (double after = 0; after <= 128; after += 32)
             want.add(new ChunkPos(BlockPos.containing(ride.point(ride.at[ride.jumpIndex + 1] + .01 + after))));
         for (var cp : want) if (ride.held.add(cp)) level.getChunkSource().addRegionTicket(RIDE, cp, 3, ride.carrier.key());
         ride.held.removeIf(cp -> {
@@ -398,7 +400,7 @@ public final class SmpVolcanoRide {
     private static boolean loadedAhead(ServerLevel level, Ride ride) {
         for (double ahead = 8; ahead <= 40; ahead += 16) {
             var at = BlockPos.containing(ride.point(Math.min(ride.total(), ride.s + ahead)));
-            if (!level.isPositionEntityTicking(at)) return false;
+            if (level.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null) return false;
         }
         return true;
     }
@@ -423,7 +425,9 @@ public final class SmpVolcanoRide {
             ride.hold = -1;
             ride.speed = 4;
         }
-        if (!loadedAhead(level, ride)) { // freia e espera o terreno em vez de entrar no vazio
+        if (loadedAhead(level, ride)) ride.waited = 0;
+        else if (++ride.waited == 200) tpirateswg.LOGGER.warn("SMP volcano ride terrain still missing near {}, going on", ride.point(ride.s));
+        if (ride.waited > 0 && ride.waited < 200) { // freia e espera o terreno em vez de entrar no vazio
             ride.speed = Math.max(0, ride.speed - .8);
             if (ride.speed < .5) {
                 c.step(ride.point(ride.s), Vec3.ZERO);
