@@ -1793,3 +1793,4 @@ Novo `smp_qa.py client --survive GRUPOS` (`SmpSurvivalQa`): jogador real, em sob
 - **Far Islands.** Cais, placas 1 e 2 e arena não existiam além de 354 blocos do centro (contorno `WIDE`). Trilha até a placa 12 agora passável. Rota conferida por busca de caminho nos blocos, não caminhada inteira.
 - **Cidade de Ouro.** Os guardas só enxergavam 12 blocos e ficavam parados. Agora 48. Dano reduzido, pois matavam ferro em um golpe.
 - **Passaram sem mudança:** doenças da Selva, fogueira e pico da Escalada, sons do Halloween, saltos de hora e log pose lento do Relógio (55 min), dia rápido dos polos (2,1x) e zumbi que não queima neles.
+- **Última rodada (`xn3h91vd`):** chefe da arena com 420 de vida ataca e solta a Asa da Ruína. Cinco guardas do portão matam um jogador parado em 0,5 s com ferro e 2 s com netherite sem encantamento.
