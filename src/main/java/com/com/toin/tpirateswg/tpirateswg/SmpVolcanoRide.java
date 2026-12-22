@@ -267,12 +267,25 @@ public final class SmpVolcanoRide {
             return 16;
         }
 
+        /** Rumo ao Inferno: depois do salto o trilho fica no X do Inferno. */
+        boolean hellward() { return shift.getX() < 0; }
+
+        private static double ramp(double v, double a, double b, double from, double to) {
+            double t = Math.clamp((v - a) / (b - a), 0, 1);
+            return from + (to - from) * t * t * (3 - 2 * t);
+        }
+
         float fog(double s) {
             if (hold >= 0) return 1;
+            // Autor 22/12: fumaca densa desde o embarque; fecha antes do salto e rareia ja dentro do Inferno.
             double d = fromJump(s);
-            double f = d < 0 ? 1 + d / FOG_BEFORE : 1 - d / FOG_AFTER;
-            f = Math.clamp(f, 0, 1);
-            return (float) (f * f * (3 - 2 * f));
+            if (hellward()) {
+                if (d < 0) return (float) (Math.min(1, s / 40) * ramp(d, -300, -45, .34, 1));
+                return (float) (d < 140 ? ramp(d, 25, 140, 1, .42) : ramp(d, 140, 430, .42, 0));
+            }
+            if (d < 0) return (float) (d > -140 ? ramp(d, -140, -25, .42, 1) : ramp(d, -430, -140, 0, .42));
+            double left = total() - s;
+            return (float) (Math.min(1, left / 40) * ramp(d, 45, 300, 1, .34));
         }
     }
 

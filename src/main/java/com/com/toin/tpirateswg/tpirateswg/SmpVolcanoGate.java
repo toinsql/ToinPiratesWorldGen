@@ -105,7 +105,7 @@ final class SmpVolcanoGate {
         }
         // Crista com a calha no topo
         Vec3 top = b1(c), foot = b2(c);
-        if (z <= top.z && z >= foot.z) {
+        if (z <= top.z + 16 && z >= foot.z) { // passa sob a borda da agulha, sem fresta
             int deck = (int) Math.floor(chuteY(c, z));
             int ax = Math.abs(dx);
             if (ax <= TUBE) return new SmpTerrain.Column(-64, deck - 2, Blocks.BASALT, Blocks.MAGMA_BLOCK, Blocks.LAVA, false);

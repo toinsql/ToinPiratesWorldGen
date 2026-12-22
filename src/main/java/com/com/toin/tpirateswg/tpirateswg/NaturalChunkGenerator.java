@@ -135,11 +135,11 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         return super.createState(structures, random, seed);
     }
 
-    private static final net.minecraft.resources.ResourceLocation OVERWORLD_RUINED_PORTAL =
-            net.minecraft.resources.ResourceLocation.withDefaultNamespace("ruined_portal");
+    /** Ligado quando a estrutura em geracao consultou o relevo: ela ja nasce na altura certa do Inferno. */
+    static final ThreadLocal<Boolean> HELL_HEIGHT_READ = ThreadLocal.withInitial(() -> false);
 
     /** Aneis externos do Inferno (fora do Nucleo e do canal do rio). */
-    private boolean hellRing(net.minecraft.world.level.ChunkPos cp) {
+    boolean hellRing(net.minecraft.world.level.ChunkPos cp) {
         var chart = source.chart();
         if (chart == null || chart.atlas.version() != 2) return false;
         int x = cp.getMiddleBlockX(), z = cp.getMiddleBlockZ();
@@ -157,13 +157,20 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     public java.util.concurrent.CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random,
             StructureManager structures, ChunkAccess chunk) {
         if (!custom(chunk)) return super.fillFromNoise(blender,random,structures,chunk);
-        SmpTerrain.fill(source,chunk);
+        if (SmpHell.active(source,chunk.getPos().getMiddleBlockX())) SmpHell.fill(source,skyHell,structures,chunk);
+        else SmpTerrain.fill(source,chunk);
         return java.util.concurrent.CompletableFuture.completedFuture(chunk);
     }
 
     @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
         if (!SmpTerrain.custom(source,x,z)) return super.getBaseHeight(x,z,type,level,random);
+        if (SmpHell.active(source,x)) {
+            // O chao sob o teto, para casas, cameras e estruturas nao subirem no bedrock.
+            HELL_HEIGHT_READ.set(true);
+            int floor=SmpHell.floor(source,x,z)+1;
+            return type==Heightmap.Types.OCEAN_FLOOR || type==Heightmap.Types.OCEAN_FLOOR_WG ? floor : Math.max(63,floor);
+        }
         var c=SmpTerrain.column(source,x,z);
         for (int y=Math.min(level.getMaxBuildHeight()-1,Math.max(62,c.top()));y>=level.getMinBuildHeight();y--)
             if (type.isOpaque().test(c.state(y).defaultBlockState())) return y+1;
@@ -173,6 +180,10 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     @Override
     public net.minecraft.world.level.NoiseColumn getBaseColumn(int x,int z,LevelHeightAccessor level,RandomState random) {
         if (!SmpTerrain.custom(source,x,z)) return super.getBaseColumn(x,z,level,random);
+        if (SmpHell.active(source,x)) {
+            HELL_HEIGHT_READ.set(true);
+            return SmpHell.column(source,x,z,level);
+        }
         return SmpTerrain.column(source,x,z).sample(level);
     }
 
@@ -549,6 +560,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 if (realm == SmpAtlas.HELL) {
                     skyHell.beforeVegetation(source, chunk);
                     super.applyBiomeDecoration(level, chunk, structures);
+                    SmpHell.ceiling(source, level, this, chunk);
                     skyHell.afterVegetation(source, chunk);
                     SmpEcology.ores(source, chunk);
                     return;
@@ -805,17 +817,8 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                                  StructureManager manager, ChunkAccess chunk,
                                  net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates) {
         if (hellRing(chunk.getPos())) {
-            // Autor 21/12: aneis = biomas reais dos mods com estruturas geradas normalmente.
-            // O Nucleo fica so com a Burning Arena; nenhuma estrutura de chefe do Cataclysm nos aneis.
-            super.createStructures(registries, state, manager, chunk, templates);
-            var reg = registries.registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
-            for (var structure : java.util.List.copyOf(chunk.getAllStarts().keySet())) {
-                var key = reg.getKey(structure);
-                if (key != null && (key.getNamespace().equals("cataclysm") || key.equals(OVERWORLD_RUINED_PORTAL)))
-                    chunk.setStartForStructure(structure, net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
-                else if (key != null && chunk.getStartForStructure(structure) != null && chunk.getStartForStructure(structure).isValid())
-                    com.mojang.logging.LogUtils.getLogger().warn("SMP Hell structure {} at {} {}", key, chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ());
-            }
+            // Autor 22/12: todas as estruturas do Nether, do jogo e dos mods; o Nucleo fica so com a Burning Arena.
+            SmpHellStructures.create(this, registries, state, manager, chunk, templates);
             return;
         }
         if (custom(chunk)) return;

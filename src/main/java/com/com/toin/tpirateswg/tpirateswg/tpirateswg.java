@@ -76,6 +76,7 @@ public class tpirateswg {
         modEventBus.addListener(SmpHullSync::register);
         modEventBus.addListener(SmpVolcanoSmoke::register);
         modEventBus.addListener(SmpVolcanoPath::register);
+        modEventBus.addListener(SmpVolcanoScene::register);
         modEventBus.addListener(SmpCartography::register);
         modEventBus.addListener(SmpSkyline::register);
 

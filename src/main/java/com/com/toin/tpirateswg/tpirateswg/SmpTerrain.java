@@ -475,7 +475,7 @@ final class SmpTerrain {
             return new Column(-64, 66, BLACKSTONE, dist > 64 ? OBSIDIAN : POLISHED_BLACKSTONE_BRICKS, LAVA, false);
         }
 
-        double seaEdge = SmpAtlas.HELL_RADIUS + 200;
+        double seaEdge = SmpAtlas.HELL_RADIUS + 170;
         if (dist >= seaEdge) return new Column(-64, 45, NETHERRACK, MAGMA_BLOCK, LAVA, false);
 
         long terrainSalt = chart.hellEntryX * 341873128712L ^ chart.hellEntryZ * 132897987541L;
@@ -534,15 +534,20 @@ final class SmpTerrain {
             }
         }
 
-        // Blend to shared, traversable passes on both sides of each biome boundary.
-        double ringRemainder = dist % SmpAtlas.HELL_RING;
-        double border = Math.min(ringRemainder, SmpAtlas.HELL_RING - ringRemainder);
+        // Autor 22/12: cada divisa de aneis e um fosso circular de lava, com margens irregulares.
+        double border = SmpHell.fromDivide(dist) + 9 * detail + 4 * grain;
+        if (border <= SmpHell.MOAT && dist >= 540)
+            return new Column(-64, 44 + (int) (3 * grain), BASALT, MAGMA_BLOCK, LAVA, false);
         double ringBlend = NaturalIslands.fade(Math.clamp(border / 180, 0, 1));
         double ringHeight = Math.clamp(height, region == 9 && height < 63 ? 52 : 65, 96);
+        // Lagos de lava espalhados pelos aneis, como no Nether.
+        double lake = NaturalIslands.noise(terrainSalt ^ 0x4C414BL, dx / 118.0, dz / 104.0) + .18 * detail;
+        ringHeight -= 26 * NaturalIslands.fade(Math.clamp((lake - .36) / .2, 0, 1));
         height = 72 + 4 * macro + 3 * detail;
         height += (ringHeight - height) * ringBlend;
-        double oceanBlend = NaturalIslands.fade(Math.clamp((seaEdge - dist) / 300, 0, 1));
-        height = 45 + (height - 45) * oceanBlend;
+        height = 50 + (height - 50) * NaturalIslands.fade(Math.clamp((border - SmpHell.MOAT) / 26, 0, 1));
+        // Muralha externa: o chao sobe ate o teto e fecha o Inferno.
+        height += 150 * NaturalIslands.fade(Math.clamp((dist - SmpAtlas.HELL_RADIUS - 24 + 8 * detail) / 80, 0, 1));
 
         if (dist < 540) {
             // Keep the island and moat around the arena, opening the latter into the main river.

@@ -451,7 +451,7 @@ public final class NaturalClientQa {
             || shot.name().endsWith("-vila")
             || shot.name().contains("-borda-")
             || shot.name().endsWith("-crista");
-         if ((seaShot || landscape || shot.name().endsWith("-posto-apiary")) && client.level.hasChunkAt(target)
+         if ((seaShot || landscape && !(shot.name().startsWith("anel_") || shot.name().startsWith("trono_do_nucleo")) || shot.name().endsWith("-posto-apiary")) && client.level.hasChunkAt(target)
                  && !shot.name().startsWith("ilha_do_guarda_chuva-")) {
             target = client.level.getHeightmapPos(Types.WORLD_SURFACE, target).below();
          }
@@ -1294,6 +1294,11 @@ public final class NaturalClientQa {
             LogUtils.getLogger().warn("SMP native biome {} {} (expected {})", id, actual, expected);
             SmpPorts district = SmpPorts.get(island.biomeIndex());
             var outerDef = source.chart().definition(island);
+            if (id.equals("ilha_do_vulcao")) {
+               var volcano = source.chart();
+               views.add(new Shot(id + "-fumaca-longe", new Vec3(volcano.volcanoX + 300.0, 96.0, volcano.volcanoZ + 1100.0), new Vec3(volcano.volcanoX + 40.0, 210.0, volcano.volcanoZ), false));
+               views.add(new Shot(id + "-fumaca-perto", new Vec3(volcano.volcanoX + 30.0, 92.0, volcano.volcanoZ + 420.0), new Vec3(volcano.volcanoX + 10.0, 170.0, volcano.volcanoZ), false));
+            }
             if (qaRealm != SmpAtlas.SURFACE) {
                var chart = source.chart();
                LogUtils.getLogger().warn("SMP SkyHell {} realm={} volcano=({},{}) hellEntry=({},{}) hellCore=({},{})",
@@ -1304,16 +1309,24 @@ public final class NaturalClientQa {
                      views.add(new Shot(id + "-panorama", new Vec3(chart.hellCoreX - 56.0, 148.0, chart.hellCoreZ + 60.0), new Vec3(chart.hellCoreX + 0.5, 76.0, chart.hellCoreZ + 0.5), false));
                      views.add(new Shot(id + "-rio", new Vec3(chart.hellCoreX + 0.5, 115.0, chart.hellCoreZ + 225.0), new Vec3(chart.hellCoreX + 0.5, 74.0, chart.hellCoreZ + 20.0), false));
                      views.add(new Shot(id + "-chao", new Vec3(chart.hellCoreX + 0.5, 78.0, chart.hellCoreZ + 44.0), new Vec3(chart.hellCoreX + 0.5, 84.0, chart.hellCoreZ + 0.5), false));
-                  } else if (id.equals("anel_luxuria")) {
-                     int ex = chart.hellEntryX, ez = chart.hellEntryZ;
-                     views.add(new Shot(id + "-destino", new Vec3(ex + 150.0, 205.0, ez - 300.0), new Vec3(ex + 0.5, 235.0, ez + 40.0), false));
-                     views.add(new Shot(id + "-rio", new Vec3(ex + 0.5, 96.0, ez - 765.0), new Vec3(ex + 0.5, 66.0, ez - 1100.0), false));
-                     views.add(new Shot(id + "-panorama", new Vec3(ex + 280.0, 235.0, ez - 430.0), new Vec3(ex + 0.5, 150.0, ez - 360.0), false));
                   } else {
-                     int rx = chart.hellCoreX, rz = z;
-                     views.add(new Shot(id + "-rio", new Vec3(rx + 0.5, 116.0, rz + 58.0), new Vec3(rx + 0.5, 66.0, rz - 75.0), false));
-                     views.add(new Shot(id + "-panorama", new Vec3(rx + 96.0, 132.0, rz + 52.0), new Vec3(rx + 18.0, 70.0, rz - 28.0), false));
-                     int eyeY = generator.getBaseHeight(rx + 115, rz + 20, Types.WORLD_SURFACE_WG, level, random) + 3; int lookY = generator.getBaseHeight(rx + 165, rz - 25, Types.WORLD_SURFACE_WG, level, random) + 1; views.add(new Shot(id + "-chao", new Vec3(rx + 115.0, eyeY, rz + 20.0), new Vec3(rx + 165.0, lookY, rz - 25.0), false));
+                     // Inferno com teto: cameras no vao da caverna, achadas no relevo real.
+                     if (id.equals("anel_luxuria")) {
+                        int ex = chart.hellEntryX, ez = chart.hellEntryZ;
+                        views.add(new Shot(id + "-calha", new Vec3(ex + 0.5, 128.0, ez - 640.0), new Vec3(ex + 0.5, 190.0, ez - 240.0), false));
+                        SmpHellStructures.census(level, generator);
+                     }
+                     int rx = chart.hellCoreX, ring = (int) Math.hypot(x - rx, z - chart.hellCoreZ);
+                     int k = Math.clamp(Math.round(ring / 1000f - .5f), 1, 4), mid = k * 1000 + 500;
+                     views.add(new Shot(id + "-rio", new Vec3(rx + 0.5, 98.0, chart.hellCoreZ + mid + 60.0), new Vec3(rx + 0.5, 78.0, chart.hellCoreZ + mid - 90.0), false));
+                     int[][] spots = {{-1, mid}, {1, mid - 150}, {-1, mid + 190}};
+                     String[] names = {"-destino", "-panorama", "-chao"};
+                     for (int i = 0; i < 3; i++) {
+                        double[] v = SmpHell.vista(source, chart.hellCoreX + spots[i][0] * spots[i][1], chart.hellCoreZ + 60 + i * 140, i == 2 ? 3 : 14);
+                        views.add(new Shot(id + names[i], new Vec3(v[0], v[1], v[2]), new Vec3(v[3], v[4], v[5]), false));
+                     }
+                     int wallZ = chart.hellCoreZ + 40;
+                     views.add(new Shot(id + "-fosso", new Vec3(chart.hellCoreX - k * 1000 - 34.0, 88.0, wallZ), new Vec3(chart.hellCoreX - k * 1000 + 14.0, 74.0, wallZ + 90.0), false));
                   }
                } else {
                   var skyPlaced = generator.skyHell.skyPlan(source, island, outerDef);
@@ -2263,6 +2276,7 @@ public final class NaturalClientQa {
                  COAST_QA && (gallery || shot.name().endsWith("-noite") || shot.name().endsWith("-luzes-atividade")) ? 16000L : 6000L);
          level.setWeatherParameters(6000, 0, false, false);
          boolean fauna = !System.getProperty("tpirateswg.islandsQa", "").isEmpty() && shot.name().endsWith("-noite");
+         if (shot.name().equals("trono_do_nucleo-chao")) SmpSkyHell.auditCore(level);
          player.setGameMode(fauna ? GameType.CREATIVE : GameType.SPECTATOR);
          if (fauna) {
             player.getAbilities().flying = true;

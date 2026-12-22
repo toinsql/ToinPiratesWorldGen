@@ -13,6 +13,8 @@
     "StudioTemplatePieceAccessor"
   ],
   "client": [
+    "HellLightMixin",
+    "HellSkyMixin",
     "OverworldEffectsMixin"
   ],
   "injectors": {

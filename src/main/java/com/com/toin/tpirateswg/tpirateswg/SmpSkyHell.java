@@ -90,7 +90,7 @@ final class SmpSkyHell {
                 int turn = rng.nextInt(4);
                 var model = SmpModels.outer(picked != null ? picked.lib() : LIB, modelName, turn);
                 if (model == null) continue;
-                if (Math.abs(sx - cx) > model.width() / 2 + 12 || Math.abs(sz - cz) > model.length() / 2 + 12) continue;
+                if (Math.abs(sx - cx) > model.width() / 2 + 20 || Math.abs(sz - cz) > model.length() / 2 + 20) continue;
                 // Check corners stay on solid Nether land (not hanging over open lava)
                 int hw = Math.max(4, model.width() / 2 - 2), hl = Math.max(4, model.length() / 2 - 2);
                 if (SmpTerrain.column(src, sx - hw, sz - hl).top() < 63
@@ -102,11 +102,30 @@ final class SmpSkyHell {
                     sup = SmpSkyHellData.block(picked.support(), sup);
                     if (picked.loot() != null && !picked.loot().isBlank()) loot = picked.loot();
                 }
-                list.add(new Placed(new SmpRoutes.Site(modelName, sx, col.top() + 1, sz, turn, model),
+                list.add(new Placed(new SmpRoutes.Site(modelName, sx, SmpHell.floor(src, sx, sz) + 1, sz, turn, model),
                         sup, 10, loot, false));
             }
         }
         return list;
+    }
+
+    /** Caixas dos modelos fixos que tocam a area. */
+    List<net.minecraft.world.level.levelgen.structure.BoundingBox> hellIn(NaturalBiomeSource src,
+            net.minecraft.world.level.levelgen.structure.BoundingBox area) {
+        var seen = new java.util.HashMap<Long, net.minecraft.world.level.levelgen.structure.BoundingBox>();
+        for (int x = area.minX() - 32; x <= area.maxX() + 32; x += 32) for (int z = area.minZ() - 32; z <= area.maxZ() + 32; z += 32)
+            for (var p : hellNear(src, new ChunkPos(x >> 4, z >> 4)))
+                seen.putIfAbsent(BlockPos.asLong(p.site().x(), 0, p.site().z()), box(p));
+        return List.copyOf(seen.values());
+    }
+
+    static net.minecraft.world.level.levelgen.structure.BoundingBox box(Placed p) {
+        var s = p.site();
+        var m = s.model();
+        int top = 6;
+        for (var c : m.cells()) if (c.y() > top) top = c.y();
+        int x = s.x() - m.width() / 2, z = s.z() - m.length() / 2;
+        return new net.minecraft.world.level.levelgen.structure.BoundingBox(x, s.y(), z, x + m.width() - 1, s.y() + top, z + m.length() - 1);
     }
 
     private static SmpSkyHellData.HellModel pickHellData(SmpSkyHellData.HellRing ring, SplittableRandom rng) {
@@ -536,8 +555,14 @@ final class SmpSkyHell {
                     int sx = site.x() + rng.nextInt(-5, 6);
                     int sz = site.z() + rng.nextInt(-5, 6);
                     if ((sx >> 4) != cp.x || (sz >> 4) != cp.z) { sx = cp.getMiddleBlockX(); sz = cp.getMiddleBlockZ(); }
-                    int sy = active.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sx & 15, sz & 15) + 1;
-                    var feet = new BlockPos(sx, Math.max(sy, site.y() + 1), sz);
+                    BlockPos feet;
+                    if (realm == SmpAtlas.HELL) { // sob o teto o mapa de altura aponta para o bedrock
+                        feet = new BlockPos(sx, site.y() + 1, sz);
+                        for (int k = 0; k < 24 && !(level.isEmptyBlock(feet) && level.isEmptyBlock(feet.above())); k++) feet = feet.above();
+                    } else {
+                        int sy = active.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sx & 15, sz & 15) + 1;
+                        feet = new BlockPos(sx, Math.max(sy, site.y() + 1), sz);
+                    }
                     EntityType<? extends Mob> type = pickGuard(realm, region, i);
                     var mob = type.spawn(level, feet, MobSpawnType.STRUCTURE);
                     if (mob != null) {
@@ -546,6 +571,23 @@ final class SmpSkyHell {
                     }
                 }
             }));
+        }
+    }
+
+    /** QA do Nucleo: chefe, guardas e integridade da arena, bloco a bloco. */
+    static void auditCore(ServerLevel level) {
+        if (!(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator gen)) return;
+        var c = gen.naturalBiomes().chart();
+        var box = new net.minecraft.world.phys.AABB(c.hellCoreX - 80, 50, c.hellCoreZ - 80, c.hellCoreX + 80, 200, c.hellCoreZ + 80);
+        for (var m : level.getEntitiesOfClass(Mob.class, box))
+            LogUtils.getLogger().warn("SMP core audit mob {} at {} health={} tags={}", BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()), m.blockPosition(), m.getHealth(), m.getTags());
+        for (var p : gen.skyHell.hellNear(gen.naturalBiomes(), new ChunkPos(c.hellCoreX >> 4, c.hellCoreZ >> 4))) {
+            int same = 0, other = 0, ox = p.site().x() - p.site().model().width() / 2, oz = p.site().z() - p.site().model().length() / 2;
+            for (var cell : p.site().model().cells()) {
+                if (cell.state().isAir()) continue;
+                if (level.getBlockState(new BlockPos(ox + cell.x(), p.site().y() + cell.y(), oz + cell.z())).is(cell.state().getBlock())) same++; else other++;
+            }
+            LogUtils.getLogger().warn("SMP core audit arena {} blocks ok={} different={}", p.site().name(), same, other);
         }
     }
 

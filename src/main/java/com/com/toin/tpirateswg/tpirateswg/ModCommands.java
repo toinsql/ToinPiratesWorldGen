@@ -337,11 +337,11 @@ public class ModCommands {
             switch (key) {
                 case "vulcao", "ilha_do_vulcao" -> { tx = chart.volcanoX; ty = 135; tz = chart.volcanoZ; }
                 case "cachoeira", "ilha_da_cachoeira" -> { tx = chart.waterfallX; ty = 95; tz = chart.waterfallZ; }
-                case "inferno", "rio", "luxuria", "anel_luxuria" -> { tx = chart.hellEntryX; ty = 66; tz = chart.hellEntryZ - 20; }
+                case "inferno", "rio", "luxuria", "anel_luxuria" -> { tx = chart.hellEntryX; ty = 0; tz = SmpVolcanoGate.riverStartZ(chart) - 60; }
                 case "flegetonte", "anel_flegetonte" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 3 + 600; }
                 case "cemiterio", "anel_cemiterio" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 2 + 600; }
                 case "limbo", "anel_limbo" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING + 600; }
-                case "nucleo", "ignis", "trono_do_nucleo" -> { tx = chart.hellCoreX; ty = 82; tz = chart.hellCoreZ + 95; }
+                case "nucleo", "ignis", "trono_do_nucleo" -> { tx = chart.hellCoreX; ty = 67; tz = chart.hellCoreZ + 70; }
                 case "ceu", "porto_celeste" -> { tx = chart.portoCelesteX; ty = 152; tz = chart.portoCelesteZ; }
                 default -> {
                     String mapped = switch (key) {
@@ -361,8 +361,21 @@ public class ModCommands {
                     ty = chart.atlas.realm(tx) == SmpAtlas.SKY ? 156 : 85;
                 }
             }
+            if (SmpHell.active(gen.naturalBiomes(), tx) && !key.contains("nucleo") && !key.equals("ignis")) {
+                // Margem firme mais proxima, sob o teto: nunca dentro da rocha nem na lava.
+                int bx = tx, bz = tz, by = 62;
+                for (int r = 0; r <= 320 && by < 64; r += 8) for (int a = 0; a < 24 && by < 64; a++) {
+                    bx = tx + (int) (r * Math.cos(a * Math.PI / 12));
+                    bz = tz + (int) (r * Math.sin(a * Math.PI / 12));
+                    by = SmpVolcanoGate.inHellGorge(chart, bx, bz) ? 62 : SmpHell.floor(gen.naturalBiomes(), bx, bz);
+                    for (int[] s : new int[][]{{2, 0}, {-2, 0}, {0, 2}, {0, -2}})
+                        if (by >= 64 && Math.abs(SmpHell.floor(gen.naturalBiomes(), bx + s[0], bz + s[1]) - by) > 2) by = 62;
+                }
+                tx = bx; tz = bz; ty = by + 1;
+            }
+            final int fx = tx, fy = ty, fz = tz;
             player.teleportTo(level, tx + 0.5, ty, tz + 0.5, player.getYRot(), player.getXRot());
-            source.sendSuccess(() -> Component.literal("§aTeleportado para §e" + dest + " §f(" + tx + ", " + ty + ", " + tz + ")"), false);
+            source.sendSuccess(() -> Component.literal("§aTeleportado para §e" + dest + " §f(" + fx + ", " + fy + ", " + fz + ")"), false);
             return 1;
         } catch (Exception e) {
             source.sendFailure(Component.literal("§cErro no teleporte: " + e.getMessage()));
