@@ -730,6 +730,8 @@ final class SmpRemakeIslands {
     }
 
     static final int SAND_HALL = -46;
+    /** Coluna de bolhas que sobe: leva depressa e deixa respirar. */
+    private static final BlockState LIFT = Blocks.BUBBLE_COLUMN.defaultBlockState().setValue(net.minecraft.world.level.block.BubbleColumnBlock.DRAG_DOWN, false);
 
     /** Templo soterrado sob o vórtice: quem sobrevive à queda cai num lago raso e encontra o tesouro. */
     private static void sandHall(SmpSculpt m, SmpRemake.Site s) {
@@ -758,12 +760,12 @@ final class SmpRemakeIslands {
         }
         // Saída: elevador de água até a borda da ilha.
         for (int y = f; y < 72; y++) { m.disc(x + 210, y, z, 0, 3.5, solid(Blocks.CUT_SANDSTONE)); }
-        for (int y = f; y < 72; y++) m.disc(x + 210, y, z, 0, 1.5, solid(Blocks.WATER));
+        for (int y = f; y < 72; y++) m.disc(x + 210, y, z, 0, 1.5, (u, v, w, q, t) -> LIFT);
         m.disc(x + 210, f - 1, z, 0, 1.5, solid(Blocks.SOUL_SAND));
         for (int u = 37; u <= 210; u++) for (int w = -2; w <= 2; w++) for (int y = -1; y <= 4; y++) {
             boolean in = Math.abs(w) < 2 && y >= 0 && y < 4;
             if (u > 208 && !in) continue;
-            m.set(x + u, f + y, z + w, u > 208 ? Blocks.WATER : in ? Blocks.AIR : (u % 14 == 0 && y == 4 ? Blocks.OCHRE_FROGLIGHT : Blocks.CUT_SANDSTONE));
+            m.set(x + u, f + y, z + w, u > 208 ? LIFT : (in ? Blocks.AIR : u % 14 == 0 && y == 4 ? Blocks.OCHRE_FROGLIGHT : Blocks.CUT_SANDSTONE).defaultBlockState());
         }
         for (int u = 206; u <= 208; u++) for (int w = -1; w <= 1; w++) m.set(x + u, f, z + w, Blocks.SMOOTH_SANDSTONE);
     }

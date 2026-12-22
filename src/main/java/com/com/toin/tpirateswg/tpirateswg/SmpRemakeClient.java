@@ -74,6 +74,14 @@ public final class SmpRemakeClient {
 
     static void scene(SmpRemakeScene s) { scene = s; }
 
+    static void pull(SmpPull f) {
+        var p = Minecraft.getInstance().player;
+        if (p == null) return;
+        var body = p.getRootVehicle();
+        if (!body.isControlledByLocalInstance()) body = p;
+        body.setDeltaMovement(SmpPull.mix(body.getDeltaMovement(), new Vec3(f.x(), f.y(), f.z()), f.keep(), f.cap()));
+    }
+
     @SubscribeEvent
     static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         scene = null;
@@ -111,7 +119,7 @@ public final class SmpRemakeClient {
         double x = eye.x, z = eye.z;
         long now = mc.level.getGameTime(), goal = SmpRemakeScene.localTime(scene.polar(), scene.spots(), x, z, now);
         // So nas fotos de QA: os polos giram depressa demais para fotografar; trava o meio-dia deles.
-        if (!System.getProperty("tpirateswg.islandsQa", "").isBlank() && goal >= 0 && far("ilha_dos_olhos", x, z) > 300 && far("ilha_fantasma", x, z) > 300
+        if (!System.getProperty("tpirateswg.islandsQa", "").isBlank() && !SmpSurvivalQa.ON && goal >= 0 && far("ilha_dos_olhos", x, z) > 300 && far("ilha_fantasma", x, z) > 300
                 && far("ilha_da_aurora_morta", x, z) > 300 && far("ilha_halloween", x, z) > 300 && far("ilha_do_relogio", x, z) > 300) goal = 6000;
         mc.level.getLevelData().getDayTime();
         if (goal >= 0 || shown >= 0) {
@@ -483,7 +491,8 @@ public final class SmpRemakeClient {
             }
             eye(b, s.x() - cam.x, roof(s.x(), s.z()) + 72 + 3 * Math.sin(t * .4) - cam.y, s.z() - cam.z, 46, 777, t, left, up, eyes);
         }
-        BufferUploader.drawWithShader(b.buildOrThrow());
+        var mesh = b.build();
+        if (mesh != null) BufferUploader.drawWithShader(mesh);
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();
         RenderSystem.disableBlend();

@@ -219,7 +219,8 @@ public final class SmpVolcanoSmokeClient {
                                 Math.min(1, lit * .9f + warm * .05f), p.alpha);
             }
         }
-        BufferUploader.drawWithShader(buffer.buildOrThrow());
+        var mesh = buffer.build(); // sem nenhum rolo visível não há malha: buildOrThrow derrubava o jogo
+        if (mesh != null) BufferUploader.drawWithShader(mesh);
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();
         RenderSystem.defaultBlendFunc();

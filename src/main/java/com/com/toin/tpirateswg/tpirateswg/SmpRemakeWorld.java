@@ -42,7 +42,7 @@ public final class SmpRemakeWorld {
     private static volatile List<SmpRemakeScene.Spot> spots;
     private static volatile Map<String, NaturalIslands.Island> islands = Map.of();
     private static volatile int polar;
-    private static final boolean QA = !System.getProperty("tpirateswg.islandsQa", "").isBlank();
+    private static final boolean QA = !System.getProperty("tpirateswg.islandsQa", "").isBlank() && System.getenv().getOrDefault("PIRATES_QA_SURVIVE", "").isBlank();
     private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
 
     private static boolean ready(Level level) {
@@ -64,6 +64,7 @@ public final class SmpRemakeWorld {
         spots = null;
         islands = Map.of();
         COOLDOWN.clear();
+        TOSSED.clear();
         SmpRemake.clear();
         SmpRainbow.clear();
         SmpDriftIsland.clear();
@@ -126,16 +127,25 @@ public final class SmpRemakeWorld {
 
     private static boolean cooling(ServerPlayer p, long now) { return COOLDOWN.getOrDefault(p.getUUID(), 0L) > now; }
 
-    private static void push(Entity e, Vec3 v) {
-        e.setDeltaMovement(v);
-        e.hurtMarked = true;
-        e.hasImpulse = true;
+    /** Quem o vento ou a neve jogou longe cai com dano limitado: dói, mas quem está inteiro sobrevive. */
+    private static final Map<UUID, Long> TOSSED = new HashMap<>();
+
+    @SubscribeEvent
+    static void onFall(net.neoforged.neoforge.event.entity.living.LivingFallEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        var until = TOSSED.remove(p.getUUID());
+        if (until != null && until > p.level().getGameTime() && event.getDistance() > 13) event.setDistance(13);
+    }
+
+    private static net.minecraft.world.damagesource.DamageSource harm(ServerLevel level, String id) {
+        return new net.minecraft.world.damagesource.DamageSource(level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, id))));
     }
 
     /** Força em espiral: aperta para dentro e gira, mais forte perto do centro. */
-    private static Vec3 spiral(Vec3 v, double dx, double dz, double in, double turn, double down, double keep) {
+    private static Vec3 spiral(double dx, double dz, double in, double turn, double down) {
         double d = Math.max(.5, Math.hypot(dx, dz));
-        return new Vec3(v.x * keep - dx / d * in - dz / d * turn, v.y - down, v.z * keep - dz / d * in + dx / d * turn);
+        return new Vec3(-dx / d * in - dz / d * turn, -down, -dz / d * in + dx / d * turn);
     }
 
     private static void whirl(ServerLevel level, ServerPlayer p, long now) {
@@ -157,7 +167,8 @@ public final class SmpRemakeWorld {
         }
         if (!(p.isInWater() || body != p || d < 74)) return;
         double k = Math.pow(1 - d / 150, 1.2);
-        push(body, spiral(body.getDeltaMovement(), dx, dz, .02 + .12 * k, .03 + .22 * k, d < 70 ? .03 : 0, .9));
+        SmpPull.apply(body, spiral(dx, dz, .02 + .12 * k, .03 + .16 * k, d < 70 ? .03 : 0), 1, 1);
+        p.setAirSupply(p.getMaxAirSupply()); // o giro afunda o jogador; quem mata é a pressão lá embaixo, não o caminho
         body.resetFallDistance();
         p.resetFallDistance();
         if (now % 30 == 0) level.playSound(null, i.x(), 60, i.z(), SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT, SoundSource.AMBIENT, 6, .6f);
@@ -180,14 +191,14 @@ public final class SmpRemakeWorld {
         for (int n = 0; n < 6; n++) {
             var e = SmpAbyss.exit(n);
             if (Math.hypot(p.getX() - e.getX() - .5, p.getZ() - e.getZ() - .5) > 4.6) continue;
-            push(p, new Vec3(p.getDeltaMovement().x * .6, Math.min(1.1, p.getDeltaMovement().y + .22), p.getDeltaMovement().z * .6));
+            SmpPull.apply(p, new Vec3(0, .22, 0), .6, 1.1);
             if (p.getY() < 24) return;
             var i = islands.get("ilha_dos_redemoinhos");
             if (i == null) return;
             // As bolhas cospem o jogador no mar, do lado de fora do anel.
             COOLDOWN.put(p.getUUID(), now + 200);
             p.teleportTo(level, i.x() + .5, 66, i.z() + 318.5, 0, -20);
-            push(p, new Vec3(0, 1.5, .35));
+            SmpPull.apply(p, new Vec3(0, 1.5, .35), 0, 1.5);
             p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0, true, false));
             level.sendParticles(ParticleTypes.SPLASH, p.getX(), 64, p.getZ(), 220, 2, 1, 2, .4);
             level.playSound(null, p.blockPosition(), SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, SoundSource.PLAYERS, 2, .8f);
@@ -199,13 +210,20 @@ public final class SmpRemakeWorld {
         var i = islands.get("ilha_do_redemoinho_de_areia");
         if (i == null || p.getAbilities().flying) return;
         double dx = p.getX() - i.x(), dz = p.getZ() - i.z(), d = Math.hypot(dx, dz), y = p.getY();
+        if (d < 14 && y < 0 && y > SmpRemakeIslands.SAND_HALL - 3) {
+            // O ralo solta o jogador do teto da sala secreta: a areia que cai junto amortece.
+            p.resetFallDistance();
+            if (y > SmpRemakeIslands.SAND_HALL + 8) p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 50, 0, true, false));
+        }
         if (d > 330 || y > 95 || y < SmpRemakeIslands.SAND_HALL + 20) return;
         double k = 1 - d / 330;
         boolean funnel = d < 172;
+        // Fora do funil: no elevador de saída, dentro d'água ou embaixo da terra, a areia não alcança.
+        if (!funnel && (p.isInWater() || !level.canSeeSky(p.blockPosition().above()))) return;
         // De longe é um empurrão que dá para vencer andando; dentro do funil a areia corre para o fundo.
-        push(p, spiral(p.getDeltaMovement(), dx, dz, .006 + (funnel ? .085 * k : .022 * k), funnel ? .07 * k : .012 * k, funnel ? .03 : 0, 1));
+        SmpPull.apply(p, spiral(dx, dz, .01 + (funnel ? .09 * k : .03 * k), funnel ? .07 * k : .014 * k, funnel ? .03 : 0), 1, 1);
         if (funnel) p.resetFallDistance();
-        if (funnel && level.getGameTime() % 25 == 0 && d > 14 && !p.isCreative()) p.hurt(level.damageSources().sweetBerryBush(), d < 70 ? 2 : 1);
+        if (funnel && level.getGameTime() % 40 == 0 && d > 14 && !p.isCreative()) p.hurt(harm(level, "areia"), d < 40 ? 2 : 1);
         if (level.getGameTime() % 40 == 0) level.playSound(null, p.blockPosition(), SoundEvents.SAND_BREAK, SoundSource.AMBIENT, 1.4f, .4f);
     }
 
@@ -223,11 +241,12 @@ public final class SmpRemakeWorld {
         double dx = e.getX() - t[0], dz = e.getZ() - t[1], d = Math.hypot(dx, dz);
         if (d > 110 || e instanceof Player p && p.getAbilities().flying) return;
         double k = Math.pow(1 - d / 110, 1.6) * t[2];
-        var v = spiral(e.getDeltaMovement(), dx, dz, .16 * k, .24 * k, 0, .97);
+        var v = spiral(dx, dz, .16 * k, .24 * k, 0);
         // Dentro da parede o vento levanta; no alto ele arremessa para fora.
         double lift = d < 34 ? e.getY() < 128 ? .17 * t[2] : -.02 : .02 * k;
-        if (d < 34 && e.getY() > 126) v = new Vec3(v.x + dx / Math.max(1, d) * .5, v.y, v.z + dz / Math.max(1, d) * .5);
-        push(e, new Vec3(v.x, Math.min(.95, v.y + lift), v.z));
+        if (d < 34 && e.getY() > 126) v = new Vec3(v.x + dx / Math.max(1, d) * .4, v.y, v.z + dz / Math.max(1, d) * .4);
+        if (d < 60 && e instanceof ServerPlayer p) { TOSSED.put(p.getUUID(), e.level().getGameTime() + 400); p.resetFallDistance(); }
+        SmpPull.apply(e, new Vec3(v.x, lift, v.z), .97, .95);
         if (d < 26 && e.tickCount % 20 == 0 && e instanceof LivingEntity l) l.hurt(e.level().damageSources().flyIntoWall(), 2);
     }
 
@@ -289,7 +308,8 @@ public final class SmpRemakeWorld {
         level.sendParticles(ParticleTypes.CLOUD, cx, cy + 2, cz, 34, 5, 2, 5, .08);
         if (phase % 8 == 0) level.playSound(null, cx, cy, cz, SoundEvents.SNOW_BREAK, SoundSource.WEATHER, 4, .5f);
         if (Math.hypot(cx - p.getX(), cz - p.getZ()) < 7 && Math.abs(cy - y) < 14) {
-            push(p, p.getDeltaMovement().add(ux * .32, .06, uz * .32));
+            SmpPull.apply(p, new Vec3(ux * .22, .06, uz * .22), 1, .5);
+            TOSSED.put(p.getUUID(), now + 200);
             if (phase % 10 == 0) { p.hurt(level.damageSources().freeze(), 2); p.setTicksFrozen(p.getTicksRequiredToFreeze() + 40); }
         }
     }
@@ -315,6 +335,11 @@ public final class SmpRemakeWorld {
         if (e.getTags().contains("tpirateswg_poleiro") || !ready(level) || !on("little_garden", e.getX(), e.getZ())) return;
         if (event.loadedFromDisk() && Math.floorMod(e.getUUID().getLeastSignificantBits() >> 7, 5L) != 0) event.setCanceled(true);
         else e.addTag("tpirateswg_poleiro");
+    }
+
+    @SubscribeEvent
+    static void onWatch(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (event.loadedFromDisk() && event.getLevel() instanceof ServerLevel && event.getEntity() instanceof net.minecraft.world.entity.Mob mob && mob.getTags().contains("tpirateswg_vigia")) SmpRemake.watch(mob);
     }
 
     private static void grow(LivingEntity mob, double scale, double health, double damage) {

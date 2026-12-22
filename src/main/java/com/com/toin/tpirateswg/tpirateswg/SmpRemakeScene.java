@@ -34,7 +34,8 @@ record SmpRemakeScene(int polar, List<Spot> spots, List<SmpRainbow.Road> roads) 
     @Override public Type<SmpRemakeScene> type() { return TYPE; }
 
     static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").optional().playToClient(TYPE, CODEC, (p, ctx) -> SmpRemakeClient.scene(p));
+        event.registrar("1").optional().playToClient(TYPE, CODEC, (p, ctx) -> SmpRemakeClient.scene(p))
+                .playToClient(SmpPull.TYPE, SmpPull.CODEC, (p, ctx) -> SmpRemakeClient.pull(p));
     }
 
     /** Hora local (0..24000) onde o céu não segue o mundo; −1 onde segue. A mesma conta no cliente e no servidor. */

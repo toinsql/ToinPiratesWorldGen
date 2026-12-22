@@ -107,7 +107,7 @@ final class SmpFarLands {
                 int hops = 9;
                 for (int h = 1; h < hops; h++) {
                     double f = h / (double) hops;
-                    int x = (int) Mth.lerp(f, l.getX(), t.getX()), z = (int) Mth.lerp(f, l.getZ(), t.getZ()) + g.nextInt(-3, 4), y = l.getY() + (h % 3 == 1 ? 1 : 0);
+                    int x = (int) Mth.lerp(f, l.getX(), t.getX()), z = (int) Mth.lerp(f, l.getZ(), t.getZ()) + g.nextInt(-1, 2), y = l.getY() + (h % 3 == 1 ? 1 : 0);
                     var pal = BIOMES[g.nextInt(BIOMES.length)];
                     for (int e = -2; e <= 2; e++) for (int k = -2; k <= 2; k++) {
                         m.set(x + e, y, z + k, pal[0]);

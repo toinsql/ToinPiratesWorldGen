@@ -128,5 +128,6 @@
   "item.tpirateswg.asa_das_cinzas": "Angel Piece — Asa das Cinzas",
   "market.tpirateswg.hint_dojo": "Troque ferro ou bambu. Consulte o mestre com a mão livre.",
   "block.tpirateswg.grama_queimada": "Grama Queimada",
-  "block.tpirateswg.trilha_arco_iris": "Trilha de Arco-Íris"
+  "block.tpirateswg.trilha_arco_iris": "Trilha de Arco-Íris",
+  "death.attack.tpirateswg.areia": "%1$s foi engolido pelo redemoinho de areia"
 }

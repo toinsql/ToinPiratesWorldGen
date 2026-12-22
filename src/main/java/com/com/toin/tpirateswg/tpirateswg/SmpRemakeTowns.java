@@ -281,7 +281,7 @@ final class SmpRemakeTowns {
                 boolean open = Math.hypot(e, Math.max(0, y - 94)) < 9;
                 m.set(gx + uz * e + ux * t, y, gz + ux * e + uz * t, open ? Blocks.AIR.defaultBlockState() : y > 104 && Math.hypot(e, y - 109) < 4 ? Blocks.OCHRE_FROGLIGHT.defaultBlockState() : GOLD.at(gx + e, y, gz + t, 0, 0));
             }
-            for (int i = 0; i < 4; i++) m.mob(gx - ux * 12 + uz * (i * 4 - 6), 75, gz - uz * 12 + ux * (i * 4 - 6), "minecraft:vindicator", "Guarda Dourado", 160, 17, 1.15, "tpirateswg_guarda_ouro");
+            for (int i = 0; i < 4; i++) m.mob(gx - ux * 12 + uz * (i * 4 - 6), 75, gz - uz * 12 + ux * (i * 4 - 6), "minecraft:vindicator", "Guarda Dourado", 160, 9, 1.15, "tpirateswg_guarda_ouro");
             m.mob(gx - ux * 20, 75, gz - uz * 20, "cataclysm:kobolediator|minecraft:ravager", "Colosso do Portão", 320, 22, 1.2, "tpirateswg_guarda_ouro");
             // Estátuas ao longo da avenida e guardas de elite nas rampas.
             for (int d = 110; d < 325; d += 27) for (int e = -1; e <= 1; e += 2) {
@@ -290,7 +290,7 @@ final class SmpRemakeTowns {
             }
             for (int d : new int[]{250, 164, 90}) for (int e = -1; e <= 1; e += 2) {
                 int x = cx + ux * d + uz * e * 5, z = cz + uz * d + ux * e * 5;
-                m.mob(x, m.ground.applyAsInt(x, z) + 1, z, "minecraft:vindicator", "Guarda Dourado", 200, 19, 1.2, "tpirateswg_guarda_ouro");
+                m.mob(x, m.ground.applyAsInt(x, z) + 1, z, "minecraft:vindicator", "Guarda Dourado", 200, 10, 1.2, "tpirateswg_guarda_ouro");
             }
         }
         // Bairros nos três degraus: casas, cúpulas, zigurates e jardins, nenhum igual ao outro.
@@ -326,7 +326,7 @@ final class SmpRemakeTowns {
         for (int d = 24; d <= 58; d++) for (int e = -3; e <= 3; e++) for (int v = 1; v < 8; v++) m.set(cx + e, by + v + (v == 1 ? 0 : 0), cz + d, v == 1 ? Blocks.GOLD_BLOCK : Blocks.AIR);
         for (int i = 0; i < 12; i++) m.set(cx - 22 + i * 4, by + 2, cz - 22, Blocks.CHEST);
         m.mob(cx, by + 2, cz - 8, "cataclysm:wadjet|minecraft:ravager", "Sentinela do Tesouro", 420, 22, 1.2, "tpirateswg_guarda_ouro");
-        for (int i = 0; i < 6; i++) m.mob(cx + (i % 3 - 1) * 9, by + 2, cz + 4 + i / 3 * 6, "minecraft:vindicator", "Guarda Dourado", 200, 20, 1.2, "tpirateswg_guarda_ouro");
+        for (int i = 0; i < 6; i++) m.mob(cx + (i % 3 - 1) * 9, by + 2, cz + 4 + i / 3 * 6, "minecraft:vindicator", "Guarda Dourado", 200, 11, 1.2, "tpirateswg_guarda_ouro");
         int ty = by + 45;
         for (int e = -1; e <= 1; e += 2) for (int q = -1; q <= 1; q += 2) m.box(cx + e * 11, ty + 1, cz + q * 11, cx + e * 14, ty + 34, cz + q * 14, GOLD);
         for (int k = 0; k < 8; k++) m.box(cx - 16 + k * 2, ty + 35 + k, cz - 16 + k * 2, cx + 16 - k * 2, ty + 35 + k, cz + 16 - k * 2, GOLD);

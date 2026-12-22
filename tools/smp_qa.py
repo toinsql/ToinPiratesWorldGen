@@ -226,6 +226,7 @@ def main():
     parser.add_argument("--voyage",action="store_true",help="survival scenarios in the isolated client")
     parser.add_argument("--paths-only",action="store_true",help="inspect changed procedural routes and their saved entrances")
     parser.add_argument("--remake",action="store_true",help="only the remade islands' own cameras (SmpRemakeQa), no survey approval")
+    parser.add_argument("--survive",default="",help="survival checks of the remade islands' effects (SmpSurvivalQa groups, comma separated); no photos")
     args = parser.parse_args()
     if args.paths_only:
         if args.entrances or args.voyage or set(args.island)-{"ilha_dos_correios","ilha_dos_moinhos"}:
@@ -260,7 +261,9 @@ def main():
         unknown = sorted(set(args.island) - known)
         if unknown:
             parser.error(f"Unknown island QA sites: {unknown}")
-        args.island = select_islands(args.island, changes, args.seed, (ISLAND_QA, ROOT/"build"))
+        # A survival check measures effects never exercised before; it is not a repeated photo survey.
+        if not args.survive:
+            args.island = select_islands(args.island, changes, args.seed, (ISLAND_QA, ROOT/"build"))
         if not args.island:
             print("Nenhuma ilha nova ou alterada. Cliente não iniciado.")
             return
@@ -398,6 +401,7 @@ def main():
     # CTOV pools and templates are already imported in salmoura.nbt. Avoid global village and loot injection.
     env = os.environ.copy()
     env["PIRATES_QA_REMAKE"] = "1" if args.remake else "0"
+    env["PIRATES_QA_SURVIVE"] = args.survive
     env["PIRATES_QA_VOYAGE"] = "1" if args.voyage else "0"
     env["PIRATES_QA_ENTRANCES"] = "1" if args.entrances else "0"
     env["PIRATES_QA_PATHS"] = "1" if args.paths_only else "0"
@@ -515,6 +519,13 @@ def main():
             raise SystemExit(f"Requested client mods absent from resource reload: {missing}")
     if not (game / "logs/latest.log").is_file():
         raise SystemExit("Missing isolated server log")
+    if args.survive:
+        results = [line.split("RESULTADO ",1)[1] for line in log.splitlines() if "SMP survive RESULTADO" in line]
+        (evidence/"survival.txt").write_text("\n".join(results)+"\n", encoding="utf-8")
+        print("\n".join(results))
+        if "SMP coast completed" not in log or any("| FALHOU" in line for line in results):
+            raise SystemExit("Survival checks failed")
+        return
     if args.remake:
         if "SMP coast completed" not in log:
             raise SystemExit("Remake cameras did not finish")

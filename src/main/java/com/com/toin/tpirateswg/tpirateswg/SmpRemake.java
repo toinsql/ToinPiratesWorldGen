@@ -68,11 +68,12 @@ final class SmpRemake {
     static { SmpRemakeIslands.register(ALL); SmpRemakeTowns.register(ALL); }
 
     /** Contornos próprios. SEA: nenhum chão perto; FIXED-r: ilha redonda de raio r em blocos. */
-    static final int PLAIN = -900, SEA = -901, WHIRL = -902, HAND = -903, FIXED = -1000;
+    static final int PLAIN = -900, SEA = -901, WHIRL = -902, HAND = -903, WIDE = -904, FIXED = -1000;
 
     static int contourCode(String id) {
         return switch (id) {
-            case "fortaleza_subaquatica", "ilha_dos_fosseis_subaquaticos", "far_islands", "ilha_de_cabeca_para_baixo" -> SEA;
+            case "fortaleza_subaquatica", "ilha_dos_fosseis_subaquaticos", "ilha_de_cabeca_para_baixo" -> SEA;
+            case "far_islands" -> WIDE;
             case "ilha_dos_redemoinhos" -> WHIRL;
             case "ilha_da_mao" -> HAND;
             case "ilha_elefante" -> FIXED - 150;
@@ -89,6 +90,8 @@ final class SmpRemake {
         if (code <= FIXED) return FIXED - code - distance + 9 * n + 14 * big;
         return switch (code) {
             case SEA -> distance < 330 ? -88 : Math.max(-120, -88 - (distance - 330) * .5);
+            // Abaixo de -100 a coluna deixa de ser da ilha: as Far Islands precisam dos 600 blocos inteiros, do cais à arena.
+            case WIDE -> distance < 640 ? -88 : Math.max(-120, -88 - (distance - 640) * .5);
             case WHIRL -> {
                 // Anel de terra irregular com uma passagem para barcos ao sul.
                 double ring = 62 - Math.abs(distance - 215 - 12 * big) + 9 * n;
@@ -318,8 +321,15 @@ final class SmpRemake {
         }
         if (mob instanceof net.minecraft.world.entity.raid.Raider r) r.setCanJoinRaid(false);
         mob.addTag("tpirateswg_defender");
+        if (d.damage() > 0) watch(mob);
         mob.setPersistenceRequired();
         return mob;
+    }
+
+    /** O alvo padrão guarda o alcance de fábrica (12 blocos no Vindicador); este enxerga até o alcance configurado. */
+    static void watch(net.minecraft.world.entity.Mob mob) {
+        if (!mob.getTags().contains("tpirateswg_vigia")) mob.addTag("tpirateswg_vigia");
+        mob.targetSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(mob, net.minecraft.world.entity.player.Player.class, true));
     }
 
     static void attr(net.minecraft.world.entity.LivingEntity mob, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a, double v) {

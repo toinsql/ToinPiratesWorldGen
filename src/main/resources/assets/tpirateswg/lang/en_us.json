@@ -128,5 +128,6 @@
   "item.tpirateswg.asa_das_cinzas": "Angel Piece — Wing of Ashes",
   "market.tpirateswg.hint_dojo": "Trade iron or bamboo. Talk to the master with an empty hand.",
   "block.tpirateswg.grama_queimada": "Burnt Grass",
-  "block.tpirateswg.trilha_arco_iris": "Rainbow Trail"
+  "block.tpirateswg.trilha_arco_iris": "Rainbow Trail",
+  "death.attack.tpirateswg.areia": "%1$s was swallowed by the sand whirlpool"
 }

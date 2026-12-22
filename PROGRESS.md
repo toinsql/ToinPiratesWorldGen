@@ -1782,3 +1782,14 @@ Alterações de construção nas branches, incluindo correções e trabalho post
 - **Travamento ao sair do mundo.** Dois clientes ficaram presos em "Saving worlds" (`1aterezm` e `qcn8stme`). O laço de `ChunkMap.processUnloads` nunca termina quando um chunk ainda está gerando na hora de fechar. `UnloadLoopMixin` limita cada passada ao que já estava na fila.
 - Quedas `c6qhcb2p` e `kcqyjvpe` foram falta de memória virtual do Windows. O disco C: tinha 1 a 3 GB livres.
 - Fechamento retestado com `UnloadLoopMixin` no Folclore (`_r37red2`): mundo salvo em 6 s, sem travar. Um teste só.
+
+## 22/12/2026 · 20h45 · principal · Teste de sobrevivência das ilhas refeitas
+Novo `smp_qa.py client --survive GRUPOS` (`SmpSurvivalQa`): jogador real, em sobrevivência e com teclas apertadas, seed 2235. Resultados em `evidence/survival.txt` das rodadas `uhy7prd3`, `t0tr4ne5`, `r5_stiel` e `gjqqfds7`.
+- **Queda do jogo corrigida.** `SmpVolcanoSmokeClient.draw` usava `buildOrThrow` sem nenhum rolo visível. Todo jogador perto do tornado caía quando ele nascia ou sumia. O QA de fotos congelava o tornado e escondia o defeito.
+- **Puxões.** O pacote de velocidade do jogo apagava passos, nado e remo. `SmpPull` soma a força no cliente. O barco agora entra no redemoinho (33 s), e dá para fugir correndo da areia e nadando da água.
+- **Redemoinho de areia.** O funil matava sempre. Agora chega-se à sala secreta com 6,7 de vida. A saída afogava; virou coluna de bolhas (15 s).
+- **Redemoinho de água.** O ar não acaba mais no giro. Sem capacete a pressão mata em 7 s; com capacete não há dano e as bolhas devolvem ao mar.
+- **Tornado e avalanche.** A queda matava sempre (25 a 38 de dano). Agora o dano da queda de quem foi arremessado é limitado.
+- **Far Islands.** Cais, placas 1 e 2 e arena não existiam além de 354 blocos do centro (contorno `WIDE`). Trilha até a placa 12 agora passável. Rota conferida por busca de caminho nos blocos, não caminhada inteira.
+- **Cidade de Ouro.** Os guardas só enxergavam 12 blocos e ficavam parados. Agora 48. Dano reduzido, pois matavam ferro em um golpe.
+- **Passaram sem mudança:** doenças da Selva, fogueira e pico da Escalada, sons do Halloween, saltos de hora e log pose lento do Relógio (55 min), dia rápido dos polos (2,1x) e zumbi que não queima neles.

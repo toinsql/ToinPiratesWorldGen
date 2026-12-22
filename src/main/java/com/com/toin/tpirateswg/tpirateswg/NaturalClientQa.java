@@ -209,6 +209,10 @@ public final class NaturalClientQa {
       if (server == null || client.player == null || client.level == null
             || !server.getWorldPath(LevelResource.ROOT).normalize().getFileName().toString().equals(WORLD)) return;
 
+      if (SmpSurvivalQa.ON) {
+         SmpSurvivalQa.tick(client, server);
+         return;
+      }
       // Leave menus open during the network test. Finish captures before touching the inventory.
       if (activity && shots != null && next == shots.size() && mapping == null && pendingFrames == 0) {
          try {
