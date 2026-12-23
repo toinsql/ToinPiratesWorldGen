@@ -20,3 +20,14 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 - `halloween_mansao` · Structure Pack · `Creepy_Cabin_(with_interior)-bloxelizer.nbt` · 32×18×32 · prévia `b2387657`.
 
 [Gego](https://www.minecraft-schematics.com/schematic/26554/) · [Shulkr](https://www.shulkr.com/en/schematics/EEVqFQCLdvUX/auto-pumpkin).
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Os sons vêm de trás. A abóbora maior sorri quando alguém chega perto demais.
+
+- Desafio: Vencer o campeão lb:the_scarecrow Espantalho_Rei. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:pet_bone`.
+- Minérios: nenhum.
+- Moradores na superfície: luminous_beasts:the_scarecrow, minecraft:witch, minecraft:bat, alexsmobs:raccoon.
+<!-- /motivo -->

@@ -62,3 +62,14 @@ Inspeção de 975 chunks completos de ofn5fnog identificou 2.255 posições geom
 ### 20/12 · Preservar as origens terrestres de cogumelos gigantes
 
 No salvo x0_7xp0f existem seis ninhos, com oito blocos cada e apoio de jacarandá. O mesmo cliente mostrou cogumelos gigantes no mar porque o placed feature BWG escolhe WORLD_SURFACE_WG mesmo sobre água. O filtro só rejeita a ocorrência aquática de huge_mushrooms no bioma jacaranda_jungle do SMP. Mantém pequenos fungos, cogumelos gigantes de terra e os demais biomas. O registro do ninho em QA usa WARN para aparecer no mesmo filtro que as demais estruturas. compileJava passou em e2e5adf. Conferir a costa e o trajeto do pomar até um ninho já comprovado.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Os papagaios repetem segredos de marujos mortos. Seguir o bando leva ao ninho mais alto.
+
+- Desafio: Subir até a altura 95. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:helium_flamingo`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:parrot, alexsmobs:toucan, alexsmobs:hummingbird, crittersandcompanions:leaf_insect, luminousworld:birdwing.
+<!-- /motivo -->

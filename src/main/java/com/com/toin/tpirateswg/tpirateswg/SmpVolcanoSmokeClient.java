@@ -267,6 +267,8 @@ public final class SmpVolcanoSmokeClient {
 
     // ------------------------------------------------------------------ névoa, cor e câmera
 
+    static float smoke() { return Math.min(1, current * 4); }
+
     @SubscribeEvent
     static void onFog(ViewportEvent.RenderFog event) {
         boolean hell = event.getType() == FogType.NONE && inHell();

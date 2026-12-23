@@ -50,3 +50,14 @@ Caderno 1726 e §9.1. Manter a silhueta de um bloco. A visita usa um lado com á
 [Chegada e descoberta](../../references/conceitos/ilha_da_preguica.png). Decisão de ocupação e prompt integral abaixo. Referência de composição, sem aprovação em jogo.
 
 > Referência cinematográfica de construção para o mod PiratesWorldGen em Minecraft Java com shaders de alta qualidade, no mar tropical de Salmoura, mundo de aventuras de piratas após a inundação. Render panorâmico horizontal 3:2, duas vistas horizontais empilhadas da mesma ilha em escala de jogador, sem texto, sem interface, sem molduras. Acima chegada a partir de um convés a 5 m da água, silhueta distinta e legível, plano médio, luz lateral dourada. Abaixo imersão a pé a 1,6 m de altura na descoberta principal à mesma luz. Manter geografia consistente. Geometria fiel de blocos de 1 m, texturas pixeladas, luz entre copas, profundidade atmosférica, escala realizável no jogo, terreno irregular em camadas, vegetação nativa contínua, sem cortes retos, sem nivelamento artificial. Nem toda ilha tem civilização. Não gere automaticamente uma cidade ou vila. Esta ilha é selvagem. Mostre apenas um único bloco cúbico de terra com grama verde lisa no topo, exatamente 1×1×1 metro, isolado em oceano azul sem nenhuma outra terra até o horizonte, um respingo minúsculo de um lado e bolhas submersas. Sem cidade, vila, ruas, praça, casas adicionais ou porto urbano. Sem construção humana, casas, cais ou ruínas. Composição minimalista. Acima visão do bloco único flutuando em pleno mar aberto, sem pedras, sem vegetação extra, sem ilhas ao fundo. Abaixo câmera mergulhada olhando de baixo para o mesmo bloco, com uma linha de bolhas a descer três metros, sem fundo visível, sem outros blocos.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Um ponto perdido no mar. Quem para aqui encontra a carta que outros deixaram passar.
+
+- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:recovery_compass`.
+- Minérios: nenhum.
+- Moradores na superfície: nenhum.
+<!-- /motivo -->

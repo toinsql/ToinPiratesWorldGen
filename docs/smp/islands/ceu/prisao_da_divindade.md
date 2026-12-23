@@ -18,3 +18,14 @@ A pesquisa não encontrou candidato adequado em Phantom Node. [Hades Vault](http
 Os quatro topos estão a cerca de 22,63 blocos do centro, em `(±16, Y+6, ±16)`. A releitura do NBT confirmou os quatro alvos e que toda a obsidiana da gaiola interna está no volume do ritual. A esfera exterior enquadra a abertura, com acesso dianteiro e traseiro. Conferir no mundo a chegada, os quatro encaixes, a abertura visível pelo arco e a bênção após recarregar o salvo.
 
 [Imagem do autor](../../references/conceitos/prisao_da_divindade.jpg). [Comparação em duas vistas](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-03b-comparacao.jpg>) e [elevação frontal](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/prisao_da_divindade-frente.png>). A composição, a luz e o encaixe no terreno seguem para avaliação visual da principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A porta está fechada pelos dois lados. As quatro asas são a única chave.
+
+- Desafio: Percorrer cantos da ilha 4. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:elytra`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:enderman.
+<!-- /motivo -->

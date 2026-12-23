@@ -1,0 +1,1284 @@
+{
+  "ilhas": {
+    "reino_central": {
+      "motivo": "A capital. Tudo o que se traz do mar é vendido, encomendado ou contado aqui.",
+      "tipo": "rota",
+      "n": 6,
+      "reliquia": "relics:hunting_belt"
+    },
+    "quatro_ilhas_dos_naufragos": {
+      "motivo": "A praia onde todo pirata acorda. Os destroços ensinam a pescar, remendar e partir.",
+      "tipo": "pesca",
+      "n": 3,
+      "reliquia": "minecraft:spyglass"
+    },
+    "ilha_dos_campos": {
+      "motivo": "O celeiro do mar. Quem quer provisões para uma viagem longa planta e cria aqui.",
+      "tipo": "cria",
+      "alvos": [
+        "minecraft:cow",
+        "minecraft:sheep",
+        "minecraft:chicken"
+      ],
+      "n": 4,
+      "reliquia": "artifacts:eternal_steak"
+    },
+    "ilha_tropical": {
+      "motivo": "Recifes rasos e coqueiros. O melhor lugar para aprender a mergulhar antes de buscar tesouro fundo.",
+      "tipo": "mergulho",
+      "n": 40,
+      "reliquia": "artifacts:snorkel"
+    },
+    "ilha_dos_papagaios": {
+      "motivo": "Os papagaios repetem segredos de marujos mortos. Seguir o bando leva ao ninho mais alto.",
+      "tipo": "topo",
+      "n": 95,
+      "reliquia": "artifacts:helium_flamingo"
+    },
+    "ilha_dos_pandas": {
+      "motivo": "Um bambuzal calmo onde o panda guarda a única madeira leve de Salmoura.",
+      "tipo": "cria",
+      "alvos": [
+        "minecraft:panda"
+      ],
+      "n": 1,
+      "reliquia": "artifacts:rooted_boots"
+    },
+    "ilha_dos_pandas_vermelhos": {
+      "motivo": "Bordos vermelhos e pandas ladrões. Eles escondem o que roubam dos navios.",
+      "tipo": "rota",
+      "n": 5,
+      "reliquia": "artifacts:scarf_of_invisibility"
+    },
+    "ilha_do_ovo": {
+      "motivo": "Dizem que o galo de ouro ainda bota aqui. O maior criadouro de aves de Salmoura.",
+      "tipo": "cria",
+      "alvos": [
+        "minecraft:chicken"
+      ],
+      "n": 6,
+      "reliquia": "minecraft:golden_carrot"
+    },
+    "ilha_do_queijo": {
+      "motivo": "Os ratos cavaram a ilha inteira atrás de um queijo que nunca acharam.",
+      "tipo": "caca",
+      "alvos": [
+        "naturalist:rat"
+      ],
+      "n": 6,
+      "reliquia": "relics:chef_hat"
+    },
+    "ilha_da_preguica": {
+      "motivo": "Um ponto perdido no mar. Quem para aqui encontra a carta que outros deixaram passar.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "minecraft:recovery_compass"
+    },
+    "ilha_coco": {
+      "motivo": "Um coqueiral de náufrago. Serve de abrigo e de água doce no meio da travessia.",
+      "tipo": "coleta",
+      "alvos": [
+        "croptopia:coconut"
+      ],
+      "n": 6,
+      "reliquia": "artifacts:everlasting_beef"
+    },
+    "ilha_da_musica": {
+      "motivo": "As lavandas balançam no ritmo certo. Quem escuta a noite inteira ouve a última canção da tripulação.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "artifacts:charm_of_shrinking"
+    },
+    "ilha_violao": {
+      "motivo": "Um luthier enterrou as cordas do seu melhor violão para que ninguém o vendesse.",
+      "tipo": "rota",
+      "n": 6,
+      "reliquia": "minecraft:music_disc_strad"
+    },
+    "ilha_do_amor": {
+      "motivo": "Dois piratas rivais esconderam aqui a promessa que fizeram. As flores marcam o caminho.",
+      "tipo": "coleta",
+      "alvos": [
+        "minecraft:rose_bush"
+      ],
+      "n": 6,
+      "reliquia": "minecraft:totem_of_undying"
+    },
+    "ilha_linda": {
+      "motivo": "Um jardim que ninguém plantou. As borboletas só aparecem em volta do que está enterrado.",
+      "tipo": "rota",
+      "n": 6,
+      "reliquia": "artifacts:lucky_scarf"
+    },
+    "ilha_das_mulheres": {
+      "motivo": "Uma vila de arqueiras que só vende arco bom a quem prova a mira.",
+      "tipo": "caca",
+      "alvos": [
+        "monstros"
+      ],
+      "n": 8,
+      "reliquia": "minecraft:crossbow"
+    },
+    "ilha_dos_homens": {
+      "motivo": "Pescadores teimosos apostam o barco em quem tira o maior peixe.",
+      "tipo": "pesca",
+      "n": 8,
+      "reliquia": "relics:jellyfish_necklace"
+    },
+    "ilha_real_dominada": {
+      "motivo": "O último reino de Salmoura caiu para saqueadores. O cofre real ainda não foi aberto.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:pillager",
+        "minecraft:vindicator",
+        "minecraft:witch"
+      ],
+      "n": 14,
+      "reliquia": "simplyswords:gold_claymore"
+    },
+    "ilha_pirata": {
+      "motivo": "Ninhada de contrabandistas. O capitão morto ainda guarda a parte dele do saque.",
+      "tipo": "elite",
+      "alvos": [
+        "treasures_of_the_dead:captain_skeleton"
+      ],
+      "nome": "Capitão Sem Partilha",
+      "n": 1,
+      "reliquia": "treasures_of_the_dead:captain_hat"
+    },
+    "baratie": {
+      "motivo": "O restaurante no meio do mar. Cozinheiros pagam bem por peixe que não conhecem.",
+      "tipo": "pesca",
+      "n": 6,
+      "reliquia": "relics:chef_hat"
+    },
+    "ilha_do_cassino": {
+      "motivo": "A casa sempre ganha, menos de quem entende os alvos. O dono guarda as fichas falsas num cofre.",
+      "tipo": "rota",
+      "n": 4,
+      "reliquia": "relics:golden_tooth"
+    },
+    "ilha_do_parque": {
+      "motivo": "Um parque que nunca fechou. Os brinquedos funcionam sozinhos, e alguém ainda recolhe os ingressos.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "relics:roller_skate"
+    },
+    "ilha_do_circo": {
+      "motivo": "O domador sumiu na última função. Os animais ficaram e sabem o truque.",
+      "tipo": "cria",
+      "alvos": [
+        "minecraft:horse",
+        "minecraft:rabbit"
+      ],
+      "n": 3,
+      "reliquia": "relics:springy_boot"
+    },
+    "ilha_dos_palhacos": {
+      "motivo": "Quem ri primeiro perde. A trilha das máscaras termina no baú do dono do riso.",
+      "tipo": "elite",
+      "alvos": [
+        "illagerinvasion:provoker"
+      ],
+      "nome": "O Último Riso",
+      "n": 1,
+      "reliquia": "artifacts:whoopee_cushion"
+    },
+    "ilha_do_mangue": {
+      "motivo": "Labirinto de raízes e maré. Só com a água baixa se vê a entrada da toca.",
+      "tipo": "caca",
+      "alvos": [
+        "alexsmobs:caiman"
+      ],
+      "n": 3,
+      "reliquia": "artifacts:flippers"
+    },
+    "ilha_dos_pequeninos": {
+      "motivo": "Um povo minúsculo que troca coisas grandes. Perder a confiança deles é perder o caminho.",
+      "tipo": "rota",
+      "n": 7,
+      "reliquia": "artifacts:charm_of_shrinking"
+    },
+    "ilha_da_favela": {
+      "motivo": "Cada escada leva a um telhado, e cada telhado conhece um atalho. Subir é o desafio.",
+      "tipo": "topo",
+      "n": 110,
+      "reliquia": "artifacts:cloud_in_a_bottle"
+    },
+    "ilha_da_grecia": {
+      "motivo": "Oliveiras, mármore e uma oferenda que nunca foi feita ao mar.",
+      "tipo": "coleta",
+      "alvos": [
+        "minecraft:honeycomb"
+      ],
+      "n": 4,
+      "reliquia": "minecraft:golden_apple"
+    },
+    "ilha_do_coliseu": {
+      "motivo": "A arena paga em ferro a quem fica de pé. Os antigos campeões descem à noite.",
+      "tipo": "caca",
+      "alvos": [
+        "monstros"
+      ],
+      "n": 12,
+      "reliquia": "simplyswords:iron_warglaive"
+    },
+    "ilha_das_estacoes": {
+      "motivo": "Quatro estações ao mesmo tempo. Colher nas quatro prova que se deu a volta inteira.",
+      "tipo": "rota",
+      "n": 8,
+      "reliquia": "relics:leafy_mantle"
+    },
+    "ilha_do_japao": {
+      "motivo": "O sino chama quem procura disciplina. O mestre esconde a lâmina de treino no jardim.",
+      "tipo": "rota",
+      "n": 5,
+      "reliquia": "simplyswords:iron_katana"
+    },
+    "ilha_dos_espadachins": {
+      "motivo": "Um dojo que só ensina quem volta ferido. Os rivais do mestre atacam de noite.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:skeleton",
+        "minecraft:spider",
+        "minecraft:zombie"
+      ],
+      "n": 12,
+      "reliquia": "simplyswords:iron_sai"
+    },
+    "ilha_do_farol": {
+      "motivo": "O faroleiro anotou onde cada navio afundou. A luz aponta para o que ele não contou.",
+      "tipo": "topo",
+      "n": 100,
+      "reliquia": "minecraft:nautilus_shell"
+    },
+    "ilha_do_guarda_chuva": {
+      "motivo": "Chove sempre. Debaixo da copa gigante mora a única coisa seca da ilha.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "artifacts:umbrella"
+    },
+    "ilha_dos_estaleiros_abandonados": {
+      "motivo": "Cascos pela metade e ferramentas largadas. Dali saem as primeiras peças de um navio de verdade.",
+      "tipo": "coleta",
+      "alvos": [
+        "minecraft:copper_ingot"
+      ],
+      "n": 16,
+      "reliquia": "create:wrench"
+    },
+    "ilha_das_mares": {
+      "motivo": "A cada maré baixa, uma porta aparece por alguns minutos.",
+      "tipo": "mergulho",
+      "n": 30,
+      "reliquia": "artifacts:charm_of_sinking"
+    },
+    "ilha_dos_correios": {
+      "motivo": "Cartas de gente que não voltou. Entregar uma delas abre a gaveta trancada.",
+      "tipo": "rota",
+      "n": 6,
+      "reliquia": "treasures_of_the_dead:message_in_bottle"
+    },
+    "ilha_dos_moinhos": {
+      "motivo": "O vento mói o ano todo. Farinha aqui vale mais que ouro em mar aberto.",
+      "tipo": "coleta",
+      "alvos": [
+        "minecraft:wheat"
+      ],
+      "n": 24,
+      "reliquia": "create:goggles"
+    },
+    "ilha_real_larimar": {
+      "motivo": "A coroa do frio. O rei contrata quem prova que aguenta o mar do norte.",
+      "tipo": "caca",
+      "alvos": [
+        "monstros"
+      ],
+      "n": 12,
+      "reliquia": "relics:midnight_mantle"
+    },
+    "ilha_de_gelo": {
+      "motivo": "Um castelo de gelo sem dono. O calor da mão apaga as inscrições, então leia depressa.",
+      "tipo": "caca",
+      "alvos": [
+        "luminousworld:frigid_skeleton",
+        "minecraft:stray"
+      ],
+      "n": 8,
+      "reliquia": "simplyswords:iron_chakram"
+    },
+    "ilha_iceberg": {
+      "motivo": "À deriva há séculos. No miolo do gelo há um navio inteiro.",
+      "tipo": "fundo",
+      "n": 40,
+      "reliquia": "aquamirae:frozen_chest"
+    },
+    "montanhas_de_gelo": {
+      "motivo": "Picos onde nasce a esmeralda do norte. A avalanche cobra pressa.",
+      "tipo": "topo",
+      "n": 170,
+      "reliquia": "artifacts:snowshoes"
+    },
+    "ilha_nevada": {
+      "motivo": "Os sinos da nevasca guiam ou enganam. O zinco daqui move a primeira máquina de latão.",
+      "tipo": "minera",
+      "alvos": [
+        "create:zinc_ore",
+        "create:deepslate_zinc_ore"
+      ],
+      "n": 10,
+      "reliquia": "create:potato_cannon"
+    },
+    "ilha_de_neve": {
+      "motivo": "Uma vila enterrada pela neve. Só as chaminés mostram onde cavar.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "artifacts:running_shoes"
+    },
+    "ilha_de_natal": {
+      "motivo": "Os presentes não entregues esperam há cem anos. Alguém ainda faz a ronda.",
+      "tipo": "rota",
+      "n": 6,
+      "reliquia": "artifacts:novelty_drinking_hat"
+    },
+    "ilha_da_nevoa": {
+      "motivo": "A névoa muda os caminhos. Quem anda devagar encontra quem se perdeu.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "relics:ghostly_mantle"
+    },
+    "ilha_da_escalada": {
+      "motivo": "O pico mais alto do norte. O frio mata antes da altura, e as fogueiras marcam a rota.",
+      "tipo": "topo",
+      "n": 400,
+      "reliquia": "artifacts:cloud_in_a_bottle"
+    },
+    "ilha_da_tempestade": {
+      "motivo": "O raio cai onde há cobre. Quem monta a haste certa engarrafa a tempestade.",
+      "tipo": "coleta",
+      "alvos": [
+        "minecraft:copper_ingot"
+      ],
+      "n": 24,
+      "reliquia": "irons_spellbooks:lightning_bottle"
+    },
+    "ilha_eletrica": {
+      "motivo": "As pedras dão choque. Daqui sai a redstone que alimenta os navios do norte.",
+      "tipo": "minera",
+      "alvos": [
+        "minecraft:redstone_ore",
+        "minecraft:deepslate_redstone_ore"
+      ],
+      "n": 12,
+      "reliquia": "artifacts:shock_pendant"
+    },
+    "ilha_do_relogio": {
+      "motivo": "A hora aqui não é a de fora. O relojoeiro deixou a última peça presa no tempo.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "relics:clot_of_time"
+    },
+    "ilha_opalina": {
+      "motivo": "Cristais que guardam luz. À noite, o mais forte aponta para o cofre.",
+      "tipo": "coleta",
+      "alvos": [
+        "minecraft:amethyst_shard"
+      ],
+      "n": 16,
+      "reliquia": "relics:reflective_necklace"
+    },
+    "ilha_dos_magos": {
+      "motivo": "Uma academia que perdeu o reitor. Lápis-lazúli e tinta rara saem do porão dela.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:witch",
+        "minecraft:vex"
+      ],
+      "n": 6,
+      "reliquia": "irons_spellbooks:rotten_spell_book"
+    },
+    "ilha_da_estrela": {
+      "motivo": "Uma estrela caiu e a mata cresceu em volta. O brilho some quando alguém mente.",
+      "tipo": "rota",
+      "n": 8,
+      "reliquia": "artifacts:crystal_heart"
+    },
+    "ilha_da_fonte": {
+      "motivo": "A água cura quem dá algo em troca. No norte, é o melhor lugar para descansar a tripulação.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "relics:sphere_of_self_sacrifice"
+    },
+    "ilha_da_cachoeira": {
+      "motivo": "A queda leva ao céu. Quem sobe precisa de zinco para o motor e coragem para o resto.",
+      "tipo": "topo",
+      "n": 150,
+      "reliquia": "grapplemod:grappling_hook"
+    },
+    "ilha_de_poseidon": {
+      "motivo": "O templo do deus do mar. Os guardas fundos ainda servem um senhor que não responde.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:guardian",
+        "minecraft:elder_guardian",
+        "minecraft:drowned",
+        "cataclysm:deepling"
+      ],
+      "n": 8,
+      "reliquia": "minecraft:trident"
+    },
+    "ilha_das_sereias": {
+      "motivo": "O canto vem de baixo. Quem mergulha sem medo volta com uma concha que respira.",
+      "tipo": "mergulho",
+      "n": 60,
+      "reliquia": "artifacts:aqua_dashers"
+    },
+    "ilha_submersa": {
+      "motivo": "Uma cidade que afundou de portas abertas. O ar preso nos salões é o verdadeiro tesouro.",
+      "tipo": "mergulho",
+      "n": 90,
+      "reliquia": "artifacts:charm_of_sinking"
+    },
+    "ilha_dos_fosseis_subaquaticos": {
+      "motivo": "Ossos maiores que navios. Os colecionadores pagam pelo que ninguém mais acha.",
+      "tipo": "fundo",
+      "n": 35,
+      "reliquia": "alexscaves:amber_curiosity"
+    },
+    "fortaleza_subaquatica": {
+      "motivo": "Um forte construído para prender algo, não para impedir a entrada.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:drowned",
+        "minecraft:guardian",
+        "minecraft:elder_guardian"
+      ],
+      "n": 8,
+      "reliquia": "aquamirae:remnant_saber"
+    },
+    "ilha_dos_redemoinhos": {
+      "motivo": "Tudo o que afunda no norte passa por aqui. O fundo do redemoinho é um depósito de naufrágios.",
+      "tipo": "mergulho",
+      "n": 45,
+      "reliquia": "aquamirae:shell_horn"
+    },
+    "ilha_do_tornado": {
+      "motivo": "O vento nunca para. O que ele carrega cai sempre no mesmo lugar.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "artifacts:helium_flamingo"
+    },
+    "ilha_das_torres_gigantes": {
+      "motivo": "Torres sem portas no térreo. Quem construiu descia do céu.",
+      "tipo": "topo",
+      "n": 160,
+      "reliquia": "relics:springy_boot"
+    },
+    "cemiterio_das_baleias": {
+      "motivo": "As baleias vêm morrer aqui. O âmbar delas cura e vale uma fortuna.",
+      "tipo": "elite",
+      "alvos": [
+        "aquamirae:tortured_soul"
+      ],
+      "nome": "Arpoador Afogado",
+      "n": 1,
+      "reliquia": "alexsmobs:ambergris"
+    },
+    "ilha_das_agulhas_magneticas": {
+      "motivo": "Nenhuma bússola funciona. O neodímio daqui segura cascos de ferro no ar.",
+      "tipo": "caca",
+      "alvos": [
+        "alexscaves:notor",
+        "alexscaves:teletor",
+        "alexscaves:ferrouslime",
+        "alexscaves:magnetron"
+      ],
+      "n": 6,
+      "reliquia": "relics:kinetic_belt"
+    },
+    "observatorio_boreal": {
+      "motivo": "O astrônomo mapeou ilhas que ainda não existem. A última anotação dele é uma direção.",
+      "tipo": "topo",
+      "n": 110,
+      "reliquia": "minecraft:spyglass"
+    },
+    "ilha_da_geleira_partida": {
+      "motivo": "A geleira abriu e mostrou o que estava preso. Nem tudo estava morto.",
+      "tipo": "elite",
+      "alvos": [
+        "aquamirae:maw"
+      ],
+      "nome": "Fome da Geleira",
+      "n": 1,
+      "reliquia": "aquamirae:terrible_fang"
+    },
+    "porto_dos_quebra_gelos": {
+      "motivo": "O último porto antes do polo. Daqui saem os cascos reforçados e as piores apostas.",
+      "tipo": "coleta",
+      "alvos": [
+        "create:zinc_ingot"
+      ],
+      "n": 16,
+      "reliquia": "create:extendo_grip"
+    },
+    "ilha_real_heliotropio": {
+      "motivo": "A coroa do sol. O tesoureiro compra relíquias da selva e não pergunta de onde vieram.",
+      "tipo": "caca",
+      "alvos": [
+        "monstros"
+      ],
+      "n": 12,
+      "reliquia": "relics:piglin_mask"
+    },
+    "ilha_do_vulcao": {
+      "motivo": "A garganta que desce ao Inferno. O enxofre e o ferro daqui aguentam o caminho.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:blaze",
+        "minecraft:magma_cube",
+        "minecraft:piglin"
+      ],
+      "n": 10,
+      "reliquia": "artifacts:flame_pendant"
+    },
+    "ilha_das_cobras": {
+      "motivo": "As cobras guardam o ovo da mãe. O antídoto só existe onde existe o veneno.",
+      "tipo": "elite",
+      "alvos": [
+        "mowziesmobs:naga"
+      ],
+      "nome": "Mãe das Cobras",
+      "n": 1,
+      "reliquia": "mowziesmobs:naga_fang"
+    },
+    "ilha_dos_macacos": {
+      "motivo": "Os macacos roubam e o rei deles coleciona. Recuperar o que é seu é o jogo.",
+      "tipo": "rota",
+      "n": 7,
+      "reliquia": "relics:pet_bone"
+    },
+    "selva_exotica": {
+      "motivo": "A mata adoece quem entra sem remédio. O remédio cresce no meio dela.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "artifacts:antidote_vessel"
+    },
+    "little_garden": {
+      "motivo": "Gigantes de outra era ainda duelam. Eles não veem quem anda agachado.",
+      "tipo": "elite",
+      "alvos": [
+        "alexscaves:tremorsaurus"
+      ],
+      "nome": "Rugido Antigo",
+      "n": 1,
+      "reliquia": "alexscaves:amber_curiosity"
+    },
+    "ilha_jurassica": {
+      "motivo": "Ovos de pedra e pegadas frescas. Alguém está chocando o passado.",
+      "tipo": "caca",
+      "alvos": [
+        "alexscaves:vallumraptor"
+      ],
+      "n": 5,
+      "reliquia": "alexscaves:tough_hide"
+    },
+    "ilha_dos_insetos": {
+      "motivo": "Tudo aqui é menor que você, até a rainha acordar.",
+      "tipo": "caca",
+      "alvos": [
+        "alexsmobs:leafcutter_ant",
+        "alexsmobs:tarantula_hawk",
+        "alexsmobs:crimson_mosquito",
+        "minecraft:silverfish"
+      ],
+      "n": 14,
+      "reliquia": "artifacts:vampiric_glove"
+    },
+    "ilha_das_aranhas": {
+      "motivo": "A seda daqui prende um navio. No ninho central está o que ela embrulhou primeiro.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:spider",
+        "minecraft:cave_spider",
+        "crittersandcompanions:jumping_spider"
+      ],
+      "n": 16,
+      "reliquia": "alexscaves:shadow_silk"
+    },
+    "ilha_das_flores_gigantes": {
+      "motivo": "As flores abrem para quem traz as abelhas certas. O néctar levanta mortos.",
+      "tipo": "coleta",
+      "alvos": [
+        "minecraft:honeycomb"
+      ],
+      "n": 8,
+      "reliquia": "artifacts:thorn_pendant"
+    },
+    "massive_garden": {
+      "motivo": "O mundo de antes, do jeito que era, dez vezes maior. Aqui até o zumbi é nostalgia.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:zombie",
+        "minecraft:skeleton",
+        "minecraft:creeper",
+        "minecraft:spider"
+      ],
+      "n": 16,
+      "reliquia": "minecraft:golden_apple"
+    },
+    "ilha_da_arvore_da_vida": {
+      "motivo": "A árvore se vê a léguas. Quem dorme na raiz sonha com o caminho de casa.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "minecraft:totem_of_undying"
+    },
+    "ilha_da_arvore_gigante": {
+      "motivo": "Um povo vivia nos galhos. A escada deles ainda sobe, mas não tem guarda-corpo.",
+      "tipo": "topo",
+      "n": 180,
+      "reliquia": "relics:leafy_mantle"
+    },
+    "ilha_elefante": {
+      "motivo": "A ilha anda. Quem chega ao dorso vê o mar inteiro.",
+      "tipo": "topo",
+      "n": 150,
+      "reliquia": "artifacts:power_glove"
+    },
+    "jaya": {
+      "motivo": "O ouro que o império procurou estava na árvore, não na mina.",
+      "tipo": "minera",
+      "alvos": [
+        "minecraft:gold_ore",
+        "minecraft:deepslate_gold_ore"
+      ],
+      "n": 8,
+      "reliquia": "relics:hunting_belt"
+    },
+    "ilha_indigena": {
+      "motivo": "Os guardiões da mata cobram respeito. Quem planta mais do que tira recebe o cocar.",
+      "tipo": "rota",
+      "n": 6,
+      "reliquia": "mowziesmobs:spear"
+    },
+    "ilha_do_folclore": {
+      "motivo": "As lendas moram aqui e aparecem até de dia. Prender o Saci é a única prova aceita.",
+      "tipo": "caca",
+      "alvos": [
+        "brazil_legends:saci_perere",
+        "brazil_legends:cuca",
+        "brazil_legends:headless_mule",
+        "brazil_legends:capelobo",
+        "brazil_legends:mapinguari"
+      ],
+      "n": 5,
+      "reliquia": "artifacts:charm_of_shrinking"
+    },
+    "ilha_das_miragens": {
+      "motivo": "Metade da ilha não existe. A outra metade agradece quando você descobre qual.",
+      "tipo": "rota",
+      "n": 8,
+      "reliquia": "relics:glitchy_mantle"
+    },
+    "ilha_de_cabeca_para_baixo": {
+      "motivo": "O céu tem chão. O que cai daqui cai para cima.",
+      "tipo": "topo",
+      "n": 200,
+      "reliquia": "artifacts:universal_attractor"
+    },
+    "ilha_doce": {
+      "motivo": "Açúcar em tudo. Os bonecos parecem mansos até alguém morder a casa.",
+      "tipo": "caca",
+      "alvos": [
+        "alexscaves:gumbeeper",
+        "alexscaves:caniac",
+        "alexscaves:gummy_bear",
+        "alexscaves:gingerbread_man"
+      ],
+      "n": 6,
+      "reliquia": "alexscaves:sweet_tooth"
+    },
+    "ilha_do_egito": {
+      "motivo": "A maldição é contada em areia. Os ladrões anteriores continuam de guarda.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:husk",
+        "luminousworld:mummy",
+        "luminousworld:red_mummy"
+      ],
+      "n": 12,
+      "reliquia": "artifacts:superstitious_hat"
+    },
+    "deserto_infinito": {
+      "motivo": "Quem anda em linha reta volta ao começo. O sol é a única referência.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "artifacts:eternal_steak"
+    },
+    "cactos_finados": {
+      "motivo": "Os cactos choram à noite. Alguém enterrou uma família inteira de espinhos.",
+      "tipo": "caca",
+      "alvos": [
+        "luminousworld:arid_yeti",
+        "minecraft:skeleton",
+        "minecraft:husk"
+      ],
+      "n": 10,
+      "reliquia": "artifacts:steadfast_spikes"
+    },
+    "ilha_do_redemoinho_de_areia": {
+      "motivo": "A areia engole. Lá embaixo existe uma sala seca que ninguém mapeou.",
+      "tipo": "fundo",
+      "n": 25,
+      "reliquia": "relics:cut_glass_boot"
+    },
+    "ilha_do_oeste": {
+      "motivo": "Trilhos, dinamite e petróleo. Quem achar a jazida move um navio sem vento.",
+      "tipo": "minera",
+      "alvos": [
+        "minecraft:copper_ore",
+        "minecraft:deepslate_copper_ore"
+      ],
+      "n": 16,
+      "reliquia": "artifacts:cowboy_hat"
+    },
+    "ilha_do_velho_oeste": {
+      "motivo": "O xerife morreu e o cartaz ficou. O bandido volta a cada lua.",
+      "tipo": "elite",
+      "alvos": [
+        "luminousworld:savannah_skeleton"
+      ],
+      "nome": "Xerife Sem Estrela",
+      "n": 1,
+      "reliquia": "musketmod:pistol"
+    },
+    "ilha_queimada": {
+      "motivo": "O fogo passou e deixou carvão, cinza e algo que ainda está quente.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:magma_cube",
+        "minecraft:blaze",
+        "regions_unexplored:ashen"
+      ],
+      "n": 8,
+      "reliquia": "artifacts:obsidian_skull"
+    },
+    "ilha_de_fogo": {
+      "motivo": "A praia ferve. As fênix voltam para as próprias cinzas.",
+      "tipo": "elite",
+      "alvos": [
+        "luminous_beasts:phoenix"
+      ],
+      "nome": "Cinza que Voa",
+      "n": 1,
+      "reliquia": "artifacts:fire_gauntlet"
+    },
+    "ilha_do_lixao": {
+      "motivo": "O que o mundo joga fora ainda funciona. É a melhor oficina de quem não tem ouro.",
+      "tipo": "rota",
+      "n": 6,
+      "reliquia": "create:wrench"
+    },
+    "ilha_do_laboratorio": {
+      "motivo": "A pesquisa continua sem os pesquisadores. O frasco certo está rotulado errado.",
+      "tipo": "caca",
+      "alvos": [
+        "alexscaves:brainiac",
+        "alexscaves:radgill",
+        "minecraft:witch"
+      ],
+      "n": 5,
+      "reliquia": "alexscaves:polymer_plate"
+    },
+    "cidade_de_ouro": {
+      "motivo": "O ouro não é proibido. Sair com ele é.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:vindicator",
+        "cataclysm:kobolediator",
+        "cataclysm:wadjet"
+      ],
+      "n": 5,
+      "reliquia": "cataclysm:khopesh"
+    },
+    "ilha_da_mao": {
+      "motivo": "A mão se fecha uma vez por geração. O anel ainda está no dedo.",
+      "tipo": "topo",
+      "n": 120,
+      "reliquia": "mowziesmobs:earthrend_gauntlet"
+    },
+    "ilha_das_fontes_termais": {
+      "motivo": "Banho quente entre batalhas. O enxofre do fundo vira pólvora.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "irons_spellbooks:expulsion_ring"
+    },
+    "ilha_das_raizes_afogadas": {
+      "motivo": "As raízes puxam barco. Entre elas há cascos com a carga intacta.",
+      "tipo": "mergulho",
+      "n": 40,
+      "reliquia": "relics:rider_flute"
+    },
+    "ilha_dos_camaleoes": {
+      "motivo": "O que você vê já viu você. O camaleão mais velho tem a cor do tesouro.",
+      "tipo": "rota",
+      "n": 7,
+      "reliquia": "artifacts:scarf_of_invisibility"
+    },
+    "ilha_dos_frutos_proibidos": {
+      "motivo": "Cada fruto dá um dom e cobra outro. As árvores escolhem quem colhe.",
+      "tipo": "coleta",
+      "alvos": [
+        "minecraft:apple"
+      ],
+      "n": 12,
+      "reliquia": "minecraft:enchanted_golden_apple"
+    },
+    "ilha_do_warden": {
+      "motivo": "Aqui o silêncio é a lei. O que dorme embaixo escuta cada passo.",
+      "tipo": "fundo",
+      "n": 0,
+      "reliquia": "alexscaves:pure_darkness"
+    },
+    "ilha_fantasma": {
+      "motivo": "A tripulação inteira morreu no mesmo minuto e ninguém contou a eles.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:vex",
+        "minecraft:phantom",
+        "alexsmobs:spectre",
+        "treasures_of_the_dead:ghost",
+        "undead_unleashed:wraith"
+      ],
+      "n": 10,
+      "reliquia": "relics:ghostly_mantle"
+    },
+    "ilha_da_noite_impossivel": {
+      "motivo": "A noite não acaba. Quem espera o amanhecer é encontrado por quem parou de esperar.",
+      "tipo": "caca",
+      "alvos": [
+        "monstros"
+      ],
+      "n": 20,
+      "reliquia": "relics:midnight_mantle"
+    },
+    "ilha_dos_vampiros": {
+      "motivo": "O sangue é moeda. A cripta abre para quem não reflete no espelho.",
+      "tipo": "elite",
+      "alvos": [
+        "irons_spellbooks:dead_king"
+      ],
+      "nome": "Conde das Marés",
+      "n": 1,
+      "reliquia": "artifacts:vampiric_glove"
+    },
+    "ilha_monocromatica": {
+      "motivo": "As cores foram roubadas. Quem as tem agora não quer devolver.",
+      "tipo": "rota",
+      "n": 8,
+      "reliquia": "relics:glitchy_mantle"
+    },
+    "ilha_do_inverno_eterno": {
+      "motivo": "O inverno tem dono. O corpo congelado no centro ainda respira.",
+      "tipo": "elite",
+      "alvos": [
+        "mowziesmobs:frostmaw"
+      ],
+      "nome": "Inverno Que Dorme",
+      "n": 1,
+      "reliquia": "mowziesmobs:ice_crystal"
+    },
+    "ilha_do_ultimo_farol": {
+      "motivo": "Depois desta luz não há mapa. O faroleiro anota quem passa e risca quem não volta.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "artifacts:night_vision_goggles"
+    },
+    "ilha_dos_navios_congelados": {
+      "motivo": "Uma frota inteira presa no gelo. A capitã ainda dá ordens.",
+      "tipo": "elite",
+      "alvos": [
+        "aquamirae:captain_cornelia"
+      ],
+      "nome": "Capitã Cornelia",
+      "n": 1,
+      "reliquia": "aquamirae:maelstrom_vestige"
+    },
+    "ilha_do_eclipse": {
+      "motivo": "Quando a lua cobre o sol, as sombras saem do chão.",
+      "tipo": "caca",
+      "alvos": [
+        "luminous_beasts:shadow",
+        "luminous_beasts:bogged_shadow",
+        "minecraft:enderman"
+      ],
+      "n": 10,
+      "reliquia": "simplyswords:gloampiercer"
+    },
+    "biblioteca_sob_o_gelo": {
+      "motivo": "Todos os mapas proibidos estão aqui, em línguas que congelam a boca.",
+      "tipo": "fundo",
+      "n": 30,
+      "reliquia": "irons_spellbooks:ancient_knowledge_fragment"
+    },
+    "ilha_da_aurora_morta": {
+      "motivo": "A aurora apagou aqui. Reacendê-la exige o que caiu do céu.",
+      "tipo": "elite",
+      "alvos": [
+        "luminous_beasts:wind_phoenix"
+      ],
+      "nome": "Última Aurora",
+      "n": 1,
+      "reliquia": "simplyswords:frostfall"
+    },
+    "santuario_da_asa_norte": {
+      "motivo": "Aqui caiu a Asa do Silêncio. O guardião não fala e não perdoa barulho.",
+      "tipo": "caca",
+      "alvos": [
+        "monstros"
+      ],
+      "n": 16,
+      "reliquia": "simplyswords:whisperwind"
+    },
+    "ilha_radioativa": {
+      "motivo": "O mar brilha verde. O urânio daqui move um navio para sempre ou mata em dias.",
+      "tipo": "caca",
+      "alvos": [
+        "alexscaves:nucleeper",
+        "alexscaves:brainiac",
+        "alexscaves:gammaroach"
+      ],
+      "n": 6,
+      "reliquia": "alexscaves:charred_remnant"
+    },
+    "ilha_zumbificada": {
+      "motivo": "A praga tinha cura. Alguém guardou a cura e deixou a praga.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:zombie",
+        "minecraft:husk",
+        "minecraft:drowned",
+        "luminousworld:dark_oak_zombie",
+        "luminousworld:swamp_zombie"
+      ],
+      "n": 25,
+      "reliquia": "artifacts:cross_necklace"
+    },
+    "ilha_morta": {
+      "motivo": "Nada cresce. Os ossos, porém, ainda recebem ordens.",
+      "tipo": "elite",
+      "alvos": [
+        "illagerinvasion:necromancer"
+      ],
+      "nome": "Coveiro do Mar",
+      "n": 1,
+      "reliquia": "artifacts:withered_bracelet"
+    },
+    "castelo_negro": {
+      "motivo": "O cavaleiro jurou guardar o portão até o rei voltar. O rei é você ou é o próximo cadáver.",
+      "tipo": "elite",
+      "alvos": [
+        "undead_unleashed:dreadknight"
+      ],
+      "nome": "Guarda do Portão Negro",
+      "n": 1,
+      "reliquia": "relics:shield_of_retaliation"
+    },
+    "ilha_halloween": {
+      "motivo": "Os sons vêm de trás. A abóbora maior sorri quando alguém chega perto demais.",
+      "tipo": "elite",
+      "alvos": [
+        "luminous_beasts:the_scarecrow"
+      ],
+      "nome": "Espantalho Rei",
+      "n": 1,
+      "reliquia": "relics:pet_bone"
+    },
+    "ilha_das_cinzas_verdes": {
+      "motivo": "A cinza cobre um jardim que ainda respira. Cavar acorda as raízes.",
+      "tipo": "caca",
+      "alvos": [
+        "luminousworld:tree_ent",
+        "luminous_beasts:cherry_tree_ent",
+        "regions_unexplored:ashen",
+        "minecraft:creeper"
+      ],
+      "n": 8,
+      "reliquia": "simplyswords:bramblethorn"
+    },
+    "ilha_dos_olhos": {
+      "motivo": "A mata observa. O mithril fica atrás do único olho que pisca.",
+      "tipo": "rota",
+      "n": 8,
+      "reliquia": "simplyswords:watcher_claymore"
+    },
+    "ilha_do_hospital_abandonado": {
+      "motivo": "O prontuário tem o seu nome. A ala fechada ainda recebe pacientes.",
+      "tipo": "elite",
+      "alvos": [
+        "illagerinvasion:alchemist"
+      ],
+      "nome": "Doutor de Plantão",
+      "n": 1,
+      "reliquia": "artifacts:panic_necklace"
+    },
+    "far_islands": {
+      "motivo": "O mundo quebra aqui. Os blocos lembram de quando eram outra coisa.",
+      "tipo": "rota",
+      "n": 8,
+      "reliquia": "simplyswords:enigma"
+    },
+    "santuario_da_asa_sul": {
+      "motivo": "Aqui caiu a Asa da Ruína. O chão está doente e o guardião também.",
+      "tipo": "caca",
+      "alvos": [
+        "monstros"
+      ],
+      "n": 16,
+      "reliquia": "simplyswords:soulpyre"
+    },
+    "porto_celeste": {
+      "motivo": "O primeiro porto do céu. Todo navio que voa aprende a pousar aqui.",
+      "tipo": "rota",
+      "n": 5,
+      "reliquia": "artifacts:cloud_in_a_bottle"
+    },
+    "ilha_dos_aeronautas": {
+      "motivo": "Oficina suspensa. A platina leve daqui segura casco no ar.",
+      "tipo": "minera",
+      "alvos": [
+        "createpropulsion:platinum_ore",
+        "createpropulsion:deepslate_platinum_ore"
+      ],
+      "n": 8,
+      "reliquia": "relics:kinetic_belt"
+    },
+    "ilha_rosquinha": {
+      "motivo": "Ninguém sabe quem fez. O furo no meio é a saída mais rápida e a pior ideia.",
+      "tipo": "rota",
+      "n": 8,
+      "reliquia": "artifacts:everlasting_beef"
+    },
+    "cidade_dourada_celeste": {
+      "motivo": "A cidade que Jaya procurava nunca esteve no mar.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:vindicator",
+        "minecraft:pillager"
+      ],
+      "n": 8,
+      "reliquia": "simplyswords:sunfire"
+    },
+    "inicio_do_arco_iris": {
+      "motivo": "O arco começa aqui. Atravessá-lo inteiro é a prova do outro lado.",
+      "tipo": "rota",
+      "n": 6,
+      "reliquia": "relics:rider_flute"
+    },
+    "ilha_do_deus_do_mar_claro": {
+      "motivo": "O deus menor cobra leveza. Quem chega carregado demais cai.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:vex",
+        "minecraft:breeze"
+      ],
+      "n": 8,
+      "reliquia": "simplyswords:dawnquiver"
+    },
+    "ilha_da_lua": {
+      "motivo": "Um pedaço de lua com crateras ocas. A gravidade cansou de insistir.",
+      "tipo": "fundo",
+      "n": 151,
+      "reliquia": "alexsmobs:straddlite"
+    },
+    "arena_celestial": {
+      "motivo": "Aqui se decide quem merece subir. A plateia é feita de vento.",
+      "tipo": "caca",
+      "alvos": [
+        "monstros"
+      ],
+      "n": 16,
+      "reliquia": "simplyswords:tempest"
+    },
+    "arena_glacial": {
+      "motivo": "O gelo lembra cada golpe. O campeão ainda está de pé dentro dele.",
+      "tipo": "elite",
+      "alvos": [
+        "mowziesmobs:frostmaw"
+      ],
+      "nome": "Campeão do Gelo",
+      "n": 1,
+      "reliquia": "simplyswords:icewhisper"
+    },
+    "ilha_das_baleias_voadoras": {
+      "motivo": "As baleias sobem para morrer mais perto da luz. Nenhuma arma funciona perto delas por acaso.",
+      "tipo": "noite",
+      "n": 1,
+      "reliquia": "alexsmobs:cachalot_whale_tooth"
+    },
+    "estaleiro_das_nuvens": {
+      "motivo": "Cascos de nuvem prensada. Os projetos do motor sem limite estão espalhados.",
+      "tipo": "coleta",
+      "alvos": [
+        "createpropulsion:platinum_ingot"
+      ],
+      "n": 6,
+      "reliquia": "create:precision_mechanism"
+    },
+    "ilha_do_deus_do_mar_branco": {
+      "motivo": "O deus da pressão e do trovão. Ele só fala com quem fica parado no raio.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:breeze",
+        "minecraft:stray"
+      ],
+      "n": 10,
+      "reliquia": "simplyswords:mjolnir"
+    },
+    "final_do_arco_iris": {
+      "motivo": "O pote existe. O dono também.",
+      "tipo": "elite",
+      "alvos": [
+        "illagerinvasion:invoker"
+      ],
+      "nome": "Dono do Pote",
+      "n": 1,
+      "reliquia": "simplyswords:stars_edge"
+    },
+    "ilha_dos_anjos_biblicos": {
+      "motivo": "Não tenham medo, dizem eles, com todos os olhos abertos.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:vex",
+        "minecraft:phantom",
+        "minecraft:enderman"
+      ],
+      "n": 12,
+      "reliquia": "artifacts:warp_drive"
+    },
+    "ilha_do_deus_de_afrodite": {
+      "motivo": "O amor virou prisão. Quem ama a si mesmo não sai.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:evoker",
+        "minecraft:breeze",
+        "minecraft:enderman"
+      ],
+      "n": 8,
+      "reliquia": "relics:ring_of_the_seven_deadly_sins"
+    },
+    "prisao_da_divindade": {
+      "motivo": "A porta está fechada pelos dois lados. As quatro asas são a única chave.",
+      "tipo": "rota",
+      "n": 4,
+      "reliquia": "minecraft:elytra"
+    },
+    "anel_luxuria": {
+      "motivo": "O ouro quer ser tocado. Os piglins vendem tudo, menos a saída.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:piglin",
+        "minecraft:piglin_brute",
+        "minecraft:hoglin",
+        "luminous_nether:piglin_cultist"
+      ],
+      "n": 12
+    },
+    "anel_flegetonte": {
+      "motivo": "O rio de fogo alimenta as máquinas do Inferno. Quartzo e blaze saem daqui.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:blaze",
+        "minecraft:magma_cube"
+      ],
+      "n": 12
+    },
+    "anel_cemiterio": {
+      "motivo": "Quem não foi enterrado no mar foi enterrado aqui.",
+      "tipo": "caca",
+      "alvos": [
+        "minecraft:wither_skeleton",
+        "minecraft:skeleton",
+        "luminous_monsters:revenant_skeleton"
+      ],
+      "n": 14
+    },
+    "anel_limbo": {
+      "motivo": "Aqui nada dói e nada volta. Os detritos antigos são o que sobrou de quem insistiu.",
+      "tipo": "minera",
+      "alvos": [
+        "minecraft:ancient_debris"
+      ],
+      "n": 3
+    },
+    "trono_do_nucleo": {
+      "motivo": "O trono arde e o dono está sentado.",
+      "tipo": "caca",
+      "alvos": [
+        "cataclysm:ignis"
+      ],
+      "n": 1
+    }
+  },
+  "campeoes": {
+    "salmoura": [
+      "treasures_of_the_dead:captain_blooming_skeleton",
+      "treasures_of_the_dead:captain_golden_skeleton",
+      "luminousworld:hermit_king"
+    ],
+    "larimar": [
+      "cataclysm:elite_draugr",
+      "illagerinvasion:sorcerer",
+      "luminousworld:frigid_gator",
+      "aquamirae:tortured_soul",
+      "cataclysm:drowned_host",
+      "winter_drop_ruined:krakentilus"
+    ],
+    "heliotropio": [
+      "luminousworld:golden_hermit_king",
+      "luminousworld:gilded_ent",
+      "ftboceanmobs:mossback_goliath",
+      "alexsmobs:tusklin",
+      "illagerinvasion:invoker",
+      "luminous_beasts:gilded_ent",
+      "hybrid_aquatic:karkinos"
+    ],
+    "americio": [
+      "cataclysm:royal_draugr",
+      "cataclysm:aptrgangr",
+      "irons_spellbooks:ice_spider",
+      "ftboceanmobs:corrosive_craig",
+      "luminousworld:wind_phoenix",
+      "aquamirae:maze_mother"
+    ],
+    "selenio": [
+      "undead_unleashed:tormentomb",
+      "undead_unleashed:flamebreather",
+      "ftboceanmobs:rift_minotaur",
+      "ftboceanmobs:tentacled_horror",
+      "ftboceanmobs:abyssal_sludge",
+      "alexscaves:forsaken",
+      "luminous_beasts:crimson_mushlin_king",
+      "luminous_beasts:warped_mushlin_king",
+      "luminous_nether:mushlin_king",
+      "treasures_of_the_dead:captain_shadow_skeleton",
+      "alexsmobs:mimicube",
+      "alexsmobs:skreecher"
+    ],
+    "claro": [
+      "luminous_beasts:baby_wind_phoenix",
+      "illagerinvasion:sorcerer"
+    ],
+    "branco": [
+      "luminous_beasts:wind_phoenix",
+      "cataclysm:elite_draugr",
+      "ftboceanmobs:rift_weaver"
+    ],
+    "afrodite": [
+      "cataclysm:endermaptera",
+      "cataclysm:ender_golem",
+      "ftboceanmobs:rift_demon",
+      "ftboceanmobs:riftling_observer",
+      "alexsmobs:warped_mosco"
+    ]
+  }
+}

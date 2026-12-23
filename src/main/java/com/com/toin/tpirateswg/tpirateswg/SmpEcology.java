@@ -29,6 +29,7 @@ final class SmpEcology {
     static boolean keep(int step, net.minecraft.core.Holder<PlacedFeature> placed) {
         if (step == GenerationStep.Decoration.UNDERGROUND_ORES.ordinal()) return false;
         String path = placed.unwrapKey().map(k -> k.location().getPath()).orElse("");
+        if (path.contains("end_gateway") || path.equals("end_spike") || path.equals("end_platform")) return false;
         if (path.startsWith("ore_") || path.contains("_ore") || path.contains("/ore")) return false;
         return placed.value().getFeatures().noneMatch(f -> f.config() instanceof OreConfiguration);
     }
@@ -136,7 +137,8 @@ final class SmpEcology {
         boolean outerSurface=source.chart().atlas.version()==2 && SmpOuterSeas.isOuterSurface(outerDef);
         if(SmpAbyss.inside(source.chart(),x,z)) { SmpAbyss.populate(level,cp); return; }
         SmpRemake.spawn(level,generator,cp);
-        if(!SmpSalmoura.natural(k) && !outerSurface) return;
+        boolean islet=outerDef!=null && outerDef.islet();
+        if(!SmpSalmoura.natural(k) && !outerSurface && !islet) return;
         if(outerSurface && SmpRemake.keepOuter(source,island)) {
             SmpOuterSeas.spawnVillagers(level,generator,island,outerDef,cp);
             SmpOuterSeas.spawnDefenders(level,generator,island,outerDef,cp);
@@ -269,7 +271,8 @@ final class SmpEcology {
                         || soil.is(net.minecraft.tags.BlockTags.SNOW)
                         || soil.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
                         || soil.is(net.minecraft.tags.BlockTags.ICE)
-                        || soil.is(Blocks.MOSS_BLOCK) || soil.is(Blocks.SCULK));
+                        || soil.is(Blocks.MOSS_BLOCK) || soil.is(Blocks.SCULK)
+                        || soil.is(net.minecraft.tags.BlockTags.NYLIUM) || soil.is(net.minecraft.tags.BlockTags.TERRACOTTA));
                 if(y<63 || !(soil.is(net.minecraft.tags.BlockTags.DIRT) || mapleSoil || outerSoil)
                         || !chunk.getBlockState(feet).getFluidState().isEmpty()
                         || !species(source,feet).contains(id)) continue;
@@ -303,7 +306,11 @@ final class SmpEcology {
         if (owner.biomeIndex()==SmpTerrain.BEACH || owner.biomeIndex()==SmpTerrain.HUB) return;
         var pos = new BlockPos.MutableBlockPos();
         double danger = source.chart().atlas.danger(x,z);
+        double grade = source.chart().grade(x, z);
+        boolean graded = source.chart().atlas.islets();
+        if (graded) danger = grade;
         for (var id : def.ores()) {
+            if (graded && SmpGrades.ore(id) > grade + .3) continue;
             var block = BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
             if (block==null) continue;
             var rng = new XoroshiroRandomSource(oreSalt ^ cp.toLong() ^ (long) id.hashCode()*341873128712L);

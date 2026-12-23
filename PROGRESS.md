@@ -1802,3 +1802,23 @@ Novo `smp_qa.py client --survive GRUPOS` (`SmpSurvivalQa`): jogador real, em sob
 - **Mares sem marcação de oceano:** nenhuma estrutura de oceano do pack nasce entre as ilhas, e quase nenhum bicho marinho dos mods aparece.
 - **54 ilhas dos mares de fora** dividem quatro listas de mobs. O Reino Central não tem moradores. O golem das Agulhas Magnéticas nunca nasce (categoria `misc`).
 - Censo final: 356 estruturas usadas, 39 permitidas que não nascem na seed 2235 (3 sem teste completo), 78 só com peças aproveitadas e 88 não usadas.
+
+## 22/12/2026 · 23h50 · principal · Ilhas com motivo, mares cheios, valor por distância, tesouros e vista ao longe
+Decisões do autor em `docs/smp/DECISIONS.md` (mesma data). Só vale em mundo SMP novo (`islets: true`); mundos antigos não mudam.
+- **Distribuição.** 339 ilhas no atlas: 147 únicas, 37 repetíveis antigas e 155 novas, uma por bioma que faltava. Fonte em `tools/conteudo/`, gerador em `tools/smp_conteudo.py`.
+- **Raridade.** O bicho mais comum (morcego) está em 40% das ilhas e os demais em até 13%. Ferro em 15% das ilhas; 112 ilhas não têm minério. Só ficaram fora os mobs técnicos, invocados ou presos à própria estrutura.
+- **Mares.** Os cinco têm marcação de oceano, manchas de biomas de mar dos mods, nadadores próprios e estruturas entre as ilhas.
+- **Motivos.** `SmpPurpose` e `docs/smp/islands/MOTIVOS.md`. 11 tipos de desafio. As fichas foram atualizadas por `tools/smp_motivos.py`.
+- **Valor.** Salmoura 0 a 2,8 · Larimar e Heliotrópio 2,2 a 4,8 · polos 5,4 a 6,9 · Mar Claro 5,5 a 6,2 · Branco 6 a 6,8 · Afrodite 7,5 a 8,2 · Inferno 4,5 a 9.
+- **Loot por mar.** `SmpLoot` cobre 855 tabelas. Sorteio de auditoria: na Ilha dos Campos, zero itens acima do nível 1 em 17 mil; na Real Dominada, 21 em 17 mil.
+- **Tesouros.** `SmpTreasures`: 142 únicas e 309 de 575 repetíveis na seed 2235.
+- **Auditoria** em servidor descartável (`mqdk-light-audit`): fases `islands`, `census` (amostra), `mission` e `cumes`.
+
+### Vista ao longe (LOD)
+- **O que é.** `SmpLod` (servidor, estimativa em segundo plano, sem gerar chunk) e `SmpLodClient` (desenho). 350 blocos para qualquer ilha; marcos maiores em `SmpLod.LANDMARKS` (Árvore da Vida 1.800, vulcão 1.700, capital 1.150 por `SmpSkyline.RANGE`). Ilha não listada ali nunca passa de 350.
+- **Sumiço.** Visto no jogo a 180, 260, 320 e 400 blocos da praia dos Campos: nítida, desbotando, quase nada, nada.
+- **Mar.** Continua até o horizonte na cor do bioma. Com os chunks carregados não há emenda visível.
+- **Tempo ruim.** Tempestade de areia, nevasca, fumaça, cegueira e escuridão apagam tudo. Chuva só enfraquece.
+- **Custo nos quadros.** Entre nada e 0,4 ms por quadro no mar. A capital custava 1,4 ms com a malha antiga, por isso ela foi refeita com faces fundidas e versão grossa para longe.
+- **Custo no servidor.** Altura por `NaturalNoise.preview`: cerca de 0,3 ms por ponto contra 3 a 6 ms do gerador, com erro mediano de 2 blocos, 90% até 3 e máximo de 44.
+- **Travava a geração:** o celeiro dos Campos (`SmpFieldsCoast`) levava 63 a 71 s numa thread só, e nenhum chunk nascia enquanto isso. É anterior a esta entrega. A busca agora usa vários núcleos e escolhe na mesma ordem.

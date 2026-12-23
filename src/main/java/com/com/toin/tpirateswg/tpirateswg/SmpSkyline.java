@@ -13,6 +13,8 @@ import net.neoforged.neoforge.network.registration.NetworkRegistry;
 /** Static view of the protected capital. Never loads chunks or sends the seed or interiors. */
 record SmpSkyline(byte[] cells) implements CustomPacketPayload {
     // Ground/roof height and material, then the canopy height, per two-block square.
+    /** Reino visivel ate aqui, uns 500 blocos alem das ilhas iniciais (autor 22/12). */
+    static final int RANGE=1150;
     static final int STEP=2, WIDTH=336, HALF=WIDTH*STEP/2, STRIDE=3, SIZE=STRIDE*WIDTH*WIDTH;
     private static final Type<SmpSkyline> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID,"skyline"));
     private static final StreamCodec<FriendlyByteBuf,SmpSkyline> CODEC=StreamCodec.of(

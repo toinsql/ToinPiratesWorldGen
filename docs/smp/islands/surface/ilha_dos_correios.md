@@ -121,3 +121,14 @@ O QA x0_7xp0f não carregou DungeonsArise-1.21.1-2.1.68-release.jar. Isso pode r
 ### 20/12 · Distribuir triagem e oficinas desde o desembarque
 
 O caminho até a torre no salvo anterior media 84 a 86 passos, enquanto as fachadas eram procuradas só a 8 a 22 passos da torre. A distância agora acompanha o comprimento do acesso. Triagem e carrinho ficam no trecho mais próximo do cais, a cavalariça vem no meio e arquivo e quills ficam no alto. Usa a via real e os volumes existentes, mantendo a porta da torre. compileJava passou em e2e5adf com a biblioteca privada do cais. Testar as nove peças, as fachadas ao desembarcar e o acesso à triagem.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Cartas de gente que não voltou. Entregar uma delas abre a gaveta trancada.
+
+- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `treasures_of_the_dead:message_in_bottle`.
+- Minérios: nenhum.
+- Moradores na superfície: alexsmobs:crow, naturalist:bird, minecraft:horse.
+<!-- /motivo -->

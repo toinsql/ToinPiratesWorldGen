@@ -77,3 +77,14 @@ A busca ortogonal no controle o5naryv7 considera dois blocos de altura livre, di
 ### 18/12 · d9wcy07u · seed 2235 · acesso oeste
 
 [Primeira fileira](file:///F:/Minecraft/PiratesWorldGen/smp-qa/salmoura/mqdk-client-d9wcy07u/leve/screenshots/coliseu-assento.png) · [blocos salvos](file:///F:/Minecraft/PiratesWorldGen/smp-qa/stand-saved.txt). Usada a peça pronta de Mowzie’s Mobs 1.8.2 em data/mowziesmobs/structure/monastery/interior/monastery_room_stairs_2.nbt, sete blocos em carvalho escuro, identidade e origem em tools/coliseum_access.json. Uso privado sem presumir direito de redistribuição. A subida curta fica fora da pista. Campo Y66, salto sobre a borda oeste, corredor e bétula em 17541,70,4355. Primeira fileira confirmada pelo servidor em sobrevivência. A borda esconde parte do campo. Pisos 69–81 estimados no salvo, sem comprovação presencial de todas as fileiras. A volta de 478 ticks persistiu. Passaram 286723 células em 107 chunks, 72 raios de 8 a 13 blocos até a água e inventário com escudo e 16 flechas. Mapa parcial 599/624. Sem aprovação.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A arena paga em ferro a quem fica de pé. Os antigos campeões descem à noite.
+
+- Desafio: Caçar monstros 12. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:iron_warglaive`.
+- Minérios: minecraft:iron_ore.
+- Moradores na superfície: minecraft:horse, naturalist:lion.
+<!-- /motivo -->

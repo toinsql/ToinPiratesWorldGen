@@ -18,3 +18,14 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 - `folclore_desembarque` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/village/swamp_boat/houses/swamp_fisher_1.nbt` · 9×6×6 · prévia `28997d08`.
 - `folclore_toca_de_pedra` · dungeons-and-taverns-v4.4.4.jar · `data/nova_structures/structure/jungle_ruin/jungle_ruins_house_smith.nbt` · 7×8×9 · prévia `e9065c4c`.
 - `folclore_poco_encantado` · dungeons-and-taverns-v4.4.4.jar · `data/minecraft/structure/village_swamp/swamp_village_cauldron.nbt` · 10×8×7 · prévia `73bce16e`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+As lendas moram aqui e aparecem até de dia. Prender o Saci é a única prova aceita.
+
+- Desafio: Caçar bl:saci_perere, bl:cuca, bl:headless_mule, bl:capelobo, bl:mapinguari 5. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:charm_of_shrinking`.
+- Minérios: nenhum.
+- Moradores na superfície: brazil_legends:saci_perere, brazil_legends:mapinguari, brazil_legends:cuca, brazil_legends:headless_mule, brazil_legends:capelobo, minecraft:parrot, alexsmobs:capuchin_monkey.
+<!-- /motivo -->

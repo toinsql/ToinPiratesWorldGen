@@ -17,3 +17,14 @@
 - `morta_fonte` · 5 x 7 x 5 · MoogsVoyagerStructures-universal-1.21-5.2.1.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Nada cresce. Os ossos, porém, ainda recebem ordens.
+
+- Desafio: Vencer o campeão ii:necromancer Coveiro_do_Mar. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:withered_bracelet`.
+- Minérios: minecraft:coal_ore.
+- Moradores na superfície: luminousworld:bone_stalker, alexsmobs:crow.
+<!-- /motivo -->

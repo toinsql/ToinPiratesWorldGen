@@ -50,3 +50,14 @@ O morro ainda parecia frio e sem casario no x0_7xp0f. A seleção por seed ganha
 ## 20/12 · FLASH-2012-03 · Cais no pé das vielas
 
 O mesmo modelo de vila CTOV de 5 × 2 × 5, inspecionado em duas vistas, funciona como cais menor sob os becos. É uma peça de vila existente. Favela tem apenas o cais e retém seus próprios serviços e trajeto, sem copiar o barco ou a pousada de Tropical. A busca conecta o lote mais próximo da água e procura banco firme com leito raso, preservando terra, água e vegetação fora dos apoios. Os acessos dos lotes também recebem luz quente quando houver solo livre. Se o terreno recusar o cais, mantém-se a possibilidade de um percurso seco e o log registra a falta de apoio. compileJava, processResources e compilação conjunta com as alterações anteriores passaram. Prova pendente do barco pelo cais, subida pelos becos e troca no cartógrafo.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Cada escada leva a um telhado, e cada telhado conhece um atalho. Subir é o desafio.
+
+- Desafio: Subir até a altura 110. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:cloud_in_a_bottle`.
+- Minérios: minecraft:copper_ore.
+- Moradores na superfície: minecraft:cat, alexsmobs:blue_jay, naturalist:bird, naturalist:lizard.
+<!-- /motivo -->

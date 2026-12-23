@@ -66,3 +66,14 @@ A comparação de ofn5fnog encontrou os dois ninhos e as coberturas corrigidas, 
 ### 20/12 · Procurar uma chegada suave aos galinheiros
 
 A vista do mar de x0_7xp0f entrou num trecho com falésia e fragmentos suspensos. A busca atual compara 72 perfis de costa e leva o galinheiro principal ao flanco de subida mais suave. A curvatura natural da ilha e suas falésias permanecem. Bosques de carvalho e bétula crescem em pequenos grupos de relva com pouco desnível. Lampiões usam também pontas das cercas já existentes. Mantidas cobertura de quatro águas, peças, ninho e piquenique. compileJava passou em e2e5adf. Conferir a nova chegada pelo mar, o acesso às duas granjas, bosques e leitura à noite.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Dizem que o galo de ouro ainda bota aqui. O maior criadouro de aves de Salmoura.
+
+- Desafio: Criar chicken 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:golden_carrot`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:chicken, naturalist:duck, naturalist:turkey.
+<!-- /motivo -->

@@ -51,7 +51,7 @@ Welcome to **PiratesWorldGen** (`tpirateswg`), a Minecraft NeoForge 1.21.1 mod p
 - **Island workflow:** Use [.agents/skills/pirates-islands/SKILL.md](.agents/skills/pirates-islands/SKILL.md) alongside MQDK. Improve it with confirmed author decisions and reproducible findings from each batch.
 - **Island design:** Follow the current author decisions at the top of docs/smp/MASTER_PLAN.md and sections 6, 9.1, 11 and 19. Start from installed biome generation. Give each landmark a reason to visit and retain the biome signature in every repeat. Central settlements must be complete villages. Track deferred work in docs/smp/islands/REPAGINACOES.md.
 - **New SMP maps:** Target 1,000–2,900 blocks in diameter by island, except deliberately tiny sites. Expand seas and shipping routes together. Use layout v2 on new SMP maps. Read MASTER_PLAN §4.2 and WORLD_ARCHITECTURE. Use overhead maps and close screenshots. Preserve old saves. Choose fauna for gameplay and place suitable structures away from settlements too. Capture every island in the F drive gallery while developing the next ones.
-- **Priority:** The author deferred further distant terrain (LOD) work until all islands are complete. Keep the existing evidence and concentrate on playable islands.
+- **Priority:** The author released distant terrain (LOD) work on 22/12/2026. See DECISIONS.md for ranges and limits. Keep it light and never visible through storms.
 - **Minecraft Version:** `1.21.1`
 - **Mod Loader:** `NeoForge 21.1.265` (Java 21)
 - **Natural and SMP:** sea level Y=63, heights -64 to 319. The active natural layout uses 750-block cells in IslandMath with steps 1,500 in Salmoura and 2,250 outside. Keep legacy world settings separate.

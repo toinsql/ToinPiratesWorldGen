@@ -39,3 +39,14 @@ A conferência do NBT percorreu 8.024 posições ligadas da praça à ponta do c
 ## CI-2112-01D · Retorno do QA final
 
 O navio permanece na posição aprovada junto à borda. Modelei um cais de tábuas mais largo, elevado de 0 a 12 blocos, com braços desde o armazém até a passarela do convés, lanterna e apoios na parte construída. Peça sky_porto_celeste, dx 43, dz 25. A malha confirmou 9.896 posições conectadas do armazém até a praça, o extremo elevado do cais e o convés. Conferir no salvo a visão por cima, a ligação dos degraus com o relevo e os quatro moradores.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O primeiro porto do céu. Todo navio que voa aprende a pousar aqui.
+
+- Desafio: Percorrer cantos da ilha 5. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:cloud_in_a_bottle`.
+- Minérios: createpropulsion:platinum_ore.
+- Moradores na superfície: minecraft:chicken, minecraft:sheep, minecraft:allay.
+<!-- /motivo -->

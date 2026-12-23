@@ -18,3 +18,14 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 - `aurora_arco_quebrado` · create_ltab-4.1.0.jar · `data/create_ltab/structure/cave_ruins/cave_ruin3.nbt` · 16×12×3 · prévia `967c189a`.
 - `aurora_poco_congelado` · MoogsSoaringStructures-1.21-2.1.2.jar · `data/mss/structure/frozen_pond.nbt` · 36×30×35 · prévia `1c9b9d0d`.
 - `aurora_monolito_submerso` · dungeons-and-taverns-v4.4.4.jar · `data/nova_structures/structure/trident_trials_monument/drowned_stage/pillar/pillar8.nbt` · 7×14×7 · prévia `25dbfe9a`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A aurora apagou aqui. Reacendê-la exige o que caiu do céu.
+
+- Desafio: Vencer o campeão lb:wind_phoenix Última_Aurora. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:frostfall`.
+- Minérios: minecraft:diamond_ore.
+- Moradores na superfície: luminousworld:frigid_zombie, minecraft:fox.
+<!-- /motivo -->

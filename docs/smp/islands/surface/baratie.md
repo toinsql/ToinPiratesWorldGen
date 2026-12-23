@@ -85,3 +85,14 @@ O restaurante em escala cheia conserva 83 × 58 × 135 blocos de extensão, 37.7
 As três embarcações menores usam uma escuna do MVS de 15 × 10 × 9 e duas balsas do Unnamed Sea de 9 × 7 × 7 e 11 × 8 × 12. As duas vistas de catálogo foram comparadas. Uma segunda balsa de lona branca muito próxima da primeira ficou fora. Os três modelos e seus hashes estão em `tools/baratie_flash.json`. A implantação verifica profundidade, mantém distância do casco e ancora as embarcações com correntes até o fundo. Um baú ou barril de cada peça recebe provisões quando o modelo inclui recipiente.
 
 A principal deve conferir o restaurante e as três embarcações em mar aberto e comparar proa, perfil, salão, cozinha e interiores com as seis fotos do autor.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O restaurante no meio do mar. Cozinheiros pagam bem por peixe que não conhecem.
+
+- Desafio: Pescar 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:chef_hat`.
+- Minérios: nenhum.
+- Moradores na superfície: alexsmobs:seagull, minecraft:dolphin, minecraft:cod, minecraft:salmon.
+<!-- /motivo -->

@@ -22,6 +22,8 @@ final class NaturalIslands {
     private final LoadingCache<Long, Island> cells = CacheBuilder.newBuilder().maximumSize(512).build(
             CacheLoader.from(id -> create((int) (id >> 32), id.intValue())));
 
+    long seed() { return seed; }
+
     NaturalIslands(long seed) {
         this(seed, false);
     }

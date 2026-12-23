@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tpirateswg:larimar",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:polo_selenio",
+      "required": false
+    }
+  ]
+}

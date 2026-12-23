@@ -1,0 +1,90 @@
+{
+  "minecraft:soul_sand_valley": [
+    "minecraft:soul_sand",
+    "minecraft:soul_soil"
+  ],
+  "minecraft:crimson_forest": [
+    "minecraft:crimson_nylium",
+    "minecraft:netherrack"
+  ],
+  "minecraft:warped_forest": [
+    "minecraft:warped_nylium",
+    "minecraft:netherrack"
+  ],
+  "minecraft:basalt_deltas": [
+    "minecraft:blackstone",
+    "minecraft:basalt"
+  ],
+  "minecraft:nether_wastes": [
+    "minecraft:netherrack",
+    "minecraft:netherrack"
+  ],
+  "biomesoplenty:visceral_heap": [
+    "biomesoplenty:flesh",
+    "biomesoplenty:flesh"
+  ],
+  "biomesoplenty:undergrowth": [
+    "minecraft:grass_block",
+    "minecraft:netherrack"
+  ],
+  "regions_unexplored:inferno": [
+    "regions_unexplored:ashen_grass",
+    "regions_unexplored:ashen_dirt"
+  ],
+  "regions_unexplored:mycotoxic_undergrowth": [
+    "regions_unexplored:mycotoxic_nylium",
+    "minecraft:netherrack"
+  ],
+  "regions_unexplored:glistering_meadow": [
+    "regions_unexplored:glistering_nylium",
+    "minecraft:netherrack"
+  ],
+  "regions_unexplored:blackstone_basin": [
+    "regions_unexplored:cobalt_nylium",
+    "minecraft:blackstone"
+  ],
+  "regions_unexplored:redstone_abyss": [
+    "minecraft:blackstone",
+    "minecraft:blackstone"
+  ],
+  "minecraft:the_end": [
+    "minecraft:end_stone",
+    "minecraft:end_stone"
+  ],
+  "minecraft:end_highlands": [
+    "minecraft:end_stone",
+    "minecraft:end_stone"
+  ],
+  "minecraft:end_midlands": [
+    "minecraft:end_stone",
+    "minecraft:end_stone"
+  ],
+  "minecraft:end_barrens": [
+    "minecraft:end_stone",
+    "minecraft:end_stone"
+  ],
+  "minecraft:small_end_islands": [
+    "minecraft:end_stone",
+    "minecraft:end_stone"
+  ],
+  "biomesoplenty:end_wilds": [
+    "biomesoplenty:algal_end_stone",
+    "minecraft:end_stone"
+  ],
+  "biomesoplenty:end_reef": [
+    "minecraft:end_stone",
+    "minecraft:end_stone"
+  ],
+  "biomesoplenty:end_corruption": [
+    "biomesoplenty:unmapped_end_stone",
+    "biomesoplenty:null_end_stone"
+  ],
+  "tpirateswg:mar_radioativo": [
+    "minecraft:mossy_cobblestone",
+    "minecraft:gravel"
+  ],
+  "luminous_nether:fungal_plains": [
+    "minecraft:grass_block",
+    "minecraft:dirt"
+  ]
+}

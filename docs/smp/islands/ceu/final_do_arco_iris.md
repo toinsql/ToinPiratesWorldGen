@@ -19,3 +19,14 @@ QA 02A: arco aprovado parcialmente, ilha branca vasta e sem baú visível. 02B s
 ## QA2 · APROVADO, restauração exata
 
 Base e30c6fb, rodada 6hjnppjo, _QA2_1: arco e baú aprovados. A árvore integrada de 02C chegou depois do binário usado pela principal. Para respeitar o aceite, restauro os modelos e o perfil da versão 1845251 efetivamente testada. Sem reteste.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O pote existe. O dono também.
+
+- Desafio: Vencer o campeão ii:invoker Dono_do_Pote. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:stars_edge`.
+- Minérios: minecraft:gold_ore, minecraft:emerald_ore.
+- Moradores na superfície: minecraft:enderman, minecraft:allay, luminousworld:chorus_morpho.
+<!-- /motivo -->

@@ -202,6 +202,8 @@ public class ModCommands {
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.argument("destino", StringArgumentType.word())
                                 .executes(context -> tpDestination(context.getSource(), StringArgumentType.getString(context, "destino")))))
+                .then(Commands.literal("diario").executes(context -> diary(context.getSource())))
+                .then(Commands.literal("tesouro").requires(s -> s.hasPermission(2)).executes(context -> treasure(context.getSource())))
                 .then(Commands.literal("angel")
                         .then(Commands.literal("status").executes(context -> angelStatus(context.getSource())))
                         .then(Commands.literal("locate").requires(s -> s.hasPermission(2)).executes(context -> angelLocate(context.getSource())))
@@ -219,6 +221,26 @@ public class ModCommands {
                 .then(studioCommand())
                 .then(Commands.literal("gui").executes(ModCommands::openGui))
         );
+    }
+
+    /** Abre o diario de bordo na ilha onde o jogador esta: motivo, desafio e pista do tesouro. */
+    private static int diary(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var player = source.getPlayerOrException();
+        if (player.serverLevel().getChunkSource().getGenerator() instanceof NaturalChunkGenerator g && g.naturalBiomes().chart() != null
+                && SmpCartography.openDiary(player, g, g.naturalBiomes().layout().cellAt(player.getBlockX(), player.getBlockZ()))) return 1;
+        source.sendFailure(Component.literal("O diário só abre em uma ilha."));
+        return 0;
+    }
+
+    private static int treasure(CommandSourceStack source) {
+        var pos = net.minecraft.core.BlockPos.containing(source.getPosition());
+        var spot = SmpTreasures.locate(source.getLevel(), pos.getX(), pos.getZ());
+        if (spot.isEmpty()) { source.sendFailure(Component.literal("Esta ilha não guarda tesouro.")); return 0; }
+        var chunk = source.getLevel().getChunkSource().getChunkNow(spot.get().getX() >> 4, spot.get().getZ() >> 4);
+        var chest = chunk == null ? null : SmpTreasures.find(chunk);
+        var at = chest == null ? spot.get() : chest;
+        source.sendSuccess(() -> Component.literal("Tesouro em " + at.getX() + " " + (chest == null ? "~" : at.getY()) + " " + at.getZ()), false);
+        return 1;
     }
 
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> studioCommand() {

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "tpirateswg:mar_salmoura",
+  "spawners": [
+    {
+      "type": "alexsmobs:mimic_octopus",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

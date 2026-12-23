@@ -66,3 +66,14 @@ Inspeção em dois ângulos das variantes completas 13_0, 15_0 e 17_0 do acervo 
 ### 20/12 · Distinguir areia seca de água na chegada da ponte
 
 A leitura geométrica de x0_7xp0f mostrou candidatos de ponte que começam em Y63 fora da faixa anterior. A rampa usa a cota da areia seca, limitada a Y64 para o passo vindo da água. A busca segue primeiro perto das entradas e pode alcançar lados mais largos da enseada, dentro do mesmo setor, sem ajustar solo nem vegetação. compileJava passou sobre e2e5adf incluindo os deltas anteriores. Usar a nova biblioteca privada e verificar ligação real ao dojo e aos alvos.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Um dojo que só ensina quem volta ferido. Os rivais do mestre atacam de noite.
+
+- Desafio: Caçar skeleton, spider, zombie 12. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:iron_sai`.
+- Minérios: minecraft:iron_ore.
+- Moradores na superfície: minecraft:fox, minecraft:rabbit, crittersandcompanions:shima_enaga.
+<!-- /motivo -->

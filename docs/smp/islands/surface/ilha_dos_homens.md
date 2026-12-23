@@ -56,3 +56,14 @@ O perfil de QA passa a registrar os cinco centros do circuito escolhido. A leitu
 ### 20/12 · Iluminar as balizas e recuperar bosques na encosta
 
 As cinco passagens existem no salvo x0_7xp0f, cada uma com seu par completo. Centros X/Y/Z 13095/62/704, 13073/62/726, 13084/62/748, 13106/62/748, 13117/62/726. O log passa a emitir WARN no perfil QA. As balizas recebem luz acima das marcas sem ocupar a faixa de manobra. Na encosta, pequenos bosques de abeto e carvalho crescem só na relva exposta fora das peças. compileJava passou em e2e5adf. Pavilhão do estaleiro ainda pendente. Mods e acervos oferecem cais estreitos e cabanas, e a pasta do autor não tem um estaleiro aberto identificado. A Base Pirata de PhantomMarket tem 220 × 99 × 128. No Minecraft Schematics, Shipyard 24 × 15 × 21 exige autenticação para abrir a peça. SeaPort no Shulkr tem 80 × 87, armazém e farol de pedra. O dockhouse visto na listagem do Bloxelizer é uma moradia. Nenhum deles foi incorporado. Solicitar imagem específica do pavilhão de madeira aberto, aproximadamente 24 × 15 × 21, incluindo rampa e bancada da regata.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Pescadores teimosos apostam o barco em quem tira o maior peixe.
+
+- Desafio: Pescar 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:jellyfish_necklace`.
+- Minérios: nenhum.
+- Moradores na superfície: alexsmobs:seagull, naturalist:crab, minecraft:turtle, minecraft:dolphin, aquaculture:box_turtle.
+<!-- /motivo -->

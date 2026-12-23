@@ -66,3 +66,14 @@ O pavilhão de 75 × 32 × 78, seus anexos e o circuito são montados antes da v
 As cinco descobertas vêm dos mods instalados MVS e Bountiful. Foram comparadas as duas vistas do catálogo. Entraram o carro de lona de 9 × 8 × 10, o carro de carga de 4 × 3 × 6, o acampamento de 19 × 8 × 12, a parada com feno de 8 × 3 × 6 e a barraca com quadro de 5 × 6 × 5. A tenda lateral incompleta de Towns and Towers ficou fora. Origens e hashes em `tools/ilha_do_circo_flash.json`. A distribuição procura pontos fora do núcleo com chegada transitável.
 
 O perfil mantém papagaios, cavalos, coelhos e borboletas na superfície. Em jogo, confirmar a fauna, o pavilhão e anexos sem árvores na lona ou na pista, as cinco descobertas, entrada iluminada, troca e volta de saltos. A permissão de redistribuição do NBT original do pavilhão segue pendente.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O domador sumiu na última função. Os animais ficaram e sabem o truque.
+
+- Desafio: Criar horse, rabbit 3. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:springy_boot`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:parrot, minecraft:horse, minecraft:rabbit, naturalist:butterfly.
+<!-- /motivo -->

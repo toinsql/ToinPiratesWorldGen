@@ -17,3 +17,14 @@ Acervo revisto em dois ângulos, com 323 prévias em F:/Structure Pack e 12 no f
 ### 0ppl_a8h · 2235 · PLACEHOLDER sem cidade
 
 3527 chunks inspecionados, incluindo −15,−506 e 15,−541 sem as duas vilas taiga do controle. Mapa parcial de 891/21170. Baía congelada, coníferas e duas observações de raposa. A câmera noturna ficou dentro de uma copa. Nova altura ainda sem reteste. Sem comprovação de estaleiros ou fiorde navegável.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A coroa do frio. O rei contrata quem prova que aguenta o mar do norte.
+
+- Desafio: Caçar monstros 12. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:midnight_mantle`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:wolf, naturalist:bird, minecraft:fox.
+<!-- /motivo -->

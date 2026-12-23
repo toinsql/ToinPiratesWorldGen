@@ -166,3 +166,14 @@ A principal confirmou os serviços, a água turquesa, os três caches e a leitur
 ## 20/12 · FLASH-2012-03 · Postos costeiros fora do porto
 
 O núcleo confirmado, a caveira e a gruta ficaram intactos. Fora do núcleo, a lista de clareiras passa a incluir pesca fishing, serraria saw, abrigo sea_hut e cartografia maps junto dos dois postos anteriores. Conferi as duas vistas dos modelos CTOV. A busca da costa mantém a exclusão em torno do porto e reserva os postos antes da vegetação. Provar chegada, serviços, peças e apoio natural sem repetir a gruta preservada. Compilação conjunta passou.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A cada maré baixa, uma porta aparece por alguns minutos.
+
+- Desafio: Mergulhar (segundos) 30. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:charm_of_sinking`.
+- Minérios: croptopia:salt_ore.
+- Moradores na superfície: minecraft:frog, minecraft:turtle, naturalist:crab, hybrid_aquatic:horseshoe_crab.
+<!-- /motivo -->

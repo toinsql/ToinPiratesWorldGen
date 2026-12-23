@@ -18,3 +18,14 @@ A pesquisa em Phantom Node não encontrou templo com essa função. [Medium Gree
 Apenas esta peça recebe `boss: true`. A releitura do NBT confirmou piso em Y+3 e centro livre em Y+4 e Y+5. As duas posições dos Breezes têm apoio e altura livre. A escadaria foi verificada bloco a bloco na faixa central. Conferir em jogo a entrada, os apoios, o combate e a obtenção da Asa da Ascensão.
 
 [Imagem do autor](../../references/conceitos/ilha_do_deus_de_afrodite.jpg). [Comparação em duas vistas](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-03b-comparacao.jpg>) e [elevação frontal](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/ilha_do_deus_de_afrodite-frente.png>). A composição, a luz e o encaixe no terreno seguem para avaliação visual da principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O amor virou prisão. Quem ama a si mesmo não sai.
+
+- Desafio: Caçar evoker, breeze, enderman 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:ring_of_the_seven_deadly_sins`.
+- Minérios: minecraft:emerald_ore.
+- Moradores na superfície: minecraft:enderman, minecraft:evoker.
+<!-- /motivo -->

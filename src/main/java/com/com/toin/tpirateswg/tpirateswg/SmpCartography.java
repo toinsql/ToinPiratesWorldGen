@@ -183,9 +183,18 @@ final class SmpCartography extends SavedData {
         if(!hiddenChart && !event.getLevel().getBlockState(pos).is(Blocks.CARTOGRAPHY_TABLE)) return;
         if (!island.occupied() || island.interior(pos.getX(),pos.getZ())<0 && !SmpKingdom.contains(source,pos)) return;
         var state=data(player.serverLevel().getDataStorage());
-        PacketDistributor.sendToPlayer(player,new Guide(state.pages(player.getUUID(),chart,island)));
+        openDiary(player,g,island);
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
+    }
+
+    static boolean openDiary(ServerPlayer player,NaturalChunkGenerator g,NaturalIslands.Island island) {
+        if(!island.occupied() || !NetworkRegistry.hasChannel(player.connection,Guide.TYPE.id())) return false;
+        var pages=new ArrayList<>(data(player.serverLevel().getDataStorage()).pages(player.getUUID(),g.naturalBiomes().chart(),island));
+        // Uma pagina a mais desloca os saltos do indice, por isso o motivo entra no fim.
+        pages.addAll(SmpPurpose.pages(player,g,island));
+        PacketDistributor.sendToPlayer(player,new Guide(List.copyOf(pages)));
+        return true;
     }
 
     List<Component> pages(UUID player,SmpAtlas.Chart chart,NaturalIslands.Island here) {

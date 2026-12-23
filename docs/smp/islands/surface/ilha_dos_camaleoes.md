@@ -18,3 +18,14 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 - `camaleoes_arquivo_tomado` · dungeons-and-taverns-v4.4.4.jar · `data/nova_structures/structure/jungle_ruin/jungle_ruins_house_library.nbt` · 7×10×7 · prévia `c0a18cda`.
 - `camaleoes_camara_do_musgo` · dungeons-and-taverns-v4.4.4.jar · `data/nova_structures/structure/jungle_ruin/jungle_ruins_temple2.nbt` · 15×14×15 · prévia `1f773b11`.
 - `camaleoes_pedra_do_artesao` · dungeons-and-taverns-v4.4.4.jar · `data/nova_structures/structure/jungle_ruin/jungle_ruins_house_mason.nbt` · 7×7×11 · prévia `bde9dfb1`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O que você vê já viu você. O camaleão mais velho tem a cor do tesouro.
+
+- Desafio: Percorrer cantos da ilha 7. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:scarf_of_invisibility`.
+- Minérios: nenhum.
+- Moradores na superfície: naturalist:lizard, alexsmobs:banana_slug, luminousworld:hairstreak.
+<!-- /motivo -->

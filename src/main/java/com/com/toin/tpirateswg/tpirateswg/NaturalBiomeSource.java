@@ -30,7 +30,8 @@ public final class NaturalBiomeSource extends BiomeSource {
             Codec.BOOL.optionalFieldOf("submerged_shelf", false).forGetter(source -> source.submergedShelf),
             Codec.BOOL.optionalFieldOf("classic_layout", false).forGetter(source -> source.classicLayout),
             Biome.LIST_CODEC.optionalFieldOf("preferred_islands").forGetter(source -> source.preferredIslands),
-            SmpAtlas.CODEC.optionalFieldOf("smp").forGetter(source -> source.smp)
+            SmpAtlas.CODEC.optionalFieldOf("smp").forGetter(source -> source.smp),
+            ResourceLocation.CODEC.listOf().listOf().optionalFieldOf("sea_regions", List.of()).forGetter(source -> source.seaRegions)
     ).apply(instance, NaturalBiomeSource::new));
 
     private final List<Holder<Biome>> oceans;
@@ -50,6 +51,7 @@ public final class NaturalBiomeSource extends BiomeSource {
     private final java.util.Map<Long, SculptedIsland> byCell;
     private volatile NaturalIslands layout;
     private final Optional<SmpAtlas> smp;
+    private final List<List<ResourceLocation>> seaRegions;
     int barrier() { return chart()==null ? SeaBarriers.SOUTH : chart().atlas.barrier(); }
     SmpAtlas.Chart chart() { return layout.chart; }
 
@@ -65,13 +67,14 @@ public final class NaturalBiomeSource extends BiomeSource {
     NaturalBiomeSource(List<Holder<Biome>> oceans, List<List<Holder<Biome>>> islands, List<SculptedIsland> sculpted,
                       TerrainEdits terrain, List<Holder<Biome>> studioBiomes, boolean submergedShelf, boolean classicLayout,
                       Optional<HolderSet<Biome>> preferredIslands) {
-        this(oceans, islands, sculpted, terrain, studioBiomes, submergedShelf, classicLayout, preferredIslands, Optional.empty());
+        this(oceans, islands, sculpted, terrain, studioBiomes, submergedShelf, classicLayout, preferredIslands, Optional.empty(), List.of());
     }
 
     private NaturalBiomeSource(List<Holder<Biome>> oceans, List<List<Holder<Biome>>> islands, List<SculptedIsland> sculpted,
                       TerrainEdits terrain, List<Holder<Biome>> studioBiomes, boolean submergedShelf, boolean classicLayout,
-                      Optional<HolderSet<Biome>> preferredIslands, Optional<SmpAtlas> smp) {
+                      Optional<HolderSet<Biome>> preferredIslands, Optional<SmpAtlas> smp, List<List<ResourceLocation>> seaRegions) {
         this.smp = smp;
+        this.seaRegions = seaRegions;
         if (smp.isPresent() && !classicLayout) throw new IllegalArgumentException("SMP requires classic spacing");
         this.terrain = terrain;
         this.submergedShelf = submergedShelf;
@@ -119,7 +122,7 @@ public final class NaturalBiomeSource extends BiomeSource {
     }
 
     NaturalBiomeSource withSubmergedShelf(boolean enabled) {
-        return new NaturalBiomeSource(oceans, islands, sculpted, terrain, studioBiomes, enabled, classicLayout, preferredIslands, smp);
+        return new NaturalBiomeSource(oceans, islands, sculpted, terrain, studioBiomes, enabled, classicLayout, preferredIslands, smp, seaRegions);
     }
 
     boolean hasSubmergedShelf() {
@@ -395,7 +398,30 @@ public final class NaturalBiomeSource extends BiomeSource {
         }
         int region = layout.climate(x,z);
         if (region >= 5) return studioBiomes.get(region-5);
-        return oceans.get(region);
+        return sea(region, x, z);
+    }
+
+    /** Cada mar tem o proprio bioma e regioes submersas dos biomas de oceano do jogo e dos mods. */
+    Holder<Biome> sea(int region, int x, int z) {
+        var own = oceans.get(region);
+        if (region >= seaRegions.size() || seaRegions.get(region).isEmpty()
+                || Math.max(Math.abs(x), Math.abs(z)) < 1500) return own;
+        long salt = 0x5345415345415FL + region;
+        double u = x + 260 * NaturalIslands.noise(salt, x / 420.0, z / 420.0), v = z + 260 * NaturalIslands.noise(salt ^ 91, x / 420.0, z / 420.0);
+        int step = 1700, cx = Mth.floor(u / step), cz = Mth.floor(v / step);
+        long best = 0;
+        double near = Double.MAX_VALUE;
+        for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+            long h = Mth.getSeed(cx + i, region + 5, cz + j) ^ layout.seed();
+            h ^= h >>> 29; h *= 0xBF58476D1CE4E5B9L; h ^= h >>> 32;
+            double px = (cx + i + .2 + .6 * ((h & 1023) / 1023.0)) * step, pz = (cz + j + .2 + .6 * ((h >>> 10 & 1023) / 1023.0)) * step;
+            double d = Math.hypot(u - px, v - pz);
+            if (d < near) { near = d; best = h; }
+        }
+        var list = seaRegions.get(region);
+        // Pouco mais da metade continua sendo o mar com a cor propria dele.
+        int pick = (int) Math.floorMod(best >>> 24, list.size() * 2L + 1);
+        return pick >= list.size() ? own : resolved.getOrDefault(list.get(pick), own);
     }
 
     @Override

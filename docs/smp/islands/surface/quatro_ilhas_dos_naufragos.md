@@ -75,3 +75,14 @@ No [levantamento de 0, 2235 e −117](../../qa/maps/interiores/resultado.txt), a
 ### Chegada em 21.1.265
 
 [QA de primeiro acesso](../../qa/reports/QA_NAVAL.md#primeiro-acesso-da-etapa-10). Confirmados nove lançamentos após reconexão simulada, sem trocar donos nem duplicar remos. O [cliente com o pacote completo](../../qa/reports/QA_NAVAL.md#resultado-do-cliente-com-223-jars) chegou à volta local. A remada foi conferida no perfil reduzido com ParCool. Nove pessoas reais ficam para a validação multiplayer.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A praia onde todo pirata acorda. Os destroços ensinam a pescar, remendar e partir.
+
+- Desafio: Pescar 3. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:spyglass`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:turtle, minecraft:tropical_fish, quark:crab.
+<!-- /motivo -->

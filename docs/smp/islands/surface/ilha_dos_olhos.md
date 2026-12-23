@@ -18,3 +18,14 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 - `olhos_idolo_do_bosque` · nordic_structures-1.7.2-neoforge-1.21.1.jar · `data/nordic_structures/structure/vikingstatuespruce1.nbt` · 9×18×9 · prévia `de4dafc5`.
 - `olhos_ruina_do_mercador` · treasures_of_the_dead-0.9.0-1.21.1.jar · `data/treasures_of_the_dead/structure/skull_merchant_house.nbt` · 13×14×12 · prévia `eaf9f659`.
 - `olhos_passagem_do_recife` · seadwellers-1.0.0-neoforge-1.21.1.jar · `data/seadwellers/structure/portal.nbt` · 15×15×15 · prévia `bed549b2`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A mata observa. O mithril fica atrás do único olho que pisca.
+
+- Desafio: Percorrer cantos da ilha 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:watcher_claymore`.
+- Minérios: irons_spellbooks:mithril_ore.
+- Moradores na superfície: luminousworld:hollow, minecraft:spider, alexscaves:watcher.
+<!-- /motivo -->

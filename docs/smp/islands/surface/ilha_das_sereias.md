@@ -26,3 +26,14 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 ## FLASH-SUP-UPGRADE-03
 
 `sereias_arco_de_coral_quente` e `sereias_arco_de_coral_frio` · próprios, `tools/outer_ilha_03.py` · passagens abertas e coral vivo em água contida.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O canto vem de baixo. Quem mergulha sem medo volta com uma concha que respira.
+
+- Desafio: Mergulhar (segundos) 60. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:aqua_dashers`.
+- Minérios: nenhum.
+- Moradores na superfície: hybrid_aquatic:seadragon, hybrid_aquatic:garden_eel, minecraft:dolphin.
+<!-- /motivo -->

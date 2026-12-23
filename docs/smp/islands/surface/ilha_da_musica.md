@@ -64,3 +64,14 @@ O delta em tools/ilha_da_musica_dc054fb.patch inclui apenas a correção pendent
 ### 20/12 · Dar espaço aos moradores e aproximar o coreto da chegada
 
 No salvo x0_7xp0f as quatro camas existem, mas cada posição imediatamente adjacente está ocupada por mobília, pela outra cama ou por lavanda. A busca do morador no quarto procura piso firme e volume sem colisão dentro da mesma construção. O extrator troca o musgo do telhado da moradia por terracota e preserva caibros, cômodos e equipamento de ensaio. A busca do coreto explora mais candidatos e pontua visada e terreno baixo. compileJava confirmado com e2e5adf. Regenerar a biblioteca privada. Conferir população, percurso e dueto. Sala em forma de harpa continua aguardando a imagem do autor.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+As lavandas balançam no ritmo certo. Quem escuta a noite inteira ouve a última canção da tripulação.
+
+- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:charm_of_shrinking`.
+- Minérios: nenhum.
+- Moradores na superfície: naturalist:bird, alexsmobs:blue_jay, minecraft:bee, naturalist:firefly.
+<!-- /motivo -->

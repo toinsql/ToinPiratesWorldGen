@@ -20,3 +20,14 @@ Rodada whb54818 mostrou espigões do bioma lush e nenhuma baleia na câmera. Rep
 ## QA2 · parcial
 
 _QA2_2 mostra o ninho e parte de uma baleia, mas a paisagem ainda tem espigões do bioma. 4d5e5bd já aproxima a adulta do centro; QA2 ainda usou dx125/dz-65/Y195. O worker não controla os espigões de lush, a principal e ilha-06 receberam a correção. A próxima vista deve incluir a baleia adulta em dx-50/dz-8/Y211 e o ninho.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+As baleias sobem para morrer mais perto da luz. Nenhuma arma funciona perto delas por acaso.
+
+- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `alexsmobs:cachalot_whale_tooth`.
+- Minérios: create:zinc_ore.
+- Moradores na superfície: minecraft:allay, alexsmobs:cosmaw.
+<!-- /motivo -->

@@ -18,3 +18,14 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 - `raizes_pedras_do_remanso` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/village/forest_ruins/houses/forest_fisher_1.nbt` · 11×7×10 · prévia `47f2d70a`.
 - `raizes_cartas_de_navegacao` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/village/swamp_boat/houses/swamp_cartographer_1.nbt` · 9×7×7 · prévia `c87f1704`.
 - `raizes_pequeno_refugio` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/village/swamp_boat/houses/swamp_large_house_2.nbt` · 11×5×8 · prévia `5543969d`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+As raízes puxam barco. Entre elas há cascos com a carga intacta.
+
+- Desafio: Mergulhar (segundos) 40. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:rider_flute`.
+- Minérios: nenhum.
+- Moradores na superfície: naturalist:alligator, minecraft:frog, luminousworld:vile_gator.
+<!-- /motivo -->

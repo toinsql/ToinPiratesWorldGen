@@ -40,3 +40,14 @@ A escadaria branca, a cúpula e roda douradas e os lanternins do palácio são o
 Três placas pequenas de abeto voltadas para quem sobe. As duas primeiras indicam Forja à esquerda e Biblioteca à direita. A de cima indica Mercado em frente. As tábuas ficam nas laterais da escadaria, com piso sólido e espaço de passagem no meio.
 
 A biblioteca registra frente, verso, mensagens, brilho e cera nos dados das entidades de bloco de claro_ouro_mercado. A leitura das mensagens pela colocação do servidor está com a principal. O QA pode subir a escadaria, ler as três placas antes de entrar e conferir que as indicações levam aos lotes previstos.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A cidade que Jaya procurava nunca esteve no mar.
+
+- Desafio: Caçar vindicator, pillager 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:sunfire`.
+- Minérios: minecraft:gold_ore.
+- Moradores na superfície: minecraft:bee, minecraft:chicken, minecraft:allay.
+<!-- /motivo -->

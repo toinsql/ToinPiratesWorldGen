@@ -22,3 +22,14 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 ## FLASH-SUP-UPGRADE-03
 
 `poseidon_templo` · Parthenon ampliado com tridente e patamar próprios, `tools/outer_ilha_03.py` · os dois volumes giram como um conjunto.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O templo do deus do mar. Os guardas fundos ainda servem um senhor que não responde.
+
+- Desafio: Caçar guardian, elder_guardian, drowned, ca:deepling 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:trident`.
+- Minérios: minecraft:copper_ore.
+- Moradores na superfície: minecraft:dolphin, minecraft:turtle, hybrid_aquatic:sea_nettle.
+<!-- /motivo -->

@@ -8,3 +8,14 @@
 - **Prova de conclusão.** Entrar desde a água, contornar o pinheiro, abrir os presentes e conferir casas ocupáveis, moradores e seis descobertas.
 
 Fonte da composição em `docs/smp/references/conceitos/ilha_de_natal.jpg`. A origem por peça está em `tools/outer_ilha_01.py`. As duas vistas de cada NBT foram exportadas localmente antes do QA da principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Os presentes não entregues esperam há cem anos. Alguém ainda faz a ronda.
+
+- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:novelty_drinking_hat`.
+- Minérios: minecraft:redstone_ore.
+- Moradores na superfície: naturalist:deer, minecraft:fox, crittersandcompanions:ferret.
+<!-- /motivo -->

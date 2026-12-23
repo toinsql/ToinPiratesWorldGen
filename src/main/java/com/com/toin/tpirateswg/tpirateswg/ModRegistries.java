@@ -21,6 +21,9 @@ public class ModRegistries {
     public static final DeferredRegister<MapCodec<? extends net.minecraft.world.level.levelgen.DensityFunction>> DENSITY_TYPES =
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, tpirateswg.MODID);
 
+    public static final DeferredRegister<MapCodec<? extends net.neoforged.neoforge.common.loot.IGlobalLootModifier>> LOOT_MODIFIERS =
+            DeferredRegister.create(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, tpirateswg.MODID);
+    static { LOOT_MODIFIERS.register("loot_por_mar", () -> SmpLoot.CODEC); }
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_TYPES =
             DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, tpirateswg.MODID);
 

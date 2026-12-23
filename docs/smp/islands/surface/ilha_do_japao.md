@@ -58,3 +58,14 @@ Modelo shrine da biblioteca privada. Escada de mão em (6,1–6,5), sustentada p
 Mantida correção 3cff755 de enseada e portal sul ligados por terreno natural. Implantar os oito lotes antes da vegetação, guardar células construídas e vãos verticais efetivos contra troncos em todos os pisos. Mais cinco encontros Towns and Towers japoneses: templo 9 × 13 × 9, novo torii, casa alta 9 × 12 × 9, oficina de pedreiro e residência grande 14 × 14 × 13. Distantes do núcleo para conservar a leitura do santuário e oferecer exploração. Conferir oito lotes íntegros, torii, sino, acesso e cinco descobertas.
 
 Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.1, Towns and Towers 1.13.11 e Create LTAB 4.1.1, conforme tools/ilha02_flash_assets.py). Hash de cada NBT conferido com o catálogo local e 33 modelos inspecionados nos dois ângulos; prévias e medidas em F:/Minecraft/PiratesWorldGen/ilha-02-flash-build/build/flash-views-*.jpg e flash-assets-final.log, além de amor-alternativas.jpg. Extração privada apenas de estados de blocos, sem NBT de inventários ou entidade, sem ativar pools. A biblioteca do autor (755 arquivos) foi conferida recursivamente. Verificações Java e recursos no F: concluídas. Implantação no mundo, integridade e aprovação visual cabem à principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O sino chama quem procura disciplina. O mestre esconde a lâmina de treino no jardim.
+
+- Desafio: Percorrer cantos da ilha 5. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:iron_katana`.
+- Minérios: nenhum.
+- Moradores na superfície: crittersandcompanions:shima_enaga, minecraft:bee, minecraft:fox, luminousworld:cherry_rose, crittersandcompanions:koi_fish.
+<!-- /motivo -->

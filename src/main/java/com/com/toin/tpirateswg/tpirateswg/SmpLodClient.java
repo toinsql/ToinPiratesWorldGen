@@ -1,0 +1,704 @@
+package com.com.toin.tpirateswg.tpirateswg;
+
+import com.mojang.blaze3d.shaders.FogShape;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.blaze3d.vertex.VertexBuffer;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.logging.LogUtils;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.Consumer;
+import java.util.zip.Inflater;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.FogRenderer;
+import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.FogType;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import org.joml.Matrix4f;
+
+import static com.com.toin.tpirateswg.tpirateswg.SmpLod.N;
+import static com.com.toin.tpirateswg.tpirateswg.SmpLod.TILE;
+
+/** Desenha a vista ao longe: mar ate o horizonte, relevo ate 350 blocos e marcos gigantes, atras dos chunks de verdade. */
+@EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
+final class SmpLodClient {
+    /** Um pedaco do mapa: o que o servidor estimou, trocado pelo que o jogador ja viu de perto. */
+    private static final class Patch {
+        final SmpLod.Tile tile;
+        final int x, z;
+        int seen, highest;
+        boolean dirty = true, building, open;
+        boolean fading;
+        VertexBuffer fine, coarse, shown;
+        Patch(int x, int z) { tile = new SmpLod.Tile(x, z); this.x = x; this.z = z; }
+        void close() {
+            if (fine != null) fine.close();
+            if (coarse != null) coarse.close();
+            fine = coarse = shown = null;
+        }
+    }
+
+    private record Mark(int x, int z, int range, double midX, double midZ, VertexBuffer[] mesh) {
+        /** 0: a escultura, vista desde a borda dos chunks. 1: o chao em volta, que so entra onde os pedacos finos acabam. */
+        void close() { for (var m : mesh) if (m != null) m.close(); }
+    }
+
+    private static final Map<Long, Patch> PATCHES = new HashMap<>();
+    private static final Map<String, Mark> MARKS = new HashMap<>();
+    private static final ConcurrentLinkedQueue<Runnable> UPLOADS = new ConcurrentLinkedQueue<>();
+    private static ExecutorService mesher;
+    private static ShaderInstance shader;
+    private static VertexBuffer sea;
+    private static ClientLevel world;
+    private static boolean on;
+    /** So o QA desliga, para comparar os quadros por segundo. */
+    static boolean muted;
+    private static int epoch;
+    /** Visibilidade (tempestade, cegueira, fumaca), presenca de mar e cor da agua, todas com transicao suave. */
+    private static float clear, wet, setFog, realFog = 1e6f;
+    private static float[] water;
+
+    static void hello(SmpLod.Hello p) { on = p.on(); }
+
+    static boolean active() { return on && !muted && shader != null && clear > .004f; }
+
+    static float clarity() { return clear; }
+
+    // ---------------------------------------------------------------- dados
+
+    static void receive(SmpLod.Tile t) {
+        var patch = PATCHES.computeIfAbsent(ChunkPos.asLong(t.x(), t.z()), k -> new Patch(t.x(), t.z()));
+        for (int k = 0; k < N * N; k++) if ((patch.seen >> (k / N / 4 * 4 + k % N / 4) & 1) == 0) copy(t, k, patch.tile, k);
+        patch.dirty = true;
+    }
+
+    private static void copy(SmpLod.Tile a, int i, SmpLod.Tile b, int k) {
+        b.top()[k] = a.top()[i];
+        b.crown()[k] = a.crown()[i];
+        b.under()[k] = a.under()[i];
+        b.base()[k] = a.base()[i];
+        b.ground()[k] = a.ground()[i];
+        b.leaf()[k] = a.leaf()[i];
+    }
+
+    /** O chunk que sai de perto deixa a silhueta real no lugar da estimada, com arvores, casas e obras do jogador. */
+    static void leaving(ClientLevel level, LevelChunk chunk) {
+        if (!on || level != world || level.dimension() != Level.OVERWORLD) return;
+        var cp = chunk.getPos();
+        if (cp.getMinBlockX() < -47000) return;
+        long key = ChunkPos.asLong(cp.x >> 2, cp.z >> 2);
+        var patch = PATCHES.get(key);
+        var pos = new BlockPos.MutableBlockPos();
+        boolean any = false;
+        var one = new SmpLod.Tile(0, 0);
+        for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) any |= read(chunk, level, one, j * 4 + i, i * 4, j * 4, pos);
+        if (patch == null) {
+            if (!any) return;
+            PATCHES.put(key, patch = new Patch(cp.x >> 2, cp.z >> 2));
+        }
+        int a = cp.x & 3, b = cp.z & 3;
+        patch.seen |= 1 << (b * 4 + a);
+        for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) copy(one, j * 4 + i, patch.tile, (b * 4 + j) * N + a * 4 + i);
+        patch.dirty = true;
+    }
+
+    private static boolean read(LevelChunk chunk, ClientLevel level, SmpLod.Tile out, int k, int x, int z, BlockPos.MutableBlockPos pos) {
+        int y = -64, ox = chunk.getPos().getMinBlockX(), oz = chunk.getPos().getMinBlockZ(), bx = 0, bz = 0;
+        for (int s = 1; s < 4; s += 2) {
+            int h = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x + s, z + s);
+            if (h > y) { y = h; bx = ox + x + s; bz = oz + z + s; }
+        }
+        if (y <= SmpLod.BASE) return false;
+        var state = chunk.getBlockState(pos.set(bx, y, bz));
+        if (!state.getFluidState().isEmpty()) return false;
+        var biome = level.getNoiseBiome(bx >> 2, y >> 2, bz >> 2).value();
+        int bottom = y;
+        while (bottom > SmpLod.BASE && chunk.getBlockState(pos.set(bx, bottom - 1, bz)).blocksMotion()) bottom--;
+        boolean solid = bottom <= SmpLod.BASE;
+        if (!solid && !(state.getBlock() instanceof LeavesBlock)) {
+            // Caverna nao e vao: so barriga, ponte e arco, com espaco alto e ceu chegando embaixo, ficam abertos.
+            int gap = 0;
+            while (gap < 24 && bottom - gap - 1 > SmpLod.BASE && !chunk.getBlockState(pos.set(bx, bottom - gap - 1, bz)).blocksMotion()) gap++;
+            solid = gap < 24 && (gap < 6 || level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos.set(bx, bottom - gap, bz)) == 0);
+        }
+        int ground = y;
+        if (!solid) {
+            out.crown()[k] = SmpLod.level(y);
+            out.under()[k] = SmpLod.level(bottom);
+            out.leaf()[k] = SmpLod.pack(tone(state, biome, bx, bz));
+            ground = bottom - 1;
+            while (ground > SmpLod.BASE && !chunk.getBlockState(pos.set(bx, ground, bz)).blocksMotion() && chunk.getBlockState(pos).getFluidState().isEmpty()) ground--;
+            state = chunk.getBlockState(pos.set(bx, ground, bz));
+        }
+        if (ground > SmpLod.BASE && state.getFluidState().isEmpty()) {
+            out.top()[k] = SmpLod.level(ground);
+            out.ground()[k] = SmpLod.pack(tone(state, biome, bx, bz));
+            // So as ilhas do ceu tem fundo; na superficie a coluna desce ate o mar.
+            if (ox > 47000) {
+                int low = ground;
+                while (low > SmpLod.BASE && ground - low < 90 && !chunk.getBlockState(pos.set(bx, low - 1, bz)).isAir()) low--;
+                out.base()[k] = SmpLod.level(low);
+            }
+        }
+        return true;
+    }
+
+    private static int tone(net.minecraft.world.level.block.state.BlockState state, Biome biome, int x, int z) {
+        var map = state.getMapColor(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+        if (map == MapColor.GRASS) return SmpLod.shade(biome.getGrassColor(x, z), .64);
+        if (map == MapColor.PLANT && state.getBlock() instanceof LeavesBlock) return SmpLod.shade(biome.getFoliageColor(), .60);
+        return SmpLod.color(state);
+    }
+
+    static void receive(SmpLod.Voxels v) {
+        int at = epoch;
+        later(() -> {
+            var cells = new byte[v.w() * v.h() * v.l()];
+            var zip = new Inflater();
+            try {
+                zip.setInput(v.packed());
+                if (zip.inflate(cells) != cells.length) return;
+            } catch (java.util.zip.DataFormatException e) {
+                LogUtils.getLogger().warn("SMP LOD marco {} ilegivel", v.id(), e);
+                return;
+            } finally { zip.end(); }
+            var both = new Mark(v.x(), v.z(), v.range(), v.x() + v.w() * v.cell() / 2.0, v.z() + v.l() * v.cell() / 2.0, new VertexBuffer[2]);
+            mesh(out -> voxels(out, v, cells, 1, v.solid()), at, vb -> both.mesh[0] = vb);
+            mesh(out -> voxels(out, v, cells, v.solid() + 1, 255), at, vb -> {
+                both.mesh[1] = vb;
+                var old = MARKS.put(v.id(), both);
+                if (old != null) old.close();
+            });
+        });
+    }
+
+    /** Quadrados na malha, so para o QA. */
+    private static final Map<VertexBuffer, Integer> QUADS = new java.util.WeakHashMap<>();
+
+    private static void later(Runnable job) {
+        if (mesher == null) mesher = Executors.newSingleThreadExecutor(r -> {
+            var t = new Thread(r, "SMP LOD mesh");
+            t.setDaemon(true);
+            t.setPriority(Thread.MIN_PRIORITY);
+            return t;
+        });
+        mesher.execute(() -> {
+            try { job.run(); } catch (Throwable e) { LogUtils.getLogger().warn("SMP LOD perdeu uma malha", e); }
+        });
+    }
+
+    /** Monta fora da thread de video e entrega pronta para subir. */
+    private static void mesh(Consumer<BufferBuilder> draw, int at, Consumer<VertexBuffer> done) {
+        var memory = new ByteBufferBuilder(1 << 16);
+        MeshData data;
+        try {
+            var out = new BufferBuilder(memory, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+            draw.accept(out);
+            data = out.build();
+        } catch (RuntimeException e) {
+            memory.close();
+            throw e;
+        }
+        UPLOADS.add(() -> {
+            VertexBuffer vb = null;
+            try {
+                if (data != null && at == epoch) {
+                    vb = new VertexBuffer(VertexBuffer.Usage.STATIC);
+                    vb.bind();
+                    if (SmpLodQa.ON) QUADS.put(vb, data.drawState().vertexCount() / 4);
+                    vb.upload(data);
+                    VertexBuffer.unbind();
+                } else if (data != null) data.close();
+            } finally { memory.close(); }
+            if (at == epoch) done.accept(vb);
+        });
+    }
+
+    // ---------------------------------------------------------------- malhas
+
+    private static void quad(BufferBuilder o, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz, int rgb, double k) {
+        int c = 0xFF000000 | SmpLod.shade(rgb, k);
+        o.addVertex(ax, ay, az).setColor(c);
+        o.addVertex(bx, by, bz).setColor(c);
+        o.addVertex(cx, cy, cz).setColor(c);
+        o.addVertex(dx, dy, dz).setColor(c);
+    }
+
+    private static void top(BufferBuilder o, float x, float y, float z, float s, int rgb) { quad(o, x, y, z, x, y, z + s, x + s, y, z + s, x + s, y, z, rgb, 1); }
+
+    private static void bottom(BufferBuilder o, float x, float y, float z, float s, int rgb) { quad(o, x, y, z, x + s, y, z, x + s, y, z + s, x, y, z + s, rgb, .5); }
+
+    /** Lado d: 0 oeste, 1 leste, 2 norte, 3 sul. */
+    private static void side(BufferBuilder o, int d, float x, float z, float s, float low, float high, int rgb) {
+        if (low >= high) return;
+        float x0 = d == 1 || d == 2 ? x + s : x, z0 = d == 1 || d == 3 ? z + s : z, x1 = d == 1 || d == 3 ? x + s : x, z1 = d == 0 || d == 3 ? z + s : z;
+        quad(o, x0, low, z0, x1, low, z1, x1, high, z1, x0, high, z0, rgb, d < 2 ? .72 : .84);
+    }
+
+    private static final int[] DX = {-1, 1, 0, 0}, DZ = {0, 0, -1, 1};
+
+    /** Ilha que flutua tem grama so em cima; casco e predio guardam a propria cor. */
+    private static int rock(int rgb) {
+        int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+        return g > r + 6 && g > b + 6 ? 0x86847E : rgb;
+    }
+
+    /** Colunas de 4 blocos (perto) ou de 8 (longe). */
+    private static void columns(BufferBuilder o, SmpLod.Tile t, int group) {
+        int n = N / group;
+        float s = (float) TILE / n;
+        int[] top = new int[n * n], crown = new int[n * n], under = new int[n * n], base = new int[n * n], ground = new int[n * n], leaf = new int[n * n];
+        for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
+            int k = j * n + i, sum = 0, count = 0, leaves = 0;
+            under[k] = 999;
+            base[k] = 999;
+            for (int b = 0; b < group; b++) for (int a = 0; a < group; a++) {
+                int q = (j * group + b) * N + i * group + a, h = SmpLod.lift(t.top()[q]), c = SmpLod.lift(t.crown()[q]);
+                if (h > 0) { sum += h; count++; ground[k] = SmpLod.unpack(t.ground()[q]); base[k] = Math.min(base[k], SmpLod.lift(t.base()[q])); }
+                if (c > 0) { leaves++; crown[k] = Math.max(crown[k], c); under[k] = Math.min(under[k], SmpLod.lift(t.under()[q])); leaf[k] = SmpLod.unpack(t.leaf()[q]); }
+            }
+            // Uma coluna so de quatro nao engrossa a costa nem a copa.
+            if (count * 2 >= group * group) top[k] = Math.max(1, sum / count);
+            if (leaves * 2 < group * group) crown[k] = 0;
+            if (base[k] == 999) base[k] = 0;
+        }
+        for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
+            int k = j * n + i;
+            float x = i * s, z = j * s;
+            if (top[k] > 0) {
+                top(o, x, top[k] + 1, z, s, ground[k]);
+                if (base[k] > 0) bottom(o, x, base[k], z, s, rock(ground[k]));
+            }
+            boolean canopy = crown[k] > 0;
+            if (canopy) {
+                top(o, x, crown[k] + 1, z, s, leaf[k]);
+                bottom(o, x, under[k], z, s, leaf[k]);
+            }
+            for (int d = 0; d < 4; d++) {
+                int u = i + DX[d], v = j + DZ[d];
+                boolean edge = u < 0 || v < 0 || u >= n || v >= n;
+                int q = v * n + u;
+                if (top[k] > 0) {
+                    // Na borda do pedaco a saia esconde a emenda com o vizinho, que pode estar em outra qualidade.
+                    int low = edge ? base[k] > 0 ? base[k] : Math.max(0, top[k] - 14) : top[q] > 0 && base[q] <= base[k] ? Math.max(top[q] + 1, base[k]) : base[k];
+                    int turf = base[k] > 0 && rock(ground[k]) != ground[k] ? Math.max(low, top[k] - 3) : low;
+                    side(o, d, x, z, s, turf, top[k] + 1, ground[k]);
+                    side(o, d, x, z, s, low, turf, rock(ground[k]));
+                    if (!edge && top[q] > 0 && base[q] > base[k]) side(o, d, x, z, s, base[k], base[q], rock(ground[k]));
+                }
+                if (canopy) side(o, d, x, z, s, edge || crown[q] == 0 || under[q] > under[k] + 3 ? under[k] : Math.max(under[k], crown[q] + 1), crown[k] + 1, leaf[k]);
+            }
+        }
+    }
+
+    /** Cubos do marco com as faces iguais em linha fundidas numa so. */
+    private static void voxels(BufferBuilder o, SmpLod.Voxels v, byte[] cells, int from, int to) {
+        int w = v.w(), h = v.h(), l = v.l(), s = v.cell();
+        for (int y = 0; y < h; y++) {
+            for (int z = 0; z < l; z++) for (int up = 0; up < 2; up++) for (int x = 0; x < w; ) {
+                int c = face(cells, from, to, w, h, l, x, y, z, 0, up == 1 ? 1 : -1, 0), end = x + 1;
+                if (c == 0 || up == 0 && y == 0) { x++; continue; }
+                while (end < w && face(cells, from, to, w, h, l, end, y, z, 0, up == 1 ? 1 : -1, 0) == c) end++;
+                float x0 = x * s, x1 = end * s, z0 = z * s, z1 = z0 + s, t = (y + up) * s;
+                int rgb = v.palette()[c - 1];
+                if (up == 1) quad(o, x0, t, z0, x0, t, z1, x1, t, z1, x1, t, z0, rgb, 1);
+                else quad(o, x0, t, z0, x1, t, z0, x1, t, z1, x0, t, z1, rgb, .5);
+                x = end;
+            }
+            float low = y * s, high = low + s;
+            for (int d = 0; d < 4; d++) for (int line = 0; line < (d < 2 ? w : l); line++) for (int p = 0, n = d < 2 ? l : w; p < n; ) {
+                int c = d < 2 ? face(cells, from, to, w, h, l, line, y, p, DX[d], 0, 0) : face(cells, from, to, w, h, l, p, y, line, 0, 0, DZ[d]), end = p + 1;
+                if (c == 0) { p++; continue; }
+                while (end < n && (d < 2 ? face(cells, from, to, w, h, l, line, y, end, DX[d], 0, 0) : face(cells, from, to, w, h, l, end, y, line, 0, 0, DZ[d])) == c) end++;
+                float a = p * s, b = end * s, k = (line + (d & 1)) * s;
+                int rgb = v.palette()[c - 1];
+                switch (d) {
+                    case 0 -> quad(o, k, low, a, k, low, b, k, high, b, k, high, a, rgb, .72);
+                    case 1 -> quad(o, k, low, b, k, low, a, k, high, a, k, high, b, rgb, .72);
+                    case 2 -> quad(o, b, low, k, a, low, k, a, high, k, b, high, k, rgb, .84);
+                    default -> quad(o, a, low, k, b, low, k, b, high, k, a, high, k, rgb, .84);
+                }
+                p = end;
+            }
+        }
+    }
+
+    /** Cor da face virada para (dx,dy,dz), ou zero se ela nao existe ou esta tapada. */
+    private static int face(byte[] cells, int from, int to, int w, int h, int l, int x, int y, int z, int dx, int dy, int dz) {
+        int c = cells[(y * l + z) * w + x] & 255;
+        if (c < from || c > to) return 0;
+        x += dx; y += dy; z += dz;
+        return x < 0 || y < 0 || z < 0 || x >= w || y >= h || z >= l || cells[(y * l + z) * w + x] == 0 ? c : 0;
+    }
+
+    // ---------------------------------------------------------------- estado
+
+    @SubscribeEvent
+    static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        on = false;
+        reset();
+    }
+
+    private static void reset() {
+        epoch++;
+        PATCHES.values().forEach(Patch::close);
+        PATCHES.clear();
+        MARKS.values().forEach(Mark::close);
+        MARKS.clear();
+        clear = wet = 0;
+        SmpLodSea.forget();
+        water = null;
+        realFog = 1e6f;
+        seaNear = true;
+    }
+
+    private static float ease(float v, float goal, float step) { return v + Math.clamp(goal - v, -step, step); }
+
+    @SubscribeEvent
+    static void tick(ClientTickEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        if (mc.level != world) { reset(); world = mc.level; }
+        if (!on || mc.level == null || mc.player == null || mc.level.dimension() != Level.OVERWORLD) { clear = 0; return; }
+        var level = mc.level;
+        var eye = mc.gameRenderer.getMainCamera().getPosition();
+        var at = BlockPos.containing(eye);
+        clear = ease(clear, sight(mc, level, eye, at), .025f);
+        if (water == null || mc.player.tickCount % 10 == 0) {
+            int wanted = level.getBiome(at).value().getWaterColor();
+            if (water == null) water = new float[]{(wanted >> 16 & 255) / 255f, (wanted >> 8 & 255) / 255f, (wanted & 255) / 255f, wanted};
+            water[3] = wanted;
+            int land = 0, open = 0;
+            int reach = Math.min(100, mc.options.getEffectiveRenderDistance() * 16 - 24);
+            for (int i = 0; i < 12; i++) {
+                var p = BlockPos.containing(eye.x + reach * Math.cos(i * Math.PI / 6), SmpLod.BASE, eye.z + reach * Math.sin(i * Math.PI / 6));
+                if (!loaded(level, p.getX() >> 4, p.getZ() >> 4)) continue;
+                if (level.getFluidState(p).isEmpty()) land++; else open++;
+            }
+            // Chunk que ainda nao chegou nao diz nada: fica como estava.
+            if (land + open > 0) seaNear = open > 0;
+            int cut = near(mc);
+            PATCHES.values().removeIf(p -> {
+                double d = Math.hypot((p.x + .5) * TILE - eye.x, (p.z + .5) * TILE - eye.z);
+                if (d > 900) { p.close(); return true; }
+                p.open = false;
+                if (d < cut + 64) for (int i = 0; i < 16 && !p.open; i++) {
+                    int cx = p.x * 4 + (i & 3), cz = p.z * 4 + (i >> 2);
+                    p.open = Math.hypot(cx * 16 + 8 - eye.x, cz * 16 + 8 - eye.z) < cut && !loaded(level, cx, cz);
+                }
+                return false;
+            });
+        }
+        int c = (int) water[3];
+        for (int i = 0; i < 3; i++) water[i] += ((c >> 16 - 8 * i & 255) / 255f - water[i]) * .04f;
+        wet = ease(wet, seaNear ? 1 : 0, .03f);
+    }
+
+    private static boolean seaNear = true;
+
+    /** ClientLevel.hasChunk responde sempre verdadeiro. */
+    static boolean loaded(ClientLevel level, int cx, int cz) {
+        return level.getChunkSource().getChunk(cx, cz, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, false) != null;
+    }
+
+    /** 1 = ar limpo. Areia, nevasca, fumaca, cegueira ou qualquer nevoa de outro mod apagam a vista aos poucos. */
+    private static float sight(Minecraft mc, ClientLevel level, Vec3 eye, BlockPos at) {
+        if (eye.x < -47000 || eye.y < 40 || Math.hypot(eye.x - SmpAbyss.X, eye.z - SmpAbyss.Z) < SmpAbyss.R + 60) return 0;
+        if (mc.player.hasEffect(MobEffects.BLINDNESS) || mc.player.hasEffect(MobEffects.DARKNESS)) return 0;
+        if (setFog > 0 && realFog < setFog * .6f) return 0;
+        float k = 1 - Math.max(SmpRemakeClient.murk(), SmpVolcanoSmokeClient.smoke()), rain = level.getRainLevel(1), thunder = level.getThunderLevel(1);
+        if (rain > 0) {
+            var fall = level.getBiome(at).value().getPrecipitationAt(at);
+            // Neve caindo e deserto em dia de tempestade fecham o horizonte; chuva comum so o encurta.
+            k *= 1 - rain * (fall == Biome.Precipitation.SNOW ? 1 : fall == Biome.Precipitation.NONE ? thunder : .3f + .35f * thunder);
+        }
+        return Math.clamp(k, 0, 1);
+    }
+
+    /** Ate onde os chunks de verdade cobrem a vista. */
+    private static int near(Minecraft mc) { return Math.max(16, mc.options.getEffectiveRenderDistance() * 16 - 40); }
+
+    // ---------------------------------------------------------------- nevoa e desenho
+
+    private static float fogStart(Minecraft mc) { return Math.max(110, mc.options.getEffectiveRenderDistance() * 16 * .6f); }
+
+    private static float fogEnd(Minecraft mc) { return Math.max(640, mc.options.getEffectiveRenderDistance() * 16 * 1.6f); }
+
+    /** Os chunks deixam de sumir numa parede branca: a nevoa deles e a mesma do que vem depois. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    static void fog(ViewportEvent.RenderFog event) {
+        setFog = 0;
+        if (!active() || event.getType() != FogType.NONE || event.getMode() != FogRenderer.FogMode.FOG_TERRAIN) return;
+        var mc = Minecraft.getInstance();
+        if (event.getFarPlaneDistance() < mc.options.getEffectiveRenderDistance() * 16 * .7f) return;
+        event.setNearPlaneDistance(Mth.lerp(clear, event.getNearPlaneDistance(), fogStart(mc)));
+        setFog = Mth.lerp(clear, event.getFarPlaneDistance(), fogEnd(mc));
+        event.setFarPlaneDistance(setFog);
+        event.setFogShape(FogShape.CYLINDER);
+        event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    static void draw(RenderLevelStageEvent event) {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS) { realFog = RenderSystem.getShaderFogEnd(); return; }
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
+            if (SmpLodQa.ON) SmpLodQa.frame();
+            for (int n = 0; n < 4 && !UPLOADS.isEmpty(); n++) UPLOADS.poll().run();
+        }
+        // O Iris nao deixa shader de fora desenhar no meio do quadro. Com pacote ativo a vista entra depois da
+        // composicao dele, atras de tudo o que ja tem profundidade.
+        boolean pack = shaderpack();
+        if (event.getStage() != (pack ? RenderLevelStageEvent.Stage.AFTER_LEVEL : RenderLevelStageEvent.Stage.AFTER_SKY)) return;
+        var mc = Minecraft.getInstance();
+        if (!active() || mc.level == null || mc.level != world || water == null || event.getCamera().getFluidInCamera() != FogType.NONE) return;
+        var eye = event.getCamera().getPosition();
+        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        float sun = Math.clamp(Mth.cos(mc.level.getSunAngle(partial)) * 2 + .5f, 0, 1);
+        // A noite do jogo e azulada, nao preta: medida na agua de verdade.
+        float wetSky = 1 - .3f * mc.level.getRainLevel(partial);
+        float lr = (.21f + .79f * sun) * wetSky, lg = (.20f + .80f * sun) * wetSky, lb = Math.min(1, (.29f + .74f * sun) * wetSky);
+        int cut = near(mc);
+        float start = fogStart(mc), end = fogEnd(mc);
+        // Mesma camera do jogo, com o fundo logo atras do que os chunks escrevem: nunca passa na frente deles.
+        var projection = new Matrix4f(event.getProjectionMatrix()).m22(-1f).m32(-.09f);
+        var fog = RenderSystem.getShaderFogColor();
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthFunc(515);
+        RenderSystem.enableCull();
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.depthMask(true);
+        float[] real = null;
+        if (pack) {
+            mc.getMainRenderTarget().bindWrite(false);
+            if (wet > .5f && eye.y > 62.8) SmpLodSea.sample(mc, eye, event.getCamera().getYRot(), event.getModelViewMatrix(), event.getProjectionMatrix(), cut);
+            real = SmpLodSea.color();
+        }
+        var old = RenderSystem.getShaderColor().clone();
+        RenderSystem.setShaderColor(lr, lg, lb, clear);
+        shader.setDefaultUniforms(VertexFormat.Mode.QUADS, event.getModelViewMatrix(), projection, mc.getWindow());
+        RenderSystem.setShaderColor(old[0], old[1], old[2], old[3]);
+        shader.safeGetUniform("FogColor").set(fog[0], fog[1], fog[2], 1);
+        shader.safeGetUniform("Through").set(pack ? 1f : 0f);
+        shader.apply();
+        try {
+            if (wet > .01f && eye.y > 62.8) {
+                if (sea == null) sea = disc();
+                RenderSystem.depthMask(false);
+                RenderSystem.disableCull();
+                if (real != null) send("ColorModulator", real[0], real[1], real[2], clear * wet);
+                else send("ColorModulator", water[0] * .74f * lr, water[1] * .74f * lg, water[2] * .80f * lb, clear * wet);
+                send("Reach", 0, start, end, 1e6f);
+                haze(1, 1);
+                send("Sea", (mc.level.getGameTime() % 24000 + partial) / 20f + .01f, (float) (eye.x % 4096), (float) (eye.z % 4096));
+                send("Offset", 0, (float) (62.86 - eye.y), 0);
+                sea.bind();
+                sea.draw();
+                send("Sea", 0, 0, 0);
+                send("ColorModulator", lr, lg, lb, clear);
+                RenderSystem.enableCull();
+                RenderSystem.depthMask(true);
+            }
+            boolean soft = pack || clear < .996f;
+            giants(eye, cut, start, soft);
+            select(eye, cut, event);
+            band(cut, start, end, SmpLod.RANGE, 1, FADE);
+            for (var p : SHOWN) if (!soft && !p.fading) patch(p, eye, cut, start, end);
+            twice(() -> { for (var p : SHOWN) if (soft || p.fading) patch(p, eye, cut, start, end); });
+        } finally {
+            shader.clear();
+            VertexBuffer.unbind();
+            RenderSystem.colorMask(true, true, true, true);
+            RenderSystem.enableCull();
+            RenderSystem.depthMask(true);
+            RenderSystem.disableBlend();
+        }
+    }
+
+    /** Primeiro so a profundidade, depois a cor: a transparencia da nevoa nunca mostra o avesso do proprio morro. */
+    private static void twice(Runnable draw) {
+        RenderSystem.colorMask(false, false, false, false);
+        draw.run();
+        RenderSystem.colorMask(true, true, true, true);
+        draw.run();
+    }
+
+    /** So o que esta sumindo precisa da passada extra de profundidade. */
+    private static void once(VertexBuffer mesh, boolean fading) {
+        mesh.bind();
+        if (fading) twice(mesh::draw);
+        else mesh.draw();
+    }
+
+    private static java.lang.invoke.MethodHandle iris;
+    private static boolean irisChecked;
+
+    private static boolean shaderpack() {
+        if (!irisChecked) {
+            irisChecked = true;
+            try {
+                var api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+                var one = api.getMethod("getInstance").invoke(null);
+                iris = java.lang.invoke.MethodHandles.publicLookup().unreflect(api.getMethod("isShaderPackInUse")).bindTo(one);
+            } catch (ReflectiveOperationException | LinkageError e) { iris = null; }
+        }
+        if (iris == null) return false;
+        try { return (boolean) iris.invoke(); } catch (Throwable e) { return false; }
+    }
+
+    private static void giants(Vec3 eye, int cut, float start, boolean soft) {
+        var town = SmpSkylineClient.mesh(Math.hypot(eye.x, eye.z));
+        if (town != null && Math.hypot(eye.x, eye.z) < SmpSkyline.RANGE + 340) {
+            band(cut, start, SmpSkyline.RANGE * 1.25f, SmpSkyline.RANGE, .85f, 260);
+            send("Offset", (float) -eye.x, (float) -eye.y, (float) -eye.z);
+            once(town, soft || Math.hypot(eye.x, eye.z) > SmpSkyline.RANGE - 260 - SmpSkyline.HALF * 1.42);
+        }
+        for (var m : MARKS.values()) {
+            double d = Math.hypot(m.midX - eye.x, m.midZ - eye.z);
+            if (d > m.range + 700) continue;
+            for (int part = 0; part < 2; part++) {
+                if (m.mesh[part] == null) continue;
+                band(part == 0 ? cut : Math.max(cut, SmpLod.RANGE - 70), start, m.range * 1.2f, m.range, .84f, m.range * .3f);
+                send("Offset", (float) (m.x - eye.x), (float) (SmpLod.BASE - eye.y), (float) (m.z - eye.z));
+                once(m.mesh[part], soft || d > m.range * .7f - 250);
+            }
+        }
+    }
+
+    private static void band(float near, float start, float end, float range, float haze, float fade) {
+        send("Reach", near, start, end, range);
+        haze(haze, fade);
+    }
+
+    private static final java.util.ArrayList<Patch> SHOWN = new java.util.ArrayList<>();
+
+    /** Escolhe os pedacos do quadro e manda montar os que mudaram, poucos por vez. */
+    private static void select(Vec3 eye, int cut, RenderLevelStageEvent event) {
+        int jobs = 0;
+        SHOWN.clear();
+        for (var p : PATCHES.values()) {
+            double dx = Math.max(0, Math.abs((p.x + .5) * TILE - eye.x) - TILE / 2.), dz = Math.max(0, Math.abs((p.z + .5) * TILE - eye.z) - TILE / 2.), d = Math.hypot(dx, dz);
+            if (d > SmpLod.RANGE + 80) continue;
+            if (p.dirty && !p.building && jobs < 3) {
+                jobs++;
+                p.dirty = false;
+                p.building = true;
+                build(p);
+            }
+            p.fading = d + 91 > SmpLod.RANGE - FADE;
+            p.shown = d < 230 && p.fine != null || p.coarse == null ? p.fine : p.coarse;
+            if (d > SmpLod.RANGE || p.shown == null || !p.open && d + 91 < cut) continue;
+            if (event.getFrustum().isVisible(new AABB(p.x * TILE, SmpLod.BASE, p.z * TILE, p.x * TILE + TILE, SmpLod.BASE + p.highest + 2, p.z * TILE + TILE))) SHOWN.add(p);
+        }
+    }
+
+    /** Largura da faixa em que uma ilha some. */
+    private static final int FADE = 90;
+
+    private static void patch(Patch p, Vec3 eye, int cut, float start, float end) {
+        send("Reach", p.open ? 0 : cut, start, end, SmpLod.RANGE);
+        send("Offset", (float) (p.x * TILE - eye.x), (float) (SmpLod.BASE - eye.y), (float) (p.z * TILE - eye.z));
+        p.shown.bind();
+        p.shown.draw();
+    }
+
+    private static void build(Patch p) {
+        var copy = new SmpLod.Tile(p.x, p.z);
+        int high = 0;
+        for (int k = 0; k < N * N; k++) {
+            copy(p.tile, k, copy, k);
+            high = Math.max(high, Math.max(SmpLod.lift(copy.top()[k]), SmpLod.lift(copy.crown()[k])));
+        }
+        p.highest = high;
+        int at = epoch;
+        later(() -> {
+            mesh(o -> columns(o, copy, 1), at, vb -> { if (p.fine != null) p.fine.close(); p.fine = keep(p, vb); });
+            mesh(o -> columns(o, copy, 2), at, vb -> { if (p.coarse != null) p.coarse.close(); p.coarse = keep(p, vb); p.building = false; });
+        });
+    }
+
+    /** O pedaco pode ter saido do mapa enquanto a malha era montada. */
+    private static VertexBuffer keep(Patch p, VertexBuffer vb) {
+        if (PATCHES.get(ChunkPos.asLong(p.x, p.z)) == p) return vb;
+        if (vb != null) vb.close();
+        return null;
+    }
+
+    private static void haze(float most, float fade) {
+        var u = shader.getUniform("Haze");
+        if (u == null) return;
+        u.set(most, fade);
+        u.upload();
+    }
+
+    private static void send(String name, float a, float b, float c) {
+        var u = shader.getUniform(name);
+        if (u == null) return;
+        u.set(a, b, c);
+        u.upload();
+    }
+
+    private static void send(String name, float a, float b, float c, float d) {
+        var u = shader.getUniform(name);
+        if (u == null) return;
+        u.set(a, b, c, d);
+        u.upload();
+    }
+
+    private static VertexBuffer disc() {
+        try (var memory = new ByteBufferBuilder(1 << 16)) {
+            var o = new BufferBuilder(memory, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+            int[] rings = {0, 40, 90, 160, 260, 400, 650, 1100, 2400};
+            for (int r = 0; r + 1 < rings.length; r++) for (int k = 0; k < 48; k++) {
+                double a = k * Math.PI / 24, b = (k + 1) * Math.PI / 24;
+                for (var p : new double[][]{{a, rings[r]}, {b, rings[r]}, {b, rings[r + 1]}, {a, rings[r + 1]}})
+                    o.addVertex((float) (Math.cos(p[0]) * p[1]), 0, (float) (Math.sin(p[0]) * p[1])).setColor(-1);
+            }
+            var vb = new VertexBuffer(VertexBuffer.Usage.STATIC);
+            vb.bind();
+            vb.upload(o.buildOrThrow());
+            return vb;
+        }
+    }
+
+    /** Numeros para o QA: pedacos guardados, desenhaveis e marcos. */
+    static String stats() {
+        return "LOD pedacos=" + PATCHES.size() + " vistos=" + PATCHES.values().stream().filter(p -> p.seen != 0).count() + " quadrados=" + SHOWN.stream().mapToInt(p -> QUADS.getOrDefault(p.shown, 0)).sum() + " marcos=" + MARKS.entrySet().stream().map(e -> e.getKey() + ":" + (QUADS.getOrDefault(e.getValue().mesh[0], 0) + QUADS.getOrDefault(e.getValue().mesh[1], 0))).toList() + " claro=" + clear + " mar=" + wet + " nevoa=" + realFog + " capital=" + SmpSkylineClient.quads();
+    }
+
+    @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    static final class Setup {
+        @SubscribeEvent
+        static void shaders(RegisterShadersEvent event) throws java.io.IOException {
+            event.registerShader(new ShaderInstance(event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "lod"), DefaultVertexFormat.POSITION_COLOR), s -> shader = s);
+        }
+    }
+}

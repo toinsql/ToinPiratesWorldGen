@@ -79,3 +79,14 @@ Mantidos o cais do acervo, o castelo sem neve e os postos. Nos segmentos externo
 Quatro peças de mods instalados, comparadas nos dois ângulos do catálogo local. MVS 1.21.0 fornece a torre de vigia de 13 × 27 × 13, o acampamento de 9 × 3 × 6 e o memorial de 9 × 7 × 9. Dungeons and Taverns fornece a forja em ruínas de 13 × 15 × 14. A alternativa Stonewatch do Structure Pack ficou fora, pois a torre instalada já oferece vigia e escala compatíveis. Os caminhos e o núcleo da corte conservam os destinos anteriores. O sorteio procura terreno de apoio de até um bloco de desnível nas encostas a 112–238 blocos do centro da corte e mantém distância dos outros postos. Cada peça entra antes da vegetação, com proteção pontual dos blocos e da passagem sob cobertura.
 
 O importador local confere as quatro fontes e acrescenta os modelos a uma cópia privada da biblioteca de Salmoura. Nenhum binário do mod externo entra no commit. 'compileJava processResources' passou em fonte extraída de e0e8422 com o patch. JSON e importação passaram. No QA, confirmar quatro implantações únicas, apoio, entradas livres e conservação dos espaços florestais entre elas. Reaproveitar as provas das duas linhas de tiro, da vila e do castelo.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O último reino de Salmoura caiu para saqueadores. O cofre real ainda não foi aberto.
+
+- Desafio: Caçar pillager, vindicator, witch 14. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:gold_claymore`.
+- Minérios: minecraft:gold_ore, minecraft:iron_ore.
+- Moradores na superfície: minecraft:zombie, minecraft:skeleton, minecraft:pillager, minecraft:vindicator, minecraft:witch, minecraft:ravager.
+<!-- /motivo -->

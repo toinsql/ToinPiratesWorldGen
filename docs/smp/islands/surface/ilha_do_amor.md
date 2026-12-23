@@ -48,3 +48,14 @@ A ficha pede sair do coreto a pé por lados opostos até o apiário e o piqueniq
 Preservados coreto, apiário e piquenique, agora antes da flora. Bosque de cerejeiras nas manchas livres do roseiral e seis descobertas: parque, jardim com lago de 36 células de água, fonte com flores Create LTAB, poço vinhoso MVS, chalé de prado, jardim ibérico. Preferir a queda d'água em nascente naturalmente confinada numa encosta costeira, sem escavar ou nivelar; caso o terreno não ofereça encaixe, manter o lago do jardim. Conferir luz, rosas, continuidade do bosque, água, trilhas e acesso aos três pontos originais.
 
 Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.1, Towns and Towers 1.13.11 e Create LTAB 4.1.1, conforme tools/ilha02_flash_assets.py). Hash de cada NBT conferido com o catálogo local e 33 modelos inspecionados nos dois ângulos; prévias e medidas em F:/Minecraft/PiratesWorldGen/ilha-02-flash-build/build/flash-views-*.jpg e flash-assets-final.log, além de amor-alternativas.jpg. Extração privada apenas de estados de blocos, sem NBT de inventários ou entidade, sem ativar pools. A biblioteca do autor (755 arquivos) foi conferida recursivamente. Verificações Java e recursos no F: concluídas. Implantação no mundo, integridade e aprovação visual cabem à principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Dois piratas rivais esconderam aqui a promessa que fizeram. As flores marcam o caminho.
+
+- Desafio: Coletar minecraft:rose_bush 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:totem_of_undying`.
+- Minérios: nenhum.
+- Moradores na superfície: naturalist:butterfly, minecraft:bee, alexsmobs:hummingbird, naturalist:firefly, luminousworld:cherry_rose.
+<!-- /motivo -->

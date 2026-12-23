@@ -43,7 +43,7 @@ final class SmpAuditQa {
         if (OUT == null || OUT.isBlank()) return;
         var server = event.getServer();
         for (var phase : List.<Map.Entry<String, Callable<Object>>>of(Map.entry("registries", () -> registries(server)),
-                Map.entry("islands", () -> islands(server)), Map.entry("census", () -> census(server)), Map.entry("contents", () -> contents(server)))) {
+                Map.entry("islands", () -> islands(server)), Map.entry("census", () -> census(server)), Map.entry("contents", () -> contents(server)), Map.entry("mission", () -> mission(server)), Map.entry("cumes", () -> cumes(server)))) {
             String only = System.getenv("PIRATES_QA_AUDIT_PHASES");
             if (only != null && !List.of(only.split(",")).contains(phase.getKey())) continue;
             long t = System.currentTimeMillis();
@@ -120,6 +120,129 @@ final class SmpAuditQa {
         var dims = ra.registryOrThrow(Registries.LEVEL_STEM).keySet().stream().map(Object::toString).sorted().toList();
         return Map.of("entities", entities, "biomes", biomes, "sets", sets, "structures", structures, "ores", ores, "pools", pools, "dimensions", dims,
                 "mods", net.neoforged.fml.ModList.get().getMods().stream().map(m -> m.getModId() + " " + m.getVersion()).sorted().toList());
+    }
+
+    /** O ponto mais alto que se ve nas ilhas com desafio de subida, pelo mesmo estimador do LOD, e quanto ele custa. */
+    private static Object cumes(MinecraftServer server) {
+        var gen = generator(server);
+        var out = new TreeMap<String, Object>();
+        long stop = System.currentTimeMillis() + 50_000;
+        // A conta compartilhada tem de dar exatamente o mesmo chao que a conta isolada de cada coluna.
+        var state = RandomState.create(gen.generatorSettings().value(), server.registryAccess().lookupOrThrow(Registries.NOISE), SEED);
+        var land = gen.naturalBiomes().chart().findSite("ilha_dos_campos").island();
+        var others = List.of("montanhas_de_gelo", "ilha_do_farol", "castelo_negro", "ilha_dos_papagaios").stream().map(n -> gen.naturalBiomes().chart().findSite(n).island()).toList();
+        var together = new SmpRouteHeights(gen, HEIGHT, state);
+        var dice = new java.util.SplittableRandom(7);
+        int differ = 0, checked = 0;
+        long shared = 0, alone = 0;
+        for (long until = System.currentTimeMillis() + 15_000; System.currentTimeMillis() < until && checked < 1500; checked++) {
+            // Metade em Campos, metade em montanhas e outras ilhas naturais, contra o gerador do jogo.
+            var where = checked % 2 == 0 ? land : others.get(checked / 2 % others.size());
+            int x = where.x() + (int) ((checked % 2 == 0 ? 0 : -.2) * where.radius()) + dice.nextInt(-90, 90), z = where.z() + (int) (where.radius() * (checked % 2 == 0 ? .75 : .1)) + dice.nextInt(-90, 90);
+            long a = System.nanoTime();
+            int one = together.at(x, z);
+            long b = System.nanoTime();
+            if (one != Math.max(63, gen.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, HEIGHT, state) - 1)) differ++;
+            shared += b - a;
+            alone += System.nanoTime() - b;
+        }
+        out.put("_alturas_compartilhadas", Map.of("colunas", checked, "diferentes", differ, "us_compartilhada", shared / 1000 / checked, "us_isolada", alone / 1000 / checked));
+        long planned = System.nanoTime();
+        var campos = SmpFieldsCoast.plan(gen, gen.naturalBiomes().chart().findSite("ilha_dos_campos").island(), HEIGHT,
+                RandomState.create(gen.generatorSettings().value(), server.registryAccess().lookupOrThrow(Registries.NOISE), SEED));
+        out.put("_campos", (campos == null ? "sem celeiro" : campos.barn().x() + "," + campos.barn().y() + "," + campos.barn().z()) + " em " + (System.nanoTime() - planned) / 1_000_000 + " ms");
+        var random = RandomState.create(gen.generatorSettings().value(), server.registryAccess().lookupOrThrow(Registries.NOISE), SEED);
+        // Precisao: a altura rapida do LOD contra a do gerador, em 300 pontos de terra natural.
+        var quick = NaturalNoise.preview(gen.naturalBiomes(), random);
+        var rng = new SplittableRandom(SEED);
+        var gaps = new ArrayList<Integer>();
+        long fast = 0, slow = 0;
+        for (int n = 0; n < 60_000 && gaps.size() < 300; n++) {
+            int x = rng.nextInt(-36000, 36000), z = rng.nextInt(-36000, 36000);
+            if (gen.naturalBiomes().coastDistance(x, z) < 6 || SmpTerrain.custom(gen.naturalBiomes(), x, z) || SmpRemake.of(gen.naturalBiomes(), gen.naturalBiomes().layout().cellAt(x, z)) != null) continue;
+            long a = System.nanoTime();
+            int q = quick.applyAsInt(x, z);
+            long b = System.nanoTime();
+            int h = gen.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, HEIGHT, random) - 1;
+            fast += b - a;
+            slow += System.nanoTime() - b;
+            gaps.add(Math.abs(q - h));
+        }
+        gaps.sort(null);
+        if (!gaps.isEmpty()) out.put("_precisao", Map.of("pontos", gaps.size(), "mediana", gaps.get(gaps.size() / 2), "p90", gaps.get(gaps.size() * 9 / 10), "maior", gaps.getLast(), "us_rapida", fast / 1000 / gaps.size(), "us_exata", slow / 1000 / gaps.size()));
+        for (var site : gen.naturalBiomes().chart().sites().toList()) {
+            var trial = SmpPurpose.trial(site.definition().id());
+            if (site.definition().repeatable() || trial == null || !trial.tipo().equals("topo") || System.currentTimeMillis() > stop) continue;
+            var i = site.island();
+            int most = 0, tiles = 0;
+            long t0 = System.nanoTime();
+            for (int tx = (i.x() - 130) >> 6; tx <= (i.x() + 130) >> 6; tx++) for (int tz = (i.z() - 130) >> 6; tz <= (i.z() + 130) >> 6; tz++, tiles++) {
+                var tile = SmpLod.estimate(server.overworld(), gen, random, tx, tz);
+                for (int k = 0; k < 256; k++) most = Math.max(most, SmpLod.BASE + Math.max(SmpLod.lift(tile.top()[k]), SmpLod.lift(tile.crown()[k])));
+            }
+            out.put(site.definition().id(), Map.of("meta", trial.n(), "visto", most, "ms_por_pedaco", Math.round((System.nanoTime() - t0) / 1e5 / tiles) / 10.0));
+        }
+        return out;
+    }
+
+    /** Lugar dos tesouros, valor por ilha e o filtro de loot em cada mar. */
+    private static Object mission(MinecraftServer server) {
+        var gen = generator(server);
+        var src = gen.naturalBiomes();
+        var chart = src.chart();
+        var random = RandomState.create(gen.generatorSettings().value(), server.registryAccess().lookupOrThrow(Registries.NOISE), SEED);
+        var out = new TreeMap<String, Object>();
+        var tops = new TreeMap<String, Object>();
+        var treasure = new TreeMap<String, Object>();
+        var grades = new TreeMap<String, double[]>();
+        int[] kept = new int[2];
+        for (var site : chart.sites().toList()) {
+            var def = site.definition();
+            var i = site.island();
+            double g = chart.grade(i.x(), i.z());
+            grades.merge(def.sea(), new double[]{g, g}, (a, b) -> new double[]{Math.min(a[0], b[0]), Math.max(a[1], b[1])});
+            if (def.repeatable()) kept[SmpTreasures.holds(chart, i) ? 1 : 0]++;
+            else {
+                var spot = SmpTreasures.spot(src, i);
+                if (spot != null) treasure.put(def.id(), Map.of("inland", (int) i.interior(spot.getMiddleBlockX(), spot.getMiddleBlockZ()), "pista", SmpTreasures.clue(i, spot), "valor", Math.round(g * 10) / 10.0));
+                var trial = SmpPurpose.trial(def.id());
+                if (trial == null) tops.put(def.id(), "SEM MOTIVO");
+                else if (trial.tipo().equals("topo") || trial.tipo().equals("fundo")) {
+                    tops.put(def.id(), Map.of("tipo", trial.tipo(), "meta", trial.n()));
+                }
+            }
+        }
+        out.put("alturas", tops);
+        out.put("tesouros", treasure);
+        out.put("repetiveis_com_tesouro", kept);
+        out.put("valor_por_mar", grades);
+        var loot = new TreeMap<String, Object>();
+        var level = server.overworld();
+        var tables = server.reloadableRegistries().getKeys(Registries.LOOT_TABLE).stream().filter(SmpLoot::filtered).sorted().toList();
+        out.put("tabelas_filtradas", tables.size());
+        for (var where : List.of("ilha_dos_campos", "ilha_real_dominada", "montanhas_de_gelo", "ilha_do_vulcao", "ilha_do_warden", "far_islands", "porto_celeste", "ilha_da_lua", "prisao_da_divindade")) {
+            var i = chart.findSite(where).island();
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+                    net.minecraft.world.phys.Vec3.ZERO).create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+            var before = new int[11];
+            var after = new int[11];
+            var strong = new TreeSet<String>();
+            var rng = new net.minecraft.world.level.levelgen.XoroshiroRandomSource(SEED);
+            for (var id : tables) try {
+                var table = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, id));
+                if (table.getParamSet() != net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST) continue;
+                for (int n = 0; n < 6; n++) {
+                    var list = new ArrayList<>(table.getRandomItems(params, SEED + n));
+                    list.forEach(s -> before[(int) Math.min(10, SmpLoot.level(s))]++);
+                    SmpLoot.adapt(list, src, i.x(), i.z(), rng);
+                    double max = chart.grade(i.x(), i.z()) + 1;
+                    list.forEach(s -> { after[(int) Math.min(10, SmpLoot.level(s))]++; if (SmpLoot.level(s) > max) strong.add(BuiltInRegistries.ITEM.getKey(s.getItem()).toString()); });
+                }
+            } catch (Throwable t) { strong.add("ERRO " + id + " " + t); }
+            loot.put(where, Map.of("valor", chart.grade(i.x(), i.z()), "antes", before, "depois", after, "reliquias", strong));
+        }
+        out.put("loot", loot);
+        return out;
     }
 
     private static Object islands(MinecraftServer server) {
@@ -218,13 +341,14 @@ final class SmpAuditQa {
             // Uma vez por estrutura em cada volta: sem isso as muito frequentes gastam o tempo das raras.
             Collections.shuffle(land, new Random(SEED));
             Collections.shuffle(sea, new Random(SEED));
-            queues.add(new java.util.ArrayDeque<>(land));
+            // Amostra espalhada pelo mapa: basta para saber se a estrutura nasce, e cabe em um minuto.
+            queues.add(new java.util.ArrayDeque<>(land.subList(0, Math.min(land.size(), 260))));
             queues.add(new java.util.ArrayDeque<>(sea.subList(0, Math.min(sea.size(), 700))));
         }
         queues.removeIf(java.util.ArrayDeque::isEmpty);
         while (!queues.isEmpty()) queues.removeIf(q -> { jobs.add(q.poll()); return q.isEmpty(); });
         LogUtils.getLogger().warn("SMP audit census jobs={} sets={}", jobs.size(), state.possibleStructureSets().size());
-        long end = System.currentTimeMillis() + 420_000;
+        long end = System.currentTimeMillis() + 55_000;
         var skipped = new AtomicInteger();
         var late = new ConcurrentHashMap<String, AtomicInteger>();
         try (var pool = Executors.newFixedThreadPool(3)) {
@@ -247,6 +371,7 @@ final class SmpAuditQa {
                         if (name.startsWith("skyarena:")) continue;
                         var start = st.generate(ra, gen, gen.getBiomeSource(), random, templates, state.getLevelSeed(), j.cp, 0, HEIGHT, st.biomes()::contains);
                         if (!start.isValid()) continue;
+                        if (chart.atlas.islets() && SmpGrades.structure(ResourceLocation.parse(name)) > chart.grade(j.cp.getMiddleBlockX(), j.cp.getMiddleBlockZ())) return;
                         if (NaturalChunkGenerator.isVillage(ResourceLocation.parse(name).getPath()) && !gen.safeVillageFootprint(HEIGHT, random, start.getBoundingBox())) return;
                         found.computeIfAbsent(j.where, k -> new ConcurrentHashMap<>()).computeIfAbsent(name, k -> new AtomicInteger()).incrementAndGet();
                         return;
@@ -262,7 +387,7 @@ final class SmpAuditQa {
         result.put("skippedSets", late);
         result.put("errors", errors);
         result.put("sets", state.possibleStructureSets().stream().map(SmpAuditQa::id).sorted().toList());
-        result.put("hell", SmpHellStructures.audit(gen, ra, state, templates, 150_000));
+        if (System.getenv("PIRATES_QA_AUDIT_HELL") != null) result.put("hell", SmpHellStructures.audit(gen, ra, state, templates, 150_000));
         return result;
     }
 

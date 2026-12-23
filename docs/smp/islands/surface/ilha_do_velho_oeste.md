@@ -20,3 +20,14 @@
 - `velho_oeste_rebanho` · 7 x 10 x 8 · t_and_t-fabric-neoforge-1.13.11.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O xerife morreu e o cartaz ficou. O bandido volta a cada lua.
+
+- Desafio: Vencer o campeão lw:savannah_skeleton Xerife_Sem_Estrela. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `musketmod:pistol`.
+- Minérios: minecraft:gold_ore.
+- Moradores na superfície: minecraft:horse, alexsmobs:roadrunner, luminousworld:savannah_zombie.
+<!-- /motivo -->

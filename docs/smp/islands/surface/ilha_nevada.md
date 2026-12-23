@@ -8,3 +8,14 @@
 - **Prova de conclusão.** Encontrar a torre desde o mar, ver passagens livres nos abrigos e confirmar as seis implantações sem suprimir mata fora das peças.
 
 Fonte da composição em `docs/smp/references/conceitos/ilha_nevada.jpg`. A origem por peça está em `tools/outer_ilha_01.py`. As duas vistas de cada NBT foram exportadas localmente antes do QA da principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Os sinos da nevasca guiam ou enganam. O zinco daqui move a primeira máquina de latão.
+
+- Desafio: Minerar create:zinc_ore, create:deepslate_zinc_ore 10. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `create:potato_cannon`.
+- Minérios: create:zinc_ore, minecraft:coal_ore.
+- Moradores na superfície: naturalist:mammoth, alexsmobs:tusklin, minecraft:rabbit.
+<!-- /motivo -->

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tpirateswg:larimar",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:mar_salmoura",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:polo_americio",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:polo_selenio",
+      "required": false
+    }
+  ]
+}

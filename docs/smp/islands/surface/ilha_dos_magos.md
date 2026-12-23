@@ -22,3 +22,14 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 - `magos_cristal` · MoogsVoyagerStructures-universal-1.21-5.2.1.jar · `data/mvs/structure/1_21_0/crystal/base.nbt` · 14×29×15 · prévia `2684abfa`.
 - `magos_cais` · DungeonsArise-1.21.1-2.1.68-release.jar · `data/dungeons_arise/structure/fishing_hut/fishing_hut_main.nbt` · 21×14×17 · prévia `86f23f85`.
 - `magos_portal` · create_ltab-4.1.1.jar · `data/create_ltab/structure/ruins/ruin22.nbt` · 34×15×28 · prévia `d2c6f808`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Uma academia que perdeu o reitor. Lápis-lazúli e tinta rara saem do porão dela.
+
+- Desafio: Caçar witch, vex 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `irons_spellbooks:rotten_spell_book`.
+- Minérios: minecraft:lapis_ore.
+- Moradores na superfície: minecraft:witch, alexsmobs:potoo, minecraft:rabbit.
+<!-- /motivo -->

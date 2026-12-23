@@ -19,3 +19,14 @@ O QA da revisão 02A mostrou arena pequena e escura. A arena branca-dourada de 0
 ## QA2 · APROVADA, restauração exata
 
 Prancha _QA2_1, whb54818 → 6hjnppjo, base e30c6fb: coliseu branco-ouro aprovado pela principal. A versão 02C tinha ampliado a arena antes da resposta, mas não foi integrada nessa rodada. Restauro o perfil, arena e arsenal da versão 1845251 efetivamente testada, sem alteração dos blocos, para manter a aprovação. Reteste excluído.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Aqui se decide quem merece subir. A plateia é feita de vento.
+
+- Desafio: Caçar monstros 16. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:tempest`.
+- Minérios: minecraft:lapis_ore.
+- Moradores na superfície: minecraft:goat, minecraft:breeze.
+<!-- /motivo -->

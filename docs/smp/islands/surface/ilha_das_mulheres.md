@@ -52,3 +52,14 @@ A torre, os lotes da povoação, o cais e os suportes da pista entram antes da d
 Cinco peças vêm da vila japonesa de floresta florida de Towns and Towers, com duas vistas de catálogo conferidas por peça. Entraram a torre de santuário de 9 × 13 × 9, o jardim de encosta de 10 × 6 × 12, o posto de flechas de 9 × 7 × 9, o posto de mapas de 9 × 8 × 7 e o estábulo da trilha de 7 × 7 × 8. O segundo jardim com fundo de lago foi descartado para manter o terreno. Origens e hashes em `tools/ilha_das_mulheres_flash.json`.
 
 No mundo, subir do cais à oficina, conferir copas e flores, atravessar o interior dos lotes, demonstrar os três disparos e visitar as cinco descobertas nos arredores. Os encaixes sorteados deixam as árvores naturais entre as peças.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Uma vila de arqueiras que só vende arco bom a quem prova a mira.
+
+- Desafio: Caçar monstros 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:crossbow`.
+- Minérios: nenhum.
+- Moradores na superfície: naturalist:deer, naturalist:turkey, alexsmobs:blue_jay, minecraft:bee.
+<!-- /motivo -->

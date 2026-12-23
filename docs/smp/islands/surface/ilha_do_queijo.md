@@ -25,3 +25,14 @@ Roda amarela com uma fatia ausente. A abertura sul deve revelar galerias e ponto
 As listas indicam permissão. Confirmar os blocos, a fauna e os acessos em mundo descartável. [Seleção das peças](../ESTRUTURAS.md) e [resultados do lote](../../qa/reports/QA_SALMOURA.md).
 
 [Revisão futura](../REPAGINACOES.md) · Preservar o concreto. Revisitar galerias, bocas de túnel, distribuição dos furos, ratos e recompensa alimentar.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Os ratos cavaram a ilha inteira atrás de um queijo que nunca acharam.
+
+- Desafio: Caçar na:rat 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:chef_hat`.
+- Minérios: croptopia:salt_ore.
+- Moradores na superfície: naturalist:rat, minecraft:pig, naturalist:mole.
+<!-- /motivo -->

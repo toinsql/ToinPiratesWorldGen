@@ -44,3 +44,14 @@ A inspeção do NBT mostrou dois paralelepípedos expostos com ar acima (2,1) e 
 Manter tesouro de âmbar e piquenique prévios. Reforçar bosque florido em meio aos campos por árvores de cerejeira e carvalho florido nativos nas manchas livres. Adicionar ruína monumental de MVS 21 × 22 × 18, monumento vegetal 37 × 11 × 37, pilares de pedra, jardim de púlpito, fonte e templo em ruínas Towns and Towers. Preservar pedra musgosa dessas peças e seu tamanho integral. A aproximação sul favorece a ruína de maior altura e os outros destinos variam por seed. Conferir chegada, vegetação, passagem pelo conjunto e o tesouro original.
 
 Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.1, Towns and Towers 1.13.11 e Create LTAB 4.1.1, conforme tools/ilha02_flash_assets.py). Hash de cada NBT conferido com o catálogo local e 33 modelos inspecionados nos dois ângulos; prévias e medidas em F:/Minecraft/PiratesWorldGen/ilha-02-flash-build/build/flash-views-*.jpg e flash-assets-final.log, além de amor-alternativas.jpg. Extração privada apenas de estados de blocos, sem NBT de inventários ou entidade, sem ativar pools. A biblioteca do autor (755 arquivos) foi conferida recursivamente. Verificações Java e recursos no F: concluídas. Implantação no mundo, integridade e aprovação visual cabem à principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Um jardim que ninguém plantou. As borboletas só aparecem em volta do que está enterrado.
+
+- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:lucky_scarf`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:rabbit, crittersandcompanions:ladybug, naturalist:hedgehog, naturalist:butterfly, luminousworld:monarch, luminousworld:spring_azure.
+<!-- /motivo -->

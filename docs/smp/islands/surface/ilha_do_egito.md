@@ -21,3 +21,14 @@
 - `egito_oficina` · 7 x 6 x 9 · t_and_t-fabric-neoforge-1.13.11.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A maldição é contada em areia. Os ladrões anteriores continuam de guarda.
+
+- Desafio: Caçar husk, lw:mummy, lw:red_mummy 12. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:superstitious_hat`.
+- Minérios: minecraft:gold_ore.
+- Moradores na superfície: minecraft:camel, luminousworld:mummy, naturalist:desert_scorpion.
+<!-- /motivo -->

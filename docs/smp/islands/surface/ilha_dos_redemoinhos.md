@@ -17,3 +17,14 @@
 - `redemoinhos_vigia` · 5 x 13 x 5 · sunken-spires-1.0.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Tudo o que afunda no norte passa por aqui. O fundo do redemoinho é um depósito de naufrágios.
+
+- Desafio: Mergulhar (segundos) 45. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `aquamirae:shell_horn`.
+- Minérios: nenhum.
+- Moradores na superfície: alexsmobs:seagull, alexsmobs:seal.
+<!-- /motivo -->

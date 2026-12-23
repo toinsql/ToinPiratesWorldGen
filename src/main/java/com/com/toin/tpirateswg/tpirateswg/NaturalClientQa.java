@@ -209,6 +209,10 @@ public final class NaturalClientQa {
       if (server == null || client.player == null || client.level == null
             || !server.getWorldPath(LevelResource.ROOT).normalize().getFileName().toString().equals(WORLD)) return;
 
+      if (SmpLodQa.ON) {
+         SmpLodQa.tick(client, server);
+         return;
+      }
       if (SmpSurvivalQa.ON) {
          SmpSurvivalQa.tick(client, server);
          return;

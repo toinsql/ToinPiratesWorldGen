@@ -93,3 +93,13 @@ A enseada do conceito exige água entre os colmos. O terreno da carta 2 agora ac
   1. **Florestamento muito ralo (`regions_unexplored:bamboo_log=7`, `bamboo_leaves=131`, `minecraft:bamboo=1467`):** (a) ordem invertida em `placeFlora` — sub-bosque e bambu fino rodavam *antes* das árvores e bloqueavam `above.isAir()`, impedindo `ruBamboo` e `jungle_tree`; (b) `shoreEdge` largo demais (`18±11`) + `inland < edge + 24` e `heartClearing=30` deixaram ~85% da ilha como gramado pelado. **Ajuste:** ordem corrigida (1º `ruBamboo` 5 tentativas em núcleo / 2 em médio a partir de `edge+8`, 2º `jungle_tree` 0.58/chunk nas encostas `score>=0.36`, 3º `minecraft:bamboo` **190 tentativas/chunk** em `OCEAN_FLOOR` com alturas **4–9 / 8–15 / 11–22**, 4º sub-bosque **64 tentativas/chunk**). `shoreEdge` ajustado para `8.5±4.5`, `creekOpen` para `5.5±2.5`, `heartClearing` para `20±4.5`. Simulação em 3 seeds (`2235`, `0`, `-117`): **~74–75% bambuzal em camadas** (dense 30–35%, mid 23–26%, edge 16–18%) e **~25–26% clareira/costa/riacho**.
   2. **Xadrez de cobblestone e represas de borda de chunk no riacho (`chao.png`, `panorama.png`):** `lx/lz ∈ [1..14]` deixava tiras cinzentas retas de 2 blocos em cada divisa de chunk, e `patch > -.35` criava ilhotas de grama dentro da água. **Ajuste:** removida a trava `interior` e o buraco por `patch`; `isSealedBasin` agora lê vizinhos cardinais diretamente via `WorldGenLevel` dentro do buffer 3×3 (sem `level.getChunk`, 100% livre de deadlock e vazamento). Leito natural trocado para `sand`/`gravel`/`mossy_cobblestone` (sem cobblestone cinza) com degraus musgosos naturais de 1 bloco (`moss_block`/`mossy_cobblestone`/`gravel`).
 
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Um bambuzal calmo onde o panda guarda a única madeira leve de Salmoura.
+
+- Desafio: Criar panda 1. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:rooted_boots`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:panda, crittersandcompanions:stick_bug, naturalist:dragonfly, luminousworld:hairstreak.
+<!-- /motivo -->

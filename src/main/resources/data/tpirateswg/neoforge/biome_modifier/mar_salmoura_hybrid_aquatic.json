@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hybrid_aquatic"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "tpirateswg:mar_salmoura",
+  "spawners": [
+    {
+      "type": "hybrid_aquatic:goldfish",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "hybrid_aquatic:pearlfish",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

@@ -17,3 +17,14 @@
 - `asa_camera` · 15 x 7 x 17 · dungeons-and-taverns-v4.4.4.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Aqui caiu a Asa da Ruína. O chão está doente e o guardião também.
+
+- Desafio: Caçar monstros 16. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:soulpyre`.
+- Minérios: irons_spellbooks:mithril_ore, minecraft:diamond_ore.
+- Moradores na superfície: undead_unleashed:dreadknight, alexscaves:brainiac.
+<!-- /motivo -->

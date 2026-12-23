@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tpirateswg:mar_heliotropio",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:mar_salmoura",
+      "required": false
+    }
+  ]
+}

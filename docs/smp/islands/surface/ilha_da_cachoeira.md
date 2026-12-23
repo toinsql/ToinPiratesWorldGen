@@ -21,3 +21,14 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 ## FLASH-SUP-UPGRADE-03
 
 `cachoeira_falesia_da_queda` · próprio, `tools/outer_ilha_03.py` · queda, patamar, escada e gruta com barril.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A queda leva ao céu. Quem sobe precisa de zinco para o motor e coragem para o resto.
+
+- Desafio: Subir até a altura 150. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `grapplemod:grappling_hook`.
+- Minérios: create:zinc_ore.
+- Moradores na superfície: minecraft:salmon, crittersandcompanions:otter, luminousworld:trout_fish, crittersandcompanions:dragonfly.
+<!-- /motivo -->

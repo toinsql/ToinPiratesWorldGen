@@ -1,0 +1,164 @@
+# mar: bioma | Nome | minerios | caverna
+@salmoura
+minecraft:birch_forest | Bétulas do Reino | c | -
+minecraft:flower_forest | Mata Florida | - | minecraft:lush_caves
+minecraft:sunflower_plains | Campo de Girassóis | u | -
+minecraft:cherry_grove | Alameda de Cerejeiras | - | -
+minecraft:meadow | Prado Alto | i | -
+minecraft:beach | Banco de Areia | s | -
+minecraft:mushroom_fields | Ilha dos Cogumelos | - | regions_unexplored:bioshroom_caves
+regions_unexplored:grassy_beach | Praia Gramada | s | -
+regions_unexplored:poppy_fields | Campo de Papoulas | - | -
+regions_unexplored:orchard | Pomar Selvagem | - | -
+regions_unexplored:willow_forest | Salgueiral | c | -
+regions_unexplored:deciduous_forest | Mata de Folhas Caídas | i | minecraft:dripstone_caves
+biomeswevegone:orchard | Pomar Abandonado | u | -
+biomeswevegone:allium_shrubland | Arbustos de Alho-Bravo | - | -
+biomeswevegone:temperate_grove | Bosque Temperado | c | -
+biomesoplenty:jacaranda_glade | Clareira de Jacarandás | - | -
+tpirateswg:cat_island | Ilha dos Gatos | - | -
+@larimar
+minecraft:snowy_taiga | Taiga Nevada | c | -
+minecraft:taiga | Taiga | i | -
+minecraft:grove | Bosque Gelado | - | -
+minecraft:old_growth_pine_taiga | Pinhal Antigo | u | -
+minecraft:old_growth_spruce_taiga | Abetos Antigos | c | minecraft:dripstone_caves
+minecraft:old_growth_birch_forest | Bétulas Altas | - | -
+minecraft:windswept_hills | Colinas do Vento | e | -
+minecraft:windswept_forest | Mata do Vento | z | -
+minecraft:windswept_gravelly_hills | Cascalho do Vento | i z | -
+minecraft:stony_shore | Costa de Pedra | u | -
+minecraft:snowy_beach | Praia Gelada | - | -
+minecraft:dark_forest | Floresta Negra | r | quark:glimmering_weald
+regions_unexplored:gravel_beach | Praia de Cascalho | i | -
+regions_unexplored:blackwood_taiga | Taiga de Madeira Negra | c | -
+regions_unexplored:boreal_taiga | Taiga Boreal | - | -
+regions_unexplored:cold_deciduous_forest | Mata Fria | z | -
+regions_unexplored:golden_boreal_taiga | Taiga Dourada | g | -
+regions_unexplored:old_growth_boreal_taiga | Boreal Antigo | - | -
+regions_unexplored:old_growth_golden_boreal_taiga | Lariços Dourados | g | -
+regions_unexplored:pine_taiga | Taiga de Pinheiros | c | -
+regions_unexplored:silver_birch_forest | Bétulas de Prata | l | -
+regions_unexplored:maple_forest | Bordos | - | -
+regions_unexplored:mauve_hills | Colinas Malva | l | -
+regions_unexplored:mountains | Montanhas do Norte | e i | minecraft:dripstone_caves
+regions_unexplored:steppe | Estepe Fria | u | -
+regions_unexplored:fen | Charco Frio | r | -
+biomesoplenty:aspen_glade | Clareira de Álamos | - | -
+biomesoplenty:bog | Turfeira | i | -
+biomesoplenty:coniferous_forest | Coníferas | c | -
+biomesoplenty:fir_clearing | Clareira de Abetos | z | -
+biomesoplenty:snowy_fir_clearing | Clareira Nevada | - | -
+biomesoplenty:highland | Terras Altas | r | -
+biomesoplenty:moor | Charneca | - | -
+biomesoplenty:maple_woods | Mata de Bordos | u | -
+biomeswevegone:aspen_boreal | Álamos do Norte | l | -
+biomeswevegone:coniferous_forest | Coníferas Velhas | i | -
+biomeswevegone:frosted_coniferous_forest | Coníferas de Geada | z | -
+biomeswevegone:maple_taiga | Taiga de Bordos | - | -
+biomeswevegone:zelkova_forest | Zelcovas | c | -
+@heliotropio
+minecraft:desert | Deserto | g | -
+minecraft:savanna | Savana | i | -
+minecraft:savanna_plateau | Platô da Savana | u | -
+minecraft:windswept_savanna | Savana Partida | e | -
+minecraft:sparse_jungle | Selva Rala | - | minecraft:lush_caves
+minecraft:bamboo_jungle | Selva de Bambu | - | minecraft:lush_caves
+minecraft:mangrove_swamp | Manguezal | r | -
+minecraft:swamp | Pântano | c | -
+minecraft:wooded_badlands | Mesas Arborizadas | g | -
+minecraft:eroded_badlands | Mesas Erodidas | g r | -
+minecraft:stony_peaks | Picos de Pedra Quente | e c | minecraft:dripstone_caves
+regions_unexplored:arid_mountains | Montanhas Áridas | u | -
+regions_unexplored:bayou | Baía dos Ciprestes | - | -
+regions_unexplored:joshua_desert | Deserto de Joshua | l | -
+regions_unexplored:magnolia_woodland | Magnólias | - | -
+regions_unexplored:old_growth_forest | Mata Velha | i | minecraft:lush_caves
+regions_unexplored:outback | Sertão Vermelho | f | -
+regions_unexplored:prairie | Pradaria | - | -
+regions_unexplored:shrubland | Cerrado | c | -
+regions_unexplored:sparse_redwoods | Sequoias Esparsas | - | -
+regions_unexplored:wisteria_grove | Glicínias | l | -
+biomesoplenty:dryland | Terra Seca | u | -
+biomesoplenty:dune_beach | Praia de Dunas | s | -
+biomesoplenty:floodplain | Várzea | - | -
+biomesoplenty:lush_desert | Oásis | g | -
+biomesoplenty:lush_savanna | Savana Verde | - | -
+biomesoplenty:overgrown_greens | Mato Alto | C | -
+biomesoplenty:rocky_shrubland | Arbustos de Pedra | i | -
+biomesoplenty:scrubland | Caatinga | r | regions_unexplored:redstone_caves
+biomesoplenty:shrubland | Arbustos | - | -
+biomesoplenty:jade_cliffs | Penhascos de Jade | e | -
+biomeswevegone:amaranth_grassland | Campo de Amarantos | - | -
+biomeswevegone:araucaria_savanna | Araucárias | c | -
+biomeswevegone:atacama_outback | Atacama | u f | -
+biomeswevegone:bayou | Igarapé | - | -
+biomeswevegone:crag_gardens | Jardins de Rocha | e | minecraft:lush_caves
+biomeswevegone:cypress_swamplands | Ciprestes Alagados | - | -
+biomeswevegone:cypress_wetlands | Brejo de Ciprestes | i | -
+biomeswevegone:firecracker_chaparral | Chaparral | r | -
+biomeswevegone:red_rock_peaks | Picos Vermelhos | u g | -
+biomeswevegone:sierra_badlands | Serra Rachada | g | -
+biomeswevegone:basalt_barrera | Barreira de Basalto | f | hybrid_aquatic:sulfuric_caves
+hybrid_aquatic:tide_pools | Poças de Maré | - | -
+tpirateswg:candy_land | Baía dos Doces | - | -
+@americio
+minecraft:snowy_plains | Planície Branca | d | -
+minecraft:snowy_slopes | Encosta Branca | i | -
+minecraft:frozen_peaks | Picos Congelados | e d | minecraft:dripstone_caves
+minecraft:ice_spikes | Espigões de Gelo | d | -
+minecraft:jagged_peaks | Picos Cortantes | e | -
+regions_unexplored:tundra | Tundra Rasteira | c | -
+biomesoplenty:tundra | Tundra de Musgo | - | -
+biomesoplenty:wintry_origin_valley | Vale da Origem Congelado | l | -
+biomeswevegone:cika_woods | Mata de Cika | r | -
+minecraft:frozen_river | Rio Congelado | - | -
+regions_unexplored:cold_river | Rio Frio | - | -
+minecraft:soul_sand_valley | Vale das Almas Perdidas | q | -
+@selenio
+biomesoplenty:marsh | Alagado Escuro | r | -
+biomesoplenty:pumpkin_patch | Roça de Abóboras | - | -
+regions_unexplored:pumpkin_fields | Aboboral | c | -
+biomesoplenty:old_growth_woodland | Mata Esquecida | i | biomesoplenty:spider_nest
+biomeswevegone:ebony_woods | Mata de Ébano | m | quark:glimmering_weald
+biomeswevegone:redwood_thicket | Sequoias Sombrias | - | -
+luminousworld:auburn_forest | Floresta Ruiva | u | -
+tpirateswg:mar_radioativo | Atol Contaminado | y | -
+regions_unexplored:inferno | Terra em Chamas | f | -
+regions_unexplored:mycotoxic_undergrowth | Fungos Venenosos | m | regions_unexplored:bioshroom_caves
+minecraft:crimson_forest | Floresta Carmesim | q | -
+minecraft:warped_forest | Floresta Distorcida | - | -
+minecraft:basalt_deltas | Deltas de Basalto | f d | -
+biomesoplenty:visceral_heap | Carne Viva | - | -
+@claro
+biomesoplenty:origin_valley | Vale da Origem | c | -
+regions_unexplored:alpha_grove | Bosque Alfa | i | -
+regions_unexplored:temperate_grove | Bosque Suspenso | - | -
+biomesoplenty:forested_field | Campo Arborizado | z | -
+biomesoplenty:prairie | Pradaria das Nuvens | - | -
+biomeswevegone:coconino_meadow | Prado Coconino | u | -
+minecraft:river | Nascente do Céu | p | -
+tpirateswg:birchnew | Bétulas do Céu | - | -
+tpirateswg:plainsnew | Planície do Céu | p | -
+@branco
+tpirateswg:snowytaiganew | Taiga das Nuvens | z | -
+tpirateswg:forestnew | Mata das Nuvens | - | -
+regions_unexplored:glistering_meadow | Prado Cintilante | l | -
+luminous_nether:fungal_plains | Planície de Fungos | - | -
+regions_unexplored:tropical_river | Cascata Quente | - | -
+regions_unexplored:muddy_river | Rio de Barro Suspenso | u | -
+hybrid_aquatic:tropical_river | Rio Tropical Suspenso | - | -
+biomesoplenty:undergrowth | Raízes do Avesso | r | -
+minecraft:forest | Mata Suspensa | i | -
+@afrodite
+minecraft:the_end | Pedra do Fim | - | -
+minecraft:end_highlands | Altos do Fim | d | -
+minecraft:end_midlands | Campos do Fim | - | -
+minecraft:end_barrens | Beira do Fim | - | -
+minecraft:small_end_islands | Cacos do Fim | e | -
+biomesoplenty:end_wilds | Mata do Fim | d | -
+biomesoplenty:end_reef | Recife do Fim | l | -
+biomesoplenty:end_corruption | Corrupção do Fim | g | -
+regions_unexplored:blackstone_basin | Bacia de Pedra Negra | q | -
+regions_unexplored:redstone_abyss | Abismo de Redstone | r | -
+minecraft:nether_wastes | Ermo Caído | n | -

@@ -113,3 +113,14 @@ Leituras e referências reabertas nesta rodada: `AGENTS.md`, `.agents/skills/pir
 4. **Patch mínimo rodada 2:** `tools/swarm_ilha_dos_estaleiros_abandonados.patch` (2 hunks, 1.239 bytes, dry-run Python OK contra o estado pós-rodada-1 em disco).
 
 **Verificações no próximo QA (`--mudanca "ilha_dos_estaleiros_abandonados=guindaste e turco assimétricos na boca sul, trapiches de madeira e lanternas no topo das nervuras; fundação ancorada na costa e proteção aérea na entrada de saw e wood_camp"`):** silhueta do guindaste/trapiches/alvenaria sem faixa de terra em `mar.png`, `destino.png` e `noite.png`, e visibilidade limpa das fachadas de `saw` e `wood_camp` em `posto-saw.png` e `posto-wood_camp.png`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Cascos pela metade e ferramentas largadas. Dali saem as primeiras peças de um navio de verdade.
+
+- Desafio: Coletar minecraft:copper_ingot 16. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `create:wrench`.
+- Minérios: minecraft:iron_ore, minecraft:copper_ore.
+- Moradores na superfície: alexsmobs:seagull, naturalist:crab, minecraft:turtle.
+<!-- /motivo -->

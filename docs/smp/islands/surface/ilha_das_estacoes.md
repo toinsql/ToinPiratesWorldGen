@@ -106,3 +106,14 @@ O piquenique torna-se uma das três peças únicas do plano, escolhido por seed 
 Preservar os quatro biomas e os três postos já aprovados em 9xh3du20. Acrescentar cinco encontros nos setores medidos pelo bioma efetivo (sem alterar o terreno): cabana e templo nórdicos no Inverno, chalé de bétula no Outono, casa de telhas japonesas na Primavera e fogueira MVS no Verão. Implantação anterior à vegetação, sem suprimir árvores em retângulos. Conferir o circuito e as cinco novas peças com a prova inédita.
 
 Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.1, Towns and Towers 1.13.11 e Create LTAB 4.1.1, conforme tools/ilha02_flash_assets.py). Hash de cada NBT conferido com o catálogo local e 33 modelos inspecionados nos dois ângulos; prévias e medidas em F:/Minecraft/PiratesWorldGen/ilha-02-flash-build/build/flash-views-*.jpg e flash-assets-final.log, além de amor-alternativas.jpg. Extração privada apenas de estados de blocos, sem NBT de inventários ou entidade, sem ativar pools. A biblioteca do autor (755 arquivos) foi conferida recursivamente. Verificações Java e recursos no F: concluídas. Implantação no mundo, integridade e aprovação visual cabem à principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Quatro estações ao mesmo tempo. Colher nas quatro prova que se deu a volta inteira.
+
+- Desafio: Percorrer cantos da ilha 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:leafy_mantle`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:fox, minecraft:rabbit, naturalist:deer, naturalist:butterfly, naturalist:bear, luminousworld:ringlet.
+<!-- /motivo -->

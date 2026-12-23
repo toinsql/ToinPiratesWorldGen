@@ -80,6 +80,7 @@ public class tpirateswg {
         modEventBus.addListener(SmpRemakeScene::register);
         modEventBus.addListener(SmpCartography::register);
         modEventBus.addListener(SmpSkyline::register);
+        modEventBus.addListener(SmpLod::register);
 
         BLOCKS.register(modEventBus);
         SmpPastureNest.REGISTER.register(modEventBus);
@@ -96,6 +97,7 @@ public class tpirateswg {
         ModRegistries.BIOME_SOURCES.register(modEventBus);
         ModRegistries.DENSITY_TYPES.register(modEventBus);
         ModRegistries.PLACEMENT_TYPES.register(modEventBus);
+        ModRegistries.LOOT_MODIFIERS.register(modEventBus);
         ModRegistries.CHUNK_GENERATORS.register(modEventBus);
         ModRegistries.ITEMS.register(modEventBus);
 

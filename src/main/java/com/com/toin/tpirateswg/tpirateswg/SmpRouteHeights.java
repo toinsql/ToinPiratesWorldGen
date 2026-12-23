@@ -20,6 +20,9 @@ final class SmpRouteHeights {
     private final NoiseGeneratorSettings settings;
     private final NoiseSettings noise;
     private final HashMap<Long,int[]> cells=new HashMap<>();
+    private final it.unimi.dsi.fastutil.longs.LongOpenHashSet touched=new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
+    /** Altura preliminar por quarto de chunk. O jogo a refaz em cada NoiseChunk, e e ela que custa caro. */
+    private final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap preliminary=new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
     private final int width;
 
     SmpRouteHeights(NaturalChunkGenerator generator, LevelHeightAccessor level, RandomState random) {
@@ -35,12 +38,45 @@ final class SmpRouteHeights {
         if(SmpTerrain.custom(generator.naturalBiomes(),x,z))
             return generator.getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1;
         int u=Math.floorMod(x,width), v=Math.floorMod(z,width);
-        var grid=cells.computeIfAbsent(ChunkPos.asLong(x-u,z-v),k->
-                new SurfaceCell(random,x-u,z-v,noise,settings).sample(x-u,z-v,noise,settings));
+        var grid=cells.get(ChunkPos.asLong(x-u,z-v));
+        if(grid==null) {
+            // Vizinhanca visitada pela segunda vez: o chunk inteiro sai junto, com os cantos divididos entre as celulas.
+            int count=touched.add(ChunkPos.asLong(x>>4,z>>4)) || 16%width!=0 ? 1 : 16/width;
+            int x0=count==1 ? x-u : x & ~15, z0=count==1 ? z-v : z & ~15;
+            measure(x0,z0,count);
+            grid=cells.get(ChunkPos.asLong(x-u,z-v));
+        }
         // Ilhas refeitas trocam o relevo depois do ruido: as pecas assentam no chao novo.
         double remade=SmpRemake.height(generator.naturalBiomes(),x,z,grid[v*width+u]);
         return Double.isNaN(remade) ? grid[v*width+u] : (int)Math.floor(remade);
     }
+
+    private void measure(int x0,int z0,int count) {
+        // Acima do topo possivel so ha ar. Mede de 48 ate uma folga sobre a altura preliminar; se o chao
+        // encostar no limite, a folga nao bastou e a coluna inteira e medida de novo.
+        int size=count*width, high=64;
+        if(noise.minY()<=48 && noise.minY()%16==0) {
+            var probe=new SurfaceCell(count,random,x0,z0,noise,settings,preliminary);
+            for(int a=0;a<=size;a+=4)for(int b=0;b<=size;b+=4)high=Math.max(high,probe.preliminarySurfaceLevel(x0+a,z0+b));
+        }
+        // O jogo devolve MAX_VALUE quando a coluna nao tem chao previsto (mar fundo): ai vale a altura toda.
+        int full=noise.minY()+noise.height(), top=high>=full ? full : Math.floorDiv(high+ROOM+15,16)*16;
+        int[] floor=null;
+        if(noise.minY()<=48 && top<full) {
+            var band=new NoiseSettings(48,top-48,noise.noiseSizeHorizontal(),noise.noiseSizeVertical());
+            floor=new SurfaceCell(count,random,x0,z0,band,settings,preliminary).sample(x0,z0,band,settings,count);
+            for(int h:floor)if(h>=top-16) {floor=null;break;}
+        }
+        if(floor==null)floor=new SurfaceCell(count,random,x0,z0,noise,settings,preliminary).sample(x0,z0,noise,settings,count);
+        for(int a=0;a<count;a++)for(int b=0;b<count;b++) {
+            var grid=new int[width*width];
+            for(int v=0;v<width;v++)for(int u=0;u<width;u++)grid[v*width+u]=floor[(b*width+v)*size+a*width+u];
+            cells.putIfAbsent(ChunkPos.asLong(x0+a*width,z0+b*width),grid);
+        }
+    }
+
+    /** Folga sobre a altura preliminar, que nao conta picos irregulares. */
+    private static final int ROOM=64;
 
     int verify(java.util.Set<SmpPathfinder.Point> points) {
         int n=0;
@@ -60,9 +96,24 @@ final class SmpRouteHeights {
             public double maxValue() { return 0; }
         };
 
-        SurfaceCell(RandomState random,int x,int z,NoiseSettings noise,NoiseGeneratorSettings settings) {
-            super(1,random,x,z,noise,EMPTY,settings,
+        private final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap shared;
+
+        SurfaceCell(int count,RandomState random,int x,int z,NoiseSettings noise,NoiseGeneratorSettings settings,
+                it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap shared) {
+            super(count,random,x,z,noise,EMPTY,settings,
                     fluids(settings),Blender.empty());
+            this.shared=shared;
+        }
+
+        @Override
+        public int preliminarySurfaceLevel(int x,int z) {
+            if(shared==null)return super.preliminarySurfaceLevel(x,z);
+            int u=x & ~3, v=z & ~3;
+            long key=ChunkPos.asLong(u,v);
+            if(shared.containsKey(key))return shared.get(key);
+            int value=super.preliminarySurfaceLevel(x,z);
+            shared.put(key,value);
+            return value;
         }
 
         private static Aquifer.FluidPicker fluids(NoiseGeneratorSettings settings) {
@@ -71,35 +122,40 @@ final class SmpRouteHeights {
             return (x,y,z)->y<Math.min(-54,settings.seaLevel())?lava:sea;
         }
 
-        int[] sample(int x,int z,NoiseSettings noise,NoiseGeneratorSettings settings) {
-            int width=noise.getCellWidth(),height=noise.getCellHeight();
-            int[] floor=new int[width*width];
+        int[] sample(int x,int z,NoiseSettings noise,NoiseGeneratorSettings settings,int count) {
+            int width=noise.getCellWidth(),height=noise.getCellHeight(),size=width*count;
+            int[] floor=new int[size*size];
             Arrays.fill(floor,63);
-            int left=floor.length;
             var solid=Heightmap.Types.OCEAN_FLOOR_WG.isOpaque();
             initializeForFirstCellX();
-            advanceCellX(0);
             try {
-                for(int cell=noise.height()/height-1;cell>=0 && left>0;cell--) {
-                    int base=(Math.floorDiv(noise.minY(),height)+cell)*height;
-                    if(base+height<=64)break;
-                    selectCellYZ(cell,0);
-                    for(int h=height-1;h>=0 && base+h>=64 && left>0;h--) {
-                        updateForY(base+h,(double)h/height);
-                        for(int u=0;u<width;u++) {
-                            updateForX(x+u,(double)u/width);
-                            for(int v=0;v<width;v++) {
-                                int index=v*width+u;
-                                if(floor[index]!=63)continue;
-                                updateForZ(z+v,(double)v/width);
-                                var block=getInterpolatedState();
-                                if(solid.test(block==null?settings.defaultBlock():block)) {
-                                    floor[index]=base+h;
-                                    left--;
+                for(int a=0;a<count;a++) {
+                    advanceCellX(a);
+                    for(int b=0;b<count;b++) {
+                        int left=width*width;
+                        for(int cell=noise.height()/height-1;cell>=0 && left>0;cell--) {
+                            int base=(Math.floorDiv(noise.minY(),height)+cell)*height;
+                            if(base+height<=64)break;
+                            selectCellYZ(cell,b);
+                            for(int h=height-1;h>=0 && base+h>=64 && left>0;h--) {
+                                updateForY(base+h,(double)h/height);
+                                for(int u=0;u<width;u++) {
+                                    updateForX(x+a*width+u,(double)u/width);
+                                    for(int v=0;v<width;v++) {
+                                        int index=(b*width+v)*size+a*width+u;
+                                        if(floor[index]!=63)continue;
+                                        updateForZ(z+b*width+v,(double)v/width);
+                                        var block=getInterpolatedState();
+                                        if(solid.test(block==null?settings.defaultBlock():block)) {
+                                            floor[index]=base+h;
+                                            left--;
+                                        }
+                                    }
                                 }
                             }
                         }
                     }
+                    swapSlices();
                 }
                 return floor;
             } finally {

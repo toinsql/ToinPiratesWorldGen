@@ -22,3 +22,14 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 - `doce_cabana_4` · alexscaves-2.0.10.jar · `data/alexscaves/structure/gingerbread_house_5.nbt` · 3×4×3 · prévia `fa0fab62`.
 - `doce_cabana_5` · alexscaves-2.0.10.jar · `data/alexscaves/structure/gingerbread_house_6.nbt` · 3×6×3 · prévia `5a078eb3`.
 - `doce_baliza_de_confeito` · alexscaves-2.0.10.jar · `data/alexscaves/structure/gingerbread_house_9.nbt` · 1×5×3 · prévia `c060eaeb`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Açúcar em tudo. Os bonecos parecem mansos até alguém morder a casa.
+
+- Desafio: Caçar ac:gumbeeper, ac:caniac, ac:gummy_bear, ac:gingerbread_man 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `alexscaves:sweet_tooth`.
+- Minérios: nenhum.
+- Moradores na superfície: alexscaves:gummy_bear, alexscaves:candicorn, alexscaves:gumbeeper, alexscaves:caramel_cube.
+<!-- /motivo -->

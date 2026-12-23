@@ -17,3 +17,14 @@
 - `tornado_refugio` · 15 x 9 x 15 · MoogsVoyagerStructures-universal-1.21-5.2.1.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O vento nunca para. O que ele carrega cai sempre no mesmo lugar.
+
+- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:helium_flamingo`.
+- Minérios: minecraft:copper_ore.
+- Moradores na superfície: alexsmobs:bald_eagle, minecraft:rabbit, minecraft:goat.
+<!-- /motivo -->

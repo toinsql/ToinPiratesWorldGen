@@ -21,7 +21,8 @@ def fila():
     rows = json.loads(FILA.read_text("utf8"), object_pairs_hook=unique)
     preset = ROOT / "src/main/resources/data/tpirateswg/worldgen/world_preset/smp.json"
     source = json.loads(preset.read_text("utf8"))["dimensions"]["minecraft:overworld"]["generator"]["biome_source"]
-    ids = {s["id"] for s in source["smp"]["catalog"] if s["sea"] == "salmoura"}
+    # As ilhas menores de bioma (islet) nascem do terreno e nao passam pela fila de construcao.
+    ids = {s["id"] for s in source["smp"]["catalog"] if s["sea"] == "salmoura" and not s.get("islet")}
     if ids != rows.keys():
         raise ValueError(f"Fila divergente do preset: {ids ^ rows.keys()}")
     for key, row in rows.items():

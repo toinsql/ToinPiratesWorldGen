@@ -18,3 +18,14 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 - `termais_abrigo_de_cedro` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/village/flower_forest_japanese/houses/flower_forest_medium_house_1.nbt` · 10×10×11 · prévia `13686de6`.
 - `termais_seixos_quentes` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/village/flower_forest_japanese/houses/flower_forest_park_1.nbt` · 10×6×12 · prévia `87266460`.
 - `termais_vestuario` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/village/flower_forest_japanese/houses/flower_forest_leatherworker_1.nbt` · 11×9×12 · prévia `d1ac5787`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Banho quente entre batalhas. O enxofre do fundo vira pólvora.
+
+- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `irons_spellbooks:expulsion_ring`.
+- Minérios: hybrid_aquatic:crystalline_sulfur.
+- Moradores na superfície: naturalist:capybara, crittersandcompanions:koi_fish, luminousworld:sunny_fish.
+<!-- /motivo -->

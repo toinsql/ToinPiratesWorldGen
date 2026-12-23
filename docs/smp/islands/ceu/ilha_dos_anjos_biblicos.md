@@ -18,3 +18,14 @@ Sem candidato adequado em Phantom Node. [Free Angel Praying](https://www.minecra
 Conferir no jogo o percurso desde a ilha até o mirante, a leitura separada dos três pares de asas na chegada e a visão dos olhos e da orbe a partir do chão.
 
 [Imagem do autor](../../references/conceitos/ilha_dos_anjos_biblicos.jpg). [Comparação em duas vistas](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/afrodite-03b-comparacao.jpg>) e [elevação frontal](<F:/Minecraft/PiratesWorldGen/tmp/ilha-03-ceu-inferno-build/ilha_dos_anjos_biblicos-frente.png>). A composição, a luz e o encaixe no terreno seguem para avaliação visual da principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Não tenham medo, dizem eles, com todos os olhos abertos.
+
+- Desafio: Caçar vex, phantom, enderman 12. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:warp_drive`.
+- Minérios: minecraft:diamond_ore.
+- Moradores na superfície: minecraft:vex, alexsmobs:enderiophage.
+<!-- /motivo -->

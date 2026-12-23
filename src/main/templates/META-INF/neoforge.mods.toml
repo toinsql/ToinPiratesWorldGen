@@ -89,6 +89,14 @@ config="${mod_id}.mixins.json"
     side="BOTH"
 
 # Depois do BWG: as cerejeiras rosas deste mod substituem as variedades branca e amarela.
+# Nosso "sinks_boats" vazio precisa carregar depois do dele: barco comum continua flutuando em alto-mar.
+[[dependencies.${mod_id}]]
+    modId="unseaworthy"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[dependencies.${mod_id}]]
     modId="biomeswevegone"
     type="optional"

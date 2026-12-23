@@ -20,3 +20,14 @@
 - `oeste_cantina` · 6 x 10 x 11 · t_and_t-fabric-neoforge-1.13.11.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Trilhos, dinamite e petróleo. Quem achar a jazida move um navio sem vento.
+
+- Desafio: Minerar minecraft:copper_ore, minecraft:deepslate_copper_ore 16. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:cowboy_hat`.
+- Minérios: minecraft:copper_ore.
+- Moradores na superfície: alexsmobs:bison, alexsmobs:roadrunner, naturalist:vulture.
+<!-- /motivo -->

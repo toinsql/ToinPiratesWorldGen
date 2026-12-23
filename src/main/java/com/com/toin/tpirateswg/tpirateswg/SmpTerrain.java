@@ -186,7 +186,7 @@ final class SmpTerrain {
         if (region>=8) {
             return hellColumn(src, x, z, region, n);
         }
-        if (region>=5) return skyColumn(src, island, x, z, region, inland, n);
+        if (region>=5) return foreign(src, island, skyColumn(src, island, x, z, region, inland, n));
         int h=(int)Math.floor(Math.max(25,62+inland*.65));
         switch(island.biomeIndex()) {
             case BEACH -> {
@@ -235,6 +235,14 @@ final class SmpTerrain {
             if (h<=bed+1) return new Column(-64,h,STONE,GRAVEL,WATER,false);
         }
         return new Column(-64,h,STONE,h<=64 || island.biomeIndex()==BEACH ? SAND:GRASS_BLOCK,WATER,false);
+    }
+
+    /** Biomas do End e do Nether no Ceu trocam a grama e a pedra pelo chao deles, mantendo a silhueta da ilha. */
+    private static Column foreign(NaturalBiomeSource src, NaturalIslands.Island island, Column column) {
+        var def = src.chart().definition(island);
+        var palette = def == null || !def.islet() || column.top() < column.bottom() ? null : SmpGrades.surfaces().get(def.preferred());
+        if (palette == null || column.surface() != GRASS_BLOCK && column.surface() != SNOW_BLOCK) return column;
+        return new Column(column.bottom(), column.top(), palette.under(), palette.top(), AIR, false);
     }
 
     /** SKY realm (regions 5..7). Owned by the Sky terrain worker: edit only inside this method. */
@@ -323,7 +331,8 @@ final class SmpTerrain {
             return new Column(base, top, STONE, GRASS_BLOCK, AIR, false);
         }
 
-        if (region == 7) {
+        boolean islet = def != null && def.islet();
+        if (region == 7 && !islet) {
             // Each outer puff shares a wide overlap with the central cloud.
             double cloud = NaturalIslands.noise(island.salt() ^ 0x434C4F55444CL, dx / 22, dz / 22);
             double phase = (island.salt() & 31L) * (Math.TAU / 32);
@@ -396,7 +405,7 @@ final class SmpTerrain {
         double interior = Math.clamp(edge / (radius * 0.79), 0, 1);
         double topFade = Math.clamp(edge / Math.min(30, radius * 0.34), 0, 1);
         boolean chalk = biome.contains("chalk");
-        boolean snowy = biome.contains("snow") || id.equals("arena_glacial");
+        boolean snowy = biome.contains("snow") && !islet || id.equals("arena_glacial");
         boolean skyris = id.equals("sky_claro_skyris");
         boolean lush = id.equals("sky_branco_lush");
         boolean auroral = id.equals("sky_branco_auroral");

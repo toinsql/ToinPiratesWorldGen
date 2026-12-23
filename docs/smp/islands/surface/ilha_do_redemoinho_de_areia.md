@@ -17,3 +17,14 @@
 - `areia_cabana` · 6 x 10 x 10 · t_and_t-fabric-neoforge-1.13.11.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A areia engole. Lá embaixo existe uma sala seca que ninguém mapeou.
+
+- Desafio: Descer até a altura 25. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:cut_glass_boot`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:husk, alexsmobs:guster, naturalist:desert_scorpion.
+<!-- /motivo -->

@@ -18,3 +18,14 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 - `estrela_marco_ponte` · alexscaves-2.0.10.jar · `data/alexscaves/structure/magnetic_ruins_8.nbt` · 16×11×11 · prévia `fa3002c9`.
 - `estrela_marco_santuario` · alexscaves-2.0.10.jar · `data/alexscaves/structure/magnetic_ruins_9.nbt` · 19×16×19 · prévia `f8dc21d9`.
 - `estrela_ruina` · MoogsVoyagerStructures-universal-1.21-5.2.1.jar · `data/mvs/structure/1_21_0/ruins/statue_ruins.nbt` · 9×7×9 · prévia `9f70e7be`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Uma estrela caiu e a mata cresceu em volta. O brilho some quando alguém mente.
+
+- Desafio: Percorrer cantos da ilha 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:crystal_heart`.
+- Minérios: minecraft:lapis_ore.
+- Moradores na superfície: luminousworld:firefly, minecraft:fox, luminousworld:ender_eyespot.
+<!-- /motivo -->

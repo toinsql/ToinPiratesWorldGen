@@ -71,3 +71,14 @@ O leito guia a busca da torre Trek e da bancada. O encaixe amostra a base e trê
 O Dungeons and Taverns instalado fornece cinco descobertas isoladas em posições sorteadas pelo terreno. A palafita de pesca tem 5 × 7 × 7 blocos, o posto de mapas 11 × 13 × 7, a cabana de ervas 10 × 8 × 7, o defumador 9 × 9 × 9 e o refúgio 8 × 7 × 9. Foram comparadas as duas vistas do catálogo. O segmento de caminho do mod foi descartado porque a geometria exportada era um piso de terra. A extração local registra os caminhos e hashes em `tools/ilha_do_mangue_flash.json`.
 
 Na rodada da principal, conferir a passagem da água, a bancada e o mirante, os dois postos CTOV, as cinco descobertas e seus acessos. Comparar o número de palafitas e o contato com a água com a referência. Verificar a integridade das células nas quais o QA anterior achou troncos, folhas e vinhas.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Labirinto de raízes e maré. Só com a água baixa se vê a entrada da toca.
+
+- Desafio: Caçar am:caiman 3. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:flippers`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:frog, alexsmobs:caiman, minecraft:tropical_fish, naturalist:crab, aquaculture:arrau_turtle, hybrid_aquatic:fiddler_crab.
+<!-- /motivo -->

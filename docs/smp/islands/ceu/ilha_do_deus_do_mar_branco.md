@@ -19,3 +19,14 @@ QA anterior a 02B mostrou templo clássico em terreno verde. A revisão 02B subs
 ## QA2 · APROVADA
 
 Base e30c6fb, rodada 6hjnppjo, _QA2_2: templo branco com auréola e torres aprovado. Preservado o perfil e modelo 1845251, sem alteração de blocos e sem reteste desta conta.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O deus da pressão e do trovão. Ele só fala com quem fica parado no raio.
+
+- Desafio: Caçar breeze, stray 10. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:mjolnir`.
+- Minérios: minecraft:diamond_ore.
+- Moradores na superfície: minecraft:stray, minecraft:breeze.
+<!-- /motivo -->

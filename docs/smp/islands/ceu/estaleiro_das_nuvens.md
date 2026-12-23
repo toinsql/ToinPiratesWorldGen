@@ -19,3 +19,14 @@ Rodada whb54818 confirmou casco e guindaste da revisão 02A, faltavam oficina e 
 ## QA2 · correção de implantação já preparada
 
 Base e30c6fb ainda contém dz=108 (excede o raio mínimo95); imagem _QA2_1 sem a doca. A versão posterior 4d5e5bd a move a dz=55. Nessa posição, mesmo no raio95 com o máximo ruído negativo do contorno (23+9), a margem interna é pelo menos 8 blocos. O limite radial de skyColumn é pelo menos 95×0,98 − 55 − 9 − 3 = 26,1 blocos. O topo continua maior que 100, satisfazendo a condição de chão em placeData. O modelo e a âncora devem sobreviver à redução de raio; a parte externa ainda projeta além da borda (z115). Reaproveitar a correção existente para o QA3.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Cascos de nuvem prensada. Os projetos do motor sem limite estão espalhados.
+
+- Desafio: Coletar createpropulsion:platinum_ingot 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `create:precision_mechanism`.
+- Minérios: minecraft:iron_ore, createpropulsion:platinum_ore.
+- Moradores na superfície: minecraft:sheep, alexsmobs:potoo.
+<!-- /motivo -->

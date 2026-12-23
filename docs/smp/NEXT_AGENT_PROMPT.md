@@ -1,3 +1,10 @@
+**22/12/2026 · ILHAS COM MOTIVO, MARES CHEIOS, VALOR POR DISTÂNCIA, TESOUROS E VISTA AO LONGE.** Branch `codex/principal-ceu-inferno`, sem push. Decisões em DECISIONS.md e resultados no fim do PROGRESS.md, mesma data.
+- **Conteúdo se edita em `tools/conteudo/*.txt`.** Depois rodar `tools/smp_conteudo.py` e `tools/smp_motivos.py`. Os JSON são gerados.
+- **Código:** `SmpGrades`, `SmpLoot`, `SmpPurpose`, `SmpTreasures`, `SmpLod`, `SmpLodClient`. Tudo exige `islets: true`, menos a vista ao longe.
+- **Testes:** `PIRATES_QA_AUDIT_PHASES=islands,mission,cumes,census` no servidor; `smp_qa.py client --survive lod_mar_marco_tempo` para o LOD; `--survive missao,mares` para desafios, tesouros e bichos do mar.
+- **Futuro do autor:** sistema de horizonte (perigo por distância), progressão e mod de mapas (`SmpTreasures.locate`, `SmpTreasureFoundEvent`).
+- **Sem filtro ainda:** trocas de aldeão e loot da dimensão do End.
+
 **22/12/2026 · 19h15 · REMAKE DE ~50 ILHAS DA SUPERFÍCIE · FECHAMENTO DA PRINCIPAL.** Branch `codex/principal-ceu-inferno`, sem push. Pedido completo em DECISIONS.md, resultados e pendências nas três entradas de 22/12 do PROGRESS.md. Código em `SmpRemake*`, `SmpSculpt`, `SmpFarLands`, `SmpAbyss`, `SmpRainbow` e `SmpDriftIsland`.
 - **QA em lotes de 4 a 8 ilhas** (`tools/smp_qa.py client --remake`). Cliente longo enche a memória. Só abrir se nenhum outro Minecraft estiver rodando.
 - **Sobrevivência testada** com `smp_qa.py client --survive` (ver PROGRESS, 20h45).

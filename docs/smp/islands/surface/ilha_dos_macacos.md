@@ -8,3 +8,14 @@
 - **Prova de conclusão.** Verificar escadas e acessos entre pisos, moradores nas casas, praça, cais e seis descobertas. O motor ainda precisa demonstrar a continuidade entre lotes distantes no jogo.
 
 A composição seguiu a ficha da Operação Flash e o caderno disponível. Os conceitos locais deste lote ainda não tinham sido publicados durante a escolha. Procedência por peça em `tools/outer_ilha_01.py`; duas vistas por modelo na pasta de evidências da onda. A comparação com as referências da principal e a aprovação em jogo permanecem pendentes.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Os macacos roubam e o rei deles coleciona. Recuperar o que é seu é o jogo.
+
+- Desafio: Percorrer cantos da ilha 7. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:pet_bone`.
+- Minérios: nenhum.
+- Moradores na superfície: alexsmobs:capuchin_monkey, alexsmobs:gorilla.
+<!-- /motivo -->

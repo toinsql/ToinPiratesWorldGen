@@ -1,0 +1,26 @@
+# bioma da ilha repetivel | criaturas
+biomesoplenty:highland | am:gelada_monkey
+minecraft:desert | am:jerboa
+biomesoplenty:scrubland | am:rain_frog
+biomesoplenty:floodplain | up:goose
+biomesoplenty:origin_valley | minecraft:sniffer
+minecraft:flower_forest | na:caterpillar tunes_n_tomes:blue_bird
+minecraft:cherry_grove | lb:luminous_moth
+minecraft:birch_forest | lb:albino_moth
+biomesoplenty:dune_beach | lb:sand_crab
+minecraft:end_midlands | minecraft:shulker minecraft:endermite
+minecraft:the_end | minecraft:shulker
+biomesoplenty:end_corruption | fo:shadow_beast fo:abyssal_winged
+minecraft:soul_sand_valley | ln:soul_ember ln:pottergeist
+minecraft:crimson_forest | ln:gilded_cultist ln:piglin_ghost
+minecraft:warped_forest | ln:warped_mushlin_king
+minecraft:basalt_deltas | ln:ember
+regions_unexplored:inferno | ir:pyromancer
+regions_unexplored:mycotoxic_undergrowth | ti:spore_stalker
+biomesoplenty:pumpkin_patch | lb:pumpkin_minion
+regions_unexplored:pumpkin_fields | lb:scarecrow_minion
+minecraft:ice_spikes | wd:ice_cube
+biomesoplenty:old_growth_woodland | ir:cultist
+minecraft:dark_forest | ir:magehunter_vindicator
+minecraft:beach | supplementaries:plunderer td:golden_skeleton
+tpirateswg:mar_radioativo | td:shadow_skeleton

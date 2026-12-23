@@ -17,3 +17,14 @@ A [vista de conjunto](https://www.sportskeeda.com/minecraft/5-best-minecraft-cre
 ### 0ppl_a8h · 2235 · PLACEHOLDER sem cidade
 
 3590 chunks inspecionados sem vila automática. Mapa parcial de 916/35532. A copa alta deixa clareiras e a enseada tem praia rasa. Noite com cinco registros de axolote em caverna e quinze de morcego. Sem evidência de população de superfície nessa amostra. Falta estabelecer onde cabem os canais navegáveis.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A coroa do sol. O tesoureiro compra relíquias da selva e não pergunta de onde vieram.
+
+- Desafio: Caçar monstros 12. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:piglin_mask`.
+- Minérios: nenhum.
+- Moradores na superfície: alexsmobs:toucan, minecraft:ocelot, luminousworld:charaxes.
+<!-- /motivo -->

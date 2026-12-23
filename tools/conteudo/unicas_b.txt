@@ -1,0 +1,43 @@
+ilha_do_warden | Aqui o silêncio é a lei. O que dorme embaixo escuta cada passo. | fundo 0 | am:snow_leopard stray | ac:vesper ac:gloomoth ac:corrodent | diamond minecraft:lapis | alexscaves:pure_darkness
+ilha_fantasma | A tripulação inteira morreu no mesmo minuto e ninguém contou a eles. | caca vex,phantom,am:spectre,td:ghost,uu:wraith 10 | = uu:wraith td:ghost | skeleton uu:wraith | - | relics:ghostly_mantle
+ilha_da_noite_impossivel | A noite não acaba. Quem espera o amanhecer é encontrado por quem parou de esperar. | caca monstros 20 | ac:underzealot lw:hollow | ac:underzealot ac:vesper | coal diamond | relics:midnight_mantle
+ilha_dos_vampiros | O sangue é moeda. A cripta abre para quem não reflete no espelho. | elite ir:dead_king Conde_das_Marés | wolf am:crow lw:woodland_witch_doctor | bat vindicator | redstone | artifacts:vampiric_glove
+ilha_monocromatica | As cores foram roubadas. Quem as tem agora não quer devolver. | rota 8 | skeleton am:skunk | enderman skeleton | coal iron | relics:glitchy_mantle
+ilha_do_inverno_eterno | O inverno tem dono. O corpo congelado no centro ainda respira. | elite mm:frostmaw Inverno_Que_Dorme | na:mammoth lw:frigid_zombie am:tusklin | lw:frigid_skeleton stray | diamond | mowziesmobs:ice_crystal
+ilha_do_ultimo_farol | Depois desta luz não há mapa. O faroleiro anota quem passa e risca quem não volta. | noite | lw:penguin am:seal stray | skeleton | - | artifacts:night_vision_goggles
+ilha_dos_navios_congelados | Uma frota inteira presa no gelo. A capitã ainda dá ordens. | elite aqm:captain_cornelia Capitã_Cornelia | aqm:tortured_soul lw:penguin | drowned stray | iron | aquamirae:maelstrom_vestige
+ilha_do_eclipse | Quando a lua cobre o sol, as sombras saem do chão. | caca lb:shadow,lb:bogged_shadow,enderman 10 | lb:shadow enderman | lb:bogged_shadow enderman | minecraft:lapis diamond | simplyswords:gloampiercer
+biblioteca_sob_o_gelo | Todos os mapas proibidos estão aqui, em línguas que congelam a boca. | fundo 30 | am:snow_leopard ii:archivist | ii:archivist skeleton | emerald minecraft:lapis | irons_spellbooks:ancient_knowledge_fragment
+ilha_da_aurora_morta | A aurora apagou aqui. Reacendê-la exige o que caiu do céu. | elite lb:wind_phoenix Última_Aurora | lw:frigid_zombie fox | stray enderman | diamond | simplyswords:frostfall
+santuario_da_asa_norte | Aqui caiu a Asa do Silêncio. O guardião não fala e não perdoa barulho. | caca monstros 16 | stray ca:draugr | ca:draugr stray | diamond | simplyswords:whisperwind
+ilha_radioativa | O mar brilha verde. O urânio daqui move um navio para sempre ou mata em dias. | caca ac:nucleeper,ac:brainiac,ac:gammaroach 6 | ac:nucleeper ac:raycat slime | ac:gammaroach ac:brainiac | alexscaves:radrock_uranium | alexscaves:charred_remnant
+ilha_zumbificada | A praga tinha cura. Alguém guardou a cura e deixou a praga. | caca zombie,husk,drowned,lw:dark_oak_zombie,lw:swamp_zombie 25 | zombie lw:dark_oak_zombie lw:swamp_zombie | zombie slime | redstone | artifacts:cross_necklace
+ilha_morta | Nada cresce. Os ossos, porém, ainda recebem ordens. | elite ii:necromancer Coveiro_do_Mar | lw:bone_stalker am:crow | lw:bone_stalker skeleton | coal | artifacts:withered_bracelet
+castelo_negro | O cavaleiro jurou guardar o portão até o rei voltar. O rei é você ou é o próximo cadáver. | elite uu:dreadknight Guarda_do_Portão_Negro | uu:dreadknight wolf | uu:dreadknight skeleton | iron | relics:shield_of_retaliation
+ilha_halloween | Os sons vêm de trás. A abóbora maior sorri quando alguém chega perto demais. | elite lb:the_scarecrow Espantalho_Rei | lb:the_scarecrow witch bat am:raccoon | spider witch | - | relics:pet_bone
+ilha_das_cinzas_verdes | A cinza cobre um jardim que ainda respira. Cavar acorda as raízes. | caca lw:tree_ent,lb:cherry_tree_ent,ru:ashen,creeper 8 | ru:ashen lw:tree_ent | creeper slime | copper irons_spellbooks:mithril | simplyswords:bramblethorn
+ilha_dos_olhos | A mata observa. O mithril fica atrás do único olho que pisca. | rota 8 | lw:hollow spider ac:watcher | ac:watcher cave_spider | irons_spellbooks:mithril | simplyswords:watcher_claymore
+ilha_do_hospital_abandonado | O prontuário tem o seu nome. A ala fechada ainda recebe pacientes. | elite ii:alchemist Doutor_de_Plantão | zombie_villager ii:surrendered lw:witch_doctor | ii:surrendered cave_spider | - | artifacts:panic_necklace
+far_islands | O mundo quebra aqui. Os blocos lembram de quando eram outra coisa. | rota 8 | = | = | diamond coal iron | simplyswords:enigma
+santuario_da_asa_sul | Aqui caiu a Asa da Ruína. O chão está doente e o guardião também. | caca monstros 16 | uu:dreadknight ac:brainiac | uu:wraith slime | irons_spellbooks:mithril diamond | simplyswords:soulpyre
+porto_celeste | O primeiro porto do céu. Todo navio que voa aprende a pousar aqui. | rota 5 | chicken sheep allay | bat | createpropulsion:platinum | artifacts:cloud_in_a_bottle
+ilha_dos_aeronautas | Oficina suspensa. A platina leve daqui segura casco no ar. | minera createpropulsion:platinum_ore,createpropulsion:deepslate_platinum_ore 8 | na:bird goat | bat | iron createpropulsion:platinum | relics:kinetic_belt
+ilha_rosquinha | Ninguém sabe quem fez. O furo no meio é a saída mais rápida e a pior ideia. | rota 8 | bee rabbit | bat | - | artifacts:everlasting_beef
+cidade_dourada_celeste | A cidade que Jaya procurava nunca esteve no mar. | caca vindicator,pillager 8 | bee chicken allay | bat | gold | simplyswords:sunfire
+inicio_do_arco_iris | O arco começa aqui. Atravessá-lo inteiro é a prova do outro lado. | rota 6 | rabbit allay lw:blue_monarch | bat | - | relics:rider_flute
+ilha_do_deus_do_mar_claro | O deus menor cobra leveza. Quem chega carregado demais cai. | caca vex,breeze 8 | allay vex | bat | createpropulsion:platinum | simplyswords:dawnquiver
+ilha_da_lua | Um pedaço de lua com crateras ocas. A gravidade cansou de insistir. | fundo 151 | enderman am:cosmaw | enderman | diamond redstone | alexsmobs:straddlite
+arena_celestial | Aqui se decide quem merece subir. A plateia é feita de vento. | caca monstros 16 | goat breeze | skeleton | lapis | simplyswords:tempest
+arena_glacial | O gelo lembra cada golpe. O campeão ainda está de pé dentro dele. | elite mm:frostmaw Campeão_do_Gelo | stray am:snow_leopard | stray | diamond | simplyswords:icewhisper
+ilha_das_baleias_voadoras | As baleias sobem para morrer mais perto da luz. Nenhuma arma funciona perto delas por acaso. | noite | allay am:cosmaw | bat | create:zinc | alexsmobs:cachalot_whale_tooth
+estaleiro_das_nuvens | Cascos de nuvem prensada. Os projetos do motor sem limite estão espalhados. | coleta createpropulsion:platinum_ingot 6 | sheep am:potoo | bat | iron createpropulsion:platinum | create:precision_mechanism
+ilha_do_deus_do_mar_branco | O deus da pressão e do trovão. Ele só fala com quem fica parado no raio. | caca breeze,stray 10 | stray breeze | skeleton | diamond | simplyswords:mjolnir
+final_do_arco_iris | O pote existe. O dono também. | elite ii:invoker Dono_do_Pote | enderman allay lw:chorus_morpho | - | gold emerald | simplyswords:stars_edge
+ilha_dos_anjos_biblicos | Não tenham medo, dizem eles, com todos os olhos abertos. | caca vex,phantom,enderman 12 | vex am:enderiophage | - | diamond | artifacts:warp_drive
+ilha_do_deus_de_afrodite | O amor virou prisão. Quem ama a si mesmo não sai. | caca evoker,breeze,enderman 8 | enderman evoker | - | emerald | relics:ring_of_the_seven_deadly_sins
+prisao_da_divindade | A porta está fechada pelos dois lados. As quatro asas são a única chave. | rota 4 | enderman | - | - | minecraft:elytra
+anel_luxuria | O ouro quer ser tocado. Os piglins vendem tudo, menos a saída. | caca piglin,piglin_brute,hoglin,ln:piglin_cultist 12 | = ln:piglin_cultist ln:piglin_cultist_leader lb:piglin_executioner | = | minecraft:nether_gold | -
+anel_flegetonte | O rio de fogo alimenta as máquinas do Inferno. Quartzo e blaze saem daqui. | caca blaze,magma_cube 12 | = lb:the_furnace lb:basalt_executioner lm:crimson_walker | = | minecraft:nether_quartz luminous_nether:blackstone_quartz | -
+anel_cemiterio | Quem não foi enterrado no mar foi enterrado aqui. | caca wither_skeleton,skeleton,lm:revenant_skeleton 14 | = lm:revenant_skeleton lb:soul_furnace ln:cultist_rider qu:wraith | = | minecraft:nether_quartz | -
+anel_limbo | Aqui nada dói e nada volta. Os detritos antigos são o que sobrou de quem insistiu. | minera minecraft:ancient_debris 3 | = am:enderiophage ln:zombie_piglin_cultist am:warped_toad | = | minecraft:ancient_debris | -
+trono_do_nucleo | O trono arde e o dono está sentado. | caca ca:ignis 1 | = | = | minecraft:nether_gold | -

@@ -36,3 +36,14 @@ O dirigível sobe para Y185 junto à lateral da pista, o balão leve está do ou
 ## CI-2112-01D · Retorno do QA final
 
 A faixa marrom no panorama de v4expsxx é a lã do envelope do Heavenly Rider claro_aero_navio. O casco abaixo e o balão vermelho ao fundo confirmam a identificação. Na seed 2235, o centro de implantação muda de (99043, 185, 5287) para (99043, 174, 5206), 81 blocos ao norte e 11 abaixo. O observatório muda para dx 43, dz 28 para liberar o novo espaço. Hangar, pista, suprimentos, balão leve e os próprios modelos ficam como estavam. Conferir juntos no panorama o pórtico, a pista e os dois veículos.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Oficina suspensa. A platina leve daqui segura casco no ar.
+
+- Desafio: Minerar createpropulsion:platinum_ore, createpropulsion:deepslate_platinum_ore 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:kinetic_belt`.
+- Minérios: minecraft:iron_ore, createpropulsion:platinum_ore.
+- Moradores na superfície: naturalist:bird, minecraft:goat.
+<!-- /motivo -->

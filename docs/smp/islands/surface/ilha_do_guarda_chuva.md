@@ -90,3 +90,14 @@ As vistas destino e posto-sea_hut de x0_7xp0f mostram o desembarque sem cortina 
 ## 20/12 · FLASH-2012-03 · Claridade no povoado e quedas até o mar
 
 No reteste 9xh3du20 as onze vistas capturaram e os seis lotes ficaram íntegros, mas o chão ficou escuro e a cortina não apareceu na chegada. Lampiões quentes em pés de selva ocupam apenas posições livres, sobre solo ou rocha, na área do povoado. A queda recebe a coluna de água descendente apenas onde o bordo tem ar livre até o mar. O corredor de chegada permanece sem fontes no seu centro. A copa conserva a extensão. Cinco peças CTOV já presentes no acervo privado dão portas à vila: sobrado sea_loft, cozinha kitchen, biblioteca sea_books, casa cottage e pomar sea_orchard. Conferidas as duas vistas dos modelos, sem nova distribuição. O gerador protege as células dos lotes e o vão baixo sob telhados antes da vegetação. Provar luz, perspectiva do barco, quedas, núcleo e excursão sob chuva. compileJava processResources, dados e compilação conjunta passaram.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Chove sempre. Debaixo da copa gigante mora a única coisa seca da ilha.
+
+- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:umbrella`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:parrot, naturalist:dragonfly, minecraft:frog, naturalist:snail, luminousworld:emerald_swallowtail.
+<!-- /motivo -->

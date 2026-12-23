@@ -18,6 +18,7 @@
     "UnloadLoopMixin"
   ],
   "client": [
+    "ClientUnloadMixin",
     "HellLightMixin",
     "HellSkyMixin",
     "OverworldEffectsMixin",

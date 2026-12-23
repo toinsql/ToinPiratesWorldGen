@@ -17,3 +17,14 @@
 - `infinito_alcatrao` · 9 x 6 x 9 · modelo autoral
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Quem anda em linha reta volta ao começo. O sol é a única referência.
+
+- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:eternal_steak`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:husk, alexsmobs:guster, naturalist:vulture.
+<!-- /motivo -->

@@ -111,7 +111,8 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
                 var step = original.features().get(index).stream().distinct().toList();
                 for (var feature : step) anonymous.computeIfAbsent(feature.value(), ignored -> anonymous.size());
                 int destination = index;
-                step.stream().filter(f -> !smp || SmpEcology.keep(destination,f)).sorted(java.util.Comparator
+                step.stream().filter(f -> !smp || SmpEcology.keep(destination,f) && !(SmpGrades.seaIce(biome) && f.unwrapKey()
+                                .map(k -> k.location().getPath().equals("freeze_top_layer")).orElse(false))).sorted(java.util.Comparator
                         .comparing((Holder<net.minecraft.world.level.levelgen.placement.PlacedFeature> feature) ->
                                 feature.unwrapKey().map(key -> key.location().toString()).orElse(""))
                         .thenComparingInt(feature -> anonymous.get(feature.value())))
@@ -874,6 +875,12 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
             var key = structures.getKey(entry.getKey());
             if (source.chart()!=null && key!=null && key.getNamespace().equals("skyarena")
                     && source.chart().atlas.realm(chunk.getPos().getMiddleBlockX())!=SmpAtlas.SKY) {
+                chunk.setStartForStructure(entry.getKey(), net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
+                continue;
+            }
+            // Quanto mais longe do centro, mais valiosa pode ser a estrutura.
+            if (source.chart()!=null && source.chart().atlas.islets() && key!=null && entry.getValue().isValid()
+                    && SmpGrades.structure(key) > source.chart().grade(chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ())) {
                 chunk.setStartForStructure(entry.getKey(), net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
                 continue;
             }

@@ -79,3 +79,14 @@ No salvo 9xh3du20 a fachada e a luz do Cassino não eram legíveis do mar. O nov
 O salão é ancorado na costa como destino e protegido no volume entre piso e cobertura e nos blocos construídos. A rota existente procura uma margem navegável e ganha uma passarela curta na direção da água mais funda. Os cinco alvos permanecem no leste. O barril de atendimento fica na coordenada já usada pela troca do salão. O coreto passa a procurar uma clareira perto do salão. Banca de apostas, fonte, jardim, poço de cobre e refúgio em madeira do MVS instalado entram em cinco clareiras com proteção anterior à vegetação. Os dois ângulos e as dimensões por fonte estão fixados no catálogo e no importador.
 
 compileJava processResources, JSON, git diff --check e importação privada passaram. Em QA, conferir a chegada pelo mar, o uso de barco e saída pelo embarcadouro, a fachada à noite, o caminho da varanda até o coreto e os cinco alvos. Conferir a integridade dos cinco pontos novos, dos postos alterados e o volume livre dentro do salão. A versão anterior de luz e posição de 6872f26 foi incorporada ou substituída pelo novo patch contra e0e8422 + Real Dominada.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A casa sempre ganha, menos de quem entende os alvos. O dono guarda as fichas falsas num cofre.
+
+- Desafio: Percorrer cantos da ilha 4. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:golden_tooth`.
+- Minérios: nenhum.
+- Moradores na superfície: naturalist:firefly, minecraft:rabbit, alexsmobs:raccoon.
+<!-- /motivo -->

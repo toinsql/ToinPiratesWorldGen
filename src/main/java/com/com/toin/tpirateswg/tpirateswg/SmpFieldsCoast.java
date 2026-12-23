@@ -34,36 +34,52 @@ final class SmpFieldsCoast {
         int radius=(int)island.radius();
         // Walk the southern contour in horizontal strips. The first dry terrace
         // must border real open water, measured with the actual generator.
-        for(int dx=-radius*3/4;dx<=radius*3/4;dx+=12) {
-            int x=island.x()+dx;
+        // Cada faixa e independente: medir em paralelo da o mesmo resultado, na mesma ordem.
+        java.util.stream.IntStream.rangeClosed(0,radius*3/4*2/12).parallel().mapToObj(n->{
+            var strip=new SmpRouteHeights(gen,level,random);
+            int x=island.x()-radius*3/4+n*12;
             for(int dz=radius*11/10;dz>=radius/3;dz-=2) {
                 int z=island.z()+dz;
-                int h=heights.at(x,z);
-                if(h<64 || h>66 || heights.at(x,z+4)>63)continue;
+                int h=strip.at(x,z);
+                if(h<64 || h>66 || strip.at(x,z+4)>63)continue;
                 if(gen.getBaseHeight(x,z+8,Heightmap.Types.OCEAN_FLOOR_WG,level,random)>62)continue;
-                shores.add(new SmpPathfinder.Point(x,z));
-                break;
+                return new SmpPathfinder.Point(x,z);
             }
-        }
+            return null;
+        }).filter(java.util.Objects::nonNull).forEachOrdered(shores::add);
         record Candidate(SmpRoutes.Site barn,int rise,SmpPathfinder.Point shore) {}
         var candidates=new ArrayList<Candidate>();
         var tested=new HashSet<Long>();
         // Scan the whole reachable belt on a regular lattice with a seed offset.
         // A random handful of lots can miss a narrow natural terrace entirely.
         int offsetX=rng.nextInt(-2,3), offsetZ=rng.nextInt(-2,3);
+        record Lot(int x,int z,SmpPathfinder.Point shore) {}
+        var lots=new ArrayList<Lot>();
         for(var shore:shores)for(int dx=-64;dx<=64;dx+=8)for(int dz=24;dz<=224;dz+=8) {
             int x=shore.x()+dx+offsetX,z=shore.z()-dz+offsetZ;
             if(!tested.add(net.minecraft.world.level.ChunkPos.asLong(x,z)))continue;
             if(island.interior(x,z)<20)continue;
-            int lo=320, hi=-64;
-            for(int u:new int[]{-7,0,7})for(int v:new int[]{-8,0,8}) {
-                int h=heights.at(x+u,z+v);
-                lo=Math.min(lo,h);
-                hi=Math.max(hi,h);
-            }
-            if(lo<65 || hi>135 || hi-lo>3)continue;
-            candidates.add(new Candidate(new SmpRoutes.Site("campos_barn",x,hi-1,z,0,model),hi-lo,shore));
+            lots.add(new Lot(x,z,shore));
         }
+        // Lotes vizinhos na mesma tarefa: dividem as colunas ja medidas. A ordem final e a de sempre.
+        var tiles=new LinkedHashMap<Long,List<Integer>>();
+        for(int n=0;n<lots.size();n++)tiles.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(lots.get(n).x()>>6,lots.get(n).z()>>6),k->new ArrayList<>()).add(n);
+        var results=new Candidate[lots.size()];
+        tiles.values().parallelStream().forEach(tile->{
+            var local=new SmpRouteHeights(gen,level,random);
+            for(int n:tile) {
+                var lot=lots.get(n);
+                int lo=320, hi=-64;
+                for(int u:new int[]{-7,0,7})for(int v:new int[]{-8,0,8}) {
+                    int h=local.at(lot.x()+u,lot.z()+v);
+                    lo=Math.min(lo,h);
+                    hi=Math.max(hi,h);
+                }
+                if(lo<65 || hi>135 || hi-lo>3)continue;
+                results[n]=new Candidate(new SmpRoutes.Site("campos_barn",lot.x(),hi-1,lot.z(),0,model),hi-lo,lot.shore());
+            }
+        });
+        for(var one:results)if(one!=null)candidates.add(one);
         candidates.sort(Comparator.comparingDouble(c->c.rise()*35
                 +Math.abs(c.barn().y()-77)*1.5
                 +Math.abs(c.shore().z()-c.barn().z()-70)*.1

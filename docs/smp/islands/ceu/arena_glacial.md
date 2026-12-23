@@ -19,3 +19,14 @@ A principal aprovou visualmente a coroa de gelo da versão 02A no QA whb54818. A
 ## QA2 · regressão observada na versão 02B
 
 Base e30c6fb usou o recipiente circular grande da 02B e não o restauro de 02C. _QA2_1 mostra borda baixa e área branca. A solução pedida (voltar ao modelo anterior) já foi feita em 4d5e5bd: os três NBTs e perfil JSON de 02A foram restaurados bloco a bloco. Agora o reteste do ID é justificado pela regressão registrada e restauração efetiva em relação ao QA2.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O gelo lembra cada golpe. O campeão ainda está de pé dentro dele.
+
+- Desafio: Vencer o campeão mm:frostmaw Campeão_do_Gelo. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:icewhisper`.
+- Minérios: minecraft:diamond_ore.
+- Moradores na superfície: minecraft:stray, alexsmobs:snow_leopard.
+<!-- /motivo -->

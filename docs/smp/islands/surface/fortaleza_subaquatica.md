@@ -18,3 +18,14 @@
 - `fortaleza_arsenal` · 9 x 16 x 11 · seadwellers-1.0.0-neoforge-1.21.1.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Um forte construído para prender algo, não para impedir a entrada.
+
+- Desafio: Caçar drowned, guardian, elder_guardian 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `aquamirae:remnant_saber`.
+- Minérios: create:zinc_ore.
+- Moradores na superfície: minecraft:drowned, minecraft:glow_squid, alexsmobs:frilled_shark, hybrid_aquatic:giant_isopod, hybrid_aquatic:frilled_shark.
+<!-- /motivo -->

@@ -278,3 +278,19 @@ Prevalece sobre as fichas antigas das ilhas citadas. O código fica em `SmpRemak
 - **Altura do Overworld:** 544 blocos (antes 384), para a montanha da Escalada, as árvores e as Far Islands. O ruído nativo continua até 319.
 - **Folclore:** mod Brazil Legends 1.7.0 (Modrinth), dependência opcional.
 - **Arco-íris do Céu:** faixa física desenhada por efeito visual, ligando as ilhas entre si.
+
+## 22/12/2026 · Ilhas com motivo, mares cheios, valor por distância, tesouros e vista ao longe · decisão do autor
+
+Tudo fica atrás de `islets: true` no atlas SMP. Mundos já criados não têm esse campo e continuam iguais. As ilhas únicas mantêm posição e raio.
+
+- **Nada em toda parte.** Minério, bicho, monstro e estrutura só aparecem onde a lista da ilha manda. Fonte única em `tools/conteudo/*.txt`; `tools/smp_conteudo.py` gera o atlas, as tags, os níveis e os loots. Não editar os JSON gerados à mão.
+- **155 ilhas repetíveis novas**, uma por bioma que faltava, nos cinco mares da superfície e nos três do céu. São menores que as antigas.
+- **Os cinco mares são oceano de verdade** para o jogo e para os mods: estruturas, peixes e monstros do mar aparecem entre as ilhas. Barco comum continua flutuando neles.
+- **Cada ilha única tem motivo, desafio e relíquia**, listados em `islands/MOTIVOS.md` e no fim de cada ficha. `/pirates diario` mostra o desafio.
+- **Valor de 0 a 9 conforme a distância** (`SmpAtlas.Chart.grade`). Ele limita minério, estrutura e loot. O perigo crescente fica para o sistema de horizonte.
+- **Loot por mar.** Todo item tem nível. O baú só entrega até o valor do lugar mais 1. Acima disso, 1,2% de chance e só em ilha única a partir do valor 2,4.
+- **Tesouros enterrados.** Um por ilha única e parte das repetíveis. A pista vem do desafio. `SmpTreasures.locate` e `SmpTreasureFoundEvent` são públicos para o futuro mod de mapas.
+- **Vista ao longe** (`SmpLod`, `SmpLodClient`): ilhas até 350 blocos do jogador; Reino Central até 1.150; Árvore da Vida até 1.800; Vulcão, Escalada, Árvore Gigante, Elefante, Torres e Mão entre 1.200 e 1.700. Some aos poucos na névoa. Desliga em tempestade de areia ou neve, cegueira, fumaça, debaixo d'água e no Inferno. O mar continua até o horizonte.
+- **O servidor não gera chunk para a vista.** Ele estima o relevo em segundo plano, e o cliente guarda a silhueta real do que já visitou.
+- **Portal do Nether comum não acende** nesses mundos: o Inferno só se alcança pelo Vulcão.
+- **Ainda não filtrados:** trocas de aldeão e o loot da dimensão do End.

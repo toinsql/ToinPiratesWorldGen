@@ -17,3 +17,14 @@
 - `negro_capela` · 37 x 11 x 21 · dungeons-and-taverns-v4.4.4.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O cavaleiro jurou guardar o portão até o rei voltar. O rei é você ou é o próximo cadáver.
+
+- Desafio: Vencer o campeão uu:dreadknight Guarda_do_Portão_Negro. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:shield_of_retaliation`.
+- Minérios: minecraft:iron_ore.
+- Moradores na superfície: undead_unleashed:dreadknight, minecraft:wolf, minecraft:illusioner.
+<!-- /motivo -->

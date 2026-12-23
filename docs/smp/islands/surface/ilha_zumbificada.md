@@ -20,3 +20,14 @@
 - `zumbificada_cripta` · 9 x 7 x 13 · dungeons-and-taverns-v4.4.4.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A praga tinha cura. Alguém guardou a cura e deixou a praga.
+
+- Desafio: Caçar zombie, husk, drowned, lw:dark_oak_zombie, lw:swamp_zombie 25. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:cross_necklace`.
+- Minérios: minecraft:redstone_ore.
+- Moradores na superfície: minecraft:zombie, luminousworld:dark_oak_zombie, luminousworld:swamp_zombie.
+<!-- /motivo -->

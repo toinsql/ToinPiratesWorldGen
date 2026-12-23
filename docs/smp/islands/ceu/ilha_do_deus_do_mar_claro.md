@@ -29,3 +29,14 @@ A passagem da escadaria ao salão foi conferida nos blocos. Ver no salvo o encon
 ## CI-2112-QA1 · Retorno da principal
 
 A escadaria frontal agora tem 55 blocos no sentido da chegada e 25 de largura, com apoios pontuais nas duas faixas laterais. Ela leva ao salão abaixo da estátua, do halo e do cajado. Conferir a posição do primeiro degrau em relação à encosta, o eixo central desde a chegada e a câmara do altar.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O deus menor cobra leveza. Quem chega carregado demais cai.
+
+- Desafio: Caçar vex, breeze 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:dawnquiver`.
+- Minérios: createpropulsion:platinum_ore.
+- Moradores na superfície: minecraft:allay, minecraft:vex.
+<!-- /motivo -->

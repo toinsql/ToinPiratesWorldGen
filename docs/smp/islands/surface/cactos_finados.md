@@ -17,3 +17,14 @@
 - `cactos_mirante` · 25 x 5 x 5 · modelo autoral
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Os cactos choram à noite. Alguém enterrou uma família inteira de espinhos.
+
+- Desafio: Caçar lw:arid_yeti, skeleton, husk 10. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:steadfast_spikes`.
+- Minérios: nenhum.
+- Moradores na superfície: luminousworld:arid_yeti, minecraft:skeleton, alexsmobs:roadrunner.
+<!-- /motivo -->

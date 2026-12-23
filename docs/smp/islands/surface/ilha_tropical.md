@@ -58,3 +58,14 @@ A principal confirmou os dez lotes em x0_7xp0f e apontou a fachada escondida da 
 ## 20/12 · FLASH-2012-03 · Trapiche e barco na chegada
 
 Comparei em duas vistas os modelos da vila CTOV pier (5 × 2 × 5) e boat (8 × 5 × 3). Descartei os cais de purpur do End Castle e as cabanas de lago da biblioteca instalada, que não servem ao desembarque. Mantive os dois modelos de vila originais e excluí conectores e cargas de NBT. O gerador procura fundo raso, entrada seca e água livre ao redor do barco. Estacas só continuam pela água sob os troncos existentes. Se nenhum encaixe servir, a trilha seca continua disponível e o gerador registra a falta de cais. O modelo do barco é cenográfico. A troca de barco de selva permanece no pescador. Arquivo NBT privado produzido pelo tool local, sem incluir ativos de terceiros no Git. Validados 25 blocos do trapiche e 24 do barco, compileJava processResources, aplicação dos patches e compilação combinada. Provar em jogo a chegada, as estacas, a ligação à pousada e a troca.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Recifes rasos e coqueiros. O melhor lugar para aprender a mergulhar antes de buscar tesouro fundo.
+
+- Desafio: Mergulhar (segundos) 40. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:snorkel`.
+- Minérios: minecraft:copper_ore.
+- Moradores na superfície: minecraft:parrot, alexsmobs:seagull, minecraft:tropical_fish, minecraft:dolphin, naturalist:crab, hybrid_aquatic:hermit_crab, hybrid_aquatic:starfish.
+<!-- /motivo -->

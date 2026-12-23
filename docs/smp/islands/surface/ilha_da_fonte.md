@@ -22,3 +22,14 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 ## FLASH-SUP-UPGRADE-03
 
 `fonte_terracos_minerais` · próprio, `tools/outer_ilha_03.py` · entradas nas bacias, escada lateral e dois desníveis com água.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A água cura quem dá algo em troca. No norte, é o melhor lugar para descansar a tripulação.
+
+- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:sphere_of_self_sacrifice`.
+- Minérios: nenhum.
+- Moradores na superfície: crittersandcompanions:otter, minecraft:fox, naturalist:duck.
+<!-- /motivo -->

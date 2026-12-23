@@ -74,3 +74,14 @@ O comparativo x0_7xp0f mostra o platô raspado e as duas atrações quase sobrep
 ## 20/12 · FLASH-2012-03 · Estações de visita fora do circuito
 
 Mantidos roda, circuito, relevo e ouro da revisão anterior. Acrescentados o campo de alvos archery, o espaço musical bard, o apiário, cottage e hut como paradas de visita e apoio do parque. São peças CTOV previamente disponíveis, conferidas em duas vistas. A única ruína continua no plano. SmpClearings busca por seed e reserva as peças antes da vegetação com SmpOutpostGuard. Provar a volta, o ouro, a visada e o acesso às paradas. As duas atrações principais e seus apoios ainda precisam de prova no novo relevo. Compilação conjunta passou.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Um parque que nunca fechou. Os brinquedos funcionam sozinhos, e alguém ainda recolhe os ingressos.
+
+- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:roller_skate`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:fox, alexsmobs:crow, luminous_beasts:the_scarecrow.
+<!-- /motivo -->

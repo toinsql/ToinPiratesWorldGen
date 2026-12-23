@@ -179,3 +179,14 @@ A captura mar mostra as pás ao sul na cota 94 e o cais na margem à vista do co
   - `salmoura.json`: `lampSpacing` de `10` para `7` (seguro acima do mínimo `6`).
 
 **`--mudanca`:** `"ilha_dos_moinhos=encosta frontal habilitada com maxSlope 4 e sapata pontual sob y0, vila em cascata ate o cais com pomar afastado, carvalhos no flanco esquerdo, lanternas nas lajes dos trigais e lampSpacing 7"`
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O vento mói o ano todo. Farinha aqui vale mais que ouro em mar aberto.
+
+- Desafio: Coletar minecraft:wheat 24. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `create:goggles`.
+- Minérios: minecraft:coal_ore.
+- Moradores na superfície: minecraft:cow, minecraft:sheep, naturalist:turkey, naturalist:mole.
+<!-- /motivo -->

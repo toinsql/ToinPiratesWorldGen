@@ -62,3 +62,14 @@ A rodada ik5b46rx registrou Rejected maple lodge no chunk [278,258], Y95, giro 1
 Refúgio CTOV original de 11 × 13 × 11 e dormitório com duas camas preservados. A busca agora examina até 1000 candidatos de chunk na encosta sul e testa as colunas efetivas de apoio. A implantação é anterior à vegetação e protege os blocos e vãos internos. Cinco descobertas dos mods instalados: maple_camp (MVS acampamento 19 × 8 × 13), maple_well (poço de abeto), maple_shrine (Towns and Towers santuário de taiga), maple_cabin (cabana de taiga) e maple_watch (ruína de pedra 17 × 14 × 14). Fauna aceita os solos nativos silt_grass_block, silt_dirt e silt_podzol no nascimento dos pandas vermelhos. Conferir ponto FLASH02 maple lodge, as duas camas, caminho, cinco peças e fauna na encosta.
 
 Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.1, Towns and Towers 1.13.11 e Create LTAB 4.1.1, conforme tools/ilha02_flash_assets.py). Hash de cada NBT conferido com o catálogo local e 33 modelos inspecionados nos dois ângulos; prévias e medidas em F:/Minecraft/PiratesWorldGen/ilha-02-flash-build/build/flash-views-*.jpg e flash-assets-final.log, além de amor-alternativas.jpg. Extração privada apenas de estados de blocos, sem NBT de inventários ou entidade, sem ativar pools. A biblioteca do autor (755 arquivos) foi conferida recursivamente. Verificações Java e recursos no F: concluídas. Implantação no mundo, integridade e aprovação visual cabem à principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Bordos vermelhos e pandas ladrões. Eles escondem o que roubam dos navios.
+
+- Desafio: Percorrer cantos da ilha 5. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:scarf_of_invisibility`.
+- Minérios: minecraft:iron_ore.
+- Moradores na superfície: crittersandcompanions:red_panda, crittersandcompanions:shima_enaga, naturalist:deer, luminousworld:squirrel.
+<!-- /motivo -->

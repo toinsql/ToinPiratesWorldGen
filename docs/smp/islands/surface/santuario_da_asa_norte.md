@@ -8,3 +8,14 @@
 - **Prova de conclusão.** Percorrer todo o pórtico, conferir as duas asas inteiras e a sustentação no terreno nevado, além dos seis achados.
 
 Referência de composição na ficha da Operação Flash e no plano mestre. Os conceitos locais deste lote ainda não tinham sido publicados durante a seleção. O gerador registra as fontes por peça. Os pares 3D foram exportados ao preparar a biblioteca. A principal verifica a correspondência em jogo.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Aqui caiu a Asa do Silêncio. O guardião não fala e não perdoa barulho.
+
+- Desafio: Caçar monstros 16. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `simplyswords:whisperwind`.
+- Minérios: minecraft:diamond_ore.
+- Moradores na superfície: minecraft:stray, cataclysm:draugr.
+<!-- /motivo -->

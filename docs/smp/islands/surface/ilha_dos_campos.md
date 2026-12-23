@@ -70,3 +70,14 @@ A rodada ik5b46rx ainda mostrava a grade e escondia o celeiro na aproximação. 
 Preservar busca costeira 203182c e celeiro MVS 15 × 10 × 18, apoiado só sob suas células e protegido antes da flora. Estender as faixas de talhões em solo local por até 105 blocos no sentido da chegada e 72 blocos na largura, segundo ondulação e seed, mantendo vegetação e fontes cobertas. Seis descobertas rurais distintas fora da faixa agrícola: lavoura de trigo MVS 17 × 5 × 17, acampamento de cavalo, casa de fazenda Create LTAB, cercado de pastor, pequena lavoura Towns and Towers e poço de cobre. Conferir celeiro e balcão, plantio, seis peças e chegada.
 
 Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.1, Towns and Towers 1.13.11 e Create LTAB 4.1.1, conforme tools/ilha02_flash_assets.py). Hash de cada NBT conferido com o catálogo local e 33 modelos inspecionados nos dois ângulos; prévias e medidas em F:/Minecraft/PiratesWorldGen/ilha-02-flash-build/build/flash-views-*.jpg e flash-assets-final.log, além de amor-alternativas.jpg. Extração privada apenas de estados de blocos, sem NBT de inventários ou entidade, sem ativar pools. A biblioteca do autor (755 arquivos) foi conferida recursivamente. Verificações Java e recursos no F: concluídas. Implantação no mundo, integridade e aprovação visual cabem à principal.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O celeiro do mar. Quem quer provisões para uma viagem longa planta e cria aqui.
+
+- Desafio: Criar cow, sheep, chicken 4. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:eternal_steak`.
+- Minérios: minecraft:coal_ore, minecraft:iron_ore.
+- Moradores na superfície: minecraft:cow, minecraft:sheep, minecraft:chicken, naturalist:turkey, crittersandcompanions:ladybug.
+<!-- /motivo -->

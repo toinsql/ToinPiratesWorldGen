@@ -83,3 +83,14 @@ Nas três chegadas por mar (pysn0xzs, dd5z87h0 e u9ocbkjf), a crista ainda se co
 Revistos caderno 1732, destino e crista, com [referência da paisagem](https://www.planetminecraft.com/project/lotr-the-fellowship-of-the-ring-advmapprt1/). Manter fachadas baixas visíveis sob copas que ultrapassem a crista. Na pasta, oak-tree-08.nbt tem apenas 22 blocos de altura. tree-house-base.nbt inclui uma casa alta e vintage-fairy-treehouse-2f51e1c7.litematic inclui base e água. A consulta de carvalho grande em Phantom Node, Minecraft Schematics, Shulkr e Bloxelizer encontrou [Large Oak Tree, de 3081](https://www.minecraft-schematics.com/schematic/3139/), 30 × 45 × 30. Download redireciona ao login. Sem importação ou licença confirmada.
 
 As duas árvores instaladas têm 2987 e 1176 blocos. O verificador agora exige o par integral de uma mesma variante. Sementes 0, 2235 e −117 passaram em pysn0xzs, dd5z87h0 e u9ocbkjf, nos arquivos evidence/shire-canopies.txt. Teste de preparação em memória passou de 897 a 909 combinações, distância mínima 36. A biblioteca ativa manteve 897. Falta testar modelos grandes, ancoragem e vista do convés.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Um povo minúsculo que troca coisas grandes. Perder a confiança deles é perder o caminho.
+
+- Desafio: Percorrer cantos da ilha 7. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:charm_of_shrinking`.
+- Minérios: minecraft:iron_ore.
+- Moradores na superfície: minecraft:rabbit, naturalist:hedgehog, minecraft:sheep, minecraft:bee, luminousworld:littlewood.
+<!-- /motivo -->

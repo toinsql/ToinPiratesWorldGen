@@ -10,7 +10,7 @@ import java.util.*;
 import java.util.stream.Stream;
 
 /** The saved generator codec owns its catalog. Layouts never share mutable state across saves. */
-record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definition> islands) {
+record SmpAtlas(int extent, int polarStart, int scale, int version, boolean islets, List<Definition> islands) {
     static final int OFFSET = 60000;
     static final int STRAND = 650;
     static final int HELL_RADIUS = 5000;
@@ -45,12 +45,19 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
             Codec.intRange(13000, 27300).fieldOf("polar_start").forGetter(SmpAtlas::polarStart),
             Codec.intRange(100, 135).fieldOf("size_percent").forGetter(SmpAtlas::scale),
             Codec.intRange(1, 2).optionalFieldOf("layout_version", 1).forGetter(SmpAtlas::version),
+            // Autor 22/12: ilhotas entre as ilhas grandes, mares com regioes e valor por distancia. Saves antigos ficam sem.
+            Codec.BOOL.optionalFieldOf("islets", false).forGetter(SmpAtlas::islets),
             Definition.CODEC.listOf(1, 1024).fieldOf("catalog").forGetter(SmpAtlas::islands)
     ).apply(i, SmpAtlas::new));
 
     record Definition(String id, String name, String sea, ResourceLocation preferred, Holder<Biome> base,
                       ResourceLocation cave, List<ResourceLocation> ores, String shape, boolean repeatable,
-                      List<ResourceLocation> surfaceMobs, List<ResourceLocation> caveMobs) {
+                      List<ResourceLocation> surfaceMobs, List<ResourceLocation> caveMobs, boolean islet) {
+        Definition(String id, String name, String sea, ResourceLocation preferred, Holder<Biome> base,
+                   ResourceLocation cave, List<ResourceLocation> ores, String shape, boolean repeatable,
+                   List<ResourceLocation> surfaceMobs, List<ResourceLocation> caveMobs) {
+            this(id, name, sea, preferred, base, cave, ores, shape, repeatable, surfaceMobs, caveMobs, false);
+        }
         static final Codec<Definition> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("id").forGetter(Definition::id),
                 Codec.STRING.fieldOf("name").forGetter(Definition::name),
@@ -62,7 +69,8 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                 Codec.STRING.optionalFieldOf("shape","natural").forGetter(Definition::shape),
                 Codec.BOOL.fieldOf("repeatable").forGetter(Definition::repeatable),
                 ResourceLocation.CODEC.listOf(0,32).fieldOf("surface_mobs").forGetter(Definition::surfaceMobs),
-                ResourceLocation.CODEC.listOf(0,32).fieldOf("cave_mobs").forGetter(Definition::caveMobs)
+                ResourceLocation.CODEC.listOf(0,32).fieldOf("cave_mobs").forGetter(Definition::caveMobs),
+                Codec.BOOL.optionalFieldOf("islet", false).forGetter(Definition::islet)
         ).apply(i, Definition::new));
         boolean beach() { return id.equals("quatro_ilhas_dos_naufragos"); }
         // Stored in the world's catalog. Old v2 saves have the ordinary natural profile.
@@ -138,6 +146,7 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
 
     double danger(int x, int z) {
         int r = region(x,z);
+        if (islets && r >= 5 && r < 8) return r + 1.2 * Math.min(1, Math.hypot(x - offset(), z) / 11000);
         double fraction = Math.hypot(x - realm(x)*offset(),z) / extent;
         return r >= 8 ? 3 + 5 * Math.max(0, 1 - fraction)
                 : (r < 5 ? Math.abs(2-r) * 1.5 : r-2) + 3 * fraction;
@@ -165,6 +174,13 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                 if (town==null) town=new SmpTown(seed);
                 return town;
             }
+        }
+
+        /** Valor de 0 (reino) a 9 (nucleo): decide minerio, estrutura, loot e campeoes. */
+        double grade(int x, int z) {
+            if (atlas.version == 2 && atlas.realm(x) == HELL)
+                return Math.clamp(9 - Math.hypot(x - hellCoreX, z - hellCoreZ) / HELL_RING, 4.5, 9);
+            return atlas.danger(x, z);
         }
 
         Chart(SmpAtlas atlas, long seed) {
@@ -230,8 +246,10 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                 String sea = SEAS.get(r);
                 List<Definition> pool = atlas.islands.stream().filter(d -> d.sea.equals(sea) && !d.hub() && !d.beach()).toList();
                 var available = slots.get(r);
-                var biomes = new ArrayList<>(pool.stream().filter(Definition::repeatable).toList());
-                int required = pool.size() + biomes.size();
+                // Os biomas novos ocupam tambem a malha de ilhotas; os antigos seguem o sorteio de sempre.
+                var added = pool.stream().filter(d -> atlas.islets && d.islet).toList();
+                var biomes = new ArrayList<>(pool.stream().filter(d -> d.repeatable && !added.contains(d)).toList());
+                int required = pool.size() + biomes.size() - (atlas.islets ? added.size() : 0);
                 if (pool.isEmpty() || required > available.size())
                     throw new IllegalArgumentException("SMP capacity " + sea + " " + required + "/" + available.size());
                 var rng = new Random(seed ^ (r+1)*0x632be59bd9b4e019L);
@@ -263,6 +281,27 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                     assigned.put(slot,def);
                     available.remove(slot);
                 }
+                var small = new HashSet<Slot>();
+                if (atlas.islets) {
+                    // Mesmos sorteios do layout anterior, para as ilhas unicas ficarem exatamente onde estavam.
+                    for (int n = available.size(); n > 0 && !biomes.isEmpty(); n -= biomes.size()) Collections.shuffle(biomes, rng);
+                    var spread = new Random(seed ^ (r+1)*0x49534C4554L);
+                    small.addAll(isletSlots(r));
+                    available.addAll(small);
+                    Collections.shuffle(available, spread);
+                    biomes.addAll(added);
+                    while (!available.isEmpty()) {
+                        Collections.shuffle(biomes, spread);
+                        // Uma rodada completa dos novos primeiro: nenhum bioma pode ficar de fora.
+                        biomes.sort(Comparator.comparing(d -> !added.contains(d) || assigned.containsValue(d)));
+                        for (var def : biomes) {
+                            if (available.isEmpty()) break;
+                            var slot = farthest(available, assigned, def);
+                            assigned.put(slot, def);
+                            available.remove(slot);
+                        }
+                    }
+                }
                 while (!biomes.isEmpty() && !available.isEmpty()) {
                     Collections.shuffle(biomes,rng);
                     for (var def : biomes) {
@@ -281,6 +320,7 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                     if (atlas.version==1 && r==2 && slot.z!=0) radius=Math.min(radius,220);
                     if (r==12) { x=-origin; z=0; }
                     if (def.id.equals("ilha_da_preguica")) radius=1;
+                    if (small.contains(slot)) radius=rng.nextInt(400,601);
                     add(x,z,radius,def);
                     if (def.id.equals("ilha_do_vulcao")) { foundVolcX = x; foundVolcZ = z; foundVolcR = radius; }
                     if (def.id.equals("ilha_da_cachoeira")) { foundFallX = x; foundFallZ = z; }
@@ -360,6 +400,7 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
                         }
                     }
                 }
+                if (atlas.islets) skyIslets(origin);
                 // === INFERNO (5 concentric rings aligned directly beneath ilha_do_vulcao) ===
                 for (int r = 8; r <= 12; r++) {
                     String sea = SEAS.get(r);
@@ -379,6 +420,47 @@ record SmpAtlas(int extent, int polarStart, int scale, int version, List<Definit
             }
             this.portoCelesteX = foundPortoX;
             this.portoCelesteZ = foundPortoZ;
+        }
+
+        /** Malha deslocada meio passo: cai no meio de quatro ilhas grandes, a mais de 900 blocos de todas. */
+        private static List<Slot> isletSlots(int region) {
+            var out = new ArrayList<Slot>();
+            int half = 2205;
+            int[] rows = switch (region) {
+                case 0, 4 -> new int[]{32445, 36855};
+                case 1, 3 -> new int[]{11025, 15435, 19845, 24255};
+                default -> new int[]{-half, half};
+            };
+            int sign = region < 2 ? -1 : 1;
+            for (int column = -8; column < 8; column++)
+                for (int row : rows) out.add(new Slot(column * 4410 + half, row * sign, 0));
+            return out;
+        }
+
+        /** Grupos de ilhotas de um bioma so nas ancoras livres do Ceu. */
+        private void skyIslets(int origin) {
+            int[][] around = {{0,0},{1,0},{-1,0},{0,1},{0,-1}};
+            int[][] bands = {{5, 5250, 9750}, {6, -2250, 2250}, {7, -9750, -5250}};
+            for (var band : bands) {
+                var pool = new ArrayList<>(atlas.islands.stream().filter(d -> d.sea.equals(SEAS.get(band[0])) && d.islet).toList());
+                if (pool.isEmpty()) continue;
+                var rng = new Random(seed ^ (band[0] + 77L) * 0x517cc1b727220a95L);
+                Collections.shuffle(pool, rng);
+                int next = 0;
+                for (int gx = -6000; gx <= 6000; gx += 3000) for (int gz = band[1]; gz <= band[2]; gz += 2250) {
+                    int cx = Math.floorDiv(origin + gx + 375, 750), cz = Math.floorDiv(gz + 375, 750);
+                    boolean free = true;
+                    for (int i = -2; i <= 2; i++) for (int j = -1; j <= 1; j++) free &= site(cx + i, cz + j) == null;
+                    if (!free) continue;
+                    var def = pool.get(next++ % pool.size());
+                    for (var o : around) {
+                        int x = (cx + o[0]) * 750 - o[0] * 230 + rng.nextInt(-55, 56);
+                        int z = (cz + o[1]) * 750 - o[1] * 230 + rng.nextInt(-55, 56);
+                        if (site(Math.floorDiv(x + 375, 750), Math.floorDiv(z + 375, 750)) == null)
+                            add(x, z, radiusV2(def, rng), def);
+                    }
+                }
+            }
         }
 
         int regionAt(int x, int z) {

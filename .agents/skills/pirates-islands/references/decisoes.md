@@ -11,6 +11,15 @@ Pequeninos e Coliseu estão concluídas por confirmação do autor. Em Roseirais
 
 # Decisões do autor para as ilhas
 
+## Motivo, raridade e vista ao longe · 22/12/2026
+
+- **Nada aparece em todas as ilhas.** Minério, animal e monstro existem onde fazem sentido. Navegar é o jeito de achar o que falta.
+- **Toda ilha única tem um motivo para existir**: desafio, segredo, recurso ou história só dela. Ver `docs/smp/islands/MOTIVOS.md`. O conteúdo é editado em `tools/conteudo/*.txt`, nunca nos JSON gerados.
+- **Quanto mais longe do centro, mais valiosa.** `SmpGrades` dá o grau (0 a 9). O perigo por distância fica para o sistema de horizonte.
+- **Loot segue o mar.** Item de mar distante só aparece perto do centro como relíquia muito rara, em ilha única.
+- **Vista ao longe:** 350 blocos para ilhas, mais só para marcos gigantes listados em `SmpLod.LANDMARKS`. Some aos poucos e nunca atravessa tempestade de areia, neve ou fumaça. Isto substitui o adiamento do LOD.
+- **Medir antes de culpar.** Planejadores de ilha usam `SmpRouteHeights`, nunca `getBaseHeight` em laço (cerca de 3 ms por coluna).
+
 **Ordem obrigatória por peça · autor, 18/12/2026 · prevalece sobre orientações anteriores.** 1) Mods instalados no modpack → 2) biblioteca dos oito acervos de estruturas de mods → 3) biblioteca de schematics baixados pelo autor em `F:/Structure Pack` → 4) somente schematics gratuitos, nesta ordem, Phantom Node → Minecraft Schematics → Shulkr → Bloxelizer → 5) pedir ao autor uma imagem de referência específica da peça. A cada etapa comparar em 3D com a referência, função, escala, acabamento, interior e terreno. Se nada for suficientemente parecido e bom, avançar à próxima fonte, sem aceitar uma peça inferior só porque existe. Registrar buscas e descartes na ficha. Esgotados os quatro sites, informar ao autor a ilha, a peça, a função, as dimensões e o que faltou. Aguardar a imagem e então replicar exatamente a peça mostrada, apenas para esse pedido. Avançar nas demais enquanto aguarda. GPT Image não substitui a imagem enviada pelo autor. Sem compra, improviso ou dispensa de QA.
 
 **Lote conduzido pelo agente principal · 18/12/2026.** Por padrão trabalhar sozinho para preservar a cota Plus, sem convocar subagentes automaticamente. Preparar referências e implementar várias ilhas por rodada, avançando nas próximas enquanto o cliente descartável executa o QA. O principal reúne todas as ilhas com mudanças elegíveis no mesmo lote, faz pessoalmente a conferência no jogo, compara cada captura com as referências e corrige as diferenças. Só usar subagentes se o autor voltar a solicitá-los. Nesse caso, preferir Terra quando disponível, atribuir uma ilha inteira por responsável, da pesquisa à implementação e às correções, e reservar imagens, integração, QA em lote e avaliação visual ao principal. Devolver os achados a todos os responsáveis de uma vez, separados por ID. Nenhum subagente deve iniciar testes no jogo. Não estimar consumo de cota sem dados. **Critério de entrega dos subagentes.** Definir antes do início o resultado observável, arquivos permitidos, evidência exigida e verificação mínima. Cada subagente deve executar, inspecionar a própria mudança, verificar, corrigir falhas e prosseguir até completar a tarefa. Não encerrar apenas com plano, diagnóstico preliminar, decisão técnica pendente ou sugestão de pesquisa que possa executar. Em bloqueio concreto, avisar o principal durante a execução, indicar tentativas e evidência e avançar a parte independente. O principal confere o resultado nos arquivos e nos testes, devolve pendências com critérios precisos e assume a correção se necessário. Uma resposta de encerramento do agente não comprova entrega.
@@ -29,7 +38,7 @@ Atualizado em 17/12/2026. Este arquivo consolida decisões aplicáveis à produ�
 
 ## Ordem e escala
 
-- Começar pela etapa 11, Salmoura. Encerrar o que já rodou. Etapas 09 e 10 têm evidências próprias. Separar as pendências multiplayer. Seguir as dependências da seção 20. O Vulcão fica em Heliotrópio. Deixar LOD para depois de todas as ilhas.
+- Começar pela etapa 11, Salmoura. Encerrar o que já rodou. Etapas 09 e 10 têm evidências próprias. Separar as pendências multiplayer. Seguir as dependências da seção 20. O Vulcão fica em Heliotrópio. O LOD foi liberado em 22/12/2026.
 - Nos mapas novos, os limites sugeridos receberam mais 400 blocos de diâmetro em cada extremo. A carta 2 amplia os mares por 1,4 sobre a proposta de 54.000. A superfície tem 75.600 por 75.600. Consultar WORLD_ARCHITECTURE.md e justificar exceções. Verificar se áreas ampliadas continuam interessantes longe do centro.
 - Preservar as quatro praias, jangadas na areia e a chegada ao Reino Central. Para qualquer reino, rever reino-central.png. A capital é habitada. Excluir abandono e naufrágios. Banco e estaleiro podem aguardar a implementação de seus serviços. Preservar o planejamento de NPCs e comércio.
 

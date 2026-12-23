@@ -78,3 +78,14 @@ O salvo 9xh3du20 preservou a chegada pela fachada. A nova reserva da arena prote
 Quatro peças do MVS instalado, examinadas nos dois ângulos do catálogo local. Bilheteria vermelha (7 × 9 × 7), figura mascarada (4 × 14 × 5), lampião cenográfico (10 × 6 × 13) e cogumelo de feira (4 × 10 × 5). São quatro silhuetas e papéis distintos. O modelo grande da biblioteca do autor continua descartado por repetir Circo. Sorteio por seed em clareiras de encosta entre 88 e 190 blocos da arena, com até um bloco de desnível sob cada peça. As quatro peças passam pela implantação antes da vegetação e recebem proteção dos blocos e da passagem sob cobertura.
 
 Importação privada verificou as quatro fontes. O modelo existente reproduziu 20.808 blocos e 121 passos ordenados no grafo. compileJava processResources e git diff --check passaram. Em QA, conferir posição única, apoio e acessos das quatro peças, troncos e folhas dentro da arena e leitura da fachada nas vistas de chegada e à noite.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Quem ri primeiro perde. A trilha das máscaras termina no baú do dono do riso.
+
+- Desafio: Vencer o campeão ii:provoker O_Último_Riso. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:whoopee_cushion`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:witch, minecraft:vindicator, alexsmobs:crow.
+<!-- /motivo -->

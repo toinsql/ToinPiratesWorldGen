@@ -61,3 +61,14 @@ A captura marítima de f8g6gtfz registra a torre oculta pela costa. O planejador
 ### 20/12 · Implantar uma torre de alvenaria com lanternim no promontório
 
 Comparei em dois ângulos o Fishermans Haven com WDA, T&T, U Sea e Dungeons and Taverns. A torre Fishermans Haven de 9 × 26 × 11 tem a alvenaria clara, escada interna e lanternim forte do pedido. T&T tem base ampla de 25 × 29. U Sea tem 47 de altura e decoração muito mais densa. As peças WDA são mais largas e a variante do End pede outra linguagem. A implantação nova procura apoios e acesso real numa faixa de promontórios sem terraço artificial, orienta a entrada para o mar, acrescenta a bancada no piso da torre e usa a lanterna original para o feixe. Refúgio de serviço T&T distinto da cabana de praia, modelo beach_main_house_1, de 9 × 10 × 14. Sem entidades, saque nem pools de origem. A frota permanece. compileJava confirmado em e2e5adf. Atualizar a câmera de destino para o ponto SMP coastal lighthouse da nova geração. Conferir a escada, apoio, lanternim, destroços e carta.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O faroleiro anotou onde cada navio afundou. A luz aponta para o que ele não contou.
+
+- Desafio: Subir até a altura 100. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:nautilus_shell`.
+- Minérios: nenhum.
+- Moradores na superfície: alexsmobs:seagull, minecraft:turtle, naturalist:crab.
+<!-- /motivo -->

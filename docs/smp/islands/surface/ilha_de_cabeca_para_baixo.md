@@ -18,3 +18,14 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 - `inversa_ruina_de_calcita` · create_ltab-4.1.0.jar · `data/create_ltab/structure/ruins/ruin2.nbt` · 11×10×11 · prévia `915a5dd5`.
 - `inversa_posto_da_costa` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/outpost/towers/exclusives/nilotic/base_plate.nbt` · 23×31×26 · prévia `ad6a72c2`.
 - `inversa_acesso_da_mina` · create_ltab-4.1.0.jar · `data/create_ltab/structure/jungle/well_1.nbt` · 7×30×7 · prévia `bf072cda`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O céu tem chão. O que cai daqui cai para cima.
+
+- Desafio: Subir até a altura 200. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:universal_attractor`.
+- Minérios: minecraft:iron_ore, minecraft:gold_ore.
+- Moradores na superfície: minecraft:sheep, minecraft:zombie, minecraft:skeleton, minecraft:enderman.
+<!-- /motivo -->

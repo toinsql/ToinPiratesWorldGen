@@ -36,3 +36,14 @@ A revisão do atlas 0040092 mudou o raio de 260 para 140. O ramo do terreno cons
 A plataforma interna da torre recebe uma luneta fixa de cobre com lentes de vidro e um banco diagonal de abeto. O modelo claro_anel_mirante conserva a implantação existente. A rotação 2 põe o eixo da luneta e a frente do banco na direção do centro do aro. O acesso central, a escada e a ponte mantêm seus blocos.
 
 No salvo, seguir do aro ao piso inferior da torre e olhar pelo lado das lentes para o vão. Conferir a composição com as copas e o acesso ao banco sem desviar para a borda.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Ninguém sabe quem fez. O furo no meio é a saída mais rápida e a pior ideia.
+
+- Desafio: Percorrer cantos da ilha 8. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:everlasting_beef`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:bee, minecraft:rabbit.
+<!-- /motivo -->

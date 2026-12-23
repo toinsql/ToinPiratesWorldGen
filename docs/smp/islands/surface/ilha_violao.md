@@ -62,3 +62,14 @@ A inspeção de x0_7xp0f mostra as seis cordas e a oficina intactas, mas a chega
 ## 20/12 · FLASH-2012-03 · Oficina maior e descobertas pelo violão
 
 Mantidas as seis cordas, bancada, varanda e troca. A vila costeira villa é o anexo fechado de madeira da oficina e procura encaixe seco perto da lagoa. A ilha recebe também coreto bandstand, loft, apiary, coop e lodge em pontos diferentes do corpo e do braço. Examinei as duas vistas dos seis modelos CTOV locais. A fogueira com barril conserva sua busca original e ainda é o único destino da trilha. As novas peças e o acampamento são colocados antes da vegetação, com proteção de piso, telhado e células efetivas. Provar desenho da oficina, seis linhas, caminhada, afinação, troca e música em jogo. Compilação conjunta passou.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Um luthier enterrou as cordas do seu melhor violão para que ninguém o vendesse.
+
+- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:music_disc_strad`.
+- Minérios: nenhum.
+- Moradores na superfície: alexsmobs:blue_jay, naturalist:deer, crittersandcompanions:stag_beetle.
+<!-- /motivo -->

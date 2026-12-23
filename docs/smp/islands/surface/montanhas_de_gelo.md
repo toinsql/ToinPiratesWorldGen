@@ -16,3 +16,14 @@ O marco baixo da mina foi substituído pela fortificação de madeira e pedra de
 Na comparação em dois ângulos com `montanhas_de_gelo.jpg`, o posto estreito de snowy taiga tinha a silhueta correta de madeira, mas a fortificação snowy plains reúne torre, estrutura de apoio e acesso visível. Snowy slopes tinha corpo de igreja, Swedish tinha telhado de igreja e a praça CTOV era baixa. O molde CTOV de posto nevado só continha conectores.
 
 No novo QA, partir da vista do mar e percorrer a subida da mina ao pé do fortim, o interior e o mirante. Confirmar apoios e interior livre de árvores. A revisão anterior cobre as outras cinco ilhas do lote.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Picos onde nasce a esmeralda do norte. A avalanche cobra pressa.
+
+- Desafio: Subir até a altura 170. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:snowshoes`.
+- Minérios: minecraft:emerald_ore.
+- Moradores na superfície: alexsmobs:snow_leopard, minecraft:goat, luminousworld:frigid_zombie.
+<!-- /motivo -->

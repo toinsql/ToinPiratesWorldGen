@@ -226,6 +226,7 @@ def main():
     parser.add_argument("--voyage",action="store_true",help="survival scenarios in the isolated client")
     parser.add_argument("--paths-only",action="store_true",help="inspect changed procedural routes and their saved entrances")
     parser.add_argument("--remake",action="store_true",help="only the remade islands' own cameras (SmpRemakeQa), no survey approval")
+    parser.add_argument("--shaderpack", default="", help="zip de shaderpack local para o Iris (exige --mod iris)")
     parser.add_argument("--survive",default="",help="survival checks of the remade islands' effects (SmpSurvivalQa groups, comma separated); no photos")
     args = parser.parse_args()
     if args.paths_only:
@@ -445,6 +446,10 @@ def main():
             json.dumps({"safetyScreenSeen": True, "pressureChoiceSeen": True}), encoding="utf-8")
         (config / "create_submarine-server.toml").write_text("[mechanics]\nalarmSteadyLight = true\n", encoding="utf-8")
         (config / "sableseas-client.toml").write_text('preset = "LOW"\n', encoding="utf-8")
+        if args.shaderpack:
+            (game / "shaderpacks").mkdir(exist_ok=True)
+            shutil.copyfile(args.shaderpack, game / "shaderpacks/qa.zip")
+            (config / "iris.properties").write_text("enableShaders=true\nshaderPack=qa.zip\ndisableUpdateMessage=true\n", encoding="utf-8")
         env.update(PIRATES_MQDK_CLIENT_ROOT=str(directory), PIRATES_MQDK_SEED=str(args.seed))
         (game / "options.txt").write_text("lang:pt_br\nonboardAccessibility:false\npauseOnLostFocus:false\n"
                                           "tutorialStep:none\nguiScale:2\nrenderDistance:7\nsimulationDistance:5\n"

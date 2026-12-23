@@ -39,6 +39,11 @@ final class OptionalBiomeSurfaceRules {
                         .fromNamespaceAndPath(BiomeConfigDocuments.ALEXS_CAVES, entry.getKey())))), source));
             });
         }
+        // Biomas do Nether e do End que viraram ilha: sem isto o chao deles seria grama.
+        SmpGrades.surfaces().forEach((id, palette) -> rules.add(SurfaceRules.ifTrue(SurfaceRules.isBiome(biome(id)),
+                SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(net.minecraft.world.level.levelgen.VerticalAnchor.absolute(48), 0), SurfaceRules.sequence(
+                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.state(palette.top().defaultBlockState())),
+                        SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, SurfaceRules.state(palette.under().defaultBlockState())))))));
         return List.copyOf(rules);
     }
 

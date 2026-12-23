@@ -23,3 +23,14 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 - `indigena_posto_da_enseada` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/village/sparse_jungle_polynesian/houses/sparse_jungle_medium_house_1.nbt` · 7×10×13 · prévia `b0076179`.
 - `indigena_embarcacao` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/ships/village_ocean/pieces/small_ship/small_ship_2.nbt` · 3×5×7 · prévia `d909bede`.
 - `indigena_santuario` · t_and_t-fabric-neoforge-1.13.11.jar · `data/kaisyn/structure/village/jungle_tribal/houses/jungle_temple_1.nbt` · 7×12×12 · prévia `b000465b`.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Os guardiões da mata cobram respeito. Quem planta mais do que tira recebe o cocar.
+
+- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `mowziesmobs:spear`.
+- Minérios: nenhum.
+- Moradores na superfície: naturalist:capybara, alexsmobs:anteater, minecraft:parrot.
+<!-- /motivo -->

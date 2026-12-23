@@ -1,0 +1,105 @@
+# id | motivo | desafio | superficie ('=' mantem, '+' acrescenta) | cavernas | minerios | reliquia
+reino_central | A capital. Tudo o que se traz do mar é vendido, encomendado ou contado aqui. | rota 6 | cat na:duck am:crow am:raccoon | - | - | relics:hunting_belt
+quatro_ilhas_dos_naufragos | A praia onde todo pirata acorda. Os destroços ensinam a pescar, remendar e partir. | pesca 3 | = qu:crab | - | - | minecraft:spyglass
+ilha_dos_campos | O celeiro do mar. Quem quer provisões para uma viagem longa planta e cria aqui. | cria cow,sheep,chicken 4 | = | = | coal iron | artifacts:eternal_steak
+ilha_tropical | Recifes rasos e coqueiros. O melhor lugar para aprender a mergulhar antes de buscar tesouro fundo. | mergulho 40 | = ha:hermit_crab ha:starfish | = | copper | artifacts:snorkel
+ilha_dos_papagaios | Os papagaios repetem segredos de marujos mortos. Seguir o bando leva ao ninho mais alto. | topo 95 | = lw:birdwing | = | - | artifacts:helium_flamingo
+ilha_dos_pandas | Um bambuzal calmo onde o panda guarda a única madeira leve de Salmoura. | cria panda 1 | = lw:hairstreak | = | - | artifacts:rooted_boots
+ilha_dos_pandas_vermelhos | Bordos vermelhos e pandas ladrões. Eles escondem o que roubam dos navios. | rota 5 | = lw:squirrel | bat spider am:rocky_roller | iron | artifacts:scarf_of_invisibility
+ilha_do_ovo | Dizem que o galo de ouro ainda bota aqui. O maior criadouro de aves de Salmoura. | cria chicken 6 | chicken na:duck na:turkey | = | - | minecraft:golden_carrot
+ilha_do_queijo | Os ratos cavaram a ilha inteira atrás de um queijo que nunca acharam. | caca na:rat 6 | na:rat pig na:mole | na:rat bat na:mole | croptopia:salt | relics:chef_hat
+ilha_da_preguica | Um ponto perdido no mar. Quem para aqui encontra a carta que outros deixaram passar. | noite | - | - | - | minecraft:recovery_compass
+ilha_coco | Um coqueiral de náufrago. Serve de abrigo e de água doce no meio da travessia. | coleta croptopia:coconut 6 | chicken qu:crab | bat | - | artifacts:everlasting_beef
+ilha_da_musica | As lavandas balançam no ritmo certo. Quem escuta a noite inteira ouve a última canção da tripulação. | noite | = | = | - | artifacts:charm_of_shrinking
+ilha_violao | Um luthier enterrou as cordas do seu melhor violão para que ninguém o vendesse. | rota 6 | = | bat spider | - | minecraft:music_disc_strad
+ilha_do_amor | Dois piratas rivais esconderam aqui a promessa que fizeram. As flores marcam o caminho. | coleta minecraft:rose_bush 6 | = lw:cherry_rose | bat glow_squid | - | minecraft:totem_of_undying
+ilha_linda | Um jardim que ninguém plantou. As borboletas só aparecem em volta do que está enterrado. | rota 6 | = lw:monarch lw:spring_azure | = | - | artifacts:lucky_scarf
+ilha_das_mulheres | Uma vila de arqueiras que só vende arco bom a quem prova a mira. | caca monstros 8 | na:deer na:turkey am:blue_jay bee | spider am:rocky_roller | - | minecraft:crossbow
+ilha_dos_homens | Pescadores teimosos apostam o barco em quem tira o maior peixe. | pesca 8 | = aq:box_turtle | drowned glow_squid | - | relics:jellyfish_necklace
+ilha_real_dominada | O último reino de Salmoura caiu para saqueadores. O cofre real ainda não foi aberto. | caca pillager,vindicator,witch 14 | = ravager | = | gold iron | simplyswords:gold_claymore
+ilha_pirata | Ninhada de contrabandistas. O capitão morto ainda guarda a parte dele do saque. | elite td:captain_skeleton Capitão_Sem_Partilha | pillager am:seagull td:totd_skeleton | drowned td:totd_skeleton | - | treasures_of_the_dead:captain_hat
+baratie | O restaurante no meio do mar. Cozinheiros pagam bem por peixe que não conhecem. | pesca 6 | = | = | - | relics:chef_hat
+ilha_do_cassino | A casa sempre ganha, menos de quem entende os alvos. O dono guarda as fichas falsas num cofre. | rota 4 | na:firefly rabbit am:raccoon | = | - | relics:golden_tooth
+ilha_do_parque | Um parque que nunca fechou. Os brinquedos funcionam sozinhos, e alguém ainda recolhe os ingressos. | noite | fox am:crow lb:the_scarecrow | cave_spider skeleton | - | relics:roller_skate
+ilha_do_circo | O domador sumiu na última função. Os animais ficaram e sabem o truque. | cria horse,rabbit 3 | = | = | - | relics:springy_boot
+ilha_dos_palhacos | Quem ri primeiro perde. A trilha das máscaras termina no baú do dono do riso. | elite ii:provoker O_Último_Riso | = | = | - | artifacts:whoopee_cushion
+ilha_do_mangue | Labirinto de raízes e maré. Só com a água baixa se vê a entrada da toca. | caca am:caiman 3 | = aq:arrau_turtle ha:fiddler_crab | = | - | artifacts:flippers
+ilha_dos_pequeninos | Um povo minúsculo que troca coisas grandes. Perder a confiança deles é perder o caminho. | rota 7 | = lw:littlewood | = | iron | artifacts:charm_of_shrinking
+ilha_da_favela | Cada escada leva a um telhado, e cada telhado conhece um atalho. Subir é o desafio. | topo 110 | cat am:blue_jay na:bird na:lizard | = | copper | artifacts:cloud_in_a_bottle
+ilha_da_grecia | Oliveiras, mármore e uma oferenda que nunca foi feita ao mar. | coleta minecraft:honeycomb 4 | = na:tortoise | = | - | minecraft:golden_apple
+ilha_do_coliseu | A arena paga em ferro a quem fica de pé. Os antigos campeões descem à noite. | caca monstros 12 | horse na:lion | zombie skeleton | iron | simplyswords:iron_warglaive
+ilha_das_estacoes | Quatro estações ao mesmo tempo. Colher nas quatro prova que se deu a volta inteira. | rota 8 | = na:bear lw:ringlet | = | - | relics:leafy_mantle
+ilha_do_japao | O sino chama quem procura disciplina. O mestre esconde a lâmina de treino no jardim. | rota 5 | = lw:cherry_rose cc:koi_fish | = | - | simplyswords:iron_katana
+ilha_dos_espadachins | Um dojo que só ensina quem volta ferido. Os rivais do mestre atacam de noite. | caca skeleton,spider,zombie 12 | = | skeleton spider lw:cherry_skeleton | iron | simplyswords:iron_sai
+ilha_do_farol | O faroleiro anotou onde cada navio afundou. A luz aponta para o que ele não contou. | topo 100 | = | = | - | minecraft:nautilus_shell
+ilha_do_guarda_chuva | Chove sempre. Debaixo da copa gigante mora a única coisa seca da ilha. | noite | = na:snail lw:emerald_swallowtail | = | - | artifacts:umbrella
+ilha_dos_estaleiros_abandonados | Cascos pela metade e ferramentas largadas. Dali saem as primeiras peças de um navio de verdade. | coleta minecraft:copper_ingot 16 | = | = | iron copper | create:wrench
+ilha_das_mares | A cada maré baixa, uma porta aparece por alguns minutos. | mergulho 30 | = ha:horseshoe_crab | = | croptopia:salt | artifacts:charm_of_sinking
+ilha_dos_correios | Cartas de gente que não voltou. Entregar uma delas abre a gaveta trancada. | rota 6 | = | = | - | treasures_of_the_dead:message_in_bottle
+ilha_dos_moinhos | O vento mói o ano todo. Farinha aqui vale mais que ouro em mar aberto. | coleta minecraft:wheat 24 | cow sheep na:turkey na:mole | = | coal | create:goggles
+ilha_real_larimar | A coroa do frio. O rei contrata quem prova que aguenta o mar do norte. | caca monstros 12 | wolf na:bird fox | = | - | relics:midnight_mantle
+ilha_de_gelo | Um castelo de gelo sem dono. O calor da mão apaga as inscrições, então leia depressa. | caca lw:frigid_skeleton,stray 8 | lw:penguin lw:frigid_skeleton rabbit | stray bat | - | simplyswords:iron_chakram
+ilha_iceberg | À deriva há séculos. No miolo do gelo há um navio inteiro. | fundo 40 | polar_bear am:seal lw:penguin | stray | create:zinc | aquamirae:frozen_chest
+montanhas_de_gelo | Picos onde nasce a esmeralda do norte. A avalanche cobra pressa. | topo 170 | am:snow_leopard goat lw:frigid_zombie | lw:frigid_skeleton bat | emerald | artifacts:snowshoes
+ilha_nevada | Os sinos da nevasca guiam ou enganam. O zinco daqui move a primeira máquina de latão. | minera create:zinc_ore,create:deepslate_zinc_ore 10 | na:mammoth am:tusklin rabbit | bat skeleton | create:zinc coal | create:potato_cannon
+ilha_de_neve | Uma vila enterrada pela neve. Só as chaminés mostram onde cavar. | noite | fox na:mammoth lw:frigid_zombie | stray bat | iron | artifacts:running_shoes
+ilha_de_natal | Os presentes não entregues esperam há cem anos. Alguém ainda faz a ronda. | rota 6 | na:deer fox cc:ferret | bat | redstone | artifacts:novelty_drinking_hat
+ilha_da_nevoa | A névoa muda os caminhos. Quem anda devagar encontra quem se perdeu. | noite | uu:wraith skeleton am:moose | uu:wraith spider | - | relics:ghostly_mantle
+ilha_da_escalada | O pico mais alto do norte. O frio mata antes da altura, e as fogueiras marcam a rota. | topo 400 | = | = | - | artifacts:cloud_in_a_bottle
+ilha_da_tempestade | O raio cai onde há cobre. Quem monta a haste certa engarrafa a tempestade. | coleta minecraft:copper_ingot 24 | drowned lw:frigid_gator | skeleton | copper | irons_spellbooks:lightning_bottle
+ilha_eletrica | As pedras dão choque. Daqui sai a redstone que alimenta os navios do norte. | minera minecraft:redstone_ore,minecraft:deepslate_redstone_ore 12 | am:guster rabbit | am:rocky_roller bat | redstone copper | artifacts:shock_pendant
+ilha_do_relogio | A hora aqui não é a de fora. O relojoeiro deixou a última peça presa no tempo. | noite | fox na:bird lw:zebra_longwing | bat skeleton | gold | relics:clot_of_time
+ilha_opalina | Cristais que guardam luz. À noite, o mais forte aponta para o cofre. | coleta minecraft:amethyst_shard 16 | fox lw:blue_monarch lw:soul_monarch | bat glow_squid | lapis | relics:reflective_necklace
+ilha_dos_magos | Uma academia que perdeu o reitor. Lápis-lazúli e tinta rara saem do porão dela. | caca witch,vex 6 | witch am:potoo rabbit | bat witch | lapis | irons_spellbooks:rotten_spell_book
+ilha_da_estrela | Uma estrela caiu e a mata cresceu em volta. O brilho some quando alguém mente. | rota 8 | lw:firefly fox lw:ender_eyespot | bat spider | lapis | artifacts:crystal_heart
+ilha_da_fonte | A água cura quem dá algo em troca. No norte, é o melhor lugar para descansar a tripulação. | noite | cc:otter fox na:duck | axolotl bat | - | relics:sphere_of_self_sacrifice
+ilha_da_cachoeira | A queda leva ao céu. Quem sobe precisa de zinco para o motor e coragem para o resto. | topo 150 | salmon cc:otter lw:trout_fish cc:dragonfly | = | create:zinc | grapplemod:grappling_hook
+ilha_de_poseidon | O templo do deus do mar. Os guardas fundos ainda servem um senhor que não responde. | caca guardian,elder_guardian,drowned,ca:deepling 8 | dolphin turtle ha:sea_nettle | drowned glow_squid | copper | minecraft:trident
+ilha_das_sereias | O canto vem de baixo. Quem mergulha sem medo volta com uma concha que respira. | mergulho 60 | ha:seadragon ha:garden_eel dolphin | glow_squid axolotl | - | artifacts:aqua_dashers
+ilha_submersa | Uma cidade que afundou de portas abertas. O ar preso nos salões é o verdadeiro tesouro. | mergulho 90 | drowned ha:nautilus ha:moray_eel | drowned glow_squid | - | artifacts:charm_of_sinking
+ilha_dos_fosseis_subaquaticos | Ossos maiores que navios. Os colecionadores pagam pelo que ninguém mais acha. | fundo 35 | = ha:coelacanth | drowned skeleton | coal | alexscaves:amber_curiosity
+fortaleza_subaquatica | Um forte construído para prender algo, não para impedir a entrada. | caca drowned,guardian,elder_guardian 8 | = ha:frilled_shark | drowned | create:zinc | aquamirae:remnant_saber
+ilha_dos_redemoinhos | Tudo o que afunda no norte passa por aqui. O fundo do redemoinho é um depósito de naufrágios. | mergulho 45 | = | = | - | aquamirae:shell_horn
+ilha_do_tornado | O vento nunca para. O que ele carrega cai sempre no mesmo lugar. | noite | am:bald_eagle rabbit goat | bat skeleton | copper | artifacts:helium_flamingo
+ilha_das_torres_gigantes | Torres sem portas no térreo. Quem construiu descia do céu. | topo 160 | am:bald_eagle na:vulture skeleton | cave_spider skeleton | - | relics:springy_boot
+cemiterio_das_baleias | As baleias vêm morrer aqui. O âmbar delas cura e vale uma fortuna. | elite aqm:tortured_soul Arpoador_Afogado | am:seagull drowned na:vulture | drowned bat | - | alexsmobs:ambergris
+ilha_das_agulhas_magneticas | Nenhuma bússola funciona. O neodímio daqui segura cascos de ferro no ar. | caca ac:notor,ac:teletor,ac:ferrouslime,ac:magnetron 6 | ac:notor ac:ferrouslime ac:teletor | = | iron alexscaves:galena_iron | relics:kinetic_belt
+observatorio_boreal | O astrônomo mapeou ilhas que ainda não existem. A última anotação dele é uma direção. | topo 110 | am:snow_leopard rabbit lw:mourning_cloak | bat | lapis | minecraft:spyglass
+ilha_da_geleira_partida | A geleira abriu e mostrou o que estava preso. Nem tudo estava morto. | elite aqm:maw Fome_da_Geleira | lw:frigid_gator lw:penguin stray | stray lw:frigid_skeleton | iron | aquamirae:terrible_fang
+porto_dos_quebra_gelos | O último porto antes do polo. Daqui saem os cascos reforçados e as piores apostas. | coleta create:zinc_ingot 16 | wolf am:seal am:seagull | bat | create:zinc iron | create:extendo_grip
+ilha_real_heliotropio | A coroa do sol. O tesoureiro compra relíquias da selva e não pergunta de onde vieram. | caca monstros 12 | am:toucan ocelot lw:charaxes | = | - | relics:piglin_mask
+ilha_do_vulcao | A garganta que desce ao Inferno. O enxofre e o ferro daqui aguentam o caminho. | caca blaze,magma_cube,piglin 10 | piglin magma_cube lb:ember | blaze | iron hybrid_aquatic:crystalline_sulfur | artifacts:flame_pendant
+ilha_das_cobras | As cobras guardam o ovo da mãe. O antídoto só existe onde existe o veneno. | elite mm:naga Mãe_das_Cobras | am:anaconda am:rattlesnake na:snake | cave_spider am:anaconda | - | mowziesmobs:naga_fang
+ilha_dos_macacos | Os macacos roubam e o rei deles coleciona. Recuperar o que é seu é o jogo. | rota 7 | am:capuchin_monkey am:gorilla | = | - | relics:pet_bone
+selva_exotica | A mata adoece quem entra sem remédio. O remédio cresce no meio dela. | noite | = lw:birdwing na:jungle_scorpion | bat na:jungle_scorpion | - | artifacts:antidote_vessel
+little_garden | Gigantes de outra era ainda duelam. Eles não veem quem anda agachado. | elite ac:tremorsaurus Rugido_Antigo | = | = | alexscaves:coprolith_coal | alexscaves:amber_curiosity
+ilha_jurassica | Ovos de pedra e pegadas frescas. Alguém está chocando o passado. | caca ac:vallumraptor 5 | ac:vallumraptor ac:subterranodon na:ostrich | ac:vallumraptor bat | alexscaves:coprolith_coal | alexscaves:tough_hide
+ilha_dos_insetos | Tudo aqui é menor que você, até a rainha acordar. | caca am:leafcutter_ant,am:tarantula_hawk,am:crimson_mosquito,silverfish 14 | = cc:roly_poly lw:zebra_longwing | bat silverfish | - | artifacts:vampiric_glove
+ilha_das_aranhas | A seda daqui prende um navio. No ninho central está o que ela embrulhou primeiro. | caca spider,cave_spider,cc:jumping_spider 16 | = | = | - | alexscaves:shadow_silk
+ilha_das_flores_gigantes | As flores abrem para quem traz as abelhas certas. O néctar levanta mortos. | coleta minecraft:honeycomb 8 | bee am:hummingbird lw:yellow_swallowtail lw:orangetip | bat | - | artifacts:thorn_pendant
+massive_garden | O mundo de antes, do jeito que era, dez vezes maior. Aqui até o zumbi é nostalgia. | caca zombie,skeleton,creeper,spider 16 | = | = | coal iron copper | minecraft:golden_apple
+ilha_da_arvore_da_vida | A árvore se vê a léguas. Quem dorme na raiz sonha com o caminho de casa. | noite | bee am:hummingbird lw:chorus_morpho | am:bunfungus bat | - | minecraft:totem_of_undying
+ilha_da_arvore_gigante | Um povo vivia nos galhos. A escada deles ainda sobe, mas não tem guarda-corpo. | topo 180 | am:sugar_glider lw:squirrel am:potoo | bat cave_spider | - | relics:leafy_mantle
+ilha_elefante | A ilha anda. Quem chega ao dorso vê o mar inteiro. | topo 150 | = | = | - | artifacts:power_glove
+jaya | O ouro que o império procurou estava na árvore, não na mina. | minera minecraft:gold_ore,minecraft:deepslate_gold_ore 8 | am:toucan am:capuchin_monkey na:capybara | bat cave_spider | gold coal | relics:hunting_belt
+ilha_indigena | Os guardiões da mata cobram respeito. Quem planta mais do que tira recebe o cocar. | rota 6 | na:capybara am:anteater parrot | bat | - | mowziesmobs:spear
+ilha_do_folclore | As lendas moram aqui e aparecem até de dia. Prender o Saci é a única prova aceita. | caca bl:saci_perere,bl:cuca,bl:headless_mule,bl:capelobo,bl:mapinguari 5 | = | = | - | artifacts:charm_of_shrinking
+ilha_das_miragens | Metade da ilha não existe. A outra metade agradece quando você descobre qual. | rota 8 | mm:foliaath am:mungus lw:chorus_morpho | bat | redstone | relics:glitchy_mantle
+ilha_de_cabeca_para_baixo | O céu tem chão. O que cai daqui cai para cima. | topo 200 | = | = | iron gold | artifacts:universal_attractor
+ilha_doce | Açúcar em tudo. Os bonecos parecem mansos até alguém morder a casa. | caca ac:gumbeeper,ac:caniac,ac:gummy_bear,ac:gingerbread_man 6 | ac:gummy_bear ac:candicorn ac:gumbeeper ac:caramel_cube | ac:gum_worm bat | - | alexscaves:sweet_tooth
+ilha_do_egito | A maldição é contada em areia. Os ladrões anteriores continuam de guarda. | caca husk,lw:mummy,lw:red_mummy 12 | camel lw:mummy na:desert_scorpion | lw:red_mummy husk | gold | artifacts:superstitious_hat
+deserto_infinito | Quem anda em linha reta volta ao começo. O sol é a única referência. | noite | husk am:guster na:vulture | lw:mummy bat | - | artifacts:eternal_steak
+cactos_finados | Os cactos choram à noite. Alguém enterrou uma família inteira de espinhos. | caca lw:arid_yeti,skeleton,husk 10 | lw:arid_yeti skeleton am:roadrunner | cave_spider | - | artifacts:steadfast_spikes
+ilha_do_redemoinho_de_areia | A areia engole. Lá embaixo existe uma sala seca que ninguém mapeou. | fundo 25 | husk am:guster na:desert_scorpion | cave_spider husk | - | relics:cut_glass_boot
+ilha_do_oeste | Trilhos, dinamite e petróleo. Quem achar a jazida move um navio sem vento. | minera minecraft:copper_ore,minecraft:deepslate_copper_ore 16 | am:bison am:roadrunner na:vulture | bat | copper | artifacts:cowboy_hat
+ilha_do_velho_oeste | O xerife morreu e o cartaz ficou. O bandido volta a cada lua. | elite lw:savannah_skeleton Xerife_Sem_Estrela | horse am:roadrunner lw:savannah_zombie | cave_spider lw:savannah_skeleton | gold | musketmod:pistol
+ilha_queimada | O fogo passou e deixou carvão, cinza e algo que ainda está quente. | caca magma_cube,blaze,ru:ashen 8 | ru:ashen am:crow | magma_cube | coal | artifacts:obsidian_skull
+ilha_de_fogo | A praia ferve. As fênix voltam para as próprias cinzas. | elite lb:phoenix Cinza_que_Voa | blaze lb:ember | magma_cube | hybrid_aquatic:crystalline_sulfur iron | artifacts:fire_gauntlet
+ilha_do_lixao | O que o mundo joga fora ainda funciona. É a melhor oficina de quem não tem ouro. | rota 6 | am:raccoon am:skunk na:rat | ac:gammaroach na:rat | iron copper | create:wrench
+ilha_do_laboratorio | A pesquisa continua sem os pesquisadores. O frasco certo está rotulado errado. | caca ac:brainiac,ac:radgill,witch 5 | ac:raycat ac:gammaroach | ac:brainiac ac:gammaroach | alexscaves:guanostone_redstone | alexscaves:polymer_plate
+cidade_de_ouro | O ouro não é proibido. Sair com ele é. | caca vindicator,ca:kobolediator,ca:wadjet 5 | parrot na:tiger | = | gold | cataclysm:khopesh
+ilha_da_mao | A mão se fecha uma vez por geração. O anel ainda está no dedo. | topo 120 | goat na:vulture mm:bluff | cave_spider mm:bluff | - | mowziesmobs:earthrend_gauntlet
+ilha_das_fontes_termais | Banho quente entre batalhas. O enxofre do fundo vira pólvora. | noite | na:capybara cc:koi_fish lw:sunny_fish | bat axolotl | hybrid_aquatic:crystalline_sulfur | irons_spellbooks:expulsion_ring
+ilha_das_raizes_afogadas | As raízes puxam barco. Entre elas há cascos com a carga intacta. | mergulho 40 | na:alligator frog lw:vile_gator | lw:swamp_skeleton slime | - | relics:rider_flute
+ilha_dos_camaleoes | O que você vê já viu você. O camaleão mais velho tem a cor do tesouro. | rota 7 | na:lizard am:banana_slug lw:hairstreak | bat cave_spider | - | artifacts:scarf_of_invisibility
+ilha_dos_frutos_proibidos | Cada fruto dá um dom e cobra outro. As árvores escolhem quem colhe. | coleta minecraft:apple 12 | am:raccoon lw:deer lw:charaxes | bat | - | minecraft:enchanted_golden_apple

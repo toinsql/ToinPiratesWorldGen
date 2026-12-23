@@ -67,3 +67,14 @@ A comparação de x0_7xp0f confirmou os três postos e o navio, com casario de b
 Modelos revistos nos dois ângulos do catálogo, dimensões e hashes presos no importador privado. O facho do Fisherman's Haven mantém a geometria com corrente vanilla adequada. A tenda procura um trecho aberto junto à encosta e ganha reserva de ar na entrada em direção oeste rotacionada. A madeira, o piso e o acesso de cada novo lote entram na geração anterior à vegetação. O navio, a passarela, a carga e o mercado clandestino do cais preservam a montagem aprovada.
 
 compileJava processResources, JSON, importação e git diff --check passaram. No salvo, conferir as sete construções, o caminho desde o cais e as cinco descobertas únicas. Checar acessos, diferentes alturas, casario de madeira, tenda livre no interior e na entrada e visada à noite. Reaproveitar as provas do navio e da carga em x0_7xp0f até haver mudança efetiva.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Ninhada de contrabandistas. O capitão morto ainda guarda a parte dele do saque.
+
+- Desafio: Vencer o campeão td:captain_skeleton Capitão_Sem_Partilha. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `treasures_of_the_dead:captain_hat`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:pillager, alexsmobs:seagull, treasures_of_the_dead:totd_skeleton.
+<!-- /motivo -->

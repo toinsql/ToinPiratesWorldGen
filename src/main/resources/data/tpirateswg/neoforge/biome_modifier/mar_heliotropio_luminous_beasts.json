@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "luminous_beasts"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "tpirateswg:mar_heliotropio",
+  "spawners": [
+    {
+      "type": "luminous_beasts:sea_viper",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "luminous_beasts:coral_sea_viper",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

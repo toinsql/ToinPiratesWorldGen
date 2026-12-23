@@ -26,6 +26,10 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:aspen_glade",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:auroral_garden",
       "required": false
     },
@@ -34,7 +38,15 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:bog",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:cold_desert",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:coniferous_forest",
       "required": false
     },
     {
@@ -50,11 +62,39 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:dryland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:dune_beach",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:end_corruption",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:end_reef",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:end_wilds",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:erupting_inferno",
       "required": false
     },
     {
       "id": "biomesoplenty:field",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:fir_clearing",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:floodplain",
       "required": false
     },
     {
@@ -74,7 +114,15 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:highland",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:hot_springs",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:jacaranda_glade",
       "required": false
     },
     {
@@ -86,7 +134,27 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:lush_desert",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:lush_savanna",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:maple_woods",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:marsh",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:mediterranean_forest",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:moor",
       "required": false
     },
     {
@@ -102,6 +170,10 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:old_growth_woodland",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:ominous_woods",
       "required": false
     },
@@ -110,7 +182,23 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:origin_valley",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:overgrown_greens",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:pasture",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:prairie",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:pumpkin_patch",
       "required": false
     },
     {
@@ -126,7 +214,19 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:rocky_shrubland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:scrubland",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:seasonal_forest",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:shrubland",
       "required": false
     },
     {
@@ -135,6 +235,10 @@
     },
     {
       "id": "biomesoplenty:snowy_coniferous_forest",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:snowy_fir_clearing",
       "required": false
     },
     {
@@ -150,7 +254,15 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:tundra",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:undergrowth",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:visceral_heap",
       "required": false
     },
     {
@@ -174,11 +286,31 @@
       "required": false
     },
     {
+      "id": "biomesoplenty:wintry_origin_valley",
+      "required": false
+    },
+    {
       "id": "biomesoplenty:withered_abyss",
       "required": false
     },
     {
       "id": "biomesoplenty:woodland",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:allium_shrubland",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:amaranth_grassland",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:araucaria_savanna",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:aspen_boreal",
       "required": false
     },
     {
@@ -190,6 +322,14 @@
       "required": false
     },
     {
+      "id": "biomeswevegone:basalt_barrera",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:bayou",
+      "required": false
+    },
+    {
       "id": "biomeswevegone:black_forest",
       "required": false
     },
@@ -198,7 +338,31 @@
       "required": false
     },
     {
+      "id": "biomeswevegone:cika_woods",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:coconino_meadow",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:coniferous_forest",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:crag_gardens",
+      "required": false
+    },
+    {
       "id": "biomeswevegone:crimson_tundra",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:cypress_swamplands",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:cypress_wetlands",
       "required": false
     },
     {
@@ -214,6 +378,10 @@
       "required": false
     },
     {
+      "id": "biomeswevegone:ebony_woods",
+      "required": false
+    },
+    {
       "id": "biomeswevegone:enchanted_tangle",
       "required": false
     },
@@ -222,11 +390,19 @@
       "required": false
     },
     {
+      "id": "biomeswevegone:firecracker_chaparral",
+      "required": false
+    },
+    {
       "id": "biomeswevegone:forgotten_forest",
       "required": false
     },
     {
       "id": "biomeswevegone:fragment_jungle",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:frosted_coniferous_forest",
       "required": false
     },
     {
@@ -250,7 +426,15 @@
       "required": false
     },
     {
+      "id": "biomeswevegone:maple_taiga",
+      "required": false
+    },
+    {
       "id": "biomeswevegone:mojave_desert",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:orchard",
       "required": false
     },
     {
@@ -274,7 +458,15 @@
       "required": false
     },
     {
+      "id": "biomeswevegone:red_rock_peaks",
+      "required": false
+    },
+    {
       "id": "biomeswevegone:red_rock_valley",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:redwood_thicket",
       "required": false
     },
     {
@@ -294,7 +486,15 @@
       "required": false
     },
     {
+      "id": "biomeswevegone:sierra_badlands",
+      "required": false
+    },
+    {
       "id": "biomeswevegone:skyris_vale",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:temperate_grove",
       "required": false
     },
     {
@@ -314,7 +514,87 @@
       "required": false
     },
     {
+      "id": "biomeswevegone:zelkova_forest",
+      "required": false
+    },
+    {
+      "id": "create_abyss:abyss",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:cold_trench",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:coral_reef",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:deep_coral_reef",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:deep_warm_ocean",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:frozen_trench",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:lukewarm_trench",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:red_meadow",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:seagrass_bed",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:sulfuric_caves",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:tide_pools",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:trench",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:tropical_deep_coral_reef",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:tropical_river",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:warm_trench",
+      "required": false
+    },
+    {
       "id": "luminous_nether:ash_forest",
+      "required": false
+    },
+    {
+      "id": "luminous_nether:fungal_plains",
+      "required": false
+    },
+    {
+      "id": "luminousworld:auburn_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:badlands",
+      "required": false
+    },
+    {
+      "id": "minecraft:bamboo_jungle",
       "required": false
     },
     {
@@ -322,7 +602,51 @@
       "required": false
     },
     {
+      "id": "minecraft:beach",
+      "required": false
+    },
+    {
+      "id": "minecraft:birch_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:cherry_grove",
+      "required": false
+    },
+    {
+      "id": "minecraft:cold_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:crimson_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:dark_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:deep_cold_ocean",
+      "required": false
+    },
+    {
       "id": "minecraft:deep_dark",
+      "required": false
+    },
+    {
+      "id": "minecraft:deep_frozen_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:deep_lukewarm_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:deep_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:desert",
       "required": false
     },
     {
@@ -330,7 +654,123 @@
       "required": false
     },
     {
+      "id": "minecraft:end_barrens",
+      "required": false
+    },
+    {
+      "id": "minecraft:end_highlands",
+      "required": false
+    },
+    {
+      "id": "minecraft:end_midlands",
+      "required": false
+    },
+    {
+      "id": "minecraft:eroded_badlands",
+      "required": false
+    },
+    {
+      "id": "minecraft:flower_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:frozen_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:frozen_peaks",
+      "required": false
+    },
+    {
+      "id": "minecraft:frozen_river",
+      "required": false
+    },
+    {
+      "id": "minecraft:grove",
+      "required": false
+    },
+    {
+      "id": "minecraft:ice_spikes",
+      "required": false
+    },
+    {
+      "id": "minecraft:jagged_peaks",
+      "required": false
+    },
+    {
+      "id": "minecraft:lukewarm_ocean",
+      "required": false
+    },
+    {
       "id": "minecraft:lush_caves",
+      "required": false
+    },
+    {
+      "id": "minecraft:mangrove_swamp",
+      "required": false
+    },
+    {
+      "id": "minecraft:meadow",
+      "required": false
+    },
+    {
+      "id": "minecraft:mushroom_fields",
+      "required": false
+    },
+    {
+      "id": "minecraft:nether_wastes",
+      "required": false
+    },
+    {
+      "id": "minecraft:ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:old_growth_birch_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:old_growth_pine_taiga",
+      "required": false
+    },
+    {
+      "id": "minecraft:old_growth_spruce_taiga",
+      "required": false
+    },
+    {
+      "id": "minecraft:river",
+      "required": false
+    },
+    {
+      "id": "minecraft:savanna",
+      "required": false
+    },
+    {
+      "id": "minecraft:savanna_plateau",
+      "required": false
+    },
+    {
+      "id": "minecraft:small_end_islands",
+      "required": false
+    },
+    {
+      "id": "minecraft:snowy_beach",
+      "required": false
+    },
+    {
+      "id": "minecraft:snowy_plains",
+      "required": false
+    },
+    {
+      "id": "minecraft:snowy_slopes",
+      "required": false
+    },
+    {
+      "id": "minecraft:snowy_taiga",
       "required": false
     },
     {
@@ -338,7 +778,75 @@
       "required": false
     },
     {
+      "id": "minecraft:sparse_jungle",
+      "required": false
+    },
+    {
+      "id": "minecraft:stony_peaks",
+      "required": false
+    },
+    {
+      "id": "minecraft:stony_shore",
+      "required": false
+    },
+    {
+      "id": "minecraft:sunflower_plains",
+      "required": false
+    },
+    {
+      "id": "minecraft:swamp",
+      "required": false
+    },
+    {
+      "id": "minecraft:taiga",
+      "required": false
+    },
+    {
+      "id": "minecraft:the_end",
+      "required": false
+    },
+    {
+      "id": "minecraft:warm_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:warped_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:windswept_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:windswept_gravelly_hills",
+      "required": false
+    },
+    {
+      "id": "minecraft:windswept_hills",
+      "required": false
+    },
+    {
+      "id": "minecraft:windswept_savanna",
+      "required": false
+    },
+    {
+      "id": "minecraft:wooded_badlands",
+      "required": false
+    },
+    {
+      "id": "quark:glimmering_weald",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:alpha_grove",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:ancient_delta",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:arid_mountains",
       "required": false
     },
     {
@@ -362,11 +870,23 @@
       "required": false
     },
     {
+      "id": "regions_unexplored:bayou",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:bioshroom_caves",
       "required": false
     },
     {
       "id": "regions_unexplored:blackstone_basin",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:blackwood_taiga",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:boreal_taiga",
       "required": false
     },
     {
@@ -382,11 +902,27 @@
       "required": false
     },
     {
+      "id": "regions_unexplored:cold_deciduous_forest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:cold_river",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:deciduous_forest",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:dry_bushland",
       "required": false
     },
     {
       "id": "regions_unexplored:eucalyptus_forest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:fen",
       "required": false
     },
     {
@@ -410,11 +946,27 @@
       "required": false
     },
     {
+      "id": "regions_unexplored:golden_boreal_taiga",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:grassland",
       "required": false
     },
     {
+      "id": "regions_unexplored:grassy_beach",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:gravel_beach",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:highland_fields",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:hyacinth_deeps",
       "required": false
     },
     {
@@ -426,11 +978,35 @@
       "required": false
     },
     {
+      "id": "regions_unexplored:inferno",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:joshua_desert",
       "required": false
     },
     {
+      "id": "regions_unexplored:magnolia_woodland",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:maple_forest",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:marsh",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:mauve_hills",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:mountains",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:muddy_river",
       "required": false
     },
     {
@@ -442,11 +1018,47 @@
       "required": false
     },
     {
+      "id": "regions_unexplored:old_growth_boreal_taiga",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:old_growth_forest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:old_growth_golden_boreal_taiga",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:orchard",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:outback",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:pine_slopes",
       "required": false
     },
     {
+      "id": "regions_unexplored:pine_taiga",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:poppy_fields",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:prairie",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:prismachasm",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:pumpkin_fields",
       "required": false
     },
     {
@@ -455,6 +1067,10 @@
     },
     {
       "id": "regions_unexplored:redstone_abyss",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:redstone_caves",
       "required": false
     },
     {
@@ -478,7 +1094,19 @@
       "required": false
     },
     {
+      "id": "regions_unexplored:shrubland",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:silver_birch_forest",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:sparse_rainforest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:sparse_redwoods",
       "required": false
     },
     {
@@ -486,7 +1114,19 @@
       "required": false
     },
     {
+      "id": "regions_unexplored:steppe",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:temperate_grove",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:towering_cliffs",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:tropical_river",
       "required": false
     },
     {
@@ -494,7 +1134,59 @@
       "required": false
     },
     {
+      "id": "regions_unexplored:tundra",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:willow_forest",
+      "required": false
+    },
+    {
       "id": "regions_unexplored:windswept_maple_forest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:wisteria_grove",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:birchnew",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:candy_land",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:cat_island",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:forestnew",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:mar_radioativo",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:plainsnew",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:smp/afrodite",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:smp/branco",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:smp/claro",
+      "required": false
+    },
+    {
+      "id": "tpirateswg:snowytaiganew",
       "required": false
     }
   ]

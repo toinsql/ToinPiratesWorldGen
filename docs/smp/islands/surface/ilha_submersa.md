@@ -18,3 +18,14 @@
 - `submersa_capela` · 10 x 14 x 9 · seadwellers-1.0.0-neoforge-1.21.1.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Uma cidade que afundou de portas abertas. O ar preso nos salões é o verdadeiro tesouro.
+
+- Desafio: Mergulhar (segundos) 90. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:charm_of_sinking`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:drowned, hybrid_aquatic:nautilus, hybrid_aquatic:moray_eel.
+<!-- /motivo -->

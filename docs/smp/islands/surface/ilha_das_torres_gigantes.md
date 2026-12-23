@@ -21,3 +21,14 @@
 - `torres_baluarte` · 19 x 34 x 18 · irons_spellbooks-1.21.1-3.16.4.jar
 
 Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/outer_ilha_04.py`. As peças são extraídas localmente dos mods instalados. O NBT privado fica fora do Git.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Torres sem portas no térreo. Quem construiu descia do céu.
+
+- Desafio: Subir até a altura 160. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:springy_boot`.
+- Minérios: nenhum.
+- Moradores na superfície: alexsmobs:bald_eagle, naturalist:vulture, minecraft:skeleton.
+<!-- /motivo -->

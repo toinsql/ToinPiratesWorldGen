@@ -72,3 +72,14 @@ x0_7xp0f confirmou uma árvore no salão da Grécia e quatro blocos de Espadachi
 ### 20/12 · Dar leitura às amarras e à escadaria do cais
 
 Comparação direta de x0_7xp0f com o cais-grecia.png do autor. Mantive a peça de 15 × 7 × 22 e as duas escadas. A alvenaria ganha rodapé de pedra envelhecida, cantos claros e arremates nos pilares. Dois lampiões sobre amarras e correntes junto à face da água dão escala à aproximação. O centro fica livre para desembarque e passagem de carga. compileJava passou no conjunto e2e5adf. Conferir a fachada por baixo, degraus da água, apoios e percurso ao salão protegido.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Oliveiras, mármore e uma oferenda que nunca foi feita ao mar.
+
+- Desafio: Coletar minecraft:honeycomb 4. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `minecraft:golden_apple`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:goat, minecraft:rabbit, minecraft:bee, naturalist:tortoise.
+<!-- /motivo -->

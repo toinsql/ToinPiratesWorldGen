@@ -29,3 +29,14 @@ O caminho foi percorrido da base ao fim na malha do NBT. Conferir a chegada pela
 ## CI-2112-QA1 · Retorno da principal
 
 Aprovado pela principal no cliente descartável mqdk-client-whb54818. A integração da rodada de correções leva exatamente o perfil e os três modelos aprovados de d1285a9, comparados pelo NBT. A geometria experimental de CI-2112-01B acima fica como histórico. Sem solicitação de reteste.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+O arco começa aqui. Atravessá-lo inteiro é a prova do outro lado.
+
+- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:rider_flute`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:rabbit, minecraft:allay, luminousworld:blue_monarch.
+<!-- /motivo -->

@@ -25,3 +25,14 @@ Casca arredondada, passagem sul e interior comestível. Conferir o acesso pelo m
 As listas indicam permissão. Confirmar os blocos, a fauna e os acessos em mundo descartável. [Seleção das peças](../ESTRUTURAS.md) e [resultados do lote](../../qa/reports/QA_SALMOURA.md).
 
 [Revisão futura](../REPAGINACOES.md) · Manter os materiais atuais. Rever o acesso à cavidade, a iluminação e a colheita de polpa antes de repensar a casca.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+Um coqueiral de náufrago. Serve de abrigo e de água doce no meio da travessia.
+
+- Desafio: Coletar croptopia:coconut 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `artifacts:everlasting_beef`.
+- Minérios: nenhum.
+- Moradores na superfície: minecraft:chicken, quark:crab.
+<!-- /motivo -->

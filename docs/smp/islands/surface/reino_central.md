@@ -90,3 +90,14 @@ Em 2235, a [oficina de alvenaria e o açougue](../../qa/reports/QA_REINO.md#da-o
 ## Comparação com a biblioteca
 
 [Resultados por modelo](../../qa/reports/QA_REINO.md#conferência-dos-modelos-da-etapa-09). Os 227 lotes em 0, 2235 e −117 preservaram os estados dos blocos previstos e os vãos examinados. Para modelos intactos, repetir a comparação após mudanças de geração e inspecionar por teleporte as diferenças. Reservar caminhadas detalhadas a intervenções no interior.
+
+<!-- motivo -->
+## Motivo de existir · 22/12/2026
+
+A capital. Tudo o que se traz do mar é vendido, encomendado ou contado aqui.
+
+- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Relíquia do tesouro: `relics:hunting_belt`.
+- Minérios: nenhum.
+- Moradores na superfície: nenhum.
+<!-- /motivo -->

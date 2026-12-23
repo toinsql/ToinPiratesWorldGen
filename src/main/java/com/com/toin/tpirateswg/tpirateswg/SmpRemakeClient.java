@@ -107,6 +107,9 @@ public final class SmpRemakeClient {
         return s == null ? 1e9 : s.far(x, z);
     }
 
+    /** Tempestade de areia ou de neve em volta do jogador, 0 a 1. */
+    static float murk() { return Math.min(1, 1.5f * Math.max(snow, sand)); }
+
     static boolean clockwork(double x, double z) { return far("ilha_do_relogio", x, z) < 200; }
 
     private static float ease(float v, boolean on) { return Math.clamp(v + (on ? .02f : -.02f), 0, 1); }

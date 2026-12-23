@@ -294,7 +294,112 @@ final class SmpSurvivalQa {
             case "halloween" -> halloween();
             case "relogio" -> clock();
             case "polo" -> polar();
+            case "missao" -> mission();
+            case "mares" -> seas();
             default -> throw new IllegalArgumentException(group);
+        }
+    }
+
+    /** Tesouro no lugar e fechado, desafio que conta, campeao que aparece, loot filtrado e portal que nao acende. */
+    private static void mission() {
+        for (var id : List.of("ilha_dos_campos", "ilha_do_farol", "ilha_dos_fosseis_subaquaticos", "ilha_da_preguica", "far_islands", "porto_celeste", "ilha_de_cabeca_para_baixo")) {
+            var i = island(id);
+            cases.add(new Case("tesouro-" + id, 60) {
+                Vec3 place(ServerLevel l) {
+                    var c = SmpTreasures.spot(gen.naturalBiomes(), i);
+                    return ground(l, c.getMiddleBlockX(), c.getMiddleBlockZ());
+                }
+                void begin(ServerLevel l, ServerPlayer p) { p.getAbilities().mayfly = p.getAbilities().flying = true; p.getAbilities().invulnerable = true; p.onUpdateAbilities(); }
+                String tick(ServerLevel l, ServerPlayer p, int t) {
+                    if (t < 30) return null;
+                    var c = SmpTreasures.spot(gen.naturalBiomes(), i);
+                    var chunk = l.getChunk(c.x, c.z);
+                    var at = SmpTreasures.find(chunk);
+                    if (at == null) return "FALHOU sem bau no chunk " + c;
+                    int roof = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, at.getX(), at.getZ());
+                    var box = (net.minecraft.world.level.block.entity.ChestBlockEntity) l.getBlockEntity(at);
+                    boolean locked = box.getLootTable() != null;
+                    box.unpackLootTable(p);
+                    var items = new ArrayList<String>();
+                    double top = 0;
+                    for (int n = 0; n < box.getContainerSize(); n++) if (!box.getItem(n).isEmpty()) { items.add(box.getItem(n).toString()); top = Math.max(top, SmpLoot.level(box.getItem(n))); }
+                    var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(l).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, Vec3.atCenterOf(at)).create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+                    double best = 0;
+                    var city = l.getServer().reloadableRegistries().getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.END_CITY_TREASURE);
+                    for (int n = 0; n < 60; n++) for (var s : city.getRandomItems(params, n)) best = Math.max(best, SmpLoot.level(s));
+                    double value = gen.naturalBiomes().chart().grade(at.getX(), at.getZ());
+                    return (locked && !items.isEmpty() && roof > at.getY() ? "OK" : "FALHOU") + " bau em y=" + at.getY() + " chao=" + roof + " valor=" + f(value) + " itens=" + items + " nivel=" + f(top) + " | cidade do End aqui da nivel " + f(best);
+                }
+            });
+        }
+        cases.add(new Case("desafio-caca-no-vulcao", 200) {
+            Vec3 place(ServerLevel l) { var i = island("ilha_do_vulcao"); return ground(l, i.x() + (int) (i.radius() * .8), i.z()); }
+            String tick(ServerLevel l, ServerPlayer p, int t) {
+                var log = SmpPurpose.Log.get(l);
+                if (log.done(p.getUUID(), "ilha_do_vulcao")) return "OK venceu com " + t / 5 + " blazes";
+                if (t % 5 == 0) {
+                    var b = EntityType.BLAZE.spawn(l, p.blockPosition().above(3), MobSpawnType.COMMAND);
+                    b.hurt(l.damageSources().playerAttack(p), 999);
+                }
+                return null;
+            }
+            String timeout(ServerPlayer p) { return "FALHOU contou " + SmpPurpose.Log.get(p.serverLevel()).value(p.getUUID(), "ilha_do_vulcao"); }
+        });
+        cases.add(new Case("desafio-campeao-do-inverno", 900) {
+            int seen;
+            Vec3 place(ServerLevel l) { var i = island("ilha_do_inverno_eterno"); return ground(l, i.x() + 60, i.z() + 60); }
+            void begin(ServerLevel l, ServerPlayer p) { p.getAbilities().invulnerable = true; }
+            String tick(ServerLevel l, ServerPlayer p, int t) {
+                if (SmpPurpose.Log.get(l).done(p.getUUID(), "ilha_do_inverno_eterno")) return "OK apareceu em t=" + seen + " e contou a vitoria";
+                for (var m : l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(70), m -> m.getTags().contains(SmpPurpose.CHAMPION))) {
+                    if (seen == 0) { seen = t; log("campeao {} vida={} a {} blocos", m.getType(), m.getMaxHealth(), f(m.distanceTo(p))); }
+                    if (t > seen + 60) { m.invulnerableTime = 0; m.hurt(l.damageSources().playerAttack(p), 60); }
+                }
+                return null;
+            }
+            String timeout(ServerPlayer p) { return "FALHOU " + (seen == 0 ? "campeao nao apareceu" : "campeao nao morreu"); }
+        });
+        cases.add(new Case("portal-do-nether-nao-acende", 60) {
+            Vec3 place(ServerLevel l) { var i = island("ilha_dos_campos"); return ground(l, i.x() + 90, i.z()); }
+            String tick(ServerLevel l, ServerPlayer p, int t) {
+                var o = BlockPos.containing(start).offset(4, 6, 0);
+                if (t == 5) for (int a = 0; a < 4; a++) for (int b = 0; b < 5; b++)
+                    l.setBlockAndUpdate(o.offset(a, b, 0), a == 0 || a == 3 || b == 0 || b == 4 ? net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                if (t == 8) l.setBlockAndUpdate(o.offset(1, 1, 0), net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState());
+                if (t < 20) return null;
+                return l.getBlockState(o.offset(1, 2, 0)).is(net.minecraft.world.level.block.Blocks.NETHER_PORTAL) ? "FALHOU acendeu" : "OK";
+            }
+        });
+    }
+
+    /** Meio minuto parado em alto-mar de cada um dos cinco mares, com o nascimento natural ligado. */
+    private static void seas() {
+        for (int region = 0; region < 5; region++) {
+            int r = region;
+            cases.add(new Case("mar-" + SmpAtlas.SEAS.get(region), 700) {
+                Vec3 place(ServerLevel l) {
+                    var rng = new java.util.SplittableRandom(40 + r);
+                    var src = gen.naturalBiomes();
+                    for (int n = 0; n < 200_000; n++) {
+                        int x = rng.nextInt(-36000, 36000), z = rng.nextInt(-36000, 36000);
+                        if (src.chart().regionAt(x, z) == r && src.coastDistance(x, z) < -260 && !src.layout().cellAt(x, z).occupied()) return new Vec3(x + .5, 72, z + .5);
+                    }
+                    return new Vec3(0, 200, 0);
+                }
+                void begin(ServerLevel l, ServerPlayer p) {
+                    p.getAbilities().mayfly = p.getAbilities().flying = p.getAbilities().invulnerable = true;
+                    p.onUpdateAbilities();
+                    l.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, l.getServer());
+                }
+                String tick(ServerLevel l, ServerPlayer p, int t) { return null; }
+                String timeout(ServerPlayer p) {
+                    var l = p.serverLevel();
+                    var count = new TreeMap<String, Integer>();
+                    for (var m : l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(110, 200, 110))) count.merge(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString(), 1, Integer::sum);
+                    l.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, l.getServer());
+                    return (count.size() >= 3 ? "OK " : "FALHOU ") + l.getBiome(p.blockPosition()).getRegisteredName() + " em " + p.blockPosition().toShortString() + " " + count;
+                }
+            });
         }
     }
 
