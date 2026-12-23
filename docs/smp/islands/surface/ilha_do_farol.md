@@ -67,7 +67,7 @@ Comparei em dois ângulos o Fishermans Haven com WDA, T&T, U Sea e Dungeons and 
 
 O faroleiro anotou onde cada navio afundou. A luz aponta para o que ele não contou.
 
-- Desafio: Subir até a altura 100. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Subir até a altura 100. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `minecraft:nautilus_shell`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:seagull, minecraft:turtle, naturalist:crab.

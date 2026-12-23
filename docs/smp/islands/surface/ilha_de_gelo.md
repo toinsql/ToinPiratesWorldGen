@@ -16,7 +16,7 @@ A referência externa [Isenholm](https://www.planetminecraft.com/project/isenhol
 
 Um castelo de gelo sem dono. O calor da mão apaga as inscrições, então leia depressa.
 
-- Desafio: Caçar lw:frigid_skeleton, stray 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar lw:frigid_skeleton, stray 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:iron_chakram`.
 - Minérios: nenhum.
 - Moradores na superfície: luminousworld:penguin, luminousworld:frigid_skeleton, minecraft:rabbit.

@@ -50,7 +50,7 @@ Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.
 
 Um jardim que ninguém plantou. As borboletas só aparecem em volta do que está enterrado.
 
-- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:lucky_scarf`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:rabbit, crittersandcompanions:ladybug, naturalist:hedgehog, naturalist:butterfly, luminousworld:monarch, luminousworld:spring_azure.

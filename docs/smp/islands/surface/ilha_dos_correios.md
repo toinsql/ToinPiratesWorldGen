@@ -127,7 +127,7 @@ O caminho até a torre no salvo anterior media 84 a 86 passos, enquanto as facha
 
 Cartas de gente que não voltou. Entregar uma delas abre a gaveta trancada.
 
-- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `treasures_of_the_dead:message_in_bottle`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:crow, naturalist:bird, minecraft:horse.

@@ -16,7 +16,7 @@ O [templo de selva do Bloxelizer](https://bloxelizer.com/schematics/jungle-templ
 
 A mata adoece quem entra sem remédio. O remédio cresce no meio dela.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:antidote_vessel`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:tiger, alexsmobs:anaconda, alexsmobs:crimson_mosquito, alexsmobs:gorilla, alexsmobs:capuchin_monkey, alexsmobs:toucan, alexsmobs:komodo_dragon, alexsmobs:rattlesnake, minecraft:parrot, minecraft:ocelot, luminousworld:birdwing, naturalist:jungle_scorpion.

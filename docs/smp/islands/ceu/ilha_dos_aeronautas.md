@@ -42,7 +42,7 @@ A faixa marrom no panorama de v4expsxx é a lã do envelope do Heavenly Rider cl
 
 Oficina suspensa. A platina leve daqui segura casco no ar.
 
-- Desafio: Minerar createpropulsion:platinum_ore, createpropulsion:deepslate_platinum_ore 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Minerar createpropulsion:platinum_ore, createpropulsion:deepslate_platinum_ore 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:kinetic_belt`.
 - Minérios: minecraft:iron_ore, createpropulsion:platinum_ore.
 - Moradores na superfície: naturalist:bird, minecraft:goat.

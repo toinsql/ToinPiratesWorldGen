@@ -14,7 +14,7 @@ Referência de composição na ficha da Operação Flash e no plano mestre. Os c
 
 Todos os mapas proibidos estão aqui, em línguas que congelam a boca.
 
-- Desafio: Descer até a altura 30. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Descer até a altura 30. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `irons_spellbooks:ancient_knowledge_fragment`.
 - Minérios: minecraft:emerald_ore, minecraft:lapis_ore.
 - Moradores na superfície: alexsmobs:snow_leopard, illagerinvasion:archivist.

@@ -68,7 +68,7 @@ Mantidas as seis cordas, bancada, varanda e troca. A vila costeira villa é o an
 
 Um luthier enterrou as cordas do seu melhor violão para que ninguém o vendesse.
 
-- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `minecraft:music_disc_strad`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:blue_jay, naturalist:deer, crittersandcompanions:stag_beetle.

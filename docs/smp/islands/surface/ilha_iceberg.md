@@ -16,7 +16,7 @@ A referência externa [Isenholm](https://www.planetminecraft.com/project/isenhol
 
 À deriva há séculos. No miolo do gelo há um navio inteiro.
 
-- Desafio: Descer até a altura 40. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Descer até a altura 40. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `aquamirae:frozen_chest`.
 - Minérios: create:zinc_ore.
 - Moradores na superfície: minecraft:polar_bear, alexsmobs:seal, luminousworld:penguin.

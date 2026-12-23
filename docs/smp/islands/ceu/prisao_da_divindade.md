@@ -24,7 +24,7 @@ Os quatro topos estão a cerca de 22,63 blocos do centro, em `(±16, Y+6, ±16)`
 
 A porta está fechada pelos dois lados. As quatro asas são a única chave.
 
-- Desafio: Percorrer cantos da ilha 4. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 4. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `minecraft:elytra`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:enderman.

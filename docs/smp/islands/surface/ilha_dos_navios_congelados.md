@@ -14,7 +14,7 @@ Referência de composição na ficha da Operação Flash e no plano mestre. Os c
 
 Uma frota inteira presa no gelo. A capitã ainda dá ordens.
 
-- Desafio: Vencer o campeão aqm:captain_cornelia Capitã_Cornelia. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão aqm:captain_cornelia Capitã_Cornelia. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `aquamirae:maelstrom_vestige`.
 - Minérios: minecraft:iron_ore.
 - Moradores na superfície: aquamirae:tortured_soul, luminousworld:penguin.

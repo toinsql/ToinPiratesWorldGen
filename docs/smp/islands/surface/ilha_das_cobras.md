@@ -16,7 +16,7 @@ O [templo de selva do Bloxelizer](https://bloxelizer.com/schematics/jungle-templ
 
 As cobras guardam o ovo da mãe. O antídoto só existe onde existe o veneno.
 
-- Desafio: Vencer o campeão mm:naga Mãe_das_Cobras. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão mm:naga Mãe_das_Cobras. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `mowziesmobs:naga_fang`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:anaconda, alexsmobs:rattlesnake, naturalist:snake.

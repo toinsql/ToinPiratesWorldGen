@@ -68,7 +68,7 @@ No salvo x0_7xp0f existem seis ninhos, com oito blocos cada e apoio de jacarand�
 
 Os papagaios repetem segredos de marujos mortos. Seguir o bando leva ao ninho mais alto.
 
-- Desafio: Subir até a altura 95. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Subir até a altura 95. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:helium_flamingo`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:parrot, alexsmobs:toucan, alexsmobs:hummingbird, crittersandcompanions:leaf_insect, luminousworld:birdwing.

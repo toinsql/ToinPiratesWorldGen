@@ -14,7 +14,7 @@ Fonte da composição em `docs/smp/references/conceitos/ilha_de_neve.jpg`. A ori
 
 Uma vila enterrada pela neve. Só as chaminés mostram onde cavar.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:running_shoes`.
 - Minérios: minecraft:iron_ore.
 - Moradores na superfície: minecraft:fox, naturalist:mammoth, luminousworld:frigid_zombie.

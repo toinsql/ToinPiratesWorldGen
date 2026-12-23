@@ -24,7 +24,7 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 
 Quando a lua cobre o sol, as sombras saem do chão.
 
-- Desafio: Caçar lb:shadow, lb:bogged_shadow, enderman 10. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar lb:shadow, lb:bogged_shadow, enderman 10. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:gloampiercer`.
 - Minérios: minecraft:lapis_ore, minecraft:diamond_ore.
 - Moradores na superfície: luminous_beasts:shadow, minecraft:enderman.

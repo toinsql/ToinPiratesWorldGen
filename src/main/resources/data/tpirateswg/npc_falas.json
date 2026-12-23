@@ -1,0 +1,386 @@
+{
+ "none": {
+  "oi": [
+   "Chegou de barco? Ainda está com cara de mar.",
+   "Olá. Não é sempre que aparece alguém novo.",
+   "Pode entrar, aqui ninguém morde.",
+   "Se veio trocar, está cedo. Se veio conversar, está na hora certa."
+  ],
+  "papo": [
+   "Quando eu era criança, achava que o horizonte era uma parede.",
+   "Tem dia que eu só fico olhando as velas passarem.",
+   "Dizem que quem dorme no convés sonha com ilhas que não existem. Eu sonho com pão.",
+   "Se for cavar por aí, tampe o buraco depois. Já perdi uma galinha assim.",
+   "Construir casa aqui é fácil. Difícil é convencer o vento."
+  ]
+ },
+ "nitwit": {
+  "oi": [
+   "Opa! Eu estava trabalhando, juro.",
+   "Você viu um peixe com chapéu passar por aqui?",
+   "Shhh. Estou contando nuvens."
+  ],
+  "papo": [
+   "Tentei plantar uma concha. Ainda não nasceu praia.",
+   "Uma vez subi no mastro para ver a terra girar. Quem girou fui eu.",
+   "Troquei três moedas por um balde de sol. Estava vazio quando cheguei em casa.",
+   "O segredo da vida é não acordar cedo."
+  ]
+ },
+ "crianca": {
+  "oi": [
+   "Você é pirata de verdade?",
+   "Deixa eu ver sua espada!",
+   "Aposto que eu corro mais que você."
+  ],
+  "papo": [
+   "Eu vou ter um navio maior que essa ilha.",
+   "Achei uma concha que faz barulho de mar. Mas aqui tudo faz.",
+   "Minha mãe disse para não falar com pirata. Mas você parece legal.",
+   "Se eu enterrar um tesouro, você me ajuda a esquecer onde foi?"
+  ]
+ },
+ "farmer": {
+  "oi": [
+   "Cuidado onde pisa, acabei de plantar.",
+   "Mão suja de terra não cumprimenta, mas a intenção é boa.",
+   "Chegou bem na colheita."
+  ],
+  "papo": [
+   "Trigo maduro pede só um toque. Colha com a mão que a semente volta sozinha para a terra.",
+   "Terra perto do mar é teimosa. Tem que conversar com ela.",
+   "Batata não reclama de sal. Cenoura reclama de tudo.",
+   "Marinheiro só lembra que gosta de verdura no terceiro mês de viagem."
+  ]
+ },
+ "fisherman": {
+  "oi": [
+   "Fale baixo, eles escutam.",
+   "Se a água borbulhar, largue tudo e lance a linha.",
+   "Trouxe peixe ou veio buscar história?"
+  ],
+  "papo": [
+   "Mar agitado, peixe grande. Nos polos eles puxam o barco junto.",
+   "Peixe dali de longe paga muito mais. Guarde os esquisitos para mim.",
+   "O maior que eu já vi, eu não pesquei. Ele é que me deixou ir.",
+   "Quando o mar brilha de noite, até bota velha sai com peixe dentro."
+  ]
+ },
+ "shepherd": {
+  "oi": [
+   "Lã boa hoje. As ovelhas estão de bom humor.",
+   "Conte comigo: uma, duas... perdi a conta. Culpa sua."
+  ],
+  "papo": [
+   "Toda vela que cruza este mar já foi uma ovelha resmungona.",
+   "Bandeira preta gasta mais tinta do que coragem.",
+   "Cor de tecido conta de onde vem o navio. Aprendi a ler vela antes de ler carta."
+  ]
+ },
+ "fletcher": {
+  "oi": [
+   "Essa corda está frouxa. A sua, não a minha.",
+   "Entre. As flechas apontam para o outro lado."
+  ],
+  "papo": [
+   "Vento forte entorta flecha. Mire onde o alvo vai estar.",
+   "Pena de papagaio faz flecha bonita e tiro torto.",
+   "No convés, atire quando a onda sobe. Na descida você só acerta o mar."
+  ]
+ },
+ "librarian": {
+  "oi": [
+   "Limpou os pés? Obrigado. Livros têm medo de sal.",
+   "Procura algo escrito ou algo esquecido?"
+  ],
+  "papo": [
+   "Li que certas ilhas só contam o que querem quando alguém entra nas casas vazias delas.",
+   "Metade dos mapas mente de propósito. A outra metade mente por preguiça.",
+   "O livro mais caro que tenho não está à venda. O segundo está.",
+   "Os antigos anotavam eclipses. Diziam que os monstros acordavam no meio do dia."
+  ]
+ },
+ "cartographer": {
+  "oi": [
+   "Não encoste, a tinta ainda está molhada.",
+   "De qual mar você veio? Mostre com o dedo."
+  ],
+  "papo": [
+   "Mapa rasgado não é mapa perdido. Às vezes rasgaram de propósito, para esconder o X.",
+   "Um baú pode guardar o mapa de uma ilha que fica do outro lado do mar.",
+   "Três mares e dois polos. Quem desenha tudo num papel só está com pressa.",
+   "Entre um mar e outro existe uma faixa de água calma. Use para consertar o barco."
+  ]
+ },
+ "cleric": {
+  "oi": [
+   "Que o mar lhe seja leve.",
+   "Você tem cheiro de tempestade. Sente-se um pouco."
+  ],
+  "papo": [
+   "Quando o céu acende em verde, fique debaixo dele. Faz bem ao corpo.",
+   "Já rezei por muito marinheiro. Os que voltaram não lembram de agradecer.",
+   "Cristal que cai do céu atende pedido. Um só, então escolha bem."
+  ]
+ },
+ "armorer": {
+  "oi": [
+   "Isso no seu peito é armadura ou lembrança?",
+   "Fale alto, o martelo me levou meio ouvido."
+  ],
+  "papo": [
+   "Armadura salva em terra e afunda no mar. Decida antes de pular.",
+   "Ferro com sal vira farelo. Óleo toda noite.",
+   "Já consertei um elmo com marca de dente. Não perguntei de quê."
+  ]
+ },
+ "weaponsmith": {
+  "oi": [
+   "Lâmina cega é só um remo caro.",
+   "Se veio brigar, compre primeiro."
+  ],
+  "papo": [
+   "Os guardiões das ilhas distantes riem de espada de pedra.",
+   "Uma boa espada não faz barulho quando sai da bainha. A minha faz, é questão de estilo.",
+   "Quem luta no convés aprende a cair antes de aprender a bater."
+  ]
+ },
+ "toolsmith": {
+  "oi": [
+   "Picareta torta conta mais do dono que carta.",
+   "Cuidado com a faísca."
+  ],
+  "papo": [
+   "Cada ilha tem uma pedra que só ela tem. Olhe bem as cavernas.",
+   "Pá é a ferramenta de pirata mais honesta que existe.",
+   "Se o chão soar oco perto de um tesouro, cave. Mas só soa para quem tem o mapa."
+  ]
+ },
+ "leatherworker": {
+  "oi": [
+   "Couro molhado encolhe. Você também vai, se não se secar.",
+   "Sente. Bota boa se escolhe sentado."
+  ],
+  "papo": [
+   "Bota de couro não faz barulho no convés. Só estou dizendo.",
+   "Sela boa dura mais que o cavalo."
+  ]
+ },
+ "butcher": {
+  "oi": [
+   "Fresco de hoje. O de ontem eu comi.",
+   "Não faça essa cara, você também almoça."
+  ],
+  "papo": [
+   "Tripulação com fome é motim com data marcada.",
+   "Carne seca, limão e paciência. Com isso se atravessa qualquer mar."
+  ]
+ },
+ "mason": {
+  "oi": [
+   "Cuidado com o pó. Ele gruda na alma.",
+   "Pedra não mente. Gente que assenta pedra, às vezes."
+  ],
+  "papo": [
+   "Torre alta aguenta vento se a base for teimosa.",
+   "Já vi parede antiga com recado riscado. Quem entra e olha com calma, acha.",
+   "Construímos em cima de coisa mais velha que nós. Sempre."
+  ]
+ },
+ "andarilho": {
+  "oi": [
+   "Compro, vendo e não faço pergunta.",
+   "Hoje estou aqui. Amanhã, só minhas pegadas.",
+   "Trouxe de longe. Não toque, prove."
+  ],
+  "papo": [
+   "Andei por ilha que canta, ilha que congela e ilha que finge que não te viu.",
+   "O mundo é feito de gente esperando alguém trazer alguma coisa.",
+   "Barato aqui, caro lá. É só isso que eu sei fazer."
+  ]
+ },
+ "capitao": {
+  "oi": [
+   "Sente aí, marujo. Já comandei quarenta homens. Hoje comando esta cadeira.",
+   "Pelo jeito de andar, você já enfrentou onda. Ainda não a maior."
+  ],
+  "papo": [
+   "Nos polos a onda sobe mais alta que mastro. Entre de proa, nunca de lado.",
+   "Salmoura ensina, Larimar cobra, Heliotrópio castiga. Os polos não perdoam.",
+   "Perdi um navio para a névoa. Quando ela fechar, siga as gaivotas.",
+   "Se o sol sumir no meio do dia, recolha as velas e segure a espada.",
+   "O melhor tesouro que enterrei foi um que esqueci onde pus."
+  ]
+ },
+ "cartografa": {
+  "oi": [
+   "Cuidado com o cotovelo, isso aí é uma ilha inteira.",
+   "Compro rumo, vendo caminho.",
+   "Tenho duas folhas que não deviam estar comigo."
+  ],
+  "papo": [
+   "Folha rasgada vale mais que folha inteira. Ninguém rasga o que não quer esconder.",
+   "Quando estiver com o mapa certo e perto do X, preste atenção no som do chão.",
+   "Já desenhei a mesma ilha três vezes. Ela não gosta de ficar parada.",
+   "Se o mapa mostra uma costa que você não conhece, é porque ainda não chegou lá."
+  ]
+ },
+ "taverneira": {
+  "oi": [
+   "Entra, entra! Fecha a porta que o vento é curioso.",
+   "Primeira caneca por conta da casa. A segunda paga a primeira.",
+   "Bota no tapete, espada na parede."
+  ],
+  "papo": [
+   "Aqui se escuta tudo. O segredo é fingir que não.",
+   "Um marinheiro me pagou com um caco de estrela. Usou o pedido para esquecer a conta.",
+   "Quem volta dos polos pede sopa e não fala por dois dias.",
+   "Se quer saber o que uma ilha esconde, pergunte a quem limpa as mesas dela."
+  ]
+ },
+ "bardo": {
+  "oi": [
+   "Pare! Fique aí, a luz está perfeita para um refrão.",
+   "Tenho uma canção sobre você. Falta só você fazer alguma coisa."
+  ],
+  "papo": [
+   "Toda ilha tem uma nota. Esta aqui é um ré meio triste.",
+   "Cantei para uma baleia. Ela pediu bis.",
+   "A melhor plateia que tive foi uma tempestade. Aplaudiu a noite toda."
+  ],
+  "musica": [
+   "Esta eu aprendi com um náufrago. Ou ele aprendeu comigo.",
+   "Escute até o fim. O final é a melhor parte.",
+   "Feche os olhos. Assim eu erro sem ninguém ver."
+  ]
+ },
+ "vigia": {
+  "oi": [
+   "Vi sua vela muito antes de você ver a costa.",
+   "Fico de olho no céu. O mar é só o reflexo."
+  ],
+  "papo": [
+   "Chuva se vê de longe: é uma cortina cinza andando em cima da água.",
+   "Conto as estrelas cadentes. Quando caem muitas, sempre sobra alguma no chão.",
+   "A luz verde do norte faz barulho, bem baixinho. Quase ninguém acredita.",
+   "Noite de mar aceso é a mais bonita. Dá para ver o rastro de quem passa."
+  ]
+ },
+ "mercador": {
+  "oi": [
+   "Ah, um cliente com bom gosto. Dá para ver pela poeira.",
+   "Raridade é o que sobrou depois que os outros compraram."
+  ],
+  "papo": [
+   "O que é comum no Salmoura vale ouro nos polos. E o contrário também.",
+   "Nunca abra baú alheio sem deixar um bilhete. É educação.",
+   "Já me ofereceram uma ilha. Pedi para embrulhar."
+  ]
+ },
+ "arqueologa": {
+  "oi": [
+   "Não pise aí! Isso tem uns oitocentos anos. Agora tem oitocentos e uma pegada.",
+   "Outra pessoa viva aqui. Que alívio."
+  ],
+  "papo": [
+   "Esta parede foi refeita três vezes. Alguém insistia muito em morar aqui.",
+   "Procure recados riscados. Quem abandona um lugar sempre quer explicar por quê.",
+   "Dormi aqui ontem. Não recomendo e pretendo repetir."
+  ]
+ },
+ "naufrago": {
+  "oi": [
+   "Um barco? Você tem um barco? Não, não quero ir embora. Só perguntei.",
+   "Dia duzentos e quatro. Ou cinco. O caranguejo é que marca."
+  ],
+  "papo": [
+   "Meu navio está inteiro. Só que em lugares diferentes.",
+   "Aprendi a pescar com cadarço. Hoje tenho peixe e ando descalço.",
+   "De noite esta ilha conversa. Eu respondo, por educação."
+  ]
+ },
+ "geral": {
+  "noite": [
+   "A esta hora na rua? Ou é coragem ou é insônia.",
+   "Fale baixo. O que anda no escuro também tem ouvido.",
+   "As estrelas estão boas para navegar hoje."
+  ],
+  "chuva": [
+   "Entre, está caindo o céu.",
+   "Chove só deste lado. Dali para lá está seco, acredita?",
+   "Bom para a horta, ruim para a bota."
+  ],
+  "eclipse": [
+   "O sol... Você também está vendo isso?",
+   "Fique perto da luz. No escuro do meio-dia eles saem todos.",
+   "Minha avó falava deste dia. Eu achava que era história."
+  ],
+  "gratidao": [
+   "Olha quem voltou! Depois do que você fez, aqui sua caneca nunca esvazia.",
+   "A ilha inteira está falando de você.",
+   "Ainda não acredito que você deu conta."
+  ],
+  "ocupado": [
+   "Um momento, estou atendendo outra pessoa.",
+   "Já falo com você. Um de cada vez."
+  ],
+  "volta": [
+   "Mais alguma coisa?",
+   "Pois não?",
+   "O que mais?"
+  ],
+  "aceito": [
+   "Eu sabia que você tinha cara de quem ajuda. Boa sorte.",
+   "Então está combinado. Volte inteiro.",
+   "Vá com calma e volte com história."
+  ],
+  "lembrete": [
+   "Como anda aquilo? Só para lembrar:",
+   "Ainda estou contando com você.",
+   "Não esqueceu, né?"
+  ],
+  "segredos": [
+   "Nem todo pedido vem de gente. Entre nas construções, às vezes a parede pede.",
+   "Achei um pedaço de mapa num baú velho. A costa desenhada não era a nossa.",
+   "Quando uma estrela cai, corra. O brilho não dura muito.",
+   "Peixe grande gosta de tempestade. Pescador, nem tanto.",
+   "Quem cruza a água parada entre dois mares sente o barco mudar de humor."
+  ]
+ },
+ "pedidos": {
+  "caca": [
+   "Os bichos tomaram conta de tudo. O pedido é simples:",
+   "Ninguém dorme direito por causa deles. Meu pedido:"
+  ],
+  "elite": [
+   "Tem um lá fora que ninguém encara. O pedido é um só:"
+  ],
+  "coleta": [
+   "Está faltando uma coisa que só dá aqui. Pago bem:"
+  ],
+  "minera": [
+   "O veio é bom, mas minhas costas não. O pedido é simples:"
+  ],
+  "cria": [
+   "A ilha anda quieta demais. Me ajude:"
+  ],
+  "pesca": [
+   "Apostei que alguém de fora pesca melhor que nós. Quero ver:"
+  ],
+  "mergulho": [
+   "Ninguém aqui aguenta muito lá embaixo. Aposto com você:"
+  ],
+  "topo": [
+   "Lá de cima se entende a ilha. O pedido é simples:"
+  ],
+  "fundo": [
+   "Tem alguma coisa lá embaixo, e a escada acaba. O pedido é um só:"
+  ],
+  "rota": [
+   "Quem mora aqui só conhece o próprio quintal. O trabalho é bom:"
+  ],
+  "noite": [
+   "De noite este lugar muda, e ninguém fica para ver. O pedido é um só:"
+  ]
+ }
+}

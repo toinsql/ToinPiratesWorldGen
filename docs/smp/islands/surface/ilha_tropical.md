@@ -64,7 +64,7 @@ Comparei em duas vistas os modelos da vila CTOV pier (5 × 2 × 5) e boat (8 × 
 
 Recifes rasos e coqueiros. O melhor lugar para aprender a mergulhar antes de buscar tesouro fundo.
 
-- Desafio: Mergulhar (segundos) 40. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Mergulhar (segundos) 40. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:snorkel`.
 - Minérios: minecraft:copper_ore.
 - Moradores na superfície: minecraft:parrot, alexsmobs:seagull, minecraft:tropical_fish, minecraft:dolphin, naturalist:crab, hybrid_aquatic:hermit_crab, hybrid_aquatic:starfish.

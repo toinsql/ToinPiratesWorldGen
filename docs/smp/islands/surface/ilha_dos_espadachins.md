@@ -72,7 +72,7 @@ A leitura geométrica de x0_7xp0f mostrou candidatos de ponte que começam em Y6
 
 Um dojo que só ensina quem volta ferido. Os rivais do mestre atacam de noite.
 
-- Desafio: Caçar skeleton, spider, zombie 12. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar skeleton, spider, zombie 12. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:iron_sai`.
 - Minérios: minecraft:iron_ore.
 - Moradores na superfície: minecraft:fox, minecraft:rabbit, crittersandcompanions:shima_enaga.

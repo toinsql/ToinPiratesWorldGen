@@ -23,7 +23,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Ossos maiores que navios. Os colecionadores pagam pelo que ninguém mais acha.
 
-- Desafio: Descer até a altura 35. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Descer até a altura 35. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `alexscaves:amber_curiosity`.
 - Minérios: minecraft:coal_ore.
 - Moradores na superfície: minecraft:drowned, minecraft:glow_squid, alexsmobs:frilled_shark, hybrid_aquatic:giant_isopod, hybrid_aquatic:coelacanth.

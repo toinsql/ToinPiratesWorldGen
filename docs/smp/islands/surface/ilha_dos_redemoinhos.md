@@ -23,7 +23,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Tudo o que afunda no norte passa por aqui. O fundo do redemoinho é um depósito de naufrágios.
 
-- Desafio: Mergulhar (segundos) 45. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Mergulhar (segundos) 45. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `aquamirae:shell_horn`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:seagull, alexsmobs:seal.

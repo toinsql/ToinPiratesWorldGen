@@ -24,7 +24,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Uma cidade que afundou de portas abertas. O ar preso nos salões é o verdadeiro tesouro.
 
-- Desafio: Mergulhar (segundos) 90. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Mergulhar (segundos) 90. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:charm_of_sinking`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:drowned, hybrid_aquatic:nautilus, hybrid_aquatic:moray_eel.

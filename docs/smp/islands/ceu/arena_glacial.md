@@ -25,7 +25,7 @@ Base e30c6fb usou o recipiente circular grande da 02B e não o restauro de 02C. 
 
 O gelo lembra cada golpe. O campeão ainda está de pé dentro dele.
 
-- Desafio: Vencer o campeão mm:frostmaw Campeão_do_Gelo. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão mm:frostmaw Campeão_do_Gelo. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:icewhisper`.
 - Minérios: minecraft:diamond_ore.
 - Moradores na superfície: minecraft:stray, alexsmobs:snow_leopard.

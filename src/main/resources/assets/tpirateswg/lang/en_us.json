@@ -129,5 +129,13 @@
   "market.tpirateswg.hint_dojo": "Trade iron or bamboo. Talk to the master with an empty hand.",
   "block.tpirateswg.grama_queimada": "Burnt Grass",
   "block.tpirateswg.trilha_arco_iris": "Rainbow Trail",
-  "death.attack.tpirateswg.areia": "%1$s was swallowed by the sand whirlpool"
+  "death.attack.tpirateswg.areia": "%1$s was swallowed by the sand whirlpool",
+  "item.tpirateswg.fragmento_estelar": "Star Fragment",
+  "item.tpirateswg.fragmento_estelar.dica": "Make a wish under the open sky",
+  "entity.tpirateswg.npc": "Islander",
+  "subtitles.tpirateswg.bicho.passaro": "Bird sings",
+  "subtitles.tpirateswg.bicho.passaro_noite": "Night bird calls",
+  "subtitles.tpirateswg.bicho.gaivota": "Seagull cries",
+  "subtitles.tpirateswg.bicho.corvo": "Crow caws",
+  "subtitles.tpirateswg.bicho.sapo": "Frog croaks"
 }

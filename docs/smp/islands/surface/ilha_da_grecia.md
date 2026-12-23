@@ -78,7 +78,7 @@ Comparação direta de x0_7xp0f com o cais-grecia.png do autor. Mantive a peça 
 
 Oliveiras, mármore e uma oferenda que nunca foi feita ao mar.
 
-- Desafio: Coletar minecraft:honeycomb 4. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Coletar minecraft:honeycomb 4. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `minecraft:golden_apple`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:goat, minecraft:rabbit, minecraft:bee, naturalist:tortoise.

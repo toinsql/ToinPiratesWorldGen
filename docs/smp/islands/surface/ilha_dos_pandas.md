@@ -98,7 +98,7 @@ A enseada do conceito exige água entre os colmos. O terreno da carta 2 agora ac
 
 Um bambuzal calmo onde o panda guarda a única madeira leve de Salmoura.
 
-- Desafio: Criar panda 1. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Criar panda 1. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:rooted_boots`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:panda, crittersandcompanions:stick_bug, naturalist:dragonfly, luminousworld:hairstreak.

@@ -85,7 +85,7 @@ compileJava processResources, JSON, git diff --check e importação privada pass
 
 A casa sempre ganha, menos de quem entende os alvos. O dono guarda as fichas falsas num cofre.
 
-- Desafio: Percorrer cantos da ilha 4. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 4. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:golden_tooth`.
 - Minérios: nenhum.
 - Moradores na superfície: naturalist:firefly, minecraft:rabbit, alexsmobs:raccoon.

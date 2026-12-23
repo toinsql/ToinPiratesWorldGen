@@ -31,7 +31,7 @@ As listas indicam permissão. Confirmar os blocos, a fauna e os acessos em mundo
 
 Os ratos cavaram a ilha inteira atrás de um queijo que nunca acharam.
 
-- Desafio: Caçar na:rat 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar na:rat 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:chef_hat`.
 - Minérios: croptopia:salt_ore.
 - Moradores na superfície: naturalist:rat, minecraft:pig, naturalist:mole.

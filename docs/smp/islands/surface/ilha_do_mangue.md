@@ -77,7 +77,7 @@ Na rodada da principal, conferir a passagem da água, a bancada e o mirante, os 
 
 Labirinto de raízes e maré. Só com a água baixa se vê a entrada da toca.
 
-- Desafio: Caçar am:caiman 3. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar am:caiman 3. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:flippers`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:frog, alexsmobs:caiman, minecraft:tropical_fish, naturalist:crab, aquaculture:arrau_turtle, hybrid_aquatic:fiddler_crab.

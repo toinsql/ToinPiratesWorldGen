@@ -14,7 +14,7 @@ Referência de composição na ficha da Operação Flash e no plano mestre. Os c
 
 A seda daqui prende um navio. No ninho central está o que ela embrulhou primeiro.
 
-- Desafio: Caçar spider, cave_spider, cc:jumping_spider 16. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar spider, cave_spider, cc:jumping_spider 16. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `alexscaves:shadow_silk`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:spider, minecraft:cave_spider, crittersandcompanions:jumping_spider, alexsmobs:tarantula_hawk.

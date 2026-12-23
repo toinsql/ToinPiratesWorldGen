@@ -20,6 +20,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,7 +46,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Motivo de cada ilha: um desafio jogavel por ilha unica e um guardiao nas repetiveis que escondem tesouro.
- * Vencer revela onde o tesouro daquela ilha esta enterrado. Textos e metas em tools/conteudo/unicas_*.txt.
+ * A missao comeca escondida e aparece ao conversar, entrar numa construcao ou por um acontecimento. Textos e metas em tools/conteudo/unicas_*.txt.
  */
 @EventBusSubscriber(modid = tpirateswg.MODID)
 final class SmpPurpose {
@@ -78,6 +83,11 @@ final class SmpPurpose {
         }
 
         boolean done(UUID player, String island) { return value(player, island) < 0; }
+
+        /** Quem ja tinha progresso no sistema antigo continua com a missao em maos. */
+        boolean found(UUID player, String island) { return value(player, island) != 0 || value(player, island + "?") != 0; }
+
+        void find(UUID player, String island) { set(player, island + "?", 1); }
     }
 
     private SmpPurpose() {}
@@ -139,29 +149,104 @@ final class SmpPurpose {
         return trial.alvos.contains(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
     }
 
-    @SubscribeEvent static void landed(SmpIslandDiscoveredEvent event) {
-        var player = (ServerPlayer) event.getEntity();
+    /** Como a pessoa achou a missao. */
+    enum How { CONVERSA, LUGAR, ACASO }
+
+    /** O pedido desta ilha para esta pessoa. */
+    enum State { NENHUMA, ESCONDIDA, ATIVA, FEITA }
+
+    record Quest(String island, String name, Trial trial, State state, int value, int goal, List<ItemStack> reward) {}
+
+    private static Quest quest(ServerPlayer player, Here here) {
+        var log = Log.get(player.serverLevel());
+        int value = log.value(player.getUUID(), here.key);
+        var state = value < 0 ? State.FEITA : log.found(player.getUUID(), here.key) ? State.ATIVA : State.ESCONDIDA;
+        return new Quest(here.key, here.def.name(), here.trial, state, Math.max(0, value), goalCount(here.trial), reward(here));
+    }
+
+    /** Missao da ilha onde a pessoa esta. Serve ao mostrador de missoes que ainda vem. */
+    static Quest quest(ServerPlayer player) {
         var here = at(player.serverLevel(), player.blockPosition());
-        if (here == null) return;
-        player.sendSystemMessage(Component.literal(here.trial.motivo).withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
-        player.sendSystemMessage(Component.literal("Desafio: ").withStyle(ChatFormatting.YELLOW).append(goal(here.trial).withStyle(ChatFormatting.WHITE)));
+        return here == null ? null : quest(player, here);
+    }
+
+    private static final String[][] PRIZES = {
+            {"minecraft:golden_carrot*12", "minecraft:spyglass", "minecraft:saddle", "minecraft:ender_pearl*4", "minecraft:name_tag*2", "minecraft:experience_bottle*8", "minecraft:lead*4"},
+            {"minecraft:golden_apple*2", "minecraft:diamond*2", "minecraft:experience_bottle*16", "minecraft:ender_pearl*8", "minecraft:nautilus_shell*2", "minecraft:diamond_horse_armor"},
+            {"minecraft:diamond*4", "minecraft:golden_apple*4", "minecraft:heart_of_the_sea", "minecraft:trident", "minecraft:nautilus_shell*5", "tpirateswg:fragmento_estelar"},
+            {"minecraft:diamond*7", "minecraft:totem_of_undying", "minecraft:netherite_scrap", "tpirateswg:fragmento_estelar*2", "minecraft:shulker_shell"},
+            {"minecraft:netherite_scrap*3", "minecraft:enchanted_golden_apple", "minecraft:totem_of_undying*2", "minecraft:shulker_shell*3", "tpirateswg:fragmento_estelar*3"}};
+
+    /** Mais longe, melhor paga. Sempre a mesma para a mesma ilha, porque ela e anunciada junto do pedido. */
+    private static List<ItemStack> reward(Here here) {
+        double grade = here.generator.naturalBiomes().chart().grade(here.island.x(), here.island.z());
+        var pool = PRIZES[Math.clamp((int) (grade / 2), 0, PRIZES.length - 1)];
+        long salt = SmpClimate.mix(here.island.salt() ^ here.key.hashCode());
+        var out = new ArrayList<ItemStack>();
+        out.add(new ItemStack(Items.GOLD_INGOT, Math.clamp((int) Math.round(3 + grade * 1.8), 3, 24)));
+        var pick = pool[(int) Math.floorMod(salt, (long) pool.length)].split("\\*");
+        BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(pick[0])).ifPresent(i -> out.add(new ItemStack(i, pick.length > 1 ? Integer.parseInt(pick[1]) : 1)));
+        return out;
+    }
+
+    /** A missao so existe depois de achada: numa conversa, dentro de uma construcao ou por algo que aconteceu. */
+    private static void reveal(ServerPlayer player, Here here, How how) {
+        var log = Log.get(player.serverLevel());
+        if (log.done(player.getUUID(), here.key) || log.found(player.getUUID(), here.key)) return;
+        log.find(player.getUUID(), here.key);
+        var q = quest(player, here);
+        SmpQuests.send(player, SmpQuests.Phase.INICIO, q, SmpQuests.intro(here.trial.tipo, how));
+        NeoForge.EVENT_BUS.post(new SmpQuestEvent(player, here.key, SmpQuestEvent.Stage.STARTED));
+        if (here.trial.tipo.equals("coleta")) gather(player, here);
+    }
+
+    /** Alguem da ilha contou. */
+    static void tell(ServerPlayer player) {
+        var here = at(player.serverLevel(), player.blockPosition());
+        if (here != null) reveal(player, here, How.CONVERSA);
+    }
+
+    private static void gather(ServerPlayer player, Here here) {
+        var item = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(here.trial.alvos.getFirst())).orElse(null);
+        if (item != null) advance(player, here, Math.min(here.trial.n, player.getInventory().countItem(item)));
+    }
+
+    /** Dentro ou encostado em algo construido? Conta blocos de obra em volta, o que vale para qualquer mod. */
+    private static boolean built(ServerPlayer player) {
+        var level = player.serverLevel();
+        var pos = new BlockPos.MutableBlockPos();
+        int n = 0;
+        boolean roof = false;
+        for (int x = -4; x <= 4; x += 1) for (int z = -4; z <= 4; z += 1) for (int y = -1; y <= 5; y++) {
+            pos.set(player.getBlockX() + x, player.getBlockY() + y, player.getBlockZ() + z);
+            var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+            if (chunk == null) continue;
+            var state = chunk.getBlockState(pos);
+            if (state.isAir()) continue;
+            if (state.is(BlockTags.PLANKS) || state.is(BlockTags.STAIRS) || state.is(BlockTags.SLABS) || state.is(BlockTags.WALLS) || state.is(BlockTags.STONE_BRICKS)
+                    || state.is(BlockTags.FENCES) || state.is(BlockTags.DOORS) || state.is(BlockTags.TRAPDOORS) || state.is(BlockTags.WOOL) || state.is(Tags.Blocks.CHESTS) || state.is(BlockTags.BEDS)) {
+                n++;
+                roof |= y >= 2 && Math.abs(x) < 2 && Math.abs(z) < 2;
+            }
+        }
+        return n >= 26 && roof || n >= 60;
     }
 
     /** O que fazer, em uma frase. */
     static MutableComponent goal(Trial t) {
         return switch (t.tipo) {
-            case "caca" -> t.alvos.contains("monstros") ? Component.literal("vença " + t.n + " monstros nesta ilha")
-                    : Component.literal("vença " + t.n + ": ").append(names(t, true));
-            case "elite" -> Component.literal("encontre e vença " + t.nome);
-            case "cria" -> Component.literal("faça nascer " + t.n + (t.n > 1 ? " filhotes: " : " filhote: ")).append(names(t, true));
-            case "minera" -> Component.literal("minere " + t.n + " blocos: ").append(names(t, false));
-            case "coleta" -> Component.literal("reúna na ilha " + t.n + "× ").append(names(t, false));
-            case "pesca" -> Component.literal("pesque " + t.n + " vezes na costa");
-            case "mergulho" -> Component.literal("passe " + t.n + " segundos debaixo d'água");
-            case "topo" -> Component.literal("suba até a altura " + t.n);
-            case "fundo" -> Component.literal("desça até a profundidade " + t.n);
-            case "rota" -> Component.literal("percorra " + t.n + " cantos diferentes da ilha");
-            case "noite" -> Component.literal("fique acordado na ilha durante uma noite inteira");
+            case "caca" -> t.alvos.contains("monstros") ? Component.literal("Vença " + t.n + " monstros nesta ilha")
+                    : Component.literal("Vença " + t.n + (t.alvos.size() > 1 ? " entre " : " × ")).append(names(t, true));
+            case "elite" -> Component.literal("Encontre e vença " + t.nome);
+            case "cria" -> Component.literal("Faça nascer " + t.n + (t.n > 1 ? " filhotes de " : " filhote de ")).append(names(t, true));
+            case "minera" -> Component.literal("Minere " + t.n + " blocos de ").append(names(t, false));
+            case "coleta" -> Component.literal("Reúna na ilha " + t.n + "× ").append(names(t, false));
+            case "pesca" -> Component.literal("Pesque " + t.n + " vezes na costa");
+            case "mergulho" -> Component.literal("Passe " + t.n + " segundos debaixo d'água");
+            case "topo" -> Component.literal("Suba até a altura " + t.n);
+            case "fundo" -> Component.literal("Desça até a profundidade " + t.n);
+            case "rota" -> Component.literal("Percorra " + t.n + " cantos diferentes da ilha");
+            case "noite" -> Component.literal("Fique de vigia na ilha durante uma noite inteira");
             default -> Component.literal(t.tipo);
         };
     }
@@ -175,7 +260,7 @@ final class SmpPurpose {
             else BuiltInRegistries.ITEM.getOptional(id).filter(i -> !id.getPath().startsWith("deepslate_")).ifPresent(i -> seen.add(i.getDescriptionId()));
         }
         int n = 0;
-        for (var key : seen) out.append(n++ == 0 ? "" : ", ").append(Component.translatable(key));
+        for (var key : seen) out.append(n++ == 0 ? "" : n == seen.size() ? " ou " : ", ").append(Component.translatable(key));
         return out;
     }
 
@@ -191,20 +276,29 @@ final class SmpPurpose {
         var log = Log.get(player.serverLevel());
         int before = log.value(player.getUUID(), here.key), goal = goalCount(here.trial);
         if (before < 0 || value <= before) return;
+        reveal(player, here, How.ACASO);
         if (value < goal) {
             log.set(player.getUUID(), here.key, value);
-            boolean slow = here.trial.tipo.equals("noite") || here.trial.tipo.equals("mergulho");
-            if (!slow || value % 30 == 0)
-                player.displayClientMessage(Component.literal("Desafio: " + value + "/" + goal).withStyle(ChatFormatting.YELLOW), true);
+            boolean slow = here.trial.tipo.equals("noite");
+            if (!slow || value % 10 == 0) SmpQuests.send(player, SmpQuests.Phase.AVANCO, quest(player, here), "");
             return;
         }
+        log.set(player.getUUID(), here.key, goal);
+        var q = quest(player, here);
         log.set(player.getUUID(), here.key, -1);
-        player.sendSystemMessage(Component.literal("Desafio de " + here.def.name() + " vencido.").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-        var spot = SmpTreasures.spot(here.generator.naturalBiomes(), here.island);
-        if (spot != null) player.sendSystemMessage(Component.literal("O tesouro perdido desta ilha está enterrado "
-                + SmpTreasures.clue(here.island, spot) + ". Perto dele, o chão soa oco.").withStyle(ChatFormatting.YELLOW));
-        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, .8f, .8f);
-        player.giveExperiencePoints(30 + (int) (40 * here.generator.naturalBiomes().chart().grade(player.getBlockX(), player.getBlockZ())));
+        SmpQuests.send(player, SmpQuests.Phase.FIM, q, "");
+        // A paga entra quando a faixa a mostra na tela.
+        player.getServer().tell(new net.minecraft.server.TickTask(player.getServer().getTickCount() + 34, () -> {
+            for (var stack : q.reward()) player.getInventory().placeItemBackInInventory(stack.copy());
+            player.giveExperiencePoints(30 + (int) (40 * here.generator.naturalBiomes().chart().grade(here.island.x(), here.island.z())));
+        }));
+        NeoForge.EVENT_BUS.post(new SmpQuestEvent(player, here.key, SmpQuestEvent.Stage.COMPLETED));
+    }
+
+    /** So para o QA. */
+    static void qa(ServerPlayer player, int more) {
+        var here = at(player.serverLevel(), player.blockPosition());
+        if (here != null) advance(player, here, Log.get(player.serverLevel()).value(player.getUUID(), here.key) + more);
     }
 
     private static void step(ServerPlayer player, Here here) {
@@ -246,33 +340,56 @@ final class SmpPurpose {
         if (here != null && here.trial.tipo.equals("pesca")) step(player, here);
     }
 
+    private static final Map<UUID, String> SHOWN = new HashMap<>();
+    private static final Map<UUID, Integer> SEEN = new HashMap<>();
+
+    @SubscribeEvent static void leave(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        SHOWN.remove(event.getEntity().getUUID());
+        SEEN.remove(event.getEntity().getUUID());
+    }
+
     @SubscribeEvent static void walk(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 7 || player.isSpectator() || !player.isAlive()) return;
         var level = player.serverLevel();
         var here = at(level, player.blockPosition());
-        if (here == null) return;
+        var id = player.getUUID();
+        if (here == null) {
+            if (SHOWN.remove(id) != null) { SmpQuests.clear(player); SEEN.remove(id); }
+            return;
+        }
         var log = Log.get(level);
-        boolean done = log.done(player.getUUID(), here.key);
-        if (done) { hollow(player, here); return; }
+        if (!here.key.equals(SHOWN.put(id, here.key))) {
+            SEEN.remove(id);
+            SmpQuests.send(player, SmpQuests.Phase.LUGAR, quest(player, here), "");
+        }
+        hollow(player, here);
+        if (log.done(id, here.key)) return;
+        boolean found = log.found(id, here.key);
         var t = here.trial;
+        if (!found && player.tickCount % 40 == 7 && built(player)) { reveal(player, here, How.LUGAR); SmpNpcs.wanderer(player, here.island); return; }
         switch (t.tipo) {
-            case "topo" -> { if (player.onGround() && player.getY() >= t.n) advance(player, here, 1); }
-            case "fundo" -> { if (player.getY() <= t.n && player.getY() > t.n - 60 && here.island.interior(player.getBlockX(), player.getBlockZ()) > 0) advance(player, here, 1); }
-            case "mergulho" -> { if (player.isUnderWater()) step(player, here); }
+            case "topo" -> {
+                if (!player.onGround()) break;
+                if (player.getY() >= t.n) advance(player, here, 1);
+                else if (!found && player.getY() > 63 + (t.n - 63) * .6) reveal(player, here, How.ACASO);
+            }
+            case "fundo" -> {
+                if (player.getY() > t.n - 60 && here.island.interior(player.getBlockX(), player.getBlockZ()) > 0) {
+                    if (player.getY() <= t.n) advance(player, here, 1);
+                    else if (!found && player.getY() < 60 - (60 - t.n) * .45) reveal(player, here, How.ACASO);
+                }
+            }
+            case "mergulho" -> { if (player.isUnderWater() && (found || SEEN.merge(id, 1, Integer::sum) >= 8)) step(player, here); }
             case "noite" -> {
                 long time = Math.floorMod(level.getDayTime(), 24000L);
-                if (time > 13000 && time < 23500 && !player.isSleeping()) step(player, here);
+                if (time > 13000 && time < 23500 && !player.isSleeping() && (found || SEEN.merge(id, 1, Integer::sum) >= 25)) step(player, here);
             }
-            case "coleta" -> {
-                var item = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(t.alvos.getFirst())).orElse(null);
-                if (item != null) advance(player, here, Math.min(t.n, player.getInventory().countItem(item)));
-            }
+            case "coleta" -> gather(player, here);
             case "rota" -> route(player, here, log);
             case "elite" -> summon(player, here, log);
             default -> { }
         }
     }
-
 
     /** Oito setores em volta do centro. Vale pisar em cada um longe do miolo. */
     private static void route(ServerPlayer player, Here here, Log log) {
@@ -284,7 +401,9 @@ final class SmpPurpose {
         int seen = log.value(player.getUUID(), mask);
         if ((seen & 1 << sector) != 0) return;
         log.set(player.getUUID(), mask, seen | 1 << sector);
-        advance(player, here, Integer.bitCount(seen | 1 << sector));
+        int corners = Integer.bitCount(seen | 1 << sector);
+        // Dois cantos vistos ja mostram que a pessoa quer conhecer a ilha.
+        if (corners > 1 || log.found(player.getUUID(), here.key)) advance(player, here, corners);
     }
 
     private static void summon(ServerPlayer player, Here here, Log log) {
@@ -316,15 +435,16 @@ final class SmpPurpose {
             }
             log.rest.put(here.key, now);
             level.playSound(null, feet, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 3f, .8f);
-            player.displayClientMessage(Component.literal(here.trial.nome + " está por perto").withStyle(ChatFormatting.RED), true);
+            reveal(player, here, How.ACASO);
             return;
         }
     }
 
     static final boolean QA = !System.getProperty("tpirateswg.islandsQa", "").isEmpty();
 
-    /** Com o desafio vencido, o chao denuncia o bau a poucos passos. */
+    /** Com o mapa certo no bolso, o chao denuncia o bau a poucos passos. */
     private static void hollow(ServerPlayer player, Here here) {
+        if (!SmpLostMaps.carries(player, here.island)) return;
         var spot = SmpTreasures.spot(here.generator.naturalBiomes(), here.island);
         if (spot == null || Math.abs(player.chunkPosition().x - spot.x) > 1 || Math.abs(player.chunkPosition().z - spot.z) > 1) return;
         var chunk = player.serverLevel().getChunkSource().getChunkNow(spot.x, spot.z);
@@ -347,17 +467,15 @@ final class SmpPurpose {
         if (trial == null) return out;
         var log = Log.get(player.serverLevel());
         String key = def.repeatable() ? island.cellX() + "," + island.cellZ() : def.id();
-        boolean done = log.done(player.getUUID(), key);
+        var id = player.getUUID();
         var page = Component.empty().append(Component.literal("Por que vir aqui").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD))
-                .append("\n\n" + trial.motivo + "\n\n").append(Component.literal("Desafio: ").withStyle(ChatFormatting.BOLD)).append(goal(trial));
-        if (!done && !trial.tipo.equals("elite") && goalCount(trial) > 1)
-            page.append("\n" + log.value(player.getUUID(), key) + " de " + goalCount(trial));
-        out.add(page);
-        if (done) {
-            var spot = SmpTreasures.spot(generator.naturalBiomes(), island);
-            out.add(Component.empty().append(Component.literal("Tesouro perdido").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD))
-                    .append(spot == null ? "\n\nEsta ilha não guarda nenhum." : "\n\nEnterrado " + SmpTreasures.clue(island, spot) + ". Perto dele, o chão soa oco."));
+                .append("\n\n" + trial.motivo + "\n\n");
+        if (!log.found(id, key)) page.append(Component.literal("Alguém ou algo nesta ilha precisa de você. Converse, entre nas construções, mexa no lugar.").withStyle(ChatFormatting.ITALIC));
+        else {
+            page.append(Component.literal(log.done(id, key) ? "Missão concluída: " : "Missão: ").withStyle(ChatFormatting.BOLD)).append(goal(trial));
+            if (!log.done(id, key) && !trial.tipo.equals("elite") && goalCount(trial) > 1) page.append("\n" + log.value(id, key) + " de " + goalCount(trial));
         }
+        out.add(page);
         return out;
     }
 

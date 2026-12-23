@@ -14,7 +14,7 @@ Referência de composição na ficha da Operação Flash e no plano mestre. Os c
 
 Aqui caiu a Asa do Silêncio. O guardião não fala e não perdoa barulho.
 
-- Desafio: Caçar monstros 16. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar monstros 16. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:whisperwind`.
 - Minérios: minecraft:diamond_ore.
 - Moradores na superfície: minecraft:stray, cataclysm:draugr.

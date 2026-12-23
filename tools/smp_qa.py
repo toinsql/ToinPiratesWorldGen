@@ -53,7 +53,7 @@ NAVAL = (
     "create-aeronautics-bundled-1.21.1-1.3.3.jar",
     "player-animation-lib-forge-2.0.4+1.21.1.jar",
     "sable-neoforge-1.21.1-2.0.6.jar",
-    "Toin-Pirate-Sable-Seas-0.1.0.jar",
+    "Toin-Pirate-Sable-Seas-0.4.0.jar",
 )
 
 
@@ -376,7 +376,7 @@ def main():
             shutil.copyfile(ROOT/"run"/coops, game/coops)
     files = CLIENT if client else NAVAL if naval else ()
     if args.still_water:
-        files = tuple(name for name in files if name != "Toin-Pirate-Sable-Seas-0.1.0.jar")
+        files = tuple(name for name in files if name != "Toin-Pirate-Sable-Seas-0.4.0.jar")
     if args.biomes:
         files += BIOMES
     files = tuple(dict.fromkeys((*files, *extra)))
@@ -415,9 +415,10 @@ def main():
         if os.name == "nt":
             env["PATH"] = os.pathsep.join(p for p in env["PATH"].split(os.pathsep)
                                          if "<graalvm>" not in p.lower())
-        if os.environ.get("PIRATES_QA_SKIP_EARLY_WINDOW") == "1":
-            (game / "config").mkdir(exist_ok=True)
-            (game / "config/fml.toml").write_text("earlyWindowControl = false\n", encoding="utf8")
+        # Pirate Maps asks for Corpse 1.1.23, which has not been published. The override lets the 1.1.22 in the pack load.
+        (game / "config").mkdir(exist_ok=True)
+        early = "earlyWindowControl = false\n" if os.environ.get("PIRATES_QA_SKIP_EARLY_WINDOW") == "1" else ""
+        (game / "config/fml.toml").write_text(early + ('[dependencyOverrides]\npirate_maps = ["-corpse"]\n' if any(f.startswith("corpse-") for f in files) else ""), encoding="utf8")
         env["PIRATES_MQDK_FULL"] = str(args.full_pack).lower()
         env["PIRATES_MQDK_REMOTE"] = str(args.remote).lower()
         env["PIRATES_MQDK_COAST"] = str(args.coast).lower()
@@ -445,6 +446,10 @@ def main():
         (config / "create_submarine_client_state.json").write_text(
             json.dumps({"safetyScreenSeen": True, "pressureChoiceSeen": True}), encoding="utf-8")
         (config / "create_submarine-server.toml").write_text("[mechanics]\nalarmSteadyLight = true\n", encoding="utf-8")
+        # Telas de primeira abertura cobririam as fotos.
+        (config / "villagersreborn.toml").write_text('[appearance]\n\tnewWorldSkinType = "MODERN"\n', encoding="utf-8")
+        (config / "punchy_moves").mkdir(exist_ok=True)
+        (config / "punchy_moves/tutorial_seen_v1").write_text("", encoding="utf-8")
         (config / "sableseas-client.toml").write_text('preset = "LOW"\n', encoding="utf-8")
         if args.shaderpack:
             (game / "shaderpacks").mkdir(exist_ok=True)

@@ -35,7 +35,7 @@ A escadaria frontal agora tem 55 blocos no sentido da chegada e 25 de largura, c
 
 O deus menor cobra leveza. Quem chega carregado demais cai.
 
-- Desafio: Caçar vex, breeze 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar vex, breeze 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:dawnquiver`.
 - Minérios: createpropulsion:platinum_ore.
 - Moradores na superfície: minecraft:allay, minecraft:vex.

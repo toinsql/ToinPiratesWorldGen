@@ -1,9 +1,8 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "tpirateswg:polo_americio",
-      "required": false
-    }
+    "tpirateswg:polo_americio",
+    "tpirateswg:polo_selenio",
+    "tpirateswg:smp/cemiterio"
   ]
 }

@@ -14,7 +14,7 @@ A composição seguiu a ficha da Operação Flash e o caderno disponível. Os co
 
 Os macacos roubam e o rei deles coleciona. Recuperar o que é seu é o jogo.
 
-- Desafio: Percorrer cantos da ilha 7. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 7. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:pet_bone`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:capuchin_monkey, alexsmobs:gorilla.

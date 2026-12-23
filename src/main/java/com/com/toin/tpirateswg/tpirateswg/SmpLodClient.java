@@ -133,9 +133,12 @@ final class SmpLodClient {
 
     private static boolean read(LevelChunk chunk, ClientLevel level, SmpLod.Tile out, int k, int x, int z, BlockPos.MutableBlockPos pos) {
         int y = -64, ox = chunk.getPos().getMinBlockX(), oz = chunk.getPos().getMinBlockZ(), bx = 0, bz = 0;
-        for (int s = 1; s < 4; s += 2) {
-            int h = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x + s, z + s);
-            if (h > y) { y = h; bx = ox + x + s; bz = oz + z + s; }
+        // Quatro pontos e vale o segundo mais alto: poste, cerca e galho fino nao viram um cubo de 4 blocos.
+        int first = -64, fx = 0, fz = 0;
+        for (int s = 0; s < 4; s++) {
+            int px = x + 1 + (s & 1) * 2, pz = z + 1 + (s >> 1) * 2, h = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, px, pz);
+            if (h > first) { y = first; bx = fx; bz = fz; first = h; fx = ox + px; fz = oz + pz; }
+            else if (h > y) { y = h; bx = ox + px; bz = oz + pz; }
         }
         if (y <= SmpLod.BASE) return false;
         var state = chunk.getBlockState(pos.set(bx, y, bz));
@@ -175,7 +178,7 @@ final class SmpLodClient {
     private static int tone(net.minecraft.world.level.block.state.BlockState state, Biome biome, int x, int z) {
         var map = state.getMapColor(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
         if (map == MapColor.GRASS) return SmpLod.shade(biome.getGrassColor(x, z), .64);
-        if (map == MapColor.PLANT && state.getBlock() instanceof LeavesBlock) return SmpLod.shade(biome.getFoliageColor(), .60);
+        if (map == MapColor.PLANT) return SmpLod.shade(biome.getFoliageColor(), .60);
         return SmpLod.color(state);
     }
 
@@ -434,7 +437,7 @@ final class SmpLodClient {
         if (eye.x < -47000 || eye.y < 40 || Math.hypot(eye.x - SmpAbyss.X, eye.z - SmpAbyss.Z) < SmpAbyss.R + 60) return 0;
         if (mc.player.hasEffect(MobEffects.BLINDNESS) || mc.player.hasEffect(MobEffects.DARKNESS)) return 0;
         if (setFog > 0 && realFog < setFog * .6f) return 0;
-        float k = 1 - Math.max(SmpRemakeClient.murk(), SmpVolcanoSmokeClient.smoke()), rain = level.getRainLevel(1), thunder = level.getThunderLevel(1);
+        float k = 1 - Math.max(Math.max(SmpRemakeClient.murk(), SmpClimateClient.fog), SmpVolcanoSmokeClient.smoke()), rain = level.getRainLevel(1), thunder = level.getThunderLevel(1);
         if (rain > 0) {
             var fall = level.getBiome(at).value().getPrecipitationAt(at);
             // Neve caindo e deserto em dia de tempestade fecham o horizonte; chuva comum so o encurta.
@@ -483,11 +486,13 @@ final class SmpLodClient {
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         float sun = Math.clamp(Mth.cos(mc.level.getSunAngle(partial)) * 2 + .5f, 0, 1);
         // A noite do jogo e azulada, nao preta: medida na agua de verdade.
-        float wetSky = 1 - .3f * mc.level.getRainLevel(partial);
+        float wetSky = (1 - .3f * mc.level.getRainLevel(partial)) * (pack ? 1 : 1 - .80f * SmpClimateClient.eclipse);
         float lr = (.21f + .79f * sun) * wetSky, lg = (.20f + .80f * sun) * wetSky, lb = Math.min(1, (.29f + .74f * sun) * wetSky);
         // O pacote apaga os chunks no ultimo terco da distancia. A vista entra em degrade por cima dessa faixa.
         float far = mc.options.getEffectiveRenderDistance() * 16;
-        int cut = pack ? (int) (far * .76f) : near(mc);
+        // Com a borda do pacote empurrada para o horizonte (IrisFarMixin) nada se dissolve: a vista so ocupa o que ficou vazio.
+        boolean whole = pack && SmpLodFar.pushed;
+        int cut = pack && !whole ? (int) (far * .76f) : near(mc);
         float start = fogStart(mc), end = fogEnd(mc);
         // Mesma camera do jogo, sem plano de fundo. O jogo escreve a - b/d; aqui e 1 - c/d, com c escolhido para o chunk de
         // verdade ganhar sempre que existir.
@@ -511,10 +516,17 @@ final class SmpLodClient {
         shader.setDefaultUniforms(VertexFormat.Mode.QUADS, event.getModelViewMatrix(), projection, mc.getWindow());
         RenderSystem.setShaderColor(old[0], old[1], old[2], old[3]);
         shader.safeGetUniform("FogColor").set(fog[0], fog[1], fog[2], 1);
-        shader.safeGetUniform("Through").set(pack ? far * .14f : 0f);
-        // Com pacote, tudo cabe entre a profundidade de 78% e a de 84% da distancia: o que esta mais perto (um navio) nunca e
-        // coberto, e o que o pacote ja apagou na borda da lugar a vista ao longe.
-        shader.safeGetUniform("Slab").set(pack ? a : 0f, b, far);
+        shader.safeGetUniform("Through").set(whole ? 12f : pack ? far * .14f : 0f);
+        boolean copied = pack && wet > .01f && eye.y > 62.8 && SmpLodSea.copy(mc);
+        shader.safeGetUniform("Edge").set(copied ? whole ? far - 20f : far * .74f : 0f);
+        if (copied) {
+            var seen = new Matrix4f(event.getProjectionMatrix()).mul(event.getModelViewMatrix());
+            shader.safeGetUniform("Seen").set(seen);
+            shader.safeGetUniform("Unseen").set(new Matrix4f(seen).invert());
+            SmpLodSea.bind(shader);
+        }
+        // Com pacote, tudo cabe numa fatia fina logo atras do ultimo chunk: nenhuma agua ou navio de verdade e coberto.
+        shader.safeGetUniform("Slab").set(pack ? a : 0f, b, whole ? far * 1.03f : far * .78f);
         shader.apply();
         try {
             if (wet > .01f && eye.y > 62.8) {
@@ -522,13 +534,21 @@ final class SmpLodClient {
                 RenderSystem.depthMask(false);
                 RenderSystem.disableCull();
                 if (real != null) send("ColorModulator", real[0], real[1], real[2], clear * wet);
-                else send("ColorModulator", water[0] * .74f * lr, water[1] * .74f * lg, water[2] * .80f * lb, clear * wet);
+                else send("ColorModulator", water[0] * .74f * lr, water[1] * .74f * lg + .07f * SmpClimateClient.glow + .05f * SmpClimateClient.aurora, water[2] * .80f * lb + .10f * SmpClimateClient.glow + .03f * SmpClimateClient.aurora, clear * wet);
                 send("Reach", pack ? cut : 0, start, end, 1e6f);
                 haze(1, 1);
                 send("Sea", (mc.level.getGameTime() % 24000 + partial) / 20f + .01f, (float) (eye.x % 4096), (float) (eye.z % 4096));
                 send("Offset", 0, (float) (62.86 - eye.y), 0);
                 sea.bind();
                 sea.draw();
+                if (copied && whole) {
+                    send("Rim", 1);
+                    send("Reach", 24, start, end, 1e6f);
+                    RenderSystem.depthFunc(519);
+                    sea.draw();
+                    RenderSystem.depthFunc(515);
+                    send("Rim", 0);
+                }
                 send("Sea", 0, 0, 0);
                 send("ColorModulator", lr, lg, lb, clear);
                 RenderSystem.enableCull();
@@ -568,7 +588,7 @@ final class SmpLodClient {
     private static java.lang.invoke.MethodHandle iris;
     private static boolean irisChecked;
 
-    private static boolean shaderpack() {
+    static boolean shaderpack() {
         if (!irisChecked) {
             irisChecked = true;
             try {
@@ -663,6 +683,13 @@ final class SmpLodClient {
         var u = shader.getUniform("Haze");
         if (u == null) return;
         u.set(most, fade);
+        u.upload();
+    }
+
+    private static void send(String name, float a) {
+        var u = shader.getUniform(name);
+        if (u == null) return;
+        u.set(a);
         u.upload();
     }
 

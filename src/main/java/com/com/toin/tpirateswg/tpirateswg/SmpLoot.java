@@ -40,11 +40,23 @@ final class SmpLoot extends LootModifier {
 
     @Override protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
         var origin = context.getParamOrNull(LootContextParams.ORIGIN);
+        if (origin != null && context.getLevel().getChunkSource().getGenerator() instanceof NaturalChunkGenerator g) lost(loot, context, g, (int) Math.floor(origin.x), (int) Math.floor(origin.z));
         if (loot.isEmpty() || origin == null || !filtered(context.getQueriedLootTableId())
                 || !(context.getLevel().getChunkSource().getGenerator() instanceof NaturalChunkGenerator generator)) return loot;
         adapt(loot, generator.naturalBiomes(), (int) Math.floor(origin.x), (int) Math.floor(origin.z), context.getRandom());
         return loot;
     }
+
+    /** Mapa de tesouro perdido no meio das coisas do bau. O proprio tesouro as vezes leva a outro, em outra ilha. */
+    private static void lost(List<ItemStack> loot, LootContext context, NaturalChunkGenerator g, int x, int z) {
+        var table = context.getQueriedLootTableId();
+        boolean ours = table.getNamespace().equals(tpirateswg.MODID), chest = CHEST.matcher(table.getPath()).find();
+        if (!ours && !(chest && filtered(table)) || context.getRandom().nextDouble() >= (ours ? .35 : .11)) return;
+        var map = SmpLostMaps.find(g.naturalBiomes(), x, z, new java.util.SplittableRandom(context.getRandom().nextLong()), ours ? 0 : .45);
+        if (!map.isEmpty()) loot.add(map);
+    }
+
+    private static final Pattern CHEST = Pattern.compile("chest|barrel|supply|treasure|tesouro|vault");
 
     static void adapt(List<ItemStack> loot, NaturalBiomeSource source, int x, int z, net.minecraft.util.RandomSource rng) {
         var chart = source.chart();

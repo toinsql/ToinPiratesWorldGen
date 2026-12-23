@@ -24,7 +24,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Um forte construído para prender algo, não para impedir a entrada.
 
-- Desafio: Caçar drowned, guardian, elder_guardian 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar drowned, guardian, elder_guardian 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `aquamirae:remnant_saber`.
 - Minérios: create:zinc_ore.
 - Moradores na superfície: minecraft:drowned, minecraft:glow_squid, alexsmobs:frilled_shark, hybrid_aquatic:giant_isopod, hybrid_aquatic:frilled_shark.

@@ -56,7 +56,7 @@ O mesmo modelo de vila CTOV de 5 × 2 × 5, inspecionado em duas vistas, funcion
 
 Cada escada leva a um telhado, e cada telhado conhece um atalho. Subir é o desafio.
 
-- Desafio: Subir até a altura 110. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Subir até a altura 110. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:cloud_in_a_bottle`.
 - Minérios: minecraft:copper_ore.
 - Moradores na superfície: minecraft:cat, alexsmobs:blue_jay, naturalist:bird, naturalist:lizard.

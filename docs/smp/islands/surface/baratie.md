@@ -91,7 +91,7 @@ A principal deve conferir o restaurante e as três embarcações em mar aberto e
 
 O restaurante no meio do mar. Cozinheiros pagam bem por peixe que não conhecem.
 
-- Desafio: Pescar 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Pescar 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:chef_hat`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:seagull, minecraft:dolphin, minecraft:cod, minecraft:salmon.

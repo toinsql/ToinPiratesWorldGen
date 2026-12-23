@@ -26,7 +26,7 @@ _QA2_2 mostra o ninho e parte de uma baleia, mas a paisagem ainda tem espigões 
 
 As baleias sobem para morrer mais perto da luz. Nenhuma arma funciona perto delas por acaso.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `alexsmobs:cachalot_whale_tooth`.
 - Minérios: create:zinc_ore.
 - Moradores na superfície: minecraft:allay, alexsmobs:cosmaw.

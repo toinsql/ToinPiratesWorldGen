@@ -24,7 +24,7 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 
 A aurora apagou aqui. Reacendê-la exige o que caiu do céu.
 
-- Desafio: Vencer o campeão lb:wind_phoenix Última_Aurora. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão lb:wind_phoenix Última_Aurora. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:frostfall`.
 - Minérios: minecraft:diamond_ore.
 - Moradores na superfície: luminousworld:frigid_zombie, minecraft:fox.

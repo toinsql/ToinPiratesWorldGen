@@ -24,7 +24,7 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 
 Metade da ilha não existe. A outra metade agradece quando você descobre qual.
 
-- Desafio: Percorrer cantos da ilha 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:glitchy_mantle`.
 - Minérios: minecraft:redstone_ore.
 - Moradores na superfície: mowziesmobs:foliaath, alexsmobs:mungus, luminousworld:chorus_morpho.

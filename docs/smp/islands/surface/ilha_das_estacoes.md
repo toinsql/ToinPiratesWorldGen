@@ -112,7 +112,7 @@ Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.
 
 Quatro estações ao mesmo tempo. Colher nas quatro prova que se deu a volta inteira.
 
-- Desafio: Percorrer cantos da ilha 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:leafy_mantle`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:fox, minecraft:rabbit, naturalist:deer, naturalist:butterfly, naturalist:bear, luminousworld:ringlet.

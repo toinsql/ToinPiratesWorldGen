@@ -46,7 +46,7 @@ A biblioteca registra frente, verso, mensagens, brilho e cera nos dados das enti
 
 A cidade que Jaya procurava nunca esteve no mar.
 
-- Desafio: Caçar vindicator, pillager 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar vindicator, pillager 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:sunfire`.
 - Minérios: minecraft:gold_ore.
 - Moradores na superfície: minecraft:bee, minecraft:chicken, minecraft:allay.

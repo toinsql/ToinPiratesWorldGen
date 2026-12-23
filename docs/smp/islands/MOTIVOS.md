@@ -1,7 +1,7 @@
 # Motivo de existir de cada ilha única
 
 Gerado por `tools/smp_motivos.py`. Fonte: `tools/conteudo/unicas_a.txt` e `unicas_b.txt`.
-O desafio revela a pista do tesouro enterrado. A relíquia só aparece nesse tesouro.
+A missão começa escondida: aparece ao conversar com alguém da ilha, ao entrar em uma construção ou quando algo acontece. Ela paga o próprio prêmio e não fala do tesouro. O tesouro se acha com um mapa perdido, desta ilha ou de outra. A relíquia só aparece nele.
 
 | Ilha | Mar | Motivo | Desafio | Relíquia |
 |---|---|---|---|---|

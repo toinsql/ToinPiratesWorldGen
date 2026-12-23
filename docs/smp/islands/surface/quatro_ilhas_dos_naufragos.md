@@ -81,7 +81,7 @@ No [levantamento de 0, 2235 e −117](../../qa/maps/interiores/resultado.txt), a
 
 A praia onde todo pirata acorda. Os destroços ensinam a pescar, remendar e partir.
 
-- Desafio: Pescar 3. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Pescar 3. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `minecraft:spyglass`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:turtle, minecraft:tropical_fish, quark:crab.

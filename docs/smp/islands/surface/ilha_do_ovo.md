@@ -72,7 +72,7 @@ A vista do mar de x0_7xp0f entrou num trecho com falésia e fragmentos suspensos
 
 Dizem que o galo de ouro ainda bota aqui. O maior criadouro de aves de Salmoura.
 
-- Desafio: Criar chicken 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Criar chicken 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `minecraft:golden_carrot`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:chicken, naturalist:duck, naturalist:turkey.

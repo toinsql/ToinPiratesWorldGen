@@ -22,7 +22,7 @@ No novo QA, partir da vista do mar e percorrer a subida da mina ao pé do fortim
 
 Picos onde nasce a esmeralda do norte. A avalanche cobra pressa.
 
-- Desafio: Subir até a altura 170. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Subir até a altura 170. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:snowshoes`.
 - Minérios: minecraft:emerald_ore.
 - Moradores na superfície: alexsmobs:snow_leopard, minecraft:goat, luminousworld:frigid_zombie.

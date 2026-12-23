@@ -80,4 +80,15 @@ public class ModRegistries {
             () -> new SmpAngelPieces.AngelPieceItem(SmpAngelPieces.Piece.ASCENSAO));
     public static final Supplier<Item> ASA_DAS_CINZAS = ITEMS.register("asa_das_cinzas",
             () -> new SmpAngelPieces.AngelPieceItem(SmpAngelPieces.Piece.CINZAS));
+
+    /** Caco de uma estrela que caiu. Usado ao ar livre, chama o ceu bonito: aurora de noite, arco-iris de dia. */
+    public static final Supplier<Item> FRAGMENTO_ESTELAR = ITEMS.register("fragmento_estelar",
+            () -> new SmpStarItem(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+
+    public static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITIES =
+            DeferredRegister.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, tpirateswg.MODID);
+    public static final Supplier<net.minecraft.world.entity.EntityType<SmpNpcEntity>> NPC = ENTITIES.register("npc",
+            () -> net.minecraft.world.entity.EntityType.Builder.of(SmpNpcEntity::new, net.minecraft.world.entity.MobCategory.MISC).sized(.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("npc"));
+
+    static void attributes(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) { event.put(NPC.get(), SmpNpcEntity.attributes().build()); }
 }

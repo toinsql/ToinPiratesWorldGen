@@ -24,7 +24,7 @@ public class LogPoseHUD {
     public static void onRenderHUD(RenderGuiEvent.Post event) {
         var client = Minecraft.getInstance();
         var player = client.player;
-        if (player == null || client.level == null || client.options.hideGui) return;
+        if (player == null || client.level == null || client.options.hideGui || SmpTalkClient.active()) return;
         ItemStack stack = equipped(player);
         if (!(stack.getItem() instanceof LoguePoseItem pose)) return;
 

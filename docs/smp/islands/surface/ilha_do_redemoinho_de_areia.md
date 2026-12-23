@@ -23,7 +23,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 A areia engole. Lá embaixo existe uma sala seca que ninguém mapeou.
 
-- Desafio: Descer até a altura 25. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Descer até a altura 25. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:cut_glass_boot`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:husk, alexsmobs:guster, naturalist:desert_scorpion.

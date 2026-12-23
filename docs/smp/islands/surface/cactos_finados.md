@@ -23,7 +23,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Os cactos choram à noite. Alguém enterrou uma família inteira de espinhos.
 
-- Desafio: Caçar lw:arid_yeti, skeleton, husk 10. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar lw:arid_yeti, skeleton, husk 10. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:steadfast_spikes`.
 - Minérios: nenhum.
 - Moradores na superfície: luminousworld:arid_yeti, minecraft:skeleton, alexsmobs:roadrunner.

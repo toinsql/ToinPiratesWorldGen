@@ -28,7 +28,7 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 
 Uma academia que perdeu o reitor. Lápis-lazúli e tinta rara saem do porão dela.
 
-- Desafio: Caçar witch, vex 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar witch, vex 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `irons_spellbooks:rotten_spell_book`.
 - Minérios: minecraft:lapis_ore.
 - Moradores na superfície: minecraft:witch, alexsmobs:potoo, minecraft:rabbit.

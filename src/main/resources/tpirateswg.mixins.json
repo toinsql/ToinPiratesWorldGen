@@ -4,6 +4,14 @@
   "package": "com.com.toin.tpirateswg.tpirateswg.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "FishRegionMixin",
+    "FishSpotMixin",
+    "FishStallMixin",
+    "SlimPatchMixin", "VillagerSwapMixin",
+    "LocalRainMixin",
+    "SeaRegionMixin",
+    "SeaWeatherMixin",
+    "SeaWindMixin",
     "KingdomCreateMixin",
     "KingdomFireMixin",
     "KingdomFlowMixin",
@@ -18,9 +26,15 @@
     "UnloadLoopMixin"
   ],
   "client": [
+    "SeaGlowMixin",
+    "SeaGlowEndMixin",
+    "NpcRenderMixin",
+    "TalkCameraMixin", "TalkHandMixin",
+    "EclipseLightMixin",
     "ClientUnloadMixin",
     "HellLightMixin",
     "HellSkyMixin",
+    "IrisFarMixin",
     "OverworldEffectsMixin",
     "RegionDayTimeMixin"
   ],

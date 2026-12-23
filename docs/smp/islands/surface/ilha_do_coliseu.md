@@ -83,7 +83,7 @@ A busca ortogonal no controle o5naryv7 considera dois blocos de altura livre, di
 
 A arena paga em ferro a quem fica de pé. Os antigos campeões descem à noite.
 
-- Desafio: Caçar monstros 12. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar monstros 12. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:iron_warglaive`.
 - Minérios: minecraft:iron_ore.
 - Moradores na superfície: minecraft:horse, naturalist:lion.

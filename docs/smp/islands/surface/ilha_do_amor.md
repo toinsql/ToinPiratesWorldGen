@@ -54,7 +54,7 @@ Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.
 
 Dois piratas rivais esconderam aqui a promessa que fizeram. As flores marcam o caminho.
 
-- Desafio: Coletar minecraft:rose_bush 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Coletar minecraft:rose_bush 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `minecraft:totem_of_undying`.
 - Minérios: nenhum.
 - Moradores na superfície: naturalist:butterfly, minecraft:bee, alexsmobs:hummingbird, naturalist:firefly, luminousworld:cherry_rose.

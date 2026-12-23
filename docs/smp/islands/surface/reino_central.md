@@ -96,7 +96,7 @@ Em 2235, a [oficina de alvenaria e o açougue](../../qa/reports/QA_REINO.md#da-o
 
 A capital. Tudo o que se traz do mar é vendido, encomendado ou contado aqui.
 
-- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:hunting_belt`.
 - Minérios: nenhum.
 - Moradores na superfície: nenhum.

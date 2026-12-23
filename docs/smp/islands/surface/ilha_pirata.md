@@ -73,7 +73,7 @@ compileJava processResources, JSON, importação e git diff --check passaram. No
 
 Ninhada de contrabandistas. O capitão morto ainda guarda a parte dele do saque.
 
-- Desafio: Vencer o campeão td:captain_skeleton Capitão_Sem_Partilha. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão td:captain_skeleton Capitão_Sem_Partilha. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `treasures_of_the_dead:captain_hat`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:pillager, alexsmobs:seagull, treasures_of_the_dead:totd_skeleton.

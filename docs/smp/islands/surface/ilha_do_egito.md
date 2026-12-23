@@ -27,7 +27,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 A maldição é contada em areia. Os ladrões anteriores continuam de guarda.
 
-- Desafio: Caçar husk, lw:mummy, lw:red_mummy 12. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar husk, lw:mummy, lw:red_mummy 12. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:superstitious_hat`.
 - Minérios: minecraft:gold_ore.
 - Moradores na superfície: minecraft:camel, luminousworld:mummy, naturalist:desert_scorpion.

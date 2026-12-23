@@ -23,7 +23,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 O vento nunca para. O que ele carrega cai sempre no mesmo lugar.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:helium_flamingo`.
 - Minérios: minecraft:copper_ore.
 - Moradores na superfície: alexsmobs:bald_eagle, minecraft:rabbit, minecraft:goat.

@@ -172,7 +172,7 @@ O núcleo confirmado, a caveira e a gruta ficaram intactos. Fora do núcleo, a l
 
 A cada maré baixa, uma porta aparece por alguns minutos.
 
-- Desafio: Mergulhar (segundos) 30. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Mergulhar (segundos) 30. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:charm_of_sinking`.
 - Minérios: croptopia:salt_ore.
 - Moradores na superfície: minecraft:frog, minecraft:turtle, naturalist:crab, hybrid_aquatic:horseshoe_crab.

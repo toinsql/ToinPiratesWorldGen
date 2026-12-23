@@ -24,7 +24,7 @@ Apenas esta peça recebe `boss: true`. A releitura do NBT confirmou piso em Y+3 
 
 O amor virou prisão. Quem ama a si mesmo não sai.
 
-- Desafio: Caçar evoker, breeze, enderman 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar evoker, breeze, enderman 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:ring_of_the_seven_deadly_sins`.
 - Minérios: minecraft:emerald_ore.
 - Moradores na superfície: minecraft:enderman, minecraft:evoker.

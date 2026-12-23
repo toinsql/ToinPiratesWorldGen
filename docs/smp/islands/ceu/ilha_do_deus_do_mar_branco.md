@@ -25,7 +25,7 @@ Base e30c6fb, rodada 6hjnppjo, _QA2_2: templo branco com auréola e torres aprov
 
 O deus da pressão e do trovão. Ele só fala com quem fica parado no raio.
 
-- Desafio: Caçar breeze, stray 10. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar breeze, stray 10. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:mjolnir`.
 - Minérios: minecraft:diamond_ore.
 - Moradores na superfície: minecraft:stray, minecraft:breeze.

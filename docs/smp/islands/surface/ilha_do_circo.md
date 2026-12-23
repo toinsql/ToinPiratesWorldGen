@@ -72,7 +72,7 @@ O perfil mantém papagaios, cavalos, coelhos e borboletas na superfície. Em jog
 
 O domador sumiu na última função. Os animais ficaram e sabem o truque.
 
-- Desafio: Criar horse, rabbit 3. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Criar horse, rabbit 3. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:springy_boot`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:parrot, minecraft:horse, minecraft:rabbit, naturalist:butterfly.

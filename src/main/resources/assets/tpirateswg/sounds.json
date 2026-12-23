@@ -1,0 +1,493 @@
+{
+  "ambiente.passaros": {
+    "sounds": [
+      {
+        "name": "tpirateswg:ambiente/passaros"
+      }
+    ]
+  },
+  "ambiente.mata": {
+    "sounds": [
+      {
+        "name": "tpirateswg:ambiente/mata"
+      }
+    ]
+  },
+  "ambiente.grilos": {
+    "sounds": [
+      {
+        "name": "tpirateswg:ambiente/grilos"
+      }
+    ]
+  },
+  "ambiente.gruta": {
+    "sounds": [
+      {
+        "name": "tpirateswg:ambiente/gruta",
+        "weight": 2
+      },
+      {
+        "name": "tpirateswg:ambiente/gotas",
+        "weight": 3
+      }
+    ]
+  },
+  "bicho.passaro": {
+    "sounds": [
+      {
+        "name": "tpirateswg:bicho/passaro_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "tpirateswg:bicho/passaro_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "tpirateswg:bicho/passaro_3",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "tpirateswg:bicho/passaro_4",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "tpirateswg:bicho/passaro_5",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "tpirateswg:bicho/passaro_6",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "tpirateswg:bicho/passaro_7",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "tpirateswg:bicho/passaro_8",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "tpirateswg:bicho/passaro_9",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "tpirateswg:bicho/passaro_10",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.tpirateswg.bicho.passaro"
+  },
+  "bicho.passaro_noite": {
+    "sounds": [
+      {
+        "name": "tpirateswg:bicho/passaro_noite",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.tpirateswg.bicho.passaro_noite"
+  },
+  "bicho.gaivota": {
+    "sounds": [
+      {
+        "name": "tpirateswg:bicho/gaivota_1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "tpirateswg:bicho/gaivota_2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "tpirateswg:bicho/gaivota_3",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "tpirateswg:bicho/gaivota_4",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.tpirateswg.bicho.gaivota"
+  },
+  "bicho.corvo": {
+    "sounds": [
+      {
+        "name": "tpirateswg:bicho/corvo",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.tpirateswg.bicho.corvo"
+  },
+  "bicho.sapo": {
+    "sounds": [
+      {
+        "name": "tpirateswg:bicho/sapo",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.tpirateswg.bicho.sapo"
+  },
+  "musica.salmoura": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/crafting",
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "tpirateswg:musica/bluebonnet",
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/featherfall",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/komorebi",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/minecraft",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/clark",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.larimar": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/another_august",
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/echo_in_the_wind",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/puzzlebox",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/wending",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/one_more_day",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.heliotropio": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/crescent_dunes",
+        "weight": 2,
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/left_to_bloom",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/pokopoko",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/bromeliad",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "tpirateswg:musica/contemplation",
+        "volume": 0.6,
+        "stream": true
+      }
+    ]
+  },
+  "musica.polo": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/november_snow",
+        "weight": 2,
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "tpirateswg:musica/first_light",
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/comforting_memories",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/infinite_amethyst",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/watcher",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.vila": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/medieval_exploration",
+        "weight": 2,
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "tpirateswg:musica/town",
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "tpirateswg:musica/celtic",
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/haggstrom",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/yakusoku",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.selva": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/swamp/aerie",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/swamp/firebugs",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/swamp/labyrinthine",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/left_to_bloom",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.vela": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/merchants_sea_salt",
+        "weight": 2,
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "tpirateswg:musica/pirates_orchestra",
+        "weight": 2,
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/water/dragon_fish",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/water/axolotl",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/stand_tall",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.aurora": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/first_light",
+        "weight": 2,
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/creative/dreiton",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/floating_dream",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/water/shuniji",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.eclipse": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/ancestry",
+        "weight": 2,
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/eld_unknown",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/nether/dead_voxel",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.noite": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/wet_hands",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/dry_hands",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/mice_on_venus",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/living_mice",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "tpirateswg:musica/contemplation",
+        "volume": 0.6,
+        "stream": true
+      }
+    ]
+  },
+  "musica.ceu": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/lost_meadows",
+        "weight": 2,
+        "volume": 0.6,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/floating_dream",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/endless",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/creative/biome_fest",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/a_familiar_room",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.sombria": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/ancestry",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/deeper",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/nether/concrete_halls",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/nether/warmth",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  },
+  "musica.gruta": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/deeper",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/eld_unknown",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/infinite_amethyst",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/an_ordinary_day",
+        "volume": 0.45,
+        "stream": true
+      },
+      {
+        "name": "minecraft:music/game/oxygene",
+        "volume": 0.45,
+        "stream": true
+      }
+    ]
+  }
+}

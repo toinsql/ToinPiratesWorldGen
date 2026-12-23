@@ -23,7 +23,7 @@ A [vista de conjunto](https://www.sportskeeda.com/minecraft/5-best-minecraft-cre
 
 A coroa do sol. O tesoureiro compra relíquias da selva e não pergunta de onde vieram.
 
-- Desafio: Caçar monstros 12. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar monstros 12. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:piglin_mask`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:toucan, minecraft:ocelot, luminousworld:charaxes.

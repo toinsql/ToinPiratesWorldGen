@@ -1836,3 +1836,38 @@ Decisões do autor em `docs/smp/DECISIONS.md` (mesma data). Só vale em mundo SM
 - **Travava a geração:** o celeiro dos Campos (`SmpFieldsCoast`) levava 63 a 71 s numa thread só, e nenhum chunk nascia enquanto isso. É anterior a esta entrega. A busca usa vários núcleos (34 s, mesma posição) e começa quando alguém chega a 1.800 blocos da ilha. Quem se teleporta direto para lá ainda espera.
 - **Conferência final** (`mqdk-client-4z0legw8` sem shader, `ue8yu69d` e `v6aawfx8` com E-LITE): ilha revisitada, vista de dentro da ilha, elefante, árvore e noite. Sobra um furo pequeno no tronco do elefante com shader, na faixa em que o real vira vista distante.
 - **Próximos passos:** sistema de horizonte e mod de mapas são do autor. Continuam sem filtro as trocas de aldeão e o loot da dimensão do End.
+
+## 23/12/2026 · 06h00 · principal · Mundo vivo: gente, missões, clima, mares, sons e pesca
+
+Guia de como cada parte funciona e onde se edita: [docs/smp/MUNDO_VIVO.md](docs/smp/MUNDO_VIVO.md). Origem de skins, sons e músicas: [docs/smp/CREDITOS.md](docs/smp/CREDITOS.md).
+
+### Feito
+- **Mods.** Sable Seas 0.4.0 no lugar da 0.1.0. Entraram Pirate Maps 1.1.8, Reel and Ripple 0.1.0, Cinematic Interaction e Cinematic Delight.
+- **Pesca e mapas.** Cada mar, anel e ilha do céu tem a sua região de pesca. Mapas perdidos levam ao tesouro da própria ilha ou de outra, pelo Pirate Maps.
+- **Moradores.** Todo aldeão virou pessoa com skin, nome, falas e conversa cinematográfica, com as trocas de antes. Oito papéis novos. A capital não tinha ninguém e agora se povoa conforme alguém anda por ela.
+- **Missões.** O desafio não aparece mais ao pisar na ilha: nasce de uma estrutura, de um acontecimento ou de uma conversa. Faixa de início, cartão no canto, faixa de conclusão. A recompensa é informada e não dá mais pista do tesouro.
+- **Clima local.** Chuva, tempestade, nevoeiro, arco-íris, aurora, eclipse, estrelas cadentes e maré de luz, cada um só na sua região. A chuva dos outros se vê de longe.
+- **Mares.** Altura das ondas medida: Salmoura 1,07×, Larimar 1,75×, polos 2,45×. Com tempestade: Salmoura 1,93×, polos 4,4×.
+- **Sons.** Pássaros, grilos, sapos, gaivotas, grutas e música por lugar.
+- **Colheita e itens.** Colher replantando, onda da enxada, feixe e nome no item do chão.
+- **LOD.** Os cubos verdes eram a cor de bioma em blocos que não são verdes. A água de longe com shader só ocupa o que ficou vazio, e o fio claro da emenda é recoberto.
+
+### Conferido no jogo (seed 2235, pacote leve)
+- `jj0ews8d`: missão do começo ao fim, mapas perdidos, colheita e brilho. `2y2xuzfo`: conversa, trabalho, troca, pesca por mar e sons.
+- `pcryp35r`, `gftyvok0`, `dgqqj_b6`, `gdntm1os`: céu e mares sem shader e com o E-LITE, capital povoada com 21 pessoas em volta.
+- **Corrigido durante a conferência:** estrela cadente estourava a tela em branco; a chuva de dentro mostrava placas; arco-íris lavado e à noite; água clara no eclipse; nevoeiro, nuvem de chuva e maré de luz não apareciam direito com shader; a lua do eclipse não cobria o sol inclinado do pacote.
+- **LOD** (`rbb_ej7z` sem shader, `v4c7_ksj` e `7vp34ctk` com E-LITE): campo sem cubos verdes, praia, árvore, elefante e noite. Custo entre 0,2 e 0,5 ms por quadro. Saíram os pontinhos brancos da borda, as listras verticais ao longe e o sargaço espelhado. A faixa azul-escura perto de algumas praias é a cor de água do próprio bioma.
+
+### Pacote completo (230 JARs, `_m3h8n4t`, `toz6qq90`, `yu8m824q` e `7a82x1w3`)
+- **Carrega.** Precisa da exceção do Corpse para o Pirate Maps, aplicada em `config/fml.toml`. No ambiente de desenvolvimento, usar também `--fighting-production`.
+- **Villagers Reborn tomava os moradores.** `VillagerSwapMixin` tira os aldeões do SMP da fila de troca dele. Quem já tinha virado morador dele num mundo salvo continua dele.
+- **Quark colhia no nosso lugar** e, depois, quebrava os pés vizinhos em resposta ao nosso pedido de permissão. A colheita agora vem antes, e a pergunta é feita sem a enxada na mão.
+- **Loot Beams** já põe feixe e nome nos itens do chão. Com ele instalado, os nossos cedem e ficam o anel e o brilho na mochila.
+- **Conversa.** A câmera procura um lado livre em lugar apertado, a mão some mesmo com o Punchy e o chat não fica mais embaixo da fala.
+- **Sons.** Os leitos do ambiente saíram do grupo de 8 canais contínuos, que o pacote completo lota.
+- **Conferido com os 230:** missão inteira, mapas perdidos, colheita em onda (21 pés), moradores da capital, conversa e troca.
+- **Memória.** `toz6qq90` e `yu8m824q` fecharam ao chegar à Árvore da Vida, com o Windows sem memória livre: o disco C está cheio e o arquivo de paginação não cresce. Com o pacote inteiro, rodar poucas cenas por vez. Os sons foram conferidos no pacote leve (`a2osc7r6`: pássaros de dia, grilos à noite, música de cada lugar).
+
+### Não conferido
+- 9 dos 11 tipos de missão não foram jogados do começo ao fim. As demais ilhas não foram visitadas uma a uma nesta entrega.
+- Mais de um jogador ao mesmo tempo, e som ouvido por alguém (o teste só confirma o que toca).

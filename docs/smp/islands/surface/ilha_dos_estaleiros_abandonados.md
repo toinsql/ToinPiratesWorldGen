@@ -119,7 +119,7 @@ Leituras e referências reabertas nesta rodada: `AGENTS.md`, `.agents/skills/pir
 
 Cascos pela metade e ferramentas largadas. Dali saem as primeiras peças de um navio de verdade.
 
-- Desafio: Coletar minecraft:copper_ingot 16. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Coletar minecraft:copper_ingot 16. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `create:wrench`.
 - Minérios: minecraft:iron_ore, minecraft:copper_ore.
 - Moradores na superfície: alexsmobs:seagull, naturalist:crab, minecraft:turtle.

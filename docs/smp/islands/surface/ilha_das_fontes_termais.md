@@ -24,7 +24,7 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 
 Banho quente entre batalhas. O enxofre do fundo vira pólvora.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `irons_spellbooks:expulsion_ring`.
 - Minérios: hybrid_aquatic:crystalline_sulfur.
 - Moradores na superfície: naturalist:capybara, crittersandcompanions:koi_fish, luminousworld:sunny_fish.

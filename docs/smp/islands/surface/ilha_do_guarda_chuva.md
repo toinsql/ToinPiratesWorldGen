@@ -96,7 +96,7 @@ No reteste 9xh3du20 as onze vistas capturaram e os seis lotes ficaram íntegros,
 
 Chove sempre. Debaixo da copa gigante mora a única coisa seca da ilha.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:umbrella`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:parrot, naturalist:dragonfly, minecraft:frog, naturalist:snail, luminousworld:emerald_swallowtail.

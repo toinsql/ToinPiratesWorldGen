@@ -26,7 +26,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Trilhos, dinamite e petróleo. Quem achar a jazida move um navio sem vento.
 
-- Desafio: Minerar minecraft:copper_ore, minecraft:deepslate_copper_ore 16. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Minerar minecraft:copper_ore, minecraft:deepslate_copper_ore 16. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:cowboy_hat`.
 - Minérios: minecraft:copper_ore.
 - Moradores na superfície: alexsmobs:bison, alexsmobs:roadrunner, naturalist:vulture.

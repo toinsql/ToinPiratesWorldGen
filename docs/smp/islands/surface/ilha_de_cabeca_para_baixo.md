@@ -24,7 +24,7 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 
 O céu tem chão. O que cai daqui cai para cima.
 
-- Desafio: Subir até a altura 200. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Subir até a altura 200. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:universal_attractor`.
 - Minérios: minecraft:iron_ore, minecraft:gold_ore.
 - Moradores na superfície: minecraft:sheep, minecraft:zombie, minecraft:skeleton, minecraft:enderman.

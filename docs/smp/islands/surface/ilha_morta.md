@@ -23,7 +23,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Nada cresce. Os ossos, porém, ainda recebem ordens.
 
-- Desafio: Vencer o campeão ii:necromancer Coveiro_do_Mar. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão ii:necromancer Coveiro_do_Mar. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:withered_bracelet`.
 - Minérios: minecraft:coal_ore.
 - Moradores na superfície: luminousworld:bone_stalker, alexsmobs:crow.

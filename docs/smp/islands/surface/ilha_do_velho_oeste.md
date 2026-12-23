@@ -26,7 +26,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 O xerife morreu e o cartaz ficou. O bandido volta a cada lua.
 
-- Desafio: Vencer o campeão lw:savannah_skeleton Xerife_Sem_Estrela. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão lw:savannah_skeleton Xerife_Sem_Estrela. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `musketmod:pistol`.
 - Minérios: minecraft:gold_ore.
 - Moradores na superfície: minecraft:horse, alexsmobs:roadrunner, luminousworld:savannah_zombie.

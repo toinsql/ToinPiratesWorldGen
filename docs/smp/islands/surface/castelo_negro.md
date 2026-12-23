@@ -23,7 +23,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 O cavaleiro jurou guardar o portão até o rei voltar. O rei é você ou é o próximo cadáver.
 
-- Desafio: Vencer o campeão uu:dreadknight Guarda_do_Portão_Negro. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão uu:dreadknight Guarda_do_Portão_Negro. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:shield_of_retaliation`.
 - Minérios: minecraft:iron_ore.
 - Moradores na superfície: undead_unleashed:dreadknight, minecraft:wolf, minecraft:illusioner.

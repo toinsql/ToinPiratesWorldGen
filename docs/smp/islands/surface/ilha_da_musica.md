@@ -70,7 +70,7 @@ No salvo x0_7xp0f as quatro camas existem, mas cada posição imediatamente adja
 
 As lavandas balançam no ritmo certo. Quem escuta a noite inteira ouve a última canção da tripulação.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:charm_of_shrinking`.
 - Minérios: nenhum.
 - Moradores na superfície: naturalist:bird, alexsmobs:blue_jay, minecraft:bee, naturalist:firefly.

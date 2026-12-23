@@ -16,7 +16,7 @@ O [esqueleto gigante de Shulkr](https://www.shulkr.com/es/schematics/RexlKCiOeT7
 
 Ovos de pedra e pegadas frescas. Alguém está chocando o passado.
 
-- Desafio: Caçar ac:vallumraptor 5. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar ac:vallumraptor 5. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `alexscaves:tough_hide`.
 - Minérios: alexscaves:coprolith_coal_ore.
 - Moradores na superfície: alexscaves:vallumraptor, alexscaves:subterranodon, naturalist:ostrich.

@@ -62,7 +62,7 @@ As cinco passagens existem no salvo x0_7xp0f, cada uma com seu par completo. Cen
 
 Pescadores teimosos apostam o barco em quem tira o maior peixe.
 
-- Desafio: Pescar 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Pescar 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:jellyfish_necklace`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:seagull, naturalist:crab, minecraft:turtle, minecraft:dolphin, aquaculture:box_turtle.

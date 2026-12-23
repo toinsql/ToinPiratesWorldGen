@@ -80,7 +80,7 @@ Mantidos roda, circuito, relevo e ouro da revisão anterior. Acrescentados o cam
 
 Um parque que nunca fechou. Os brinquedos funcionam sozinhos, e alguém ainda recolhe os ingressos.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:roller_skate`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:fox, alexsmobs:crow, luminous_beasts:the_scarecrow.

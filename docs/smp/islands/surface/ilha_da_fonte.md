@@ -28,7 +28,7 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 
 A água cura quem dá algo em troca. No norte, é o melhor lugar para descansar a tripulação.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:sphere_of_self_sacrifice`.
 - Minérios: nenhum.
 - Moradores na superfície: crittersandcompanions:otter, minecraft:fox, naturalist:duck.

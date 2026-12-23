@@ -42,7 +42,7 @@ No salvo, seguir do aro ao piso inferior da torre e olhar pelo lado das lentes p
 
 Ninguém sabe quem fez. O furo no meio é a saída mais rápida e a pior ideia.
 
-- Desafio: Percorrer cantos da ilha 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:everlasting_beef`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:bee, minecraft:rabbit.

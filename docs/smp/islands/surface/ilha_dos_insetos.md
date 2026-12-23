@@ -14,7 +14,7 @@ A composição seguiu a ficha da Operação Flash e o caderno disponível. Os co
 
 Tudo aqui é menor que você, até a rainha acordar.
 
-- Desafio: Caçar am:leafcutter_ant, am:tarantula_hawk, am:crimson_mosquito, silverfish 14. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar am:leafcutter_ant, am:tarantula_hawk, am:crimson_mosquito, silverfish 14. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:vampiric_glove`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:leafcutter_ant, alexsmobs:tarantula_hawk, alexsmobs:crimson_mosquito, crittersandcompanions:stag_beetle, crittersandcompanions:leaf_insect, crittersandcompanions:stick_bug, crittersandcompanions:weevil, minecraft:bee, minecraft:silverfish, crittersandcompanions:roly_poly, luminousworld:zebra_longwing.

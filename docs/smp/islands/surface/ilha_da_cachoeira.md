@@ -27,7 +27,7 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 
 A queda leva ao céu. Quem sobe precisa de zinco para o motor e coragem para o resto.
 
-- Desafio: Subir até a altura 150. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Subir até a altura 150. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `grapplemod:grappling_hook`.
 - Minérios: create:zinc_ore.
 - Moradores na superfície: minecraft:salmon, crittersandcompanions:otter, luminousworld:trout_fish, crittersandcompanions:dragonfly.

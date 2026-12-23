@@ -25,7 +25,7 @@ Base e30c6fb, rodada 6hjnppjo, _QA2_1: arco e baú aprovados. A árvore integrad
 
 O pote existe. O dono também.
 
-- Desafio: Vencer o campeão ii:invoker Dono_do_Pote. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão ii:invoker Dono_do_Pote. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:stars_edge`.
 - Minérios: minecraft:gold_ore, minecraft:emerald_ore.
 - Moradores na superfície: minecraft:enderman, minecraft:allay, luminousworld:chorus_morpho.

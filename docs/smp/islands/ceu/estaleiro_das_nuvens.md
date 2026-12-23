@@ -25,7 +25,7 @@ Base e30c6fb ainda contém dz=108 (excede o raio mínimo95); imagem _QA2_1 sem a
 
 Cascos de nuvem prensada. Os projetos do motor sem limite estão espalhados.
 
-- Desafio: Coletar createpropulsion:platinum_ingot 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Coletar createpropulsion:platinum_ingot 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `create:precision_mechanism`.
 - Minérios: minecraft:iron_ore, createpropulsion:platinum_ore.
 - Moradores na superfície: minecraft:sheep, alexsmobs:potoo.

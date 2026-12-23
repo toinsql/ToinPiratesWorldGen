@@ -28,7 +28,7 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 
 Açúcar em tudo. Os bonecos parecem mansos até alguém morder a casa.
 
-- Desafio: Caçar ac:gumbeeper, ac:caniac, ac:gummy_bear, ac:gingerbread_man 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar ac:gumbeeper, ac:caniac, ac:gummy_bear, ac:gingerbread_man 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `alexscaves:sweet_tooth`.
 - Minérios: nenhum.
 - Moradores na superfície: alexscaves:gummy_bear, alexscaves:candicorn, alexscaves:gumbeeper, alexscaves:caramel_cube.

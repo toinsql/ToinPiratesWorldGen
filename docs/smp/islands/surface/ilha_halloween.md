@@ -26,7 +26,7 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 
 Os sons vêm de trás. A abóbora maior sorri quando alguém chega perto demais.
 
-- Desafio: Vencer o campeão lb:the_scarecrow Espantalho_Rei. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão lb:the_scarecrow Espantalho_Rei. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:pet_bone`.
 - Minérios: nenhum.
 - Moradores na superfície: luminous_beasts:the_scarecrow, minecraft:witch, minecraft:bat, alexsmobs:raccoon.

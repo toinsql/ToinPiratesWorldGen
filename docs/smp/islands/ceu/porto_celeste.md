@@ -45,7 +45,7 @@ O navio permanece na posição aprovada junto à borda. Modelei um cais de tábu
 
 O primeiro porto do céu. Todo navio que voa aprende a pousar aqui.
 
-- Desafio: Percorrer cantos da ilha 5. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 5. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:cloud_in_a_bottle`.
 - Minérios: createpropulsion:platinum_ore.
 - Moradores na superfície: minecraft:chicken, minecraft:sheep, minecraft:allay.

@@ -1,0 +1,415 @@
+{
+ "papeis": {
+  "farmer": [
+   "faz_15974459",
+   "faz_20672250",
+   "faz_14246549",
+   "faz_20155566",
+   "faz_13215016"
+  ],
+  "fisherman": [
+   "mar_15197565",
+   "pesca_15314876",
+   "pesca_13156885",
+   "pesca_19631776"
+  ],
+  "shepherd": [
+   "faz_16692403",
+   "faz_16754357"
+  ],
+  "fletcher": [
+   "med_17921758",
+   "merc_18979829",
+   "caca_13191596"
+  ],
+  "librarian": [
+   "livro_12756088",
+   "flor_15119015"
+  ],
+  "cartographer": [
+   "med_17281060"
+  ],
+  "cleric": [
+   "monge_14713997",
+   "mago_13277737"
+  ],
+  "armorer": [
+   "ferro_14993741"
+  ],
+  "weaponsmith": [
+   "ferro_14481645",
+   "caca_21611182"
+  ],
+  "toolsmith": [
+   "mina_17752793",
+   "mina_14614117"
+  ],
+  "leatherworker": [
+   "merc_18449838",
+   "faz_13217481"
+  ],
+  "butcher": [
+   "mina_19238947"
+  ],
+  "mason": [
+   "mina_13112731"
+  ],
+  "none": [
+   "faz_19667863",
+   "mar_15663921",
+   "faz_17323830",
+   "faz_16754357",
+   "ferro_18368336"
+  ],
+  "nitwit": [
+   "med_15039155"
+  ],
+  "andarilho": [
+   "merc_19689067",
+   "merc_14635848"
+  ],
+  "crianca": [
+   "faz_16754357",
+   "faz_16692403",
+   "faz_19667863"
+  ],
+  "capitao": [
+   "capitao_17134454",
+   "mar_13131686",
+   "pirataf_18203649",
+   "capitao_13893110"
+  ],
+  "cartografa": [
+   "merc_17923408",
+   "merc_18439639"
+  ],
+  "taverneira": [
+   "taverna_17829480",
+   "taverna_16125217"
+  ],
+  "bardo": [
+   "med_21048017",
+   "caca_14469855"
+  ],
+  "vigia": [
+   "pirataf_13271602",
+   "mar_15664194"
+  ],
+  "mercador": [
+   "merc_14635848",
+   "nobre_14772015"
+  ],
+  "arqueologa": [
+   "arq_14481032",
+   "arq_17325496",
+   "arq_13773099"
+  ],
+  "naufrago": [
+   "faz_19732561",
+   "pirata_17025670"
+  ]
+ },
+ "skins": {
+  "faz_15974459": {
+   "fina": true,
+   "mulher": false
+  },
+  "faz_20672250": {
+   "fina": false,
+   "mulher": false
+  },
+  "faz_14246549": {
+   "fina": true,
+   "mulher": true
+  },
+  "faz_20155566": {
+   "fina": true,
+   "mulher": true
+  },
+  "faz_13215016": {
+   "fina": false,
+   "mulher": false
+  },
+  "mar_15197565": {
+   "fina": false,
+   "mulher": false
+  },
+  "pesca_15314876": {
+   "fina": true,
+   "mulher": true
+  },
+  "pesca_13156885": {
+   "fina": false,
+   "mulher": false
+  },
+  "pesca_19631776": {
+   "fina": true,
+   "mulher": true
+  },
+  "faz_16692403": {
+   "fina": true,
+   "mulher": true
+  },
+  "faz_16754357": {
+   "fina": true,
+   "mulher": false
+  },
+  "med_17921758": {
+   "fina": false,
+   "mulher": false
+  },
+  "merc_18979829": {
+   "fina": true,
+   "mulher": true
+  },
+  "caca_13191596": {
+   "fina": false,
+   "mulher": false
+  },
+  "livro_12756088": {
+   "fina": false,
+   "mulher": false
+  },
+  "flor_15119015": {
+   "fina": true,
+   "mulher": true
+  },
+  "med_17281060": {
+   "fina": false,
+   "mulher": false
+  },
+  "arq_14481032": {
+   "fina": false,
+   "mulher": true
+  },
+  "monge_14713997": {
+   "fina": true,
+   "mulher": false
+  },
+  "mago_13277737": {
+   "fina": true,
+   "mulher": false
+  },
+  "ferro_14993741": {
+   "fina": false,
+   "mulher": false
+  },
+  "ferro_14481645": {
+   "fina": false,
+   "mulher": false
+  },
+  "caca_21611182": {
+   "fina": true,
+   "mulher": true
+  },
+  "mina_14614117": {
+   "fina": true,
+   "mulher": false
+  },
+  "mina_17752793": {
+   "fina": false,
+   "mulher": false
+  },
+  "merc_18449838": {
+   "fina": true,
+   "mulher": true
+  },
+  "faz_13217481": {
+   "fina": false,
+   "mulher": false
+  },
+  "mina_19238947": {
+   "fina": false,
+   "mulher": false
+  },
+  "mina_13112731": {
+   "fina": false,
+   "mulher": false
+  },
+  "faz_19667863": {
+   "fina": true,
+   "mulher": true
+  },
+  "mar_15663921": {
+   "fina": false,
+   "mulher": false
+  },
+  "faz_17323830": {
+   "fina": true,
+   "mulher": true
+  },
+  "med_15039155": {
+   "fina": true,
+   "mulher": false
+  },
+  "merc_19689067": {
+   "fina": true,
+   "mulher": false
+  },
+  "merc_14635848": {
+   "fina": true,
+   "mulher": true
+  },
+  "capitao_17134454": {
+   "fina": false,
+   "mulher": false
+  },
+  "mar_13131686": {
+   "fina": false,
+   "mulher": false
+  },
+  "pirataf_18203649": {
+   "fina": true,
+   "mulher": true
+  },
+  "capitao_13893110": {
+   "fina": true,
+   "mulher": true
+  },
+  "merc_17923408": {
+   "fina": true,
+   "mulher": true
+  },
+  "merc_18439639": {
+   "fina": true,
+   "mulher": true
+  },
+  "taverna_17829480": {
+   "fina": true,
+   "mulher": true
+  },
+  "taverna_16125217": {
+   "fina": false,
+   "mulher": true
+  },
+  "med_21048017": {
+   "fina": false,
+   "mulher": false
+  },
+  "caca_14469855": {
+   "fina": true,
+   "mulher": true
+  },
+  "pirataf_13271602": {
+   "fina": true,
+   "mulher": false
+  },
+  "mar_15664194": {
+   "fina": false,
+   "mulher": false
+  },
+  "nobre_14772015": {
+   "fina": false,
+   "mulher": false
+  },
+  "arq_17325496": {
+   "fina": false,
+   "mulher": false
+  },
+  "arq_13773099": {
+   "fina": false,
+   "mulher": false
+  },
+  "faz_19732561": {
+   "fina": true,
+   "mulher": false
+  },
+  "pirata_17025670": {
+   "fina": true,
+   "mulher": true
+  },
+  "ferro_18368336": {
+   "fina": true,
+   "mulher": true
+  }
+ },
+ "nomes": {
+  "f": [
+   "Marina",
+   "Iara",
+   "Celeste",
+   "Rosa",
+   "Dandara",
+   "Helena",
+   "Aurora",
+   "Lívia",
+   "Jandira",
+   "Inês",
+   "Clarice",
+   "Estela",
+   "Bia",
+   "Teresa",
+   "Olívia",
+   "Naná",
+   "Pérola",
+   "Ondina",
+   "Zuleica",
+   "Catarina",
+   "Morgana",
+   "Isaura",
+   "Flora",
+   "Violeta",
+   "Dalva",
+   "Cora",
+   "Luzia",
+   "Amélia"
+  ],
+  "m": [
+   "Bento",
+   "Tomé",
+   "Caetano",
+   "Raul",
+   "Inácio",
+   "Joaquim",
+   "Otávio",
+   "Damião",
+   "Zeca",
+   "Anselmo",
+   "Murilo",
+   "Firmino",
+   "Ciro",
+   "Valdir",
+   "Nestor",
+   "Balduíno",
+   "Elias",
+   "Jonas",
+   "Tibúrcio",
+   "Gaspar",
+   "Heitor",
+   "Vicente",
+   "Baltazar",
+   "Rufino",
+   "Osvaldo",
+   "Simão",
+   "Lázaro",
+   "Téo"
+  ]
+ },
+ "oficios": {
+  "farmer": "Agricultor/Agricultora",
+  "fisherman": "Pescador/Pescadora",
+  "shepherd": "Pastor/Pastora",
+  "fletcher": "Flecheiro/Flecheira",
+  "librarian": "Bibliotecário/Bibliotecária",
+  "cartographer": "Cartógrafo/Cartógrafa",
+  "cleric": "Clérigo/Clériga",
+  "armorer": "Armeiro/Armeira",
+  "weaponsmith": "Ferreiro de armas/Ferreira de armas",
+  "toolsmith": "Ferramenteiro/Ferramenteira",
+  "leatherworker": "Coureiro/Coureira",
+  "butcher": "Açougueiro/Açougueira",
+  "mason": "Pedreiro/Pedreira",
+  "none": "Morador/Moradora",
+  "nitwit": "Desocupado/Desocupada",
+  "andarilho": "Comerciante errante",
+  "crianca": "",
+  "capitao": "Capitão de outros tempos/Capitã de outros tempos",
+  "cartografa": "Mestre dos mapas/Mestra dos mapas",
+  "taverneira": "Taverneiro/Taverneira",
+  "bardo": "Bardo/Barda",
+  "vigia": "Vigia do farol",
+  "mercador": "Mercador de raridades/Mercadora de raridades",
+  "arqueologa": "Arqueólogo/Arqueóloga",
+  "naufrago": "Náufrago/Náufraga"
+ }
+}

@@ -76,7 +76,7 @@ Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.
 
 O celeiro do mar. Quem quer provisões para uma viagem longa planta e cria aqui.
 
-- Desafio: Criar cow, sheep, chicken 4. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Criar cow, sheep, chicken 4. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:eternal_steak`.
 - Minérios: minecraft:coal_ore, minecraft:iron_ore.
 - Moradores na superfície: minecraft:cow, minecraft:sheep, minecraft:chicken, naturalist:turkey, crittersandcompanions:ladybug.

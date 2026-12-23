@@ -160,6 +160,7 @@ final class SmpLodQa {
         rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
         level.setDayTime(s.time);
         level.setWeatherParameters(s.weather == 0 ? 600000 : 0, s.weather == 0 ? 0 : 600000, s.weather > 0, s.weather > 1);
+        SmpClimate.force(level, s.weather == 0 ? SmpClimate.Kind.LIMPO : SmpClimate.Kind.CHUVA, 0, 0, 200000, 1000000);
         var gen = (NaturalChunkGenerator) level.getChunkSource().getGenerator();
         double far = s.far, x = 0, z = 0;
         if (!s.target.equals("capital")) {

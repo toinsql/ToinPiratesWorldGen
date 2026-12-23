@@ -26,7 +26,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 A praga tinha cura. Alguém guardou a cura e deixou a praga.
 
-- Desafio: Caçar zombie, husk, drowned, lw:dark_oak_zombie, lw:swamp_zombie 25. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar zombie, husk, drowned, lw:dark_oak_zombie, lw:swamp_zombie 25. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:cross_necklace`.
 - Minérios: minecraft:redstone_ore.
 - Moradores na superfície: minecraft:zombie, luminousworld:dark_oak_zombie, luminousworld:swamp_zombie.

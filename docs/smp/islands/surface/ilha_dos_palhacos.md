@@ -84,7 +84,7 @@ Importação privada verificou as quatro fontes. O modelo existente reproduziu 2
 
 Quem ri primeiro perde. A trilha das máscaras termina no baú do dono do riso.
 
-- Desafio: Vencer o campeão ii:provoker O_Último_Riso. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão ii:provoker O_Último_Riso. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:whoopee_cushion`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:witch, minecraft:vindicator, alexsmobs:crow.

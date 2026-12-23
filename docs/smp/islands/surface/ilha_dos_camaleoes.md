@@ -24,7 +24,7 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 
 O que você vê já viu você. O camaleão mais velho tem a cor do tesouro.
 
-- Desafio: Percorrer cantos da ilha 7. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 7. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:scarf_of_invisibility`.
 - Minérios: nenhum.
 - Moradores na superfície: naturalist:lizard, alexsmobs:banana_slug, luminousworld:hairstreak.

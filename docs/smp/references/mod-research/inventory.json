@@ -6748,6 +6748,18 @@
     "embedded": {},
     "sha256": "0e0b5d8ad2fdbf4bd64599103d575f4e9697099275bc5e8723c5108914bb0573"
   },
+  "brazil_legends-1.7.0-neoforge-1.21.1.jar": {
+    "modules": [
+      {
+        "modId": "brazil_legends",
+        "version": "1.7.0",
+        "description": "Criaturas do folclore brasileiro (Modrinth)."
+      }
+    ],
+    "resources": {},
+    "embedded": {},
+    "sha256": "eed40e6de74175a3e2241bc5e3a4dddeed44b960f3302b21ece18f83401dd58b"
+  },
   "carryon-neoforge-1.21.1-2.2.6.13.jar": {
     "modules": [
       {
@@ -8423,6 +8435,30 @@
     },
     "embedded": {},
     "sha256": "66ae1f65374a7409af069d5ccde63a338d1754494555b3b5a00f1e862e50e2a6"
+  },
+  "Cinematic Interaction-NeoForge-1.21.1-0.18.30.jar": {
+    "modules": [
+      {
+        "modId": "cinematic",
+        "version": "0.18.30",
+        "description": "First-person cinematic scenes instead of block windows: craft right on the table top, load the furnace by hand, forge at the anvil, read the book on a lectern, sit down by the fire.\n"
+      }
+    ],
+    "resources": {},
+    "embedded": {},
+    "sha256": "4a6bb18685bb8adbd2ee08a242b08088dbd5d9ddf0bf1c3d140269107ba4d7c5"
+  },
+  "cinematic-delight-0.3.0-neoforge1.21.1.jar": {
+    "modules": [
+      {
+        "modId": "cinematic_delight",
+        "version": "0.3.0+neoforge1.21.1",
+        "description": "Cinematic first-person cooking scenes for Farmer's Delight stations (Cooking Pot, Skillet, Cutting Board), in the spirit of Cinematic Interactions."
+      }
+    ],
+    "resources": {},
+    "embedded": {},
+    "sha256": "31d90a754d296fe2da8a214869265bb844c49bf1ba22d1f5ad2d4c6dc3ffe284"
   },
   "citadel-1.21.1-2.7.6.jar": {
     "modules": [
@@ -56224,6 +56260,34 @@
     "embedded": {},
     "sha256": "959af52ed6640c316c3a8469203420be4aeea11ad6603890ba83bf48f5d9f993"
   },
+  "pirate_maps-1.1.8.jar": {
+    "modules": [
+      {
+        "modId": "pirate_maps",
+        "version": "1.1.8",
+        "description": "Cartografia física para navegar, ilustrar e compartilhar o mundo."
+      }
+    ],
+    "resources": {
+      "lang_item": [
+        "pirate_maps:chart",
+        "pirate_maps:chart_case",
+        "pirate_maps:map_brush",
+        "pirate_maps:map_pin",
+        "pirate_maps:map_quill",
+        "pirate_maps:recovery_compass"
+      ],
+      "recipe": [
+        "pirate_maps:chart",
+        "pirate_maps:chart_case",
+        "pirate_maps:map_brush",
+        "pirate_maps:map_pin",
+        "pirate_maps:map_quill"
+      ]
+    },
+    "embedded": {},
+    "sha256": "72d869539d78768009e4c6c2cb0d9206926befe5b459e4623012d0289d974424"
+  },
   "Placebo-1.21.1-9.9.4.jar": {
     "modules": [
       {
@@ -59600,6 +59664,88 @@
       }
     },
     "sha256": "adb7445c1a7a0fdf27b5d5ab36e5b691303cbb477de274211935ab6cca912a29"
+  },
+  "reel_and_ripple-0.1.0.jar": {
+    "modules": [
+      {
+        "modId": "reel_and_ripple",
+        "version": "0.1.0",
+        "description": "Reformula completamente a pesca do Minecraft unindo a calma acolhedora de Webfishing com os desafios ritmicos de Dredge:\n- Auto-recolhimento suave com 8 desafios variados (Clique Rapido, Reto, Circular, 3 Setores, Anel Pulsante, Pendulo, Espiral Abissal e Bolhas Ascendentes)\n- Tamanhos fisicos reais 1:1, 6 niveis de qualidade (Normal a Alfa) e 5 poses nativas de pegada (sem PAL)\n- Compatibilidade nativa com Tide 2, Aquaculture 2, Hybrid Aquatic, SeaLife, Fisherman's Haven, Fishing Crates e qualquer mod de pesca.\n"
+      }
+    ],
+    "resources": {
+      "lang_block": [
+        "reel_and_ripple:filleting_board",
+        "reel_and_ripple:fish_sink",
+        "reel_and_ripple:fishing_stool",
+        "reel_and_ripple:tackle_workbench",
+        "reel_and_ripple:trophy_plaque"
+      ],
+      "lang_entity": [
+        "reel_and_ripple:fishing_hotspot",
+        "reel_and_ripple:fishmonger"
+      ],
+      "lang_item": [
+        "reel_and_ripple:abyssal_line",
+        "reel_and_ripple:abyssal_reel",
+        "reel_and_ripple:angler_scale",
+        "reel_and_ripple:barbed_hook",
+        "reel_and_ripple:braided_line",
+        "reel_and_ripple:colossal_bait",
+        "reel_and_ripple:cooked_fish_fillet",
+        "reel_and_ripple:copper_reel",
+        "reel_and_ripple:cursed_bait",
+        "reel_and_ripple:cursed_fish_fillet",
+        "reel_and_ripple:deep_hook",
+        "reel_and_ripple:fish_scales",
+        "reel_and_ripple:gold_reel",
+        "reel_and_ripple:golden_chum_bait",
+        "reel_and_ripple:golden_fish_fillet",
+        "reel_and_ripple:golden_hook",
+        "reel_and_ripple:iron_reel",
+        "reel_and_ripple:micro_bait",
+        "reel_and_ripple:raw_fish_fillet",
+        "reel_and_ripple:runic_hook",
+        "reel_and_ripple:silk_line",
+        "reel_and_ripple:steel_line"
+      ],
+      "loot_table": [
+        "reel_and_ripple:blocks/filleting_board",
+        "reel_and_ripple:blocks/fish_sink",
+        "reel_and_ripple:blocks/fishing_stool",
+        "reel_and_ripple:blocks/tackle_workbench",
+        "reel_and_ripple:blocks/trophy_plaque"
+      ],
+      "recipe": [
+        "reel_and_ripple:abyssal_line",
+        "reel_and_ripple:abyssal_reel",
+        "reel_and_ripple:angler_scale",
+        "reel_and_ripple:barbed_hook",
+        "reel_and_ripple:braided_line",
+        "reel_and_ripple:clear_fish_metrics",
+        "reel_and_ripple:colossal_bait",
+        "reel_and_ripple:cooked_fish_fillet_campfire",
+        "reel_and_ripple:cooked_fish_fillet_smelting",
+        "reel_and_ripple:cooked_fish_fillet_smoking",
+        "reel_and_ripple:copper_reel",
+        "reel_and_ripple:cursed_bait",
+        "reel_and_ripple:deep_hook",
+        "reel_and_ripple:fish_sink",
+        "reel_and_ripple:fishing_stool",
+        "reel_and_ripple:gold_reel",
+        "reel_and_ripple:golden_chum_bait",
+        "reel_and_ripple:golden_hook",
+        "reel_and_ripple:iron_reel",
+        "reel_and_ripple:micro_bait",
+        "reel_and_ripple:runic_hook",
+        "reel_and_ripple:silk_line",
+        "reel_and_ripple:steel_line",
+        "reel_and_ripple:tackle_workbench",
+        "reel_and_ripple:trophy_plaque"
+      ]
+    },
+    "embedded": {},
+    "sha256": "dfd102495ed527b5fa3316e5d628d1c617c7dfda692bc47e1e711300414c23ee"
   },
   "regions-unexplored-0.6.3-neoforge-21.1.jar": {
     "modules": [
@@ -67773,11 +67919,11 @@
     "embedded": {},
     "sha256": "f7c4592c593901cf14de8fc24e9252fd1a959e6559964ce128bc8e2c8660c8ca"
   },
-  "Toin-Pirate-Sable-Seas-0.1.0.jar": {
+  "Toin-Pirate-Sable-Seas-0.4.0.jar": {
     "modules": [
       {
         "modId": "sableseas",
-        "version": "0.1.0",
+        "version": "0.4.0",
         "description": "Production-grade, zero-network-overhead ocean wave physics and rendering mod for Minecraft NeoForge 1.21.1.\nFeatures analytical Gerstner wave spectrum, player & boat hydrodynamics, Create: Aeronautics rigid-body integration,\nand Sodium/Iris-compatible GPU displacement shaders.\n"
       }
     ],
@@ -67787,14 +67933,36 @@
         "sableseas:anchor_head",
         "sableseas:anchor_head_large",
         "sableseas:anchor_head_small",
+        "sableseas:boom",
         "sableseas:cable_guide",
-        "sableseas:cable_guide_elbow"
+        "sableseas:cable_guide_elbow",
+        "sableseas:cleat",
+        "sableseas:deck_wheel",
+        "sableseas:helm",
+        "sableseas:keel",
+        "sableseas:mast",
+        "sableseas:mast_band",
+        "sableseas:mast_base",
+        "sableseas:mast_hoop",
+        "sableseas:pulley",
+        "sableseas:ratlines",
+        "sableseas:rudder",
+        "sableseas:sail_loft",
+        "sableseas:sail_winch",
+        "sableseas:stay",
+        "sableseas:wind_chicken",
+        "sableseas:yard"
       ],
       "lang_entity": [
         "sableseas:thrown_water"
       ],
       "lang_item": [
+        "sableseas:cut_sail",
+        "sableseas:repair_extender",
         "sableseas:repair_plank",
+        "sableseas:rigging_tool",
+        "sableseas:sail_patch",
+        "sableseas:ship_repair_kit",
         "sableseas:steel_rope",
         "sableseas:wooden_bucket",
         "sableseas:wooden_water_bucket"
@@ -67804,24 +67972,63 @@
         "sableseas:blocks/anchor_head",
         "sableseas:blocks/anchor_head_large",
         "sableseas:blocks/anchor_head_small",
+        "sableseas:blocks/boom",
         "sableseas:blocks/cable_guide",
-        "sableseas:blocks/cable_guide_elbow"
+        "sableseas:blocks/cable_guide_elbow",
+        "sableseas:blocks/cleat",
+        "sableseas:blocks/deck_wheel",
+        "sableseas:blocks/helm",
+        "sableseas:blocks/keel",
+        "sableseas:blocks/mast",
+        "sableseas:blocks/mast_band",
+        "sableseas:blocks/mast_base",
+        "sableseas:blocks/mast_hoop",
+        "sableseas:blocks/pulley",
+        "sableseas:blocks/ratlines",
+        "sableseas:blocks/rudder",
+        "sableseas:blocks/sail_loft",
+        "sableseas:blocks/sail_winch",
+        "sableseas:blocks/stay",
+        "sableseas:blocks/wind_chicken",
+        "sableseas:blocks/yard"
       ],
       "recipe": [
         "sableseas:anchor",
         "sableseas:anchor_head",
         "sableseas:anchor_head_large",
         "sableseas:anchor_head_small",
+        "sableseas:boom",
         "sableseas:cable_guide",
         "sableseas:cable_guide_elbow",
         "sableseas:cable_guide_from_elbow",
+        "sableseas:cleat",
+        "sableseas:cut_sail",
+        "sableseas:deck_wheel",
+        "sableseas:helm",
+        "sableseas:keel",
+        "sableseas:mast",
+        "sableseas:mast_band",
+        "sableseas:mast_base",
+        "sableseas:mast_hoop",
+        "sableseas:pulley",
+        "sableseas:ratlines",
+        "sableseas:repair_extender",
         "sableseas:repair_plank",
+        "sableseas:rigging_tool",
+        "sableseas:rudder",
+        "sableseas:sail_loft",
+        "sableseas:sail_patch",
+        "sableseas:sail_winch",
+        "sableseas:ship_repair_kit",
+        "sableseas:stay",
         "sableseas:steel_rope",
-        "sableseas:wooden_bucket"
+        "sableseas:wind_chicken",
+        "sableseas:wooden_bucket",
+        "sableseas:yard"
       ]
     },
     "embedded": {},
-    "sha256": "b25b0a42b1df4e2cfef741903da663a30b36d1b3ead30a7e6ad19b1fb6dc9829"
+    "sha256": "2222ad8bff449323126851e690a98641df27fc67e3bf428145f24042725f273b"
   },
   "treasures_of_the_dead-0.9.0-1.21.1.jar": {
     "modules": [
@@ -69797,17 +70004,5 @@
     },
     "embedded": {},
     "sha256": "b33193ef4fb9ee7a66c45ab9b3d6e0ec2210f7acdd4442122a862ae5d61e3060"
-  },
-  "brazil_legends-1.7.0-neoforge-1.21.1.jar": {
-    "modules": [
-      {
-        "modId": "brazil_legends",
-        "version": "1.7.0",
-        "description": "Criaturas do folclore brasileiro (Modrinth)."
-      }
-    ],
-    "resources": {},
-    "embedded": {},
-    "sha256": "eed40e6de74175a3e2241bc5e3a4dddeed44b960f3302b21ece18f83401dd58b"
   }
 }

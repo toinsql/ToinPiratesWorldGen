@@ -31,7 +31,7 @@ As listas indicam permissão. Confirmar os blocos, a fauna e os acessos em mundo
 
 Um coqueiral de náufrago. Serve de abrigo e de água doce no meio da travessia.
 
-- Desafio: Coletar croptopia:coconut 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Coletar croptopia:coconut 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:everlasting_beef`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:chicken, quark:crab.

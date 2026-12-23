@@ -24,7 +24,7 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 
 As raízes puxam barco. Entre elas há cascos com a carga intacta.
 
-- Desafio: Mergulhar (segundos) 40. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Mergulhar (segundos) 40. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:rider_flute`.
 - Minérios: nenhum.
 - Moradores na superfície: naturalist:alligator, minecraft:frog, luminousworld:vile_gator.

@@ -16,7 +16,7 @@ O [esqueleto gigante de Shulkr](https://www.shulkr.com/es/schematics/RexlKCiOeT7
 
 Gigantes de outra era ainda duelam. Eles não veem quem anda agachado.
 
-- Desafio: Vencer o campeão ac:tremorsaurus Rugido_Antigo. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão ac:tremorsaurus Rugido_Antigo. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `alexscaves:amber_curiosity`.
 - Minérios: alexscaves:coprolith_coal_ore.
 - Moradores na superfície: alexscaves:tremorsaurus, alexscaves:grottoceratops, alexscaves:relicheirus, alexscaves:atlatitan, alexscaves:subterranodon, alexscaves:vallumraptor, alexsmobs:elephant, alexsmobs:rhinoceros.

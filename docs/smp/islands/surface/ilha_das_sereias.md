@@ -32,7 +32,7 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 
 O canto vem de baixo. Quem mergulha sem medo volta com uma concha que respira.
 
-- Desafio: Mergulhar (segundos) 60. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Mergulhar (segundos) 60. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:aqua_dashers`.
 - Minérios: nenhum.
 - Moradores na superfície: hybrid_aquatic:seadragon, hybrid_aquatic:garden_eel, minecraft:dolphin.

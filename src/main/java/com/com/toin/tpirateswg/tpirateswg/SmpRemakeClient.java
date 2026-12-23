@@ -97,6 +97,15 @@ public final class SmpRemakeClient {
         return shown < 0 || scene == null ? real : real - Math.floorMod(real, 24000L) + (long) shown;
     }
 
+    static long realDay() {
+        var level = Minecraft.getInstance().level;
+        if (level == null) return 0;
+        long now = level.getLevelData().getDayTime();
+        return shown < 0 ? now : raw;
+    }
+
+    static boolean ownTime() { return shown >= 0; }
+
     private static SmpRemakeScene.Spot spot(String id) {
         if (scene != null) for (var s : scene.spots()) if (s.id().equals(id)) return s;
         return null;

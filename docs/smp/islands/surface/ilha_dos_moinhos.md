@@ -185,7 +185,7 @@ A captura mar mostra as pás ao sul na cota 94 e o cais na margem à vista do co
 
 O vento mói o ano todo. Farinha aqui vale mais que ouro em mar aberto.
 
-- Desafio: Coletar minecraft:wheat 24. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Coletar minecraft:wheat 24. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `create:goggles`.
 - Minérios: minecraft:coal_ore.
 - Moradores na superfície: minecraft:cow, minecraft:sheep, naturalist:turkey, naturalist:mole.

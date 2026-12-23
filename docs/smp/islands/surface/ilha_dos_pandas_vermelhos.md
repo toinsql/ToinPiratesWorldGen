@@ -68,7 +68,7 @@ Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.
 
 Bordos vermelhos e pandas ladrões. Eles escondem o que roubam dos navios.
 
-- Desafio: Percorrer cantos da ilha 5. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 5. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:scarf_of_invisibility`.
 - Minérios: minecraft:iron_ore.
 - Moradores na superfície: crittersandcompanions:red_panda, crittersandcompanions:shima_enaga, naturalist:deer, luminousworld:squirrel.

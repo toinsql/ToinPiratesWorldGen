@@ -85,7 +85,7 @@ O importador local confere as quatro fontes e acrescenta os modelos a uma cópia
 
 O último reino de Salmoura caiu para saqueadores. O cofre real ainda não foi aberto.
 
-- Desafio: Caçar pillager, vindicator, witch 14. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar pillager, vindicator, witch 14. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:gold_claymore`.
 - Minérios: minecraft:gold_ore, minecraft:iron_ore.
 - Moradores na superfície: minecraft:zombie, minecraft:skeleton, minecraft:pillager, minecraft:vindicator, minecraft:witch, minecraft:ravager.

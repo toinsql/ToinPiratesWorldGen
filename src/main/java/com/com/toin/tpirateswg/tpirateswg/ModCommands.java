@@ -204,6 +204,18 @@ public class ModCommands {
                                 .executes(context -> tpDestination(context.getSource(), StringArgumentType.getString(context, "destino")))))
                 .then(Commands.literal("diario").executes(context -> diary(context.getSource())))
                 .then(Commands.literal("tesouro").requires(s -> s.hasPermission(2)).executes(context -> treasure(context.getSource())))
+                .then(Commands.literal("clima").requires(s -> s.hasPermission(2))
+                        .executes(context -> {
+                            var at = context.getSource().getPosition();
+                            var text = SmpClimate.report(context.getSource().getLevel(), at.x, at.z);
+                            context.getSource().sendSuccess(() -> Component.literal(text), false);
+                            return 1;
+                        })
+                        .then(Commands.argument("tempo", StringArgumentType.word())
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(SmpClimate.Kind.values()).map(k -> k.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                .executes(context -> climate(context.getSource(), StringArgumentType.getString(context, "tempo"), 5))
+                                .then(Commands.argument("minutos", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 120))
+                                        .executes(context -> climate(context.getSource(), StringArgumentType.getString(context, "tempo"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "minutos"))))))
                 .then(Commands.literal("angel")
                         .then(Commands.literal("status").executes(context -> angelStatus(context.getSource())))
                         .then(Commands.literal("locate").requires(s -> s.hasPermission(2)).executes(context -> angelLocate(context.getSource())))
@@ -230,6 +242,16 @@ public class ModCommands {
                 && SmpCartography.openDiary(player, g, g.naturalBiomes().layout().cellAt(player.getBlockX(), player.getBlockZ()))) return 1;
         source.sendFailure(Component.literal("O diário só abre em uma ilha."));
         return 0;
+    }
+
+    /** Muda o tempo so em volta de quem pediu. */
+    private static int climate(CommandSourceStack source, String name, int minutes) {
+        SmpClimate.Kind kind;
+        try { kind = SmpClimate.kind(name); } catch (IllegalArgumentException e) { source.sendFailure(Component.literal("Tempo desconhecido: " + name)); return 0; }
+        var at = net.minecraft.core.BlockPos.containing(source.getPosition());
+        SmpClimate.force(source.getServer().overworld(), kind, at.getX(), at.getZ(), 700, minutes * 1200);
+        source.sendSuccess(() -> Component.literal("Tempo daqui por " + minutes + " min: " + name), true);
+        return 1;
     }
 
     private static int treasure(CommandSourceStack source) {

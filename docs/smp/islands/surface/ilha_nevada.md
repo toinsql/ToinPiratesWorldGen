@@ -14,7 +14,7 @@ Fonte da composição em `docs/smp/references/conceitos/ilha_nevada.jpg`. A orig
 
 Os sinos da nevasca guiam ou enganam. O zinco daqui move a primeira máquina de latão.
 
-- Desafio: Minerar create:zinc_ore, create:deepslate_zinc_ore 10. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Minerar create:zinc_ore, create:deepslate_zinc_ore 10. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `create:potato_cannon`.
 - Minérios: create:zinc_ore, minecraft:coal_ore.
 - Moradores na superfície: naturalist:mammoth, alexsmobs:tusklin, minecraft:rabbit.

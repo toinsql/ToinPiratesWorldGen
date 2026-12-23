@@ -64,7 +64,7 @@ Fonte das novas peças: mods instalados primeiro (Moogs Voyager Structures 1.21.
 
 O sino chama quem procura disciplina. O mestre esconde a lâmina de treino no jardim.
 
-- Desafio: Percorrer cantos da ilha 5. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 5. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:iron_katana`.
 - Minérios: nenhum.
 - Moradores na superfície: crittersandcompanions:shima_enaga, minecraft:bee, minecraft:fox, luminousworld:cherry_rose, crittersandcompanions:koi_fish.

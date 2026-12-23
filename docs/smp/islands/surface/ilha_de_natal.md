@@ -14,7 +14,7 @@ Fonte da composição em `docs/smp/references/conceitos/ilha_de_natal.jpg`. A or
 
 Os presentes não entregues esperam há cem anos. Alguém ainda faz a ronda.
 
-- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:novelty_drinking_hat`.
 - Minérios: minecraft:redstone_ore.
 - Moradores na superfície: naturalist:deer, minecraft:fox, crittersandcompanions:ferret.

@@ -129,5 +129,13 @@
   "market.tpirateswg.hint_dojo": "Troque ferro ou bambu. Consulte o mestre com a mão livre.",
   "block.tpirateswg.grama_queimada": "Grama Queimada",
   "block.tpirateswg.trilha_arco_iris": "Trilha de Arco-Íris",
-  "death.attack.tpirateswg.areia": "%1$s foi engolido pelo redemoinho de areia"
+  "death.attack.tpirateswg.areia": "%1$s foi engolido pelo redemoinho de areia",
+  "item.tpirateswg.fragmento_estelar": "Fragmento Estelar",
+  "item.tpirateswg.fragmento_estelar.dica": "Faça um pedido a céu aberto",
+  "entity.tpirateswg.npc": "Morador",
+  "subtitles.tpirateswg.bicho.passaro": "Pássaro canta",
+  "subtitles.tpirateswg.bicho.passaro_noite": "Ave noturna chama",
+  "subtitles.tpirateswg.bicho.gaivota": "Gaivota grita",
+  "subtitles.tpirateswg.bicho.corvo": "Corvo grasna",
+  "subtitles.tpirateswg.bicho.sapo": "Sapo coaxa"
 }

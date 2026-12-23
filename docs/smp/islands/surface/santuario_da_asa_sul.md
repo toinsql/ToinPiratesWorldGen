@@ -23,7 +23,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Aqui caiu a Asa da Ruína. O chão está doente e o guardião também.
 
-- Desafio: Caçar monstros 16. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar monstros 16. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:soulpyre`.
 - Minérios: irons_spellbooks:mithril_ore, minecraft:diamond_ore.
 - Moradores na superfície: undead_unleashed:dreadknight, alexscaves:brainiac.

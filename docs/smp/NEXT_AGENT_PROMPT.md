@@ -1,3 +1,10 @@
+**23/12/2026 · MUNDO VIVO: GENTE, MISSÕES, CLIMA LOCAL, MARES, PESCA, MAPAS E SONS.** Branch `codex/principal-ceu-inferno`, sem push. Como cada sistema funciona e onde se edita: [MUNDO_VIVO.md](MUNDO_VIVO.md). Origem de sons e skins: [CREDITOS.md](CREDITOS.md). Decisões em DECISIONS.md e resultados no fim do PROGRESS.md, mesma data.
+- **Pack:** 230 JARs com Sable Seas 0.4.0, Pirate Maps, Reel and Ripple, Cinematic Interaction e Cinematic Delight. O Pirate Maps precisa da exceção do Corpse em `config/fml.toml` (ver MUNDO_VIVO).
+- **Testes:** `smp_qa.py client --survive cena_ceu_mar_gente_missao_colheita_pesca_som`, de preferência dois ou três grupos por vez.
+- **Pacote completo:** testado com os 230 JARs (`--full-pack --fighting-production`). Convivência com Villagers Reborn, Quark, Loot Beams e Punchy em MUNDO_VIVO. Poucas cenas por vez: com o C cheio, o Windows fica sem memória.
+- **Falta:** jogar 9 dos 11 tipos de missão e testar com mais de um jogador. Várias skins do minecraftskins.com não dizem se podem ser redistribuídas.
+- **Futuro do autor:** HUD de missões junto do horizonte. Usar `SmpPurpose.quest` e `SmpQuestEvent`.
+
 **22/12/2026 · ILHAS COM MOTIVO, MARES CHEIOS, VALOR POR DISTÂNCIA, TESOUROS E VISTA AO LONGE.** Branch `codex/principal-ceu-inferno`, sem push. Decisões em DECISIONS.md e resultados no fim do PROGRESS.md, mesma data.
 - **Conteúdo se edita em `tools/conteudo/*.txt`. (ilhas em `unicas_*` e `repetiveis`, alto-mar em `mares`).** Depois rodar `tools/smp_conteudo.py` e `tools/smp_motivos.py`. Os JSON são gerados.
 - **LOD com shaderpack** desenha depois do Iris (`Slab` e `Through` em `lod.vsh`/`lod.fsh`). Testar sempre dos dois jeitos: `--survive lod_volta` e `--survive lod_pacote_volta --mod iris --shaderpack ZIP`.

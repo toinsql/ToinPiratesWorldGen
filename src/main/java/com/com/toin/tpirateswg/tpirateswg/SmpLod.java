@@ -306,7 +306,7 @@ final class SmpLod {
     private static java.util.function.IntBinaryOperator survey;
 
     /** So a thread do LOD usa. Pergunta direto a densidade do terreno, sem montar a coluna de ruido do jogo. */
-    private static int top(ServerLevel level, NaturalChunkGenerator g, net.minecraft.world.level.levelgen.RandomState random, int x, int z) {
+    static int top(ServerLevel level, NaturalChunkGenerator g, net.minecraft.world.level.levelgen.RandomState random, int x, int z) {
         var src = g.naturalBiomes();
         var remade = SmpTerrain.custom(src, x, z) ? null : SmpRemake.of(src, src.layout().cellAt(x & ~15 | 8, z & ~15 | 8));
         if (SmpTerrain.custom(src, x, z) || remade != null && remade.relief != null) return g.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, random) - 1;
@@ -358,14 +358,18 @@ final class SmpLod {
             out.top[k] = level(y);
             out.base[k] = level(under);
             out.ground[k] = pack(shade(color, .93 + .12 * hash(x, z)));
-            // Copas em grupos, nunca um tapete: a clareira e o que faz a mata parecer mata.
+            // Arvore solta num campo e palpite: vira so um tom no chao. Copa em relevo apenas onde o bioma e mata fechada.
+            if (look.cover < .5) {
+                if (slope <= 7 && y >= 66 && look.bare < 0) out.ground[k] = pack(shade(mix(color, look.leaves, look.cover * .5), .93 + .12 * hash(x, z)));
+                continue;
+            }
             double clump = .5 + .5 * NaturalIslands.noise(71, x / 38., z / 38.);
             int gx = Math.floorDiv(x, 8), gz = Math.floorDiv(z, 8);
-            double chance = look.cover * (.45 + 1.1 * clump);
-            if (slope <= 7 && y >= 65 && (hash(gx * 13 + 7, gz * 17 - 3) < chance ? hash(x + 7, z - 3) < .85 : hash(x + 7, z - 3) < chance * .15)) {
-                out.crown[k] = level(y + look.tall / 2 + (int) (look.tall * (.6 * hash(gz, gx) + .2 * hash(z, x))));
-                out.under[k] = level(y + 3);
-                out.leaf[k] = pack(shade(look.snow ? mix(look.leaves, 0xE9F0F2, .45) : look.leaves, .85 + .3 * hash(x * 3, z)));
+            if (slope <= 7 && y >= 65 && hash(gx * 13 + 7, gz * 17 - 3) < look.cover * (.55 + 1.1 * clump)) {
+                out.crown[k] = level(y + look.tall / 2 + (int) (look.tall * (.45 * hash(gz, gx) + .15 * hash(z, x))));
+                // A copa desce ate o chao: nunca uma caixa solta no ar.
+                out.under[k] = level(y + 1);
+                out.leaf[k] = pack(shade(look.snow ? mix(look.leaves, 0xE9F0F2, .45) : look.leaves, .92 + .22 * hash(x * 3, z)));
             }
         }
         buildings(level, g, random, island, out, ox, oz);
@@ -440,8 +444,10 @@ final class SmpLod {
         }
     }
 
+    /** Folha e grama do mapa do jogo sao um verde puro que nao existe no mundo: aqui viram o tom que a pessoa ve. */
     private static int tone(BlockState state) {
-        return state.getBlock() instanceof LeavesBlock && state.getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) == net.minecraft.world.level.material.MapColor.PLANT ? 0x3F7A2B : color(state);
+        var map = state.getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+        return map == net.minecraft.world.level.material.MapColor.PLANT ? 0x46702F : map == net.minecraft.world.level.material.MapColor.GRASS ? 0x62803A : color(state);
     }
 
     private static ProtoChunk blank(ServerLevel level, ChunkPos cp) {

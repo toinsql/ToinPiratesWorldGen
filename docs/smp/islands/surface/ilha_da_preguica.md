@@ -56,7 +56,7 @@ Caderno 1726 e §9.1. Manter a silhueta de um bloco. A visita usa um lado com á
 
 Um ponto perdido no mar. Quem para aqui encontra a carta que outros deixaram passar.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `minecraft:recovery_compass`.
 - Minérios: nenhum.
 - Moradores na superfície: nenhum.

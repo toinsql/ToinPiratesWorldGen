@@ -89,7 +89,7 @@ As duas árvores instaladas têm 2987 e 1176 blocos. O verificador agora exige o
 
 Um povo minúsculo que troca coisas grandes. Perder a confiança deles é perder o caminho.
 
-- Desafio: Percorrer cantos da ilha 7. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 7. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:charm_of_shrinking`.
 - Minérios: minecraft:iron_ore.
 - Moradores na superfície: minecraft:rabbit, naturalist:hedgehog, minecraft:sheep, minecraft:bee, luminousworld:littlewood.

@@ -25,7 +25,7 @@ Prancha _QA2_1, whb54818 → 6hjnppjo, base e30c6fb: coliseu branco-ouro aprovad
 
 Aqui se decide quem merece subir. A plateia é feita de vento.
 
-- Desafio: Caçar monstros 16. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar monstros 16. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:tempest`.
 - Minérios: minecraft:lapis_ore.
 - Moradores na superfície: minecraft:goat, minecraft:breeze.

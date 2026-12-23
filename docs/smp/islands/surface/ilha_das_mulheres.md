@@ -58,7 +58,7 @@ No mundo, subir do cais à oficina, conferir copas e flores, atravessar o interi
 
 Uma vila de arqueiras que só vende arco bom a quem prova a mira.
 
-- Desafio: Caçar monstros 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar monstros 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `minecraft:crossbow`.
 - Minérios: nenhum.
 - Moradores na superfície: naturalist:deer, naturalist:turkey, alexsmobs:blue_jay, minecraft:bee.

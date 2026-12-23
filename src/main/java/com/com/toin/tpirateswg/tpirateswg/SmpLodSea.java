@@ -65,6 +65,42 @@ final class SmpLodSea {
         wait = 10;
     }
 
+    private static com.mojang.blaze3d.pipeline.TextureTarget scene;
+    private static boolean broken;
+
+    /** Guarda em meia resolucao a imagem que o pacote acabou de pintar. Falso se a placa recusar. */
+    static boolean copy(Minecraft mc) {
+        if (broken) return false;
+        var main = mc.getMainRenderTarget();
+        int w = Math.max(1, main.width / 2), h = Math.max(1, main.height / 2);
+        if (scene == null || scene.width != w || scene.height != h) {
+            if (scene != null) scene.destroyBuffers();
+            scene = new com.mojang.blaze3d.pipeline.TextureTarget(w, h, true, Minecraft.ON_OSX);
+            scene.setFilterMode(GL11.GL_LINEAR);
+            if (main.isStencilEnabled()) scene.enableStencil();
+        }
+        while (GL11.glGetError() != 0) { }
+        GlStateManager._glBindFramebuffer(org.lwjgl.opengl.GL30.GL_READ_FRAMEBUFFER, main.frameBufferId);
+        GlStateManager._glBindFramebuffer(org.lwjgl.opengl.GL30.GL_DRAW_FRAMEBUFFER, scene.frameBufferId);
+        GlStateManager._glBlitFrameBuffer(0, 0, main.width, main.height, 0, 0, w, h, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_LINEAR);
+        GlStateManager._glBlitFrameBuffer(0, 0, main.width, main.height, 0, 0, w, h, GL11.GL_DEPTH_BUFFER_BIT, GL11.GL_NEAREST);
+        main.bindWrite(false);
+        int error = GL11.glGetError();
+        if (error != 0) {
+            broken = true;
+            com.mojang.logging.LogUtils.getLogger().warn("SMP LOD: a placa nao copiou a cena ({}), o mar de longe usa a cor media", error);
+        }
+        return !broken;
+    }
+
+    static int picture() { return scene.getColorTextureId(); }
+    static int depth() { return scene.getDepthTextureId(); }
+
+    static void bind(net.minecraft.client.renderer.ShaderInstance shader) {
+        shader.setSampler("Scene", scene.getColorTextureId());
+        shader.setSampler("SceneDepth", scene.getDepthTextureId());
+    }
+
     private static void read() {
         GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER, buffer);
         DATA.clear();

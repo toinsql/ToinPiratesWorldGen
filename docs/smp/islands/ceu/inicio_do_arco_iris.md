@@ -35,7 +35,7 @@ Aprovado pela principal no cliente descartável mqdk-client-whb54818. A integra�
 
 O arco começa aqui. Atravessá-lo inteiro é a prova do outro lado.
 
-- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:rider_flute`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:rabbit, minecraft:allay, luminousworld:blue_monarch.

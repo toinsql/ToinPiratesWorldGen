@@ -1,3 +1,13 @@
+**Mundo vivo: gente, missões, clima local, mares, pesca, mapas e atmosfera · decisão do autor · 23/12/2026.** Vale em mundo SMP novo (`islets: true`).
+1. **Missões** não aparecem mais no chat nem ao pisar na ilha. A pessoa as encontra ao conversar, entrar em uma construção ou por um acontecimento. Surgem na tela com animação e ficam em um cartão no canto superior até o fim. A recompensa é outra, anunciada junto do pedido, e **nunca é dica de tesouro**. A HUD de missões completa vem depois, com o horizonte.
+2. **Tesouro se acha por mapa perdido**, na própria ilha ou em outra. O mapa usa o Pirate Maps do autor.
+3. **Gente no lugar de aldeões**, com as mesmas funções, conversa cinematográfica na linguagem do Reel and Ripple e skins que combinem com o ofício.
+4. **Clima local**: chove em uma região e na vizinha não. O Sable Seas muda com o tempo do lugar. Aurora, eclipse solar que muda a luz, estrelas cadentes e outros, todos muito bonitos.
+5. **Mares**: Salmoura normal, Larimar e Heliotrópio agitados, polos muito agitados, com ondas gigantes e vento forte.
+6. **Atmosfera**: sons de bichos onde eles estariam e música por lugar, com faixas do jogo ou livres da internet, nunca sons criados do zero. Vento e mar continuam no Sable Seas.
+7. **Colher com clique e destaque de itens** em versão própria, sem instalar os mods.
+8. Mods que devem estar no pack: Sable Seas 0.4.0, Pirate Maps, Reel and Ripple, Cinematic Interaction e Cinematic Delight.
+
 
 **Plano vigente Céu, Inferno, Angel Pieces e Travessia · decisão do autor · 20–21/12/2026 (prevalece sobre rascunhos antigos de Céu/Inferno).**
 1. **Mesmo Overworld deslocado (`X = -96.000` Inferno, `X = +96.000` Céu):** gera como regiões/biomas próprios no mesmo `ServerLevel` do Overworld para evitar sombra das ilhas flutuantes no chão, manter chunks vazios 100% descarregados e compatibilizar com `SmpTransit`.

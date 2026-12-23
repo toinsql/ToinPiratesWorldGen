@@ -14,7 +14,7 @@ Referência de composição na ficha da Operação Flash e no plano mestre. Os c
 
 Depois desta luz não há mapa. O faroleiro anota quem passa e risca quem não volta.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:night_vision_goggles`.
 - Minérios: nenhum.
 - Moradores na superfície: luminousworld:penguin, alexsmobs:seal, minecraft:stray.

@@ -67,6 +67,7 @@ public class tpirateswg {
                 output.accept(ModRegistries.ASA_DA_RUINA.get());
                 output.accept(ModRegistries.ASA_DA_ASCENSAO.get());
                 output.accept(ModRegistries.ASA_DAS_CINZAS.get());
+                output.accept(ModRegistries.FRAGMENTO_ESTELAR.get());
             }).build());
 
     public tpirateswg(IEventBus modEventBus, ModContainer modContainer) {
@@ -81,11 +82,17 @@ public class tpirateswg {
         modEventBus.addListener(SmpCartography::register);
         modEventBus.addListener(SmpSkyline::register);
         modEventBus.addListener(SmpLod::register);
+        modEventBus.addListener(SmpClimate::register);
+        modEventBus.addListener(SmpQuests::register);
+        modEventBus.addListener(SmpTalk::register);
 
         BLOCKS.register(modEventBus);
         SmpPastureNest.REGISTER.register(modEventBus);
         SmpBlocks.REGISTER.register(modEventBus);
         ITEMS.register(modEventBus);
+        ModRegistries.ENTITIES.register(modEventBus);
+        SmpAmbience.SOUNDS.register(modEventBus);
+        modEventBus.addListener(ModRegistries::attributes);
         CREATIVE_MODE_TABS.register(modEventBus);
         PIECE_TYPES.register(modEventBus);
         SmpCanopyNest.REGISTER.register(modEventBus);

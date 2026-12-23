@@ -14,7 +14,7 @@ Referência de composição na ficha da Operação Flash e no plano mestre. Os c
 
 O inverno tem dono. O corpo congelado no centro ainda respira.
 
-- Desafio: Vencer o campeão mm:frostmaw Inverno_Que_Dorme. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Vencer o campeão mm:frostmaw Inverno_Que_Dorme. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `mowziesmobs:ice_crystal`.
 - Minérios: minecraft:diamond_ore.
 - Moradores na superfície: naturalist:mammoth, luminousworld:frigid_zombie, alexsmobs:tusklin.

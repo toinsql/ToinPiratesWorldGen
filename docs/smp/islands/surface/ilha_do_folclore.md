@@ -24,7 +24,7 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 
 As lendas moram aqui e aparecem até de dia. Prender o Saci é a única prova aceita.
 
-- Desafio: Caçar bl:saci_perere, bl:cuca, bl:headless_mule, bl:capelobo, bl:mapinguari 5. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar bl:saci_perere, bl:cuca, bl:headless_mule, bl:capelobo, bl:mapinguari 5. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:charm_of_shrinking`.
 - Minérios: nenhum.
 - Moradores na superfície: brazil_legends:saci_perere, brazil_legends:mapinguari, brazil_legends:cuca, brazil_legends:headless_mule, brazil_legends:capelobo, minecraft:parrot, alexsmobs:capuchin_monkey.

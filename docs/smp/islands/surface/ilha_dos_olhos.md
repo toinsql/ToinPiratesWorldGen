@@ -24,7 +24,7 @@ Catálogo e acervo local conferidos em dois ângulos. Modelos de terceiros ficam
 
 A mata observa. O mithril fica atrás do único olho que pisca.
 
-- Desafio: Percorrer cantos da ilha 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `simplyswords:watcher_claymore`.
 - Minérios: irons_spellbooks:mithril_ore.
 - Moradores na superfície: luminousworld:hollow, minecraft:spider, alexscaves:watcher.

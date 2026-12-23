@@ -42,7 +42,7 @@ A releitura do NBT confirmou a transferência de um único perfil, os modelos da
 
 Um pedaço de lua com crateras ocas. A gravidade cansou de insistir.
 
-- Desafio: Descer até a altura 151. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Descer até a altura 151. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `alexsmobs:straddlite`.
 - Minérios: minecraft:diamond_ore, minecraft:redstone_ore.
 - Moradores na superfície: minecraft:enderman, alexsmobs:cosmaw.

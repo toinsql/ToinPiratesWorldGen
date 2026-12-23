@@ -24,7 +24,7 @@ Catálogo local em dois ângulos e biblioteca do autor auditada em 20/12 (323 pr
 
 Uma estrela caiu e a mata cresceu em volta. O brilho some quando alguém mente.
 
-- Desafio: Percorrer cantos da ilha 8. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 8. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:crystal_heart`.
 - Minérios: minecraft:lapis_ore.
 - Moradores na superfície: luminousworld:firefly, minecraft:fox, luminousworld:ender_eyespot.

@@ -23,7 +23,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Quem anda em linha reta volta ao começo. O sol é a única referência.
 
-- Desafio: Passar a noite. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Passar a noite. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:eternal_steak`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:husk, alexsmobs:guster, naturalist:vulture.

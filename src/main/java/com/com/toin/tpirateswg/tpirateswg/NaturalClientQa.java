@@ -151,7 +151,10 @@ public final class NaturalClientQa {
       if (WORLD.isEmpty() || finished) return;
       Minecraft client = Minecraft.getInstance();
       client.options.pauseOnLostFocus = false;
-      if (!FRESH_SEED.isEmpty() && !freshWorldStarted && client.screen instanceof TitleScreen title) {
+      if (!FRESH_SEED.isEmpty() && !freshWorldStarted && client.getOverlay() == null && client.screen != null
+         && (client.screen instanceof TitleScreen || client.screen.getClass().getSimpleName().equals("DependencyWelcomeScreen"))) {
+         // Com o pacote completo, o AnalogLib poe a tela de boas-vindas dele na frente do menu.
+         var title = client.screen;
          freshWorldStarted = true;
          if (WORLD.matches("qa-[a-z0-9-]+") && !client.getLevelSource().levelExists(WORLD)) {
             client.options.renderDistance().set(SMP_QA ? 7 : (LOG_POSE_QA ? 16 : 12));
@@ -208,6 +211,11 @@ public final class NaturalClientQa {
       };
       if (server == null || client.player == null || client.level == null
             || !server.getWorldPath(LevelResource.ROOT).normalize().getFileName().toString().equals(WORLD)) return;
+
+      if (SmpCinemaQa.ON) {
+         SmpCinemaQa.tick(client, server);
+         return;
+      }
 
       if (SmpLodQa.ON) {
          SmpLodQa.tick(client, server);

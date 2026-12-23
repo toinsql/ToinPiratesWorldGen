@@ -23,7 +23,7 @@ Acervo revisto em dois ângulos, com 323 prévias em F:/Structure Pack e 12 no f
 
 A coroa do frio. O rei contrata quem prova que aguenta o mar do norte.
 
-- Desafio: Caçar monstros 12. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar monstros 12. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:midnight_mantle`.
 - Minérios: nenhum.
 - Moradores na superfície: minecraft:wolf, naturalist:bird, minecraft:fox.

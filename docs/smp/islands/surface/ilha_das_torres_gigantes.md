@@ -27,7 +27,7 @@ Os caminhos exatos dos recursos e as geometrias próprias constam em `tools/oute
 
 Torres sem portas no térreo. Quem construiu descia do céu.
 
-- Desafio: Subir até a altura 160. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Subir até a altura 160. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `relics:springy_boot`.
 - Minérios: nenhum.
 - Moradores na superfície: alexsmobs:bald_eagle, naturalist:vulture, minecraft:skeleton.

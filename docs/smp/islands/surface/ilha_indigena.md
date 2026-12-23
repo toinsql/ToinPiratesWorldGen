@@ -29,7 +29,7 @@ Os conceitos desta onda ainda não estavam publicados na seleção inicial. Comp
 
 Os guardiões da mata cobram respeito. Quem planta mais do que tira recebe o cocar.
 
-- Desafio: Percorrer cantos da ilha 6. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Percorrer cantos da ilha 6. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `mowziesmobs:spear`.
 - Minérios: nenhum.
 - Moradores na superfície: naturalist:capybara, alexsmobs:anteater, minecraft:parrot.

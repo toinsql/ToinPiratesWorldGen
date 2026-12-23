@@ -24,7 +24,7 @@ Conferir no jogo o percurso desde a ilha até o mirante, a leitura separada dos 
 
 Não tenham medo, dizem eles, com todos os olhos abertos.
 
-- Desafio: Caçar vex, phantom, enderman 12. Ao terminar, o diário revela a pista do tesouro.
+- Desafio: Caçar vex, phantom, enderman 12. Aparece ao conversar, entrar em uma construção ou por um acontecimento.
 - Relíquia do tesouro: `artifacts:warp_drive`.
 - Minérios: minecraft:diamond_ore.
 - Moradores na superfície: minecraft:vex, alexsmobs:enderiophage.
