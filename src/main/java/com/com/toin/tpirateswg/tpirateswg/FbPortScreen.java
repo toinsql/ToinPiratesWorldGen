@@ -194,12 +194,14 @@ final class FbPortScreen extends Screen {
 
     // ---- Casco em miniatura ------------------------------------------------------------------------------------------
 
-    private static final class Hull implements BlockAndTintGetter {
+    static final class Hull implements BlockAndTintGetter {
         private final Map<BlockPos, BlockState> cells = new HashMap<>();
         private final Map<RenderType, VertexBuffer> mesh = new LinkedHashMap<>();
         private final List<int[]> cloth = new ArrayList<>();
-        private final Direction bow;
-        private final int color, line;
+        Direction bow;
+        int line;
+        boolean arrow;
+        private final int color;
         private final float cx, cy, cz, size;
 
         Hull(CompoundTag t) {
@@ -317,6 +319,12 @@ final class FbPortScreen extends Screen {
                 float wave = Mth.sin(x * .55f + time * .09f) * Mth.cos(z * .45f - time * .07f), crest = Mth.clamp(wave * .5f + .5f, 0, 1);
                 float alpha = a * .82f * FbDraw.ease((1 - d) * 2.4f);
                 b.addVertex(m, cx + x, line + .18f * wave - .1f, cz + z).setColor((int) Mth.lerp(crest, 22, 74), (int) Mth.lerp(crest, 92, 168), (int) Mth.lerp(crest, 128, 190), (int) (alpha * 255));
+            }
+            if (arrow) {
+                // Seta dourada na agua, para onde a proa aponta.
+                float dx = bow.getStepX(), dz = bow.getStepZ(), from = Math.abs(dx) * cx + Math.abs(dz) * cz + 1.5f, y = line + .5f, w = Math.max(1.2f, size * .05f);
+                float[][] pts = {{from, .4f}, {from + 1.6f * w, .4f}, {from + 1.6f * w, -.4f}, {from, -.4f}, {from + 1.6f * w, 1}, {from + 3.2f * w, 0}, {from + 3.2f * w, 0}, {from + 1.6f * w, -1}};
+                for (var q : pts) b.addVertex(m, cx + dx * q[0] - dz * q[1] * w, y, cz + dz * q[0] + dx * q[1] * w).setColor(255, 205, 96, (int) (a * 255));
             }
             BufferUploader.drawWithShader(b.buildOrThrow());
         }

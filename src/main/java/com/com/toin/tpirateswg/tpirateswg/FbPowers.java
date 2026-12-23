@@ -74,7 +74,7 @@ final class FbPowers {
     // ---- Magia ----------------------------------------------------------------------------------------
 
     /** null se pode lancar. Aprende a escola na primeira vez. */
-    private static String cast(ServerPlayer p, String school) {
+    static String cast(ServerPlayer p, String school) {
         var me = FbPerson.of(p);
         if (!fruit(p).isEmpty()) return "Quem comeu uma fruta não usa magia.";
         var list = schools(me);
@@ -218,4 +218,7 @@ final class FbPowers {
     static boolean release(MinecraftServer s, String kind) { var all = Fruits.get(s); if (!all.d.contains(kind)) return false; all.d.remove(kind); all.setDirty(); return true; }
     static List<String> owned(MinecraftServer s) { return List.copyOf(Fruits.get(s).d.getAllKeys()); }
     static UUID owner(MinecraftServer s, String kind) { var d = Fruits.get(s).d; return d.contains(kind) ? d.getCompound(kind).getUUID("id") : null; }
+
+    static void qaOwner(MinecraftServer s, String kind, UUID id) { Fruits.get(s).d.put(kind, FbNet.tag("id", id, "n", "Outra pessoa")); }
+    static ItemStack qaStack(String kind) { return GachaFruits.stack(GachaFruits.indexOf(kind)); }
 }

@@ -1904,3 +1904,12 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **Em aberto:** galeão ainda desce, 62,9 → 61,2 → 60,4. Bem mais devagar que antes (chegava a 48,6), mas não há prova de que para. Usar `NavalPhysics.report` para ver calado, porão e aberturas.
 - **Avaliar:** a nau vira só cerca de 0,5° por segundo com o leme todo virado.
 - Fotos de `dois`, `mapas` e `timao` ainda não foram olhadas.
+
+### Menu de navios do autor e regras das frutas (23/12, cliente `mqdk-client-ama8hf2k`, terminou sem queda)
+
+- **Passou:** envio de quatro arquivos pelo menu. Arquivo inválido é recusado com aviso; navios de 242 e 2.398 blocos chegam inteiros (envio em pedaços de 24 KB); um schematic real do autor (`fast_chick_working.nbt`) abre e avisa quais blocos são de mod ausente naquele teste (Quark, Furniture).
+- **Passou:** trocar a vaga pequena muda o balcão e a vitrine do cais sem reiniciar; tirar devolve o provisório.
+- **Passou:** Testar na água solta o navio, remove o teste anterior, mede e acerta a linha d'água (2 → 5 blocos).
+- **Corrigido depois da rodada, sem reteste:** o navio desce de velas recolhidas (com elas abertas a chalupa tombou uma vez em duas) e o teste avisa quando um pedaço se solta.
+- **Frutas, passou:** sorteio de 2.000 por grau, perder na morte final, recuperar, tomada por outra pessoa, segunda mordida negada. A checagem logo após comer rodou cedo demais (comer dispara uma cena); espera aumentada.
+- **Kit médico, passou** na rodada anterior (`mqdk-client-9g3qurd4`): vida 0 → 10, um kit gasto, distância 1,6.

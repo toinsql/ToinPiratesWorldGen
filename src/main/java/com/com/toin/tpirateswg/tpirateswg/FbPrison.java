@@ -114,6 +114,7 @@ final class FbPrison {
         BlockPos best = null;
         Direction bestSide = Direction.NORTH;
         double score = -1e9;
+        int unloaded = 0, bad = 0, steep = 0, people = 0;
         for (int n = 0; n < 90; n++) {
             double a = rng.nextDouble() * Math.TAU, d = far + rng.nextDouble() * 50;
             int x = p.getBlockX() + (int) (Math.cos(a) * d), z = p.getBlockZ() + (int) (Math.sin(a) * d);
@@ -122,19 +123,21 @@ final class FbPrison {
             double s = 0;
             for (int i = -1; i <= 15 && ok; i += 4) for (int j = -1; j <= 7 && ok; j += 4) {
                 var chunk = level.getChunkSource().getChunkNow(x + i >> 4, z + j >> 4);
-                if (chunk == null) { ok = false; break; }
+                if (chunk == null) { ok = false; unloaded++; break; }
                 int y = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + i & 15, z + j & 15) + 1;
                 int top = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x + i & 15, z + j & 15) + 1;
                 low = Math.min(low, y); high = Math.max(high, y);
                 var ground = chunk.getBlockState(new BlockPos(x + i, y - 1, z + j));
-                if (!ground.getFluidState().isEmpty() || !ground.isSolid() || top > y + 1 || !(ground.is(net.minecraft.tags.BlockTags.DIRT) || ground.is(net.minecraft.tags.BlockTags.SAND) || ground.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || ground.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER) || ground.is(net.minecraft.tags.BlockTags.TERRACOTTA))) ok = false;
+                if (!ground.getFluidState().isEmpty() || !ground.isSolid() || top > y + 1 || !(ground.is(net.minecraft.tags.BlockTags.DIRT) || ground.is(net.minecraft.tags.BlockTags.SAND) || ground.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || ground.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER) || ground.is(net.minecraft.tags.BlockTags.TERRACOTTA))) { ok = false; bad++; }
                 if (!chunk.getAllReferences().isEmpty()) s += 1;
             }
-            if (!ok || high - low > 2 || key(level, new BlockPos(x, 0, z)) == null || !key(level, new BlockPos(x, 0, z)).equals(key)) continue;
-            if (!level.getEntitiesOfClass(net.minecraft.world.entity.npc.AbstractVillager.class, new AABB(new BlockPos(x, low, z)).inflate(36)).isEmpty()) continue;
+            if (ok && high - low > 3) steep++;
+            if (!ok || high - low > 3 || key(level, new BlockPos(x, 0, z)) == null || !key(level, new BlockPos(x, 0, z)).equals(key)) continue;
+            if (!level.getEntitiesOfClass(net.minecraft.world.entity.npc.AbstractVillager.class, new AABB(new BlockPos(x, low, z)).inflate(36)).isEmpty()) { people++; continue; }
             s -= (high - low) * 2 + d * .02;
             if (s > score) { score = s; best = new BlockPos(x, low, z); }
         }
+        if (best == null && far == 14) tpirateswg.LOGGER.info("[floodborn] sem lugar para cativeiro perto de {}: {} fora do mapa carregado, {} chao ruim, {} inclinado, {} perto de gente", p.blockPosition(), unloaded, bad, steep, people);
         if (best == null) return false;
         build(level, best, key);
         return true;

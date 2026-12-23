@@ -90,9 +90,11 @@ final class FbClient {
         FbNet.onClient("ilhas", t -> FbChartNames.fill(t));
         FbNet.onClient("porto", t -> { if (Minecraft.getInstance().screen instanceof FbPortScreen s) s.refresh(t); else Minecraft.getInstance().setScreen(new FbPortScreen(t)); });
         FbNet.onClient("porto_casco", t -> FbPortScreen.hull(t));
+        FbNet.onClient("navios", t -> { if (Minecraft.getInstance().screen instanceof FbOwnScreen s) s.refresh(t); else Minecraft.getInstance().setScreen(new FbOwnScreen(t)); });
+        FbNet.onClient("navio_casco", FbOwnScreen::hull);
         FbNet.onClient("porto_feito", t -> {
             var mc = Minecraft.getInstance();
-            if (mc.screen instanceof FbPortScreen) mc.setScreen(null);
+            if (mc.screen instanceof FbPortScreen || mc.screen instanceof FbOwnScreen) mc.setScreen(null);
             double dx = t.getInt("x") - mc.player.getX(), dz = t.getInt("z") - mc.player.getZ();
             String[] way = {"leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste", "norte", "nordeste"};
             banner(new Banner("capitulo", "Navio novo", t.getString("n"), "Na água, a " + Math.round(Math.hypot(dx, dz)) + " passos, a " + way[Math.floorMod(Math.round((float) (Math.atan2(dz, dx) / (Math.PI / 4))), 8)] + " daqui", FbDraw.GOLD, 0));

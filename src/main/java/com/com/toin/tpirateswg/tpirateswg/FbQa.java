@@ -44,6 +44,8 @@ final class FbQa {
             case "menu" -> menu();
             case "mapas" -> maps();
             case "dois" -> two();
+            case "frutas" -> fruits();
+            case "navios" -> hulls();
             default -> { }
         }
     }
@@ -64,9 +66,10 @@ final class FbQa {
     }
 
     /** Vai para a praia de uma ilha, no chao, sobrevivencia. */
-    private static void beach(float look) {
+    private static void beach(float look) { beach(look, 30); }
+    private static void beach(float look, int off) {
         var i = island("ilha_dos_campos");
-        go(i.x() + 30, i.z() + 30, 80, look, 10);
+        go(i.x() + off, i.z() + off, 80, look, 10);
         time(5000);
         sky(SmpClimate.Kind.LIMPO, 9000);
         step(1, () -> { stay = null; hold = false; at(p -> { p.setGameMode(GameType.SURVIVAL); var l = p.serverLevel(); p.teleportTo(l, p.getX(), l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) + .1, p.getZ(), look, 10); }); });
@@ -254,6 +257,59 @@ final class FbQa {
 
     private static volatile BlockPos site;
 
+    /** Menu de debug dos navios: salva os do cais como um bloco de estrutura faria e manda pelo mesmo caminho de quem arrasta o arquivo. */
+    private static void hulls() {
+        var dir = mc.gameDirectory.toPath().resolve("schematics");
+        go(0, SmpKingdom.PIER_END - 40, 92, 0, 28);
+        time(4000); sky(SmpClimate.Kind.LIMPO, 9000);
+        step(700, () -> { stay = null; hold = false; at(p -> {
+            var level = p.serverLevel();
+            for (String slot : new String[]{"pequeno", "grande"}) try {
+                int[] lo = {9999, 9999, 9999}, hi = {-9999, -9999, -9999};
+                for (long c : FbPort.Quay.get(level).data.getCompound(slot).getLongArray("c")) { var b = BlockPos.of(c); int[] v = {b.getX(), b.getY(), b.getZ()}; for (int i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], v[i]); hi[i] = Math.max(hi[i], v[i]); } }
+                var a = new BlockPos(lo[0], lo[1], lo[2]);
+                var glue = net.minecraft.world.entity.EntityType.create(net.minecraft.nbt.TagParser.parseTag("{id:\"create:super_glue\",From:[0d,0d,0d],To:[3d,2d,1d]}"), level).orElse(null);
+                if (glue != null) { glue.setPos(a.getX() + 2, a.getY() + 2, a.getZ() + 2); level.addFreshEntity(glue); }
+                var t = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate();
+                t.fillFromWorld(level, a, new net.minecraft.core.Vec3i(hi[0] - lo[0] + 1, hi[1] - lo[1] + 1, hi[2] - lo[2] + 1), true, null);
+                if (glue != null) glue.discard();
+                java.nio.file.Files.createDirectories(dir);
+                var f = dir.resolve(slot.equals("pequeno") ? "Minha Canção (v2).nbt" : "Gigante do Cais.nbt");
+                net.minecraft.nbt.NbtIo.writeCompressed(t.save(new CompoundTag()), f);
+                java.nio.file.Files.writeString(dir.resolve("quebrado.nbt"), "isto nao e um navio");
+                log("RESULTADO salvo | {} {} bytes, cola {}", f.getFileName(), java.nio.file.Files.size(f), glue != null);
+            } catch (Exception e) { log("cena erro salvar {}", e.toString()); }
+            p.setGameMode(GameType.CREATIVE);
+            FbOwnShips.open(p, "", "");
+        }); });
+        step(40, () -> shot("fb_navios_vazio"));
+        String[] files = {"quebrado.nbt", "Minha Canção (v2).nbt", "Gigante do Cais.nbt", "fast_chick_working.nbt"};
+        for (int k = 0; k < files.length; k++) {
+            int n = k;
+            step(1, () -> { if (mc.screen instanceof FbOwnScreen s) s.onFilesDrop(List.of(n == 3 ? java.nio.file.Path.of(java.util.Objects.requireNonNullElse(System.getenv("PIRATES_NAVIO"), "nada.nbt")) : dir.resolve(files[n]))); });
+            step(60, () -> { shot("fb_navios_" + n); at(p -> FbPort.OWN.values().forEach(o -> log("RESULTADO menu {} | {} vaga {} erro '{}' blocos {} proa {} agua {} velas {} extras {} faltam {}", n, o.id(), o.slot(), o.error(), o.hull() == null ? 0 : o.hull().blocks().size(), o.hull() == null ? "" : o.hull().bow(), o.hull() == null ? 0 : o.hull().draft(), o.hull() == null ? 0 : o.hull().sails(), o.hull() == null ? 0 : o.hull().extras().size(), o.missing()))); });
+        }
+        // Coloca a venda, confere a vitrine e o balcao.
+        step(1, () -> at(p -> FbOwnShips.open(p, "minha_cancao_v2", "")));
+        step(20, () -> { if (mc.screen instanceof FbOwnScreen s) { s.sell("pequeno"); s.store(); } });
+        step(30, () -> { shot("fb_navios_vaga"); mc.setScreen(null); at(p -> log("RESULTADO vaga | pequeno agora {}", FbPort.offer(0).id())); });
+        step(260, () -> { at(p -> log("RESULTADO vitrine | {}", FbPort.Quay.get(p.serverLevel()).data.getCompound("pequeno").getString("id"))); mc.player.setYRot(-60); });
+        step(20, () -> shot("fb_navios_vitrine"));
+        // Testa duas vezes o mesmo e uma vez o navio de verdade.
+        go(0, SmpKingdom.PIER_END + 260, 80, 0, 20);
+        String[] ids = {"minha_cancao_v2", "minha_cancao_v2", "gigante_do_cais", "fast_chick_working"};
+        for (int k = 0; k < ids.length; k++) {
+            int n = k;
+            step(k == 0 ? 260 : 20, () -> { stay = null; hold = false; at(p -> { p.setGameMode(GameType.CREATIVE); p.getAbilities().flying = true; p.onUpdateAbilities(); FbOwnShips.open(p, ids[n], ""); }); });
+            step(25, () -> { if (mc.screen instanceof FbOwnScreen s) s.test(); });
+            step(60, () -> { log("RESULTADO teste {} | tela {}", n, mc.screen); at(p -> { var ship = FbYard.ship(p); if (ship != null) { var c = ship.logicalPose().position(); log("RESULTADO na agua {} | {}", n, FbYard.report(p)); p.teleportTo(p.serverLevel(), c.x + 16, 78, c.z + 26, 148, 22); } }); });
+            step(210, () -> { mc.gui.getChat(); shot("fb_navios_teste_" + n); at(p -> log("RESULTADO assentou {} | agua {} | {}", n, FbPort.OWN.get(ids[n]).hull().draft(), FbYard.report(p))); });
+        }
+        step(1, () -> at(p -> FbOwnShips.open(p, "minha_cancao_v2", "")));
+        step(20, () -> FbNet.up("navio_apaga", FbNet.tag("id", "minha_cancao_v2")));
+        step(30, () -> { shot("fb_navios_tirado"); at(p -> log("RESULTADO tirado | pequeno {} lista {}", FbPort.offer(0).id(), FbPort.OWN.keySet())); mc.setScreen(null); });
+    }
+
     private static List<SmpNpcEntity> staff(ServerPlayer p, SmpNpcEntity.Role role) { return p.serverLevel().getEntitiesOfClass(SmpNpcEntity.class, p.getBoundingBox().inflate(80), e -> e.role() == role); }
 
     private static void port() {
@@ -368,8 +424,34 @@ final class FbQa {
         step(5, () -> { if (mc.screen != null) for (int n = 0; n < 9; n++) mc.screen.mouseScrolled(mc.screen.width / 2., mc.screen.height / 2., 0, -1); }); step(30, () -> { shot("fb_mapa_3"); mc.setScreen(null); });
     }
 
-    private static void cell() {
+    /** Fruta de tesouro: sorteio, mordida de verdade, dono unico, magia barrada, morte final e volta. */
+    private static void fruits() {
         beach(0);
+        step(1, () -> at(p -> {
+            seed(p, "guerreiro", "medico", .5);
+            for (double g : new double[]{0, 4}) {
+                var n = new java.util.TreeMap<String, Integer>();
+                for (int k = 0; k < 2000; k++) n.merge(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(FbPowers.loose(p, g).getItem()).getPath(), 1, Integer::sum);
+                log("RESULTADO sorteio {} | {}", g, n);
+            }
+            p.getInventory().clearContent(); p.getInventory().selected = 0;
+            p.getInventory().setItem(0, FbPowers.loose(p, 1));
+            log("RESULTADO na mao | {}", p.getMainHandItem());
+        }));
+        step(20, () -> { mc.player.getInventory().selected = 0; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); shot("fb_fruta_mao"); mc.options.keyUse.setDown(true); });
+        step(44, () -> mc.options.keyUse.setDown(false)); step(6, () -> shot("fb_fruta_mordida")); step(60, () -> shot("fb_fruta_aura"));
+        step(300, () -> at(p -> { log("RESULTADO comeu | '{}' donos {} mao {} fogo '{}'", FbPowers.fruit(p), FbPowers.owned(p.server), p.getMainHandItem(), FbPowers.cast(p, "irons_spellbooks:fire")); }));
+        step(20, () -> { mc.options.setCameraType(CameraType.FIRST_PERSON); at(p -> { FbPowers.lose(p); log("RESULTADO morreu | '{}' donos {}", FbPowers.fruit(p), FbPowers.owned(p.server)); }); });
+        step(60, () -> at(p -> { FbPowers.regain(p); log("RESULTADO voltou | '{}' donos {}", FbPowers.fruit(p), FbPowers.owned(p.server)); }));
+        // Outra pessoa come a mesma fruta enquanto o dono esta morto.
+        step(60, () -> at(p -> { String k = FbPowers.fruit(p); FbPowers.lose(p); FbPowers.qaOwner(p.server, k, java.util.UUID.randomUUID()); FbPowers.regain(p); log("RESULTADO tomada | '{}' donos {}", FbPowers.fruit(p), FbPowers.owned(p.server)); p.getInventory().setItem(0, FbPowers.qaStack(k)); }));
+        step(20, () -> mc.options.keyUse.setDown(true)); step(44, () -> { mc.options.keyUse.setDown(false); shot("fb_fruta_negada"); });
+        step(60, () -> at(p -> log("RESULTADO negada | '{}' mao {}", FbPowers.fruit(p), p.getMainHandItem())));
+    }
+
+    private static void cell() {
+        // Longe da vila: perto de morador nao se faz cativeiro.
+        beach(0, 230);
         step(1, () -> at(p -> { seed(p, "medico", "timoneiro", .2); site = FbPrison.qa(p); log("RESULTADO cela | lugar {}", site); if (site != null) p.teleportTo(p.serverLevel(), site.getX() + 4, site.getY() + 30, site.getZ() + 4, 0, 80); }));
         step(200, () -> at(p -> { p.setGameMode(GameType.CREATIVE); if (site != null) p.teleportTo(p.serverLevel(), site.getX() - 9, p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, site.getX() - 9, site.getZ() - 9) + 4, site.getZ() - 9, -45, 18); }));
         step(80, () -> shot("fb_prisao"));

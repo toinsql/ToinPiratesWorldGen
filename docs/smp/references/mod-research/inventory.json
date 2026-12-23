@@ -70004,5 +70004,6 @@
     },
     "embedded": {},
     "sha256": "b33193ef4fb9ee7a66c45ab9b3d6e0ec2210f7acdd4442122a862ae5d61e3060"
-  }
+  },
+  "spmovesets-2.1-neoforge-1.21.1.jar": {"modules": [{"modId": "spmovesets", "version": "2.1", "description": "Port do SPMovesets"}], "resources": {}, "sha256": "2b93d54af9ce094dabb9a60087e3fff810f5bb21371ae5bf6fa6c0a7ee33acbc"}
 }

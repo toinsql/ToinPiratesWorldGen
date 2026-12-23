@@ -58,8 +58,12 @@ def montar(repo):
         i = ident(j)
         if i.lower() in FORA: fora.append(j.name); continue
         if i == 'tpirateswg': continue
+        if i == 'sableseas': continue
         if i in NOSSOS: proprios['mods/' + j.name] = j; ids.add(i)
         else: files['mods/' + j.name] = (j, sha(j.read_bytes()))
+    # O Sable Seas do autor muda sempre: vai o arquivo com que o pacote foi testado, nao o da instancia.
+    mar = max((W / 'run/mods').glob('Toin-Pirate-Sable-Seas-*.jar'), key=lambda p: [int(n) for n in re.findall(r'\d+', p.stem)])
+    proprios['mods/' + mar.name] = mar
     proprios['mods/' + novo.name] = novo; proprios['mods/' + port.name] = port
     for d, only in (('resourcepacks', {'Fluid & Foolish 1.0.1.zip'}), ('shaderpacks', None)):
         for z in sorted((PRISM / d).glob('*.zip')):

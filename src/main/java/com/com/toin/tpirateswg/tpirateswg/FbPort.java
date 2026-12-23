@@ -60,14 +60,18 @@ final class FbPort {
 
     record Piece(BlockPos at, BlockState state, CompoundTag nbt) {}
     /** Navio pronto para montar: blocos no eixo do modelo, com a proa virada para bow. */
-    record Hull(String id, String title, String text, int price, Direction bow, int waterline, List<Piece> blocks, BlockPos min, BlockPos max, BlockPos bearing, BlockPos anchor, int sails, int area, List<int[]> cloth, int color) {
+    record Hull(String id, String title, String text, int price, Direction bow, int waterline, List<Piece> blocks, BlockPos min, BlockPos max, BlockPos bearing, BlockPos anchor, int sails, int area, List<int[]> cloth, int color, String mark, boolean own, List<CompoundTag> extras) {
         int length() { return (bow.getAxis() == Direction.Axis.X ? max.getX() - min.getX() : max.getZ() - min.getZ()) + 1; }
         int beam() { return (bow.getAxis() == Direction.Axis.X ? max.getZ() - min.getZ() : max.getX() - min.getX()) + 1; }
         int draft() { return waterline - min.getY(); }
         int tall() { return Math.min(max.getY() - waterline, 30); }
     }
 
+    /** Navio da pasta do autor: onde fica a venda, o casco lido e o que atrapalhou a leitura. */
+    record Own(String id, String slot, JsonObject side, Hull hull, List<String> missing, String error) {}
+
     private static final Map<String, Hull> FIXED = new HashMap<>();
+    static final Map<String, Own> OWN = new LinkedHashMap<>();
     private static final List<Hull> SPECIAL = new ArrayList<>();
 
     private FbPort() {}
@@ -76,11 +80,16 @@ final class FbPort {
 
     // ---- Catalogo -----------------------------------------------------------------------------------------------
 
-    @SubscribeEvent static void start(ServerStartedEvent event) {
+    @SubscribeEvent static void start(ServerStartedEvent event) { reload(event.getServer()); }
+
+    static boolean ready() { return READY; }
+
+    /** Le de novo os navios do mod e os da pasta. A vitrine troca sozinha na proxima visita. */
+    static void reload(MinecraftServer server) {
         FIXED.clear();
         SPECIAL.clear();
+        OWN.clear();
         if (!READY) return;
-        var server = event.getServer();
         server.getResourceManager().listResources("navios", id -> id.getNamespace().equals(tpirateswg.MODID) && id.getPath().endsWith(".json")).forEach((id, res) -> {
             try (var in = res.openAsReader()) {
                 var o = JsonParser.parseReader(in).getAsJsonObject();
@@ -100,30 +109,67 @@ final class FbPort {
             Files.createDirectories(folder());
             var help = folder().resolve("LEIA-ME.txt");
             if (!Files.exists(help)) Files.writeString(help, """
-                    Coloque aqui os seus navios (.nbt salvo com bloco de estrutura ou Create) e reinicie o mundo.
+                    Navios do porto (.nbt salvo com bloco de estrutura ou Create).
+
+                    O jeito mais facil e pelo jogo: /floodborn navios abre o menu, arraste o arquivo para a janela.
+                    Tambem da para colocar os arquivos aqui e reiniciar o mundo:
 
                     pequeno.nbt, medio.nbt, grande.nbt  trocam os tres navios fixos do porto da capital.
                     qualquer outro nome                 entra no rodizio de ofertas especiais.
 
-                    O navio precisa vir completo: casco fechado, mastro, verga com vela, timao, leme e ancora do Sable Seas.
                     Opcional: um .json com o mesmo nome, por exemplo pequeno.json
-                    {"titulo": "Minha Chalupa", "texto": "Uma frase.", "preco": 150000, "proa": "north", "agua": 2}
+                    {"titulo": "Minha Chalupa", "texto": "Uma frase.", "preco": 150000, "proa": "north", "agua": 2, "vaga": "pequeno"}
                     proa = para onde o navio aponta (north, south, east, west). agua = quantos blocos ficam embaixo d'agua.
+                    vaga = pequeno, medio, grande, especial ou guardado (guardado nao vai a venda).
                     """);
             try (var list = Files.list(folder())) {
-                for (var f : list.filter(p -> p.toString().endsWith(".nbt")).sorted().toList()) try (var in = Files.newInputStream(f)) {
+                for (var f : list.filter(p -> p.toString().endsWith(".nbt")).sorted().toList()) {
                     String name = f.getFileName().toString().replace(".nbt", "");
-                    var side = folder().resolve(name + ".json");
-                    var o = Files.exists(side) ? JsonParser.parseString(Files.readString(side)).getAsJsonObject() : new JsonObject();
-                    var t = new StructureTemplate();
-                    t.load(server.registryAccess().lookupOrThrow(Registries.BLOCK), NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()));
-                    var hull = finish(name, o, cells(t), List.of(), null, null);
-                    if (hull == null) continue;
-                    if (List.of(SLOTS).subList(0, 3).contains(name)) FIXED.put(name, hull); else SPECIAL.add(hull);
-                } catch (Exception e) { LogUtils.getLogger().error("Navio {} ignorado", f, e); }
+                    var o = new JsonObject();
+                    String slot = "especial";
+                    try {
+                        var side = folder().resolve(name + ".json");
+                        if (Files.exists(side)) o = JsonParser.parseString(Files.readString(side)).getAsJsonObject();
+                        slot = o.has("vaga") ? o.get("vaga").getAsString() : List.of(SLOTS).contains(name) ? name : "especial";
+                        var missing = new ArrayList<String>();
+                        var hull = read(server, name, o, Files.readAllBytes(f), missing);
+                        OWN.put(name, new Own(name, slot, o, hull, missing, ""));
+                        if (slot.equals("especial")) SPECIAL.add(hull); else if (List.of(SLOTS).contains(slot)) FIXED.put(slot, hull);
+                    } catch (Exception e) {
+                        LogUtils.getLogger().error("Navio {} ignorado", f, e);
+                        OWN.put(name, new Own(name, slot, o, null, List.of(), e instanceof IllegalArgumentException && e.getMessage() != null ? e.getMessage() : "Não consegui ler este arquivo."));
+                    }
+                }
             }
         } catch (java.io.IOException e) { LogUtils.getLogger().warn("Pasta de navios indisponivel", e); }
     }
+
+    /** Le o .nbt inteiro: blocos, cola, quadros e o que falta de mod. Reclama em portugues quando nao serve. */
+    static Hull read(MinecraftServer server, String name, JsonObject o, byte[] file, List<String> missing) throws java.io.IOException {
+        boolean zip = file.length > 2 && (file[0] & 255) == 0x1f && (file[1] & 255) == 0x8b;
+        var heap = NbtAccounter.create(256L << 20);
+        var in = new java.io.ByteArrayInputStream(file);
+        var tag = zip ? NbtIo.readCompressed(in, heap) : NbtIo.read(new java.io.DataInputStream(in), heap);
+        if (!tag.contains("blocks") || !tag.contains("palette") && !tag.contains("palettes")) throw new IllegalArgumentException("Este arquivo não é uma estrutura do bloco de estrutura nem do Create.");
+        for (var s : tag.contains("palette") ? tag.getList("palette", 10) : tag.getList("palettes", 9).getList(0)) {
+            var id = ResourceLocation.tryParse(((CompoundTag) s).getString("Name"));
+            if (id != null && !BuiltInRegistries.BLOCK.containsKey(id) && !missing.contains(id.toString())) missing.add(id.toString());
+        }
+        var extras = new ArrayList<CompoundTag>();
+        for (var e : tag.getList("entities", 10)) {
+            String id = ((CompoundTag) e).getCompound("nbt").getString("id");
+            if (id.endsWith("_glue") || id.endsWith("item_frame") || id.equals("minecraft:painting") || id.equals("minecraft:armor_stand")) extras.add((CompoundTag) e);
+        }
+        var map = cells(server.getStructureManager().readStructure(tag));
+        if (!o.has("proa")) for (var p : map.values()) if (is(p.state, "sableseas:deck_wheel"))
+            o.addProperty("proa", p.state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.SOUTH).getOpposite().getName());
+        var hull = finish(name, o, map, List.of(), null, null, extras, crc(file) + o.toString().hashCode());
+        if (hull == null) throw new IllegalArgumentException("O arquivo não tem nenhum bloco que este jogo conheça.");
+        return hull;
+    }
+
+    static boolean is(BlockState s, String id) { return BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString().equals(id); }
+    private static String crc(byte[] b) { var c = new java.util.zip.CRC32(); c.update(b); return Long.toHexString(c.getValue()); }
 
     private static Map<BlockPos, Piece> cells(StructureTemplate t) {
         var out = new LinkedHashMap<BlockPos, Piece>();
@@ -169,12 +215,15 @@ final class FbPort {
         }
         var cloth = new ArrayList<int[]>();
         for (var v : o.getAsJsonArray("velas")) { var a = v.getAsJsonArray(); cloth.add(new int[]{a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt(), a.get(3).getAsInt(), a.get(4).getAsInt()}); }
-        return finish(id, o, map, cloth, pos(o.getAsJsonArray("mancal")), pos(o.getAsJsonArray("ancora")));
+        return finish(id, o, map, cloth, pos(o.getAsJsonArray("mancal")), pos(o.getAsJsonArray("ancora")), null, crc(o.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
     }
 
     private static final Set<String> LOOT = Set.of("LootTable", "LootTableSeed", "Items", "loot_table", "item", "TargetSpawnpoint");
+    /** Rede de rotacao do Create: guarda lugares do mundo onde foi salva. Sem ela as pecas se ligam de novo sozinhas. */
+    private static final Set<String> MOVING = Set.of("Source", "Network", "Speed", "NeedsSpeedUpdate", "Running");
 
-    private static Hull finish(String id, JsonObject o, Map<BlockPos, Piece> map, List<int[]> cloth, BlockPos bearing, BlockPos anchor) {
+    private static Hull finish(String id, JsonObject o, Map<BlockPos, Piece> map, List<int[]> cloth, BlockPos bearing, BlockPos anchor, List<CompoundTag> extras, String mark) {
+        boolean own = extras != null;
         var list = new ArrayList<Piece>();
         int[] lo = {999, 999, 999}, hi = {-999, -999, -999};
         int area = 0;
@@ -187,22 +236,25 @@ final class FbPort {
             var nbt = p.nbt;
             if (nbt != null) {
                 nbt = nbt.copy();
-                LOOT.forEach(nbt::remove);
                 var name = BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString();
+                if (own) {
+                    nbt.remove("LootTable"); nbt.remove("LootTableSeed");
+                    if (nbt.contains("Network") || nbt.contains("Speed") || nbt.contains("Running")) MOVING.forEach(nbt::remove);
+                } else LOOT.forEach(nbt::remove);
                 if (name.equals("create:mechanical_bearing") && bearing == null) bearing = p.at;
                 if (nbt.getBoolean("Hung") && read) cloth.add(new int[]{p.at.getX(), p.at.getY(), p.at.getZ(), nbt.getInt("Width"), nbt.getInt("Height")});
             }
-            if (anchor == null && BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString().equals("sableseas:anchor")) anchor = p.at;
+            if (is(s, "sableseas:anchor")) { if (anchor == null) anchor = p.at; if (own) nbt = null; } // corrente e guias sao ligadas de novo na agua
             list.add(new Piece(p.at, s, nbt));
             int[] v = {p.at.getX(), p.at.getY(), p.at.getZ()};
             for (int i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], v[i]); hi[i] = Math.max(hi[i], v[i]); }
         }
         if (list.isEmpty()) return null;
-        if (hi[0] - lo[0] > 120 || hi[1] - lo[1] > 120 || hi[2] - lo[2] > 120 || list.size() > 12_000) { LogUtils.getLogger().warn("Navio {} grande demais", id); return null; }
+        if (hi[0] - lo[0] > 120 || hi[1] - lo[1] > 120 || hi[2] - lo[2] > 120 || list.size() > 40_000) throw new IllegalArgumentException("Grande demais: " + (hi[0] - lo[0] + 1) + " x " + (hi[1] - lo[1] + 1) + " x " + (hi[2] - lo[2] + 1) + ", " + list.size() + " blocos. O limite é 121 de lado e 40 mil blocos.");
         for (var c : cloth) area += c[3] * c[4];
         var bow = o.has("proa") ? Direction.byName(o.get("proa").getAsString()) : Direction.NORTH;
         return new Hull(id, o.has("titulo") ? o.get("titulo").getAsString() : id.replace('_', ' '), o.has("texto") ? o.get("texto").getAsString() : "", o.has("preco") ? o.get("preco").getAsInt() : Math.max(100_000, list.size() * 900),
-                bow == null || bow.getAxis().isVertical() ? Direction.NORTH : bow, o.has("linha") ? o.get("linha").getAsInt() : lo[1] + (o.has("agua") ? o.get("agua").getAsInt() : 2), List.copyOf(list), new BlockPos(lo[0], lo[1], lo[2]), new BlockPos(hi[0], hi[1], hi[2]), bearing, anchor, cloth.size(), area, cloth, o.has("cor") ? o.get("cor").getAsInt() : 0xFFF1D5);
+                bow == null || bow.getAxis().isVertical() ? Direction.NORTH : bow, o.has("linha") ? o.get("linha").getAsInt() : lo[1] + (o.has("agua") ? o.get("agua").getAsInt() : 2), List.copyOf(list), new BlockPos(lo[0], lo[1], lo[2]), new BlockPos(hi[0], hi[1], hi[2]), bearing, anchor, cloth.size(), area, cloth, o.has("cor") ? o.get("cor").getAsInt() : 0xFFF1D5, mark, own, own ? List.copyOf(extras) : List.of());
     }
 
     static Hull offer(int slot) {
@@ -226,6 +278,7 @@ final class FbPort {
 
     private static List<BlockPos> stamp(ServerLevel level, Hull h, Rotation r, BlockPos origin, int open) {
         var out = new ArrayList<BlockPos>(h.blocks.size());
+        var drums = new HashMap<UUID, UUID>(); // cada copia tem seus proprios guinchos
         for (var p : h.blocks) {
             var at = origin.offset(spin(p.at, r));
             var state = p.state.rotate(level, at, r);
@@ -238,6 +291,8 @@ final class FbPort {
             var be = level.getBlockEntity(at);
             if (be == null) continue;
             var nbt = p.nbt.copy();
+            if (open == 60) LOOT.forEach(nbt::remove); // vitrine nao entrega carga
+            if (nbt.hasUUID("DrumId")) nbt.putUUID("DrumId", drums.computeIfAbsent(nbt.getUUID("DrumId"), k -> UUID.randomUUID()));
             if (nbt.contains("winch")) {
                 int[] v = nbt.getIntArray("winch").length == 3 ? nbt.getIntArray("winch") : ints(nbt.get("winch"));
                 nbt.remove("winch");
@@ -254,6 +309,26 @@ final class FbPort {
         return out;
     }
 
+    /** Cola do Create, quadros e molduras do navio do autor. O Sable leva junto quando monta. */
+    private static void extras(ServerLevel level, Hull h, Rotation r, BlockPos origin) {
+        for (var e : h.extras) {
+            var pos = e.getList("pos", 6); var cell = e.getList("blockPos", 3);
+            var nbt = e.getCompound("nbt").copy();
+            nbt.remove("UUID");
+            var v = StructureTemplate.transform(new net.minecraft.world.phys.Vec3(pos.getDouble(0), pos.getDouble(1), pos.getDouble(2)), net.minecraft.world.level.block.Mirror.NONE, r, BlockPos.ZERO).add(origin.getX(), origin.getY(), origin.getZ());
+            var list = new ListTag();
+            for (double d : new double[]{v.x, v.y, v.z}) list.add(net.minecraft.nbt.DoubleTag.valueOf(d));
+            nbt.put("Pos", list);
+            var tile = origin.offset(spin(new BlockPos(cell.getInt(0), cell.getInt(1), cell.getInt(2)), r));
+            nbt.putInt("TileX", tile.getX()); nbt.putInt("TileY", tile.getY()); nbt.putInt("TileZ", tile.getZ());
+            net.minecraft.world.entity.EntityType.create(nbt, level).ifPresent(x -> {
+                float yaw = x.rotate(r) + x.mirror(net.minecraft.world.level.block.Mirror.NONE) - x.getYRot();
+                x.moveTo(v.x, v.y, v.z, yaw, x.getXRot());
+                level.addFreshEntity(x);
+            });
+        }
+    }
+
     private static int[] ints(net.minecraft.nbt.Tag t) {
         if (t instanceof net.minecraft.nbt.CollectionTag<?> l) { var v = new int[l.size()]; for (int i = 0; i < v.length; i++) v[i] = ((net.minecraft.nbt.NumericTag) l.get(i)).getAsInt(); return v; }
         return new int[3];
@@ -261,13 +336,20 @@ final class FbPort {
 
     /** Vaga livre na agua perto daqui: {centro, proa}, ou null. */
     static Object[] berth(ServerLevel level, BlockPos near, Hull h, int from, int to) {
-        int sea = level.getSeaLevel(), depth = h.draft() + 2, half = h.length() / 2 + 2, side = h.beam() / 2 + 2, tall = h.tall();
+        int depth = h.draft() + 2, half = h.length() / 2 + 2, side = h.beam() / 2 + 2, tall = h.tall();
+        // O navio do autor desce virado como foi construido, quando couber: menos pecas para girar.
+        if (h.own) for (var bow : new Direction[]{h.bow, h.bow.getOpposite()}) { var at = berth(level, near, h, from, to, depth, half, side, tall, new Direction[]{bow}); if (at != null) return at; }
+        return berth(level, near, h, from, to, depth, half, side, tall, new Direction[]{Direction.SOUTH, Direction.EAST});
+    }
+
+    private static Object[] berth(ServerLevel level, BlockPos near, Hull h, int from, int to, int depth, int half, int side, int tall, Direction[] bows) {
+        int sea = level.getSeaLevel();
         Object[] best = null;
         double close = Double.MAX_VALUE;
         for (int dx = -to; dx <= to; dx += 4) for (int dz = -to; dz <= to; dz += 4) {
             double d = Math.hypot(dx, dz);
             if (d < from || d > to || d >= close) continue;
-            for (var bow : new Direction[]{Direction.SOUTH, Direction.EAST}) {
+            for (var bow : bows) {
                 int rx = bow.getAxis() == Direction.Axis.X ? half : side, rz = bow.getAxis() == Direction.Axis.X ? side : half;
                 if (!clear(level, near.getX() + dx, near.getZ() + dz, rx, rz, sea, depth, tall)) continue;
                 if (!fits(level, h, new BlockPos(near.getX() + dx, sea, near.getZ() + dz), bow)) continue;
@@ -322,7 +404,16 @@ final class FbPort {
         var sea = origin(h, r, center, level.getSeaLevel());
         for (var b : h.blocks) if (!level.isEmptyBlock(sky.offset(spin(b.at, r)))) return "O céu sobre o cais está ocupado.";
         var cells = stamp(level, h, r, sky, 0);
+        extras(level, h, r, sky);
         return FbYard.assemble(p, h, cells, sky, sea) ? null : "O estaleiro não conseguiu montar o casco.";
+    }
+
+    /** Solta o navio do menu de debug na agua mais perto de quem testa. */
+    static String trial(ServerPlayer p, Hull h) {
+        String fail = launch(p, h, p.blockPosition());
+        if (fail != null) return fail.startsWith("Não há vaga") ? "Não achei água livre e funda a menos de cem passos. Vá para perto do mar aberto e teste de novo." : fail;
+        FbNet.send(p, "porto_feito", FbNet.tag("n", h.title, "x", moored.getX(), "z", moored.getZ()));
+        return null;
     }
 
     // ---- Vitrine e doca ----------------------------------------------------------------------------------------------------
@@ -375,7 +466,7 @@ final class FbPort {
         var h = offer(slot);
         if (h == null) return false;
         var old = quay.data.getCompound(SLOTS[slot]);
-        if (old.getString("id").equals(h.id)) return false;
+        if (old.getString("id").equals(h.id) && old.getString("m").equals(h.mark)) return false;
         long now = level.getGameTime();
         if (old.getLong("tenta") > now) return false;
         int sea = level.getSeaLevel(), sign = (int) SHOW[slot][0];
@@ -393,7 +484,7 @@ final class FbPort {
         var cells = new HashSet<Long>();
         for (var b : stamp(level, h, r, origin, 60)) cells.add(b.asLong());
         dry(level, cells, origin.offset(spin(h.min, r)), origin.offset(spin(h.max, r)), sea);
-        var t = FbNet.tag("id", h.id);
+        var t = FbNet.tag("id", h.id, "m", h.mark);
         t.put("c", new LongArrayTag(cells.stream().mapToLong(v -> v).toArray()));
         quay.data.put(SLOTS[slot], t);
         quay.guard = null;
@@ -528,6 +619,16 @@ final class FbPort {
         FbNet.onServer("porto_casco", (p, t) -> {
             var h = offer(Math.clamp(t.getInt("s"), 0, 3));
             if (h == null || clerk(p, SmpNpcEntity.Role.ARMADOR) == null) return;
+            var out = model(h);
+            out.putInt("s", t.getInt("s"));
+            FbNet.send(p, "porto_casco", out);
+        });
+        FbNet.onServer("porto_compra", (p, t) -> buy(p, Math.clamp(t.getInt("s"), 0, 3), t.getString("id")));
+        FbOwnShips.init();
+    }
+
+    /** O casco em miniatura que a tela desenha. */
+    static CompoundTag model(Hull h) {
             var pal = new LinkedHashMap<BlockState, Integer>();
             var v = new int[h.blocks.size()];
             int i = 0;
@@ -536,11 +637,9 @@ final class FbPort {
             pal.keySet().forEach(s -> names.add(net.minecraft.nbt.NbtUtils.writeBlockState(s)));
             var cloth = new ListTag();
             for (var c : h.cloth) cloth.add(new net.minecraft.nbt.IntArrayTag(new int[]{c[0] - h.min.getX(), c[1] - h.min.getY(), c[2] - h.min.getZ(), c[3], c[4]}));
-            var out = FbNet.tag("s", t.getInt("s"), "proa", h.bow.get2DDataValue(), "cor", h.color, "linha", h.waterline - h.min.getY());
+            var out = FbNet.tag("proa", h.bow.get2DDataValue(), "cor", h.color, "linha", h.waterline - h.min.getY());
             out.put("p", names); out.putIntArray("b", v); out.put("v", cloth);
-            FbNet.send(p, "porto_casco", out);
-        });
-        FbNet.onServer("porto_compra", (p, t) -> buy(p, Math.clamp(t.getInt("s"), 0, 3), t.getString("id")));
+            return out;
     }
 
     static SmpNpcEntity clerk(ServerPlayer p, SmpNpcEntity.Role role) {

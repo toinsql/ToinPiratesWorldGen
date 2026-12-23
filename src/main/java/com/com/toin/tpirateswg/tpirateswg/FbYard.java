@@ -12,6 +12,7 @@ import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -101,6 +102,60 @@ final class FbYard {
         return true;
     }
 
+    private record Trial(ServerSubLevel ship, FbPort.Hull hull, UUID who, double y, long born, java.util.Set<UUID> before) {}
+    private static final List<Trial> TRIALS = new ArrayList<>();
+
+    /** Teste do menu de navios: some com o teste anterior da mesma pessoa e acompanha este ate assentar. */
+    static void clearTrial(ServerPlayer p) {
+        var c = SubLevelContainer.getContainer(p.serverLevel());
+        if (c == null) return;
+        for (var s : List.copyOf(c.getAllSubLevels())) {
+            if (!(s instanceof ServerSubLevel ship) || ship.isRemoved() || ship.getUserDataTag() == null || !ship.getUserDataTag().hasUUID("fb_teste") || !ship.getUserDataTag().getUUID("fb_teste").equals(p.getUUID())) continue;
+            for (var part : List.copyOf(FbShips.Hull.parts(ship))) if (!part.isRemoved()) c.removeSubLevel(part, dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason.REMOVED);
+            if (!ship.isRemoved()) c.removeSubLevel(ship, dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason.REMOVED);
+        }
+        TRIALS.removeIf(t -> t.who.equals(p.getUUID()));
+    }
+
+    static java.util.Set<UUID> present(ServerLevel level) {
+        var out = new java.util.HashSet<UUID>();
+        for (var s : SubLevelContainer.getContainer(level).getAllSubLevels()) out.add(s.getUniqueId());
+        return out;
+    }
+
+    static void watch(ServerPlayer p, FbPort.Hull h, java.util.Set<UUID> before) {
+        if (FITTING.isEmpty()) return;
+        var f = FITTING.getLast();
+        var tag = f.ship.getUserDataTag();
+        tag.putUUID("fb_teste", p.getUUID());
+        f.ship.setUserDataTag(tag);
+        TRIALS.add(new Trial(f.ship, h, p.getUUID(), f.ship.logicalPose().position().y, p.level().getGameTime(), before));
+    }
+
+    private static void trials(ServerLevel level) {
+        for (var t : List.copyOf(TRIALS)) {
+            if (t.ship.getLevel() != level || !t.ship.isRemoved() && level.getGameTime() - t.born < 240) continue;
+            TRIALS.remove(t);
+            var p = level.getServer().getPlayerList().getPlayer(t.who);
+            if (p == null || t.ship.isRemoved()) continue;
+            double up = t.ship.logicalPose().orientation().transform(new Vector3d(0, 1, 0)).y;
+            String all;
+            try { all = (String) Class.forName("com.toin.piratesableseas.hull.NavalPhysics").getMethod("report", ServerLevel.class, ServerSubLevel.class, boolean.class).invoke(null, level, t.ship, false); }
+            catch (ReflectiveOperationException | RuntimeException e) { all = "Sem medida do casco"; }
+            // Pedacos que nasceram depois do lancamento e nao estao presos a ele: blocos soltos no arquivo.
+            var tied = FbShips.Hull.parts(t.ship);
+            int loose = 0;
+            for (var s : List.copyOf(SubLevelContainer.getContainer(level).getAllSubLevels())) {
+                if (!(s instanceof ServerSubLevel x) || x == t.ship || x.isRemoved() || t.before.contains(x.getUniqueId()) || tied.contains(x) || new Vector3d(x.logicalPose().position()).distance(t.ship.logicalPose().position()) > 80) continue;
+                var mark = x.getUserDataTag() == null ? new CompoundTag() : x.getUserDataTag();
+                mark.putUUID("fb_teste", t.who);
+                x.setUserDataTag(mark);
+                loose++;
+            }
+            FbOwnShips.result(p, t.hull, loose, t.y - t.ship.logicalPose().position().y, up, all.replace('\n', ' '));
+        }
+    }
+
     /** Para o teste: velas abertas, a pessoa no timao. */
     static boolean anchored = true;
     static void crew(ServerPlayer p) {
@@ -138,11 +193,21 @@ final class FbYard {
             each(ship, (b, e) -> { if (e instanceof MechanicalBearingBlockEntity m) {
                 var c = m.getMovedContraption();
                 out.append(String.format(java.util.Locale.ROOT, "mancal %s giro %.1f pas %d em %.1f | ", m.isRunning(), m.getInterpolatedAngle(1), c == null ? -1 : c.getContraption().getBlocks().size(), ship.logicalPose().transformPosition(new Vector3d(b.getX() + .5, b.getY(), b.getZ() + .5)).y));
+                try {
+                    var h = Class.forName("com.toin.piratesableseas.compat.aeronautics.SableSubLevelHandler");
+                    var pt = ship.logicalPose().transformPosition(new Vector3d(b.getX() + .5, b.getY() - 1.5, b.getZ() + .5));
+                    var w = h.getMethod("floodWaterSurface", ServerLevel.class, double.class, double.class, double.class, long.class).invoke(null, level(ship), pt.x, pt.y, pt.z, level(ship).getGameTime());
+                    var vel = h.getMethod("getVelocityAtWorldPoint", ServerLevel.class, BlockPos.class, Vector3d.class).invoke(null, level(ship), b, pt);
+                    var spin = RigidBodyHandle.of(ship).getAngularVelocity(new Vector3d());
+                    out.append(String.format(java.util.Locale.ROOT, "tick %d agua %.2f pa %.2f vel %s giro/s %.2f | ", level(ship).getGameTime(), (Double) w, pt.y, vel, Math.toDegrees(spin.y)));
+                } catch (ReflectiveOperationException x) { out.append(x); }
             } });
             out.append(String.format(java.util.Locale.ROOT, "proa %.1f roda %.1f em %.1f %.1f %.1f", Math.toDegrees(Math.atan2(-v.x, v.z)), be.saveWithoutMetadata(p.registryAccess()).getFloat("Angle"), pos.x, pos.y, pos.z));
         });
         return out.toString();
     }
+
+    private static ServerLevel level(ServerSubLevel ship) { return (ServerLevel) ship.getLevel(); }
 
     static void each(ServerSubLevel ship, BiConsumer<BlockPos, BlockEntity> run) {
         var plot = ship.getPlot();
@@ -156,6 +221,7 @@ final class FbYard {
 
     /** Depois de o navio assentar: prende o leme ao mancal, liga a ancora ao cabrestante e solta. */
     static void fit(ServerLevel level) {
+        if (!TRIALS.isEmpty()) trials(level);
         if (FITTING.isEmpty()) return;
         long now = level.getGameTime();
         for (var f : List.copyOf(FITTING)) {

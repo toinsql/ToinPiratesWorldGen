@@ -130,6 +130,40 @@ class Ship:
                 s.put(k, max(set(full), key=full.count) if full else 'minecraft:spruce_planks' if s.id == 'chalupa' else 'minecraft:dark_oak_planks')
         left, hold = fb_vazamento.plugs(s, WATER[s.id] + DRY[s.id])
         print('  casco', s.id, 'tampoes', count, 'sobra', len(left), 'porao', hold)
+    def wood(s, k):
+        near = [s.B.get((k[0] + d[0], k[1] + d[1], k[2] + d[2]), '') for d in fb_vazamento.D]
+        full = sorted(v for v in near if v.split('[')[0].endswith(('planks', 'log', 'wood', 'bricks')))
+        return max(sorted(set(full)), key=full.count) if full else 'minecraft:spruce_planks' if s.id == 'chalupa' else 'minecraft:dark_oak_planks'
+    def balance(s, gm, edge=2):
+        """Tampa o que ficaria debaixo d'agua, esvazia miolo macico do lado fundo e poe lastro de pedra no lado raso, ate o navio boiar reto."""
+        import fb_casco; add = fb_vazamento.add; put = hollow = stone = 0
+        for turn in range(40):
+            h = fb_casco.Hull(s); low = {p for y, p, d in h.frestas if y < h.w + edge and d[1] <= 0 or y < h.w + .6}
+            if low:
+                for p in low: s.put(p, s.wood(p)); put += 1
+                continue
+            if abs(h.list) < .8 and abs(h.trim) < .8 and h.gm >= gm: break
+            # Lado fundo = para onde o empuxo falta. e = momento que sobra, em massa x bloco.
+            ex, ez = h.ex, h.ez; f = h.f; moves = []
+            for k, v in s.B.items():
+                n = fb_casco.name(v)
+                if k in s.nbt or not n.endswith(('planks', 'log', 'wood')): continue
+                lx, lz = k[0] + .5 - f[0], k[2] + .5 - f[1]
+                hid = all(add(k, d) in s.B and fb_casco.solid(s.B[add(k, d)]) and fb_casco.props(s.B[add(k, d)])[3] == 1 for d in fb_vazamento.D)
+                under = k[1] + 1.2 < h.w and any(add(k, d) not in s.B and not h.dentro(add(k, d)) for d in fb_vazamento.D[:4] + ((0, -1, 0),))
+                for kind, dm in [(1, -fb_casco.props(v)[0])] * int(hid) + [(2, 1.5)] * int(under):
+                    # Quanto a jogada corrige, na proporcao do que falta em cada eixo.
+                    gain = (dm * lx * ex / 6 + dm * lz * ez) / (abs(ex) / 6 + abs(ez) + 1e-9); lift = dm * (h.g[1] - k[1] - .5)
+                    if abs(h.list) >= .8 or abs(h.trim) >= .8: score = gain / abs(dm) + (.15 * lift if h.gm < gm else 0)
+                    else: score = lift - 2 * abs(dm * lx) - .3 * abs(dm * lz)
+                    moves.append((score, k, kind))
+            moves.sort(key=lambda m: (-m[0], m[1])); done = 0
+            for score, k, kind in moves[:10]:
+                if score <= 0 or k not in s.B: continue
+                if kind == 1 and all(add(k, d) in s.B for d in fb_vazamento.D): del s.B[k]; hollow += 1; done += 1
+                elif kind == 2: s.put(k, 'minecraft:blackstone'); stone += 1; done += 1
+            if not done: break
+        print('  casco', s.id, 'tampas', put, 'ocos', hollow, 'lastro', stone, 'voltas', turn, '|', fb_casco.Hull(s).line())
     def save(s):
         gone = [list(k) for k, v in s.src.items() if not v.startswith(('minecraft:air', 'minecraft:water')) and k not in s.B]
         pal, seta = [], []
@@ -187,7 +221,13 @@ def build():
         for z in (0, 1): d.B.pop((9, y, z), None)
     d.helm(9, 2, 13, 4, [(9, y, z) for y in range(0, 4) for z in (2, 1)])
     d.keel(-1, [(9, z) for z in (8, 11, 14, 17, 20, 23)]); d.anchor(12, 8, 38); out.append(d)
-    for s in out: s.seal(); s.save()
+    # A chalupa ganha amurada fechada em volta do conves inteiro.
+    foot = {(x, z) for x, y, z in a.B if y == 3 and -1 <= x <= 9 and z <= 16} | {(4, z) for z in range(17)}
+    foot |= {(x, z) for x in range(1, 8) for z in range(3, 13)}
+    for x, z in sorted(foot):
+        k = (x, 4, z); v = a.B.get(k, '')
+        if any((x + i, z + j) not in foot for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))) and (not v or 'slab' in v) and k not in a.nbt: a.put(k, 'minecraft:spruce_planks')
+    for s, gm in zip(out, (.8, .8, .8, .8)): s.seal(); s.balance(gm); s.save()
     return out
 
 def preview(ships, path):

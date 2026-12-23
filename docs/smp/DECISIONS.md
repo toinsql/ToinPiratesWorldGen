@@ -304,3 +304,11 @@ Tudo fica atrás de `islets: true` no atlas SMP. Mundos já criados não têm es
 - **O servidor não gera chunk para a vista.** Ele estima o relevo em segundo plano, e o cliente guarda a silhueta real do que já visitou.
 - **Portal do Nether comum não acende** nesses mundos: o Inferno só se alcança pelo Vulcão.
 - **Ainda não filtrados:** trocas de aldeão e o loot da dimensão do End.
+
+## 23/12/2026 · Navios do porto e frutas
+
+- **O autor constrói os navios funcionais.** Fala literal: "Eu mesmo construo o navio funcional. So adicione um menu de debug pra eu mandar os .nbt". Os quatro cascos feitos por `tools/fb_navios.py` são provisórios. Não gastar mais tempo neles.
+- **Menu de debug:** `/floodborn navios` (administração). Arrasta-se o `.nbt` para a janela ou usa-se Escolher arquivo. Arquivos em `config/tpirateswg/navios`; mandar de novo com o mesmo nome atualiza o navio. Tirar move para a subpasta `apagados`.
+- **Vagas:** pequeno, médio, grande, oferta (rodízio) ou guardado. Sem navio do autor na vaga, volta o provisório.
+- **Sable Seas 0.5.0** é a versão com que testamos e a que vai no pacote.
+- **Frutas** só saem de tesouro. As raras pesam mais que as míticas e a distância melhora a sorte. Na morte final a fruta volta ao mundo; quem é trazido de volta recupera a sua se ninguém a comeu.
