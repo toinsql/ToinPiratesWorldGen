@@ -1871,3 +1871,7 @@ Guia de como cada parte funciona e onde se edita: [docs/smp/MUNDO_VIVO.md](docs/
 ### Não conferido
 - 9 dos 11 tipos de missão não foram jogados do começo ao fim. As demais ilhas não foram visitadas uma a uma nesta entrega.
 - Mais de um jogador ao mesmo tempo, e som ouvido por alguém (o teste só confirma o que toca).
+
+## 23/12/2026 · principal · Plano do Horizonte
+
+Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HORIZONTE_PLANO.md`. Conferidos licenças, mods repetidos e pontos do código que mudam. Nada implementado: o autor pediu para aprovar as sugestões antes.

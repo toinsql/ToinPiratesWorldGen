@@ -1,3 +1,5 @@
+**23/12/2026 · Etapa seguinte: Horizonte e progressão.** Ler `docs/smp/HORIZONTE_PLANO.md` e `docs/smp/PEDIDO_HORIZONTE.md`. Aguardando a resposta do autor antes de implementar.
+
 **23/12/2026 · MUNDO VIVO: GENTE, MISSÕES, CLIMA LOCAL, MARES, PESCA, MAPAS E SONS.** Branch `codex/principal-ceu-inferno`, sem push. Como cada sistema funciona e onde se edita: [MUNDO_VIVO.md](MUNDO_VIVO.md). Origem de sons e skins: [CREDITOS.md](CREDITOS.md). Decisões em DECISIONS.md e resultados no fim do PROGRESS.md, mesma data.
 - **Pack:** 230 JARs com Sable Seas 0.4.0, Pirate Maps, Reel and Ripple, Cinematic Interaction e Cinematic Delight. O Pirate Maps precisa da exceção do Corpse em `config/fml.toml` (ver MUNDO_VIVO).
 - **Testes:** `smp_qa.py client --survive cena_ceu_mar_gente_missao_colheita_pesca_som`, de preferência dois ou três grupos por vez.
