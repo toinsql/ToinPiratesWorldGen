@@ -23,13 +23,17 @@
     "StudioListPoolAccessor",
     "StudioPoolElementAccessor",
     "StudioTemplatePieceAccessor",
-    "UnloadLoopMixin"
+    "UnloadLoopMixin", "EntityUnloadMixin",
+    "ReriOfferMixin", "ReriCounterMixin", "ReriVillagerMixin",
+    "HelmWindMixin", "HelmSpeedMixin", "HelmTurnMixin", "HullPatchMixin",
+    "ChartInkMixin", "ChartArtMixin", "ChartQuillMixin", "ChartCostMixin", "ChartSightMixin"
   ],
   "client": [
+    "ChartNamesMixin", "CloudsMixin", "OwnSkinMixin",
     "SeaGlowMixin",
     "SeaGlowEndMixin",
     "NpcRenderMixin",
-    "TalkCameraMixin", "TalkHandMixin",
+    "TalkCameraMixin", "GestureMixin", "GestureBodyMixin", "TalkHandMixin",
     "EclipseLightMixin",
     "ClientUnloadMixin",
     "HellLightMixin",

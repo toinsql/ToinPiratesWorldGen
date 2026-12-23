@@ -1,0 +1,2190 @@
+{
+"alexscaves:abyssal_ruins": [
+"oceano",
+"Ruínas submersas"
+],
+"alexscaves:acid_pit": [
+"caverna",
+"Masmorra ácida"
+],
+"alexscaves:cake_cave": [
+"caverna",
+"Masmorra de bolo"
+],
+"alexscaves:dino_bowl": [
+"arvore",
+"Vale dos dinossauros"
+],
+"alexscaves:donut_arch": [
+"arco",
+"Arco de rosquinha"
+],
+"alexscaves:ferrocave": [
+"caverna",
+"Caverna magnética"
+],
+"alexscaves:forlorn_bridge": [
+"arco",
+"Ponte esquecida"
+],
+"alexscaves:forlorn_canyon": [
+"caverna",
+"Masmorra esquecida"
+],
+"alexscaves:gingerbread_town": [
+"vila",
+"Vila de gengibre"
+],
+"alexscaves:licowitch_tower": [
+"torre",
+"Torre da bruxa do alcaçuz"
+],
+"alexscaves:ocean_trench": [
+"oceano",
+"Ruínas submersas"
+],
+"alexscaves:soda_bottle": [
+"santuario",
+"Garrafa de refrigerante"
+],
+"alexscaves:underground_cabin": [
+"casa",
+"Cabana subterrânea"
+],
+"alexscaves:volcano": [
+"vulcao",
+"Vulcão do vulcão"
+],
+"aquamirae:pirate_outpost": [
+"castelo",
+"Posto pirata"
+],
+"aquamirae:pirate_shelter": [
+"casa",
+"Casa pirata"
+],
+"aquamirae:pirate_ship": [
+"navio",
+"Navio pirata"
+],
+"aquamirae:shipwreck": [
+"naufragio",
+"Naufrágio"
+],
+"aquamirae:surface/arch": [
+"arco",
+"Arco de gelo"
+],
+"aquamirae:surface/spiral": [
+"casa",
+"Espiral de gelo"
+],
+"betteroceanmonuments:ocean_monument": [
+"oceano",
+"Monumento"
+],
+"biomeswevegone:abandoned_prairie_house": [
+"ruina",
+"Ruínas abandonadas da pradaria"
+],
+"biomeswevegone:aspen_manor_1": [
+"castelo",
+"Solar"
+],
+"biomeswevegone:aspen_manor_2": [
+"castelo",
+"Solar"
+],
+"biomeswevegone:bog_trial": [
+"caverna",
+"Masmorra"
+],
+"biomeswevegone:dripstone_arch": [
+"arco",
+"Arco de espeleotemas"
+],
+"biomeswevegone:ironwood_gour_plateau": [
+"arvore",
+"Árvore antiga"
+],
+"biomeswevegone:large_cold_lake": [
+"casa",
+"Lagoa grande das águas frias"
+],
+"biomeswevegone:lush_arch": [
+"arco",
+"Arco verdejante"
+],
+"biomeswevegone:prairie_house": [
+"casa",
+"Casa da pradaria"
+],
+"biomeswevegone:red_rock_arch": [
+"arco",
+"Arco vermelho"
+],
+"biomeswevegone:rugged_fossil": [
+"osso",
+"Fóssil"
+],
+"biomeswevegone:sharpened_rock": [
+"arco",
+"Formação de pedra"
+],
+"biomeswevegone:village/forgotten": [
+"vila",
+"Vila esquecida"
+],
+"biomeswevegone:village/pumpkin_patch": [
+"vila",
+"Vila das abóboras"
+],
+"biomeswevegone:village/red_rock": [
+"vila",
+"Vila vermelha"
+],
+"biomeswevegone:village/salem": [
+"vila",
+"Vila de Salém"
+],
+"biomeswevegone:village/skyris": [
+"vila",
+"Vila dos skyris"
+],
+"biomeswevegone:village/swamp": [
+"vila",
+"Vila do pântano"
+],
+"brazil_legends:cuca_hut": [
+"casa",
+"Cabana da Cuca"
+],
+"brazil_legends:lost_cathedral": [
+"templo",
+"Catedral perdida"
+],
+"brazil_legends:saci_deposit": [
+"santuario",
+"Esconderijo do Saci"
+],
+"cataclysm:abandoned_spire": [
+"torre",
+"Pináculo abandonado"
+],
+"cataclysm:abandoned_temple": [
+"templo",
+"Templo abandonado"
+],
+"cataclysm:abandoned_village": [
+"vila",
+"Vila abandonada"
+],
+"cataclysm:acropolis": [
+"castelo",
+"Acrópole"
+],
+"cataclysm:amethyst_nest": [
+"mina",
+"Ninho de ametista"
+],
+"cataclysm:ancient_factory": [
+"mina",
+"Fábrica antiga"
+],
+"cataclysm:burning_arena": [
+"arena",
+"Arena em chamas"
+],
+"cataclysm:cursed_pyramid": [
+"piramide",
+"Pirâmide amaldiçoada"
+],
+"cataclysm:desert_occupied_village": [
+"vila",
+"Vila ocupada do deserto"
+],
+"cataclysm:desert_site": [
+"casa",
+"Casa do deserto"
+],
+"cataclysm:desert_temple": [
+"piramide",
+"Templo do deserto"
+],
+"cataclysm:frosted_prison": [
+"prisao",
+"Prisão congelada"
+],
+"cataclysm:ruined_citadel": [
+"castelo",
+"Cidadela em ruínas"
+],
+"cataclysm:soul_black_smith": [
+"mina",
+"Ferreiro das almas"
+],
+"cataclysm:sunken_city": [
+"oceano",
+"Cidade afundada"
+],
+"create_ltab:big_windmill": [
+"moinho",
+"Grande moinho"
+],
+"create_ltab:birch_structures": [
+"ruina",
+"Ruínas das bétulas"
+],
+"create_ltab:cave_ruins": [
+"caverna",
+"Masmorra da caverna"
+],
+"create_ltab:cherry_house": [
+"casa",
+"Casa das cerejeiras"
+],
+"create_ltab:dark_forest_house": [
+"casa",
+"Casa sombria da floresta"
+],
+"create_ltab:dungeon_desert": [
+"caverna",
+"Masmorra do deserto"
+],
+"create_ltab:dungeon_jungle": [
+"caverna",
+"Masmorra da selva"
+],
+"create_ltab:dungeon_plains": [
+"caverna",
+"Masmorra da planície"
+],
+"create_ltab:dungeon_snow": [
+"caverna",
+"Masmorra da neve"
+],
+"create_ltab:grot": [
+"caverna",
+"Masmorra"
+],
+"create_ltab:jungle_well": [
+"santuario",
+"Poço da selva"
+],
+"create_ltab:kings_castle": [
+"castelo",
+"Castelo do rei"
+],
+"create_ltab:mangrove_structures": [
+"ruina",
+"Ruínas do mangue"
+],
+"create_ltab:nether_roof_house": [
+"casa",
+"Casa do Nether"
+],
+"create_ltab:not__junos_house": [
+"casa",
+"A casa que não é da Juno"
+],
+"create_ltab:oak_house": [
+"casa",
+"Casa dos carvalhos"
+],
+"create_ltab:oil_rig": [
+"navio",
+"Plataforma de petróleo"
+],
+"create_ltab:pillage": [
+"ruina",
+"Ruínas"
+],
+"create_ltab:plains_small": [
+"ruina",
+"Ruínas pequenas da planície"
+],
+"create_ltab:quarry": [
+"mina",
+"Pedreira"
+],
+"create_ltab:railroad": [
+"mina",
+"Estrada de ferro"
+],
+"create_ltab:ruins": [
+"ruina",
+"Ruínas"
+],
+"create_ltab:sand_house": [
+"casa",
+"Casa da areia"
+],
+"create_ltab:snow_fort": [
+"castelo",
+"Forte da neve"
+],
+"create_ltab:spruce_structures": [
+"ruina",
+"Ruínas dos abetos"
+],
+"create_ltab:the_bunker": [
+"castelo",
+"O abrigo"
+],
+"create_ltab:thecastle": [
+"castelo",
+"O castelo"
+],
+"create_ltab:water_pre": [
+"ruina",
+"Ruínas"
+],
+"dungeons_arise:abandoned_temple": [
+"templo",
+"Templo abandonado"
+],
+"dungeons_arise:aviary": [
+"casa",
+"Aviário"
+],
+"dungeons_arise:bandit_towers": [
+"torre",
+"Torre dos bandidos"
+],
+"dungeons_arise:bandit_village": [
+"vila",
+"Vila dos bandidos"
+],
+"dungeons_arise:bathhouse": [
+"casa",
+"Casa de banhos"
+],
+"dungeons_arise:ceryneian_hind": [
+"santuario",
+"Corça de Cerineia"
+],
+"dungeons_arise:coliseum": [
+"arena",
+"Coliseu"
+],
+"dungeons_arise:fishing_hut": [
+"casa",
+"Cabana de pesca"
+],
+"dungeons_arise:foundry": [
+"mina",
+"Fundição"
+],
+"dungeons_arise:giant_mushroom": [
+"arvore",
+"Cogumelo gigante gigante"
+],
+"dungeons_arise:greenwood_pub": [
+"casa",
+"Taverna do bosque"
+],
+"dungeons_arise:heavenly_challenger": [
+"navio",
+"Desafiante celestial"
+],
+"dungeons_arise:heavenly_conqueror": [
+"navio",
+"Conquistador celestial"
+],
+"dungeons_arise:heavenly_rider": [
+"navio",
+"Cavaleiro celestial"
+],
+"dungeons_arise:illager_campsite": [
+"tenda",
+"Acampamento dos saqueadores"
+],
+"dungeons_arise:illager_corsair": [
+"navio",
+"Corsário dos saqueadores"
+],
+"dungeons_arise:illager_fort": [
+"castelo",
+"Forte dos saqueadores"
+],
+"dungeons_arise:illager_galley": [
+"navio",
+"Galé dos saqueadores"
+],
+"dungeons_arise:illager_windmill": [
+"moinho",
+"Moinho dos saqueadores"
+],
+"dungeons_arise:infested_temple": [
+"templo",
+"Templo infestado"
+],
+"dungeons_arise:jungle_tree_house": [
+"arvore",
+"Árvore antiga da selva"
+],
+"dungeons_arise:keep_kayra": [
+"castelo",
+"Torreão de Kayra"
+],
+"dungeons_arise:kisegi_sanctuary": [
+"templo",
+"Santuário de Kisegi"
+],
+"dungeons_arise:lighthouse": [
+"farol",
+"Farol"
+],
+"dungeons_arise:mechanical_nest": [
+"mina",
+"Ninho mecânico"
+],
+"dungeons_arise:merchant_campsite": [
+"tenda",
+"Acampamento do mercador"
+],
+"dungeons_arise:mining_complex": [
+"mina",
+"Mina"
+],
+"dungeons_arise:mining_system": [
+"mina",
+"Mina"
+],
+"dungeons_arise:monastery": [
+"templo",
+"Mosteiro"
+],
+"dungeons_arise:mushroom_house": [
+"arvore",
+"Cogumelo gigante"
+],
+"dungeons_arise:mushroom_mines": [
+"mina",
+"Mina dos cogumelos"
+],
+"dungeons_arise:mushroom_village": [
+"vila",
+"Vila dos cogumelos"
+],
+"dungeons_arise:plague_asylum": [
+"prisao",
+"Asilo da peste"
+],
+"dungeons_arise:scorched_mines": [
+"mina",
+"Mina calcinada"
+],
+"dungeons_arise:shiraz_palace": [
+"castelo",
+"Palácio de Shiraz"
+],
+"dungeons_arise:small_blimp": [
+"navio",
+"Dirigível"
+],
+"dungeons_arise:thornborn_towers": [
+"torre",
+"Torre dos espinhos"
+],
+"dungeons_arise:typhon": [
+"navio",
+"Tufão"
+],
+"dungeons_arise:undead_pirate_ship": [
+"naufragio",
+"Naufrágio pirata dos mortos-vivos"
+],
+"dungeons_arise:wishing_well": [
+"santuario",
+"Poço dos desejos"
+],
+"fishermans_haven:lighthouse": [
+"farol",
+"Farol"
+],
+"hopo:underwater/underwater_city": [
+"oceano",
+"Cidade"
+],
+"hopo:underwater/underwater_fossils": [
+"osso",
+"Ossada submersa submersa"
+],
+"hopo:underwater/underwater_small_ruins": [
+"oceano",
+"Ruínas submersas pequenas"
+],
+"hopo:underwater/underwater_warm_small_ruins": [
+"oceano",
+"Ruínas submersas pequenas das águas quentes"
+],
+"hybrid_aquatic:whale_fall": [
+"baleia",
+"Carcaça de baleia"
+],
+"illagerinvasion:firecaller_hut": [
+"casa",
+"Cabana do conjurador de fogo"
+],
+"illagerinvasion:illager_fort": [
+"castelo",
+"Forte dos saqueadores"
+],
+"illagerinvasion:illusioner_tower": [
+"torre",
+"Torre do ilusionista"
+],
+"illagerinvasion:labyrinth": [
+"caverna",
+"Labirinto"
+],
+"illagerinvasion:sorcerer_hut": [
+"casa",
+"Cabana do feiticeiro"
+],
+"irons_spellbooks:ancient_battleground": [
+"arena",
+"Campo de batalha antigo"
+],
+"irons_spellbooks:catacombs": [
+"caverna",
+"Catacumbas"
+],
+"irons_spellbooks:citadel": [
+"castelo",
+"Cidadela"
+],
+"irons_spellbooks:evoker_fort": [
+"castelo",
+"Forte dos invocadores"
+],
+"irons_spellbooks:ice_spider_den": [
+"caverna",
+"Toca da aranha de gelo"
+],
+"irons_spellbooks:impaled_icebreaker": [
+"naufragio",
+"Quebra-gelo empalado"
+],
+"irons_spellbooks:mangrove_hut": [
+"casa",
+"Cabana do mangue"
+],
+"irons_spellbooks:mountain_tower": [
+"torre",
+"Torre da montanha"
+],
+"irons_spellbooks:pyromancer_tower": [
+"torre",
+"Torre do piromante"
+],
+"joshie:sunken_spires/colossuem": [
+"arena",
+"Pináculos afundados"
+],
+"joshie:sunken_spires/conduit_ruins": [
+"oceano",
+"Pináculos do canalizador"
+],
+"joshie:sunken_spires/floating_spikes": [
+"oceano",
+"Pináculos flutuante"
+],
+"joshie:sunken_spires/large_fossil": [
+"osso",
+"Fóssil afundado grande"
+],
+"joshie:sunken_spires/ocean_temple": [
+"oceano",
+"Pináculos"
+],
+"joshie:sunken_spires/prismarine_forge": [
+"oceano",
+"Pináculos de prismarinho"
+],
+"joshie:sunken_spires/prismarine_trial_chamber": [
+"oceano",
+"Pináculos de prismarinho"
+],
+"joshie:sunken_spires/small_fossil": [
+"osso",
+"Fóssil afundado pequeno"
+],
+"joshie:sunken_spires/spires": [
+"oceano",
+"Pináculos"
+],
+"joshie:sunken_spires/sunken_city": [
+"oceano",
+"Cidade"
+],
+"joshie:sunken_spires/trident_shrine": [
+"oceano",
+"Altar do tridente"
+],
+"minecraft:ancient_city": [
+"ruina",
+"Cidade antiga"
+],
+"minecraft:bastion_remnant": [
+"castelo",
+"Bastião"
+],
+"minecraft:buried_treasure": [
+"xis",
+"Tesouro enterrado"
+],
+"minecraft:end_city": [
+"torre",
+"Cidade do End"
+],
+"minecraft:fortress": [
+"castelo",
+"Fortaleza do Nether"
+],
+"minecraft:igloo": [
+"casa",
+"Iglu"
+],
+"minecraft:mansion": [
+"castelo",
+"Mansão da mata"
+],
+"minecraft:mineshaft": [
+"mina",
+"Mina abandonada"
+],
+"minecraft:monument": [
+"casa",
+"Monumento do oceano"
+],
+"minecraft:pillager_outpost": [
+"castelo",
+"Posto dos saqueadores"
+],
+"minecraft:shipwreck": [
+"naufragio",
+"Naufrágio"
+],
+"minecraft:shipwreck_beached": [
+"naufragio",
+"Naufrágio encalhado"
+],
+"minecraft:stronghold": [
+"castelo",
+"Fortaleza do End"
+],
+"minecraft:trial_chambers": [
+"caverna",
+"Câmaras de desafio"
+],
+"minecraft:village_taiga": [
+"vila",
+"Vila da taiga"
+],
+"mowziesmobs:frostmaw_spawn": [
+"caverna",
+"Toca do Frostmaw"
+],
+"mowziesmobs:monastery": [
+"templo",
+"Templo"
+],
+"mowziesmobs:umvuthana_grove": [
+"santuario",
+"Bosque dos umvuthana"
+],
+"mowziesmobs:wrought_chamber": [
+"caverna",
+"Masmorra de ferro forjado"
+],
+"mss:arena": [
+"arena",
+"Arena"
+],
+"mss:birch_river": [
+"casa",
+"Riacho das bétulas"
+],
+"mss:calcite_house": [
+"casa",
+"Casa de calcita"
+],
+"mss:castle_ruin": [
+"castelo",
+"Castelo em ruínas"
+],
+"mss:castle_tower": [
+"castelo",
+"Castelo"
+],
+"mss:cherry_river": [
+"casa",
+"Riacho das cerejeiras"
+],
+"mss:desert_pyramid": [
+"piramide",
+"Pirâmide do deserto"
+],
+"mss:desert_well": [
+"santuario",
+"Poço do deserto"
+],
+"mss:diorite_house": [
+"casa",
+"Casa de diorito"
+],
+"mss:frozen_pond": [
+"casa",
+"Lagoa congelada"
+],
+"mss:jungle": [
+"casa",
+"Casa da selva"
+],
+"mss:large_tower": [
+"torre",
+"Torre grande"
+],
+"mss:leaf_hollow": [
+"caverna",
+"Masmorra"
+],
+"mss:mangrove": [
+"casa",
+"Casa do mangue"
+],
+"mss:muddy_water_hole": [
+"casa",
+"Lagoa"
+],
+"mss:mushroom": [
+"arvore",
+"Cogumelo gigante"
+],
+"mss:nether_portal": [
+"portal",
+"Portal do Nether"
+],
+"mss:palm_island": [
+"arvore",
+"Árvore antiga das palmeiras"
+],
+"mss:red_sand": [
+"casa",
+"Casa vermelha da areia"
+],
+"mss:small_deepslate_house": [
+"casa",
+"Casa pequena de ardósia"
+],
+"mss:small_oak_house": [
+"casa",
+"Casa pequena dos carvalhos"
+],
+"mss:small_pond": [
+"casa",
+"Lagoa pequena"
+],
+"mss:small_tower": [
+"torre",
+"Torre pequena"
+],
+"mss:spruce_huts": [
+"casa",
+"Cabanas dos abetos"
+],
+"mss:taiga": [
+"casa",
+"Casa da taiga"
+],
+"mss:tree_1": [
+"arvore",
+"Árvore antiga"
+],
+"mss:tree_2": [
+"arvore",
+"Árvore antiga"
+],
+"mss:tree_3": [
+"arvore",
+"Árvore antiga"
+],
+"mss:tree_4": [
+"arvore",
+"Árvore antiga"
+],
+"mss:tree_5": [
+"arvore",
+"Árvore antiga"
+],
+"mss:tree_6": [
+"arvore",
+"Árvore antiga"
+],
+"mss:tree_7": [
+"arvore",
+"Árvore antiga"
+],
+"mss:tree_8": [
+"arvore",
+"Árvore antiga"
+],
+"mss:volcano": [
+"vulcao",
+"Vulcão do vulcão"
+],
+"mss:white_house": [
+"casa",
+"Casa branca"
+],
+"mvs:acacia_log_pile": [
+"ruina",
+"Pilha de toras das acácias"
+],
+"mvs:acacia_tree": [
+"arvore",
+"Árvore antiga das acácias"
+],
+"mvs:acacia_well": [
+"santuario",
+"Poço das acácias"
+],
+"mvs:azelea_house": [
+"casa",
+"Casa"
+],
+"mvs:barn": [
+"casa",
+"Celeiro"
+],
+"mvs:beach_bar": [
+"ruina",
+"Ruínas da praia"
+],
+"mvs:bee_dome": [
+"ruina",
+"Redoma"
+],
+"mvs:bench": [
+"ruina",
+"Ruínas"
+],
+"mvs:big_oak_tree": [
+"arvore",
+"Árvore antiga grande dos carvalhos"
+],
+"mvs:birch_log_pile": [
+"ruina",
+"Pilha de toras das bétulas"
+],
+"mvs:birch_tree": [
+"arvore",
+"Árvore antiga das bétulas"
+],
+"mvs:birch_well": [
+"santuario",
+"Poço das bétulas"
+],
+"mvs:blue_stall": [
+"ruina",
+"Barraca"
+],
+"mvs:boulder": [
+"ruina",
+"Ruínas"
+],
+"mvs:campsite": [
+"tenda",
+"Acampamento"
+],
+"mvs:cart": [
+"ruina",
+"Carroça"
+],
+"mvs:cartographer_tower": [
+"torre",
+"Torre"
+],
+"mvs:castle_ruins": [
+"castelo",
+"Castelo em ruínas"
+],
+"mvs:cathedral": [
+"templo",
+"Templo"
+],
+"mvs:cherry_tree": [
+"arvore",
+"Árvore antiga das cerejeiras"
+],
+"mvs:crimson_enchanting_table": [
+"ruina",
+"Ruínas carmesim"
+],
+"mvs:crystal": [
+"ruina",
+"Ruínas"
+],
+"mvs:dark_oak_log_pile": [
+"ruina",
+"Pilha de toras sombria dos carvalhos"
+],
+"mvs:dark_oak_tree": [
+"arvore",
+"Árvore antiga sombria dos carvalhos"
+],
+"mvs:dark_oak_well": [
+"santuario",
+"Poço sombrio dos carvalhos"
+],
+"mvs:dead_tree_acacia": [
+"arvore",
+"Árvore antiga das acácias"
+],
+"mvs:dead_tree_birch": [
+"arvore",
+"Árvore antiga das bétulas"
+],
+"mvs:dead_tree_cherry": [
+"arvore",
+"Árvore antiga das cerejeiras"
+],
+"mvs:dead_tree_dark_oak": [
+"arvore",
+"Árvore antiga sombria dos carvalhos"
+],
+"mvs:dead_tree_jungle": [
+"arvore",
+"Árvore antiga da selva"
+],
+"mvs:dead_tree_mangrove": [
+"arvore",
+"Árvore antiga do mangue"
+],
+"mvs:dead_tree_oak": [
+"arvore",
+"Árvore antiga dos carvalhos"
+],
+"mvs:dead_tree_spruce": [
+"arvore",
+"Árvore antiga dos abetos"
+],
+"mvs:deepslate_house": [
+"casa",
+"Casa de ardósia"
+],
+"mvs:desert_house": [
+"casa",
+"Casa do deserto"
+],
+"mvs:desert_pump": [
+"ruina",
+"Ruínas do deserto"
+],
+"mvs:desert_well": [
+"santuario",
+"Poço do deserto"
+],
+"mvs:diorite_and_deepslate_house": [
+"casa",
+"Casa de diorito"
+],
+"mvs:diorite_tower": [
+"torre",
+"Torre de diorito"
+],
+"mvs:duck": [
+"ruina",
+"Ruínas"
+],
+"mvs:fire_camp": [
+"tenda",
+"Acampamento"
+],
+"mvs:floating_islands": [
+"ruina",
+"Ruínas flutuante"
+],
+"mvs:flower_hole": [
+"ruina",
+"Lagoa das flores"
+],
+"mvs:fox_hut": [
+"casa",
+"Cabana"
+],
+"mvs:gallows": [
+"ruina",
+"Ruínas"
+],
+"mvs:haystack": [
+"ruina",
+"Ruínas"
+],
+"mvs:horse_campsite": [
+"tenda",
+"Acampamento"
+],
+"mvs:horse_pen": [
+"ruina",
+"Ruínas"
+],
+"mvs:house": [
+"casa",
+"Casa"
+],
+"mvs:jungle_log_pile": [
+"ruina",
+"Pilha de toras da selva"
+],
+"mvs:jungle_palm_tree": [
+"arvore",
+"Árvore antiga da selva"
+],
+"mvs:jungle_tower": [
+"torre",
+"Torre da selva"
+],
+"mvs:jungle_tree": [
+"arvore",
+"Árvore antiga da selva"
+],
+"mvs:jungle_well": [
+"santuario",
+"Poço da selva"
+],
+"mvs:lamp_chest": [
+"ruina",
+"Ruínas"
+],
+"mvs:large_cart_1": [
+"ruina",
+"Carroça grande"
+],
+"mvs:large_cart_2": [
+"ruina",
+"Carroça grande"
+],
+"mvs:large_floating_island": [
+"ruina",
+"Ruínas grande flutuante"
+],
+"mvs:large_mushroom": [
+"arvore",
+"Cogumelo gigante grande"
+],
+"mvs:large_warped_tower": [
+"torre",
+"Torre grande distorcida"
+],
+"mvs:lecturn_garden": [
+"ruina",
+"Jardim"
+],
+"mvs:lil_house": [
+"casa",
+"Casa"
+],
+"mvs:log_ruin": [
+"ruina",
+"Ruínas"
+],
+"mvs:medium_bamboo_cart": [
+"ruina",
+"Carroça do bambu"
+],
+"mvs:medium_igloo_1": [
+"casa",
+"Casa"
+],
+"mvs:medium_igloo_2": [
+"casa",
+"Casa"
+],
+"mvs:medium_oak_lantern": [
+"ruina",
+"Lampião dos carvalhos"
+],
+"mvs:mine_with_campsite": [
+"mina",
+"Acampamento"
+],
+"mvs:mud_brick_house_1": [
+"casa",
+"Casa"
+],
+"mvs:mushroom_pond": [
+"arvore",
+"Lagoa"
+],
+"mvs:mushroom_statue": [
+"santuario",
+"Estátua dos cogumelos"
+],
+"mvs:mushroom_well": [
+"santuario",
+"Poço dos cogumelos"
+],
+"mvs:nether_devil": [
+"ruina",
+"Ruínas do Nether"
+],
+"mvs:nether_well": [
+"santuario",
+"Poço do Nether"
+],
+"mvs:oak_log_pile": [
+"ruina",
+"Pilha de toras dos carvalhos"
+],
+"mvs:oak_tree": [
+"arvore",
+"Árvore antiga dos carvalhos"
+],
+"mvs:oak_well": [
+"santuario",
+"Poço dos carvalhos"
+],
+"mvs:ocean_tower": [
+"oceano",
+"Ruínas submersas"
+],
+"mvs:orange_stall": [
+"ruina",
+"Barraca"
+],
+"mvs:out_house": [
+"casa",
+"Casa"
+],
+"mvs:paths": [
+"ruina",
+"Ruínas"
+],
+"mvs:pile": [
+"ruina",
+"Pilha de toras"
+],
+"mvs:pink_stall": [
+"ruina",
+"Barraca"
+],
+"mvs:prismarine_house_1": [
+"oceano",
+"Ruínas submersas de prismarinho"
+],
+"mvs:prismarine_house_2": [
+"oceano",
+"Ruínas submersas de prismarinho"
+],
+"mvs:railway": [
+"ruina",
+"Ruínas"
+],
+"mvs:rare_well": [
+"santuario",
+"Poço"
+],
+"mvs:red_stall": [
+"ruina",
+"Barraca vermelha"
+],
+"mvs:red_tower": [
+"torre",
+"Torre vermelha"
+],
+"mvs:rocky_well": [
+"santuario",
+"Poço"
+],
+"mvs:ruined_beacon": [
+"torre",
+"Torre em ruínas"
+],
+"mvs:shed": [
+"ruina",
+"Ruínas"
+],
+"mvs:small_acacia_lantern": [
+"ruina",
+"Lampião pequeno das acácias"
+],
+"mvs:small_bamboo_lantern": [
+"ruina",
+"Lampião pequeno do bambu"
+],
+"mvs:small_birch_lantern": [
+"ruina",
+"Lampião pequeno das bétulas"
+],
+"mvs:small_campfire_lantern": [
+"ruina",
+"Lampião pequeno"
+],
+"mvs:small_cherry_lantern": [
+"ruina",
+"Lampião pequeno das cerejeiras"
+],
+"mvs:small_copper_well": [
+"santuario",
+"Poço pequeno"
+],
+"mvs:small_dark_oak_lantern": [
+"ruina",
+"Lampião pequeno sombrio"
+],
+"mvs:small_igloo": [
+"casa",
+"Casa pequena"
+],
+"mvs:small_jungle_lantern": [
+"ruina",
+"Lampião pequeno da selva"
+],
+"mvs:small_mangrove_lantern": [
+"ruina",
+"Lampião pequeno do mangue"
+],
+"mvs:small_oak_lantern": [
+"ruina",
+"Lampião pequeno dos carvalhos"
+],
+"mvs:small_oak_pond": [
+"ruina",
+"Lagoa pequena dos carvalhos"
+],
+"mvs:small_pillager_tower": [
+"torre",
+"Torre pequena dos saqueadores"
+],
+"mvs:small_ruin": [
+"ruina",
+"Ruínas pequenas"
+],
+"mvs:small_ship": [
+"navio",
+"Navio pequeno"
+],
+"mvs:small_spruce_lantern": [
+"ruina",
+"Lampião pequeno dos abetos"
+],
+"mvs:small_swamp_house": [
+"casa",
+"Casa pequena do pântano"
+],
+"mvs:small_tower_well": [
+"torre",
+"Poço pequeno"
+],
+"mvs:small_well": [
+"santuario",
+"Poço pequeno"
+],
+"mvs:snowy_dog_hut": [
+"casa",
+"Cabana da neve"
+],
+"mvs:snowy_fossil": [
+"osso",
+"Fóssil da neve"
+],
+"mvs:snowy_well": [
+"santuario",
+"Poço da neve"
+],
+"mvs:spruce_log_pile": [
+"ruina",
+"Pilha de toras dos abetos"
+],
+"mvs:spruce_tree": [
+"arvore",
+"Árvore antiga dos abetos"
+],
+"mvs:spruce_well": [
+"santuario",
+"Poço dos abetos"
+],
+"mvs:statue_ruins": [
+"santuario",
+"Estátua em ruínas"
+],
+"mvs:stone_fountain": [
+"ruina",
+"Fonte de pedra"
+],
+"mvs:stone_pillars": [
+"ruina",
+"Ruínas de pedra"
+],
+"mvs:stone_rock": [
+"arco",
+"Formação de pedra de pedra"
+],
+"mvs:sunzi_gate": [
+"ruina",
+"Ruínas"
+],
+"mvs:tall_house": [
+"casa",
+"Casa"
+],
+"mvs:tree_monument": [
+"arvore",
+"Monumento"
+],
+"mvs:villager_statue": [
+"vila",
+"Estátua"
+],
+"mvs:warped_house": [
+"casa",
+"Casa distorcida"
+],
+"mvs:well": [
+"santuario",
+"Poço"
+],
+"mvs:wheat_grain_bin": [
+"ruina",
+"Ruínas"
+],
+"mvs:windmill": [
+"moinho",
+"Moinho"
+],
+"mvs:wooden_wheat_farm": [
+"casa",
+"Fazenda"
+],
+"nordic_structures:bigvikingeatinghouse": [
+"casa",
+"Salão de banquete viking"
+],
+"nordic_structures:dwarfcavern_1": [
+"caverna",
+"Caverna dos anões"
+],
+"nordic_structures:largevikingvillage": [
+"vila",
+"Grande vila viking"
+],
+"nordic_structures:specialvikinglongboat_1": [
+"casa",
+"Drácar"
+],
+"nordic_structures:specialvikinglongboat_2": [
+"casa",
+"Drácar"
+],
+"nordic_structures:tyrfingrshrine": [
+"santuario",
+"Altar da Tyrfing"
+],
+"nordic_structures:vikingfarm": [
+"casa",
+"Fazenda viking"
+],
+"nordic_structures:vikingfort": [
+"casa",
+"Forte viking"
+],
+"nordic_structures:vikinglongboatboss": [
+"casa",
+"Drácar do chefe"
+],
+"nordic_structures:vikingstatue": [
+"santuario",
+"Estátua viking"
+],
+"nordic_structures:vikingstatuebirch": [
+"santuario",
+"Estátua viking"
+],
+"nordic_structures:vikingstatueplains": [
+"santuario",
+"Estátua viking"
+],
+"nordic_structures:vikingtent": [
+"casa",
+"Tenda viking"
+],
+"nordic_structures:vikingtower": [
+"torre",
+"Torre viking"
+],
+"nova_structures:badlands_miner_outpost": [
+"castelo",
+"Posto das terras áridas"
+],
+"nova_structures:bunker": [
+"castelo",
+"Fortaleza"
+],
+"nova_structures:conduit_ruin": [
+"oceano",
+"Ruínas submersas do canalizador"
+],
+"nova_structures:creeping_crypt": [
+"caverna",
+"Cripta"
+],
+"nova_structures:deepslate_camp": [
+"tenda",
+"Acampamento de ardósia"
+],
+"nova_structures:desert_ruins": [
+"ruina",
+"Ruínas do deserto"
+],
+"nova_structures:end_castle": [
+"castelo",
+"Castelo do End"
+],
+"nova_structures:end_lighthouse": [
+"farol",
+"Farol do End"
+],
+"nova_structures:end_ship": [
+"navio",
+"Navio do End"
+],
+"nova_structures:firewatch_tower_birch": [
+"torre",
+"Torre de vigia das bétulas"
+],
+"nova_structures:firewatch_tower_cherry": [
+"torre",
+"Torre de vigia das cerejeiras"
+],
+"nova_structures:firewatch_tower_dark_oak": [
+"torre",
+"Torre de vigia sombria dos carvalhos"
+],
+"nova_structures:firewatch_tower_forest": [
+"torre",
+"Torre de vigia da floresta"
+],
+"nova_structures:firewatch_tower_jungle": [
+"torre",
+"Torre de vigia da selva"
+],
+"nova_structures:firewatch_tower_mangrove": [
+"torre",
+"Torre de vigia do mangue"
+],
+"nova_structures:firewatch_tower_savanna": [
+"torre",
+"Torre de vigia da savana"
+],
+"nova_structures:firewatch_tower_swamp": [
+"torre",
+"Torre de vigia do pântano"
+],
+"nova_structures:firewatch_tower_taiga": [
+"torre",
+"Torre de vigia da taiga"
+],
+"nova_structures:hamlet": [
+"vila",
+"Vila"
+],
+"nova_structures:illager_camp": [
+"tenda",
+"Acampamento dos saqueadores"
+],
+"nova_structures:illager_hideout": [
+"ruina",
+"Ruínas dos saqueadores"
+],
+"nova_structures:illager_manor": [
+"castelo",
+"Solar dos saqueadores"
+],
+"nova_structures:jungle_ruins": [
+"ruina",
+"Ruínas da selva"
+],
+"nova_structures:lone_citadel": [
+"castelo",
+"Fortaleza"
+],
+"nova_structures:mangrove_witch_hut": [
+"casa",
+"Cabana do mangue"
+],
+"nova_structures:nether_keep": [
+"castelo",
+"Fortaleza do Nether"
+],
+"nova_structures:nether_port": [
+"ruina",
+"Ruínas do Nether"
+],
+"nova_structures:nether_skeleton_tower_crimson": [
+"osso",
+"Ossada carmesim do Nether"
+],
+"nova_structures:nether_skeleton_tower_soul": [
+"osso",
+"Ossada do Nether"
+],
+"nova_structures:nether_skeleton_tower_warped": [
+"osso",
+"Ossada distorcida do Nether"
+],
+"nova_structures:nether_skeleton_tower_waste": [
+"osso",
+"Ossada do Nether"
+],
+"nova_structures:piglin_camp": [
+"tenda",
+"Acampamento"
+],
+"nova_structures:piglin_donjon": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:piglin_outstation": [
+"ruina",
+"Posto"
+],
+"nova_structures:remnant_bee_keeper": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:remnant_big_remnant": [
+"ruina",
+"Ruínas grande"
+],
+"nova_structures:remnant_big_remnant_2": [
+"ruina",
+"Ruínas grande"
+],
+"nova_structures:remnant_big_remnant_3": [
+"ruina",
+"Ruínas grande"
+],
+"nova_structures:remnant_birch_graveyard": [
+"osso",
+"Cemitério das bétulas"
+],
+"nova_structures:remnant_bridge_remnant": [
+"arco",
+"Ponte"
+],
+"nova_structures:remnant_bunny_base": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:remnant_classic_village": [
+"vila",
+"Ruínas"
+],
+"nova_structures:remnant_desert_remnant": [
+"ruina",
+"Ruínas do deserto"
+],
+"nova_structures:remnant_forest_smith": [
+"mina",
+"Ruínas da floresta"
+],
+"nova_structures:remnant_frog_ranch": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:remnant_graveyard": [
+"osso",
+"Cemitério"
+],
+"nova_structures:remnant_medium_remnant": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:remnant_medium_remnant_2": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:remnant_miner_hut": [
+"casa",
+"Cabana"
+],
+"nova_structures:remnant_mud_brick_constructor": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:remnant_ominous_shop": [
+"casa",
+"Loja"
+],
+"nova_structures:remnant_ruin_farmer": [
+"ruina",
+"Fazenda"
+],
+"nova_structures:remnant_ruin_smith": [
+"mina",
+"Ruínas"
+],
+"nova_structures:remnant_sawmill": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:remnant_school_remnant": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:remnant_taiga_castle": [
+"castelo",
+"Castelo da taiga"
+],
+"nova_structures:remnant_woodland_hud": [
+"ruina",
+"Ruínas da mata"
+],
+"nova_structures:remnant_zombie_horse_ranch": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:ruin_town": [
+"vila",
+"Vila em ruínas"
+],
+"nova_structures:shrine_combat_tier_1": [
+"santuario",
+"Altar"
+],
+"nova_structures:shrine_combat_tier_2": [
+"santuario",
+"Altar"
+],
+"nova_structures:shrine_combat_tier_3": [
+"santuario",
+"Altar"
+],
+"nova_structures:shrine_combat_tier_4": [
+"santuario",
+"Altar"
+],
+"nova_structures:shrine_combat_tier_5": [
+"santuario",
+"Altar"
+],
+"nova_structures:shrine_tower": [
+"torre",
+"Altar"
+],
+"nova_structures:skeleton_camp_crimson": [
+"osso",
+"Acampamento carmesim"
+],
+"nova_structures:skeleton_camp_soul": [
+"osso",
+"Acampamento das almas"
+],
+"nova_structures:skeleton_camp_warped": [
+"osso",
+"Acampamento distorcido"
+],
+"nova_structures:skeleton_camp_waste": [
+"osso",
+"Acampamento"
+],
+"nova_structures:stray_fort": [
+"castelo",
+"Forte"
+],
+"nova_structures:tavern_acacia": [
+"casa",
+"Taverna das acácias"
+],
+"nova_structures:tavern_birch": [
+"casa",
+"Taverna das bétulas"
+],
+"nova_structures:tavern_cherry": [
+"casa",
+"Taverna das cerejeiras"
+],
+"nova_structures:tavern_dark_oak": [
+"casa",
+"Taverna sombria dos carvalhos"
+],
+"nova_structures:tavern_desert": [
+"casa",
+"Taverna do deserto"
+],
+"nova_structures:tavern_jungle": [
+"casa",
+"Taverna da selva"
+],
+"nova_structures:tavern_mangrove": [
+"casa",
+"Taverna do mangue"
+],
+"nova_structures:tavern_oak": [
+"casa",
+"Taverna dos carvalhos"
+],
+"nova_structures:tavern_snowy": [
+"casa",
+"Taverna da neve"
+],
+"nova_structures:tavern_spruce": [
+"casa",
+"Taverna dos abetos"
+],
+"nova_structures:tavern_swamp": [
+"casa",
+"Taverna do pântano"
+],
+"nova_structures:toxic_lair": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:trident_trial_monument": [
+"oceano",
+"Monumento do tridente"
+],
+"nova_structures:undead_crypt": [
+"caverna",
+"Cripta dos mortos-vivos"
+],
+"nova_structures:underground_house": [
+"casa",
+"Casa subterrânea"
+],
+"nova_structures:village_birch": [
+"vila",
+"Vila das bétulas"
+],
+"nova_structures:village_jungle": [
+"vila",
+"Vila da selva"
+],
+"nova_structures:village_swamp": [
+"vila",
+"Vila do pântano"
+],
+"nova_structures:well_birch": [
+"santuario",
+"Poço das bétulas"
+],
+"nova_structures:well_dark_oak": [
+"santuario",
+"Poço sombrio dos carvalhos"
+],
+"nova_structures:well_jungle": [
+"santuario",
+"Poço da selva"
+],
+"nova_structures:well_oak": [
+"santuario",
+"Poço dos carvalhos"
+],
+"nova_structures:well_savana": [
+"santuario",
+"Poço"
+],
+"nova_structures:well_spruce": [
+"santuario",
+"Poço dos abetos"
+],
+"nova_structures:wild_ruin": [
+"ruina",
+"Ruínas"
+],
+"nova_structures:witch_villa": [
+"ruina",
+"Ruínas da bruxa"
+],
+"seadwellers:axolotl_seadwellers": [
+"oceano",
+"Ruínas submersas dos axolotes"
+],
+"seadwellers:collector_seadwellers": [
+"oceano",
+"Ruínas submersas do colecionador"
+],
+"seadwellers:dragon_seadwellers": [
+"oceano",
+"Ruínas submersas do dragão"
+],
+"seadwellers:ice_seadwellers": [
+"oceano",
+"Ruínas submersas de gelo"
+],
+"seadwellers:seadwellers": [
+"oceano",
+"Ruínas submersas"
+],
+"sky_whale_ship:frozen_whale": [
+"baleia",
+"Baleia congelada"
+],
+"sky_whale_ship:whale": [
+"baleia",
+"Baleia"
+],
+"sky_whale_ship:whalearena": [
+"baleia",
+"Baleia"
+],
+"sky_whale_ship:whalelight": [
+"baleia",
+"Baleia"
+],
+"sky_whale_ship:whaleship": [
+"baleia",
+"Baleia"
+],
+"skyarena:ice_arena": [
+"arena",
+"Arena de gelo"
+],
+"skyarena:sky_arena": [
+"arena",
+"Arena do céu"
+],
+"supplementaries:galleon": [
+"navio",
+"Galeão"
+],
+"supplementaries:road_sign": [
+"ruina",
+"Placa de estrada"
+],
+"takesapillage:bastille": [
+"prisao",
+"Bastilha"
+],
+"takesapillage:pillager_camp": [
+"tenda",
+"Acampamento dos saqueadores"
+],
+"towns_and_towers:exclusives/pillager_outpost_classic": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:exclusives/pillager_outpost_iberian": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:exclusives/pillager_outpost_mediterranean": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:exclusives/pillager_outpost_nilotic": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:exclusives/pillager_outpost_oriental": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:exclusives/pillager_outpost_rustic": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:exclusives/pillager_outpost_swedish": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:exclusives/pillager_outpost_tudor": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:exclusives/village_classic": [
+"vila",
+"Vila"
+],
+"towns_and_towers:exclusives/village_iberian": [
+"vila",
+"Vila"
+],
+"towns_and_towers:exclusives/village_mediterranean": [
+"vila",
+"Vila"
+],
+"towns_and_towers:exclusives/village_nilotic": [
+"vila",
+"Vila"
+],
+"towns_and_towers:exclusives/village_piglin": [
+"vila",
+"Vila"
+],
+"towns_and_towers:exclusives/village_rustic": [
+"vila",
+"Vila"
+],
+"towns_and_towers:exclusives/village_swedish": [
+"vila",
+"Vila"
+],
+"towns_and_towers:exclusives/village_tudor": [
+"vila",
+"Vila"
+],
+"towns_and_towers:exclusives/village_wandering_trader_camp": [
+"vila",
+"Acampamento"
+],
+"towns_and_towers:mimic_desert": [
+"casa",
+"Casa do deserto"
+],
+"towns_and_towers:pillager_outpost_badlands": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_beach": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_birch_forest": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_desert": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_flower_forest": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_forest": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_grove": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_jungle": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_meadow": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_mushroom_fields": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_ocean": [
+"oceano",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_old_growth_taiga": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_savanna": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_savanna_plateau": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_snowy_beach": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_snowy_plains": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_snowy_slopes": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_snowy_taiga": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_sparse_jungle": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_sunflower_plains": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_swamp": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_taiga": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:pillager_outpost_wooded_badlands": [
+"castelo",
+"Posto dos saqueadores"
+],
+"towns_and_towers:village_badlands": [
+"vila",
+"Vila das terras áridas"
+],
+"towns_and_towers:village_beach": [
+"vila",
+"Vila da praia"
+],
+"towns_and_towers:village_birch_forest": [
+"vila",
+"Vila das bétulas"
+],
+"towns_and_towers:village_flower_forest": [
+"vila",
+"Vila das flores"
+],
+"towns_and_towers:village_forest": [
+"vila",
+"Vila da floresta"
+],
+"towns_and_towers:village_grove": [
+"vila",
+"Vila do arvoredo"
+],
+"towns_and_towers:village_jungle": [
+"vila",
+"Vila da selva"
+],
+"towns_and_towers:village_meadow": [
+"vila",
+"Vila do prado"
+],
+"towns_and_towers:village_mushroom_fields": [
+"vila",
+"Vila dos cogumelos"
+],
+"towns_and_towers:village_ocean": [
+"oceano",
+"Vila"
+],
+"towns_and_towers:village_old_growth_taiga": [
+"vila",
+"Vila da taiga"
+],
+"towns_and_towers:village_savanna_plateau": [
+"vila",
+"Vila da savana"
+],
+"towns_and_towers:village_snowy_slopes": [
+"vila",
+"Vila da neve"
+],
+"towns_and_towers:village_snowy_taiga": [
+"vila",
+"Vila da neve"
+],
+"towns_and_towers:village_sparse_jungle": [
+"vila",
+"Vila da mata rala"
+],
+"towns_and_towers:village_sunflower_plains": [
+"vila",
+"Vila dos girassóis"
+],
+"towns_and_towers:village_swamp": [
+"vila",
+"Vila do pântano"
+],
+"towns_and_towers:village_wooded_badlands": [
+"vila",
+"Vila da mata"
+],
+"towns_and_towers:wreckage_ocean": [
+"oceano",
+"Ruínas submersas"
+],
+"tpirateswg:cativeiro": [
+"prisao",
+"Cativeiro"
+],
+"tpirateswg:doca": [
+"navio",
+"Doca de conserto"
+],
+"tpirateswg:gingerbread_town": [
+"vila",
+"Vila de gengibre"
+],
+"tpirateswg:porto": [
+"navio",
+"Porto"
+],
+"tpirateswg:tesouro": [
+"xis",
+"Tesouro encontrado"
+],
+"treasures_of_the_dead:sea_fortress": [
+"navio",
+"Fortaleza do mar"
+],
+"treasures_of_the_dead:skull_merchant_house": [
+"osso",
+"Casa do mercador de caveiras"
+],
+"u_sea:island/cold/glacier": [
+"casa",
+"Casa das águas frias"
+],
+"u_sea:island/warm/hill": [
+"casa",
+"Casa das águas quentes"
+],
+"u_sea:island/warm/tower": [
+"torre",
+"Torre das águas quentes"
+],
+"u_sea:lighthouse": [
+"farol",
+"Farol"
+],
+"u_sea:raft/cold/cone_tide_breaker": [
+"navio",
+"Balsa das águas frias"
+],
+"u_sea:raft/cold/tide_breaker": [
+"navio",
+"Balsa das águas frias"
+],
+"u_sea:raft/cold/wide_tide_breaker": [
+"navio",
+"Balsa das águas frias"
+],
+"u_sea:raft/temperate/beam": [
+"navio",
+"Balsa das águas calmas"
+],
+"u_sea:raft/temperate/box": [
+"navio",
+"Balsa das águas calmas"
+],
+"u_sea:raft/temperate/grid": [
+"navio",
+"Balsa das águas calmas"
+],
+"u_sea:raft/warm/cone_skipper": [
+"navio",
+"Balsa das águas quentes"
+],
+"u_sea:raft/warm/skipper": [
+"navio",
+"Balsa das águas quentes"
+],
+"u_sea:ship/cove": [
+"navio",
+"Navio"
+],
+"u_sea:ship/hopper": [
+"navio",
+"Navio"
+]
+}

@@ -242,6 +242,8 @@ public final class SmpAngelPieces {
         var held = player.getMainHandItem();
         var piece = Piece.byItem(held.getItem());
         if (piece == null) {
+            // Quatro asas no lugar e maos vazias: chama a Divindade de novo.
+            if (data.isCelestialBlessingActive() && held.isEmpty()) { event.setCanceled(true); String why = FbDivinity.wake(level, pos, prison.island().x(), prison.island().z()); if (why != null) FbRoles.tell(player, why); return; }
             player.sendSystemMessage(Component.literal(data.isCelestialBlessingActive()
                     ? "§6✦ A Bênção Celestial já foi desperta na Prisão da Divindade (4/4)!"
                     : "§e✦ Prisão da Divindade: §b" + data.socketedCount() + "/4 §eAngel Pieces encaixadas. Segure uma Angel Piece e clique no pedestal."));
@@ -272,7 +274,9 @@ public final class SmpAngelPieces {
 
         if (data.isCelestialBlessingActive()) {
             triggerCelestialBlessing(level, prison.island().x(), pos.getY(), prison.island().z());
-        }
+            FbCrew.mark(player, "pedestais", 4);
+            FbDivinity.wake(level, pos, prison.island().x(), prison.island().z());
+        } else FbCrew.mark(player, "pedestais", data.socketedCount());
     }
 
     private static void triggerCelestialBlessing(ServerLevel level, int cx, int baseY, int cz) {

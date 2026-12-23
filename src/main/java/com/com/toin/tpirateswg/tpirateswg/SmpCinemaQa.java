@@ -47,37 +47,37 @@ final class SmpCinemaQa {
     private static CompletableFuture<?> job;
     private static boolean ready;
     private static int ticks;
-    private static float yaw, pitch;
-    private static boolean hold = true;
-    private static net.minecraft.world.phys.Vec3 stay;
-    private static NaturalChunkGenerator gen;
-    private static Minecraft mc;
-    private static IntegratedServer server;
+    static float yaw, pitch;
+    static boolean hold = true;
+    static net.minecraft.world.phys.Vec3 stay;
+    static NaturalChunkGenerator gen;
+    static Minecraft mc;
+    static IntegratedServer server;
     private static volatile BlockPos mark = BlockPos.ZERO;
     private static volatile int who = -1;
 
     private SmpCinemaQa() {}
 
-    private static void log(String s, Object... a) { LogUtils.getLogger().warn("SMP cena " + s, a); }
+    static void log(String s, Object... a) { LogUtils.getLogger().warn("SMP cena " + s, a); }
 
     @SubscribeEvent static void heard(PlaySoundEvent e) {
         if (ON && ready && e.getOriginalSound() != null) SOUNDS.merge(e.getOriginalSound().getSource().getName() + ":" + e.getOriginalSound().getLocation(), 1, Integer::sum);
     }
 
-    private static void step(int wait, Runnable run) { STEPS.add(new Step(wait, null, run)); }
-    private static void until(int limit, BooleanSupplier when, Runnable run) { STEPS.add(new Step(limit, when, run)); }
-    private static void at(Consumer<ServerPlayer> run) { job = server.submit(() -> run.accept(server.getPlayerList().getPlayer(mc.player.getUUID()))); }
-    private static void shot(String name) { Screenshot.grab(mc.gameDirectory, "cena_" + name + ".png", mc.getMainRenderTarget(), m -> {}); log("foto {}", name); }
-    private static NaturalIslands.Island island(String id) { return gen.naturalBiomes().chart().findSite(id).island(); }
+    static void step(int wait, Runnable run) { STEPS.add(new Step(wait, null, run)); }
+    static void until(int limit, BooleanSupplier when, Runnable run) { STEPS.add(new Step(limit, when, run)); }
+    static void at(Consumer<ServerPlayer> run) { job = server.submit(() -> run.accept(server.getPlayerList().getPlayer(mc.player.getUUID()))); }
+    static void shot(String name) { Screenshot.grab(mc.gameDirectory, "cena_" + name + ".png", mc.getMainRenderTarget(), m -> {}); log("foto {}", name); }
+    static NaturalIslands.Island island(String id) { return gen.naturalBiomes().chart().findSite(id).island(); }
 
-    private static boolean loaded() {
+    static boolean loaded() {
         int r = Math.min(4, mc.options.renderDistance().get() - 1);
         for (int a = -r; a <= r; a++) for (int b = -r; b <= r; b++) if (!SmpLodClient.loaded(mc.level, mc.player.chunkPosition().x + a, mc.player.chunkPosition().z + b)) return false;
         return ticks > 60;
     }
 
     /** Leva a camera, espera carregar e fica olhando para o angulo pedido. */
-    private static void go(double x, double z, double y, float look, float tilt) {
+    static void go(double x, double z, double y, float look, float tilt) {
         step(1, () -> {
             hold = true; yaw = look; pitch = tilt;
             at(p -> {
@@ -90,9 +90,9 @@ final class SmpCinemaQa {
         until(1500, SmpCinemaQa::loaded, () -> log("carregado em {} {} {} apos {}", (int) mc.player.getX(), (int) mc.player.getY(), (int) mc.player.getZ(), ticks));
     }
 
-    private static void time(int t) { step(1, () -> server.execute(() -> server.overworld().setDayTime(t))); }
+    static void time(int t) { step(1, () -> server.execute(() -> server.overworld().setDayTime(t))); }
 
-    private static void sky(SmpClimate.Kind kind, int seconds) {
+    static void sky(SmpClimate.Kind kind, int seconds) {
         step(1, () -> { var p = mc.player.blockPosition(); server.execute(() -> SmpClimate.force(server.overworld(), kind, p.getX(), p.getZ(), 900, seconds * 20)); });
     }
 
@@ -346,7 +346,7 @@ final class SmpCinemaQa {
                 case "colheita" -> farm();
                 case "pesca" -> fishing();
                 case "som" -> sounds();
-                default -> { }
+                default -> FbQa.scene(g);
             }
             log("passos={}", STEPS.size());
         }

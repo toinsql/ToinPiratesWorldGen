@@ -122,6 +122,16 @@ public final class SmpClimate {
             return Math.max(push, calm * open * (float) step(edge, edge + .055, front(x, z, t, 0)));
         }
 
+        /** Quanto o ceu esta fechado antes de chover, 0 a 1. As nuvens engrossam enquanto a frente chega. */
+        float humid(double x, double z, double t) {
+            if (!on() || x < -47000) return 0;
+            long now = (long) t;
+            double edge = Mth.lerp(polar(x, z), Mth.lerp(rough(x, z), .635, .60), .555);
+            float open = 1 - Math.max(eclipseDay(now) ? .8f : 0, Math.max(forced(Kind.ECLIPSE, x, z, now), Math.max(forced(Kind.AURORA, x, z, now), forced(Kind.ESTRELAS, x, z, now))));
+            float natural = (float) step(.30, edge + .02, front(x, z, t, 0)) * (1 - .6f * forced(Kind.LIMPO, x, z, now));
+            return Math.max(rain(x, z, t), open * natural);
+        }
+
         float thunder(double x, double z, double t) {
             if (!on() || x < -47000) return 0;
             long now = (long) t;

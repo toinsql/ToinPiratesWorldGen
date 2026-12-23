@@ -1,0 +1,240 @@
+{
+ "capitulos": [
+  {
+   "id": "terra",
+   "nome": "Quem sobrou do naufrágio",
+   "historia": "O navio partiu em quatro. Ninguém lembra do nome dele, nem de quem estava no leme. O que resta da tripulação precisa se achar e entender em que mar caiu.",
+   "frentes": [
+    {
+     "tipo": "descobrir",
+     "n": 5,
+     "mar": "salmoura",
+     "texto": "Descobrir 5 ilhas de Salmoura, cada grupo para um lado"
+    },
+    {
+     "tipo": "visitar",
+     "ilha": "reino_central",
+     "n": 1,
+     "mar": "salmoura",
+     "texto": "Achar a capital e um porto de verdade"
+    },
+    {
+     "tipo": "entregar",
+     "item": "minecraft:iron_ingot",
+     "n": 48,
+     "mar": "salmoura",
+     "texto": "Juntar ferro para o primeiro casco"
+    }
+   ],
+   "premio": 3000
+  },
+  {
+   "id": "casco",
+   "nome": "Um navio com nome",
+   "historia": "Na capital falam de um capitão morto que ainda cobra pedágio, e de madeira que só se compra com dinheiro limpo. As duas coisas são o começo de um navio.",
+   "frentes": [
+    {
+     "tipo": "vencer",
+     "alvos": [
+      "treasures_of_the_dead:captain_skeleton"
+     ],
+     "n": 1,
+     "mar": "salmoura",
+     "ilha": "ilha_pirata",
+     "texto": "Derrubar o Capitão Esqueleto na Ilha Pirata"
+    },
+    {
+     "tipo": "doar",
+     "n": 15000,
+     "texto": "Pagar o estaleiro da capital"
+    },
+    {
+     "tipo": "tesouro",
+     "n": 2,
+     "mar": "salmoura",
+     "texto": "Desenterrar 2 tesouros de Salmoura para o cofre do bando"
+    }
+   ],
+   "premio": 6000
+  },
+  {
+   "id": "agulhas",
+   "nome": "Duas agulhas, dois mares",
+   "historia": "A cartógrafa encontrou metade de uma bússola que aponta para dois lugares ao mesmo tempo. Uma agulha foi feita no gelo de Larimar, a outra no fogo de Heliotrópio. Um grupo sozinho não chega às duas a tempo.",
+   "frentes": [
+    {
+     "tipo": "entregar",
+     "item": "irons_spellbooks:arcane_essence",
+     "n": 24,
+     "mar": "larimar",
+     "texto": "Trazer essência arcana de Larimar"
+    },
+    {
+     "tipo": "entregar",
+     "item": "create:brass_ingot",
+     "n": 32,
+     "mar": "heliotropio",
+     "texto": "Trazer latão de Heliotrópio"
+    },
+    {
+     "tipo": "descobrir",
+     "n": 3,
+     "mar": "larimar",
+     "texto": "Abrir rota por 3 ilhas de Larimar"
+    },
+    {
+     "tipo": "descobrir",
+     "n": 3,
+     "mar": "heliotropio",
+     "texto": "Abrir rota por 3 ilhas de Heliotrópio"
+    }
+   ],
+   "premio": 12000
+  },
+  {
+   "id": "guardioes",
+   "nome": "O que dorme no gelo, o que rasteja na pedra",
+   "historia": "A bússola montada tremeu e apontou para baixo. Duas criaturas engoliram os selos do mapa antigo.",
+   "frentes": [
+    {
+     "tipo": "vencer",
+     "alvos": [
+      "aquamirae:maw",
+      "aquamirae:tortured_soul"
+     ],
+     "n": 2,
+     "mar": "larimar",
+     "texto": "Vencer as almas da Geleira Partida, em Larimar"
+    },
+    {
+     "tipo": "vencer",
+     "alvos": [
+      "mowziesmobs:naga"
+     ],
+     "n": 1,
+     "mar": "heliotropio",
+     "ilha": "ilha_das_cobras",
+     "texto": "Vencer a Naga na Ilha das Cobras, em Heliotrópio"
+    },
+    {
+     "tipo": "tesouro",
+     "n": 2,
+     "mar": "larimar",
+     "texto": "Desenterrar 2 tesouros em Larimar"
+    },
+    {
+     "tipo": "tesouro",
+     "n": 2,
+     "mar": "heliotropio",
+     "texto": "Desenterrar 2 tesouros em Heliotrópio"
+    }
+   ],
+   "premio": 20000
+  },
+  {
+   "id": "polos",
+   "nome": "Velas para o fim do mapa",
+   "historia": "Os selos formam uma palavra só: asa. Quatro asas, espalhadas onde nenhuma criatura viva iria buscar as quatro. É preciso preparar o frio do norte e a sombra do sul antes de partir.",
+   "frentes": [
+    {
+     "tipo": "entregar",
+     "item": "minecraft:golden_carrot",
+     "n": 48,
+     "texto": "Mantimentos para a travessia"
+    },
+    {
+     "tipo": "doar",
+     "n": 80000,
+     "texto": "Equipar dois navios para os polos"
+    },
+    {
+     "tipo": "visitar",
+     "ilha": "ilha_real_larimar",
+     "n": 1,
+     "mar": "larimar",
+     "texto": "Pedir passagem na corte de Larimar"
+    },
+    {
+     "tipo": "visitar",
+     "ilha": "ilha_real_heliotropio",
+     "n": 1,
+     "mar": "heliotropio",
+     "texto": "Pedir passagem na corte de Heliotrópio"
+    }
+   ],
+   "premio": 30000
+  },
+  {
+   "id": "asas_mundo",
+   "nome": "Silêncio e Ruína",
+   "historia": "No norte, uma asa que apaga os sons. No sul, uma asa que apodrece a pedra. Quem as guarda não dorme há muito tempo.",
+   "frentes": [
+    {
+     "tipo": "mostrar",
+     "item": "tpirateswg:asa_do_silencio",
+     "n": 1,
+     "mar": "americio",
+     "texto": "Trazer a Asa do Silêncio do santuário norte"
+    },
+    {
+     "tipo": "mostrar",
+     "item": "tpirateswg:asa_da_ruina",
+     "n": 1,
+     "mar": "selenio",
+     "texto": "Trazer a Asa da Ruína do santuário sul"
+    }
+   ],
+   "premio": 60000
+  },
+  {
+   "id": "asas_reinos",
+   "nome": "Acima do céu, abaixo do mar",
+   "historia": "Faltam duas. Uma queima no fundo do vulcão. A outra flutua onde o ar acaba. Dois grupos, dois mundos, um só dia para voltar.",
+   "frentes": [
+    {
+     "tipo": "mostrar",
+     "item": "tpirateswg:asa_das_cinzas",
+     "n": 1,
+     "mar": "inferno",
+     "texto": "Descer o vulcão e tomar a Asa das Cinzas"
+    },
+    {
+     "tipo": "mostrar",
+     "item": "tpirateswg:asa_da_ascensao",
+     "n": 1,
+     "mar": "ceu",
+     "texto": "Subir ao céu e tomar a Asa da Ascensão"
+    }
+   ],
+   "premio": 120000
+  },
+  {
+   "id": "prisao",
+   "nome": "Quatro asas, um corpo",
+   "historia": "As asas não eram tesouro. Eram grades. Alguém prendeu uma divindade no céu e jogou as chaves no mar. Ela sabe o nome do navio que afundou. Ela o afundou.",
+   "frentes": [
+    {
+     "tipo": "pedestais",
+     "n": 4,
+     "mar": "ceu",
+     "texto": "Colocar as quatro asas nos pedestais da Prisão da Divindade"
+    }
+   ],
+   "premio": 0
+  },
+  {
+   "id": "final",
+   "nome": "A Nova Era",
+   "historia": "Não existe mais mapa daqui em diante.",
+   "frentes": [
+    {
+     "tipo": "divindade",
+     "n": 1,
+     "mar": "ceu",
+     "texto": "Vencer a Divindade"
+    }
+   ],
+   "premio": 1000000
+  }
+ ]
+}

@@ -54,6 +54,8 @@ final class SmpPurpose {
     private record File(Map<String, Trial> ilhas, Map<String, List<String>> campeoes) {}
     private record Here(NaturalChunkGenerator generator, NaturalIslands.Island island, SmpAtlas.Definition def, Trial trial, String key) {}
     private static final File DATA = new Gson().fromJson(SmpGrades.read("island_purpose"), new TypeToken<File>() {}.getType());
+    /** Chefes que guardam as ilhas deste mar, so os que existem no pacote. */
+    static List<String> champions(String sea) { return DATA.campeoes.getOrDefault(sea, List.of()).stream().filter(SmpPurpose::mob).toList(); }
     static final String CHAMPION = "tpirateswg_campeao";
     private static final int CHAMPION_REST = 12000;
 
@@ -311,6 +313,8 @@ final class SmpPurpose {
         if (!(mob.level() instanceof ServerLevel level) || mob instanceof ServerPlayer) return;
         if (mob.getTags().contains(CHAMPION)) {
             var here = at(level, mob.blockPosition());
+            var shard = here == null ? null : FbItems.magnet(here.def.sea());
+            if (shard != null) for (var player : level.getEntitiesOfClass(ServerPlayer.class, mob.getBoundingBox().inflate(48), p -> !p.isSpectator())) FbTheft.give(player, new net.minecraft.world.item.ItemStack(shard, 2));
             if (here == null || !here.trial.tipo.equals("elite")) return;
             // Vale para a tripulacao que lutou junto.
             for (var player : level.getEntitiesOfClass(ServerPlayer.class, mob.getBoundingBox().inflate(48), p -> !p.isSpectator())) step(player, here);

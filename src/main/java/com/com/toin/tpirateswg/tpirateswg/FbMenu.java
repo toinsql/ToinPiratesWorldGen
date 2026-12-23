@@ -1,0 +1,180 @@
+package com.com.toin.tpirateswg.tpirateswg;
+
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.logging.LogUtils;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.ConnectScreen;
+import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.multiplayer.resolver.ServerAddress;
+import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+
+/** Abertura do FLOODBORN: o endereco do servidor, o horizonte guardado da ultima visita e o fundo pintado. */
+@EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
+final class FbMenu {
+    static final String NAME = "FLOODBORN", MOTTO = "A Nova Era dos Piratas", WORLD = "FLOODBORN";
+    private static ShaderInstance shader;
+    private static final long BORN = System.nanoTime();
+    /** Quem segura Shift ao abrir o menu ve o do jogo, para mexer em mundos antigos. */
+    private static boolean plain;
+
+    private FbMenu() {}
+
+    // ---- Configuracao --------------------------------------------------------------------------------------------------
+
+    static Path folder() { return FMLPaths.CONFIGDIR.get().resolve(tpirateswg.MODID); }
+
+    /** config/tpirateswg/floodborn.json. Com "servidor" vazio, o botao comeca um mundo novo. */
+    static JsonObject config() {
+        var file = folder().resolve("floodborn.json");
+        var out = new JsonObject();
+        out.addProperty("servidor", "");
+        out.addProperty("senha", true);
+        try {
+            if (Files.exists(file)) { for (var e : JsonParser.parseString(Files.readString(file)).getAsJsonObject().entrySet()) out.add(e.getKey(), e.getValue()); }
+            else { Files.createDirectories(file.getParent()); Files.writeString(file, new GsonBuilder().setPrettyPrinting().create().toJson(out)); }
+        } catch (IOException | RuntimeException e) { LogUtils.getLogger().warn("floodborn.json ilegivel: {}", e.toString()); }
+        return out;
+    }
+
+    static String address() { return config().get("servidor").getAsString().trim(); }
+
+    // ---- Ultimo horizonte visto --------------------------------------------------------------------------------------------
+
+    private static Path memory() { return folder().resolve("horizonte.nbt"); }
+
+    static FbPerson last() {
+        var me = new FbPerson();
+        try { if (Files.exists(memory())) me.d = NbtIo.readCompressed(memory(), NbtAccounter.create(1 << 20)); }
+        catch (IOException | RuntimeException e) { me.d = new CompoundTag(); }
+        return me;
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST) static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
+        if (!FbPerson.mine.chosen()) return;
+        try { Files.createDirectories(folder()); NbtIo.writeCompressed(FbPerson.mine.d.copy(), memory()); }
+        catch (IOException x) { LogUtils.getLogger().warn("Horizonte nao guardado: {}", x.toString()); }
+    }
+
+    // ---- Telas trocadas ---------------------------------------------------------------------------------------------------------
+
+    @SubscribeEvent static void open(ScreenEvent.Opening e) {
+        var s = e.getNewScreen();
+        if (s == null) return;
+        if (s.getClass() == TitleScreen.class) {
+            if (Screen.hasShiftDown() || plain) { plain = true; return; }
+            e.setNewScreen(new FbMenuScreen());
+        } else if (s.getClass() == PauseScreen.class && ((PauseScreen) s).showsPauseMenu() && Minecraft.getInstance().level != null && SmpClimate.CLIENT.on()) e.setNewScreen(new FbPauseScreen());
+    }
+
+    /** Nenhum botao de outro mod por cima do nosso desenho. */
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void built(ScreenEvent.Init.Post e) {
+        if (e.getScreen() instanceof FbMenuScreen || e.getScreen() instanceof FbPauseScreen) for (var w : java.util.List.copyOf(e.getListenersList())) e.removeListener(w);
+    }
+
+    static void vanilla() { plain = true; Minecraft.getInstance().setScreen(new TitleScreen()); plain = false; }
+
+    // ---- Entrar -------------------------------------------------------------------------------------------------------------------
+
+    static boolean saved() { return Minecraft.getInstance().getLevelSource().levelExists(WORLD); }
+
+    static void enter(Screen from, boolean again) {
+        var mc = Minecraft.getInstance();
+        String ip = address();
+        if (!ip.isEmpty()) {
+            ConnectScreen.startConnecting(from, mc, ServerAddress.parseString(ip), new ServerData(NAME, ip, ServerData.Type.OTHER), false, null);
+            return;
+        }
+        if (again) { mc.createWorldOpenFlows().openWorld(WORLD, () -> mc.setScreen(from)); return; }
+        String name = WORLD;
+        for (int n = 2; mc.getLevelSource().levelExists(name); n++) name = WORLD + " " + n;
+        var preset = ResourceKey.create(Registries.WORLD_PRESET, ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "smp"));
+        mc.createWorldOpenFlows().createFreshLevel(name, new LevelSettings(name, GameType.SURVIVAL, false, Difficulty.NORMAL, true, new GameRules(), WorldDataConfiguration.DEFAULT), WorldOptions.defaultWithRandomSeed(),
+                r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(preset).value().createWorldDimensions(), from);
+    }
+
+    // ---- Desenho -------------------------------------------------------------------------------------------------------------------
+
+    static void backdrop(GuiGraphics g, double mx, double my, float light, float dark) {
+        var mc = Minecraft.getInstance();
+        int w = g.guiWidth(), h = g.guiHeight();
+        if (shader == null) { g.fillGradient(0, 0, w, h, 0xFF101830, 0xFF7A3A40); return; }
+        g.flush();
+        RenderSystem.disableDepthTest();
+        RenderSystem.disableBlend();
+        RenderSystem.setShader(() -> shader);
+        RenderSystem.setShaderTexture(0, FbDraw.art("galeao"));
+        shader.safeGetUniform("Size").set((float) mc.getWindow().getWidth(), (float) mc.getWindow().getHeight());
+        shader.safeGetUniform("Time").set((System.nanoTime() - BORN) / 1e9f);
+        shader.safeGetUniform("Look").set((float) (mx / w * 2 - 1), (float) (my / h * 2 - 1));
+        shader.safeGetUniform("Fade").set(light, dark);
+        var b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        b.addVertex(-1, -1, 0); b.addVertex(1, -1, 0); b.addVertex(1, 1, 0); b.addVertex(-1, 1, 0);
+        BufferUploader.drawWithShader(b.buildOrThrow());
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+    }
+
+    static void logo(GuiGraphics g, float x, float y, float scale, float a) {
+        FbDraw.text(g, NAME, FbDraw.PIRATE, x + 1.4f * scale, y + 1.6f * scale, 4 * scale, 0x1A0B10, .75f * a, false);
+        FbDraw.text(g, NAME, FbDraw.PIRATE, x, y, 4 * scale, 0xFFE3A8, a, false);
+        FbDraw.rect(g, x + 2, y + 41 * scale, x + 2 + 44 * scale, y + 41.8f * scale, SmpQuestHud.alpha(0xE9A65C, a));
+        FbDraw.text(g, MOTTO, FbDraw.SLANT, x + 2, y + 46 * scale, 1.35f * scale, 0xF6D7B0, a, true);
+    }
+
+    /** Linha do menu: um losango que acende e o texto que anda um pouco para a frente. */
+    static void item(GuiGraphics g, String s, float x, float y, float scale, float k, float a) {
+        FbDraw.glow(g, x + 42, y + 7 * scale, 60, 0xE9863C, .30f * k * a);
+        g.pose().pushPose();
+        g.pose().translate(x + 4, y + 6.6f * scale, 0);
+        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(45 + 90 * k));
+        float r = 1.6f + 1.3f * k;
+        FbDraw.rect(g, -r, -r, r, r, SmpQuestHud.alpha(FbFx.mix(0xB98A68, 0xFFD27A, k), a));
+        g.pose().popPose();
+        FbDraw.text(g, s, FbDraw.PIRATE, x + 13 + 5 * k, y, 1.5f * scale, FbFx.mix(0xF1DFC8, 0xFFD88A, k), a, true);
+    }
+
+    static void hover() { FbDraw.sound(SoundEvents.BOOK_PAGE_TURN, 1.5f, .25f); }
+    static void press() { FbDraw.sound(SoundEvents.UI_BUTTON_CLICK.value(), .8f, .5f); }
+
+    @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    static final class Setup {
+        @SubscribeEvent static void shaders(RegisterShadersEvent e) throws IOException {
+            e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "menu"), DefaultVertexFormat.POSITION), s -> shader = s);
+        }
+    }
+}

@@ -41,7 +41,7 @@ import net.minecraft.world.level.Level;
 /** Gente com papel proprio: capitao aposentado, cartografa, taverneira. Uns vendem, outros so contam coisas. */
 public class SmpNpcEntity extends AbstractVillager {
     enum Role {
-        CAPITAO(false), CARTOGRAFA(true), TAVERNEIRA(true), BARDO(false), VIGIA(false), MERCADOR(true), ARQUEOLOGA(false), NAUFRAGO(false);
+        CAPITAO(false), CARTOGRAFA(true), TAVERNEIRA(true), BARDO(false), VIGIA(false), MERCADOR(true), ARQUEOLOGA(false), NAUFRAGO(false), ARMADOR(true), CARPINTEIRO(true);
         /** Quem cuida de balcao fica no lugar. */
         final boolean counter;
         Role(boolean counter) { this.counter = counter; }
@@ -155,6 +155,7 @@ public class SmpNpcEntity extends AbstractVillager {
                 sell(30, EnchantedBookItem.createForEnchantment(new net.minecraft.world.item.enchantment.EnchantmentInstance(
                         level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.DEPTH_STRIDER), 2)), 1);
             }
+            case CARPINTEIRO -> FbPort.parts(offers);
             default -> { }
         }
     }

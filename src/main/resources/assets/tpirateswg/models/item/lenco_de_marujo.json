@@ -1,0 +1,19 @@
+{
+ "parent": "minecraft:item/generated",
+ "loader": "neoforge:separate_transforms",
+ "textures": {
+  "layer0": "tpirateswg:item/lenco_de_marujo",
+  "particle": "tpirateswg:item/lenco_de_marujo"
+ },
+ "base": {
+  "parent": "minecraft:item/generated",
+  "textures": {
+   "layer0": "tpirateswg:item/lenco_de_marujo"
+  }
+ },
+ "perspectives": {
+  "head": {
+   "parent": "tpirateswg:item/lenco_de_marujo_rosto"
+  }
+ }
+}

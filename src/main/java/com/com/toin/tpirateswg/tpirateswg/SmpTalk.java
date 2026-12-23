@@ -120,6 +120,16 @@ final class SmpTalk {
         String role = SmpNpcs.role(npc);
         if (npc.isBaby()) return List.of(choice("conversar", "Brincar um pouco", Items.WIND_CHARGE), choice("", "Até mais", Items.OAK_DOOR));
         if (npc instanceof AbstractVillager v && !v.getOffers().isEmpty()) out.add(choice("negociar", "Ver o que tem para trocar", Items.EMERALD));
+        if (role.equals("armador")) out.add(choice("navios", "Ver os navios", Items.OAK_BOAT));
+        if (role.equals("carpinteiro")) {
+            String dock = FbPort.quote(player);
+            if (dock.equals("desce")) out.add(choice("doca_desce", "Pode baixar o navio", Items.WATER_BUCKET));
+            else if (!dock.isEmpty()) {
+                var v = dock.split(";");
+                out.add(choice("doca_sobe", "Erguer: " + FbMoney.text(Long.parseLong(v[0])), Items.CHAIN));
+                out.add(choice("doca_conserto", "Consertar: " + FbMoney.text(Long.parseLong(v[1])), Items.IRON_AXE));
+            }
+        }
         if (role.equals("fisherman") && FISH != null) out.add(choice("peixe", "Vender meus peixes", Items.COD));
         var quest = SmpPurpose.quest(player);
         if (quest != null && quest.state() == SmpPurpose.State.ESCONDIDA) out.add(choice("trabalho", "Precisa de ajuda com algo?", Items.WRITABLE_BOOK));
@@ -152,6 +162,8 @@ final class SmpTalk {
                 if (npc instanceof AbstractVillager v && v.getTradingPlayer() != null && v.getTradingPlayer() != player) say(player, Component.literal(line(player, "geral", "ocupado")), menu(player, npc));
                 else if (npc instanceof Mob m) m.interact(player, InteractionHand.MAIN_HAND);
             }
+            case "navios" -> { end(player, true); FbPort.open(player); }
+            case "doca_sobe", "doca_desce", "doca_conserto" -> { String out = FbPort.work(player, id); say(player, Component.literal(out), menu(player, npc)); }
             case "volta" -> say(player, Component.literal(line(player, "geral", "volta")), menu(player, npc));
             case "peixe" -> {
                 end(player, true);

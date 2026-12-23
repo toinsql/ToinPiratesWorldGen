@@ -29,7 +29,9 @@ final class SmpArrival extends SavedData {
 
     static SmpArrival load(CompoundTag tag,HolderLookup.Provider registries) {
         var state=new SmpArrival();
+        state.began = tag.getLong("began");
         for (String key:tag.getAllKeys()) {
+            if (key.equals("began")) continue;
             var player=tag.getCompound(key);
             var id=UUID.fromString(key);
             state.arrivals.put(id,player.getInt("slot"));
@@ -43,6 +45,7 @@ final class SmpArrival extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag tag,HolderLookup.Provider registries) {
+        if (began != 0) tag.putLong("began", began);
         arrivals.forEach((id,slot)->{
             var player=new CompoundTag();
             player.putInt("slot",slot);
@@ -67,9 +70,20 @@ final class SmpArrival extends SavedData {
         return storage.computeIfAbsent(FACTORY,"tpirateswg_smp_arrivals");
     }
 
+    /** Hora real em que a primeira pessoa chegou. 0 nas partidas antigas e nos testes. */
+    long began;
+    private static final long SAME_ISLAND = 6 * 3_600_000L;
+
+    /** Nas primeiras seis horas reais todos acordam na mesma ilha. Depois, nas outras tres, uma de cada vez. */
+    private int next() {
+        if (began == 0) return arrivals.size();
+        boolean early = System.currentTimeMillis() - began < SAME_ISLAND;
+        for (int slot = 0; ; slot++) if (slot % 4 == 0 == early && !arrivals.containsValue(slot)) return slot;
+    }
+
     int assign(UUID id) {
         if (arrivals.containsKey(id)) return -1;
-        int slot=arrivals.size();
+        int slot=next();
         arrivals.put(id,slot);
         setDirty();
         return slot;
@@ -142,7 +156,9 @@ final class SmpArrival extends SavedData {
     static void join(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer joining) SmpSkyline.send(joining);
         if (!(event.getEntity() instanceof ServerPlayer player) || !active(player.serverLevel())) return;
-        arrive(player, data(player.serverLevel().getDataStorage()));
+        var state = data(player.serverLevel().getDataStorage());
+        if (state.arrivals.isEmpty()) { state.began = System.currentTimeMillis(); state.setDirty(); }
+        arrive(player, state);
     }
 
     static void arrive(ServerPlayer player, SmpArrival state) {
@@ -152,7 +168,8 @@ final class SmpArrival extends SavedData {
         if (slot == null || (!first && (!ModList.get().isLoaded("sable")
                 || !ModList.get().isLoaded("create_high_seas") || player.blockPosition().closerThan(beach(slot), 80)))) return;
         var pos=beach(slot);
-        player.teleportTo(player.serverLevel(),pos.getX()+.5,pos.getY(),pos.getZ()+.5,90+90*(slot%4),0);
+        var free = state.began == 0 ? pos : FbArrival.free(player.serverLevel(), pos, slot / 4);
+        player.teleportTo(player.serverLevel(),free.getX()+.5,free.getY(),free.getZ()+.5,90+90*(slot%4),0);
     }
 
     @SubscribeEvent

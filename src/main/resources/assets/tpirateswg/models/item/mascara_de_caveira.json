@@ -1,0 +1,19 @@
+{
+ "parent": "minecraft:item/generated",
+ "loader": "neoforge:separate_transforms",
+ "textures": {
+  "layer0": "tpirateswg:item/mascara_de_caveira",
+  "particle": "tpirateswg:item/mascara_de_caveira"
+ },
+ "base": {
+  "parent": "minecraft:item/generated",
+  "textures": {
+   "layer0": "tpirateswg:item/mascara_de_caveira"
+  }
+ },
+ "perspectives": {
+  "head": {
+   "parent": "tpirateswg:item/mascara_de_caveira_rosto"
+  }
+ }
+}

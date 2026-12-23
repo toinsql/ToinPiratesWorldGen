@@ -22,6 +22,7 @@ public abstract class TalkCameraMixin {
     @Inject(method = "setup", at = @At("TAIL"))
     private void tpirateswg$scene(BlockGetter level, Entity entity, boolean detached, boolean reverse, float partial, CallbackInfo ci) {
         var shot = SmpTalkClient.shot(getPosition(), getYRot(), getXRot(), partial);
+        if (shot == null) shot = com.com.toin.tpirateswg.tpirateswg.FbScene.shot(getPosition(), getYRot(), getXRot(), partial);
         if (shot == null) return;
         setPosition(shot.pos());
         setRotation(shot.yaw(), shot.pitch());

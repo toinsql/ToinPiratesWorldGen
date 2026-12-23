@@ -141,6 +141,14 @@ neoForge {
             }
         }
 
+        clientEntrada {
+            client()
+            gameDirectory = file(providers.gradleProperty('piratesEntryRoot').getOrElse('build/entrada'))
+            systemProperty 'tpirateswg.entrada', providers.gradleProperty('piratesEntryMode').getOrElse('mundo')
+            jvmArguments.addAll('-Xms512m', '-Xmx3G')
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+
         clientModpack {
             client()
             gameDirectory = file(providers.gradleProperty('piratesTestRoot').getOrElse('F:/Minecraft/PiratesWorldGen') + '/modpack')
@@ -165,6 +173,11 @@ neoForge {
 
         server {
             server()
+            // Servidor de teste em pasta descartavel: -PpiratesServerRoot=...
+            if (providers.gradleProperty('piratesServerRoot').isPresent()) {
+                gameDirectory = file(providers.gradleProperty('piratesServerRoot').get())
+                jvmArguments.add('-Xmx2500m')
+            }
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
@@ -244,6 +257,14 @@ configurations {
 }
 
 def sableJar = file("run/mods/sable-neoforge-1.21.1-2.0.6.jar")
+def ponderApi = tasks.register('extractPonder', Sync) {
+    from(zipTree(fileTree('run/mods') { include 'create-1.21.1-*.jar' }.singleFile)) {
+        include 'META-INF/jarjar/*onder*.jar'
+        eachFile { path = 'ponder.jar' }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('ponder-api')
+}
 def sableCompanion = tasks.register('extractSableCompanion', Sync) {
     from(zipTree(sableJar)) {
         include 'META-INF/jarjar/sable-companion-common-*.jar'
@@ -255,6 +276,10 @@ def sableCompanion = tasks.register('extractSableCompanion', Sync) {
 dependencies {
     compileOnly files("run/compile-libs/aeroportals-1.21.1-1.2.0.jar")
     compileOnly files(sableJar)
+    // cbcJar: canhoes do Create Big Cannons, so para compilar a mira do artilheiro.
+    compileOnly fileTree('run/mods') { include 'createbigcannons-*.jar', 'create-1.21.1-*.jar', 'irons_spellbooks-*.jar', 'fighting-arts-*.jar' }
+    compileOnly fileTree('run/compile-libs') { include 'spmovesets-*.jar' }
+    compileOnly files(layout.buildDirectory.file('ponder-api/ponder.jar')).builtBy(ponderApi)
     compileOnly files(layout.buildDirectory.file('sable-api/companion.jar')).builtBy(sableCompanion)
     // The modpack loads owo-lib from its own mods directory.
     // Example optional mod dependency with JEI

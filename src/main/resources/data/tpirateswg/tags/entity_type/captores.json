@@ -1,0 +1,179 @@
+{
+ "values": [
+  "minecraft:pillager",
+  "minecraft:vindicator",
+  "minecraft:evoker",
+  "minecraft:illusioner",
+  "minecraft:piglin",
+  "minecraft:piglin_brute",
+  "minecraft:witch",
+  {
+   "id": "illagerinvasion:alchemist",
+   "required": false
+  },
+  {
+   "id": "illagerinvasion:archivist",
+   "required": false
+  },
+  {
+   "id": "illagerinvasion:basher",
+   "required": false
+  },
+  {
+   "id": "illagerinvasion:firecaller",
+   "required": false
+  },
+  {
+   "id": "illagerinvasion:inquisitor",
+   "required": false
+  },
+  {
+   "id": "illagerinvasion:invoker",
+   "required": false
+  },
+  {
+   "id": "illagerinvasion:marauder",
+   "required": false
+  },
+  {
+   "id": "illagerinvasion:necromancer",
+   "required": false
+  },
+  {
+   "id": "illagerinvasion:provoker",
+   "required": false
+  },
+  {
+   "id": "illagerinvasion:sorcerer",
+   "required": false
+  },
+  {
+   "id": "takesapillage:archer",
+   "required": false
+  },
+  {
+   "id": "takesapillage:skirmisher",
+   "required": false
+  },
+  {
+   "id": "takesapillage:legioner",
+   "required": false
+  },
+  {
+   "id": "cataclysm:deepling_brute",
+   "required": false
+  },
+  {
+   "id": "cataclysm:deepling_priest",
+   "required": false
+  },
+  {
+   "id": "cataclysm:deepling",
+   "required": false
+  },
+  {
+   "id": "cataclysm:draugr",
+   "required": false
+  },
+  {
+   "id": "cataclysm:elite_draugr",
+   "required": false
+  },
+  {
+   "id": "cataclysm:royal_draugr",
+   "required": false
+  },
+  {
+   "id": "alexscaves:deep_one",
+   "required": false
+  },
+  {
+   "id": "alexscaves:deep_one_knight",
+   "required": false
+  },
+  {
+   "id": "alexscaves:deep_one_mage",
+   "required": false
+  },
+  {
+   "id": "treasures_of_the_dead:totd_skeleton",
+   "required": false
+  },
+  {
+   "id": "treasures_of_the_dead:captain_skeleton",
+   "required": false
+  },
+  {
+   "id": "treasures_of_the_dead:blooming_skeleton",
+   "required": false
+  },
+  {
+   "id": "treasures_of_the_dead:captain_blooming_skeleton",
+   "required": false
+  },
+  {
+   "id": "treasures_of_the_dead:shadow_skeleton",
+   "required": false
+  },
+  {
+   "id": "treasures_of_the_dead:captain_shadow_skeleton",
+   "required": false
+  },
+  {
+   "id": "treasures_of_the_dead:golden_skeleton",
+   "required": false
+  },
+  {
+   "id": "treasures_of_the_dead:captain_golden_skeleton",
+   "required": false
+  },
+  {
+   "id": "luminousworld:witch_doctor",
+   "required": false
+  },
+  {
+   "id": "luminousworld:woodland_witch_doctor",
+   "required": false
+  },
+  {
+   "id": "luminous_beasts:witch_doctor",
+   "required": false
+  },
+  {
+   "id": "luminous_beasts:woodland_witch_doctor",
+   "required": false
+  },
+  {
+   "id": "luminous_beasts:piglin_executioner",
+   "required": false
+  },
+  {
+   "id": "luminous_nether:piglin_executioner",
+   "required": false
+  },
+  {
+   "id": "luminous_nether:piglin_cultist",
+   "required": false
+  },
+  {
+   "id": "luminous_nether:gilded_cultist",
+   "required": false
+  },
+  {
+   "id": "luminous_nether:piglin_cultist_leader",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:cultist",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:necromancer",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:magehunter_vindicator",
+   "required": false
+  }
+ ]
+}

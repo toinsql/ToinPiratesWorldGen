@@ -90,7 +90,7 @@ public final class SmpNpcs {
 
     private static final int[] TRY = {4, 5, 3, 6, 7, 2};
 
-    private static BlockPos free(ServerLevel level, BlockPos near, net.minecraft.world.entity.EntityType<?> type, SplittableRandom rng, int tries) {
+    static BlockPos free(ServerLevel level, BlockPos near, net.minecraft.world.entity.EntityType<?> type, SplittableRandom rng, int tries) {
         for (int n = 0; n < tries; n++) {
             double a = rng.nextDouble(Math.TAU), d = TRY[n % TRY.length];
             var base = near.offset((int) Math.round(d * Math.cos(a)), 0, (int) Math.round(d * Math.sin(a)));

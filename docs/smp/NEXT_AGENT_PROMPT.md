@@ -1,4 +1,8 @@
-**23/12/2026 · Etapa seguinte: Horizonte e progressão.** Ler `docs/smp/HORIZONTE_PLANO.md` e `docs/smp/PEDIDO_HORIZONTE.md`. Aguardando a resposta do autor antes de implementar.
+**23/12/2026 · FLOODBORN (Horizonte e progressão) · APROVADO PELO AUTOR, EM IMPLEMENTAÇÃO.** Pedido literal em `docs/smp/PEDIDO_HORIZONTE.md`, plano e respostas em `docs/smp/HORIZONTE_PLANO.md`. Todo o código novo começa por `Fb*`. O que foi testado e o que falta está no fim do PROGRESS.md.
+- **Porte do SPMovesets:** projeto separado em `F:/Minecraft/PiratesWorldGen/spmovesets-port/` (git próprio), com autorização informada pelo autor.
+- **Pacote público:** `F:/Minecraft/PiratesWorldGen/FLOODBORN/`. `python tools/fb_pacote.py montar <pasta>` lê a instância do Prism e refaz o manifesto; `publicar` envia. O atualizador fica em `pacote/atualizador/`.
+- **Navios do porto:** `tools/fb_navios.py` gera as receitas e veda o casco (`fb_vazamento.py`). Para trocar um navio, o autor põe um NBT na pasta de navios da configuração.
+- **Testes:** `smp_qa.py client --survive cena_<grupos>`; grupos `telas gestos vila queda divindade cela chegada porto nuvens mapas menu`. Só abrir se nenhum outro Minecraft estiver rodando.
 
 **23/12/2026 · MUNDO VIVO: GENTE, MISSÕES, CLIMA LOCAL, MARES, PESCA, MAPAS E SONS.** Branch `codex/principal-ceu-inferno`, sem push. Como cada sistema funciona e onde se edita: [MUNDO_VIVO.md](MUNDO_VIVO.md). Origem de sons e skins: [CREDITOS.md](CREDITOS.md). Decisões em DECISIONS.md e resultados no fim do PROGRESS.md, mesma data.
 - **Pack:** 230 JARs com Sable Seas 0.4.0, Pirate Maps, Reel and Ripple, Cinematic Interaction e Cinematic Delight. O Pirate Maps precisa da exceção do Corpse em `config/fml.toml` (ver MUNDO_VIVO).

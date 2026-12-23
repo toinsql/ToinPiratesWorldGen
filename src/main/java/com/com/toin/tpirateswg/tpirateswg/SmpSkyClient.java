@@ -53,6 +53,11 @@ final class SmpSkyClient {
                 stack.pushMatrix().set(event.getModelViewMatrix());
                 RenderSystem.applyModelViewMatrix();
             }
+            if (pack) {
+                var eye = event.getCamera().getPosition();
+                float away = (float) (1 - SmpClimate.step(.15, .7, SmpClimateClient.rain));
+                if (Math.abs(eye.x) < 47000 && eye.y > 40) FbClouds.draw(mc.level, event.getModelViewMatrix(), event.getProjectionMatrix(), event.getPartialTick().getGameTimeDeltaPartialTick(false), eye.x, eye.y, eye.z, true, away);
+            }
             shafts(event, mc);
             falling(event, mc);
             if (pack) { stack.popMatrix(); RenderSystem.applyModelViewMatrix(); }
@@ -223,26 +228,6 @@ final class SmpSkyClient {
                 double al = .34 * f.near * f.rain * beat, lean = 20, bx = f.x - cam.x + ux * at, bz = f.z - cam.z + uz * at + ((h >>> 26 & 31) - 15);
                 v(b, bx - ux * w, low, bz - uz * w, c * .92, c * 1.02, c * 1.18, al * .30); v(b, bx + ux * w, low, bz + uz * w, c * .92, c * 1.02, c * 1.18, al * .30);
                 v(b, bx + ux * w + lean, top, bz + uz * w, c * .8, c * .88, c, al); v(b, bx - ux * w + lean, top, bz - uz * w, c * .8, c * .88, c, al);
-            }
-        }
-        end(b);
-        b = begin(false);
-        // Nuvem escreve profundidade: bloco da frente cobre o de tras, como na nuvem do jogo.
-        RenderSystem.depthMask(true);
-        for (var f : fronts) {
-            boolean lit = f.storm > .4f && SmpClimate.mix(f.seed ^ (long) now / 5) % 37 == 0;
-            double g = lit ? 1 : (.62 - .16 * f.rain - .16 * f.storm) * day, al = .86 * f.near * Math.min(1, f.rain * 2.2);
-            if (al < .03) continue;
-            for (int k = 0; k < 9; k++) {
-                long h = SmpClimate.mix(f.seed + k * 104729L + 5);
-                if ((h & 127) > 34 + 100 * f.rain) continue;
-                double x0 = f.x - cell / 2. + k % 3 * 24 - cam.x, z0 = f.z - cell / 2. + k / 3 * 24 - cam.z, x1 = x0 + 24, z1 = z0 + 24;
-                double y0 = 198 - (h >>> 8 & 1) * 4 - cam.y, y1 = y0 + 8 + (h >>> 10 & 3) * 5 * f.rain, t = 1 + ((h >>> 14 & 7) - 3.5) * .012, side = g * t, under = g * .80 * t, over = Math.min(1, g * 1.14) * t;
-                if (y0 > 0) { v(b, x0, y0, z0, under, under, under * 1.08, al); v(b, x1, y0, z0, under, under, under * 1.08, al); v(b, x1, y0, z1, under, under, under * 1.08, al); v(b, x0, y0, z1, under, under, under * 1.08, al); }
-                else { v(b, x0, y1, z0, over, over, over * 1.05, al); v(b, x1, y1, z0, over, over, over * 1.05, al); v(b, x1, y1, z1, over, over, over * 1.05, al); v(b, x0, y1, z1, over, over, over * 1.05, al); }
-                double fx = x0 > 0 ? x0 : x1, fz = z0 > 0 ? z0 : z1, s2 = side * .93;
-                v(b, fx, y0, z0, side, side, side * 1.06, al); v(b, fx, y0, z1, side, side, side * 1.06, al); v(b, fx, y1, z1, side, side, side * 1.06, al); v(b, fx, y1, z0, side, side, side * 1.06, al);
-                v(b, x0, y0, fz, s2, s2, s2 * 1.06, al); v(b, x1, y0, fz, s2, s2, s2 * 1.06, al); v(b, x1, y1, fz, s2, s2, s2 * 1.06, al); v(b, x0, y1, fz, s2, s2, s2 * 1.06, al);
             }
         }
         end(b);

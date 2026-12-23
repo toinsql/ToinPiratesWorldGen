@@ -1,0 +1,19 @@
+{
+ "parent": "minecraft:item/generated",
+ "loader": "neoforge:separate_transforms",
+ "textures": {
+  "layer0": "tpirateswg:item/mascara_de_raposa",
+  "particle": "tpirateswg:item/mascara_de_raposa"
+ },
+ "base": {
+  "parent": "minecraft:item/generated",
+  "textures": {
+   "layer0": "tpirateswg:item/mascara_de_raposa"
+  }
+ },
+ "perspectives": {
+  "head": {
+   "parent": "tpirateswg:item/mascara_de_raposa_rosto"
+  }
+ }
+}

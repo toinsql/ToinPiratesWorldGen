@@ -68,6 +68,9 @@ public class tpirateswg {
                 output.accept(ModRegistries.ASA_DA_ASCENSAO.get());
                 output.accept(ModRegistries.ASA_DAS_CINZAS.get());
                 output.accept(ModRegistries.FRAGMENTO_ESTELAR.get());
+                for (int v : new int[]{10, 100, 1000, FbMoney.WAD}) output.accept(FbMoney.of(v));
+                FbItems.all().forEach(i -> output.accept(i.get()));
+                output.accept(FbBlocks.MURAL_ITEM.get());
             }).build());
 
     public tpirateswg(IEventBus modEventBus, ModContainer modContainer) {
@@ -85,6 +88,15 @@ public class tpirateswg {
         modEventBus.addListener(SmpClimate::register);
         modEventBus.addListener(SmpQuests::register);
         modEventBus.addListener(SmpTalk::register);
+        modEventBus.addListener(FbNet::register);
+        FbPerson.TYPES.register(modEventBus);
+        FbMoney.COMPONENTS.register(modEventBus);
+        FbItems.init();
+        FbEntities.init();
+        FbEffects.TYPES.register(modEventBus);
+        FbBlocks.register(modEventBus);
+        modEventBus.addListener(FbEntities::attributes);
+        FbRoles.init(); FbFall.init(); FbBounty.init(); FbTheft.init(); FbLocks.init(); FbCrew.init(); FbArrival.init(); FbPowers.init(); FbPort.init(); FbSkins.init(); FbLogin.init();
 
         BLOCKS.register(modEventBus);
         SmpPastureNest.REGISTER.register(modEventBus);
@@ -121,6 +133,7 @@ public class tpirateswg {
         // AQUI: Registramos a matemática do Logue Pose apenas se estivermos jogando (dist == CLIENT)
         if (FMLEnvironment.dist == Dist.CLIENT) {
             modEventBus.addListener(ExampleModClient::onClientSetup);
+            FbClient.register(modEventBus);
             modEventBus.addListener(ExampleModClient::registerPoseFrames);
             modEventBus.addListener(ExampleModClient::bakeTriplePoses);
             modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);

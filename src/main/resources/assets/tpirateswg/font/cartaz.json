@@ -1,0 +1,28 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "tpirateswg:font/reri_grande.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "ttf",
+   "file": "tpirateswg:cartaz.ttf",
+   "size": 12,
+   "oversample": 6,
+   "shift": [
+    0,
+    1
+   ],
+   "skip": []
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:include/default"
+  }
+ ]
+}

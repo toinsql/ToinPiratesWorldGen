@@ -1,325 +1,359 @@
 {
  "papeis": {
   "farmer": [
-   "faz_15974459",
-   "faz_20672250",
-   "faz_14246549",
-   "faz_20155566",
-   "faz_13215016"
+   "laby_48a300c9",
+   "laby_4c81a9fd",
+   "laby_3bb34913",
+   "laby_4d676447",
+   "laby_132f7f9a"
   ],
   "fisherman": [
-   "mar_15197565",
-   "pesca_15314876",
-   "pesca_13156885",
-   "pesca_19631776"
+   "laby_491a1250",
+   "laby_accec8bc",
+   "laby_bb87f28f",
+   "laby_b7305759"
   ],
   "shepherd": [
-   "faz_16692403",
-   "faz_16754357"
+   "laby_b6663242",
+   "laby_1abdcaf5",
+   "laby_1555e53d"
   ],
   "fletcher": [
-   "med_17921758",
-   "merc_18979829",
-   "caca_13191596"
+   "laby_17db5826",
+   "laby_d136fd15",
+   "laby_d2cb7e14",
+   "laby_e1a6d5aa"
   ],
   "librarian": [
-   "livro_12756088",
-   "flor_15119015"
+   "laby_9acc2777",
+   "laby_92b9c2d5",
+   "laby_38aac618",
+   "laby_501ecda2"
   ],
   "cartographer": [
-   "med_17281060"
+   "laby_4c79d9f8",
+   "laby_4611b0fa"
   ],
   "cleric": [
-   "monge_14713997",
-   "mago_13277737"
+   "laby_9b85154e",
+   "laby_38aac618"
   ],
   "armorer": [
-   "ferro_14993741"
+   "laby_e8e2855e",
+   "laby_22fde1d3"
   ],
   "weaponsmith": [
-   "ferro_14481645",
-   "caca_21611182"
+   "laby_9d64063d",
+   "laby_17137256",
+   "laby_393256d4"
   ],
   "toolsmith": [
-   "mina_17752793",
-   "mina_14614117"
+   "laby_8d423106",
+   "laby_71ff966e",
+   "laby_2de339ba"
   ],
   "leatherworker": [
-   "merc_18449838",
-   "faz_13217481"
+   "laby_24e96faa",
+   "laby_b6663242",
+   "laby_f3c543a0"
   ],
   "butcher": [
-   "mina_19238947"
+   "laby_b956a3e9",
+   "laby_23569a43"
   ],
   "mason": [
-   "mina_13112731"
+   "laby_bb58625c",
+   "laby_bb87f28f"
   ],
   "none": [
-   "faz_19667863",
-   "mar_15663921",
-   "faz_17323830",
-   "faz_16754357",
-   "ferro_18368336"
+   "laby_4c81a9fd",
+   "laby_1555e53d",
+   "laby_501ecda2",
+   "laby_b7305759",
+   "laby_1abdcaf5",
+   "laby_3871776a",
+   "laby_4d676447",
+   "laby_132f7f9a"
   ],
   "nitwit": [
-   "med_15039155"
+   "laby_0bbeafb3",
+   "laby_accec8bc"
   ],
   "andarilho": [
-   "merc_19689067",
-   "merc_14635848"
+   "laby_8b847525",
+   "laby_accec8bc",
+   "laby_6a223e5d"
   ],
   "crianca": [
-   "faz_16754357",
-   "faz_16692403",
-   "faz_19667863"
+   "laby_1555e53d",
+   "laby_1abdcaf5",
+   "laby_4d676447",
+   "laby_132f7f9a"
   ],
   "capitao": [
-   "capitao_17134454",
-   "mar_13131686",
-   "pirataf_18203649",
-   "capitao_13893110"
+   "laby_3bc4ce79",
+   "laby_f0dc22d8",
+   "laby_3b9031d2",
+   "laby_079b519e"
   ],
   "cartografa": [
-   "merc_17923408",
-   "merc_18439639"
+   "laby_4611b0fa",
+   "laby_4c79d9f8"
   ],
   "taverneira": [
-   "taverna_17829480",
-   "taverna_16125217"
+   "laby_061b192c",
+   "laby_536d7d9d",
+   "laby_b956a3e9"
   ],
   "bardo": [
-   "med_21048017",
-   "caca_14469855"
+   "laby_d2d91fa5",
+   "laby_589cd0cd"
   ],
   "vigia": [
-   "pirataf_13271602",
-   "mar_15664194"
+   "laby_d1c93fbc",
+   "laby_1d7620a4",
+   "laby_bd994672"
   ],
   "mercador": [
-   "merc_14635848",
-   "nobre_14772015"
+   "laby_6a223e5d",
+   "laby_8b847525",
+   "laby_3b9031d2"
   ],
   "arqueologa": [
-   "arq_14481032",
-   "arq_17325496",
-   "arq_13773099"
+   "laby_e1a6d5aa",
+   "laby_2de339ba",
+   "laby_b09e3e94",
+   "laby_589cd0cd"
   ],
   "naufrago": [
-   "faz_19732561",
-   "pirata_17025670"
+   "laby_d2cb7e14",
+   "laby_b231e63b"
+  ],
+  "armador": [
+   "laby_10196c8a",
+   "laby_f0dc22d8"
+  ],
+  "carpinteiro": [
+   "laby_e8e2855e",
+   "laby_17137256",
+   "laby_23569a43"
   ]
  },
  "skins": {
-  "faz_15974459": {
+  "laby_491a1250": {
    "fina": true,
    "mulher": false
   },
-  "faz_20672250": {
+  "laby_3bc4ce79": {
    "fina": false,
    "mulher": false
   },
-  "faz_14246549": {
+  "laby_1555e53d": {
    "fina": true,
    "mulher": true
   },
-  "faz_20155566": {
-   "fina": true,
-   "mulher": true
-  },
-  "faz_13215016": {
+  "laby_132f7f9a": {
    "fina": false,
    "mulher": false
   },
-  "mar_15197565": {
+  "laby_10196c8a": {
    "fina": false,
    "mulher": false
   },
-  "pesca_15314876": {
-   "fina": true,
-   "mulher": true
-  },
-  "pesca_13156885": {
-   "fina": false,
-   "mulher": false
-  },
-  "pesca_19631776": {
-   "fina": true,
-   "mulher": true
-  },
-  "faz_16692403": {
-   "fina": true,
-   "mulher": true
-  },
-  "faz_16754357": {
-   "fina": true,
-   "mulher": false
-  },
-  "med_17921758": {
-   "fina": false,
-   "mulher": false
-  },
-  "merc_18979829": {
-   "fina": true,
-   "mulher": true
-  },
-  "caca_13191596": {
-   "fina": false,
-   "mulher": false
-  },
-  "livro_12756088": {
-   "fina": false,
-   "mulher": false
-  },
-  "flor_15119015": {
-   "fina": true,
-   "mulher": true
-  },
-  "med_17281060": {
-   "fina": false,
-   "mulher": false
-  },
-  "arq_14481032": {
+  "laby_f0dc22d8": {
    "fina": false,
    "mulher": true
   },
-  "monge_14713997": {
-   "fina": true,
-   "mulher": false
-  },
-  "mago_13277737": {
-   "fina": true,
-   "mulher": false
-  },
-  "ferro_14993741": {
+  "laby_079b519e": {
    "fina": false,
    "mulher": false
   },
-  "ferro_14481645": {
-   "fina": false,
-   "mulher": false
-  },
-  "caca_21611182": {
+  "laby_061b192c": {
    "fina": true,
    "mulher": true
   },
-  "mina_14614117": {
-   "fina": true,
-   "mulher": false
-  },
-  "mina_17752793": {
+  "laby_bb58625c": {
    "fina": false,
    "mulher": false
   },
-  "merc_18449838": {
-   "fina": true,
-   "mulher": true
-  },
-  "faz_13217481": {
-   "fina": false,
-   "mulher": false
-  },
-  "mina_19238947": {
-   "fina": false,
-   "mulher": false
-  },
-  "mina_13112731": {
-   "fina": false,
-   "mulher": false
-  },
-  "faz_19667863": {
-   "fina": true,
-   "mulher": true
-  },
-  "mar_15663921": {
-   "fina": false,
-   "mulher": false
-  },
-  "faz_17323830": {
-   "fina": true,
-   "mulher": true
-  },
-  "med_15039155": {
-   "fina": true,
-   "mulher": false
-  },
-  "merc_19689067": {
-   "fina": true,
-   "mulher": false
-  },
-  "merc_14635848": {
-   "fina": true,
-   "mulher": true
-  },
-  "capitao_17134454": {
-   "fina": false,
-   "mulher": false
-  },
-  "mar_13131686": {
-   "fina": false,
-   "mulher": false
-  },
-  "pirataf_18203649": {
-   "fina": true,
-   "mulher": true
-  },
-  "capitao_13893110": {
-   "fina": true,
-   "mulher": true
-  },
-  "merc_17923408": {
-   "fina": true,
-   "mulher": true
-  },
-  "merc_18439639": {
-   "fina": true,
-   "mulher": true
-  },
-  "taverna_17829480": {
-   "fina": true,
-   "mulher": true
-  },
-  "taverna_16125217": {
+  "laby_1d7620a4": {
    "fina": false,
    "mulher": true
   },
-  "med_21048017": {
+  "laby_9b85154e": {
    "fina": false,
    "mulher": false
   },
-  "caca_14469855": {
+  "laby_8b847525": {
+   "fina": false,
+   "mulher": true
+  },
+  "laby_bd994672": {
    "fina": true,
    "mulher": true
   },
-  "pirataf_13271602": {
-   "fina": true,
-   "mulher": false
-  },
-  "mar_15664194": {
+  "laby_accec8bc": {
    "fina": false,
    "mulher": false
   },
-  "nobre_14772015": {
+  "laby_6a223e5d": {
    "fina": false,
    "mulher": false
   },
-  "arq_17325496": {
+  "laby_38aac618": {
+   "fina": false,
+   "mulher": true
+  },
+  "laby_22fde1d3": {
    "fina": false,
    "mulher": false
   },
-  "arq_13773099": {
+  "laby_1abdcaf5": {
    "fina": false,
    "mulher": false
   },
-  "faz_19732561": {
-   "fina": true,
+  "laby_e8e2855e": {
+   "fina": false,
    "mulher": false
   },
-  "pirata_17025670": {
+  "laby_536d7d9d": {
    "fina": true,
    "mulher": true
   },
-  "ferro_18368336": {
+  "laby_9d64063d": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_3bb34913": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_17137256": {
    "fina": true,
+   "mulher": true
+  },
+  "laby_24e96faa": {
+   "fina": true,
+   "mulher": false
+  },
+  "laby_3871776a": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_4d676447": {
+   "fina": true,
+   "mulher": true
+  },
+  "laby_b09e3e94": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_f3c543a0": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_589cd0cd": {
+   "fina": false,
+   "mulher": true
+  },
+  "laby_d2d91fa5": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_b231e63b": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_2de339ba": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_92b9c2d5": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_4611b0fa": {
+   "fina": true,
+   "mulher": true
+  },
+  "laby_0bbeafb3": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_9acc2777": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_48a300c9": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_b7305759": {
+   "fina": false,
+   "mulher": true
+  },
+  "laby_4c81a9fd": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_23569a43": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_d2cb7e14": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_d136fd15": {
+   "fina": false,
+   "mulher": true
+  },
+  "laby_d1c93fbc": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_501ecda2": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_bb87f28f": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_b6663242": {
+   "fina": true,
+   "mulher": true
+  },
+  "laby_4c79d9f8": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_393256d4": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_8d423106": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_3b9031d2": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_17db5826": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_e1a6d5aa": {
+   "fina": false,
+   "mulher": true
+  },
+  "laby_b956a3e9": {
+   "fina": false,
+   "mulher": false
+  },
+  "laby_71ff966e": {
+   "fina": false,
    "mulher": true
   }
  },
@@ -410,6 +444,8 @@
   "vigia": "Vigia do farol",
   "mercador": "Mercador de raridades/Mercadora de raridades",
   "arqueologa": "Arqueólogo/Arqueóloga",
-  "naufrago": "Náufrago/Náufraga"
+  "naufrago": "Náufrago/Náufraga",
+  "armador": "Mestre do porto/Mestra do porto",
+  "carpinteiro": "Carpinteiro naval/Carpinteira naval"
  }
 }

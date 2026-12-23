@@ -1,0 +1,38 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "tpirateswg:item/reri_1"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "tpirateswg:quantia": 0
+   },
+   "model": "tpirateswg:item/reri_1"
+  },
+  {
+   "predicate": {
+    "tpirateswg:quantia": 0.2
+   },
+   "model": "tpirateswg:item/reri_2"
+  },
+  {
+   "predicate": {
+    "tpirateswg:quantia": 0.4
+   },
+   "model": "tpirateswg:item/reri_3"
+  },
+  {
+   "predicate": {
+    "tpirateswg:quantia": 0.6
+   },
+   "model": "tpirateswg:item/reri_4"
+  },
+  {
+   "predicate": {
+    "tpirateswg:quantia": 0.8
+   },
+   "model": "tpirateswg:item/reri_5"
+  }
+ ]
+}

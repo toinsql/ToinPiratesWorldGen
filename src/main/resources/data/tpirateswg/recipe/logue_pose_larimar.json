@@ -1,20 +1,29 @@
 {
-  "category": "equipment",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
   "ingredients": [
     {
       "item": "minecraft:compass"
     },
     {
-      "item": "minecraft:copper_ingot"
+      "item": "minecraft:gold_ingot"
     },
     {
       "item": "minecraft:glass_pane"
     },
     {
       "item": "minecraft:light_blue_dye"
+    },
+    {
+      "item": "tpirateswg:ima_de_salmoura"
+    },
+    {
+      "item": "tpirateswg:ima_de_salmoura"
+    },
+    {
+      "item": "tpirateswg:ima_de_salmoura"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
   "result": {
     "id": "tpirateswg:logue_pose_larimar",
     "count": 1

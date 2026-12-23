@@ -1,6 +1,6 @@
 # Horizonte, progressão e vida pirata · plano
 
-Pedido literal: [PEDIDO_HORIZONTE.md](PEDIDO_HORIZONTE.md). Situação: **aguardando a resposta do autor às dúvidas do fim deste arquivo**. Nada foi implementado.
+Pedido literal: [PEDIDO_HORIZONTE.md](PEDIDO_HORIZONTE.md). Situação: **aprovado pelo autor em 23/12/2026, em implementação**.
 
 ## Decisões já tomadas pelo autor
 - Evoluir em todos os caminhos. Morrer não tira horizonte. Outros veem o título. Regras de magia, estilo e fruta entram agora.
@@ -42,5 +42,19 @@ Pedido literal: [PEDIDO_HORIZONTE.md](PEDIDO_HORIZONTE.md). Situação: **aguard
 12. **Distribuição.** Pacote no GitHub por lista de links oficiais, com só os nossos JARs hospedados, e atualizador antes de o jogo abrir.
 13. **Testes.** Cada sistema no pacote leve, depois dois clientes juntos, depois os 230 mods. Documentar e salvar por etapa.
 
-## Propostas do agente para aprovação
-Ver a lista na conversa de 23/12/2026; registrar aqui o que o autor aprovar.
+## Respostas do autor · 23/12/2026
+- **Frutas:** fazer o port do SPMovesets para NeoForge 1.21.1, em mod separado. O autor declarou ter a autorização de PolArtiee. Manter crédito, LICENSE e marcas de autoria.
+- **Violão:** modelo próprio no mesmo estilo do Bard RPG Series Plus, bonito. Não copiar arquivos dele.
+- **Nuvens e cadeados:** do zero, com resultado praticamente igual às referências (Simple Clouds e Locks). Não abrir o código delas.
+- **Nome do SMP:** FLOODBORN: A Nova Era dos Piratas.
+- **Vidas:** 5. Ao zerar, o corpo fica no lugar e pode ser carregado. A pessoa vira fantasma, ronda o corpo e pode assombrar outros jogadores. Um item raro a traz de volta. Comando de administrador revive com as 5 vidas.
+- **Estilos de luta:** Fighting Arts.
+- **Batalha final:** criar a divindade agora. Pode usar chefes dos mods junto dela.
+- **Queda e prisão:** aprovadas. Tempo só para com aliado a até 50 blocos. 14 dias do jogo contam só com a pessoa online; 7 dias reais sempre. Quem está sozinho pode roubar a chave do guarda.
+- **Cozinheiro:** banquete recusado ("paia demais"). Substituta do agente: **Caça Gourmet**, 30 s, monstros próximos temperados; cada um derrotado solta iguaria com um poder dele.
+- **Timoneiro:** curvas bruscas, vento a favor e ondas empurrando menos por 20 s. Aprovado.
+- **Navegador:** 2.500 blocos, ilhas desconhecidas sem nome. Sem objeção do autor.
+- **Ladrão:** 100% só contra moradores. Contra jogadores a chance é alta e a vítima pode perceber. Aprovado.
+- **Troca de função:** recusada como item. Escolhida uma única vez, no menu do horizonte. Administrador pode dar outra chance.
+- **Mundo e servidor:** aprovado. Sai do pacote Bountiful, ExtraBounties, Bounty-Mod, Nore Teams e Starter Kit; Carry On sem pegar jogadores; itens liberados aos poucos; login com senha; todos na mesma ilha nas primeiras 6 horas reais. **São 4 ilhas iniciais.**
+- **Pacote no GitHub:** pedido pelo autor. Hospedar só os nossos JARs e baixar os demais das páginas oficiais.

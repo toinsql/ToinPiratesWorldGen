@@ -1,0 +1,14 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "tpirateswg:item/bolsa_de_reri"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "tpirateswg:quantia": 0.2
+   },
+   "model": "tpirateswg:item/bolsa_de_reri_cheia"
+  }
+ ]
+}

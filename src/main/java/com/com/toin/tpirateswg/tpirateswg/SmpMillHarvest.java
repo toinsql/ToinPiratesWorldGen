@@ -161,8 +161,7 @@ public final class SmpMillHarvest {
             player.displayClientMessage(Component.translatable("mill.tpirateswg.delivery"), true); return;
         }
         stack.shrink(4); data.putBoolean(key + ".done", true); watches.remove(player);
-        var reward = new ItemStack(Items.EMERALD, 2);
-        if (!player.addItem(reward)) player.drop(reward, false);
+        FbMoney.pay((net.minecraft.server.level.ServerPlayer) player, 300, "Farinha entregue");
         player.sendSystemMessage(Component.translatable("mill.tpirateswg.reward"));
         event.setCancellationResult(InteractionResult.SUCCESS); event.setCanceled(true);
     }

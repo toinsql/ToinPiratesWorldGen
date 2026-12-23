@@ -86,8 +86,7 @@ final class SmpMailDelivery {
                 data.remove(ROUTE);
                 data.putInt(STAGE,0);
             } else data.putInt(STAGE,3);
-            var reward=new ItemStack(Items.EMERALD,2);
-            if(!player.addItem(reward)) player.drop(reward,false);
+            FbMoney.pay(player,350,"Entrega feita");
             message=first.isEmpty() ? "return" : "delivered";
         } else message=stage==0 ? "need_pickup" : stage==1 ? "need_route" : "need_delivery";
         root.put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG,data);

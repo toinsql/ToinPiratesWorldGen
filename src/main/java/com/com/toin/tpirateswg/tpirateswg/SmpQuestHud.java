@@ -111,7 +111,7 @@ final class SmpQuestHud {
 
     @SubscribeEvent static void render(RenderGuiEvent.Post event) {
         var mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.level == null || !SmpClimate.rules(mc.level)) return;
+        if (mc.options.hideGui || mc.level == null || !SmpClimate.rules(mc.level) || FbScene.active() || mc.screen instanceof FbTheftScreen || mc.screen instanceof FbPickScreen || mc.screen instanceof FbDeathScreen) return;
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(true);
         var g = event.getGuiGraphics();
         if (active != null && slide > .001f) card(g, mc.font, partial);
@@ -120,13 +120,15 @@ final class SmpQuestHud {
 
     private static int cardHeight(Font font, SmpQuests.Show s) { return 31 + 9 * Math.min(3, font.split(s.goal(), W - 34).size()); }
     /** Os efeitos de pocao moram no canto; o cartao desce para nao cobrir. */
-    private static int cardTop() {
+    private static int corner() {
         var mc = Minecraft.getInstance();
         var p = mc.player;
         // Aviso de receita nova ocupa o canto por alguns segundos.
         if (mc.getToasts().getToast(net.minecraft.client.gui.components.toasts.RecipeToast.class, net.minecraft.client.gui.components.toasts.Toast.NO_TOKEN) != null) return 40;
         return p == null || p.getActiveEffects().stream().noneMatch(e -> e.showIcon()) ? 8 : p.getActiveEffects().stream().anyMatch(e -> !e.getEffect().value().isBeneficial() && e.showIcon()) ? 58 : 32;
     }
+    /** Abaixo do minimapa do navegador, quando ele esta na tela. */
+    private static int cardTop() { return corner() + (FbMinimap.on() ? 96 : 0); }
 
     private static void card(GuiGraphics g, Font font, float partial) {
         var s = active;

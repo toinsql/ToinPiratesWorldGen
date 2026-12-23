@@ -65,7 +65,7 @@ public final class SmpKingdom {
 
     @SubscribeEvent
     static void breaking(BlockEvent.BreakEvent event) {
-        if (!builder(event.getPlayer()) && protectedAt(event.getLevel(), event.getPos())) event.setCanceled(true);
+        if (!builder(event.getPlayer()) && (protectedAt(event.getLevel(), event.getPos()) || event.getLevel() instanceof ServerLevel s && FbPort.guarded(s, event.getPos()))) event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -105,7 +105,7 @@ public final class SmpKingdom {
         if (event.getLevel() instanceof ServerLevel server
                 && server.getChunkSource().getGenerator() instanceof NaturalChunkGenerator generator
                 && generator.naturalBiomes().chart() != null)
-            event.getAffectedBlocks().removeIf(pos -> contains(generator.naturalBiomes(), pos));
+            event.getAffectedBlocks().removeIf(pos -> contains(generator.naturalBiomes(), pos) || FbPort.guarded(server, pos));
     }
 
     @SubscribeEvent

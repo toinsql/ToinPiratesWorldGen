@@ -382,5 +382,33 @@
   "noite": [
    "De noite este lugar muda, e ninguém fica para ver. O pedido é um só:"
   ]
+ },
+ "armador": {
+  "oi": [
+   "Procurando casco novo? Está no píer certo.",
+   "Todos esses que você vê na água estão à venda.",
+   "Navio bom se escolhe pelo tamanho da tripulação, não do orgulho."
+  ],
+  "papo": [
+   "O casco sai daqui com vela, leme, timão e âncora. O resto é com você.",
+   "Pequeno vira rápido. Grande aguenta tempestade. Não existe os dois.",
+   "A oferta muda de três em três dias. Já vi gente chorar na manhã seguinte.",
+   "Um navio sem nome dá azar. Batize antes de zarpar.",
+   "Se rasgar vela ou furar o casco, meu colega do píer leste resolve."
+  ]
+ },
+ "carpinteiro": {
+  "oi": [
+   "Encoste devagar, a madeira da doca é nova.",
+   "Traga o navio para uma das três aberturas que eu cuido.",
+   "Isso aí no seu casco é remendo ou desespero?"
+  ],
+  "papo": [
+   "No alto, o navio fica reto e parado. Dá para mexer em tudo sem molhar o pé.",
+   "Abertura pequena para chalupa, média para nau, grande para o que você tiver coragem de trazer.",
+   "Mancal do leme sempre embaixo d'água. Leme seco só enfeita.",
+   "Mastro alto demais em casco estreito vira. Já desvirei muitos.",
+   "Cano, eixo, cabo de aço, lã para vela. Se é de navio, eu tenho."
+  ]
  }
 }

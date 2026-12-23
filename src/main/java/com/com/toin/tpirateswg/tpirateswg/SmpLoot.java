@@ -43,6 +43,11 @@ final class SmpLoot extends LootModifier {
         if (origin != null && context.getLevel().getChunkSource().getGenerator() instanceof NaturalChunkGenerator g) lost(loot, context, g, (int) Math.floor(origin.x), (int) Math.floor(origin.z));
         if (loot.isEmpty() || origin == null || !filtered(context.getQueriedLootTableId())
                 || !(context.getLevel().getChunkSource().getGenerator() instanceof NaturalChunkGenerator generator)) return loot;
+        if (CHEST.matcher(context.getQueriedLootTableId().getPath()).find() && context.getRandom().nextDouble() < .6) {
+            var chart = generator.naturalBiomes().chart();
+            double grade = chart == null ? 0 : chart.grade((int) Math.floor(origin.x), (int) Math.floor(origin.z));
+            loot.add(FbMoney.of((int) ((40 + context.getRandom().nextInt(180)) * (1 + grade * .9))));
+        }
         adapt(loot, generator.naturalBiomes(), (int) Math.floor(origin.x), (int) Math.floor(origin.z), context.getRandom());
         return loot;
     }
@@ -77,6 +82,9 @@ final class SmpLoot extends LootModifier {
         }
         loot.removeIf(ItemStack::isEmpty);
     }
+
+    /** O que se acha neste mar. */
+    static List<String> items(String sea) { return SEAS.getOrDefault(sea, List.of()).stream().map(e -> BuiltInRegistries.ITEM.getKey(e.item()).toString()).toList(); }
 
     static double level(ItemStack stack) { return SmpGrades.item(BuiltInRegistries.ITEM.getKey(stack.getItem())); }
 

@@ -97,7 +97,8 @@ void main() {
             vec2 px = (floor(q / PIXEL) + 0.5) * PIXEL;
             // A lua entra de lado e para no meio.
             vec2 moon = vec2(1.0, 0.35) * 0.30 * (1.0 - smoothstep(0.0, 0.92, e));
-            float r = length(px), m = length(px - moon);
+            // O sol do jogo e quadrado: a lua tambem e, e cobre ele inteiro.
+            float r = max(abs(px.x), abs(px.y)), m = max(abs(px.x - moon.x), abs(px.y - moon.y));
             float total = smoothstep(0.90, 1.0, e);
             float a = atan(px.y, px.x);
             float stream = 0.55 + 0.45 * sin(a * 3.0 + 0.6 * sin(Time * 0.15)) * sin(a * 7.0 - Time * 0.06) + 0.35 * noise(vec2(a * 4.0, Time * 0.12));

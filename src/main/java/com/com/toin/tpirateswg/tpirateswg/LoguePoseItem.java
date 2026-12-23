@@ -151,8 +151,18 @@ public class LoguePoseItem extends Item {
         var random = RandomSource.create(now ^ player.getUUID().getLeastSignificantBits()
                 ^ Mth.getSeed(island.cellX(), 0, island.cellZ()));
         // O campo da Ilha do Relógio é instável: gravar leva o triplo do tempo.
-        long duration = 12000 + random.nextInt(36001);
+        // Ilha grande tem campo mais forte e demora mais: o sorteio continua, so a faixa muda.
+        double size = Math.clamp((reach(player) - 150) / 1100, 0, 1);
+        long low = (long) (7000 + 13000 * size), high = (long) (20000 + 40000 * size), duration = low + random.nextInt((int) (high - low) + 1);
+        if (FbPerson.is(player, FbPerson.Role.NAVEGADOR)) duration = duration * 2 / 3;
         data.putLong("RechargeDuration", SmpRemakeWorld.clockwork(player.getX(), player.getZ()) ? duration * 3 : duration);
+    }
+
+    /** Raio da ilha onde a pessoa esta. */
+    private static double reach(Player player) {
+        if (!(player.level() instanceof net.minecraft.server.level.ServerLevel level) || !(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator g) || g.naturalBiomes().chart() == null) return 700;
+        var here = g.naturalBiomes().layout().cellAt(player.getBlockX(), player.getBlockZ());
+        return here == null ? 700 : here.radius();
     }
 
     private static void complete(CompoundTag data, IslandNavigation.Island island) {

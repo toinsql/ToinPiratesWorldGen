@@ -78,6 +78,8 @@ final class SmpCartography extends SavedData {
         return true;
     }
 
+    Set<Long> islands(UUID player) { return Set.copyOf(explored.getOrDefault(player, Set.of())); }
+
     boolean discoverStructure(UUID player,BlockPos origin) {
         if (!structures.computeIfAbsent(player,id->new LinkedHashSet<>()).add(origin.asLong())) return false;
         setDirty();

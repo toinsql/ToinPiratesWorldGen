@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "tpirateswg:item/iguaria_1"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 1
+   },
+   "model": "tpirateswg:item/iguaria_1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 2
+   },
+   "model": "tpirateswg:item/iguaria_2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3
+   },
+   "model": "tpirateswg:item/iguaria_3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4
+   },
+   "model": "tpirateswg:item/iguaria_4"
+  }
+ ]
+}

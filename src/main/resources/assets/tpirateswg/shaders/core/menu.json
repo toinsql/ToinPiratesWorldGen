@@ -1,0 +1,11 @@
+{
+  "vertex": "tpirateswg:menu",
+  "fragment": "tpirateswg:menu",
+  "samplers": [ { "name": "Sampler0" } ],
+  "uniforms": [
+    { "name": "Size", "type": "float", "count": 2, "values": [1280,720] },
+    { "name": "Time", "type": "float", "count": 1, "values": [0] },
+    { "name": "Look", "type": "float", "count": 2, "values": [0,0] },
+    { "name": "Fade", "type": "float", "count": 2, "values": [1,0] }
+  ]
+}
