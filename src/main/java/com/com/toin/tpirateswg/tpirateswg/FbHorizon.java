@@ -157,6 +157,11 @@ final class FbHorizon {
         if (shard != null) FbTheft.give(p, new ItemStack(shard));
         // A Concha da Vida e rara de verdade: so no fundo de um tesouro, melhor longe de casa.
         if (p.getRandom().nextFloat() < .03 + .015 * g) FbTheft.give(p, new ItemStack(FbItems.SHELL.get()));
+        // Fruta do poder: uma de cada no mundo inteiro, tao rara quanto a Concha.
+        if (p.getRandom().nextFloat() < .025 + .012 * g) {
+            var fruit = FbPowers.loose(p, g);
+            if (!fruit.isEmpty()) { FbTheft.give(p, fruit); FbRoles.tell(p, "No fundo do baú há uma fruta estranha. Ninguém mais no mundo tem uma igual."); }
+        }
         FbMoney.pay(p, (long) (700 + 900 * g), "Tesouro");
         FbBounty.add(p, (long) (300 + 350 * g), "tesouro");
     }

@@ -12,6 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Deitado na praia ou nos bracos de alguem. */
 @Mixin(value = PlayerRenderer.class, priority = 1800)
 public class GestureBodyMixin {
+    @Inject(method = "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFFF)V", at = @At("HEAD"), cancellable = true)
+    private void tpirateswg$arms(AbstractClientPlayer p, PoseStack pose, float bob, float yaw, float partial, float scale, CallbackInfo ci) { if (FbPose.cradle(p, pose, partial)) ci.cancel(); }
+
     @Inject(method = "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFFF)V", at = @At("TAIL"))
     private void tpirateswg$body(AbstractClientPlayer p, PoseStack pose, float bob, float yaw, float partial, float scale, CallbackInfo ci) { FbPose.whole(p, pose, partial); }
 }

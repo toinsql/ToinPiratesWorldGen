@@ -150,7 +150,7 @@ final class FbFall {
         // O jogo pergunta duas coisas: ha alguem perto? a pessoa quer desistir?
         float speed = chased ? 0 : f.hold > 10 ? 5 : friend ? 0 : 1;
         if (f.savior != null) {
-            boolean here = f.savior.isAlive() && f.savior.distanceToSqr(p) < 12 && f.savior.level() == p.level() && p.level().getGameTime() - f.touched < 9;
+            boolean here = f.savior.isAlive() && f.savior.distanceToSqr(p) < 20 && f.savior.level() == p.level() && p.level().getGameTime() - f.touched < 9;
             if (!here) { f.savior = null; f.rescue = Math.max(0, f.rescue - 20); }
             else { speed = 0; rescue(p, f); if (!me.downed()) return; }
         } else if (f.rescue > 0) f.rescue--;
@@ -354,6 +354,7 @@ final class FbFall {
         boolean last = me.lives() == 0;
         if (last) {
             me.state("fantasma");
+            FbPowers.lose(p);
             FbBody.leave(p);
         }
         me.touch(true);
@@ -393,6 +394,7 @@ final class FbFall {
         if (ghost) {
             me.state("");
             FbBody.return_(p);
+            FbPowers.regain(p);
             p.setGameMode(GameType.SURVIVAL);
             p.setHealth(p.getMaxHealth());
             p.getFoodData().setFoodLevel(20);

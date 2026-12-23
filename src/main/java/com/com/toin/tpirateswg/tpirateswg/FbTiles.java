@@ -120,9 +120,10 @@ final class FbTiles {
         @Override public ResourceLocation getTextureLocation(FbBody b) { return skin(b).texture(); }
         @Override public void render(FbBody b, float yaw, float partial, PoseStack pose, MultiBufferSource buf, int light) { model = skin(b).model() == PlayerSkin.Model.SLIM ? slim : wide; super.render(b, yaw, partial, pose, buf, light); }
         @Override protected void setupRotations(FbBody b, PoseStack pose, float bob, float yaw, float partial, float scale) {
+            if (FbPose.cradle(b, pose, partial)) return;
             super.setupRotations(b, pose, bob, yaw, partial, scale);
-            if (b.getVehicle() != null) { pose.translate(-.75, .35, .1); pose.mulPose(Axis.ZP.rotationDegrees(-90)); pose.mulPose(Axis.YP.rotationDegrees(-90)); }
-            else { pose.translate(0, .16, .85); pose.mulPose(Axis.XP.rotationDegrees(-90)); }
+            pose.translate(0, .16, .85);
+            pose.mulPose(Axis.XP.rotationDegrees(-90));
         }
         @Override protected boolean shouldShowName(FbBody b) { return false; }
     }

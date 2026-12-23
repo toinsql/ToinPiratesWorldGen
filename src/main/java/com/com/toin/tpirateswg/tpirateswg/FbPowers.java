@@ -9,7 +9,9 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -18,6 +20,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import spmovesets.spmovesets.Gacha.GachaFruits;
 
 /** Fruta, magia e estilo de luta. Fruta exclui o resto e cada uma tem um so dono; sem estilo cabem tres escolas de magia, com estilo duas. O que se larga so volta depois de um dia real. */
 @EventBusSubscriber(modid = tpirateswg.MODID)
@@ -126,7 +129,23 @@ final class FbPowers {
 
     private static final class Eaten {
         static String of(ServerPlayer p) { return spmovesets.spmovesets.identity.FruitIdentity.fruitOf(p); }
-        static String kind(net.minecraft.world.item.ItemStack s) { return s.getItem() instanceof spmovesets.spmovesets.items.FruitItem f ? f.element().name().toLowerCase(java.util.Locale.ROOT) : ""; }
+        static String kind(ItemStack s) { return s.getItem() instanceof spmovesets.spmovesets.items.FruitItem f ? f.element().name().toLowerCase(java.util.Locale.ROOT) : ""; }
+        static void set(ServerPlayer p, String kind) { spmovesets.spmovesets.config.PlayerConfigOps.setFruit(p, kind); }
+        /** Sorteia entre as que ninguem comeu. As raras pesam mais, as miticas quase nada, e o mar longe de casa melhora a sorte. */
+        static ItemStack loose(CompoundTag owned, RandomSource r, double grade) {
+            double sum = 0;
+            int n = GachaFruits.count();
+            double[] w = new double[n];
+            for (int i = 0; i < n; i++) {
+                var f = GachaFruits.get(i);
+                if (owned.contains(f.codename().toLowerCase(java.util.Locale.ROOT)) || !spmovesets.spmovesets.config.BetaConfig.isEnabled(f.codename())) continue;
+                w[i] = switch (f.rarity()) { case RARA -> 10; case EPICA -> 4 + grade; case MITICA -> .6 + .5 * grade; default -> 1; };
+                sum += w[i];
+            }
+            double at = r.nextDouble() * sum;
+            for (int i = 0; i < n; i++) if (w[i] > 0 && (at -= w[i]) <= 0) return GachaFruits.stack(i);
+            return ItemStack.EMPTY;
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH) static void bite(PlayerInteractEvent.RightClickItem e) {
@@ -163,8 +182,40 @@ final class FbPowers {
         }
     }
 
+    /** Uma fruta sem dono, ou vazio se todas ja vivem em alguem. */
+    static ItemStack loose(ServerPlayer p, double grade) { return FRUITS ? Eaten.loose(Fruits.get(p.server).d, p.getRandom(), grade) : ItemStack.EMPTY; }
+
+    /** O corpo esfria e a fruta renasce em outro lugar do mundo. */
+    static void lose(ServerPlayer p) {
+        String kind = FRUITS ? Eaten.of(p) : "";
+        if (kind.isEmpty()) return;
+        var me = FbPerson.of(p);
+        me.d.putString("fruta_perdida", kind);
+        me.d.remove("fruta");
+        Eaten.set(p, "");
+        var all = Fruits.get(p.server);
+        if (p.getUUID().equals(owner(p.server, kind))) { all.d.remove(kind); all.setDirty(); }
+        me.touch(false);
+    }
+
+    /** Quem volta da morte recupera a fruta, se ninguem a comeu enquanto isso. */
+    static void regain(ServerPlayer p) {
+        var me = FbPerson.of(p);
+        String kind = me.d.getString("fruta_perdida");
+        if (!FRUITS || kind.isEmpty()) return;
+        me.d.remove("fruta_perdida");
+        if (Fruits.get(p.server).d.contains(kind) || !Eaten.of(p).isEmpty()) FbRoles.tell(p, "Sua fruta renasceu no mundo e já escolheu outra pessoa.");
+        else {
+            Eaten.set(p, kind);
+            me.d.putString("fruta", kind);
+            Fruits.get(p.server).d.put(kind, FbNet.tag("id", p.getUUID(), "n", p.getGameProfile().getName()));
+            Fruits.get(p.server).setDirty();
+        }
+        me.touch(false);
+    }
+
     /** Administracao: libera a fruta de quem sumiu. */
     static boolean release(MinecraftServer s, String kind) { var all = Fruits.get(s); if (!all.d.contains(kind)) return false; all.d.remove(kind); all.setDirty(); return true; }
     static List<String> owned(MinecraftServer s) { return List.copyOf(Fruits.get(s).d.getAllKeys()); }
-    static UUID owner(MinecraftServer s, String kind) { return Fruits.get(s).d.getCompound(kind).getUUID("id"); }
+    static UUID owner(MinecraftServer s, String kind) { var d = Fruits.get(s).d; return d.contains(kind) ? d.getCompound(kind).getUUID("id") : null; }
 }

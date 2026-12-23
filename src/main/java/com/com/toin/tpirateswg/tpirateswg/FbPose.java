@@ -86,8 +86,8 @@ public final class FbPose {
             }
             case "carregando" -> {
                 float sway = .04f * Mth.sin(t * .35f);
-                turn(m.rightArm, 1, -1.28f + sway, -.16f, 0);
-                turn(m.leftArm, 1, -1.28f - sway, .16f, 0);
+                turn(m.rightArm, 1, -.98f + sway, -.1f, 0);
+                turn(m.leftArm, 1, -.98f - sway, .1f, 0);
             }
             case "deitado" -> { turn(m.rightArm, k, .1f, 0, .5f); turn(m.leftArm, k, -.3f, 0, -.9f); turn(m.rightLeg, k, 0, 0, .1f); turn(m.leftLeg, k, -.35f, 0, -.16f); m.head.yRot = Mth.lerp(k, m.head.yRot, .5f); }
             default -> { }
@@ -97,8 +97,8 @@ public final class FbPose {
             float sway = .1f * Mth.sin(t * .3f);
             turn(m.rightArm, 1, .1f, 0, .35f + sway);
             turn(m.leftArm, 1, -.5f, .3f, -.3f);
-            turn(m.rightLeg, 1, -.95f, 0, 0);
-            turn(m.leftLeg, 1, -.8f, 0, 0);
+            turn(m.rightLeg, 1, -.32f, 0, 0);
+            turn(m.leftLeg, 1, -.2f, 0, 0);
             m.head.xRot = -.35f; m.head.yRot = .4f;
         }
         m.hat.copyFrom(m.head);
@@ -107,16 +107,23 @@ public final class FbPose {
 
     /** Giros do corpo inteiro, depois que o jogo ja virou a pessoa para a frente. */
     public static void whole(LivingEntity e, PoseStack pose, float partial) {
-        if (e.getVehicle() instanceof Player) {
-            pose.translate(-.75, .35, .1);
-            pose.mulPose(Axis.ZP.rotationDegrees(-90));
-            pose.mulPose(Axis.YP.rotationDegrees(-90));
-            return;
-        }
         if (!doing(e).equals("deitado")) return;
         float k = weight(e, "deitado", partial);
         pose.translate(0, .16 * k, .85 * k);
         pose.mulPose(Axis.XP.rotationDegrees(-90 * k));
+    }
+
+    /** Nos bracos de alguem: deitado de costas na altura do peito de quem leva, no lugar dos giros do jogo. */
+    public static boolean cradle(LivingEntity e, PoseStack pose, float partial) {
+        if (!(e.getVehicle() instanceof Player by)) return false;
+        var to = by.getPosition(partial).subtract(e.getPosition(partial));
+        pose.translate(to.x, to.y - (by.isCrouching() ? .2 : 0), to.z);
+        pose.mulPose(Axis.YP.rotationDegrees(180 - Mth.rotLerp(partial, by.yBodyRotO, by.yBodyRot)));
+        pose.translate(0, 1.16, -.46);
+        pose.mulPose(Axis.YP.rotationDegrees(90));
+        pose.mulPose(Axis.XP.rotationDegrees(90));
+        pose.translate(0, -.86, 0);
+        return true;
     }
 
     // ---- Primeira pessoa ---------------------------------------------------------------------------

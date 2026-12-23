@@ -67919,11 +67919,11 @@
     "embedded": {},
     "sha256": "f7c4592c593901cf14de8fc24e9252fd1a959e6559964ce128bc8e2c8660c8ca"
   },
-  "Toin-Pirate-Sable-Seas-0.4.0.jar": {
+  "Toin-Pirate-Sable-Seas-0.5.0.jar": {
     "modules": [
       {
         "modId": "sableseas",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "description": "Production-grade, zero-network-overhead ocean wave physics and rendering mod for Minecraft NeoForge 1.21.1.\nFeatures analytical Gerstner wave spectrum, player & boat hydrodynamics, Create: Aeronautics rigid-body integration,\nand Sodium/Iris-compatible GPU displacement shaders.\n"
       }
     ],
@@ -68028,7 +68028,7 @@
       ]
     },
     "embedded": {},
-    "sha256": "2222ad8bff449323126851e690a98641df27fc67e3bf428145f24042725f273b"
+    "sha256": "8e5944e5804ed2b544b39555a57c1fd748fb92803b1bab4cde1a91b6454dfe48"
   },
   "treasures_of_the_dead-0.9.0-1.21.1.jar": {
     "modules": [

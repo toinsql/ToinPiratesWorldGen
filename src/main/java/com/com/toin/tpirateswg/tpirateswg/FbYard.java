@@ -62,10 +62,13 @@ final class FbYard {
                 if (be instanceof MechanicalBearingBlockEntity m) out.append(" mancal ").append(m.isRunning());
                 if (id(be).equals("sableseas:anchor")) {
                     var t = be.saveWithoutMetadata(p.registryAccess());
-                    String v = t.toString();
-                    out.append(" ancora ").append(v, 0, Math.min(220, v.length()));
+                    out.append(" ancora ").append(t.getAllKeys().size());
                 }
             });
+            try {
+                var m = Class.forName("com.toin.piratesableseas.hull.NavalPhysics").getMethod("report", ServerLevel.class, ServerSubLevel.class, boolean.class);
+                out.append(" | ").append(((String) m.invoke(null, p.serverLevel(), ship, false)).replace('\n', ' '));
+            } catch (ReflectiveOperationException | RuntimeException e) { out.append(" | sem medida ").append(e); }
             out.append("] ");
         }
         return out.toString();
@@ -132,6 +135,10 @@ final class FbYard {
             var bow = be.getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING).getOpposite();
             var v = ship.logicalPose().orientation().transform(new Vector3d(bow.getStepX(), 0, bow.getStepZ()));
             var pos = ship.logicalPose().position();
+            each(ship, (b, e) -> { if (e instanceof MechanicalBearingBlockEntity m) {
+                var c = m.getMovedContraption();
+                out.append(String.format(java.util.Locale.ROOT, "mancal %s giro %.1f pas %d em %.1f | ", m.isRunning(), m.getInterpolatedAngle(1), c == null ? -1 : c.getContraption().getBlocks().size(), ship.logicalPose().transformPosition(new Vector3d(b.getX() + .5, b.getY(), b.getZ() + .5)).y));
+            } });
             out.append(String.format(java.util.Locale.ROOT, "proa %.1f roda %.1f em %.1f %.1f %.1f", Math.toDegrees(Math.atan2(-v.x, v.z)), be.saveWithoutMetadata(p.registryAccess()).getFloat("Angle"), pos.x, pos.y, pos.z));
         });
         return out.toString();

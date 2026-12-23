@@ -53,7 +53,7 @@ NAVAL = (
     "create-aeronautics-bundled-1.21.1-1.3.3.jar",
     "player-animation-lib-forge-2.0.4+1.21.1.jar",
     "sable-neoforge-1.21.1-2.0.6.jar",
-    "Toin-Pirate-Sable-Seas-0.4.0.jar",
+    "Toin-Pirate-Sable-Seas-0.5.0.jar",
 )
 
 
@@ -376,7 +376,7 @@ def main():
             shutil.copyfile(ROOT/"run"/coops, game/coops)
     files = CLIENT if client else NAVAL if naval else ()
     if args.still_water:
-        files = tuple(name for name in files if name != "Toin-Pirate-Sable-Seas-0.4.0.jar")
+        files = tuple(name for name in files if name != "Toin-Pirate-Sable-Seas-0.5.0.jar")
     if args.biomes:
         files += BIOMES
     files = tuple(dict.fromkeys((*files, *extra)))

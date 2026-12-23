@@ -261,7 +261,7 @@ final class FbQa {
         time(4000); sky(SmpClimate.Kind.LIMPO, 9000);
         step(700, () -> shot("fb_porto_alto"));
         step(1, () -> { stay = null; hold = false; at(p -> {
-            p.setInvulnerable(false); p.setGameMode(GameType.CREATIVE); p.getInventory().clearContent(); p.getInventory().add(new ItemStack(FbMoney.COFFER.get())); FbMoney.pay(p, 9_000_000, "Teste");
+            p.setGameMode(GameType.SURVIVAL); p.setInvulnerable(true); p.getInventory().clearContent(); p.getInventory().add(new ItemStack(FbMoney.COFFER.get())); FbMoney.pay(p, 9_000_000, "Teste");
             var n = staff(p, SmpNpcEntity.Role.ARMADOR);
             log("RESULTADO vendedor | {} vitrine {}", n.isEmpty() ? null : n.getFirst().blockPosition(), FbPort.Quay.get(p.serverLevel()).data.getAllKeys());
             if (!n.isEmpty()) { var at = n.getFirst().blockPosition(); p.teleportTo(p.serverLevel(), at.getX() + .5, at.getY(), at.getZ() - 2.5, 0, 5); }
@@ -280,7 +280,8 @@ final class FbQa {
             if (a == 0) for (int t = 0; t < 8; t++) { int n = t; step(10, () -> at(p -> log("RESULTADO chalupa {} | {}", n * 10, FbYard.report(p)))); }
             step(140, () -> at(p -> log("RESULTADO navio {} | {} saldo {}", a, FbYard.report(p), FbMoney.count(p))));
         }
-        step(200, () -> at(p -> { log("RESULTADO depois | {}", FbYard.report(p)); p.getAbilities().flying = true; p.onUpdateAbilities(); p.teleportTo(p.serverLevel(), p.getX(), 110, p.getZ() - 20, 0, 50); }));
+        for (int t = 0; t < 6; t++) { int n = t; step(100, () -> at(p -> log("RESULTADO boia {} | {}", n, FbYard.report(p)))); }
+        step(20, () -> at(p -> { log("RESULTADO depois | {}", FbYard.report(p)); p.getAbilities().mayfly = true; p.getAbilities().flying = true; p.onUpdateAbilities(); p.teleportTo(p.serverLevel(), p.getX(), 110, p.getZ() - 20, 0, 50); }));
         step(30, () -> shot("fb_porto_comprados"));
         step(1, () -> at(p -> log("RESULTADO doca | preco {} sobe {}", FbPort.quote(p), FbPort.work(p, "doca_sobe"))));
         step(160, () -> { shot("fb_porto_erguido"); at(p -> log("RESULTADO erguido | {} conserto {} desce {}", FbYard.report(p), FbPort.work(p, "doca_conserto"), FbPort.work(p, "doca_desce"))); });
@@ -352,10 +353,11 @@ final class FbQa {
             p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("pirate_maps:chart"))));
         }));
         // Uma volta pela ilha riscando o papel sem nenhuma bolsa de tinta.
-        for (int k = 0; k < 40; k++) {
-            double a = k * .5, r = 16 + k * 6;
-            int x = (int) (i.x() + r * Math.cos(a)), z = (int) (i.z() + r * Math.sin(a));
-            step(k == 0 ? 120 : 22, () -> { stay = null; hold = false; at(p -> { p.setDeltaMovement(0, 0, 0); p.teleportTo(p.serverLevel(), x, 112, z, (float) Math.toDegrees(a), 30); p.getAbilities().flying = true; p.onUpdateAbilities(); FbChart.tell(p); }); });
+        for (int k = 0; k < 132; k++) {
+            int row = k / 12, col = row % 2 == 0 ? k % 12 : 11 - k % 12;
+            double a = row % 2 == 0 ? Math.PI * 1.5 : Math.PI / 2;
+            int x = i.x() - 88 + col * 16, z = i.z() - 88 + row * 16;
+            step(k == 0 ? 120 : 11, () -> { stay = null; hold = false; at(p -> { p.setDeltaMovement(0, 0, 0); p.teleportTo(p.serverLevel(), x, 112, z, (float) Math.toDegrees(a), 30); p.getAbilities().flying = true; p.onUpdateAbilities(); FbChart.tell(p); }); });
         }
         step(60, () -> shot("fb_minimapa"));
         step(5, () -> { mc.options.keyUse.setDown(true); net.minecraft.client.KeyMapping.click(mc.options.keyUse.getKey()); });
@@ -423,9 +425,9 @@ final class FbQa {
         step(1, () -> at(p -> mate.hurt(mate.damageSources().magic(), 1000)));
         step(30, () -> { mc.execute(() -> look(mate)); at(p -> log("RESULTADO caiu | {}", pair(p))); });
         step(100, () -> { shot("fb_dois_caida"); at(p -> { log("RESULTADO relogio com aliado perto | {}", pair(p)); FbCrew.quit(mate); }); });
-        step(100, () -> at(p -> { log("RESULTADO relogio sem aliado | {}", pair(p)); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FbItems.KIT.get(), 3)); }));
+        step(100, () -> at(p -> { log("RESULTADO relogio sem aliado | {}", pair(p)); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FbItems.KIT.get(), 3)); p.teleportTo(p.serverLevel(), mate.getX() - 1.6, mate.getY(), mate.getZ(), -90, 40); }));
         for (int k = 0; k < 28; k++) { int n = k; step(4, () -> { if (n == 14) shot("fb_dois_socorro"); at(p -> { if (FbFall.down(mate)) p.interactOn(mate, InteractionHand.MAIN_HAND); }); }); }
-        step(5, () -> at(p -> { log("RESULTADO socorro com kit | {} kits {}", pair(p), p.getMainHandItem().getCount()); mate.invulnerableTime = 0; mate.removeAllEffects(); mate.hurt(mate.damageSources().magic(), 1000); }));
+        step(5, () -> at(p -> { log("RESULTADO socorro com kit | {} kits {} distancia {}", pair(p), p.getMainHandItem().getCount(), p.distanceTo(mate)); mate.invulnerableTime = 0; mate.removeAllEffects(); mate.hurt(mate.damageSources().magic(), 1000); }));
         step(30, () -> at(p -> { p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); FbFall.carry(p, mate); }));
         step(10, () -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
         step(30, () -> { shot("fb_dois_colo"); mc.options.keyUp.setDown(true); at(p -> log("RESULTADO colo | {}", pair(p))); });
