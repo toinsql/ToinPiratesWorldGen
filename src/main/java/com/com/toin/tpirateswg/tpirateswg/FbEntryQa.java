@@ -26,6 +26,13 @@ final class FbEntryQa {
         if (MODE.isEmpty()) return;
         var mc = Minecraft.getInstance();
         t++;
+        // "novidade": espera o aviso de atualizacao no menu e aceita.
+        if (MODE.equals("novidade")) {
+            if (!(mc.screen instanceof FbMenuScreen)) { if (t % 200 == 0 && mc.screen != null) for (var w : java.util.List.copyOf(mc.screen.children()).reversed()) if (w instanceof net.minecraft.client.gui.components.Button b && b.active) { b.onPress(); break; } return; }
+            if (t % 40 == 0) log(FbUpdate.state + " " + FbUpdate.done + "/" + FbUpdate.total + " '" + FbUpdate.text() + "'");
+            if (FbUpdate.state == FbUpdate.State.PRONTO && t % 60 == 0) { shot(pressed ? "fechando" : "aviso"); if (pressed) log("aceitou " + FbUpdate.finish()); pressed = true; }
+            return;
+        }
         if (mc.screen instanceof FbMenuScreen && !pressed && t > 100) {
             if (visit == 2) { log("fim"); mc.stop(); return; }
             pressed = true; inside = 0; typed = 0;

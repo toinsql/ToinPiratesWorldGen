@@ -1948,3 +1948,12 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **Chegada:** câmera do céu, falas, escuro, olhos e Capítulo 1: passou (`mqdk-client-p16h5ohm`).
 - **Vila:** mural, guarda, roubo pelas costas, flagrante, recompensa e perseguição: passou (`mqdk-client-2hbyujf0`).
 - **Nuvens com shader:** chuva debaixo de nuvem escura e tempestade distante visível: passou (`mqdk-client-trwkkasb`).
+
+### FLOODBORN publicado (23/12)
+
+- **Repositório:** https://github.com/toinsql/FLOODBORN, público, aprovado pelo autor. Só os nossos JARs e dois com licença MIT ficam lá; os outros 227 arquivos vêm das páginas oficiais.
+- **Instalação do zero pela internet:** 262 arquivos, 971 MB, cerca de um minuto e meio, todos iguais ao manifesto. Segunda abertura: "Tudo em dia" em dois segundos.
+- **Novidade com o jogo aberto:** o menu avisa, baixa, fecha e troca o arquivo. Conferido com `-Dtpirateswg.entrada=novidade` numa instalação com um JAR diferente do publicado.
+- **Automação do GitHub:** o manifesto é refeito a cada mudança enviada à `main`. Rodou sem erro na publicação.
+- **Não testado:** importar o ZIP pela janela do Prism (a instância do autor não foi tocada), lançadores que não sejam o Prism, servidor dedicado com o pacote completo, 9 dos 11 tipos de missão jogados até o fim, porte das frutas em servidor dedicado.
+- **Provisório:** quatro cascos do porto, até o autor enviar os dele em `/floodborn navios`.

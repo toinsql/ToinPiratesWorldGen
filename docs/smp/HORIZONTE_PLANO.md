@@ -1,6 +1,6 @@
 # Horizonte, progressão e vida pirata · plano
 
-Pedido literal: [PEDIDO_HORIZONTE.md](PEDIDO_HORIZONTE.md). Situação: **aprovado pelo autor em 23/12/2026, em implementação**.
+Pedido literal: [PEDIDO_HORIZONTE.md](PEDIDO_HORIZONTE.md). Situação: **implementado e publicado em 23/12/2026**; o que não foi testado está no fim do PROGRESS.md.
 
 ## Decisões já tomadas pelo autor
 - Evoluir em todos os caminhos. Morrer não tira horizonte. Outros veem o título. Regras de magia, estilo e fruta entram agora.
