@@ -224,4 +224,30 @@ final class SmpHellStructures {
             }
         });
     }
+
+    /** Censo sem mundo carregado, para {@link SmpAuditQa}: anel → estrutura → quantidade. */
+    static java.util.Map<String, java.util.Map<String, Integer>> audit(NaturalChunkGenerator gen, RegistryAccess registries,
+            ChunkGeneratorStructureState state, StructureTemplateManager templates, long budget) {
+        var c = gen.naturalBiomes().chart();
+        var level = LevelHeightAccessor.create(-64, 384);
+        int r = SmpAtlas.HELL_RADIUS >> 4, cx = c.hellCoreX >> 4, cz = c.hellCoreZ >> 4;
+        var out = new java.util.concurrent.ConcurrentHashMap<String, java.util.Map<String, Integer>>();
+        long end = System.currentTimeMillis() + budget;
+        for (var g : groups(registries)) for (var m : g.members) out.computeIfAbsent("candidatas", k -> new java.util.concurrent.ConcurrentHashMap<>()).put(m.id, 0);
+        try (var pool = java.util.concurrent.Executors.newFixedThreadPool(3)) {
+            for (var g : groups(registries)) pool.execute(() -> {
+                for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
+                    if (System.currentTimeMillis() > end) { out.computeIfAbsent("incompletas", k -> new java.util.concurrent.ConcurrentHashMap<>()).put(g.members.getFirst().id, x + r); return; }
+                    var cp = new ChunkPos(cx + x, cz + z);
+                    if (!gen.hellRing(cp)) continue;
+                    try {
+                        var s = start(gen, g, registries, state, cp, level, templates);
+                        if (s != null) out.computeIfAbsent(SmpAtlas.SEAS.get(c.regionAt(cp.getMiddleBlockX(), cp.getMiddleBlockZ())), k -> new java.util.concurrent.ConcurrentHashMap<>())
+                                .merge(registries.registryOrThrow(Registries.STRUCTURE).getKey(s.getStructure()).toString(), 1, Integer::sum);
+                    } catch (Throwable t) { LogUtils.getLogger().warn("SMP audit hell {} {}", g.members.getFirst().id, t.toString()); }
+                }
+            });
+        }
+        return out;
+    }
 }
