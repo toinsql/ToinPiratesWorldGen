@@ -1,0 +1,12 @@
+# mar | bichos que os mods poem em todo oceano, e que aqui so existem nos mares em que aparecem abaixo.
+# Monstro de terra que nao esta em lista nenhuma nao nasce em alto-mar. Bicho de agua fora daqui fica como o mod definiu.
+# Salmoura: mar de comecar. Cardumes de pesca, golfinhos e mortos de naufragio.
+salmoura | zombie bat drowned td:totd_skeleton lw:miner_zombie qu:toretoise dolphin cod am:flying_fish aq:atlantic_herring aq:tuna na:jellyfish na:clam na:starfish ti:mackerel ti:anchovy ti:flounder ti:ocean_perch ti:snook ti:red_snapper
+# Larimar: agua fria e clara, cristais e baleias.
+larimar | skeleton slime drowned lm:sunken_skeleton lm:miner_skeleton lw:miner_skeleton qu:stoneling ca:deepling cod aq:atlantic_halibut na:whale ti:glowfish ti:manta_ray ti:lapis_lanternfish ti:crystalline_carp ti:crystal_shrimp ti:iron_tetra ti:deep_grouper ti:tuna ti:cave_eel
+# Heliotropio: recife quente, peixe de briga e mumias em gruta.
+heliotropio | spider creeper bat lb:mummy lb:vile_gator lm:savanna_zombie lm:savanna_skeleton mm:grottol ca:coral_golem ca:deepling_angler dolphin am:flying_fish aq:red_grouper aq:jellyfish na:ray ti:angelfish ti:sailfish ti:mahi_mahi ti:swordfish ti:great_white_shark ti:gilded_minnow ti:aquathorn ti:manta_ray
+# Americio: polo gelado. Mortos congelados e gigantes lentos.
+americio | skeleton witch lm:icy_zombie lm:icy_skeleton lb:yeti lb:frigid_gator am:farseer ca:deepling_priest aq:atlantic_halibut na:whale na:blobfish na:giant_isopod am:frilled_shark ti:bedrock_tetra ti:luminescent_jellyfish ti:crystal_shrimp
+# Selenio: polo escuro. So o que vive sem luz.
+selenio | enderman zombie_villager lb:red_mummy lb:bone_stalker lb:bogged_bone_stalker lm:hollow_skeleton uu:wraith ir:necromancer ca:deepling_brute ca:deepling_warlock na:anglerfish ti:anglerfish ti:abyss_angler ti:shadow_snapper ti:cave_crawler ti:cave_eel ti:luminescent_jellyfish am:devils_hole_pupfish am:blobfish am:giant_squid am:frilled_shark wd:nautilus_spawner

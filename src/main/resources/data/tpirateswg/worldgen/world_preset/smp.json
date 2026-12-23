@@ -8429,12 +8429,10 @@
           "sea_regions": [
             [
               "minecraft:frozen_ocean",
-              "minecraft:deep_frozen_ocean",
               "hybrid_aquatic:frozen_trench"
             ],
             [
               "minecraft:cold_ocean",
-              "minecraft:deep_cold_ocean",
               "hybrid_aquatic:cold_trench",
               "hybrid_aquatic:trench"
             ],
@@ -8458,8 +8456,7 @@
             ],
             [
               "biomeswevegone:dead_sea",
-              "create_abyss:abyss",
-              "minecraft:deep_cold_ocean"
+              "create_abyss:abyss"
             ]
           ]
         }

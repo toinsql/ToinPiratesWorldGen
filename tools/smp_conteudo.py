@@ -27,14 +27,15 @@ SEA_BIOME = dict(americio='tpirateswg:polo_americio', larimar='tpirateswg:larima
 SEA_LIKE = dict(americio=['frozen_ocean', 'deep_frozen_ocean'], larimar=['cold_ocean', 'deep_cold_ocean'], salmoura=['ocean', 'deep_ocean'],
                 heliotropio=['lukewarm_ocean', 'deep_lukewarm_ocean', 'warm_ocean'], selenio=['deep_cold_ocean', 'deep_frozen_ocean'])
 # Regioes submersas dentro de cada mar.
+# deep_cold_ocean e deep_frozen_ocean ficam fora: no modpack so tem cinco especies cada.
 SEA_PATCH = dict(
-    americio=['minecraft:frozen_ocean', 'minecraft:deep_frozen_ocean', 'hybrid_aquatic:frozen_trench'],
-    larimar=['minecraft:cold_ocean', 'minecraft:deep_cold_ocean', 'hybrid_aquatic:cold_trench', 'hybrid_aquatic:trench'],
+    americio=['minecraft:frozen_ocean', 'hybrid_aquatic:frozen_trench'],
+    larimar=['minecraft:cold_ocean', 'hybrid_aquatic:cold_trench', 'hybrid_aquatic:trench'],
     salmoura=['minecraft:ocean', 'minecraft:deep_ocean', 'hybrid_aquatic:seagrass_bed', 'hybrid_aquatic:red_meadow', 'regions_unexplored:hyacinth_deeps'],
     heliotropio=['minecraft:warm_ocean', 'minecraft:lukewarm_ocean', 'minecraft:deep_lukewarm_ocean', 'hybrid_aquatic:deep_warm_ocean',
                  'hybrid_aquatic:coral_reef', 'hybrid_aquatic:deep_coral_reef', 'hybrid_aquatic:tropical_deep_coral_reef',
                  'hybrid_aquatic:warm_trench', 'hybrid_aquatic:lukewarm_trench'],
-    selenio=['biomeswevegone:dead_sea', 'create_abyss:abyss', 'minecraft:deep_cold_ocean'])
+    selenio=['biomeswevegone:dead_sea', 'create_abyss:abyss'])
 # Nadadores sem bioma proprio nos mods: um mar para cada.
 SWIMMERS = dict(
     salmoura='am:mimic_octopus ha:goldfish ha:pearlfish ti:blue_neonfish ti:sleepy_carp ti:pentapus ti:marstilus up:cassiopea_jellyfish aqm:shellback',
@@ -225,6 +226,14 @@ def main():
             write(OWN / f'neoforge/biome_modifier/mar_{s}_{ns}.json', {
                 'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': ns}], 'type': 'neoforge:add_spawns', 'biomes': f'#tpirateswg:aguas_{s}',
                 'spawners': [{'type': full(m), 'weight': 2, 'minCount': 1, 'maxCount': 2} for m in mobs.split() if full(m).startswith(ns + ':') and full(m) in entities]})
+
+    life = collections.defaultdict(set)
+    for line in rows('mares.txt'):
+        s, mobs = (x.strip() for x in line.split('|'))
+        for m in mobs.split() + SWIMMERS[s].split():
+            if full(m) in entities: life[full(m)].add(s)
+            else: print('bicho de mar inexistente', m)
+    write(OWN / 'sea_life.json', {m: sorted(s) for m, s in sorted(life.items())}, True)
 
     tiers.update(LEVEL_FIX)
     for k in tiers:

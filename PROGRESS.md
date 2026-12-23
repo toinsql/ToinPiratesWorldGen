@@ -1818,8 +1818,9 @@ Decisões do autor em `docs/smp/DECISIONS.md` (mesma data). Só vale em mundo SM
 - **Tesouros.** Sete baús enterrados, fechados e com itens: Campos, Farol, Fósseis, Preguiça, Far Islands, Porto Celeste e De Cabeça para Baixo. Nos Campos saem ferro e cobre; na Far Islands, totem, diamante e mithril.
 - **Desafios.** Caça no Vulcão vencida com 10 blazes. O Rei Morto apareceu na Ilha dos Vampiros e a vitória contou.
 - **Portal do Nether** não acende.
-- **Mares.** 35 s parado em cada um. Américio, Larimar, Salmoura e Heliotrópio encheram com 13 a 25 espécies marinhas, diferentes entre si. No Selênio a mancha de abismo só tinha duas, por isso os nadadores de cada mar agora valem também nas manchas de mod exclusivas dele (`aguas_<mar>.json`).
-- **Monstros comuns.** As cavernas sob os cinco mares tinham a mesma lista do jogo. `SmpEcology.sea` deixa um a três por mar. Bichos de mar e de mod não mudam.
+- **Mares.** 35 s parado em cada um. Américio, Larimar, Salmoura e Heliotrópio encheram com mais de dez espécies marinhas cada, diferentes entre si. No Selênio a mancha de abismo só tinha duas, por isso os nadadores de cada mar agora valem também nas manchas de mod exclusivas dele (`aguas_<mar>.json`).
+- **Cada mar com os seus.** No modpack completo, 94 espécies apareciam nos cinco mares, e o Luminous Beasts punha múmia, yeti e rei-eremita em todos. Agora `tools/conteudo/mares.txt` diz em que mar cada uma vive (`sea_life.json`, `SmpEcology.sea`): 165 espécies num mar só, 75 em dois e 6 nos cinco. Monstro de terra fora da lista não nasce em alto-mar. Monumento e templo submerso mantêm o próprio elenco. Repetido no jogo (`mqdk-client-7i0in8qo`): os cinco passaram, Selênio com 8 espécies de água e necromantes nas grutas.
+- **Manchas pobres.** `deep_cold_ocean` e `deep_frozen_ocean` têm só cinco espécies no modpack e saíram das manchas.
 
 ### Vista ao longe (LOD)
 - **O que é.** `SmpLod` (servidor, estimativa em segundo plano, sem gerar chunk) e `SmpLodClient` (desenho). 350 blocos para qualquer ilha; marcos maiores em `SmpLod.LANDMARKS` (Árvore da Vida 1.800, vulcão 1.700, capital 1.150 por `SmpSkyline.RANGE`). Ilha não listada ali nunca passa de 350.
@@ -1832,4 +1833,6 @@ Decisões do autor em `docs/smp/DECISIONS.md` (mesma data). Só vale em mundo SM
 - **Ilha já visitada.** O evento de descarregar chunk não dispara em teleporte. `ClientUnloadMixin` guarda a forma real, e a ilha continua fiel depois que o jogador se afasta.
 - **Item ou bicho de mod ausente.** Um item faltando invalidava a tabela inteira do tesouro e o baú vinha vazio. `SmpOptionalItem` só pula a entrada. Desafio cujo alvo não existe vira caça a monstros. No modpack completo as 163 tabelas já carregavam sem erro.
 - **Custo no servidor.** Altura por `NaturalNoise.preview`: cerca de 0,3 ms por ponto contra 3 a 6 ms do gerador, com erro mediano de 2 blocos, 90% até 3 e máximo de 44.
-- **Travava a geração:** o celeiro dos Campos (`SmpFieldsCoast`) levava 63 a 71 s numa thread só, e nenhum chunk nascia enquanto isso. É anterior a esta entrega. A busca agora usa vários núcleos e escolhe na mesma ordem.
+- **Travava a geração:** o celeiro dos Campos (`SmpFieldsCoast`) levava 63 a 71 s numa thread só, e nenhum chunk nascia enquanto isso. É anterior a esta entrega. A busca usa vários núcleos (34 s, mesma posição) e começa quando alguém chega a 1.800 blocos da ilha. Quem se teleporta direto para lá ainda espera.
+- **Conferência final** (`mqdk-client-4z0legw8` sem shader, `ue8yu69d` e `v6aawfx8` com E-LITE): ilha revisitada, vista de dentro da ilha, elefante, árvore e noite. Sobra um furo pequeno no tronco do elefante com shader, na faixa em que o real vira vista distante.
+- **Próximos passos:** sistema de horizonte e mod de mapas são do autor. Continuam sem filtro as trocas de aldeão e o loot da dimensão do End.

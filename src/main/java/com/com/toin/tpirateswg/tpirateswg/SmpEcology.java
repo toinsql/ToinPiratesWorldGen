@@ -55,20 +55,27 @@ final class SmpEcology {
 
     private record SeaPool(int sea, MobCategory category, MobSpawnSettings biome) {}
     private final ConcurrentHashMap<SeaPool,WeightedRandomList<SpawnerData>> seas = new ConcurrentHashMap<>();
-    /** Monstros comuns do jogo que cada mar aceita nas cavernas do fundo. Sem isso os cinco teriam a mesma lista. */
-    private static final List<java.util.Set<String>> SEA_MONSTERS = List.of(
-            java.util.Set.of("skeleton", "witch"),        // Americio
-            java.util.Set.of("slime", "skeleton"),        // Larimar
-            java.util.Set.of("zombie", "bat"),            // Salmoura
-            java.util.Set.of("spider", "creeper", "bat"), // Heliotropio
-            java.util.Set.of("enderman", "zombie_villager")); // Selenio
+    /** Bicho de todo oceano no modpack, preso a um ou dois mares por tools/conteudo/mares.txt. */
+    private static final java.util.Map<ResourceLocation, java.util.Set<String>> SEA_LIFE = seaLife();
 
-    /** Alto-mar: bichos de mar e de mod ficam como estao; dos monstros de terra do jogo, so os daquele mar. */
+    private static java.util.Map<ResourceLocation, java.util.Set<String>> seaLife() {
+        var out = new java.util.HashMap<ResourceLocation, java.util.Set<String>>();
+        SmpGrades.read("sea_life").entrySet().forEach(e -> {
+            var seas = new java.util.HashSet<String>();
+            e.getValue().getAsJsonArray().forEach(s -> seas.add(s.getAsString()));
+            out.put(ResourceLocation.parse(e.getKey()), java.util.Set.copyOf(seas));
+        });
+        return java.util.Map.copyOf(out);
+    }
+
+    /** Alto-mar: cada mar com os seus. Monstro de terra fora da lista nao nasce; bicho de agua fora dela segue o mod. */
     WeightedRandomList<SpawnerData> sea(int sea, MobCategory category, MobSpawnSettings biome) {
         return seas.computeIfAbsent(new SeaPool(sea, category, biome), key -> WeightedRandomList.create(biome.getMobs(category).unwrap().stream()
                 .filter(s -> {
-                    var id = BuiltInRegistries.ENTITY_TYPE.getKey(s.type);
-                    return !id.getNamespace().equals("minecraft") || id.getPath().endsWith("guardian") || id.getPath().equals("drowned") || SEA_MONSTERS.get(sea).contains(id.getPath());
+                    var listed = SEA_LIFE.get(BuiltInRegistries.ENTITY_TYPE.getKey(s.type));
+                    if (listed != null) return listed.contains(SmpAtlas.SEAS.get(sea));
+                    return category != MobCategory.MONSTER && category != MobCategory.AMBIENT
+                            || net.minecraft.world.entity.SpawnPlacements.getPlacementType(s.type) == net.minecraft.world.entity.SpawnPlacementTypes.IN_WATER;
                 }).toList()));
     }
 

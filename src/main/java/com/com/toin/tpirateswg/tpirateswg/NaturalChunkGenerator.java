@@ -481,9 +481,11 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         if (source.chart()!=null && !nativeHellMobs(pos)) {
             var ids = SmpEcology.species(source,pos);
             if (ids!=null) return ecology.spawns(ids,category,biome.value().getMobSettings());
-            if ((category==MobCategory.MONSTER || category==MobCategory.AMBIENT) && source.chart().atlas.islets()) {
-                int sea = source.chart().regionAt(pos.getX(),pos.getZ());
-                if (sea<5) return ecology.sea(sea,category,biome.value().getMobSettings());
+            int sea = source.chart().atlas.islets() ? source.chart().regionAt(pos.getX(),pos.getZ()) : 5;
+            if (sea<5) {
+                // Estrutura com elenco proprio (monumento, templo submerso) continua mandando dentro dela.
+                var pool = super.getMobsAt(biome,structures,category,pos);
+                return pool==biome.value().getMobSettings().getMobs(category) ? ecology.sea(sea,category,biome.value().getMobSettings()) : pool;
             }
         }
         return super.getMobsAt(biome,structures,category,pos);

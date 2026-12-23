@@ -187,6 +187,8 @@ final class SmpLod {
         plan(p, v, level, g, chart);
     }
 
+    private static final java.util.Set<NaturalChunkGenerator> FIELDS = java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
+
     private static void plan(ServerPlayer p, Viewer v, ServerLevel level, NaturalChunkGenerator g, SmpAtlas.Chart chart) {
         var layout = g.naturalBiomes().layout();
         // Folga de um pedaco e meio: o relevo chega antes de entrar no alcance e aparece ja nascendo da nevoa.
@@ -219,6 +221,10 @@ final class SmpLod {
             });
         }
         if (chart.atlas.realm(p.getBlockX()) != SmpAtlas.SURFACE) return;
+        // O celeiro dos Campos leva dezenas de segundos para achar lugar. Comeca com o navio ainda longe, fora da fila de chunks.
+        var fields = FIELDS.contains(g) ? null : chart.findSite("ilha_dos_campos");
+        if (fields != null && Math.hypot(fields.island().x() - p.getX(), fields.island().z() - p.getZ()) < 1800 && FIELDS.add(g))
+            java.util.concurrent.CompletableFuture.runAsync(() -> SmpFieldsCoast.plan(g, fields.island(), level, level.getChunkSource().randomState()));
         LANDMARKS.forEach((id, mark) -> {
             var site = v.marks.contains(id) ? null : chart.findSite(id);
             if (site == null || Math.hypot(site.island().x() - p.getX(), site.island().z() - p.getZ()) > mark.range + 250) return;
