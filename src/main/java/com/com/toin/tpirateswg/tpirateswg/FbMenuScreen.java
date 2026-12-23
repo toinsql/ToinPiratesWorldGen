@@ -92,7 +92,7 @@ final class FbMenuScreen extends TitleScreen {
         if (a < .02f) return;
         String who = minecraft.getUser().getName();
         float w = 132 * s, h = 46 * s, x = left(), y = height - h - 12;
-        var skin = FbSkins.mine();
+        var skin = FbSkinsClient.mine();
         FbDraw.rect(g, x - 1, y + 3 * s, x + 31 * s, y + 35 * s, SmpQuestHud.alpha(0xE9C78E, .9f * a));
         if (a > .5f) FbDraw.face(g, skin.texture(), x, y + 4 * s, 30 * s);
         FbDraw.text(g, who, FbDraw.BOOK, x + 38 * s, y + 3 * s, s, 0xF6E7CB, a, true);

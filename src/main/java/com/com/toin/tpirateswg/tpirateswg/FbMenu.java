@@ -106,6 +106,11 @@ final class FbMenu {
         if (e.getScreen() instanceof FbMenuScreen || e.getScreen() instanceof FbPauseScreen) for (var w : java.util.List.copyOf(e.getListenersList())) e.removeListener(w);
     }
 
+    /** O servidor aceita conta sem Mojang; o aviso azul de mensagem sem assinatura apareceria em toda entrada. */
+    @SubscribeEvent static void toast(net.neoforged.neoforge.client.event.ToastAddEvent e) {
+        if (e.getToast() instanceof net.minecraft.client.gui.components.toasts.SystemToast t && t.getToken() == net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.UNSECURE_SERVER_WARNING) e.setCanceled(true);
+    }
+
     static void vanilla() { plain = true; Minecraft.getInstance().setScreen(new TitleScreen()); plain = false; }
 
     // ---- Entrar -------------------------------------------------------------------------------------------------------------------

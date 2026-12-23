@@ -84,7 +84,7 @@ final class FbClient {
         FbNet.onClient("recompensa", t -> { long now = clock(); fame = now - fameAt < 60 ? fame + t.getLong("d") : t.getLong("d"); fameNow = t.getLong("n"); fameAt = now; fameWhy = t.getString("s"); });
         FbNet.onClient("cartazes", t -> posters = t.getList("l", Tag.TAG_COMPOUND));
         FbNet.onClient("mural", t -> { posters = t.getList("l", Tag.TAG_COMPOUND); Minecraft.getInstance().setScreen(new FbMuralScreen()); });
-        FbNet.onClient("pele", FbSkins::receive);
+        FbNet.onClient("pele", FbSkinsClient::receive);
         FbNet.onClient("senha", FbLoginScreen::ask);
         FbNet.onClient("senha_ok", t -> FbLoginScreen.done());
         FbNet.onClient("ilhas", t -> FbChartNames.fill(t));
@@ -141,7 +141,7 @@ final class FbClient {
     static boolean carrying() { var p = Minecraft.getInstance().player; return p != null && (p.getFirstPassenger() instanceof Player || p.getFirstPassenger() instanceof FbBody); }
 
     @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
-        NOTES.clear(); BANNERS.clear(); FbChartNames.islands = new net.minecraft.nbt.ListTag(); FbSkins.forget(); banner = null; fall = new CompoundTag(); pena = new CompoundTag(); death = null; invite = ""; FbPerson.mine = new FbPerson(); FbPerson.OTHERS.clear(); FbPose.clear(); posters = new ListTag();
+        NOTES.clear(); BANNERS.clear(); FbChartNames.islands = new net.minecraft.nbt.ListTag(); FbSkinsClient.forget(); banner = null; fall = new CompoundTag(); pena = new CompoundTag(); death = null; invite = ""; FbPerson.mine = new FbPerson(); FbPerson.OTHERS.clear(); FbPose.clear(); posters = new ListTag();
         gainAt = fameAt = -999;
     }
 
@@ -177,7 +177,7 @@ final class FbClient {
         FbNet.up("largar");
     }
 
-    @SubscribeEvent static void joined(ClientPlayerNetworkEvent.LoggingIn e) { FbSkins.tell(); }
+    @SubscribeEvent static void joined(ClientPlayerNetworkEvent.LoggingIn e) { FbSkinsClient.tell(); }
 
     @SubscribeEvent static void deathScreen(ScreenEvent.Opening e) { if (e.getNewScreen() instanceof DeathScreen && death != null) e.setNewScreen(new FbDeathScreen(death)); }
 

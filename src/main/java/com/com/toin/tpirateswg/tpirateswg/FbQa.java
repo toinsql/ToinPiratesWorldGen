@@ -366,10 +366,10 @@ final class FbQa {
         step(1, () -> mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN, 0, 0)); step(14, () -> shot("fb_menu_1"));
         step(200, () -> shot("fb_menu_2"));
         step(1, () -> show(new FbSkinScreen(null))); step(50, () -> shot("fb_pele_0"));
-        step(1, () -> { try (var in = mc.getResourceManager().open(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "textures/entity/npc/" + SmpGrades.read("npc_skins").getAsJsonObject("skins").keySet().iterator().next() + ".png"))) { log("RESULTADO pele | trocou {}", FbSkins.choose(in.readAllBytes(), false)); } catch (java.io.IOException e) { log("RESULTADO pele | {}", e.toString()); } });
-        step(50, () -> { shot("fb_pele_1"); log("RESULTADO pele | servidor devolveu {} em uso {}", FbSkins.of(mc.player.getUUID()), mc.player.getSkin().texture()); });
-        step(1, () -> { mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); }); step(30, () -> { shot("fb_pele_mundo"); mc.options.setCameraType(CameraType.FIRST_PERSON); FbSkins.choose(null, false); });
-        step(20, () -> { log("RESULTADO pele | de volta {}", FbSkins.of(mc.player.getUUID())); show(new FbPauseScreen()); }); step(30, () -> shot("fb_pausa"));
+        step(1, () -> { try (var in = mc.getResourceManager().open(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "textures/entity/npc/" + SmpGrades.read("npc_skins").getAsJsonObject("skins").keySet().iterator().next() + ".png"))) { log("RESULTADO pele | trocou {}", FbSkinsClient.choose(in.readAllBytes(), false)); } catch (java.io.IOException e) { log("RESULTADO pele | {}", e.toString()); } });
+        step(50, () -> { shot("fb_pele_1"); log("RESULTADO pele | servidor devolveu {} em uso {}", FbSkinsClient.of(mc.player.getUUID()), mc.player.getSkin().texture()); });
+        step(1, () -> { mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); }); step(30, () -> { shot("fb_pele_mundo"); mc.options.setCameraType(CameraType.FIRST_PERSON); FbSkinsClient.choose(null, false); });
+        step(20, () -> { log("RESULTADO pele | de volta {}", FbSkinsClient.of(mc.player.getUUID())); show(new FbPauseScreen()); }); step(30, () -> shot("fb_pausa"));
         step(1, () -> { var t = FbNet.tag("novo", true, "errou", false); t.putByteArray("s", new byte[16]); t.putByteArray("n", new byte[24]); FbLoginScreen.ask(t); }); step(30, () -> { for (char c : "teste".toCharArray()) mc.screen.charTyped(c, 0); shot("fb_senha"); });
         step(10, () -> mc.setScreen(null));
     }
@@ -519,10 +519,11 @@ final class FbQa {
         step(50, () -> { shot("fb_dois_ela_socorre"); at(p -> log("RESULTADO ela socorre | {}", pair(p))); });
         until(300, () -> FbPerson.mine.state().isEmpty(), () -> log("RESULTADO levantado pela medica | '{}'", FbPerson.mine.state()));
         // Ela perde a ultima vida: o corpo fica, eu levo no colo, e o comando devolve.
-        step(20, () -> at(p -> { helping = false; FbPerson.of(mate).lives(1); mate.kill(); }));
+        step(20, () -> at(p -> { helping = false; FbPerson.of(mate).lives(1); log("RESULTADO levava | {}", mate.getInventory().items.stream().filter(i -> !i.isEmpty()).toList()); mate.kill(); }));
         step(40, () -> at(p -> { mate.connection.handleClientCommand(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN)); mate = p.server.getPlayerList().getPlayer(mate.getUUID()); }));
         step(40, () -> at(p -> {
             var b = p.serverLevel().getEntitiesOfClass(FbBody.class, p.getBoundingBox().inflate(40));
+            log("RESULTADO no chao | {}", p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, p.getBoundingBox().inflate(16), e -> !(e instanceof Mob) && e != p).stream().map(e -> e instanceof net.minecraft.world.entity.item.ItemEntity i ? i.getItem().toString() : EntityType.getKey(e.getType()).toString()).toList());
             log("RESULTADO fantasma | {} modo {} corpos {}", pair(p), mate.gameMode.getGameModeForPlayer(), b.size());
             if (!b.isEmpty()) { p.teleportTo(b.getFirst().getX() + 1, b.getFirst().getY(), b.getFirst().getZ()); FbFall.carry(p, b.getFirst()); }
         }));

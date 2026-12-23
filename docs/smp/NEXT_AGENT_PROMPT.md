@@ -1,7 +1,8 @@
 **23/12/2026 · FLOODBORN (Horizonte e progressão) · APROVADO PELO AUTOR, EM IMPLEMENTAÇÃO.** Pedido literal em `docs/smp/PEDIDO_HORIZONTE.md`, plano e respostas em `docs/smp/HORIZONTE_PLANO.md`. Todo o código novo começa por `Fb*`. O que foi testado e o que falta está no fim do PROGRESS.md.
 - **Porte do SPMovesets:** projeto separado em `F:/Minecraft/PiratesWorldGen/spmovesets-port/` (git próprio), com autorização informada pelo autor.
 - **Pacote público:** `F:/Minecraft/PiratesWorldGen/FLOODBORN/`. `python tools/fb_pacote.py montar <pasta>` lê a instância do Prism e refaz o manifesto; `publicar` envia. O atualizador fica em `pacote/atualizador/`.
-- **Navios do porto:** `tools/fb_navios.py` gera as receitas e veda o casco (`fb_vazamento.py`). Para trocar um navio, o autor põe um NBT na pasta de navios da configuração.
+- **Navios do porto:** o autor constrói os navios e envia por `/floodborn navios` (`FbOwnShips`, `FbOwnScreen`). Os quatro cascos de `tools/fb_navios.py` são provisórios; não mexer mais neles.
+- **Servidor dedicado:** classes de cliente ficam fora do que o servidor carrega (`FbSkins` no servidor, `FbSkinsClient` no jogador). Servidor e cliente juntos nesta máquina só cabem com heap de 1,7 e 2,2 GB e sem Gradle no meio.
 - **Testes:** `smp_qa.py client --survive cena_<grupos>`; grupos `telas gestos vila queda divindade cela chegada porto nuvens mapas menu`. Só abrir se nenhum outro Minecraft estiver rodando.
 
 **23/12/2026 · MUNDO VIVO: GENTE, MISSÕES, CLIMA LOCAL, MARES, PESCA, MAPAS E SONS.** Branch `codex/principal-ceu-inferno`, sem push. Como cada sistema funciona e onde se edita: [MUNDO_VIVO.md](MUNDO_VIVO.md). Origem de sons e skins: [CREDITOS.md](CREDITOS.md). Decisões em DECISIONS.md e resultados no fim do PROGRESS.md, mesma data.

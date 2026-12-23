@@ -46,7 +46,8 @@ def oficiais(files):
         n = os.path.basename(rel); cf = index.get(n, {}).get('update', {}).get('curseforge')
         if not u and cf: i = cf['file-id']; u = f'https://edge.forgecdn.net/files/{i // 1000}/{i % 1000}/{urllib.parse.quote(n)}'
         if u: out[rel] = u
-    return out
+    # Endereco com espaco nao abre em Java.
+    return {r: urllib.parse.quote(u, safe="%/:?=&+~',()!$*;@") for r, u in out.items()}
 
 def montar(repo):
     ajuste = repo / 'arquivos'; ajuste.mkdir(parents=True, exist_ok=True)

@@ -29,7 +29,7 @@ final class FbSkinScreen extends Screen {
     private final JsonObject meta;
     private PlayerModel<?> wide, thin;
     private float age, turn = -24, roll, goal;
-    private boolean drag, slim = FbSkins.slim();
+    private boolean drag, slim = FbSkinsClient.slim();
     private String said = "";
     private float saidAt = -999;
     private int over = -1;
@@ -77,7 +77,7 @@ final class FbSkinScreen extends Screen {
         float px = gx() * .5f, py = height * .86f, size = height * .30f;
         FbDraw.glow(g, px, py - size * 1.1f, size * 1.3f, 0xF0A050, .32f * in);
         FbDraw.glow(g, px, py, size * .55f, 0x000000, .6f * in);
-        body(g, FbSkins.mine(), px, py, size);
+        body(g, FbSkinsClient.mine(), px, py, size);
         // Galeria.
         g.enableScissor((int) gx() - 2, (int) gy(), width, (int) (gy() + gh()));
         int now = -1;
@@ -131,7 +131,7 @@ final class FbSkinScreen extends Screen {
     private void say(String s) { said = s; saidAt = age; }
 
     private void take(byte[] b, boolean fine) {
-        if (FbSkins.choose(b, fine)) { slim = fine; say(b == null ? "Voltou para a pele da conta." : "Pele trocada."); } else say("Esse arquivo não é uma pele de 64 por 64.");
+        if (FbSkinsClient.choose(b, fine)) { slim = fine; say(b == null ? "Voltou para a pele da conta." : "Pele trocada."); } else say("Esse arquivo não é uma pele de 64 por 64.");
     }
 
     private void open(Path f) {
@@ -145,7 +145,7 @@ final class FbSkinScreen extends Screen {
             FbMenu.press();
             switch (i) {
                 case 0 -> pickFile();
-                case 1 -> { slim = !slim; try { if (Files.exists(FbSkins.own())) take(Files.readAllBytes(FbSkins.own()), slim); } catch (IOException e) { say("Não deu para ler o arquivo."); } }
+                case 1 -> { slim = !slim; try { if (Files.exists(FbSkinsClient.own())) take(Files.readAllBytes(FbSkinsClient.own()), slim); } catch (IOException e) { say("Não deu para ler o arquivo."); } }
                 case 2 -> take(null, slim);
                 default -> onClose();
             }

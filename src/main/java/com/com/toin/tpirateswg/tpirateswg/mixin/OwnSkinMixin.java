@@ -1,6 +1,6 @@
 package com.com.toin.tpirateswg.tpirateswg.mixin;
 
-import com.com.toin.tpirateswg.tpirateswg.FbSkins;
+import com.com.toin.tpirateswg.tpirateswg.FbSkinsClient;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.resources.PlayerSkin;
@@ -17,5 +17,5 @@ public class OwnSkinMixin {
     @Shadow @Final private GameProfile profile;
 
     @Inject(method = "getSkin", at = @At("HEAD"), cancellable = true)
-    private void tpirateswg$skin(CallbackInfoReturnable<PlayerSkin> cir) { var s = FbSkins.of(profile.getId()); if (s != null) cir.setReturnValue(s); }
+    private void tpirateswg$skin(CallbackInfoReturnable<PlayerSkin> cir) { var s = FbSkinsClient.of(profile.getId()); if (s != null) cir.setReturnValue(s); }
 }

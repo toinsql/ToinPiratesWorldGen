@@ -1913,3 +1913,11 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **Corrigido depois da rodada, sem reteste:** o navio desce de velas recolhidas (com elas abertas a chalupa tombou uma vez em duas) e o teste avisa quando um pedaço se solta.
 - **Frutas, passou:** sorteio de 2.000 por grau, perder na morte final, recuperar, tomada por outra pessoa, segunda mordida negada. A checagem logo após comer rodou cedo demais (comer dispara uma cena); espera aumentada.
 - **Kit médico, passou** na rodada anterior (`mqdk-client-9g3qurd4`): vida 0 → 10, um kit gasto, distância 1,6.
+
+### Servidor dedicado e senha (23/12, `tmp-principal/entrada`, terminou sem queda)
+
+- **Corrigido:** o servidor dedicado caía ao abrir, porque `FbSkins` citava classes de cliente. A metade do jogador foi para `FbSkinsClient`.
+- **Passou:** menu FLOODBORN → servidor → criar senha → escolha de função; sair e voltar; senha errada recusada com aviso; senha certa entra; função ainda não escolhida volta a ser perguntada.
+- **Corrigido, sem reteste:** o aviso azul de mensagem sem assinatura não aparece mais a cada entrada.
+- **Pacote:** Create Deep Seas abria três telas em inglês antes do nosso menu (fotossensibilidade, pressão, atualização). Ficam desligadas pela opção que o próprio mod recomenda para pacotes. `fml.toml` vai no pacote, porque sem ele o jogo recusa abrir (Pirate Maps pede versão de Corpse que não saiu).
+- **Pacote:** dez endereços do Modrinth tinham espaço e quebrariam o atualizador. `fb_pacote.py` agora os codifica. Os 227 endereços oficiais responderam com o tamanho certo.

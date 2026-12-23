@@ -40,7 +40,7 @@ final class FbTiles {
     static PlayerSkin skin(CompoundTag t) {
         var id = t.getUUID("id");
         var mc = Minecraft.getInstance();
-        var own = FbSkins.away(id);
+        var own = FbSkinsClient.away(id);
         if (own != null) return own;
         if (mc.getConnection() != null && mc.getConnection().getPlayerInfo(id) != null || t.getString("x").isEmpty()) return FbDraw.skin(id);
         var profile = FACES.computeIfAbsent(id, k -> { var p = new GameProfile(id, t.getString("n")); p.getProperties().put("textures", t.contains("y") ? new Property("textures", t.getString("x"), t.getString("y")) : new Property("textures", t.getString("x"))); return p; });
