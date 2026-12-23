@@ -33,7 +33,7 @@ final class FbEntryQa {
         }
         if (t % 100 == 0 && !(mc.screen instanceof FbMenuScreen) && mc.level == null) { log("esperando em " + (mc.screen == null ? null : mc.screen.getClass().getName() + " \"" + mc.screen.getTitle().getString() + "\"") + " aviso " + mc.getOverlay()); if (t % 400 == 0) shot("espera");
             // Aviso de outro mod na primeira abertura: aperta o botao de quem leu, como a pessoa faria.
-            if (t % 200 == 0 && mc.screen != null && !mc.screen.getClass().getName().startsWith("net.minecraft")) for (var w : java.util.List.copyOf(mc.screen.children()).reversed()) if (w instanceof net.minecraft.client.gui.components.Button b && b.active && b.visible && b.getMessage().getString().contains("understand")) { log("aperta " + b.getMessage().getString()); b.onPress(); break; }
+            if (t % 200 == 0 && mc.screen != null && !mc.screen.getClass().getName().startsWith("net.minecraft")) for (var w : java.util.List.copyOf(mc.screen.children()).reversed()) if (w instanceof net.minecraft.client.gui.components.Button b && b.active && b.visible && b.getMessage().getString().matches(".*(understand|later).*")) { log("aperta " + b.getMessage().getString()); b.onPress(); break; }
         }
         if (mc.screen instanceof net.minecraft.client.gui.screens.DisconnectedScreen && t % 40 == 0) { shot("caiu"); log("desconectado"); mc.stop(); }
         if (mc.level == null || mc.player == null) return;

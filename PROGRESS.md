@@ -1921,3 +1921,10 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **Corrigido, sem reteste:** o aviso azul de mensagem sem assinatura não aparece mais a cada entrada.
 - **Pacote:** Create Deep Seas abria três telas em inglês antes do nosso menu (fotossensibilidade, pressão, atualização). Ficam desligadas pela opção que o próprio mod recomenda para pacotes. `fml.toml` vai no pacote, porque sem ele o jogo recusa abrir (Pirate Maps pede versão de Corpse que não saiu).
 - **Pacote:** dez endereços do Modrinth tinham espaço e quebrariam o atualizador. `fb_pacote.py` agora os codifica. Os 227 endereços oficiais responderam com o tamanho certo.
+
+### Jogo final fora do ambiente de desenvolvimento (23/12, `tmp-principal/instala`)
+
+- **Como abrir:** instalação limpa feita pelo manifesto e jogo iniciado com o JAR, o NeoForge 21.1.268 e as bibliotecas do Prism, sem Gradle. É a única prova que vale para o pacote.
+- **Falha grave corrigida:** o mundo novo não abria no pacote. O Create Abyss só registra os bichos no ambiente de desenvolvimento ("content disabled in production"), e três arquivos nossos de fauna os citavam. Agora só valem se o ovo do bicho existir (`tools/smp_conteudo.py` também).
+- **Pacote:** entram os ajustes de mods que o autor mudou na instância. Ficam de fora os pessoais (microfone, atalhos, gráficos do computador dele) e o do Loot Plus, que cita moedas de um mod retirado; trocar por Rerí travaria o servidor, porque aquele mod solta uma entidade por unidade.
+- **Primeira abertura:** a tela de acessibilidade do Minecraft saiu da frente do menu. Continua a do AnalogLib, que pergunta se a pessoa quer baixar FFmpeg e yt-dlp para o rádio: a escolha é de cada um.

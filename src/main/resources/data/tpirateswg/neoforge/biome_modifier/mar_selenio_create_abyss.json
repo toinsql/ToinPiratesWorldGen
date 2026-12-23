@@ -1,8 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "create_abyss"
+      "type": "neoforge:item_exists",
+      "item": "create_abyss:magmatic_snail_spawn_egg"
     }
   ],
   "type": "neoforge:add_spawns",

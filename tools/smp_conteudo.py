@@ -224,7 +224,8 @@ def main():
     for s, mobs in SWIMMERS.items():
         for ns in sorted({full(m).split(':')[0] for m in mobs.split()}):
             write(OWN / f'neoforge/biome_modifier/mar_{s}_{ns}.json', {
-                'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': ns}], 'type': 'neoforge:add_spawns', 'biomes': f'#tpirateswg:aguas_{s}',
+                # O Create Abyss so registra os bichos em desenvolvimento; no jogo final o ovo nao existe e o arquivo tem de ser ignorado.
+                'neoforge:conditions': [{'type': 'neoforge:item_exists', 'item': full(m) + '_spawn_egg'} for m in mobs.split() if full(m).startswith(ns + ':')] if ns == 'create_abyss' else [{'type': 'neoforge:mod_loaded', 'modid': ns}], 'type': 'neoforge:add_spawns', 'biomes': f'#tpirateswg:aguas_{s}',
                 'spawners': [{'type': full(m), 'weight': 2, 'minCount': 1, 'maxCount': 2} for m in mobs.split() if full(m).startswith(ns + ':') and full(m) in entities]})
 
     life = collections.defaultdict(set)
