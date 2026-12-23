@@ -1875,3 +1875,23 @@ Guia de como cada parte funciona e onde se edita: [docs/smp/MUNDO_VIVO.md](docs/
 ## 23/12/2026 · principal · Plano do Horizonte
 
 Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HORIZONTE_PLANO.md`. Conferidos licenças, mods repetidos e pontos do código que mudam. Nada implementado: o autor pediu para aprovar as sugestões antes.
+
+## 23/12/2026 · principal · FLOODBORN em implementação (parada por limite de uso, 12h56)
+
+**Testado no jogo e aprovado:** queda, morte, fantasma e reviver; vila com guardas e mural; roubo e cadeado; troca de aparência; menu, pausa e tela de senha (só a aparência das telas); nuvens de dia, poente, noite e tempestade sem shader; lua quadrada; loja do porto, 4 compras e doca erguendo o navio. Atualizador: 15 de 15 provas fora do jogo.
+
+**Corrigido, ainda sem reteste no jogo:**
+- Galeão afundava. Linha d'água 4 → 6 e 32 furos vedados (`fb_navios.py`, `fb_vazamento.py`, `fb_calado.py`). Chalupa, nau e navio de guerra já boiaram firmes.
+- O servidor caía ao se afastar do porto (`PersistentEntitySectionManager.processUnloads`). `EntityUnloadMixin` percorre uma cópia da lista. A entidade que provoca isso não foi identificada.
+- Rota do teste de mapas, cartão de missão abaixo do minimapa, texto da oferta.
+
+**Escrito, nunca rodado no jogo:** `FbPack` (inimigos que chamam, cercam e recuam conforme o grau), `/floodborn frutas`, cena `dois` (segundo jogador dentro do mesmo mundo), `FbEntryQa` (entrada pelo menu e senha), `FbUpdate`.
+
+**Rodada 9** (`cena_dois_mapas_porto`, cliente `mqdk-client-xw4p_b2e`) ficou aberta e fecha sozinha. Ler `evidence/gradle.log` com `grep "RESULTADO|cena erro"` e as fotos em `leve/screenshots`.
+
+**Falta:**
+1. Ler a rodada 9: dois jogadores, mapa desenhado, galeão, sentido do timão (D deve aumentar o número da proa).
+2. Retestar `telas`, `vila`, `cela` (falhou antes: sem lugar para a prisão), `chegada`, `divindade`. Nuvens com shader (`pacote`). Pagamento real em sobrevivência.
+3. Servidor dedicado e senha: pastas prontas em `F:/Minecraft/PiratesWorldGen/tmp-principal/entrada/{servidor,cliente}`. Usar `runServer -PpiratesServerRoot=...` e `runClientEntrada -PpiratesEntryRoot=... -PpiratesEntryMode=servidor|mundo`; no modo servidor, pôr `localhost:25577` em `config/tpirateswg/floodborn.json` do cliente.
+4. Pacote: gerar o JAR 2.0.0, rodar `fb_pacote.py montar`, testar instalação limpa e pacote completo. Só então criar o repositório público `toinsql/FLOODBORN` e publicar. Nada foi publicado.
+5. Porte das frutas: rotação de câmera, telas, reinos, tradução pt_br, obtenção em sobrevivência e servidor dedicado.
