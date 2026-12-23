@@ -1895,3 +1895,12 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 3. Servidor dedicado e senha: pastas prontas em `F:/Minecraft/PiratesWorldGen/tmp-principal/entrada/{servidor,cliente}`. Usar `runServer -PpiratesServerRoot=...` e `runClientEntrada -PpiratesEntryRoot=... -PpiratesEntryMode=servidor|mundo`; no modo servidor, pôr `localhost:25577` em `config/tpirateswg/floodborn.json` do cliente.
 4. Pacote: gerar o JAR 2.0.0, rodar `fb_pacote.py montar`, testar instalação limpa e pacote completo. Só então criar o repositório público `toinsql/FLOODBORN` e publicar. Nada foi publicado.
 5. Porte das frutas: rotação de câmera, telas, reinos, tradução pt_br, obtenção em sobrevivência e servidor dedicado.
+
+### Rodada 9 lida (`mqdk-client-xw4p_b2e`, terminou sem queda)
+
+- **Passou:** dano entre bandos (sem bando e mesmo bando 0, bandos diferentes causa dano); relógio da queda para com aliado perto e anda sem ele; carregar e largar; médica levanta o outro; última vida vira fantasma com corpo; corpo no colo; comando devolve 5 vidas. Segundo jogador simulado no mesmo mundo.
+- **Passou:** sair de perto do porto não derrubou o servidor (uma vez, mesmo trajeto da queda da rodada 8). Timão: D vira para a direita, A para a esquerda.
+- **Não passou:** resgate com kit médico. A caída não levantou e nenhum kit foi gasto. Suspeita não confirmada: distância no teste (o resgate exige menos de 3,5 blocos e ela foi empurrada pelos golpes). Repetir com as duas coladas.
+- **Em aberto:** galeão ainda desce, 62,9 → 61,2 → 60,4. Bem mais devagar que antes (chegava a 48,6), mas não há prova de que para. Usar `NavalPhysics.report` para ver calado, porão e aberturas.
+- **Avaliar:** a nau vira só cerca de 0,5° por segundo com o leme todo virado.
+- Fotos de `dois`, `mapas` e `timao` ainda não foram olhadas.
