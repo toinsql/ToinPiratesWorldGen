@@ -2,14 +2,12 @@ package com.com.toin.tpirateswg.tpirateswg;
 
 import java.io.IOException;
 import java.util.*;
-import java.util.zip.ZipFile;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.neoforged.fml.loading.FMLPaths;
 
 /** The two pens use different CTOV designs. The picnic belongs between their meadows. */
 final class SmpEggPasture {
@@ -19,11 +17,9 @@ final class SmpEggPasture {
     }
 
     private static List<SmpModels.Model> read() {
-        var path=FMLPaths.CONFIGDIR.get().resolve("tpirateswg/smp-structures/ilhas/ct-overhaul-village.zip");
-        try(var zip=new ZipFile(path.toFile())) {
-            var member=zip.getEntry("data/ctov/structure/village/mountain_alpine/jobsite/chicken_coop.nbt");
-            if(member==null)throw new IOException("Missing mountain_alpine coop");
-            try(var in=zip.getInputStream(member)) {
+        var path=SmpModels.file("ctov_galinheiro.nbt");
+        try {
+            try(var in=java.nio.file.Files.newInputStream(path)) {
                 var data=NbtIo.readCompressed(in,NbtAccounter.create(2L<<20));
                 var palette=data.getList("palette",Tag.TAG_COMPOUND);
                 var cells=new ArrayList<SmpModels.Cell>();

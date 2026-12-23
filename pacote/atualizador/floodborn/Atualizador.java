@@ -156,6 +156,8 @@ public final class Atualizador {
             String now = known(e.path, at);
             if (now.equals(e.hash)) { installed.put(e.path, e.hash); continue; }
             if (e.mode == Mode.INICIAL && !now.equals(installed.get(e.path))) continue;
+            // O jogo reescreve ajustes ao abrir: um ja entregue so volta quando o pacote o mudar. Mod e sempre conferido.
+            if (e.path.startsWith("config/") && e.hash.equals(installed.get(e.path))) continue;
             get.add(e);
         }
         var drop = new ArrayList<String>();

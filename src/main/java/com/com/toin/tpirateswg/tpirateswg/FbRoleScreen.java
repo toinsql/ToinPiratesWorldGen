@@ -38,8 +38,8 @@ final class FbRoleScreen extends Screen {
         FbDraw.glow(g, width / 2f, height * .62f, width * .3f, 0xE9A860, .16f);
         for (int i = 0; i < 60; i++) { float sx = (i * 7919 % 997) / 997f * width, sy = (i * 6271 % 991) / 991f * height * .55f; FbDraw.rect(g, sx, sy, sx + .7f, sy + .7f, SmpQuestHud.alpha(0xF5E6C4, .25f + .25f * Mth.sin(age * .06f + i))); }
         for (int i = 0; i < 26; i++) { float w = 12 + i * 9 + 5 * Mth.sin(age * .05f + i), y = height * .625f + i * i * .23f; FbDraw.rect(g, width / 2f - w / 2 + 3 * Mth.sin(age * .04f + i * 2), y, width / 2f + w / 2, y + .8f, SmpQuestHud.alpha(0xE9A860, .10f * (1 - i / 26f))); }
-        FbDraw.center(g, "Quem é você no bando?", FbDraw.PIRATE, width / 2f, Math.max(8, height * .5f - 128), 2.1f, FbDraw.GOLD, a, true);
-        FbDraw.center(g, "Escolha até duas funções. A escolha vale para sempre.", FbDraw.SLANT, width / 2f, Math.max(8, height * .5f - 128) + 24, 1, FbDraw.CREAM, a * .85f, true);
+        FbDraw.center(g, "Quem é você no bando?", FbDraw.PIRATE, width / 2f, Math.max(6, height * .5f - 140), 2.1f, FbDraw.GOLD, a, true);
+        FbDraw.center(g, "Escolha até duas funções. A escolha vale para sempre.", FbDraw.SLANT, width / 2f, Math.max(6, height * .5f - 140) + 24, 1, FbDraw.CREAM, a * .85f, true);
         int over = asking ? -1 : at(mx, my);
         if (over >= 0) look = Role.values()[over];
         for (int i = 0; i < lift.length; i++) {

@@ -111,6 +111,25 @@ final class FbMenu {
         if (e.getToast() instanceof net.minecraft.client.gui.components.toasts.SystemToast t && t.getToken() == net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.UNSECURE_SERVER_WARNING) e.setCanceled(true);
     }
 
+    private static boolean fitted;
+
+    /** As telas foram desenhadas para 640 x 360. Janela pequena ou escala grande: a nossa tela usa a maior escala em que cabe, e a do jogo volta ao fechar. */
+    @SubscribeEvent static void fit(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre e) {
+        var mc = Minecraft.getInstance();
+        boolean ours = mc.screen != null && mc.screen.getClass().getPackage() == FbMenu.class.getPackage() && mc.screen.getClass().getSimpleName().startsWith("Fb");
+        if (!ours && !fitted) return;
+        var w = mc.getWindow();
+        double normal = w.calculateScale(mc.options.guiScale().get(), mc.isEnforceUnicode()), want = normal;
+        if (ours) {
+            double most = Math.min(w.getWidth() / 600.0, w.getHeight() / 335.0);
+            if (most < normal) want = most >= 2 ? Math.floor(most) : Math.max(.5, most);
+        }
+        fitted = want != normal;
+        if (Math.abs(w.getGuiScale() - want) < .001) return;
+        w.setGuiScale(want);
+        if (mc.screen != null) mc.screen.resize(mc, w.getGuiScaledWidth(), w.getGuiScaledHeight());
+    }
+
     static void vanilla() { plain = true; Minecraft.getInstance().setScreen(new TitleScreen()); plain = false; }
 
     // ---- Entrar -------------------------------------------------------------------------------------------------------------------

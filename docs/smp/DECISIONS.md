@@ -312,3 +312,5 @@ Tudo fica atrás de `islets: true` no atlas SMP. Mundos já criados não têm es
 - **Vagas:** pequeno, médio, grande, oferta (rodízio) ou guardado. Sem navio do autor na vaga, volta o provisório.
 - **Sable Seas 0.5.0** é a versão com que testamos e a que vai no pacote.
 - **Frutas** só saem de tesouro. As raras pesam mais que as míticas e a distância melhora a sorte. Na morte final a fruta volta ao mundo; quem é trazido de volta recupera a sua se ninguém a comeu.
+
+**Modelos das ilhas dentro do JAR · autor, 23/12/2026.** "Coloca essa pasta no jar final. Eu tenho permissão." Os NBT de `run/config/tpirateswg/smp-structures` entram no JAR pelo `processResources`, inclusive para o pacote público. O autor declarou ter a permissão de distribuir. A pasta `run/` continua fora do git: quem compila precisa dela, e a compilação avisa se faltar. Um arquivo de mesmo nome em `config/tpirateswg/smp-structures` passa na frente do que está no JAR.

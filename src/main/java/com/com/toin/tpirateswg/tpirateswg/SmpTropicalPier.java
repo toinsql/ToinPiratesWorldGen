@@ -13,7 +13,6 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.fml.loading.FMLPaths;
 
 /** Private CTOV village quay and sailboat, fitted to the last dry step of the resort trail. */
 final class SmpTropicalPier {
@@ -24,7 +23,7 @@ final class SmpTropicalPier {
     }
 
     private static SmpModels.Model[] load() {
-        var path=FMLPaths.CONFIGDIR.get().resolve("tpirateswg/smp-structures/ilha_tropical_cais.nbt");
+        var path=SmpModels.file("ilha_tropical_cais.nbt");
         try {
             var root=NbtIo.readCompressed(path,NbtAccounter.create(1<<20));
             return new SmpModels.Model[]{decode(root.getCompound("pier")),decode(root.getCompound("boat"))};

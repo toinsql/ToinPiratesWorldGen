@@ -176,8 +176,16 @@ final class SmpModels {
         return models == null ? null : models[Math.floorMod(turns, 4)];
     }
 
+    /** Os modelos vem dentro do JAR. Um arquivo de mesmo nome em config/tpirateswg/smp-structures passa na frente. */
+    static java.nio.file.Path file(String name) {
+        var own=FMLPaths.CONFIGDIR.get().resolve("tpirateswg/smp-structures").resolve(name);
+        if (Files.isRegularFile(own)) return own;
+        var mod=net.neoforged.fml.ModList.get().getModFileById(tpirateswg.MODID);
+        return mod==null ? own : mod.getFile().findResource("smp-structures",name);
+    }
+
     private static Map<String, Model[]> load(String library) {
-        var path=FMLPaths.CONFIGDIR.get().resolve("tpirateswg/smp-structures/"+library+".nbt");
+        var path=file(library+".nbt");
         if (!Files.isRegularFile(path)) {
             LogUtils.getLogger().warn("SMP missing private structure library {}",path);
             return Map.of();

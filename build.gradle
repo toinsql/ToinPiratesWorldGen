@@ -50,6 +50,15 @@ tasks.named('processResources', ProcessResources).configure {
     from('studio') {
         into 'studio'
     }
+    // Modelos das ilhas: o autor confirmou a permissao e pediu dentro do JAR (23/12). A pasta run/ nao vai para o git.
+    from('run/config/tpirateswg/smp-structures') {
+        include '*.nbt'
+        into 'smp-structures'
+    }
+    def modelos = file('run/config/tpirateswg/smp-structures/reino.nbt')
+    doFirst {
+        if (!modelos.exists()) logger.warn('Faltam os modelos em run/config/tpirateswg/smp-structures: o JAR sairia sem as construcoes das ilhas.')
+    }
 }
 
 // Mojang ships Java 21 to end users in 1.21.1, so mods should target Java 21.
@@ -130,7 +139,7 @@ neoForge {
                 systemProperty 'tpirateswg.clientQa', qaWorld
                 systemProperty 'tpirateswg.logPoseQa', providers.gradleProperty('piratesLogPoseQa').getOrElse('false')
                 systemProperty 'tpirateswg.wallQa', providers.gradleProperty('piratesWallQa').getOrElse('false')
-                programArguments.addAll('--width', '1280', '--height', '720')
+                programArguments.addAll('--width', (System.getenv('PIRATES_QA_JANELA') ?: '1280x720').split('x')[0], '--height', (System.getenv('PIRATES_QA_JANELA') ?: '1280x720').split('x')[1])
                 if (qaSeed == null) {
                     programArguments.addAll('--quickPlaySingleplayer', qaWorld)
                 } else {
@@ -146,7 +155,7 @@ neoForge {
             gameDirectory = file(providers.gradleProperty('piratesEntryRoot').getOrElse('build/entrada'))
             systemProperty 'tpirateswg.entrada', providers.gradleProperty('piratesEntryMode').getOrElse('mundo')
             jvmArguments.addAll('-Xms512m', '-Xmx3G')
-            programArguments.addAll('--width', '1280', '--height', '720')
+            programArguments.addAll('--width', (System.getenv('PIRATES_QA_JANELA') ?: '1280x720').split('x')[0], '--height', (System.getenv('PIRATES_QA_JANELA') ?: '1280x720').split('x')[1])
         }
 
         clientModpack {

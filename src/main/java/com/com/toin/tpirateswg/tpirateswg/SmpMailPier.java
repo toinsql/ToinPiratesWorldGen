@@ -9,14 +9,13 @@ import net.minecraft.nbt.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.neoforged.fml.ModList;
-import net.neoforged.fml.loading.FMLPaths;
 
 /** The roof covers the sorting barrels. Original shore planks at x=0, water stairs at x=19. */
 final class SmpMailPier {
     private static final SmpModels.Model PIER=load();
 
     private static SmpModels.Model load() {
-        var path=FMLPaths.CONFIGDIR.get().resolve("tpirateswg/smp-structures/ilha_dos_correios_cais.nbt");
+        var path=SmpModels.file("ilha_dos_correios_cais.nbt");
         if(!Files.isRegularFile(path)) {
             var mod=ModList.get().getModFileById("dungeons_arise");
             if(mod==null) {

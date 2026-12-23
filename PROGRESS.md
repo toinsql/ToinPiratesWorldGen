@@ -1928,3 +1928,10 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **Falha grave corrigida:** o mundo novo não abria no pacote. O Create Abyss só registra os bichos no ambiente de desenvolvimento ("content disabled in production"), e três arquivos nossos de fauna os citavam. Agora só valem se o ovo do bicho existir (`tools/smp_conteudo.py` também).
 - **Pacote:** entram os ajustes de mods que o autor mudou na instância. Ficam de fora os pessoais (microfone, atalhos, gráficos do computador dele) e o do Loot Plus, que cita moedas de um mod retirado; trocar por Rerí travaria o servidor, porque aquele mod solta uma entidade por unidade.
 - **Primeira abertura:** a tela de acessibilidade do Minecraft saiu da frente do menu. Continua a do AnalogLib, que pergunta se a pessoa quer baixar FFmpeg e yt-dlp para o rádio: a escolha é de cada um.
+
+### Modelos no JAR, telas pequenas e atualizador (23/12)
+
+- **Modelos das ilhas:** 32 NBT dentro do JAR por ordem do autor (ver DECISIONS). Sem eles o pacote geraria ilhas sem construções. As duas peças que saíam do ZIP do CTOV viraram `ctov_galinheiro.nbt` e `ctov_cais.nbt`.
+- **Telas:** na janela padrão do Minecraft (854×480) e em escala grande os textos encavalavam. `FbMenu.fit` usa a maior escala em que a nossa tela cabe e devolve a do jogador ao fechar. Conferido em 24 fotos (`mqdk-client-na4zpf_o`, janela 854×480 por `PIRATES_QA_JANELA`).
+- **Frutas, passou por completo:** comer registra o dono e barra a magia; perder, recuperar, tomada e segunda mordida negada.
+- **Atualizador:** 18 de 18 casos. Ajuste reescrito pelo jogo não conta mais como novidade; volta só quando o pacote o mudar.

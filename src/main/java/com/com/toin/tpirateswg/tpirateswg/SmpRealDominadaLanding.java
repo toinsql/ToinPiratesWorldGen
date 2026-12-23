@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.ToIntFunction;
-import java.util.zip.ZipFile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -25,7 +24,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.neoforged.fml.loading.FMLPaths;
 import com.com.toin.tpirateswg.tpirateswg.SmpPathfinder.Point;
 
 /** Places one village pier and follows the existing grade towards the court and its outposts. */
@@ -38,11 +36,9 @@ final class SmpRealDominadaLanding {
     private final Map<NaturalIslands.Island,Plan> plans=new ConcurrentHashMap<>();
 
     private static SmpModels.Model loadPier() {
-        var path=FMLPaths.CONFIGDIR.get().resolve("tpirateswg/smp-structures/ilhas/ct-overhaul-village.zip");
-        try(var zip=new ZipFile(path.toFile())) {
-            var entry=zip.getEntry("data/ctov/structure/village/swamp/deco/pier.nbt");
-            if(entry==null)throw new IOException("Missing CTOV swamp village pier");
-            try(var input=zip.getInputStream(entry)) {
+        var path=SmpModels.file("ctov_cais.nbt");
+        try {
+            try(var input=java.nio.file.Files.newInputStream(path)) {
                 var tag=NbtIo.readCompressed(input,NbtAccounter.create(1L<<20));
                 var palette=tag.getList("palette",Tag.TAG_COMPOUND);
                 var cells=new ArrayList<SmpModels.Cell>();
