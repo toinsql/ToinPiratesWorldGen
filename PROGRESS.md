@@ -1798,7 +1798,7 @@ Novo `smp_qa.py client --survive GRUPOS` (`SmpSurvivalQa`): jogador real, em sob
 ## 22/12/2026 · 21h35 · principal · Análise do conteúdo das ilhas e do modpack
 - Pedido do autor, só análise. Nenhuma ilha mudou. Relatório com busca em `docs/smp/ANALISE_CONTEUDO.html`: mobs, minérios e estruturas das 184 ilhas, mares e Reino dos Homens-Peixe, e biomas, mobs e estruturas não usados.
 - `SmpAuditQa` (variável `PIRATES_QA_AUDIT`) despeja registros, listas por ilha, censo de estruturas da seed 2235 e mobs de cada estrutura num servidor descartável.
-- Conferência com mundos salvos de 38 ilhas: 1.524 de 1.549 mobs estavam previstos. O resto são animais e chefes de estruturas fora da amostra.
+- Conferência com mundos salvos de 38 ilhas: 1.535 de 1.549 mobs estavam previstos. O resto são animais e chefes de estruturas fora da amostra.
 - **Mares sem marcação de oceano:** nenhuma estrutura de oceano do pack nasce entre as ilhas, e quase nenhum bicho marinho dos mods aparece.
 - **54 ilhas dos mares de fora** dividem quatro listas de mobs. O Reino Central não tem moradores. O golem das Agulhas Magnéticas nunca nasce (categoria `misc`).
-- Pendente: última passada do censo, que só refina o grupo de estruturas permitidas ainda não vistas.
+- Censo final: 356 estruturas usadas, 39 permitidas que não nascem na seed 2235 (3 sem teste completo), 78 só com peças aproveitadas e 88 não usadas.
