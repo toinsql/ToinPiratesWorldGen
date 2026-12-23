@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "tpirateswg:polo_selenio",
+    {
+      "id": "biomeswevegone:dead_sea",
+      "required": false
+    },
+    {
+      "id": "create_abyss:abyss",
+      "required": false
+    }
+  ]
+}

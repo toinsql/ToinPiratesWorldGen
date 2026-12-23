@@ -481,6 +481,10 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         if (source.chart()!=null && !nativeHellMobs(pos)) {
             var ids = SmpEcology.species(source,pos);
             if (ids!=null) return ecology.spawns(ids,category,biome.value().getMobSettings());
+            if ((category==MobCategory.MONSTER || category==MobCategory.AMBIENT) && source.chart().atlas.islets()) {
+                int sea = source.chart().regionAt(pos.getX(),pos.getZ());
+                if (sea<5) return ecology.sea(sea,category,biome.value().getMobSettings());
+            }
         }
         return super.getMobsAt(biome,structures,category,pos);
     }

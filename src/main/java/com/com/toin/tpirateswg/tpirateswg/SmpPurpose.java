@@ -82,11 +82,30 @@ final class SmpPurpose {
 
     private SmpPurpose() {}
 
-    static Trial trial(String id) { return DATA.ilhas.get(id); }
+    private static final java.util.Map<String, Trial> READY = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static Trial trial(String id) {
+        var t = DATA.ilhas.get(id);
+        return t == null ? null : READY.computeIfAbsent(id, k -> possible(t));
+    }
+
+    private static boolean mob(String id) { return BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.parse(id)); }
+
+    /** Sem o mod do alvo instalado, o desafio vira caca a monstros em vez de ficar impossivel. */
+    private static Trial possible(Trial t) {
+        if (t.alvos == null || t.alvos.isEmpty() || t.alvos.contains("monstros")) return t;
+        boolean ok = switch (t.tipo) {
+            case "caca", "cria", "elite" -> t.alvos.stream().anyMatch(SmpPurpose::mob);
+            case "minera" -> t.alvos.stream().anyMatch(b -> BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(b)));
+            case "coleta" -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(t.alvos.getFirst()));
+            default -> true;
+        };
+        return ok ? t : new Trial(t.motivo, "caca", List.of("monstros"), 15, t.nome, t.reliquia);
+    }
 
     private static Trial trial(SmpAtlas.Chart chart, NaturalIslands.Island island, SmpAtlas.Definition def) {
-        if (!def.repeatable()) return DATA.ilhas.get(def.id());
-        var pool = DATA.campeoes.getOrDefault(def.sea(), List.of());
+        if (!def.repeatable()) return trial(def.id());
+        var pool = DATA.campeoes.getOrDefault(def.sea(), List.of()).stream().filter(SmpPurpose::mob).toList();
         if (pool.isEmpty() || !SmpTreasures.holds(chart, island)) return null;
         String champion = pool.get((int) Math.floorMod(island.salt() >>> 7, (long) pool.size()));
         return new Trial("Alguém escondeu um tesouro aqui e deixou um guardião no lugar do mapa.", "elite", List.of(champion), 1, "Guardião de " + def.name(), null);

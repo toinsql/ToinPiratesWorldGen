@@ -6,7 +6,7 @@
     }
   ],
   "type": "neoforge:add_spawns",
-  "biomes": "tpirateswg:polo_selenio",
+  "biomes": "#tpirateswg:aguas_selenio",
   "spawners": [
     {
       "type": "create_abyss:magmatic_snail",

@@ -6,7 +6,7 @@
     }
   ],
   "type": "neoforge:add_spawns",
-  "biomes": "tpirateswg:mar_heliotropio",
+  "biomes": "#tpirateswg:aguas_heliotropio",
   "spawners": [
     {
       "type": "alexsmobs:hammerhead_shark",

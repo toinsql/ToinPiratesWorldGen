@@ -345,12 +345,12 @@ final class SmpSurvivalQa {
             }
             String timeout(ServerPlayer p) { return "FALHOU contou " + SmpPurpose.Log.get(p.serverLevel()).value(p.getUUID(), "ilha_do_vulcao"); }
         });
-        cases.add(new Case("desafio-campeao-do-inverno", 900) {
+        cases.add(new Case("desafio-campeao-dos-vampiros", 900) {
             int seen;
-            Vec3 place(ServerLevel l) { var i = island("ilha_do_inverno_eterno"); return ground(l, i.x() + 60, i.z() + 60); }
+            Vec3 place(ServerLevel l) { var i = island("ilha_dos_vampiros"); return ground(l, i.x() + 60, i.z() + 60); }
             void begin(ServerLevel l, ServerPlayer p) { p.getAbilities().invulnerable = true; }
             String tick(ServerLevel l, ServerPlayer p, int t) {
-                if (SmpPurpose.Log.get(l).done(p.getUUID(), "ilha_do_inverno_eterno")) return "OK apareceu em t=" + seen + " e contou a vitoria";
+                if (SmpPurpose.Log.get(l).done(p.getUUID(), "ilha_dos_vampiros")) return "OK apareceu em t=" + seen + " e contou a vitoria";
                 for (var m : l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(70), m -> m.getTags().contains(SmpPurpose.CHAMPION))) {
                     if (seen == 0) { seen = t; log("campeao {} vida={} a {} blocos", m.getType(), m.getMaxHealth(), f(m.distanceTo(p))); }
                     if (t > seen + 60) { m.invulnerableTime = 0; m.hurt(l.damageSources().playerAttack(p), 60); }
@@ -380,11 +380,18 @@ final class SmpSurvivalQa {
                 Vec3 place(ServerLevel l) {
                     var rng = new java.util.SplittableRandom(40 + r);
                     var src = gen.naturalBiomes();
-                    for (int n = 0; n < 200_000; n++) {
+                    // O mar esta cheio de ilhas: fica com o ponto mais longe de qualquer costa.
+                    double far = 0;
+                    var best = new Vec3(0, 200, 0);
+                    for (int n = 0, hits = 0; n < 200_000 && hits < 1500; n++) {
                         int x = rng.nextInt(-36000, 36000), z = rng.nextInt(-36000, 36000);
-                        if (src.chart().regionAt(x, z) == r && src.coastDistance(x, z) < -260 && !src.layout().cellAt(x, z).occupied()) return new Vec3(x + .5, 72, z + .5);
+                        if (src.chart().regionAt(x, z) != r) continue;
+                        hits++;
+                        double d = src.coastDistance(x, z);
+                        if (d < far) { far = d; best = new Vec3(x + .5, 72, z + .5); }
                     }
-                    return new Vec3(0, 200, 0);
+                    log("mar {} a {} blocos da costa em {}", SmpAtlas.SEAS.get(r), f(-far), best);
+                    return best;
                 }
                 void begin(ServerLevel l, ServerPlayer p) {
                     p.getAbilities().mayfly = p.getAbilities().flying = p.getAbilities().invulnerable = true;

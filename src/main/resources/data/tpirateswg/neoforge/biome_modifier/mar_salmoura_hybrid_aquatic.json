@@ -6,7 +6,7 @@
     }
   ],
   "type": "neoforge:add_spawns",
-  "biomes": "tpirateswg:mar_salmoura",
+  "biomes": "#tpirateswg:aguas_salmoura",
   "spawners": [
     {
       "type": "hybrid_aquatic:goldfish",

@@ -215,10 +215,15 @@ def main():
         write(RES / ns / 'tags/worldgen/biome' / (path + '.json'), {'replace': False, 'values': [{'id': s, 'required': False} for s in sorted(seas)]})
     # Os barcos do jogo continuam navegando: antes nenhum mar do SMP contava como oceano para o Unseaworthy.
     write(RES / 'unseaworthy/tags/worldgen/biome/sinks_boats.json', {'replace': True, 'values': []})
+    # As manchas de mod exclusivas de um mar recebem os mesmos nadadores do bioma principal.
+    uses = collections.Counter(b for l in SEA_PATCH.values() for b in l)
+    for s in SWIMMERS:
+        own = [b for b in SEA_PATCH[s] if uses[b] == 1 and not b.startswith('minecraft:')]
+        write(OWN / f'tags/worldgen/biome/aguas_{s}.json', {'replace': False, 'values': [SEA_BIOME[s]] + [{'id': b, 'required': False} for b in own]})
     for s, mobs in SWIMMERS.items():
         for ns in sorted({full(m).split(':')[0] for m in mobs.split()}):
             write(OWN / f'neoforge/biome_modifier/mar_{s}_{ns}.json', {
-                'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': ns}], 'type': 'neoforge:add_spawns', 'biomes': SEA_BIOME[s],
+                'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': ns}], 'type': 'neoforge:add_spawns', 'biomes': f'#tpirateswg:aguas_{s}',
                 'spawners': [{'type': full(m), 'weight': 2, 'minCount': 1, 'maxCount': 2} for m in mobs.split() if full(m).startswith(ns + ':') and full(m) in entities]})
 
     tiers.update(LEVEL_FIX)
@@ -236,14 +241,17 @@ def main():
         if level > typical.get(byid[i]['sea'], 9) + 1: print('reliquia forte demais', i, byid[i]['sea'], p['reliquia'], level)
     write(OWN / 'island_purpose.json', {'ilhas': purpose, 'campeoes': champions})
 
+    # Um item de mod ausente invalidaria a tabela inteira no jogo; o tipo proprio so pula a entrada.
+    def loot_type(ns): return 'minecraft:item' if ns == 'minecraft' else 'tpirateswg:item_opcional'
+
     def entry(text, weight=1):
         ns, path, low, high = text.split(':')
-        return {'type': 'minecraft:item', 'weight': weight, 'name': f'{ns}:{path}', 'functions': [
+        return {'type': loot_type(ns), 'weight': weight, 'name': f'{ns}:{path}', 'functions': [
             {'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': int(low), 'max': int(high)}}]}
 
     def table(s, relic):
         pools = []
-        if relic: pools.append({'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': relic}]})
+        if relic: pools.append({'rolls': 1, 'entries': [{'type': loot_type(relic.split(':')[0]), 'name': relic}]})
         pools.append({'rolls': {'type': 'minecraft:uniform', 'min': 3, 'max': 5}, 'entries': [entry(x) for x in SEA_LOOT[s]]})
         pools.append({'rolls': 2, 'entries': [entry('minecraft:gold_nugget:6:18'), entry('minecraft:emerald:1:4')]})
         return {'type': 'minecraft:chest', 'pools': pools}

@@ -54,7 +54,7 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "create:brass_ingot",
           "functions": [
@@ -84,7 +84,7 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "relics:relic_experience_bottle",
           "functions": [

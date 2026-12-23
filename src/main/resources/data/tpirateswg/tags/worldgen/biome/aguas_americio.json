@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "tpirateswg:polo_americio",
+    {
+      "id": "hybrid_aquatic:frozen_trench",
+      "required": false
+    }
+  ]
+}

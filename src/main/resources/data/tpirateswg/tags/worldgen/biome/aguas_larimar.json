@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "tpirateswg:larimar",
+    {
+      "id": "hybrid_aquatic:cold_trench",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:trench",
+      "required": false
+    }
+  ]
+}

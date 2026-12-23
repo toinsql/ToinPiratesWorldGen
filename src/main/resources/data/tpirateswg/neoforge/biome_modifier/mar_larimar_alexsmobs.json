@@ -6,7 +6,7 @@
     }
   ],
   "type": "neoforge:add_spawns",
-  "biomes": "tpirateswg:larimar",
+  "biomes": "#tpirateswg:aguas_larimar",
   "spawners": [
     {
       "type": "alexsmobs:orca",

@@ -6,7 +6,7 @@
     }
   ],
   "type": "neoforge:add_spawns",
-  "biomes": "tpirateswg:polo_selenio",
+  "biomes": "#tpirateswg:aguas_selenio",
   "spawners": [
     {
       "type": "winter_drop_ruined:creeper_nautilus",

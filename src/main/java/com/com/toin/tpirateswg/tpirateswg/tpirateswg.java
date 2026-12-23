@@ -98,6 +98,7 @@ public class tpirateswg {
         ModRegistries.DENSITY_TYPES.register(modEventBus);
         ModRegistries.PLACEMENT_TYPES.register(modEventBus);
         ModRegistries.LOOT_MODIFIERS.register(modEventBus);
+        ModRegistries.LOOT_ENTRIES.register(modEventBus);
         ModRegistries.CHUNK_GENERATORS.register(modEventBus);
         ModRegistries.ITEMS.register(modEventBus);
 

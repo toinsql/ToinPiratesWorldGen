@@ -6,7 +6,7 @@
     }
   ],
   "type": "neoforge:add_spawns",
-  "biomes": "tpirateswg:polo_americio",
+  "biomes": "#tpirateswg:aguas_americio",
   "spawners": [
     {
       "type": "alexsmobs:sea_bear",

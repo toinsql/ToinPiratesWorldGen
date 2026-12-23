@@ -5,7 +5,7 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "name": "relics:ring_of_the_seven_deadly_sins"
         }
       ]
@@ -78,7 +78,7 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "irons_spellbooks:upgrade_orb",
           "functions": [

@@ -485,10 +485,14 @@ final class SmpLodClient {
         // A noite do jogo e azulada, nao preta: medida na agua de verdade.
         float wetSky = 1 - .3f * mc.level.getRainLevel(partial);
         float lr = (.21f + .79f * sun) * wetSky, lg = (.20f + .80f * sun) * wetSky, lb = Math.min(1, (.29f + .74f * sun) * wetSky);
-        int cut = near(mc);
+        // O pacote apaga os chunks no ultimo terco da distancia. A vista entra em degrade por cima dessa faixa.
+        float far = mc.options.getEffectiveRenderDistance() * 16;
+        int cut = pack ? (int) (far * .76f) : near(mc);
         float start = fogStart(mc), end = fogEnd(mc);
-        // Mesma camera do jogo, com o fundo logo atras do que os chunks escrevem: nunca passa na frente deles.
-        var projection = new Matrix4f(event.getProjectionMatrix()).m22(-1f).m32(-.09f);
+        // Mesma camera do jogo, sem plano de fundo. O jogo escreve a - b/d; aqui e 1 - c/d, com c escolhido para o chunk de
+        // verdade ganhar sempre que existir.
+        float a = -event.getProjectionMatrix().m22(), b = -event.getProjectionMatrix().m32();
+        var projection = new Matrix4f(event.getProjectionMatrix()).m22(-1f).m32(-Math.max(b * .3f, b - (a - 1) * far * 1.1f));
         var fog = RenderSystem.getShaderFogColor();
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(515);
@@ -499,7 +503,7 @@ final class SmpLodClient {
         float[] real = null;
         if (pack) {
             mc.getMainRenderTarget().bindWrite(false);
-            if (wet > .5f && eye.y > 62.8) SmpLodSea.sample(mc, eye, event.getCamera().getYRot(), event.getModelViewMatrix(), event.getProjectionMatrix(), cut);
+            if (wet > .5f && eye.y > 62.8) SmpLodSea.sample(mc, eye, event.getCamera().getYRot(), event.getModelViewMatrix(), event.getProjectionMatrix(), (int) (far * .62f));
             real = SmpLodSea.color();
         }
         var old = RenderSystem.getShaderColor().clone();
@@ -507,7 +511,10 @@ final class SmpLodClient {
         shader.setDefaultUniforms(VertexFormat.Mode.QUADS, event.getModelViewMatrix(), projection, mc.getWindow());
         RenderSystem.setShaderColor(old[0], old[1], old[2], old[3]);
         shader.safeGetUniform("FogColor").set(fog[0], fog[1], fog[2], 1);
-        shader.safeGetUniform("Through").set(pack ? 1f : 0f);
+        shader.safeGetUniform("Through").set(pack ? far * .14f : 0f);
+        // Com pacote, tudo cabe entre a profundidade de 78% e a de 84% da distancia: o que esta mais perto (um navio) nunca e
+        // coberto, e o que o pacote ja apagou na borda da lugar a vista ao longe.
+        shader.safeGetUniform("Slab").set(pack ? a : 0f, b, far);
         shader.apply();
         try {
             if (wet > .01f && eye.y > 62.8) {
@@ -516,7 +523,7 @@ final class SmpLodClient {
                 RenderSystem.disableCull();
                 if (real != null) send("ColorModulator", real[0], real[1], real[2], clear * wet);
                 else send("ColorModulator", water[0] * .74f * lr, water[1] * .74f * lg, water[2] * .80f * lb, clear * wet);
-                send("Reach", 0, start, end, 1e6f);
+                send("Reach", pack ? cut : 0, start, end, 1e6f);
                 haze(1, 1);
                 send("Sea", (mc.level.getGameTime() % 24000 + partial) / 20f + .01f, (float) (eye.x % 4096), (float) (eye.z % 4096));
                 send("Offset", 0, (float) (62.86 - eye.y), 0);

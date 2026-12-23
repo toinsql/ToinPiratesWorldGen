@@ -53,9 +53,9 @@ final class SmpLod {
             "ilha_do_vulcao", new Landmark(1700, 700, 12),
             "ilha_da_escalada", new Landmark(1500, 420, 9),
             "ilha_da_arvore_gigante", new Landmark(1500, 260, 6),
-            "ilha_elefante", new Landmark(1300, 300, 6),
+            "ilha_elefante", new Landmark(1300, 300, 4),
             "ilha_das_torres_gigantes", new Landmark(1300, 400, 7),
-            "ilha_da_mao", new Landmark(1200, 260, 6));
+            "ilha_da_mao", new Landmark(1200, 260, 4));
 
     record Hello(boolean on) implements CustomPacketPayload {
         static final Type<Hello> TYPE = key("lod_hello");

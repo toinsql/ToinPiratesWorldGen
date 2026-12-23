@@ -9,7 +9,7 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "createpropulsion:platinum_ingot",
           "functions": [
@@ -54,7 +54,7 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "create:precision_mechanism",
           "functions": [

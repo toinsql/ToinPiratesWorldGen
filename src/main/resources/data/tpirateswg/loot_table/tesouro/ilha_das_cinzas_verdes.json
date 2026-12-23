@@ -5,7 +5,7 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "name": "simplyswords:bramblethorn"
         }
       ]
@@ -18,7 +18,7 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "irons_spellbooks:mithril_scrap",
           "functions": [
@@ -48,7 +48,7 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "alexscaves:uranium_shard",
           "functions": [
@@ -63,7 +63,7 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "irons_spellbooks:epic_ink",
           "functions": [

@@ -5,7 +5,7 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "name": "irons_spellbooks:rotten_spell_book"
         }
       ]
@@ -18,7 +18,7 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "create:zinc_ingot",
           "functions": [
@@ -93,7 +93,7 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "tpirateswg:item_opcional",
           "weight": 1,
           "name": "irons_spellbooks:arcane_essence",
           "functions": [

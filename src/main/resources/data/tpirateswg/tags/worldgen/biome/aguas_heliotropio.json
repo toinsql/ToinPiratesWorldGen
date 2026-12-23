@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "tpirateswg:mar_heliotropio",
+    {
+      "id": "hybrid_aquatic:deep_warm_ocean",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:coral_reef",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:deep_coral_reef",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:tropical_deep_coral_reef",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:warm_trench",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:lukewarm_trench",
+      "required": false
+    }
+  ]
+}

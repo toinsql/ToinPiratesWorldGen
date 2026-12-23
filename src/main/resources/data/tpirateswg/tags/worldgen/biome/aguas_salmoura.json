@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "tpirateswg:mar_salmoura",
+    {
+      "id": "hybrid_aquatic:seagrass_bed",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:red_meadow",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:hyacinth_deeps",
+      "required": false
+    }
+  ]
+}

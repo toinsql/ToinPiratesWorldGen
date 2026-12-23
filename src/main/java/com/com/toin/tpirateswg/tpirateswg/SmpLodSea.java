@@ -43,7 +43,7 @@ final class SmpLodSea {
         if (now < next) return;
         next = now + 125;
         // Quatro direcoes em rodizio: uma ilha ou um navio na frente nao impede a leitura.
-        double a = Math.toRadians(yaw + 90 + new int[]{0, 24, -24, 12}[turn++ & 3]), d = Math.max(24, cut * .82);
+        double a = Math.toRadians(yaw + 90 + new int[]{0, 24, -24, 12}[turn++ & 3]), d = Math.max(24, cut);
         double x = eye.x + Math.cos(a) * d, z = eye.z + Math.sin(a) * d;
         var at = BlockPos.containing(x, 62, z);
         if (!SmpLodClient.loaded(mc.level, at.getX() >> 4, at.getZ() >> 4) || !mc.level.getFluidState(at).is(FluidTags.WATER) || !mc.level.getBlockState(at.above()).isAir()) return;
@@ -73,11 +73,19 @@ final class SmpLodSea {
         // Se a profundidade nao e a da agua, havia algo na frente.
         float ratio = (1 - DATA.getFloat(BYTES)) / expected;
         if (ratio < .8f || ratio > 1.3f) return;
+        // Sargaco, vitoria-regia e barco nao sao agua: so valem pixels em que o azul nao perde para o verde.
+        int[] sum = new int[3];
+        int count = 0;
+        for (int n = 0; n < W * H; n++) {
+            int red = DATA.get(n * 4) & 255, green = DATA.get(n * 4 + 1) & 255, blue = DATA.get(n * 4 + 2) & 255;
+            if (blue + 3 < green) continue;
+            count++;
+            sum[0] += red; sum[1] += green; sum[2] += blue;
+        }
+        if (count < W * H * .7f) return;
         next = System.currentTimeMillis() + 500;
         for (int c = 0; c < 3; c++) {
-            int sum = 0;
-            for (int n = 0; n < W * H; n++) sum += DATA.get(n * 4 + c) & 255;
-            float value = sum / (255f * W * H);
+            float value = sum[c] / (255f * count);
             COLOR[c] = known ? Mth.lerp(.25f, COLOR[c], value) : value;
         }
         known = true;

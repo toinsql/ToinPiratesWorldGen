@@ -170,6 +170,20 @@ final class SmpAuditQa {
         }
         gaps.sort(null);
         if (!gaps.isEmpty()) out.put("_precisao", Map.of("pontos", gaps.size(), "mediana", gaps.get(gaps.size() / 2), "p90", gaps.get(gaps.size() * 9 / 10), "maior", gaps.getLast(), "us_rapida", fast / 1000 / gaps.size(), "us_exata", slow / 1000 / gaps.size()));
+        // Quem pode nascer em alto-mar, por mar e bioma, ja com o filtro de monstros comuns.
+        var waters = new TreeMap<String, Map<String, TreeSet<String>>>();
+        var lots = new java.util.SplittableRandom(7);
+        var seaSource = gen.naturalBiomes();
+        for (int n = 0; n < 12_000; n++) {
+            int x = lots.nextInt(-34000, 34000), z = lots.nextInt(-34000, 34000), r = seaSource.chart().regionAt(x, z);
+            var at = new BlockPos(x, 40, z);
+            if (r > 4 || SmpEcology.species(seaSource, at) != null) continue;
+            var b = seaSource.getNoiseBiome(x >> 2, 10, z >> 2, Climate.empty());
+            var names = waters.computeIfAbsent(SmpAtlas.SEAS.get(r), k -> new TreeMap<>()).computeIfAbsent(id(b), k -> new TreeSet<>());
+            if (names.isEmpty()) for (var c : MobCategory.values()) for (var one : gen.getMobsAt(b, server.overworld().structureManager(), c, at).unwrap())
+                names.add(c.getName() + "/" + BuiltInRegistries.ENTITY_TYPE.getKey(one.type));
+        }
+        out.put("_mares", waters);
         for (var site : gen.naturalBiomes().chart().sites().toList()) {
             var trial = SmpPurpose.trial(site.definition().id());
             if (site.definition().repeatable() || trial == null || !trial.tipo().equals("topo") || System.currentTimeMillis() > stop) continue;

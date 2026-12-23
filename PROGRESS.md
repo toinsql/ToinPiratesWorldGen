@@ -1814,11 +1814,22 @@ Decisões do autor em `docs/smp/DECISIONS.md` (mesma data). Só vale em mundo SM
 - **Tesouros.** `SmpTreasures`: 142 únicas e 309 de 575 repetíveis na seed 2235.
 - **Auditoria** em servidor descartável (`mqdk-light-audit`): fases `islands`, `census` (amostra), `mission` e `cumes`.
 
+### Teste em sobrevivência (`mqdk-client-o8ii7f08`, seed 2235, pacote leve)
+- **Tesouros.** Sete baús enterrados, fechados e com itens: Campos, Farol, Fósseis, Preguiça, Far Islands, Porto Celeste e De Cabeça para Baixo. Nos Campos saem ferro e cobre; na Far Islands, totem, diamante e mithril.
+- **Desafios.** Caça no Vulcão vencida com 10 blazes. O Rei Morto apareceu na Ilha dos Vampiros e a vitória contou.
+- **Portal do Nether** não acende.
+- **Mares.** 35 s parado em cada um. Américio, Larimar, Salmoura e Heliotrópio encheram com 13 a 25 espécies marinhas, diferentes entre si. No Selênio a mancha de abismo só tinha duas, por isso os nadadores de cada mar agora valem também nas manchas de mod exclusivas dele (`aguas_<mar>.json`).
+- **Monstros comuns.** As cavernas sob os cinco mares tinham a mesma lista do jogo. `SmpEcology.sea` deixa um a três por mar. Bichos de mar e de mod não mudam.
+
 ### Vista ao longe (LOD)
 - **O que é.** `SmpLod` (servidor, estimativa em segundo plano, sem gerar chunk) e `SmpLodClient` (desenho). 350 blocos para qualquer ilha; marcos maiores em `SmpLod.LANDMARKS` (Árvore da Vida 1.800, vulcão 1.700, capital 1.150 por `SmpSkyline.RANGE`). Ilha não listada ali nunca passa de 350.
 - **Sumiço.** Visto no jogo a 180, 260, 320 e 400 blocos da praia dos Campos: nítida, desbotando, quase nada, nada.
 - **Mar.** Continua até o horizonte na cor do bioma. Com os chunks carregados não há emenda visível.
 - **Tempo ruim.** Tempestade de areia, nevasca, fumaça, cegueira e escuridão apagam tudo. Chuva só enfraquece.
-- **Custo nos quadros.** Entre nada e 0,4 ms por quadro no mar. A capital custava 1,4 ms com a malha antiga, por isso ela foi refeita com faces fundidas e versão grossa para longe.
+- **Custo nos quadros.** Medido alternando com e sem, parado: praia a 180 blocos 0,2 ms, ilha do céu 0,15 ms, com 16 chunks de distância 0,13 ms. A capital caiu de 1,4 para 0,07 ms com a malha refeita (faces fundidas, versão grossa para longe).
+- **Shaderpack.** Funciona com Iris e o E-LITE do modpack (`mqdk-client-v6aawfx8`), entre nada e 0,8 ms por quadro. O pacote pinta a água do próprio jeito, então `SmpLodSea` lê a cor da água real perto da borda dos chunks (sem travar a placa, ignorando sargaço) e a usa no mar de longe. O pacote também apaga os chunks no último terço da distância; a vista entra por cima dessa faixa, sem cobrir nada que esteja a menos de 78% dela.
+- **Profundidade.** A conta antiga ignorava o plano de fundo do jogo e, além de uns 38 blocos, a vista ao longe passava na frente do chunk real, com ou sem shader. Corrigido.
+- **Ilha já visitada.** O evento de descarregar chunk não dispara em teleporte. `ClientUnloadMixin` guarda a forma real, e a ilha continua fiel depois que o jogador se afasta.
+- **Item ou bicho de mod ausente.** Um item faltando invalidava a tabela inteira do tesouro e o baú vinha vazio. `SmpOptionalItem` só pula a entrada. Desafio cujo alvo não existe vira caça a monstros. No modpack completo as 163 tabelas já carregavam sem erro.
 - **Custo no servidor.** Altura por `NaturalNoise.preview`: cerca de 0,3 ms por ponto contra 3 a 6 ms do gerador, com erro mediano de 2 blocos, 90% até 3 e máximo de 44.
 - **Travava a geração:** o celeiro dos Campos (`SmpFieldsCoast`) levava 63 a 71 s numa thread só, e nenhum chunk nascia enquanto isso. É anterior a esta entrega. A busca agora usa vários núcleos e escolhe na mesma ordem.

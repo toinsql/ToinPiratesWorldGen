@@ -64,6 +64,10 @@ final class SmpLodQa {
             out.add(new Scene("arvore_240", "ilha_da_arvore_da_vida", 240, 1.2, 80, 6, 0, 6000));
             out.add(new Scene("ceu", "porto_celeste", 330, 1, 200, 6, 0, 6000));
         }
+        if (group.contains("junta")) {
+            out.add(new Scene("perto", "ilha_dos_campos", 700, .7, 90, 6, 0, 6000));
+            out.add(new Scene("elefante", "ilha_elefante", 230, 2, 82, 5, 0, 6000));
+        }
         if (group.contains("volta")) {
             out.add(new Scene("perto", "ilha_dos_campos", 700, .7, 90, 6, 0, 6000));
             out.add(new Scene("volta", "ilha_dos_campos", -180, .7, 72, 6, 0, 6000));

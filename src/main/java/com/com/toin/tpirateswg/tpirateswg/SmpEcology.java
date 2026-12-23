@@ -53,6 +53,25 @@ final class SmpEcology {
         return pos.getY()<=40 && island.interior(pos.getX(),pos.getZ())>28;
     }
 
+    private record SeaPool(int sea, MobCategory category, MobSpawnSettings biome) {}
+    private final ConcurrentHashMap<SeaPool,WeightedRandomList<SpawnerData>> seas = new ConcurrentHashMap<>();
+    /** Monstros comuns do jogo que cada mar aceita nas cavernas do fundo. Sem isso os cinco teriam a mesma lista. */
+    private static final List<java.util.Set<String>> SEA_MONSTERS = List.of(
+            java.util.Set.of("skeleton", "witch"),        // Americio
+            java.util.Set.of("slime", "skeleton"),        // Larimar
+            java.util.Set.of("zombie", "bat"),            // Salmoura
+            java.util.Set.of("spider", "creeper", "bat"), // Heliotropio
+            java.util.Set.of("enderman", "zombie_villager")); // Selenio
+
+    /** Alto-mar: bichos de mar e de mod ficam como estao; dos monstros de terra do jogo, so os daquele mar. */
+    WeightedRandomList<SpawnerData> sea(int sea, MobCategory category, MobSpawnSettings biome) {
+        return seas.computeIfAbsent(new SeaPool(sea, category, biome), key -> WeightedRandomList.create(biome.getMobs(category).unwrap().stream()
+                .filter(s -> {
+                    var id = BuiltInRegistries.ENTITY_TYPE.getKey(s.type);
+                    return !id.getNamespace().equals("minecraft") || id.getPath().endsWith("guardian") || id.getPath().equals("drowned") || SEA_MONSTERS.get(sea).contains(id.getPath());
+                }).toList()));
+    }
+
     WeightedRandomList<SpawnerData> spawns(List<ResourceLocation> ids, MobCategory category, MobSpawnSettings biome) {
         if (ids.isEmpty()) return WeightedRandomList.create();
         return cache.computeIfAbsent(new Pool(ids, category, biome), key -> {
