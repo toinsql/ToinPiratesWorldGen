@@ -176,6 +176,9 @@ final class FbQa {
             p.setGameMode(GameType.SURVIVAL);
             var l = p.serverLevel();
             var v = l.getEntitiesOfClass(Villager.class, p.getBoundingBox().inflate(120, 60, 120), x -> !x.isBaby() && x.onGround());
+            // So serve quem tem chao livre atras e nenhuma parede no meio.
+            v.removeIf(x -> { var c = x.position().subtract(Vec3.directionFromRotation(0, x.yBodyRot).scale(1.8)); return !l.noCollision(p.getType().getDimensions().makeBoundingBox(c.x, c.y + .1, c.z)) || l.getBlockState(BlockPos.containing(c).below()).isAir(); });
+            log("RESULTADO roubo | moradores com espaco atras {}", v.size());
             if (v.isEmpty()) return;
             var x = v.getFirst(); x.setNoAi(true);
             var d = Vec3.directionFromRotation(0, x.yBodyRot);
@@ -452,8 +455,8 @@ final class FbQa {
     private static void cell() {
         // Longe da vila: perto de morador nao se faz cativeiro.
         beach(0, 230);
-        step(1, () -> at(p -> { seed(p, "medico", "timoneiro", .2); site = FbPrison.qa(p); log("RESULTADO cela | lugar {}", site); if (site != null) p.teleportTo(p.serverLevel(), site.getX() + 4, site.getY() + 30, site.getZ() + 4, 0, 80); }));
-        step(200, () -> at(p -> { p.setGameMode(GameType.CREATIVE); if (site != null) p.teleportTo(p.serverLevel(), site.getX() - 9, p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, site.getX() - 9, site.getZ() - 9) + 4, site.getZ() - 9, -45, 18); }));
+        step(1, () -> at(p -> { seed(p, "medico", "timoneiro", .2); site = FbPrison.qa(p); log("RESULTADO cela | lugar {}", site); p.setGameMode(GameType.CREATIVE); p.getAbilities().flying = true; p.onUpdateAbilities(); if (site != null) p.teleportTo(p.serverLevel(), site.getX() + 4, site.getY() + 30, site.getZ() + 4, 0, 80); }));
+        step(200, () -> at(p -> { p.setGameMode(GameType.CREATIVE); if (site != null) { p.getAbilities().flying = true; p.onUpdateAbilities(); p.teleportTo(p.serverLevel(), site.getX() - 13, site.getY() + 14, site.getZ() - 13, -45, 38); } }));
         step(80, () -> shot("fb_prisao"));
         step(1, () -> at(p -> { p.setGameMode(GameType.SURVIVAL); if (site != null) { var l = p.serverLevel(); p.teleportTo(l, site.getX() - 6, l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, site.getX() - 6, site.getZ() + 4), site.getZ() + 4, 0, 0); } p.getInventory().add(new ItemStack(net.minecraft.world.item.Items.DIAMOND, 7)); }));
         step(40, () -> at(p -> { var m = EntityType.PILLAGER.create(p.serverLevel()); m.setPos(p.getX() + 3, p.getY() + .2, p.getZ()); m.setPersistenceRequired(); p.serverLevel().addFreshEntity(m); p.hurt(p.damageSources().mobAttack(m), 1000); }));
@@ -538,7 +541,7 @@ final class FbQa {
     }
 
     private static void arrival() {
-        step(1, () -> { stay = null; hold = false; at(p -> { p.setGameMode(GameType.SURVIVAL); var b = SmpArrival.beach(0); p.teleportTo(p.serverLevel(), b.getX() + .5, b.getY() + 1, b.getZ() + .5, 0, 0); }); });
+        step(1, () -> { stay = null; hold = false; at(p -> { var me = FbPerson.of(p); for (var k : new ArrayList<>(me.d.getAllKeys())) me.d.remove(k); me.touch(false); p.setGameMode(GameType.SURVIVAL); var b = SmpArrival.beach(0); p.teleportTo(p.serverLevel(), b.getX() + .5, b.getY() + 1, b.getZ() + .5, 0, 0); }); });
         time(1500); sky(SmpClimate.Kind.LIMPO, 9000);
         step(260, () -> at(p -> { var b = FbArrival.free(p.serverLevel(), SmpArrival.beach(0), 0); p.teleportTo(p.serverLevel(), b.getX() + .5, b.getY(), b.getZ() + .5, 0, 0); log("RESULTADO praia | {}", b); }));
         step(120, () -> mc.setScreen(new FbRoleScreen()));

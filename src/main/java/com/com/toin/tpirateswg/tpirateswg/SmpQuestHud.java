@@ -41,6 +41,7 @@ final class SmpQuestHud {
     private SmpQuestHud() {}
 
     /** A ilha ainda esconde uma missao? Os moradores mostram isso com um sinal. */
+    static boolean announcing() { return banner != null; }
     static boolean hidden() { return state == SmpPurpose.State.ESCONDIDA; }
     static SmpQuests.Show active() { return active; }
 
@@ -72,7 +73,7 @@ final class SmpQuestHud {
         hold++;
         if (banner == null) {
             // A faixa espera a conversa acabar para nao cobrir quem fala.
-            if (!QUEUE.isEmpty() && !SmpTalkClient.active()) {
+            if (!QUEUE.isEmpty() && !SmpTalkClient.active() && !FbClient.announcing()) {
                 banner = QUEUE.poll();
                 clock = 0;
                 if (banner.won) { play(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1, .9f); play(SoundEvents.AMETHYST_BLOCK_CHIME, .7f, 1); }

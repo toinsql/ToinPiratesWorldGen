@@ -1935,3 +1935,16 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **Telas:** na janela padrão do Minecraft (854×480) e em escala grande os textos encavalavam. `FbMenu.fit` usa a maior escala em que a nossa tela cabe e devolve a do jogador ao fechar. Conferido em 24 fotos (`mqdk-client-na4zpf_o`, janela 854×480 por `PIRATES_QA_JANELA`).
 - **Frutas, passou por completo:** comer registra o dono e barra a magia; perder, recuperar, tomada e segunda mordida negada.
 - **Atualizador:** 18 de 18 casos. Ajuste reescrito pelo jogo não conta mais como novidade; volta só quando o pacote o mudar.
+
+### Retestes do FLOODBORN (23/12, fim da tarde)
+
+- **Pacote como o jogador recebe:** JAR final, NeoForge do Prism e pasta limpa. Menu, mundo novo, 83 construções no Reino (33 modelos lidos do JAR) e tela de função: passou.
+- **Prisão:** captura, carregado no colo, cela, carcereiro, porta aberta com a chave e fuga: passou (rodada `cela` de 17:32). O FAIL anterior era do roteiro, que deixava a pessoa cair de 30 blocos.
+- **Duas pessoas:** bandos, golpe entre bandos, socorro, colo, médica, morte definitiva, fantasma e corpo: passou (`mqdk-client-6jijdns7`). Na morte definitiva cai só o que a pessoa levava, sem duplicar.
+- **Batalha final:** todos os atos até a Nova Era: passou (`mqdk-client-85zr260z`). A Divindade despertava dentro do núcleo da prisão; agora ele se desfaz e a câmera escolhe o ângulo sem pilares.
+- **Faixas:** missão nova e estrela não aparecem mais uma sobre a outra. Nenhuma faixa cobre a Divindade.
+- **ServerCore:** o ajuste do autor cita `WHALEBORNE_HULLBACK`, categoria que não existe no pacote, e o mod recusava o arquivo. O pacote usa o padrão do mod.
+- **Despertar da Divindade refeito:** sai do núcleo que se quebra, inteira no quadro. Conferido em `mqdk-client-7drewt0_`, com a luta até o fim.
+- **Chegada:** câmera do céu, falas, escuro, olhos e Capítulo 1: passou (`mqdk-client-p16h5ohm`).
+- **Vila:** mural, guarda, roubo pelas costas, flagrante, recompensa e perseguição: passou (`mqdk-client-2hbyujf0`).
+- **Nuvens com shader:** chuva debaixo de nuvem escura e tempestade distante visível: passou (`mqdk-client-trwkkasb`).

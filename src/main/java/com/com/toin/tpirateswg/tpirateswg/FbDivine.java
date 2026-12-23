@@ -178,6 +178,7 @@ final class FbDivine {
     private static int lineAge;
     private static int scene = -1, dawn = -1;
     private static Vec3 stage = Vec3.ZERO;
+    private static float turn = -1.2f;
     private static List<String> names = List.of();
 
     static void init() {
@@ -186,7 +187,7 @@ final class FbDivine {
         FbNet.onClient("presagio_agua", t -> { water = new Vec3(t.getInt("x") + .5, t.getInt("y"), t.getInt("z") + .5); waterAt = FbClient.clock(); });
         FbNet.onClient("presagio_fim", t -> { SIGNS.clear(); WAVES.clear(); water = null; });
         FbNet.onClient("divindade_fala", t -> { line = t.getString("t"); lineAge = 0; });
-        FbNet.onClient("despertar", t -> { stage = new Vec3(t.getInt("x") + .5, t.getInt("y"), t.getInt("z") + .5); scene = 0; Minecraft.getInstance().setScreen(null); });
+        FbNet.onClient("despertar", t -> { stage = new Vec3(t.getInt("x") + .5, t.getInt("y"), t.getInt("z") + .5); turn = clearest(); scene = 0; Minecraft.getInstance().setScreen(null); });
         FbNet.onClient("nova_era", t -> {
             var l = t.getList("n", 8); names = l.stream().map(net.minecraft.nbt.Tag::getAsString).toList();
             var me = Minecraft.getInstance().player;
@@ -195,6 +196,11 @@ final class FbDivine {
         });
     }
 
+    /** Na batalha final nenhuma faixa cobre a Divindade; as estrelas esperam o fim. */
+    static boolean near() {
+        for (var e : Minecraft.getInstance().level.entitiesForRendering()) if (e instanceof FbDivinity) return true;
+        return false;
+    }
     static boolean scene() { return scene >= 0 || dawn >= 0; }
 
     @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { SIGNS.clear(); WAVES.clear(); water = null; line = ""; scene = dawn = -1; }
@@ -211,12 +217,34 @@ final class FbDivine {
         if (dawn >= 0) { dawn++; if (dawn == 1) FbDraw.sound(SoundEvents.TOTEM_USE, .5f, .8f); if (dawn == 70) FbDraw.sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, .6f, 1); if (dawn > 420) dawn = -1; }
     }
 
+    /** O angulo final com menos pilares entre a camera e ela no trecho em que ela aparece. */
+    private static float clearest() {
+        var mc = Minecraft.getInstance();
+        float best = -1.2f; int least = Integer.MAX_VALUE;
+        for (int i = 0; i < 25; i++) {
+            // Ela desperta virada para o norte: a camera fica na frente dela.
+            float end = (float) -Math.PI / 2 + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * .075f; int hits = 0;
+            for (int j = 0; j < 14; j++) {
+                float k = .55f + j * .45f / 13, a = end + Mth.lerp(k, -.75f, 0), r = Mth.lerp(k, 50, 23);
+                var at = stage.add(Math.cos(a) * r, Mth.lerp(k, 4, 7), Math.sin(a) * r);
+                for (int side = -1; side <= 1; side++) {
+                    // So interessa o que fica fora do nucleo, que ja caiu quando ela aparece.
+                    var to = stage.add(-Math.sin(a) * side * 6, 6, Math.cos(a) * side * 6);
+                    var near = to.add(at.subtract(to).normalize().scale(13));
+                    if (mc.level.clip(new net.minecraft.world.level.ClipContext(at, near, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) hits += side == 0 ? 3 : 1;
+                }
+            }
+            if (hits < least) { least = hits; best = end; }
+        }
+        return best;
+    }
+
     static SmpTalkClient.Shot shot(float partial) {
         if (scene < 0) return null;
-        float t = scene + partial, k = FbDraw.ease(t / 236), a = Mth.lerp(k, -1.95f, -1.2f), r = Mth.lerp(k, 50, 31);
+        float t = scene + partial, k = FbDraw.ease(t / 236), a = turn + Mth.lerp(k, -.75f, 0), r = Mth.lerp(k, 50, 23);
         // Longe e baixo, a esfera enche o quadro; ela racha enquanto a camera chega.
-        var at = stage.add(Math.cos(a) * r, Mth.lerp(k, 4, 9), Math.sin(a) * r);
-        var to = stage.add(0, Mth.lerp(FbDraw.ease((t - 60) / 130), 24, 11), 0).subtract(at);
+        var at = stage.add(Math.cos(a) * r, Mth.lerp(k, 4, 7), Math.sin(a) * r);
+        var to = stage.add(0, Mth.lerp(FbDraw.ease((t - 60) / 130), 24, 8.5f), 0).subtract(at);
         float shake = t > 60 && t < 165 ? .5f : 0;
         return new SmpTalkClient.Shot(at, (float) Math.toDegrees(Math.atan2(to.z, to.x)) - 90 + shake * Mth.sin(t * 2.3f), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())) + shake * Mth.sin(t * 3.1f));
     }

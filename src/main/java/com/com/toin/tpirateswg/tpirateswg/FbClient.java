@@ -137,6 +137,7 @@ final class FbClient {
 
     static void note(String s, int color) { NOTES.addLast(new Note(s, color, clock())); while (NOTES.size() > 4) NOTES.removeFirst(); }
     static void era(String who) { banner(new Banner("capitulo", "A Nova Era", "A Divindade caiu", who, FbDraw.GOLD, 0)); }
+    static boolean announcing() { return banner != null; }
     private static void banner(Banner b) { BANNERS.addLast(b); }
     static boolean carrying() { var p = Minecraft.getInstance().player; return p != null && (p.getFirstPassenger() instanceof Player || p.getFirstPassenger() instanceof FbBody); }
 
@@ -158,12 +159,14 @@ final class FbClient {
         long now = clock();
         FbMinimap.tick();
         NOTES.removeIf(n -> now - n.born > 90 || n.born > now);
-        if (banner == null && !BANNERS.isEmpty() && !FbScene.active() && !SmpTalkClient.active() && mc.screen == null) { banner = BANNERS.pollFirst(); bannerAge = 0; }
+        if (banner == null && !BANNERS.isEmpty() && !FbDivine.near() && !SmpQuestHud.announcing() && !FbScene.active() && !SmpTalkClient.active() && mc.screen == null) { banner = BANNERS.pollFirst(); bannerAge = 0; }
         else if (banner != null && ++bannerAge > life(banner)) banner = null;
         String state = FbPerson.mine.state();
         // A pessoa caida continua rastejando tambem no proprio cliente.
         if (state.equals("caido")) mc.player.setForcedPose(net.minecraft.world.entity.Pose.SWIMMING);
         else if (mc.player.getForcedPose() == net.minecraft.world.entity.Pose.SWIMMING) mc.player.setForcedPose(null);
+        // Quem esta no colo nao desce sozinho: some a dica de montaria do jogo.
+        if (state.equals("caido") && mc.player.isPassenger()) mc.gui.setOverlayMessage(net.minecraft.network.chat.Component.empty(), false);
         while (BOOK.consumeClick()) if (mc.screen == null && FbPerson.mine.chosen()) { FbNet.up("livro"); mc.setScreen(new FbBookScreen()); }
         while (FIRST.consumeClick()) { if (state.equals("fantasma")) FbNet.up("assombrar"); else if (inviteLeft > 0) { inviteLeft = 0; FbNet.up("bando", FbNet.tag("a", "aceitar")); } else FbNet.up("habilidade", FbNet.tag("n", 0)); }
         while (SECOND.consumeClick()) FbNet.up("habilidade", FbNet.tag("n", 1));

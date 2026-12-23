@@ -193,6 +193,18 @@ public final class FbDivinity extends Mob implements Enemy {
             }
             if (act % 6 == 0) { sound(SoundEvents.GLASS_BREAK, .4f + l.random.nextFloat() * .3f, 4); if (act % 24 == 0) sound(SoundEvents.TRIDENT_THUNDER.value(), .6f, 4); }
         }
+        // O nucleo se desfaz por ultimo: e de dentro dele que ela sai.
+        if (act >= 120 && act < 180) {
+            for (int y = heart.getY() + 3 + (act - 120) * 4 / 5; y < heart.getY() + 3 + (act - 119) * 4 / 5; y++) for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) {
+                if (x * x + z * z > 146) continue;
+                var at = new BlockPos(heart.getX() + x, y, heart.getZ() + z);
+                var s = l.getBlockState(at);
+                if (!s.is(Blocks.OBSIDIAN) && !s.is(Blocks.CRYING_OBSIDIAN) && !s.is(Blocks.SEA_LANTERN)) continue;
+                l.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                if ((x * 31 + z * 17 + y) % 11 == 0) l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, s), at.getX() + .5, at.getY() + .5, at.getZ() + .5, 5, .4, .4, .4, .1);
+            }
+            if (act % 15 == 0) sound(SoundEvents.DEEPSLATE_BREAK, .5f, 5);
+        }
         if (act == 30) say("Quatro asas. Quatro mãos que as arrancaram de mim.");
         if (act == 110) say("Eu afundei o mundo para que ele se calasse.");
         if (act == 190) say("Vocês ainda fazem barulho.");

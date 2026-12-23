@@ -3,7 +3,9 @@
 - **Pacote público:** `F:/Minecraft/PiratesWorldGen/FLOODBORN/`. `python tools/fb_pacote.py montar <pasta>` lê a instância do Prism e refaz o manifesto; `publicar` envia. O atualizador fica em `pacote/atualizador/`.
 - **Navios do porto:** o autor constrói os navios e envia por `/floodborn navios` (`FbOwnShips`, `FbOwnScreen`). Os quatro cascos de `tools/fb_navios.py` são provisórios; não mexer mais neles.
 - **Servidor dedicado:** classes de cliente ficam fora do que o servidor carrega (`FbSkins` no servidor, `FbSkinsClient` no jogador). Servidor e cliente juntos nesta máquina só cabem com heap de 1,7 e 2,2 GB e sem Gradle no meio.
-- **Testes:** `smp_qa.py client --survive cena_<grupos>`; grupos `telas gestos vila queda divindade cela chegada porto nuvens mapas menu`. Só abrir se nenhum outro Minecraft estiver rodando.
+- **Testes:** `smp_qa.py client --survive cena_<grupos>`; grupos `telas gestos vila queda divindade cela chegada porto nuvens mapas menu dois frutas navios`. `PIRATES_QA_JANELA=854x480` abre na janela padrão do Minecraft.
+- **Prova do pacote:** o ambiente de desenvolvimento esconde falhas (o Create Abyss só registra bichos nele). Antes de publicar, instalar pelo manifesto numa pasta limpa e abrir o JAR com o NeoForge do Prism, com `-Dtpirateswg.entrada=mundo`. O pacote completo pede 6 GB ou mais.
+- **Modelos das ilhas:** `run/config/tpirateswg/smp-structures/*.nbt` entram no JAR pelo Gradle. A pasta não está no git: sem ela o mundo nasce vazio. Só abrir se nenhum outro Minecraft estiver rodando.
 
 **23/12/2026 · MUNDO VIVO: GENTE, MISSÕES, CLIMA LOCAL, MARES, PESCA, MAPAS E SONS.** Branch `codex/principal-ceu-inferno`, sem push. Como cada sistema funciona e onde se edita: [MUNDO_VIVO.md](MUNDO_VIVO.md). Origem de sons e skins: [CREDITOS.md](CREDITOS.md). Decisões em DECISIONS.md e resultados no fim do PROGRESS.md, mesma data.
 - **Pack:** 230 JARs com Sable Seas 0.4.0, Pirate Maps, Reel and Ripple, Cinematic Interaction e Cinematic Delight. O Pirate Maps precisa da exceção do Corpse em `config/fml.toml` (ver MUNDO_VIVO).

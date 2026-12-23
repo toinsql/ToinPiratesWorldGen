@@ -100,3 +100,7 @@ Trocadas em 23/12 a pedido do autor, por um conjunto de estilo único (roupa de 
 | Casco do Galeão Dourado | Supplementaries, do próprio pacote | Idem |
 | Barraca do cais | Dungeons and Taverns, do próprio pacote | Idem |
 | SPMovesets 2.1 | PolArtiee | Projeto separado. Porte autorizado, segundo o autor deste mapa. Licença e marcas mantidas |
+
+## Modelos das ilhas no JAR
+
+Os 32 NBT de `smp-structures/` seguem dentro do `tpirateswg` por ordem do autor, que informou ter permissão (23/12/2026). A origem de cada peça está na ficha da ilha e nos scripts `tools/build_*`.
