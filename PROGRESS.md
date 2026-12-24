@@ -1975,3 +1975,15 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **Cidade de Ouro:** quebrar ouro chamou seis guardas na hora. Conferido.
 - **Batalha final:** Dilúvio e Abismo vistos em sobrevivência, com onda, tridente e céu vermelho.
 - **Pátio:** nenhum bicho nasce sozinho ali.
+- **Fechamento da rodada de correções (24/12, madrugada).** Conferido no jogo final com o JAR do pacote:
+  - Menu com o navio em blocos rumo à ilha, de noite e à tarde (24 a 49 quadros por segundo na mesma máquina, com o mundo aberto por trás).
+  - Moradores do Reino: 14 de 17 sob teto 25 s depois de anoitecer e também na chuva, nenhum na água. Os outros ficam na soleira.
+  - Jangada da praia empurrada com o corpo: andou 2,2 blocos em 100 ticks.
+  - Prisão: `/teste prender` agora espera a viagem acabar antes de procurar lugar para a cela. Abertura na altura da cabeça, guardas do lado de fora, sem aviso de missão por cima.
+  - Tesouro da Cidade de Ouro dá Reri no lugar de ouro e esmeralda.
+  - Batalha final: 17 a 21 ms por tick, trilha troca nos três momentos (despertar, luta, dilúvio).
+  - Chegar em ilha nova: pior atraso de 11,5 s, no Reino, com o resto em 2 a 5 s. Antes havia paradas de mais de um minuto.
+  - Pegadas ao pular, baú, cama, barril e pote visíveis com e sem shader (Photon). O baú sai de presente porque é Natal.
+- O objeto verde que segue o personagem de teste é enfeite de apoiador do Citadel para o nome "Dev". Não é nosso.
+- **Não testado:** dois ou mais jogadores juntos, servidor dedicado com o pacote completo, 9 dos 11 tipos de missão até o fim, importação do ZIP pelo Prism e outros launchers, chuva muito forte de perto à noite.
+- **Pacote montado em `FLOODBORN/` e não publicado.** Só muda o nosso JAR e o do Sable Seas 0.5.0.
