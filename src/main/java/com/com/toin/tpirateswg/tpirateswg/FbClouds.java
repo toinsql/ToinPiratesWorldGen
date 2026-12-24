@@ -48,6 +48,8 @@ public final class FbClouds {
     static float sight(float partial) { return Mth.lerp(partial, sightBefore, sight); }
     private static float eyes(net.minecraft.world.entity.LivingEntity p) {
         if (p.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)) return 0;
+        // Debaixo d'agua, na lava ou na neve fofa a nevoa cobre tudo antes de chegar nelas.
+        if (net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE) return 0;
         var dark = p.getEffect(net.minecraft.world.effect.MobEffects.DARKNESS);
         return dark == null ? 1 : 1 - dark.getBlendFactor(p, 1);
     }

@@ -170,6 +170,8 @@ final class FbRemoteQa {
                 for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var q = sub.logicalPose().position(); double d = me.distanceToSqr(q.x(), q.y(), q.z()); if (d < far) { far = d; best = sub; } }
                 if (best == null) { log("conves sem navio"); return; }
                 var q = best.logicalPose().position(); double y = q.y() + (v.isEmpty() ? 6 : Double.parseDouble(v)); me.fallDistance = 0; me.teleportTo(l, q.x(), y, q.z(), 0, 0); log("conves em " + (int) q.x() + " " + (int) y + " " + (int) q.z()); }); }
+            // Espera o servidor alcancar o cliente, depois de uma obra pesada.
+            case "junto" -> { var done = new java.util.concurrent.atomic.AtomicInteger(); var s = mc.getSingleplayerServer(); s.execute(() -> s.tell(new net.minecraft.server.TickTask(s.getTickCount() + 20, () -> done.set(1)))); until = () -> done.get() == 1; }
             case "voo" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var on = FbTrust.ship(me); log("voo eu " + me.blockPosition().toShortString() + " no navio " + (on != null) + " subidas " + FbJets.qa() + " confianca " + (on == null ? "-" : FbTrust.level(on, s.overworld().getGameTime()))); }); }
             case "garcons" -> { var s = mc.getSingleplayerServer(); s.execute(() -> SmpRestaurant.waiters(s.overworld()).forEach(x -> log("garcom " + x))); }
             case "segue" -> follow = v;

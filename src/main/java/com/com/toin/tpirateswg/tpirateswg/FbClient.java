@@ -212,6 +212,8 @@ final class FbClient {
 
     /** Caido ou fantasma: some o que nao serve. */
     @SubscribeEvent static void clean(RenderGuiLayerEvent.Pre e) {
+        // Carregado por um guarda ou colega: a vida dele nao e a minha montaria.
+        if (e.getName().equals(VanillaGuiLayers.VEHICLE_HEALTH) && net.minecraft.client.Minecraft.getInstance().player != null && (net.minecraft.client.Minecraft.getInstance().player.getVehicle() instanceof SmpNpcEntity || net.minecraft.client.Minecraft.getInstance().player.getVehicle() instanceof net.minecraft.world.entity.player.Player)) { e.setCanceled(true); return; }
         String s = FbPerson.mine.state();
         if (!s.equals("caido") && !s.equals("fantasma")) return;
         var n = e.getName();
