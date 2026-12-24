@@ -30,6 +30,7 @@ final class FbItems {
     static final Supplier<Item> KIT = plain("kit_medico", 4, Rarity.UNCOMMON, "Segure perto de quem caiu para levantar a pessoa.");
     static final Supplier<Item> SECOND = plain("segundo_folego", 1, Rarity.RARE, "Feito por um médico. Levanta você mesmo, uma vez.", "Só cabe um por pessoa.");
     static final Supplier<Item> SHELL = plain("concha_da_vida", 1, Rarity.EPIC, "O mar devolve uma vida a quem a levar ao ouvido.");
+    static final Supplier<Item> SEED = plain("semente_da_vida", 1, Rarity.EPIC, "Carregue com você: na hora de cair, ela brota no seu lugar.", "Leva um dia para brotar outra vez.");
     static final Supplier<Item> TEAR = ModRegistries.ITEMS.register("lagrima_da_divindade", () -> new Tear(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant(), "A última coisa que ela deixou cair.", "Na mochila, você respira e enxerga debaixo d'água."));
     static final Supplier<Item> ANCHOR = plain("ancora_da_alma", 1, Rarity.EPIC, "Use no corpo de quem virou fantasma.", "A maré traz a pessoa de volta.");
     static final Supplier<Item> PICK = plain("gazua", 16, Rarity.COMMON, "Agachado, use num baú trancado.", "Se errar, quebra.");
@@ -57,7 +58,7 @@ final class FbItems {
     private static Supplier<Item> mask(String id) { return ModRegistries.ITEMS.register(id, () -> new Mask(new Item.Properties().stacksTo(1))); }
 
     static List<Supplier<Item>> all() {
-        return List.of(FbMoney.BAG, FbMoney.COFFER, KIT, SECOND, MAGNET, MAGNET_LARIMAR, SHELL, TEAR, ANCHOR, PICK, KEY, CELL_KEY, LOCK_COPPER, LOCK_IRON, LOCK_DIAMOND, MASK_FOX, MASK_SKULL, MASK_SCARF, GUITAR);
+        return List.of(FbMoney.BAG, FbMoney.COFFER, KIT, SECOND, MAGNET, MAGNET_LARIMAR, SHELL, SEED, TEAR, ANCHOR, PICK, KEY, CELL_KEY, LOCK_COPPER, LOCK_IRON, LOCK_DIAMOND, MASK_FOX, MASK_SKULL, MASK_SCARF, GUITAR);
     }
 
     /** Trofeu da Divindade: quem a leva respira e enxerga debaixo d'agua. */

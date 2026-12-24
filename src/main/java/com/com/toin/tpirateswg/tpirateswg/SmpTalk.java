@@ -119,6 +119,14 @@ final class SmpTalk {
         var out = new ArrayList<Choice>();
         String role = SmpNpcs.role(npc);
         if (npc.isBaby() && SmpErrands.ready(player, npc.getUUID(), npc.blockPosition()) == null) return List.of(choice("conversar", "Brincar um pouco", Items.WIND_CHARGE), choice("", "Até mais", Items.OAK_DOOR));
+        if (role.equals("pequenino")) out.add(SmpTiny.small(player) ? choice("crescer", "Voltar ao meu tamanho", Items.GLASS_BOTTLE) : choice("encolher", "Provar o chá de encolher", Items.HONEY_BOTTLE));
+        if (role.equals("garcom")) {
+            if (!SmpRestaurant.waiting(player, npc)) return List.of(choice("garcom", "Quero comer", Items.BOWL), choice("conversar", "Conversar", Items.CAMPFIRE), choice("", "Até mais", Items.OAK_DOOR));
+            for (int i = 0; i < SmpRestaurant.MENU.size(); i++) { var d = SmpRestaurant.MENU.get(i); out.add(choice("prato_" + i, d.name() + ": " + FbMoney.text(d.price()), net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(d.item())).orElse(Items.BREAD))); }
+            if (SmpRestaurant.catching(player)) out.add(choice("prato_peixe", "Prepare o peixe que eu trouxe", Items.COD));
+            out.add(choice("", "Só estou olhando", Items.OAK_DOOR));
+            return out;
+        }
         if (npc instanceof AbstractVillager v && !v.getOffers().isEmpty()) out.add(choice("negociar", "Ver o que tem para trocar", Items.EMERALD));
         if (role.equals("armador")) out.add(choice("navios", "Ver os navios", Items.OAK_BOAT));
         if (role.equals("carpinteiro")) {
@@ -159,6 +167,18 @@ final class SmpTalk {
         var talk = TALKS.get(player.getUUID());
         if (talk == null || !talk.npc.isAlive()) return;
         var npc = talk.npc;
+        if (id.equals("encolher") || id.equals("crescer")) {
+            if (id.equals("encolher")) SmpTiny.shrink(player); else SmpTiny.grow(player);
+            say(player, Component.literal(id.equals("encolher") ? "Pronto! Agora você cabe nas nossas casas. Só passa quando sair da ilha, ou daqui a pouco." : "Ei! Cuidado onde pisa agora."), List.of(choice("", "Obrigado", Items.OAK_DOOR)));
+            return;
+        }
+        if (id.startsWith("prato_") || id.equals("garcom")) {
+            String no = SmpRestaurant.choose(player, npc, id);
+            if (!no.isEmpty()) { say(player, Component.literal(no), menu(player, npc)); return; }
+            player.serverLevel().playSound(null, npc.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, .8f, pitch(npc));
+            say(player, Component.literal("Anotado! Sai em um minuto. Não saia da mesa."), List.of(choice("", "Obrigado", Items.OAK_DOOR)));
+            return;
+        }
         switch (id) {
             case "negociar" -> {
                 // Quem mora na capital nao tem bancada propria: repoe o estoque na hora em que reporia trabalhando.

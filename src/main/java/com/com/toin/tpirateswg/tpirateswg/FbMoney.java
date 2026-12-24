@@ -111,6 +111,8 @@ public final class FbMoney {
     }
 
     static void pay(ServerPlayer p, long amount, String why) {
+        int trade = FbHorizon.stars(p, FbPerson.Path.COMERCIANTE);
+        amount = trade >= 10 ? amount * 3 / 2 : trade >= 5 ? amount * 5 / 4 : amount;
         give(p, amount);
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, net.minecraft.sounds.SoundSource.PLAYERS, .4f, .7f);
         FbNet.send(p, "dinheiro", FbNet.tag("n", amount, "s", why));

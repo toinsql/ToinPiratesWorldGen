@@ -54,8 +54,8 @@ final class SmpTalkScreen extends Screen {
         if (wait == 60) { picked = -1; wait = 0; }
     }
 
-    private int columnX() { return Math.max(width * 60 / 100, width - 212); }
-    private int buttonW() { return Math.min(196, width - columnX() - 10); }
+    private int columnX() { return width - buttonW() - 14; }
+    private int buttonW() { int need = 0; for (var c : say.choices()) need = Math.max(need, font.width(c.label()) + 48); return Math.min(Math.max(need, 196), width * 46 / 100); }
     private int rowY(int i) { int n = say.choices().size(); return Math.round(height * .47f - n * 12.5f) + i * 25; }
 
     private int at(double mx, double my) {

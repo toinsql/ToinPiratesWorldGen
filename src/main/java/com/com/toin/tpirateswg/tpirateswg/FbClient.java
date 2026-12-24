@@ -340,7 +340,7 @@ final class FbClient {
         for (int i = 0; i < 96; i++) { float x0 = w / 2f - half + half * 2 * i / 96, k = FbDraw.ease((1 - Math.abs(i - 47.5f) / 48f) * 1.6f); if (k > .04f) FbDraw.rect(g, x0, y - 10, x0 + half / 48, y + (banner.kind.equals("capitulo") ? 62 : 42), SmpQuestHud.alpha(0x080A10, .6f * a * k)); }
         if (!banner.top.isEmpty()) FbDraw.center(g, banner.top, FbDraw.SLANT, w / 2f, y - 6, .95f, 0xD8C49A, a, true);
         FbDraw.fit(g, banner.main, FbDraw.PIRATE, w / 2f, y + 8, 2, w * .7f, banner.color, a, true);
-        if (banner.kind.equals("estrela")) for (int i = 0; i < 5; i++) { boolean lit = i < banner.icon; float s = i == banner.icon - 1 ? 9 + 5 * (1 - SmpQuestHud.out((t - 10) / 14)) : 9; FbDraw.image(g, "estrela", w / 2f - 30 + i * 15 - s / 2, y + 36 - s / 2, s, s, lit ? banner.color : 0x4A4C58, a); }
+        if (banner.kind.equals("estrela")) for (int i = 0; i < 10; i++) { boolean lit = i < banner.icon; float s = i == banner.icon - 1 ? 8 + 5 * (1 - SmpQuestHud.out((t - 10) / 14)) : 8; FbDraw.image(g, "estrela", w / 2f - 54 + i * 12 - s / 2, y + 36 - s / 2, s, s, lit ? i < 5 ? banner.color : 0xFFD45E : 0x4A4C58, a); }
         else if (banner.kind.equals("vida")) lives(g, w / 2f, y + 37, banner.icon, a);
         else if (!banner.text.isEmpty()) FbDraw.wrap(g, banner.text, banner.kind.equals("cartaz") ? FbDraw.WANTED : FbDraw.BOOK, w / 2f - 130, y + 29, 260, .9f, 10, FbDraw.CREAM, a * .92f, true);
     }

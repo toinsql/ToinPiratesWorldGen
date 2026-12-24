@@ -41,7 +41,9 @@ import net.minecraft.world.level.Level;
 /** Gente com papel proprio: capitao aposentado, cartografa, taverneira. Uns vendem, outros so contam coisas. */
 public class SmpNpcEntity extends AbstractVillager {
     enum Role {
-        CAPITAO(false), CARTOGRAFA(true), TAVERNEIRA(true), BARDO(false), VIGIA(false), MERCADOR(true), ARQUEOLOGA(false), NAUFRAGO(false), ARMADOR(true), CARPINTEIRO(true);
+        CAPITAO(false), CARTOGRAFA(true), TAVERNEIRA(true), BARDO(false), VIGIA(false), MERCADOR(true), ARQUEOLOGA(false), NAUFRAGO(false), ARMADOR(true), CARPINTEIRO(true), COZINHEIRO(true), GARCOM(true), FREGUES(true), DONO(true), PEQUENINO(false);
+        /** Gente do restaurante: quem manda nela e SmpRestaurant. */
+        boolean staff() { return ordinal() >= COZINHEIRO.ordinal() && this != PEQUENINO; }
         /** Quem cuida de balcao fica no lugar. */
         final boolean counter;
         Role(boolean counter) { this.counter = counter; }
@@ -67,12 +69,12 @@ public class SmpNpcEntity extends AbstractVillager {
     void settle(Role role, BlockPos at) {
         entityData.set(ROLE, role.ordinal());
         home = at.immutable();
-        restrictTo(home, role.counter ? 2 : 14);
+        restrictTo(home, role.staff() ? 200 : role.counter ? 2 : 14);
     }
 
     /** De noite e na chuva o posto e a casa; de dia volta ao trabalho. */
     void inside(BlockPos roof) { restrictTo(roof, 3); }
-    void outside() { if (home != null && !getRestrictCenter().equals(home)) restrictTo(home, role().counter ? 2 : 14); }
+    void outside() { if (home != null && !getRestrictCenter().equals(home)) restrictTo(home, role().staff() ? 200 : role().counter ? 2 : 14); }
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));

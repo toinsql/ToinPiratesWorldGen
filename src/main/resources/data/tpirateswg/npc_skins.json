@@ -137,6 +137,64 @@
    "laby_e8e2855e",
    "laby_17137256",
    "laby_23569a43"
+  ],
+  "cozinheiro": [
+   "laby_b956a3e9",
+   "laby_132f7f9a",
+   "laby_e8e2855e"
+  ],
+  "garcom": [
+   "laby_501ecda2",
+   "laby_48a300c9",
+   "laby_b7305759",
+   "laby_2de339ba"
+  ],
+  "dono": [
+   "laby_3bb34913"
+  ],
+  "fregues": [
+   "laby_10196c8a",
+   "laby_061b192c",
+   "laby_1d7620a4",
+   "laby_491a1250",
+   "laby_6a223e5d",
+   "laby_3bc4ce79",
+   "laby_8b847525",
+   "laby_d136fd15",
+   "laby_d1c93fbc",
+   "laby_f0dc22d8",
+   "laby_22fde1d3",
+   "laby_bd994672",
+   "laby_9d64063d",
+   "laby_accec8bc",
+   "laby_3b9031d2",
+   "laby_4d676447"
+  ],
+  "pequenino": [
+   "laby_061b192c",
+   "laby_10196c8a",
+   "laby_1d7620a4",
+   "laby_22fde1d3",
+   "laby_3b9031d2",
+   "laby_3bc4ce79",
+   "laby_4611b0fa",
+   "laby_491a1250",
+   "laby_4c79d9f8",
+   "laby_4d676447",
+   "laby_536d7d9d",
+   "laby_589cd0cd",
+   "laby_6a223e5d",
+   "laby_8b847525",
+   "laby_9d64063d",
+   "laby_accec8bc",
+   "laby_b231e63b",
+   "laby_b956a3e9",
+   "laby_bd994672",
+   "laby_d136fd15",
+   "laby_d1c93fbc",
+   "laby_d2cb7e14",
+   "laby_d2d91fa5",
+   "laby_f0dc22d8"
   ]
  },
  "skins": {
@@ -446,6 +504,11 @@
   "arqueologa": "Arqueólogo/Arqueóloga",
   "naufrago": "Náufrago/Náufraga",
   "armador": "Mestre do porto/Mestra do porto",
-  "carpinteiro": "Carpinteiro naval/Carpinteira naval"
+  "carpinteiro": "Carpinteiro naval/Carpinteira naval",
+  "cozinheiro": "Cozinheiro/Cozinheira",
+  "garcom": "Garçom/Garçonete",
+  "dono": "Dono do Baratiê",
+  "fregues": "Freguês/Freguesa",
+  "pequenino": "Pequenino/Pequenina"
  }
 }

@@ -37,14 +37,15 @@ final class FbHorizon {
     private static CompoundTag marks(ServerPlayer p) { var d = FbPerson.of(p).d; if (!d.contains("marcos")) d.put("marcos", new CompoundTag()); return d.getCompound("marcos"); }
     static int seen(ServerPlayer p, String mark) { return marks(p).getInt(mark); }
 
-    /** Uma façanha. value = quanto vale a primeira vez; repeticao vale quase nada e some. */
+    /** Uma façanha. value = quanto vale a primeira vez; repeticao vale pouco e cada vez menos, mas nunca zero. */
     static boolean deed(ServerPlayer p, Path path, String mark, double value, String diary) {
         var m = marks(p);
         int n = m.getInt(mark);
         m.putInt(mark, n + 1);
         if (n > 0) {
             // Marcos redondos ainda contam um pouco: 10, 50, 250.
-            double v = n + 1 == 10 ? value * .25 : n + 1 == 50 ? value * .35 : n + 1 == 250 ? value * .4 : n < 10 ? value * .02 : 0;
+            // O treino nunca acaba: cada repeticao vale um pouco menos que a anterior, mas sempre vale.
+            double v = n + 1 == 10 ? value * .25 : n + 1 == 50 ? value * .35 : n + 1 == 250 || n + 1 == 1000 ? value * .4 : value * .03 / (1 + n / 40.0);
             if (v > 0) add(p, path, v);
             return false;
         }
@@ -71,8 +72,11 @@ final class FbHorizon {
         } else if (star(was) != star(was + v)) { strengthen(p); FbNet.send(p, "estrela", FbNet.tag("p", path.ordinal(), "n", star(was + v))); }
     }
 
-    /** Quantas pontas da estrela do caminho estao acesas (0 a 5). */
-    static int star(double v) { return v < 12 ? 0 : v < 45 ? 1 : v < 110 ? 2 : v < 230 ? 3 : v < 420 ? 4 : 5; }
+    /** Pontos de cada ponta: cinco de prata e cinco de ouro, cada uma bem mais longe que a anterior. */
+    static final int[] STEPS = {20, 70, 170, 340, 620, 1050, 1700, 2650, 4000, 6000};
+    static int star(double v) { int n = 0; while (n < STEPS.length && v >= STEPS[n]) n++; return n; }
+    /** 0 a 1 ao longo das dez pontas, sem degraus. */
+    static double height(double v) { int n = star(v); if (n == STEPS.length) return 1; double lo = n == 0 ? 0 : STEPS[n - 1]; return (n + (v - lo) / (STEPS[n] - lo)) / STEPS.length; }
 
     static void note(ServerPlayer p, Path path, String text) {
         var d = FbPerson.of(p).d;
@@ -85,21 +89,50 @@ final class FbHorizon {
 
     // ---- O que cada caminho da ao corpo ------------------------------------
 
-    private static final Map<Path, List<Object[]>> GIFTS = Map.of(
-            Path.COMBATENTE, List.of(gift(Attributes.ATTACK_DAMAGE, .35, Operation.ADD_MULTIPLIED_BASE), gift(Attributes.MAX_HEALTH, 10, Operation.ADD_VALUE), gift(Attributes.ARMOR_TOUGHNESS, 5, Operation.ADD_VALUE), gift(Attributes.KNOCKBACK_RESISTANCE, .25, Operation.ADD_VALUE)),
-            Path.EXPLORADOR, List.of(gift(Attributes.MOVEMENT_SPEED, .14, Operation.ADD_MULTIPLIED_BASE), gift(Attributes.SAFE_FALL_DISTANCE, 5, Operation.ADD_VALUE), gift(Attributes.STEP_HEIGHT, .5, Operation.ADD_VALUE), gift(Attributes.JUMP_STRENGTH, .05, Operation.ADD_VALUE)),
-            Path.NAVEGADOR, List.of(gift(Attributes.OXYGEN_BONUS, 2.5, Operation.ADD_VALUE), gift(net.neoforged.neoforge.common.NeoForgeMod.SWIM_SPEED, .3, Operation.ADD_VALUE)),
-            Path.PESCADOR, List.of(gift(Attributes.LUCK, 1.5, Operation.ADD_VALUE), gift(Attributes.WATER_MOVEMENT_EFFICIENCY, .35, Operation.ADD_VALUE)),
-            Path.ARTIFICE, List.of(gift(Attributes.BLOCK_BREAK_SPEED, .5, Operation.ADD_VALUE), gift(Attributes.BLOCK_INTERACTION_RANGE, 1.5, Operation.ADD_VALUE)),
-            Path.CACADOR, List.of(gift(Attributes.LUCK, 1.5, Operation.ADD_VALUE), gift(Attributes.SNEAKING_SPEED, .25, Operation.ADD_VALUE)),
+    /** Quanto cada caminho da com as dez pontas acesas. No meio do caminho, a parte que ja foi andada. */
+    static final Map<Path, List<Object[]>> GIFTS = Map.of(
+            Path.COMBATENTE, List.of(gift(Attributes.ATTACK_DAMAGE, 1.6, Operation.ADD_MULTIPLIED_BASE), gift(Attributes.MAX_HEALTH, 40, Operation.ADD_VALUE), gift(Attributes.ARMOR_TOUGHNESS, 12, Operation.ADD_VALUE), gift(Attributes.KNOCKBACK_RESISTANCE, .6, Operation.ADD_VALUE), gift(Attributes.ATTACK_SPEED, .3, Operation.ADD_MULTIPLIED_BASE)),
+            Path.EXPLORADOR, List.of(gift(Attributes.MOVEMENT_SPEED, .4, Operation.ADD_MULTIPLIED_BASE), gift(Attributes.SAFE_FALL_DISTANCE, 20, Operation.ADD_VALUE), gift(Attributes.STEP_HEIGHT, .9, Operation.ADD_VALUE), gift(Attributes.JUMP_STRENGTH, .16, Operation.ADD_VALUE)),
+            Path.NAVEGADOR, List.of(gift(Attributes.OXYGEN_BONUS, 8, Operation.ADD_VALUE), gift(net.neoforged.neoforge.common.NeoForgeMod.SWIM_SPEED, 1.1, Operation.ADD_VALUE), gift(Attributes.SUBMERGED_MINING_SPEED, .8, Operation.ADD_VALUE)),
+            Path.PESCADOR, List.of(gift(Attributes.LUCK, 5, Operation.ADD_VALUE), gift(Attributes.WATER_MOVEMENT_EFFICIENCY, 1, Operation.ADD_VALUE)),
+            Path.ARTIFICE, List.of(gift(Attributes.BLOCK_BREAK_SPEED, 2, Operation.ADD_VALUE), gift(Attributes.BLOCK_INTERACTION_RANGE, 4, Operation.ADD_VALUE), gift(Attributes.MINING_EFFICIENCY, 8, Operation.ADD_VALUE)),
+            Path.CACADOR, List.of(gift(Attributes.LUCK, 4, Operation.ADD_VALUE), gift(Attributes.SNEAKING_SPEED, .7, Operation.ADD_VALUE), gift(Attributes.ENTITY_INTERACTION_RANGE, 1, Operation.ADD_VALUE)),
             Path.COMERCIANTE, List.of());
+
+    /** Dons especiais: um na quinta ponta, outro na decima. */
+    static final Map<Path, String[]> PERKS = Map.of(
+            Path.COMBATENTE, new String[]{"Cada inimigo vencido devolve um coração.", "Você recebe um quinto a menos de dano."},
+            Path.EXPLORADOR, new String[]{"A fome demora o dobro para chegar.", "Nenhuma queda machuca."},
+            Path.NAVEGADOR, new String[]{"Você enxerga no fundo do mar.", "Você nada como um golfinho."},
+            Path.PESCADOR, new String[]{"Três em dez vezes, o peixe vem em dobro.", "O peixe sempre vem em dobro."},
+            Path.ARTIFICE, new String[]{"Suas mãos nunca cansam: pressa constante.", "Pressa redobrada."},
+            Path.CACADOR, new String[]{"Tesouros pagam o dobro.", "Tesouros pagam o triplo."},
+            Path.COMERCIANTE, new String[]{"Todo pagamento rende um quarto a mais.", "Todo pagamento rende metade a mais."});
+
+    static int stars(ServerPlayer p, Path path) { return star(FbPerson.of(p).path(path)); }
+
+    @SubscribeEvent static void perks(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 21 || !SmpNpcs.smp(p.level()) || p.isSpectator()) return;
+        int sea = stars(p, Path.NAVEGADOR), craft = stars(p, Path.ARTIFICE), walk = stars(p, Path.EXPLORADOR);
+        if (p.isUnderWater() && sea >= 5) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 260, 0, true, false, false));
+        if (p.isInWater() && sea >= 10) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DOLPHINS_GRACE, 60, 0, true, false, false));
+        if (craft >= 5) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DIG_SPEED, 60, craft >= 10 ? 1 : 0, true, false, false));
+        // Metade do cansaco acumulado some, entao a fome anda pela metade.
+        if (walk >= 5 && p.getFoodData().getExhaustionLevel() > 0) p.getFoodData().setExhaustion(p.getFoodData().getExhaustionLevel() * .5f);
+    }
+
+    @SubscribeEvent static void tougher(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        if (e.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FALL) && stars(p, Path.EXPLORADOR) >= 10) { e.setCanceled(true); return; }
+        if (stars(p, Path.COMBATENTE) >= 10) e.setAmount(e.getAmount() * .8f);
+    }
 
     private static Object[] gift(Holder<Attribute> a, double v, Operation op) { return new Object[]{a, v, op}; }
 
     @SuppressWarnings("unchecked") static void strengthen(ServerPlayer p) {
         var me = FbPerson.of(p);
         for (var path : Path.values()) {
-            double k = me.mastery(path);
+            double k = height(me.path(path));
             int i = 0;
             for (var g : GIFTS.get(path)) modify(p, (Holder<Attribute>) g[0], path.key() + "_" + i++, (double) g[1] * k, (Operation) g[2]);
         }
@@ -162,7 +195,8 @@ final class FbHorizon {
             var fruit = FbPowers.loose(p, g);
             if (!fruit.isEmpty()) { FbTheft.give(p, fruit); FbRoles.tell(p, "No fundo do baú há uma fruta estranha. Ninguém mais no mundo tem uma igual."); }
         }
-        FbMoney.pay(p, (long) (700 + 900 * g), "Tesouro");
+        int hunter = stars(p, Path.CACADOR);
+        FbMoney.pay(p, (long) ((700 + 900 * g) * (hunter >= 10 ? 3 : hunter >= 5 ? 2 : 1)), "Tesouro");
         FbBounty.add(p, (long) (300 + 350 * g), "tesouro");
     }
 
@@ -182,11 +216,19 @@ final class FbHorizon {
         double hp = dead.getMaxHealth(), power = Math.sqrt(hp) * (1 + dead.getAttributeValue(Attributes.ATTACK_DAMAGE) / 12);
         if (dead instanceof ServerPlayer foe) { deed(p, Path.COMBATENTE, "rival/" + foe.getUUID(), 20, "Venci " + foe.getGameProfile().getName() + " em combate."); return; }
         if (!(dead instanceof Enemy) && dead.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) == false) { deed(p, Path.COMBATENTE, "mob/" + id, .5, null); return; }
+        if (stars(p, Path.COMBATENTE) >= 5) p.heal(2);
+        // Monstro mais forte de ilha longe ensina mais.
+        power *= 1 + .25 * SmpTough.of(dead);
         boolean boss = FbBounty.boss(dead);
         deed(p, Path.COMBATENTE, "mob/" + id, boss ? 30 + power * 1.6 : Math.min(16, 1 + power * .45), boss ? "Derrubei " + dead.getType().getDescription().getString() + "." : null);
     }
 
-    @SubscribeEvent static void fish(ItemFishedEvent e) { if (e.getEntity() instanceof ServerPlayer p) e.getDrops().forEach(s -> caught(p, s)); }
+    @SubscribeEvent static void fish(ItemFishedEvent e) { if (e.getEntity() instanceof ServerPlayer p) e.getDrops().forEach(s -> { caught(p, s); twin(p, s); }); }
+
+    private static void twin(ServerPlayer p, ItemStack s) {
+        int n = stars(p, Path.PESCADOR);
+        if (s.is(net.minecraft.tags.ItemTags.FISHES) && (n >= 10 || n >= 5 && p.getRandom().nextFloat() < .3f)) FbTheft.give(p, s.copy());
+    }
 
     /** Tambem chamado pelos minijogos de pesca. */
     static void caught(ServerPlayer p, ItemStack s) {

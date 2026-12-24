@@ -55,7 +55,8 @@ final class SmpLife {
 
     private SmpLife() {}
 
-    static void clear() { TOWNS.clear(); }
+    static void clear() { TOWNS.clear(); HAMLETS.clear(); }
+    private static final Map<NaturalIslands.Island, List<Town>> HAMLETS = new ConcurrentHashMap<>();
 
     static boolean populated(String id) { var k = DATA.ilhas.get(id); return k != null && (k.n >= 2 || id.equals("reino_central") || id.equals("baratie") || id.equals("ilha_dos_pequeninos")); }
     static int level(String id) { var k = DATA.ilhas.get(id); return k == null ? 0 : k.n; }
@@ -67,6 +68,37 @@ final class SmpLife {
         var kind = DATA.ilhas.get(def.id());
         if (kind == null || kind.n < 2) return null;
         return TOWNS.computeIfAbsent(island, k -> Optional.ofNullable(settle(gen, island, def, kind, level))).orElse(null);
+    }
+
+    /** Vilarejos em volta da cidade: a ilha inteira habitada, cada um com a sua praca e as suas ladeiras. */
+    static List<Town> hamlets(NaturalChunkGenerator gen, NaturalIslands.Island island, SmpAtlas.Definition def, WorldGenLevel level) {
+        var main = town(gen, island, def, level);
+        if (main == null) return List.of();
+        return HAMLETS.computeIfAbsent(island, k -> {
+            var random = level.getLevel().getChunkSource().randomState();
+            var out = new ArrayList<Town>();
+            var rng = new SplittableRandom(island.salt() ^ 0x68616D6CL);
+            boolean sky = gen.naturalBiomes().chart().atlas.realm(island.x()) == SmpAtlas.SKY;
+            int want = main.style.equals("japao") ? 7 : main.level >= 3 ? 4 : 2;
+            for (int n = 0; n < 60 && out.size() < want; n++) {
+                double a = rng.nextDouble(Math.TAU), d = island.radius() * .86 * Math.sqrt(rng.nextDouble()), r = 46 + rng.nextInt(22);
+                int x = island.x() + (int) (d * Math.cos(a)), z = island.z() + (int) (d * Math.sin(a));
+                if (island.interior(x, z) < 50 || Math.hypot(x - main.x, z - main.z) < main.r + r + 40 || out.stream().anyMatch(t -> Math.hypot(x - t.x, z - t.z) < t.r + r + 60)) continue;
+                int mid = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, random), cost = 0;
+                if (!sky && mid < 65 || sky && mid < 1) continue;
+                for (int q = 0; q < 8; q++) { int h = gen.getBaseHeight(x + (int) (r * .6 * Math.cos(q * .785)), z + (int) (r * .6 * Math.sin(q * .785)), Heightmap.Types.OCEAN_FLOOR_WG, level, random); cost += Math.min(30, Math.abs(h - mid)) + (!sky && h < 64 || h < 1 ? 25 : 0); }
+                if (cost < 75) out.add(new Town(x, z, r, main.style, 1, SmpClimate.mix(island.salt() + 7919L * n)));
+            }
+            return List.copyOf(out);
+        });
+    }
+
+    /** Povoado mais perto deste ponto, medido da beira dele. */
+    static Town around(NaturalChunkGenerator gen, NaturalIslands.Island island, SmpAtlas.Definition def, WorldGenLevel level, double x, double z) {
+        var best = town(gen, island, def, level);
+        if (best == null) return null;
+        for (var t : hamlets(gen, island, def, level)) if (Math.hypot(x - t.x, z - t.z) - t.r < Math.hypot(x - best.x, z - best.z) - best.r) best = t;
+        return best;
     }
 
     private static Town settle(NaturalChunkGenerator gen, NaturalIslands.Island island, SmpAtlas.Definition def, Kind kind, WorldGenLevel level) {
@@ -96,6 +128,18 @@ final class SmpLife {
         return new Town(bx, bz, r, kind.e, kind.n, island.salt());
     }
 
+    /** Dentro do povoado a mata se abre: nada de tronco na rua, na praca ou no lote. */
+    static boolean clearing(NaturalChunkGenerator gen, WorldGenLevel level, BlockPos pos) {
+        var island = gen.naturalBiomes().layout().cellAt(pos.getX(), pos.getZ());
+        var t = around(gen, island, gen.naturalBiomes().chart().definition(island), level, pos.getX(), pos.getZ());
+        if (t == null) return false;
+        double d = Math.hypot(pos.getX() - t.x, pos.getZ() - t.z);
+        if (d > t.r + 230) return false;
+        double road = road(t, pos.getX(), pos.getZ());
+        if (d > t.r) return road < 4;
+        return d < 20 || road < 5 || Math.floorMod(SmpClimate.mix(pos.getX() * 341873128712L ^ pos.getZ() * 132897987541L), 100) < 72;
+    }
+
     /** Distancia ate o eixo da rua mais proxima: aneis tortos em volta da praca e ladeiras que saem dela. */
     static double road(Town t, double x, double z) {
         double dx = x - t.x, dz = z - t.z, d = Math.hypot(dx, dz);
@@ -104,7 +148,7 @@ final class SmpLife {
         if (bent < t.r + 4 && bent > 4) best = Math.abs(bent - 13 - 29 * Math.max(0, Math.round((bent - 13) / 29)));
         if (d > 8) {
             double a = Math.atan2(dz, dx) + .32 * NaturalIslands.noise(t.salt ^ 7, d / 52, 3) + (t.salt >>> 9 & 255) / 255. * Math.TAU;
-            int k = t.level >= 3 ? 8 : 5;
+            int k = t.level >= 3 ? 8 : t.level == 1 ? 4 : 5;
             double step = Math.TAU / k, off = a / step - Math.round(a / step);
             // Duas das ladeiras seguem para fora do povoado, ate a costa.
             boolean far = Math.floorMod(Math.round(a / step), k) % 4 == 0;
@@ -179,7 +223,7 @@ final class SmpLife {
     // ---------------------------------------------------------------- decoracao
 
     /** Terreno do chunk: altura do topo, se e natural e a distancia ate a rua. */
-    private static final class Land {
+    static final class Land {
         final ChunkAccess chunk;
         final int x0, z0;
         final int[] top = new int[256];
@@ -187,6 +231,7 @@ final class SmpLife {
         final double[] road = new double[256];
         final BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         int good;
+        final Map<Long, BlockState> kept = new HashMap<>();
         Land(ChunkAccess chunk, Town town, boolean sky) {
             this.chunk = chunk;
             x0 = chunk.getPos().getMinBlockX(); z0 = chunk.getPos().getMinBlockZ();
@@ -203,7 +248,7 @@ final class SmpLife {
             }
         }
         BlockState get(int x, int y, int z) { return chunk.getBlockState(p.set(x0 + x, y, z0 + z)); }
-        void set(int x, int y, int z, BlockState s) { if (x >= 0 && x < 16 && z >= 0 && z < 16) chunk.setBlockState(p.set(x0 + x, y, z0 + z), s, false); }
+        void set(int x, int y, int z, BlockState s) { if (x >= 0 && x < 16 && z >= 0 && z < 16) { chunk.setBlockState(p.set(x0 + x, y, z0 + z), s, false); kept.put(p.asLong(), s); } }
         void soft(int x, int y, int z, BlockState s) { if (x >= 0 && x < 16 && z >= 0 && z < 16) { var o = get(x, y, z); if (o.isAir() || o.canBeReplaced() && o.getFluidState().isEmpty()) set(x, y, z, s); } }
         int y(int x, int z) { return top[z << 4 | x]; }
         void data(int x, int y, int z, CompoundTag t) {
@@ -241,11 +286,16 @@ final class SmpLife {
         if (def == null || def.hub() || island.interior(mx, mz) < 14) return;
         int kind = def.repeatable() ? 1 : level(def.id());
         if (kind < 0) return;
-        var town = town(gen, island, def, level);
+        var town = around(gen, island, def, level, mx, mz);
         double d = town == null ? 9999 : Math.hypot(mx - town.x, mz - town.z);
         var land = new Land(chunk, d < (town == null ? 0 : town.r + 240) ? town : null, realm == SmpAtlas.SKY);
         if (land.good < 60 || taken(gen, level, island, cp, structures, land)) return;
-        var rng = new SplittableRandom(SmpClimate.mix(island.salt() ^ cp.toLong() * 0x9E3779B97F4A7C15L));
+        fill(gen, level, land, island, def, town, d, kind, new SplittableRandom(SmpClimate.mix(island.salt() ^ cp.toLong() * 0x9E3779B97F4A7C15L)));
+        // Copa e raiz de vizinhas nao atravessam o que foi posto.
+        SmpFlashDiscoveries.protect(chunk, land.kept);
+    }
+
+    private static void fill(NaturalChunkGenerator gen, WorldGenLevel level, Land land, NaturalIslands.Island island, SmpAtlas.Definition def, Town town, double d, int kind, SplittableRandom rng) {
         String style = def.repeatable() ? "" : DATA.ilhas.get(def.id()).e;
         if (town != null && d < town.r + 230) {
             if (d < 12) { plaza(land, town, rng); return; }
@@ -255,8 +305,11 @@ final class SmpLife {
             if (d < town.r) { if (rng.nextInt(3) == 0) stall(land, town, rng); return; }
             if (d < town.r + 24 && rng.nextInt(4) == 0) { sign(gen, land, island, def, town, rng); return; }
         }
+        if (def.id().equals("ilha_dos_pequeninos")) { if (rng.nextInt(100) < 46) SmpTiny.put(land, rng); else if (rng.nextInt(20) == 0) sign(gen, land, island, def, town, rng); return; }
         if (kind == 0) { if (rng.nextInt(60) == 0) sign(gen, land, island, def, town, rng); return; }
         int roll = rng.nextInt(def.repeatable() ? 420 : 200);
+        // No Japao, um santuario a cada poucos passos e placas altas em toda encruzilhada.
+        if (style.equals("japao")) roll = roll < 22 ? 0 : roll < 34 ? 12 : roll;
         if (roll < 6) shrine(land, style, rng);
         else if (roll < 11) camp(land, def, style, rng);
         else if (roll < 15) sign(gen, land, island, def, town, rng);
@@ -639,7 +692,7 @@ final class SmpLife {
             int wx = land.x0 + cx, wz = land.z0 + cz;
             record Mark(String name, double x, double z) {}
             var marks = new ArrayList<Mark>();
-            if (town != null && Math.hypot(town.x - wx, town.z - wz) > 30) marks.add(new Mark(town.level >= 3 ? "Cidade" : "Vila", town.x, town.z));
+            if (town != null && Math.hypot(town.x - wx, town.z - wz) > 30) marks.add(new Mark(town.level >= 3 ? "Cidade" : town.level == 1 ? "Povoado" : "Vila", town.x, town.z));
             var chart = gen.naturalBiomes().chart();
             var near = chart.sites().filter(s -> !s.definition().repeatable() && s.island() != island && chart.atlas.realm(s.island().x()) == chart.atlas.realm(wx)).sorted(java.util.Comparator.comparingDouble(s -> Math.hypot(s.island().x() - wx, s.island().z() - wz))).limit(3).toList();
             for (var s : near) marks.add(new Mark(s.definition().name(), s.island().x(), s.island().z()));
@@ -717,7 +770,7 @@ final class SmpLife {
         var def = chart.definition(island);
         if (def == null || island.interior(mx, mz) < 4 || !def.repeatable() && level(def.id()) < 0 && !def.hub()) return;
         var rng = new SplittableRandom(SmpClimate.mix(island.salt() ^ 0x70617065L ^ cp.toLong() * 0x9E3779B97F4A7C15L));
-        if (rng.nextInt(def.repeatable() ? 34 : 17) != 0) return;
+        if (rng.nextInt(def.repeatable() ? 34 : def.id().equals("ilha_do_japao") ? 6 : 17) != 0) return;
         var p = new BlockPos.MutableBlockPos();
         for (int n = 0; n < 60; n++) {
             int x = cp.getMinBlockX() + 1 + rng.nextInt(14), z = cp.getMinBlockZ() + 1 + rng.nextInt(14), y = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);

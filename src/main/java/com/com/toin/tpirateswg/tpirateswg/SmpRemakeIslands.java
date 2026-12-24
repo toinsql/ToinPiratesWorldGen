@@ -106,16 +106,22 @@ final class SmpRemakeIslands {
 
     // ------------------------------------------------------------------ árvores
 
-    static void tree(SmpSculpt m, double x, double y, double z, double h, double r, double crown, int limbs, double droop,
+    /** Pontos do tronco e de cada galho {x, y, z, raio}. Consome o sorteio na ordem de sempre: arvores ja geradas nao mudam. */
+    static java.util.List<double[][]> treeShape(double x, double y, double z, double h, double r, double crown, int limbs, double droop, SplittableRandom g) {
+        return tree(null, x, y, z, h, r, crown, limbs, droop, null, null, g);
+    }
+
+    static java.util.List<double[][]> tree(SmpSculpt m, double x, double y, double z, double h, double r, double crown, int limbs, double droop,
                      Paint bark, Paint leaf, SplittableRandom g) {
         double bend = r * 1.2, ba = g.nextDouble(Math.TAU);
         double tx = x + bend * Math.cos(ba), tz = z + bend * Math.sin(ba);
-        m.path(.08, bark, new double[]{x, y - 8, z, r * 1.75}, new double[]{x, y + h * .1, z, r * 1.2},
-                new double[]{(x + tx) / 2, y + h * .5, (z + tz) / 2, r * .86}, new double[]{tx, y + h * .86, tz, r * .5});
+        var shape = new java.util.ArrayList<double[][]>();
+        shape.add(new double[][]{{x, y - 8, z, r * 1.75}, {x, y + h * .1, z, r * 1.2}, {(x + tx) / 2, y + h * .5, (z + tz) / 2, r * .86}, {tx, y + h * .86, tz, r * .5}});
+        if (m != null) m.path(.08, bark, shape.getFirst());
         int roots = 6 + g.nextInt(4);
         for (int i = 0; i < roots; i++) {
             double a = Math.TAU * i / roots + g.nextDouble(-.25, .25), l = r * g.nextDouble(2.7, 4.2);
-            m.path(.12, bark, new double[]{x + r * .7 * Math.cos(a), y + h * .1, z + r * .7 * Math.sin(a), r * .5},
+            if (m != null) m.path(.12, bark, new double[]{x + r * .7 * Math.cos(a), y + h * .1, z + r * .7 * Math.sin(a), r * .5},
                     new double[]{x + l * .55 * Math.cos(a), y + r * .5, z + l * .55 * Math.sin(a), r * .36},
                     new double[]{x + l * Math.cos(a + .2), y - r * .5, z + l * Math.sin(a + .2), r * .2});
         }
@@ -124,13 +130,15 @@ final class SmpRemakeIslands {
             double reach = crown * g.nextDouble(.52, .92) * (1.12 - .42 * i / limbs);
             double sx = x + (tx - x) * t, sz = z + (tz - z) * t, sy = y + h * t;
             double ex = sx + reach * Math.cos(a), ez = sz + reach * Math.sin(a), ey = sy + h * g.nextDouble(.12, .24) - droop * reach;
-            m.path(.08, bark, new double[]{sx, sy, sz, r * .42}, new double[]{sx + reach * .5 * Math.cos(a + .12), sy + h * .07, sz + reach * .5 * Math.sin(a + .12), r * .28},
-                    new double[]{ex, ey, ez, Math.max(1, r * .13)});
+            shape.add(new double[][]{{sx, sy, sz, r * .42}, {sx + reach * .5 * Math.cos(a + .12), sy + h * .07, sz + reach * .5 * Math.sin(a + .12), r * .28}, {ex, ey, ez, Math.max(1, r * .13)}});
             double c = crown * g.nextDouble(.3, .42);
+            if (m == null) continue;
+            m.path(.08, bark, shape.getLast());
             m.canopy(ex, ey + c * .18, ez, c, c * .5, c, leaf);
             m.canopy(sx + reach * .55 * Math.cos(a), ey + c * .34, sz + reach * .55 * Math.sin(a), c * .9, c * .46, c * .9, leaf);
         }
-        m.canopy(tx, y + h, tz, crown * .56, crown * .3, crown * .56, leaf);
+        if (m != null) m.canopy(tx, y + h, tz, crown * .56, crown * .3, crown * .56, leaf);
+        return shape;
     }
 
     private static void lifeTree(SmpSculpt m, SmpRemake.Site s) {
@@ -138,7 +146,7 @@ final class SmpRemakeIslands {
         int gy = Math.max(68, m.ground.applyAsInt(s.x(), s.z()));
         var bark = mix(Blocks.SPRUCE_WOOD, 50, Blocks.DARK_OAK_WOOD, 26, Blocks.OAK_WOOD, 20, Blocks.MOSS_BLOCK, 4);
         var leaf = leaves(leaf(Blocks.OAK_LEAVES), leaf(Blocks.JUNGLE_LEAVES));
-        tree(m, s.x(), gy, s.z(), 262, 46, 300, 21, .02, bark, leaf, g);
+        var shape = tree(m, s.x(), gy, s.z(), SmpLifeTower.TALL, SmpLifeTower.WIDE, SmpLifeTower.CROWN, 21, .02, bark, leaf, g);
         // Raízes em arco que mergulham no mar, como na referência.
         for (int i = 0; i < 13; i++) {
             double a = Math.TAU * i / 13 + g.nextDouble(-.12, .12), c = Math.cos(a), k = Math.sin(a), e = g.nextDouble(.9, 1.2);
@@ -172,6 +180,7 @@ final class SmpRemakeIslands {
         m.set(s.x(), gy + 3, s.z(), Blocks.ENCHANTING_TABLE);
         m.loot = "minecraft:chests/ancient_city";
         for (int d : new int[]{-12, 12}) { m.set(s.x() + d, gy + 1, s.z() - 8, Blocks.CHEST); m.set(s.x() + d, gy + 1, s.z() - 6, Blocks.BARREL); }
+        SmpLifeTower.build(m, s, gy, shape, g);
     }
 
     private static void giantTree(SmpSculpt m, SmpRemake.Site s) {

@@ -79,6 +79,8 @@ final class FbRemoteQa {
     /** Avisos de outros mods na primeira tela: fecha como a pessoa faria. */
     private static void pass(Minecraft mc) { if (mc.screen != null && mc.getOverlay() == null && !mc.screen.getClass().getName().startsWith("net.minecraft")) for (var w : java.util.List.copyOf(mc.screen.children()).reversed()) if (w instanceof net.minecraft.client.gui.components.Button b && b.active && b.visible) { log("aperta " + b.getMessage().getString()); b.onPress(); return; } }
 
+    private static volatile boolean arrived;
+
     private static void run(Minecraft mc, String op, String v) throws Exception {
         switch (op) {
             case "abre" -> { mc.options.pauseOnLostFocus = false; if (mc.getOverlay() != null || !(mc.screen instanceof FbMenuScreen)) { TODO.addFirst("abre " + v); wait = 20; pass(mc); return; } wait = 40; mc.tell(() -> mc.createWorldOpenFlows().openWorld(v, () -> log("nao abriu"))); }
@@ -174,6 +176,38 @@ final class FbRemoteQa {
             // Espera chegar perto de um ponto, com o chao embaixo ja carregado.
             case "chega" -> { var a = v.split(" "); int cx = Integer.parseInt(a[0]), cz = Integer.parseInt(a[1]); until = () -> mc.player != null && Math.hypot(mc.player.getX() - cx, mc.player.getZ() - cz) < 90 && mc.level.hasChunkAt(mc.player.blockPosition()); }
             case "sair_daqui" -> { double x0 = mc.player.getX(), z0 = mc.player.getZ(); until = () -> mc.player != null && Math.hypot(mc.player.getX() - x0, mc.player.getZ() - z0) > 300 && mc.level.hasChunkAt(mc.player.blockPosition()); }
+            case "vila" -> { arrived = false; until = () -> { if (!arrived || mc.player == null) return false; int n = 0; for (int a = -5; a <= 5; a++) for (int b = -5; b <= 5; b++) if (mc.level.hasChunk((mc.player.getBlockX() >> 4) + a, (mc.player.getBlockZ() >> 4) + b)) n++; return n >= 119; }; var s = mc.getSingleplayerServer(); s.execute(() -> {
+                // vila <id> [dx dz dy]: em cima do povoado, ou do meio da ilha quando nao ha.
+                var a = v.split(" "); var level = s.overworld(); var g = (NaturalChunkGenerator) level.getChunkSource().getGenerator(); var site = g.naturalBiomes().chart().findSite(a[0]);
+                var t = SmpLife.town(g, site.island(), site.definition(), level);
+                int x = (t == null ? site.island().x() : t.x()) + (a.length > 1 ? Integer.parseInt(a[1]) : 0), z = (t == null ? site.island().z() : t.z()) + (a.length > 1 ? Integer.parseInt(a[2]) : 0);
+                int y = Math.max(64, g.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, level, level.getChunkSource().randomState())) + (a.length > 3 ? Integer.parseInt(a[3]) : 2);
+                log("vila " + a[0] + " " + t + " raio " + site.island().radius() + " em " + x + " " + y + " " + z + " grau " + String.format("%.2f", SmpTough.tier(level, x, z)));
+                s.getPlayerList().getPlayers().getFirst().teleportTo(level, x + .5, y, z + .5, 0, 35); arrived = true;
+            }); }
+            case "baratie" -> { arrived = false; until = () -> arrived && mc.player != null && mc.level.hasChunkAt(mc.player.blockPosition()); var s = mc.getSingleplayerServer(); s.execute(() -> {
+                // baratie x y z yaw pitch: ponto no espaco do navio; o olhar gira junto com ele.
+                var a = v.split(" "); var level = s.overworld(); var g = (NaturalChunkGenerator) level.getChunkSource().getGenerator(); var island = g.naturalBiomes().chart().findSite("baratie").island();
+                var at = SmpBaratie.point(island, Double.parseDouble(a[0]) + .5, Double.parseDouble(a[1]), Double.parseDouble(a[2]) + .5); var to = SmpBaratie.point(island, Double.parseDouble(a[3]) + .5, Double.parseDouble(a[4]), Double.parseDouble(a[5]) + .5);
+                double dx = to.x - at.x, dy = to.y - at.y - 1.6, dz = to.z - at.z; float yaw = (float) Math.toDegrees(Math.atan2(dz, dx)) - 90, pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz)));
+                s.getPlayerList().getPlayers().getFirst().teleportTo(level, at.x, at.y, at.z, yaw, pitch); mc.execute(() -> look = new float[]{yaw, pitch}); arrived = true;
+            }); }
+            case "torre" -> { arrived = false; until = () -> arrived && mc.player != null && mc.level.hasChunkAt(mc.player.blockPosition()); var s = mc.getSingleplayerServer(); s.execute(() -> { log("torre " + SmpLifeTower.qa(s.getPlayerList().getPlayers().getFirst(), v)); arrived = true; }); }
+            case "calote" -> { var s = mc.getSingleplayerServer(); s.execute(() -> log("calote " + SmpRestaurant.brawl(s.getPlayerList().getPlayers().getFirst()))); }
+            case "senta" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); for (var b : net.minecraft.core.BlockPos.withinManhattan(me.blockPosition(), 9, 2, 9)) if (me.level().getBlockState(b).getBlock() instanceof com.simibubi.create.content.contraptions.actors.seat.SeatBlock && !com.simibubi.create.content.contraptions.actors.seat.SeatBlock.isSeatOccupied(me.level(), b)) { com.simibubi.create.content.contraptions.actors.seat.SeatBlock.sitDown(me.level(), b.immutable(), me); log("sentou " + b.toShortString()); break; } }); }
+            case "gente" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var n = new java.util.TreeMap<String, Integer>(); for (var q : me.serverLevel().getEntitiesOfClass(SmpNpcEntity.class, me.getBoundingBox().inflate(120))) n.merge(q.role().key() + (q.isPassenger() ? "_sentado" : ""), 1, Integer::sum); log("gente " + n); }); }
+            case "recado" -> { var s = mc.getSingleplayerServer(); s.execute(() -> log("recado " + v + " " + SmpErrands.qa(s.getPlayerList().getPlayers().getFirst(), v))); }
+            case "recados" -> { var s = mc.getSingleplayerServer(); s.execute(() -> log("recados " + SmpErrands.Log.get(s.overworld()).active(s.getPlayerList().getPlayers().getFirst().getUUID()))); }
+            case "alvo" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var l = SmpErrands.Log.get(s.overworld()).active(me.getUUID()); if (!l.isEmpty()) { var q = l.getCompound(l.size() - 1); var b = net.minecraft.core.BlockPos.of(q.contains("alvo_pos") ? q.getLong("alvo_pos") : q.contains("marcos") ? q.getList("marcos", 10).getCompound(Math.min(q.getInt("v"), q.getInt("n") - 1)).getLong("p") : q.getLong("casa")); me.teleportTo(s.overworld(), b.getX() + 2.5, b.getY() + 1, b.getZ() + 2.5, 135, 20); } }); }
+            case "casa" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var l = SmpErrands.Log.get(s.overworld()).active(me.getUUID()); if (!l.isEmpty()) { var b = net.minecraft.core.BlockPos.of(l.getCompound(l.size() - 1).getLong("casa")); me.teleportTo(s.overworld(), b.getX() + .5, b.getY() + 1, b.getZ() + .5, 0, 10); } }); }
+            case "evento" -> { var s = mc.getSingleplayerServer(); s.execute(() -> log("evento " + v + " " + SmpEvents.start(s.getPlayerList().getPlayers().getFirst(), v))); }
+            case "conta" -> { var s = mc.getSingleplayerServer(); s.execute(() -> {
+                var me = s.getPlayerList().getPlayers().getFirst(); var level = me.serverLevel(); var n = new java.util.TreeMap<String, Integer>(); int empty = 0, full = 0;
+                for (int cx = -9; cx <= 9; cx++) for (int cz = -9; cz <= 9; cz++) { var c = level.getChunkSource().getChunkNow((me.getBlockX() >> 4) + cx, (me.getBlockZ() >> 4) + cz); if (c == null) continue; n.merge("chunks", 1, Integer::sum);
+                    for (var b : c.getBlockEntities().values()) { String k = net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(b.getType()).getPath(); if (k.equals("sign") || k.equals("bell") || k.equals("bed") || k.equals("campfire")) n.merge(k, 1, Integer::sum); if (b instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity r) { if (r.getLootTable() == null) empty++; else full++; } }
+                    for (var sec : c.getSections()) if (!sec.hasOnlyAir()) { for (var q : new net.minecraft.world.level.block.Block[]{FbBlocks.BILHETE.get(), FbBlocks.ALTAR.get()}) if (sec.maybeHas(z -> z.is(q))) sec.getStates().count((z, k) -> { if (z.is(q)) n.merge(q == FbBlocks.ALTAR.get() ? "altar" : "bilhete", k, Integer::sum); }); } }
+                n.put("aldeoes", level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, me.getBoundingBox().inflate(150)).size()); n.put("sem_saque", empty); n.put("com_saque", full); log("conta " + n);
+            }); }
             case "sai" -> mc.stop();
             default -> log("ordem desconhecida " + op);
         }

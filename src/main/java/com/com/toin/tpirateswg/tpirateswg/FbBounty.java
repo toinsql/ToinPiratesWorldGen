@@ -126,7 +126,7 @@ final class FbBounty {
 
     @SubscribeEvent static void haggle(PlayerContainerEvent.Open event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !(event.getContainer() instanceof MerchantMenu m) || !SmpNpcs.smp(p.level())) return;
-        double cut = (FbItems.masked(p) ? 0 : fear(p) * .28) + FbPerson.of(p).mastery(FbPerson.Path.COMERCIANTE) * .25;
+        double cut = (FbItems.masked(p) ? 0 : fear(p) * .28) + FbPerson.of(p).mastery(FbPerson.Path.COMERCIANTE) * .4;
         for (var o : m.getOffers()) {
             o.resetSpecialPriceDiff();
             if (FbMoney.priced(o.getItemCostA())) o.addToSpecialPriceDiff(-(int) Math.round(FbMoney.price(o.getItemCostA()) * cut / FbMoney.STEP));

@@ -34,8 +34,8 @@ public final class FbPerson implements INBTSerializable<CompoundTag> {
 
     /** No lugar de numeros. */
     enum Title {
-        NAUFRAGO("Náufrago", 0, 0xB9B2A3), VIAJANTE("Viajante", 60, 0x9CC7A5), DESBRAVADOR("Desbravador", 200, 0x6FB7DE),
-        RENOMADO("Renomado", 520, 0xC79BE8), LENDARIO("Lendário", 1200, 0xF2B84B), ALEM("Além do Horizonte", 2600, 0xFFE9A8);
+        NAUFRAGO("Náufrago", 0, 0xB9B2A3), VIAJANTE("Viajante", 80, 0x9CC7A5), DESBRAVADOR("Desbravador", 320, 0x6FB7DE),
+        RENOMADO("Renomado", 1000, 0xC79BE8), LENDARIO("Lendário", 2800, 0xF2B84B), ALEM("Além do Horizonte", 7000, 0xFFE9A8);
         final String label; final int need, color;
         Title(String label, int need, int color) { this.label = label; this.need = need; this.color = color; }
     }
@@ -80,7 +80,7 @@ public final class FbPerson implements INBTSerializable<CompoundTag> {
     Title title() { return title(total()); }
     static Title title(double total) { var out = Title.NAUFRAGO; for (var t : Title.values()) if (total >= t.need) out = t; return out; }
     /** 0 a 1 dentro de cada caminho, para bonus e desenho. */
-    double mastery(Path p) { double v = path(p); return v / (v + 160); }
+    double mastery(Path p) { return Math.min(1, FbHorizon.height(path(p)) * 1.25); }
 
     // Vida, morte e lei
     int lives() { return d.contains("vidas") ? d.getInt("vidas") : LIVES; }

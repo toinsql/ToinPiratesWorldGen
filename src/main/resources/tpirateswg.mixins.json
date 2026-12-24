@@ -27,6 +27,7 @@
     "PolarSunMixin",
     "RegionFlowMixin",
     "SmpOutpostGuardMixin",
+    "TownTreesMixin",
     "StudioListPoolAccessor",
     "StudioPoolElementAccessor",
     "StudioTemplatePieceAccessor",

@@ -46,7 +46,7 @@ final class SmpHomes {
         if (beat % 20 != 0 || !SmpNpcs.smp(level)) return;
         m.setPathfindingMalus(PathType.WATER, -1);
         if (beat % 200 == 0) dock(level, m.blockPosition());
-        if (m instanceof FbGuard || m.isSleeping() || m instanceof AbstractVillager v && v.isTrading()) return;
+        if (m instanceof FbGuard || m instanceof SmpNpcEntity who && (who.role().staff() || who.role() == SmpNpcEntity.Role.PEQUENINO) || m.getTags().contains("tpirateswg_baratie") || m.isSleeping() || m instanceof AbstractVillager v && v.isTrading()) return;
         var home = home(level, m, beat);
         if (home == null) return;
         long hour = level.getDayTime() % 24000;

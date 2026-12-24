@@ -89,6 +89,7 @@ final class FbFall {
         // Vazio e comando matam na hora; o resto derruba.
         if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) || me.downed() || me.ghost()) { if (!me.ghost()) die(p, event.getSource()); return; }
         event.setCanceled(true);
+        if (!me.jailed() && SmpLifeTower.seed(p)) return;
         p.setHealth(1);
         fall(p, event.getSource());
     }

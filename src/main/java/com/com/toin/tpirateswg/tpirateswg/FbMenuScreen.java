@@ -104,7 +104,7 @@ final class FbMenuScreen extends TitleScreen {
         int i = 0;
         for (var p : FbPerson.Path.values()) {
             int n = FbHorizon.star(last.path(p));
-            FbDraw.image(g, "estrela", x + (38 + i * 13) * s, y + 28 * s, 10 * s, 10 * s, n > 0 ? FbFx.mix(0xB98F6A, p.color, .3f + .14f * n) : 0x8A6A58, a * (n > 0 ? 1 : .55f));
+            FbDraw.image(g, "estrela", x + (38 + i * 13) * s, y + 28 * s, 10 * s, 10 * s, n > 0 ? FbFx.mix(0xB98F6A, p.color, .3f + .07f * n) : 0x8A6A58, a * (n > 0 ? 1 : .55f));
             i++;
         }
         if (last.bounty() > 0) FbDraw.text(g, "Procurado: " + FbMoney.text(last.bounty()), FbDraw.BOOK, x + 135 * s, y + 29 * s, .9f * s, 0xF2C8A0, a, true);

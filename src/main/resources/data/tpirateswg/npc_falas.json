@@ -410,5 +410,74 @@
    "Mastro alto demais em casco estreito vira. Já desvirei muitos.",
    "Cano, eixo, cabo de aço, lã para vela. Se é de navio, eu tenho."
   ]
+ },
+ "cozinheiro": {
+  "oi": [
+   "Atrás! Panela quente!",
+   "Fala rápido que o molho não espera.",
+   "Cozinha não é lugar de passear, mas já que veio..."
+  ],
+  "papo": [
+   "Aqui todo mundo cozinha e todo mundo briga. Às vezes ao mesmo tempo.",
+   "Se alguém passar fome neste mar, a gente alimenta. Depois a gente vê quem é.",
+   "O segredo do caldo? Tempo. E uma cabeça de peixe do tamanho da sua.",
+   "O chefe chuta quem desperdiça comida. Literalmente."
+  ]
+ },
+ "garcom": {
+  "oi": [
+   "Bem-vindo ao Baratiê! Mesa para quantos?",
+   "Boa escolha de restaurante. Boa escolha de roupa, nem tanto.",
+   "Já escolheu ou quer mais um minuto?"
+  ],
+  "papo": [
+   "Já servi rei, pirata e fiscal na mesma mesa. Quem pagou foi o pirata.",
+   "Não aceite apostar com a mesa do canto.",
+   "Quer subir? Tem mesa no mezanino, no terraço e uma vista de matar lá na passarela.",
+   "Traga um peixe seu e a cozinha prepara de graça. Regra do dono."
+  ]
+ },
+ "dono": {
+  "oi": [
+   "Se está com fome, sente. Se veio brigar, sente também: primeiro se come.",
+   "Hum. Você tem cara de quem ainda não comeu hoje."
+  ],
+  "papo": [
+   "Fiquei oitenta dias numa pedra sem comida. Por isso ninguém sai daqui de barriga vazia.",
+   "O meu quarto é dentro do chapéu. Pode olhar. Só não mexa no diário.",
+   "Existe um mar onde todos os peixes do mundo se encontram. Meu ajudante acredita nisso. Eu também.",
+   "A perna? Troquei por uma vida que valia mais."
+  ]
+ },
+ "fregues": {
+  "oi": [
+   "Senta aí, a comida demora mas compensa.",
+   "Shhh. Estou no melhor prato da minha vida.",
+   "Você também veio só pela caldeirada?"
+  ],
+  "papo": [
+   "Meu barco é aquele de vela listrada. Todos são? Então é o mais bonito.",
+   "Vi a marinha passar ontem. Nem eles brigam aqui dentro.",
+   "Pedi o prato secreto. Disseram que o dono precisa gostar da minha cara. Estou esperando faz três dias.",
+   "Dizem que tem um caloteiro rondando. Se virar mesa, eu seguro o prato."
+  ]
+ },
+ "pequenino": {
+  "oi": [
+   "Ei! Olha onde pisa, gigante!",
+   "Fala baixo, a sua voz faz vento.",
+   "Você tapou o sol da minha horta.",
+   "Nossa, que nariz enorme visto daqui."
+  ],
+  "papo": [
+   "Uma galinha fugiu ontem. Para vocês é uma galinha. Para nós foi um cerco.",
+   "A gente mora em cogumelo porque é quentinho. E porque se der fome, a parede serve.",
+   "Aquela bota? Caiu do céu no tempo da minha avó. Hoje moram três famílias.",
+   "O chá de encolher é receita antiga. Amarga, mas depois tudo fica maior, até a sobremesa.",
+   "Uma gota de chuva aqui é um banho inteiro.",
+   "Já tentamos crescer uma vez. Não gostamos. O mundo fica pequeno demais.",
+   "Meu sonho é ver o mar de cima do seu ombro.",
+   "Se achar uma migalha de bolo, me avise. Dá um jantar para a rua toda."
+  ]
  }
 }

@@ -168,7 +168,64 @@ final class FbBookScreen extends Screen {
     private static final String[] SHIPS = {"jangada", "veleiro", "chalupa", "nau", "galeao", "almirante"};
     private static final float[] GROW = {.17f, .29f, .42f, .56f, .72f, .95f};
 
+    /** Os numeros por tras do quadro: o corpo de um lado, os sete caminhos do outro. */
+    private void status(GuiGraphics g, int mx, int my) {
+        var p = minecraft.player;
+        var me = FbPerson.mine;
+        head(g, "O seu corpo", lx());
+        double walk = p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) * 43.17;
+        var blow = FbHorizon.height(me.path(FbPerson.Path.COMBATENTE));
+        String[][] rows = {
+                {"Vida", num(p.getHealth() / 2) + " de " + num(p.getMaxHealth() / 2) + " corações"},
+                {"Dano", "+" + Math.round(160 * blow) + "%"},
+                {"Ritmo do golpe", "+" + Math.round(30 * blow) + "%"},
+                {"Armadura", num(p.getArmorValue()) + (p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS) > 0 ? " e dureza " + num(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS)) : "")},
+                {"Passo", num(walk) + " blocos por segundo"},
+                {"Queda sem dano", num(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE)) + " blocos"},
+                {"Fôlego", num(15 * (1 + p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.OXYGEN_BONUS))) + " segundos"},
+                {"Nado", "+" + Math.round(110 * FbHorizon.height(me.path(FbPerson.Path.NAVEGADOR))) + "%"},
+                {"Alcance", num(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE)) + " blocos"},
+                {"Mineração", "+" + Math.round(200 * FbHorizon.height(me.path(FbPerson.Path.ARTIFICE))) + "%"},
+                {"Sorte", num(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.LUCK))},
+                {"Desconto", Math.round(40 * me.mastery(FbPerson.Path.COMERCIANTE)) + "%"}};
+        float y = top + 37;
+        for (var r : rows) {
+            FbDraw.text(g, r[0], FbDraw.BOOK, lx(), y, .85f, FbDraw.INK, 1, false);
+            float w = FbDraw.width(r[1], FbDraw.SLANT) * .85f, k = Math.min(1, 74 / Math.max(1, w));
+            FbDraw.text(g, r[1], FbDraw.SLANT, lx() + 116 - w * k, y, .85f * k, FbDraw.RED, 1, false);
+            FbDraw.rect(g, lx(), y + 9, lx() + 116, y + 9.4f, SmpQuestHud.alpha(FbDraw.SEPIA, .3f));
+            y += 11.2f;
+        }
+        head(g, "Os caminhos", rx());
+        y = top + 36;
+        for (var path : FbPerson.Path.values()) {
+            double v = me.path(path);
+            int n = FbHorizon.star(v);
+            double lo = n == 0 ? 0 : FbHorizon.STEPS[n - 1], hi = n == FbHorizon.STEPS.length ? lo : FbHorizon.STEPS[n];
+            float k = n == FbHorizon.STEPS.length ? 1 : (float) ((v - lo) / (hi - lo));
+            int color = n >= 5 ? 0xC98A12 : FbFx.mix(path.color, 0x2A1810, .25f);
+            FbDraw.text(g, path.label, FbDraw.PIRATE, rx(), y - 1, .8f, FbDraw.INK, 1, false);
+            String at = n + " de 10";
+            FbDraw.text(g, at, FbDraw.SLANT, rx() + 116 - FbDraw.width(at, FbDraw.SLANT) * .8f, y, .8f, FbDraw.SEPIA, 1, false);
+            FbDraw.rect(g, rx(), y + 10, rx() + 116, y + 13.5f, SmpQuestHud.alpha(FbDraw.SEPIA, .35f));
+            FbDraw.rect(g, rx(), y + 10, rx() + 116 * k * FbDraw.ease((age - 2) / 20), y + 13.5f, 0xFF000000 | color);
+            if (FbDraw.over(mx, my, rx(), y, 116, 17)) {
+                var t = Component.literal(path.label).withColor(path.color);
+                t.append(Component.literal("\n" + (n == 10 ? Math.round(v) + " pontos. Continua crescendo." : Math.round(v) + " de " + Math.round(hi) + " para a próxima ponta.")).withStyle(ChatFormatting.WHITE));
+                var perk = FbHorizon.PERKS.get(path);
+                for (int i = 0; i < 2; i++) t.append(Component.literal("\n" + (i + 1) * 5 + " pontas: " + perk[i]).withStyle(n >= (i + 1) * 5 ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
+                tip = t;
+            }
+            y += 19;
+        }
+        FbDraw.text(g, "‹", FbDraw.PIRATE, lx() - 4, top + 168, 1.6f, FbDraw.SEPIA, 1, false);
+        hots.add(new Hot(lx() - 8, top + 162, 24, 20, () -> leaf(-1, 2)));
+    }
+
+    private static String num(double v) { return Math.abs(v - Math.round(v)) < .05 ? String.valueOf(Math.round(v)) : String.format(java.util.Locale.GERMANY, "%.1f", v); }
+
     private void horizon(GuiGraphics g, int mx, int my) {
+        if (page == 1) { status(g, mx, my); return; }
         var me = FbPerson.mine;
         var title = me.title();
         float x = lx(), y = top + 15, w = 116, h = 92;
@@ -208,17 +265,20 @@ final class FbBookScreen extends Screen {
         float yy = top + 36;
         for (var path : Path.values()) {
             int n = FbHorizon.star(me.path(path));
-            FbDraw.image(g, "estrela", rx(), yy + 1, 13, 13, n > 0 ? FbFx.mix(0x9A7A52, FbFx.mix(path.color, 0x2A1810, .15f), .4f + n * .12f) : 0xB79E78, n > 0 ? 1 : .7f);
+            FbDraw.image(g, "estrela", rx(), yy + 1, 13, 13, n > 0 ? FbFx.mix(0x9A7A52, FbFx.mix(path.color, 0x2A1810, .15f), .4f + n * .06f) : 0xB79E78, n > 0 ? 1 : .7f);
             FbDraw.text(g, path.label, FbDraw.PIRATE, rx() + 17, yy - 1, .88f, FbDraw.INK, 1, false);
-            for (int i = 0; i < 5; i++) FbDraw.image(g, "estrela", rx() + 17 + i * 8, yy + 11.5f, 6, 6, i < n ? FbFx.mix(path.color, 0x2A1810, .25f) : 0xB79E78, i < n ? 1 : .6f);
+            for (int i = 0; i < 10; i++) FbDraw.image(g, "estrela", rx() + 17 + i * 8, yy + 11.5f, 6, 6, i < n ? i < 5 ? FbFx.mix(path.color, 0x2A1810, .25f) : 0xC98A12 : 0xB79E78, i < n ? 1 : .5f);
             if (FbDraw.over(mx, my, rx(), yy, 116, 18)) tip = Component.literal(path.label).withColor(path.color).append(Component.literal("\n" + path.motto + "\n").withStyle(ChatFormatting.WHITE)).append(Component.literal(HOW[path.ordinal()]).withStyle(ChatFormatting.GRAY));
             yy += 20;
         }
-        FbDraw.center(g, "Só a primeira vez conta.", FbDraw.SLANT, rx() + 58, top + 177 - 2, .75f, FbDraw.SEPIA, .9f, false);
+        FbDraw.center(g, "A primeira vez vale mais.", FbDraw.SLANT, rx() + 50, top + 177 - 2, .75f, FbDraw.SEPIA, .9f, false);
+        FbDraw.text(g, "›", FbDraw.PIRATE, rx() + 110, top + 164, 1.8f, FbDraw.SEPIA, 1, false);
+        hots.add(new Hot(rx() + 100, top + 160, 24, 20, () -> leaf(1, 2)));
+        if (FbDraw.over(mx, my, rx() + 100, top + 160, 24, 20)) tip = Component.literal("Ver os seus números");
     }
 
     private static final String[] HOW = {
-            "Cresce ao descobrir ilhas e lugares. Dá velocidade, passo alto e quedas mais leves.",
+            "Cresce ao descobrir ilhas e lugares. Dá velocidade, salto, passo alto e quedas mais leves.",
             "Cresce ao navegar por águas novas. Dá fôlego e nado mais rápido.",
             "Cresce ao vencer cada criatura e chefe pela primeira vez. Dá dano, vida e firmeza.",
             "Cresce a cada espécie nova que você pesca. Dá sorte e agilidade na água.",
@@ -452,7 +512,7 @@ final class FbBookScreen extends Screen {
         return false;
     }
 
-    @Override public boolean mouseScrolled(double mx, double my, double dx, double dy) { if (tab == 4) leaf(dy > 0 ? -1 : 1, 1 + Math.max(0, (FbPerson.mine.d.getList("diario", Tag.TAG_COMPOUND).size() + 5) / 12)); else open(Math.floorMod(tab + (dy > 0 ? -1 : 1), TABS.length)); return true; }
+    @Override public boolean mouseScrolled(double mx, double my, double dx, double dy) { if (tab == 0 && (dy > 0 ? page == 1 : page == 0)) leaf(dy > 0 ? -1 : 1, 2); else if (tab == 4) leaf(dy > 0 ? -1 : 1, 1 + Math.max(0, (FbPerson.mine.d.getList("diario", Tag.TAG_COMPOUND).size() + 5) / 12)); else open(Math.floorMod(tab + (dy > 0 ? -1 : 1), TABS.length)); return true; }
 
     @Override public boolean keyPressed(int code, int scan, int mod) {
         if (name.isFocused()) { if (code == 256) { name.setFocused(false); return true; } return name.keyPressed(code, scan, mod) || code != 258; }

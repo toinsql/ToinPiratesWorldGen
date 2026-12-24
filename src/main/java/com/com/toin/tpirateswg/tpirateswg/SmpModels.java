@@ -176,6 +176,8 @@ final class SmpModels {
         return models == null ? null : models[Math.floorMod(turns, 4)];
     }
 
+    static Model boat(int kind, int turns) { var m = Baratie.MODELS.get("barco_" + kind); return m == null ? null : m[Math.floorMod(turns, 4)]; }
+
     /** Os modelos vem dentro do JAR. Um arquivo de mesmo nome em config/tpirateswg/smp-structures passa na frente. */
     static java.nio.file.Path file(String name) {
         var own=FMLPaths.CONFIGDIR.get().resolve("tpirateswg/smp-structures").resolve(name);
@@ -223,7 +225,8 @@ final class SmpModels {
                             case "cataclysm:altar_of_fire" -> Blocks.RESPAWN_ANCHOR.defaultBlockState();
                             case "skyarena:altar_battle" -> Blocks.ENCHANTING_TABLE.defaultBlockState();
                             case "skyarena:altar_battle_top" -> Blocks.BEACON.defaultBlockState();
-                            default -> throw new IOException(name+" unknown block "+entry);
+                            // Mobilia de um mod que este pacote nao tem: fica o lugar vazio, a construcao continua.
+                            default -> { if (net.neoforged.fml.ModList.get().isLoaded(entry.getString("Name").split(":")[0])) throw new IOException(name+" unknown block "+entry); yield Blocks.AIR.defaultBlockState(); }
                         };
                         if (state.is(Blocks.LAVA_CAULDRON)) state=Blocks.CAULDRON.defaultBlockState();
                         // The abandoned dry dock keeps the weathering shown in the author's reference.
