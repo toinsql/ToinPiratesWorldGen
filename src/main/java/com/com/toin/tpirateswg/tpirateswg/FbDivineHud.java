@@ -70,7 +70,7 @@ final class FbDivineHud {
         for (int i = 1; i < 10; i++) FbDraw.rect(g, x0 + full * i / 10 - .3f, y0, x0 + full * i / 10 + .3f, y1, SmpQuestHud.alpha(0, .35f * a));
         if (shield) for (int i = 0; i < 14; i++) { float u = i / 14f; FbDraw.rect(g, x0 + full * u, y0, x0 + full * (u + 1 / 28f), y1, SmpQuestHud.alpha(0xCFF4FF, (.35f + .2f * Mth.sin(t * .2f + i)) * a)); }
         FbDraw.image(g, "barra_divina", x, y, w, 72 * s, 0xFFFFFF, a);
-        for (int i = 1; i <= 4; i++) { float px = g.guiWidth() / 2f + (i - 2.5f) * 13 * s * 2, py = y + 62 * s; FbDraw.glow(g, px, py, 5.5f * s * 2, i < stage ? 0x404858 : TINT[i][1], (i == stage ? .9f + .1f * Mth.sin(t * .2f) : .35f) * a); FbDraw.ring(g, px, py, 2.4f * s * 1.6f, SmpQuestHud.alpha(i < stage ? 0x303844 : TINT[i][1], (i > stage ? .5f : 1) * a)); }
+        for (int i = 1; i <= 4; i++) { float px = g.guiWidth() / 2f + (i - 2.5f) * 13 * s * 2, py = y + 62 * s; FbDraw.glow(g, px, py, 5.5f * s * 2, i < stage ? 0x404858 : TINT[i][1], (i == stage ? .9f + .1f * Mth.sin(t * .2f) : .35f) * a); FbDraw.disc(g, px, py, 2.4f * s * 1.6f, SmpQuestHud.alpha(i < stage ? 0x303844 : TINT[i][1], (i > stage ? .5f : 1) * a)); }
         FbDraw.center(g, NAME[stage], FbDraw.PIRATE, g.guiWidth() / 2f, y + 62 * s + 6, 1.15f, weak ? 0xFFE08A : 0xEAF6FF, a, true);
         if (eventK <= .02f) return;
         float ey = y + 62 * s + 23, ew = Math.max(96, FbDraw.width(event, FbDraw.BOOK) * 1f + 18), k = a * FbDraw.ease(eventK), cx = g.guiWidth() / 2f;

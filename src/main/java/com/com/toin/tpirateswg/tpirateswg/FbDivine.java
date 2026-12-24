@@ -353,7 +353,7 @@ final class FbDivine {
         g.fillGradient(0, 0, w, (int) sea, SmpQuestHud.alpha(top, in * out), SmpQuestHud.alpha(low, in * out));
         float sy = sea + 16 - sun * h * .26f;
         FbDraw.glow(g, w / 2f, sy, h * .55f, 0xFFD890, .7f * in * out);
-        FbDraw.ring(g, w / 2f, sy, h * .085f, SmpQuestHud.alpha(0xFFF6D8, in * out));
+        FbDraw.disc(g, w / 2f, sy, h * .085f, SmpQuestHud.alpha(0xFFF6D8, in * out));
         g.fillGradient(0, (int) sea, w, h, SmpQuestHud.alpha(FbFx.mix(low, deep, .45f), in * out), SmpQuestHud.alpha(deep, in * out));
         for (int i = 0; i < 26; i++) { float y = sea + 2 + i * i * .17f + i, ww = (6 + i * 3.4f) * (.75f + .25f * Mth.sin(t * .07f + i * 1.9f)); if (y < h) FbDraw.rect(g, w / 2f - ww + 4 * Mth.sin(t * .04f + i), y, w / 2f + ww, y + 1 + i * .05f, SmpQuestHud.alpha(0xFFE2A8, .5f * in * out * (1 - i / 30f))); }
         if (t < 40) g.fill(0, 0, w, h, SmpQuestHud.alpha(0xFFFFFF, 1 - FbDraw.ease(t / 40)));

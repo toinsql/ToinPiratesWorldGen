@@ -135,6 +135,7 @@ public class tpirateswg {
 
         // AQUI: Registramos a matemática do Logue Pose apenas se estivermos jogando (dist == CLIENT)
         if (FMLEnvironment.dist == Dist.CLIENT) {
+            FbTune.libraries();
             modEventBus.addListener(ExampleModClient::onClientSetup);
             FbClient.register(modEventBus);
             modEventBus.addListener(ExampleModClient::registerPoseFrames);

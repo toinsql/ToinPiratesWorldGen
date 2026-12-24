@@ -187,10 +187,12 @@ final class SmpItemGlow {
         pose.translate(cx, cy, 300);
         pose.scale(.5f, .5f, 1);
         int r = Math.round(size * 2), a = SmpQuestHud.alpha(color, .95f), w = SmpQuestHud.alpha(0xFFFFFF, 1);
+        g.drawManaged(() -> {
         for (int i = 0; i <= r; i++) { int w2 = i < r / 2 ? 1 : 0; g.fill(-i - 1, -w2, -i, w2 + 1, a); g.fill(i, -w2, i + 1, w2 + 1, a); g.fill(-w2, -i - 1, w2 + 1, -i, a); g.fill(-w2, i, w2 + 1, i + 1, a); }
         int q = Math.round(2 + 2 * turn);
         for (int i = 1; i <= q; i++) { g.fill(i, i, i + 1, i + 1, a); g.fill(-i, i, -i + 1, i + 1, a); g.fill(i, -i, i + 1, -i + 1, a); g.fill(-i, -i, -i + 1, -i + 1, a); }
         g.fill(-1, -1, 2, 2, w);
+        });
         pose.popPose();
     }
 
@@ -230,10 +232,10 @@ final class SmpItemGlow {
                 int c = gold(s);
                 g.pose().pushPose();
                 g.pose().translate(0, 0, 250);
-                for (int k = 0; k < 16; k++) {
+                g.drawManaged(() -> { for (int k = 0; k < 16; k++) {
                     int row = Math.round(p * 34) - 9 - k;
                     for (int w = 0; w < 4; w++) if (row + w >= 0 && row + w < 16) g.fill(x + row + w, y + k, x + row + w + 1, y + k + 1, SmpQuestHud.alpha(w == 1 || w == 2 ? 0xFFFFFF : c, (w == 1 || w == 2 ? .6f : .35f) * (1 - p * .5f)));
-                }
+                } });
                 g.pose().popPose();
             }
             if (FRESH[i] > 0) star(g, x + 14, y + 2, t, gold(s));

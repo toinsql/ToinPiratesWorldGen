@@ -471,6 +471,12 @@ final class SmpLodClient {
 
     @SubscribeEvent
     static void draw(RenderLevelStageEvent event) {
+        FbProbe.begin();
+        view(event);
+        FbProbe.end("TERRA DISTANTE");
+    }
+
+    private static void view(RenderLevelStageEvent event) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS) { realFog = RenderSystem.getShaderFogEnd(); return; }
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
             if (SmpLodQa.ON) SmpLodQa.frame();

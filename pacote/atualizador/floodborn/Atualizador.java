@@ -37,6 +37,7 @@ import java.util.concurrent.atomic.AtomicLong;
  *   java -jar atualizador.jar PASTA             antes do jogo: baixa, aplica e sai
  *   java -jar atualizador.jar PASTA --baixar    com o jogo aberto: so baixa, contando o andamento na saida
  *   java -jar atualizador.jar PASTA --aplicar N espera o processo N fechar e aplica
+ *   java -jar atualizador.jar PASTA --memoria N espera o Prism (processo N) fechar e acerta a memoria do jogo para este PC
  */
 public final class Atualizador {
     static final String HOME = "https://raw.githubusercontent.com/toinsql/FLOODBORN/main/manifesto.txt";
@@ -283,7 +284,58 @@ public final class Atualizador {
         var game = Path.of(args[0]);
         if (newer(game, args)) return;
         var how = args.length > 1 ? args[1] : "";
-        System.exit(switch (how) { case "--baixar" -> fetchOnly(game); case "--aplicar" -> later(game, Long.parseLong(args[2])); default -> before(game); });
+        System.exit(switch (how) { case "--baixar" -> fetchOnly(game); case "--aplicar" -> later(game, Long.parseLong(args[2])); case "--memoria" -> { memory(game, Long.parseLong(args[2])); yield 0; } default -> { int r = before(game); if (r == 0) try { tune(game); } catch (IOException | RuntimeException e) { System.err.println("Atualizador: memória sem ajuste: " + e); } yield r; } });
+    }
+
+    // ---- Memoria do jogo conforme o PC --------------------------------------------------------------------------------
+
+    /** Memoria do jogo em MB. PC de 8 GB (com o video tirando a parte dele) fica com 3.500; nunca mais que metade do que existe. */
+    static int memoryFor(long total) {
+        int want = total < 10_000 ? 3500 : total < 14_000 ? 4500 : 6000;
+        return (int) Math.max(3000, Math.min(want, total / 2));
+    }
+
+    private static long installed() { return ((com.sun.management.OperatingSystemMXBean) java.lang.management.ManagementFactory.getOperatingSystemMXBean()).getTotalMemorySize() >> 20; }
+
+    /** O instance.cfg fica ao lado da pasta do jogo. */
+    private static Path instance(Path game) { var up = game.toAbsolutePath().normalize().getParent(); return up == null ? null : up.resolve("instance.cfg"); }
+
+    /** Novo texto do instance.cfg, ou nulo quando nao ha o que mudar. So troca valor que o pacote escreveu: 8192 e 4096 de fabrica ou o ultimo que pusemos. */
+    static String tuned(String cfg, String ours, int want) {
+        var m = java.util.regex.Pattern.compile("(?m)^MaxMemAlloc=(\\d+)\\s*$").matcher(cfg);
+        if (!m.find()) return null;
+        String now = m.group(1);
+        if (now.equals(Integer.toString(want)) || !(now.equals("8192") || now.equals("4096") || now.equals(ours))) return null;
+        return cfg.substring(0, m.start(1)) + want + cfg.substring(m.end(1));
+    }
+
+    private static String ours(Path game) throws IOException { var f = game.resolve("floodborn/memoria.txt"); return Files.exists(f) ? Files.readString(f).trim() : ""; }
+
+    /** O Prism guarda os ajustes na cabeca e regrava o arquivo ao sair, entao a troca espera ele fechar. Vale a partir da proxima vez que o Prism abrir. */
+    private static void tune(Path game) throws IOException {
+        var cfg = instance(game);
+        if (cfg == null || !Files.exists(cfg) || tuned(Files.readString(cfg), ours(game), memoryFor(installed())) == null) return;
+        var prism = ProcessHandle.current().parent().orElse(null);
+        if (prism == null) return;
+        var self = Path.of(URI.create(Atualizador.class.getProtectionDomain().getCodeSource().getLocation().toString()));
+        new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "javaw.exe" : "java").toString(), "-Xmx12m", "-Xss256k", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1",
+            "-Dfloodborn.assumiu=true", "-cp", self.toString(), "floodborn.Atualizador", game.toAbsolutePath().toString(), "--memoria", Long.toString(prism.pid())).start();
+    }
+
+    private static void memory(Path game, long prism) throws Exception {
+        // Um so vigia por pasta: abrir o jogo cinco vezes nao deixa cinco esperando.
+        try (var f = FileChannel.open(game.resolve("floodborn/vigia"), StandardOpenOption.CREATE, StandardOpenOption.WRITE); var only = f.tryLock()) {
+            if (only == null) return;
+            var h = ProcessHandle.of(prism);
+            if (h.isPresent()) h.get().onExit().get();
+            pause(1500);
+            int want = memoryFor(installed());
+            var cfg = instance(game);
+            String text = tuned(Files.readString(cfg), ours(game), want);
+            if (text == null) return;
+            write(cfg, text);
+            write(game.resolve("floodborn/memoria.txt"), Integer.toString(want));
+        }
     }
 
     /** Uma versao mais nova deste programa, ja baixada, assume o lugar. */

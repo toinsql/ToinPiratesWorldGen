@@ -359,8 +359,8 @@ final class FbClient {
             if (i >= n) continue;
             float f = Mth.sin(now * .5f + i * 2.1f);
             FbDraw.glow(g, x, y - 4, 6 + f * .5f, 0xFF9A3C, a * .8f);
-            FbDraw.ring(g, x + f * .25f, y - 3.6f, 1.7f, SmpQuestHud.alpha(0xFFB648, a));
-            FbDraw.ring(g, x + f * .4f, y - 5.4f, 1, SmpQuestHud.alpha(0xFFE9A0, a));
+            FbDraw.disc(g, x + f * .25f, y - 3.6f, 1.7f, SmpQuestHud.alpha(0xFFB648, a));
+            FbDraw.disc(g, x + f * .4f, y - 5.4f, 1, SmpQuestHud.alpha(0xFFE9A0, a));
         }
     }
 

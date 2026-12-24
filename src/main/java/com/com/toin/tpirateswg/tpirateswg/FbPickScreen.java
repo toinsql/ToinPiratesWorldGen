@@ -73,8 +73,8 @@ final class FbPickScreen extends Screen {
         // Arco do cadeado: sobe quando abre.
         float open = done >= 0 ? SmpQuestHud.back((done + partial) / 8f) : 0;
         for (int side = -1; side <= 1; side += 2) { FbDraw.rect(g, side * 52 - 8, -104 - 16 * open, side * 52 + 8, (side < 0 ? -58 : -58 - 16 * open), 0xFF2A2C30); FbDraw.rect(g, side * 52 - 5, -104 - 16 * open, side * 52 + 3, -58 - (side > 0 ? 16 * open : 0), 0xFF9BA0A8); FbDraw.rect(g, side * 52 - 4, -104 - 16 * open, side * 52 - 1, -58 - (side > 0 ? 16 * open : 0), 0xFFD8DCE2); }
-        for (int i = 0; i < 40; i++) { double a = Math.PI * i / 39; float cx = (float) (Math.cos(a) * 52), cy = (float) (-104 - 16 * open - Math.sin(a) * 26); FbDraw.ring(g, cx, cy, 8, 0xFF2A2C30); }
-        for (int i = 0; i < 40; i++) { double a = Math.PI * i / 39; float cx = (float) (Math.cos(a) * 52), cy = (float) (-104 - 16 * open - Math.sin(a) * 26); FbDraw.ring(g, cx - .5f, cy - .5f, 5, 0xFF9BA0A8); FbDraw.ring(g, cx - 1.5f, cy - 1.8f, 2, 0xFFD8DCE2); }
+        for (int i = 0; i < 40; i++) { double a = Math.PI * i / 39; float cx = (float) (Math.cos(a) * 52), cy = (float) (-104 - 16 * open - Math.sin(a) * 26); FbDraw.disc(g, cx, cy, 8, 0xFF2A2C30); }
+        for (int i = 0; i < 40; i++) { double a = Math.PI * i / 39; float cx = (float) (Math.cos(a) * 52), cy = (float) (-104 - 16 * open - Math.sin(a) * 26); FbDraw.disc(g, cx - .5f, cy - .5f, 5, 0xFF9BA0A8); FbDraw.disc(g, cx - 1.5f, cy - 1.8f, 2, 0xFFD8DCE2); }
         FbDraw.image(g, "cadeado_" + kind, -100, -65, 200, 130, 0xFFFFFF, 1);
         // Pinos: mola em cima, pino embaixo. Preso = alinhado com a linha de corte.
         for (int i = 0; i < pins; i++) {

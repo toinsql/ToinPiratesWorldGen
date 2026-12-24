@@ -21,12 +21,63 @@ import net.neoforged.fml.loading.FMLPaths;
 final class SmpModels {
     record Cell(int x, int y, int z, BlockState state) {}
     record Companion(String name,int x,int y,int z) {}
-    record Model(int width, int length, Cell[] cells, int[] terrain, int[] rows, Companion[][] variants) {
+    /**
+     * Um modelo guarda um numero por bloco e a lista de blocos diferentes. As quatro viradas usam a mesma lista de posicoes, e o vetor de
+     * Cell que o resto do codigo le e montado na hora e solto quando falta memoria.
+     */
+    static final class Model {
+        private final int width, length, turn;
+        private final int[] at, terrain, rows;
+        private final char[] id;
+        private final BlockState[] states;
+        private final Companion[][] variants;
+        private java.lang.ref.SoftReference<Cell[]> open;
+
+        Model(int width,int length,Cell[] cells) { this(width,length,cells,null,null,new Companion[][]{new Companion[0]}); }
+
+        Model(int width,int length,Cell[] cells,int[] terrain,int[] rows,Companion[][] variants) {
+            this.width=width; this.length=length; this.terrain=terrain; this.rows=rows; this.variants=variants; turn=0;
+            at=new int[cells.length]; id=new char[cells.length];
+            var seen=new it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap<BlockState>(); seen.defaultReturnValue(-1);
+            var kinds=new java.util.ArrayList<BlockState>();
+            for(int n=0;n<cells.length;n++) {
+                var c=cells[n]; int x=c.x+128, y=c.y+512, z=c.z+128;
+                if((x&~1023)!=0 || (y&~2047)!=0 || (z&~1023)!=0) throw new IllegalArgumentException("Model cell out of range "+c);
+                int k=seen.getInt(c.state);
+                if(k<0) { k=kinds.size(); if(k>65535) throw new IllegalArgumentException("Model palette"); seen.put(c.state,k); kinds.add(c.state); }
+                at[n]=x|z<<10|y<<20; id[n]=(char)k;
+            }
+            states=kinds.toArray(BlockState[]::new);
+        }
+
+        private Model(Model from) {
+            width=from.length; length=from.width; turn=from.turn+1; at=from.at; id=from.id; terrain=null; rows=null; variants=new Companion[][]{new Companion[0]};
+            states=new BlockState[from.states.length];
+            for(int n=0;n<states.length;n++) states[n]=from.states[n].rotate(Rotation.CLOCKWISE_90);
+        }
+
+        int width() { return width; }
+        int length() { return length; }
+        int[] terrain() { return terrain; }
+        int[] rows() { return rows; }
+        Companion[][] variants() { return variants; }
+
+        // Medidas antes da virada: nas viradas impares largura e comprimento trocam.
+        private int x(int p) { int x=(p&1023)-128, z=(p>>>10&1023)-128; return switch(turn) { case 0 -> x; case 1 -> width-1-z; case 2 -> width-1-x; default -> z; }; }
+        private int z(int p) { int x=(p&1023)-128, z=(p>>>10&1023)-128; return switch(turn) { case 0 -> z; case 1 -> x; case 2 -> length-1-z; default -> length-1-x; }; }
+        private static int y(int p) { return (p>>>20)-512; }
+
+        Cell[] cells() {
+            var held=open; var got=held==null?null:held.get();
+            if(got!=null) return got;
+            got=new Cell[at.length];
+            for(int n=0;n<got.length;n++) got[n]=new Cell(x(at[n]),y(at[n]),z(at[n]),states[id[n]]);
+            open=new java.lang.ref.SoftReference<>(got);
+            return got;
+        }
+
         Companion[] companions(long salt) {
             return variants[Math.floorMod(salt,variants.length)];
-        }
-        Model(int width,int length,Cell[] cells) {
-            this(width,length,cells,null,null,new Companion[][]{new Companion[0]});
         }
         int heightAt(int dx,int dz) {
             int u=Math.clamp(dx+width/2,0,width-1);
@@ -45,14 +96,8 @@ final class SmpModels {
             }
             return sum/((r+1.)*(r+1.));
         }
-        Model clockwise() {
-            var rotated = new Cell[cells.length];
-            for (int i=0;i<cells.length;i++) {
-                var c=cells[i];
-                rotated[i]=new Cell(length-1-c.z,c.y,c.x,c.state.rotate(Rotation.CLOCKWISE_90));
-            }
-            return new Model(length,width,rotated);
-        }
+        Model clockwise() { return turn==3 ? rebuilt() : new Model(this); }
+        private Model rebuilt() { return new Model(new Model(width,length,cells())); }
     }
 
     static final class Placement {
@@ -69,11 +114,11 @@ final class SmpModels {
             int u=chunk.getPos().getMinBlockX()-x, v=chunk.getPos().getMinBlockZ()-z;
             if (u>=model.width || v>=model.length || u<=-16 || v<=-16) return;
             int first=model.rows==null?0:model.rows[Math.max(0,v)];
-            int end=model.rows==null?model.cells.length:model.rows[Math.min(model.length,v+16)];
+            int end=model.rows==null?model.at.length:model.rows[Math.min(model.length,v+16)];
             for (int n=first;n<end;n++) {
-                var c=model.cells[n];
-                if (c.x<u || c.x>=u+16 || c.z<v || c.z>=v+16) continue;
-                chunk.setBlockState(pos.set(x+c.x,y+c.y,z+c.z),c.state,false);
+                int p=model.at[n], cx=model.x(p), cz=model.z(p);
+                if (cx<u || cx>=u+16 || cz<v || cz>=v+16) continue;
+                chunk.setBlockState(pos.set(x+cx,y+Model.y(p),z+cz),model.states[model.id[n]],false);
             }
         }
     }
@@ -247,7 +292,7 @@ final class SmpModels {
                     var relief=tag.getIntArray("terrain");
                     if (relief.length!=dims[0]*dims[2]) throw new IOException(name+" invalid relief");
                     for(int h:relief) if(h<0||h>=dims[1]) throw new IOException(name+" height");
-                    var sorted=modelsByTurn[0].cells;
+                    var sorted=modelsByTurn[0].cells().clone();
                     java.util.Arrays.sort(sorted,java.util.Comparator.comparingInt(Cell::z));
                     int[] rows=new int[dims[2]+1];
                     for(var c:sorted) rows[c.z+1]++;

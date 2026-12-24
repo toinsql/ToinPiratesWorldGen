@@ -129,7 +129,7 @@ final class FbKingsClient {
         // Raios de sol girando devagar.
         for (int i = 0; i < 14; i++) { double r = i * Math.PI / 7 + t * .003, q = h * 1.3; FbDraw.line(g, w / 2f, sy, (float) (w / 2f + Math.cos(r) * q), (float) Math.min(line, sy + Math.sin(r) * q), h * .035f, SmpQuestHud.alpha(0xFFF0C0, .07f * sun * a)); }
         FbDraw.glow(g, w / 2f, sy, h * .6f, 0xFFD890, .75f * a);
-        FbDraw.ring(g, w / 2f, sy, h * .09f, SmpQuestHud.alpha(0xFFF6D8, a));
+        FbDraw.disc(g, w / 2f, sy, h * .09f, SmpQuestHud.alpha(0xFFF6D8, a));
         for (int i = 0; i < 6; i++) { float x = ((i * .37f + t * .00035f * (1 + i % 3)) % 1.3f - .15f) * w, y = h * (.08f + .07f * i); for (int j = 0; j < 4; j++) FbDraw.glow(g, x + j * 26 - 40, y + (j % 2) * 5, 26 + 7 * (j % 3), FbFx.mix(0x8A7AA8, 0xFFE9D0, sun), .22f * a); }
         g.fillGradient(0, (int) line, w, h, SmpQuestHud.alpha(FbFx.mix(low, deep, .45f), a), SmpQuestHud.alpha(deep, a));
         for (int i = 0; i < 30; i++) { float y = line + 2 + i * i * .15f + i, ww = (8 + i * 4f) * (.75f + .25f * Mth.sin(t * .07f + i * 1.9f)); if (y < h) FbDraw.rect(g, w / 2f - ww + 4 * Mth.sin(t * .04f + i), y, w / 2f + ww, y + 1 + i * .05f, SmpQuestHud.alpha(0xFFE2A8, .45f * a * (1 - i / 32f))); }

@@ -202,6 +202,7 @@ public class ModCommands {
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.argument("destino", StringArgumentType.word())
                                 .executes(context -> tpDestination(context.getSource(), StringArgumentType.getString(context, "destino")))))
+                .then(SmpPrepare.command())
                 .then(Commands.literal("diario").executes(context -> diary(context.getSource())))
                 .then(Commands.literal("tesouro").requires(s -> s.hasPermission(2)).executes(context -> treasure(context.getSource())))
                 .then(Commands.literal("clima").requires(s -> s.hasPermission(2))

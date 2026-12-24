@@ -41,7 +41,9 @@ final class SmpSkyClient {
 
     @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut event) { STARS.clear(); }
 
-    @SubscribeEvent static void render(RenderLevelStageEvent event) {
+    @SubscribeEvent static void render(RenderLevelStageEvent event) { FbProbe.begin(); sky(event); FbProbe.end("CEU NOSSO"); }
+
+    private static void sky(RenderLevelStageEvent event) {
         var mc = Minecraft.getInstance();
         if (mc.level == null || !SmpClimate.rules(mc.level)) return;
         boolean pack = SmpLodClient.shaderpack();

@@ -55,7 +55,7 @@ final class FbDeathScreen extends Screen {
         g.pose().scale(1.9f, 1.9f, 1);
         // Ate a hora certa ainda ha uma vela a mais acesa.
         FbClient.lives(g, 0, 0, out ? lives : lives + 1, ca);
-        if (out && age < 110) for (int i = 0; i < 6; i++) { float k = (age - 66) / 44f + i * .06f; if (k < 1) FbDraw.ring(g, (lives - 2) * 13 + 2.5f * Mth.sin(k * 7 + i), -4 - k * 15, 1 + k * 1.8f, SmpQuestHud.alpha(0xB8C4C8, .3f * (1 - k))); }
+        if (out && age < 110) for (int i = 0; i < 6; i++) { float k = (age - 66) / 44f + i * .06f; if (k < 1) FbDraw.disc(g, (lives - 2) * 13 + 2.5f * Mth.sin(k * 7 + i), -4 - k * 15, 1 + k * 1.8f, SmpQuestHud.alpha(0xB8C4C8, .3f * (1 - k))); }
         g.pose().popPose();
         String text = last ? "Sem vidas, você fica rondando o próprio corpo até alguém trazer a Âncora da Alma." : lives == 1 ? "Resta uma vida." : "Restam " + lives + " vidas.";
         FbDraw.wrap(g, text, FbDraw.BOOK, width / 2f - 140, height * .56f + 30, 280, 1, 11, 0xCFE6E4, FbDraw.ease((age - 74) / 16), true);

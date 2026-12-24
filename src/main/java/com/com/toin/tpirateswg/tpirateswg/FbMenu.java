@@ -299,10 +299,17 @@ final class FbMenu {
     private static final float AWAY = 1.3f, FOCUS = 1.16f, RISE = .135f / 1.02f;
 
     /** O navio do menu e vivo: os blocos sao desenhados a cada quadro, de popa em tres quartos, subindo e descendo na onda. */
+    private static String cruised;
+    private static long sailed;
+    private static float lookX, lookY;
+
     private static boolean cruise(String name, float time, float lx, float ly) {
         var key = name == null ? "" : name;
         var ship = SHIPS.computeIfAbsent(key, FbMenu::build).orElse(null);
         if (ship == null) return false;
+        // O casco balanca devagar: trinta desenhos por segundo bastam, e a agua em volta segue solta. Com o rato andando o navio acompanha na hora.
+        long beat = System.nanoTime();
+        if (FbTune.menu && deck != null && key.equals(cruised) && beat - sailed < 31_000_000L && Math.abs(lx - lookX) + Math.abs(ly - lookY) < .004f) return true;
         if (deck == null) {
             deck = new com.mojang.blaze3d.pipeline.TextureTarget(SW, SH, true, Minecraft.ON_OSX); deck.setClearColor(0, 0, 0, 0); deck.setFilterMode(org.lwjgl.opengl.GL11.GL_LINEAR);
             echo = new com.mojang.blaze3d.pipeline.TextureTarget(SW / 2, SH / 2, true, Minecraft.ON_OSX); echo.setClearColor(0, 0, 0, 0); echo.setFilterMode(org.lwjgl.opengl.GL11.GL_LINEAR);
@@ -349,6 +356,7 @@ final class FbMenu {
         stack.popMatrix();
         RenderSystem.applyModelViewMatrix();
         RenderSystem.restoreProjectionMatrix();
+        cruised = ok ? key : null; sailed = beat; lookX = lx; lookY = ly;
         return ok;
     }
 

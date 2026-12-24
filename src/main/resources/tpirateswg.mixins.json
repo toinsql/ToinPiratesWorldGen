@@ -54,7 +54,8 @@
     "ChartQuillMixin",
     "ChartCostMixin",
     "ChartSightMixin",
-    "SafeDiceMixin"
+    "SafeDiceMixin",
+    "FarRestMixin"
   ],
   "client": [
     "BackSlotScreenMixin",
@@ -81,7 +82,8 @@
     "RegionDayTimeMixin",
     "CapeMixin",
     "QuietToastMixin",
-    "QuietJadeMixin"
+    "QuietJadeMixin",
+    "SeaLightMixin"
   ],
   "injectors": {
     "defaultRequire": 1

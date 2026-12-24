@@ -86,11 +86,15 @@ final class FbDraw {
 
     /** Clarao redondo: a vinheta ao contrario. */
     static void glow(GuiGraphics g, float cx, float cy, float r, int rgb, float a) {
-        for (int i = 6; i >= 1; i--) { float k = r * i / 6f; ring(g, cx, cy, k, SmpQuestHud.alpha(rgb, 1) & 0xFFFFFF | Math.max(1, (int) (a * 255 * (7 - i) / 22)) << 24); }
+        if (a < .006f) return;
+        // Tudo num envio so: cada tira solta custava uma chamada inteira de video, e o clarao tem centenas delas.
+        g.drawManaged(() -> { for (int i = 6; i >= 1; i--) { float k = r * i / 6f; ring(g, cx, cy, k, SmpQuestHud.alpha(rgb, 1) & 0xFFFFFF | Math.max(1, (int) (a * 255 * (7 - i) / 22)) << 24); } });
     }
 
     /** Disco cheio, desenhado em faixas finas. */
-    static void ring(GuiGraphics g, float cx, float cy, float r, int argb) {
+    static void disc(GuiGraphics g, float cx, float cy, float r, int argb) { g.drawManaged(() -> ring(g, cx, cy, r, argb)); }
+
+    private static void ring(GuiGraphics g, float cx, float cy, float r, int argb) {
         var p = g.pose();
         p.pushPose();
         p.translate(cx, cy, 0);

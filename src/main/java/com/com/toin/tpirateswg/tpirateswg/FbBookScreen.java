@@ -313,7 +313,7 @@ final class FbBookScreen extends Screen {
             FbDraw.text(g, "Tempo aqui", FbDraw.SLANT, x + 2, y - 9, .85f, FbDraw.SEPIA, 1, false);
             for (int i = 0; i < sky.length; i++) {
                 int c = switch (sky[i]) { case 3 -> 0x4A3A6A; case 2 -> 0x4A7AA0; case 1 -> 0xA8A49A; default -> 0xD8A040; };
-                FbDraw.ring(g, x + 7 + i * 9.4f, y + 5, 3.4f, 0xFF000000 | c);
+                FbDraw.disc(g, x + 7 + i * 9.4f, y + 5, 3.4f, 0xFF000000 | c);
                 if (sky[i] >= 2) for (int k = -1; k <= 1; k++) FbDraw.line(g, x + 7 + i * 9.4f + k * 2, y + 9, x + 6 + i * 9.4f + k * 2, y + 12, .6f, 0xFF000000 | c);
             }
         }
@@ -393,7 +393,7 @@ final class FbBookScreen extends Screen {
             for (int i = 0; i < 8; i++) {
                 float x = lx() + 3 + i * 14, y = top + 76;
                 int n = i;
-                FbDraw.ring(g, x + 5, y + 5, color == i ? 6 : 5, 0xFF3A2218); FbDraw.ring(g, x + 5, y + 5, color == i ? 4.6f : 4.2f, 0xFF000000 | COLORS[i]);
+                FbDraw.disc(g, x + 5, y + 5, color == i ? 6 : 5, 0xFF3A2218); FbDraw.disc(g, x + 5, y + 5, color == i ? 4.6f : 4.2f, 0xFF000000 | COLORS[i]);
                 hots.add(new Hot(x - 1, y - 1, 13, 13, () -> color = n));
                 if (sign == i) FbDraw.rect(g, x - 1, y + 27, x + 11, y + 28, 0xFF9C2F2A);
                 FbDraw.image(g, SIGNS[i], x, y + 16, 10, 10, i < 2 ? FbDraw.INK : 0xFFFFFF, sign == i ? 1 : .55f);

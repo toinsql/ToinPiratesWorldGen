@@ -128,7 +128,7 @@ final class FbRemoteQa {
             case "botao" -> { for (var w : java.util.List.copyOf(mc.screen.children())) if (w instanceof net.minecraft.client.gui.components.AbstractButton b && b.getMessage().getString().matches(v)) { b.onPress(); break; } }
             case "clique" -> { var p = v.split(" "); double x = Double.parseDouble(p[0]) * mc.screen.width, y = Double.parseDouble(p[1]) * mc.screen.height; mc.screen.mouseClicked(x, y, 0); mc.screen.mouseReleased(x, y, 0); }
             case "digita" -> { for (char c : v.toCharArray()) mc.screen.charTyped(c, 0); }
-            case "opcao" -> { var p = v.split(" "); if (p[0].equals("dist")) mc.options.renderDistance().set(Integer.parseInt(p[1])); if (p[0].equals("part")) mc.options.particles().set(net.minecraft.client.ParticleStatus.byId(Integer.parseInt(p[1]))); if (p[0].equals("sim")) mc.options.simulationDistance().set(Integer.parseInt(p[1])); }
+            case "opcao" -> { var p = v.split(" "); if (p[0].equals("dist")) mc.options.renderDistance().set(Integer.parseInt(p[1])); if (p[0].equals("part")) mc.options.particles().set(net.minecraft.client.ParticleStatus.byId(Integer.parseInt(p[1]))); if (p[0].equals("vsync")) mc.options.enableVsync().set(p[1].equals("1")); if (p[0].equals("fps")) mc.options.framerateLimit().set(Integer.parseInt(p[1])); if (p[0].equals("graficos")) mc.options.graphicsMode().set(net.minecraft.client.GraphicsStatus.byId(Integer.parseInt(p[1]))); if (p[0].equals("sim")) mc.options.simulationDistance().set(Integer.parseInt(p[1])); }
             case "fichas" -> log("fichas " + SmpTileRepair.fixed);
             case "estado" -> {
                 var s = mc.getSingleplayerServer(); var l = mc.level; var p = mc.player;
@@ -260,6 +260,24 @@ final class FbRemoteQa {
                 }
             }
             case "perfil" -> profile(Integer.parseInt(v));
+            // mede <nome> [segundos] [amostras]: numeros da cena e, com o terceiro numero, onde cliente e servidor gastam o tempo.
+            case "mede" -> { var a = v.split(" "); var done = new java.util.concurrent.atomic.AtomicBoolean(); quick = true; until = done::get; int extra = a.length > 2 ? Integer.parseInt(a[2]) : 0;
+                FbProbe.run(a[0], a.length > 1 ? Integer.parseInt(a[1]) : 10, () -> { if (extra == 0) { done.set(true); return; } var s = mc.getSingleplayerServer(); if (s != null) FbProbe.sample(s.getRunningThread(), a[0] + "_servidor", extra, null); FbProbe.sample(Thread.currentThread(), a[0] + "_cliente", extra, () -> done.set(true)); }); }
+            // mar <x> <z>: alto-mar perto do ponto, com o maior numero de ilhas ao longe e nenhuma em cima.
+            case "mar" -> { arrived = false; until = () -> arrived && mc.player != null && mc.level.hasChunkAt(mc.player.blockPosition()); var a = v.split(" "); int ox = Integer.parseInt(a[0]), oz = Integer.parseInt(a[1]); var s = mc.getSingleplayerServer(); s.execute(() -> {
+                var level = s.overworld(); var chart = ((NaturalChunkGenerator) level.getChunkSource().getGenerator()).naturalBiomes().chart(); var all = chart.sites().filter(q -> Math.abs(q.island().x()) < 40000).toList();
+                int bx = ox, bz = oz, best = -1; double yaw = 0;
+                for (int x = ox - 3000; x <= ox + 3000; x += 100) for (int z = oz - 3000; z <= oz + 3000; z += 100) {
+                    int n = 0; double near = 1e9, to = 0;
+                    for (var q : all) { double d = Math.hypot(q.island().x() - x, q.island().z() - z) - q.island().radius(); if (d < near) { near = d; to = Math.toDegrees(Math.atan2(q.island().z() - z, q.island().x() - x)) - 90; } if (d < 1000) n++; }
+                    if (near > 230 && n > best) { best = n; bx = x; bz = z; yaw = to; }
+                }
+                float w = (float) yaw; log("mar " + bx + " " + bz + " ilhas " + best + " olhar " + (int) yaw); s.getPlayerList().getPlayers().getFirst().teleportTo(level, bx + .5, 72, bz + .5, w, 0); mc.execute(() -> look = new float[]{w, 0}); arrived = true; }); }
+            // troca <chave> <0|1>: liga e desliga uma economia para medir com e sem, sem fechar o jogo.
+            case "troca" -> { var a = v.split(" "); log(FbTune.set(a[0], a[1].equals("1"))); }
+            case "memoria" -> FbProbe.memory(v);
+            case "despejo" -> FbProbe.dump(v);
+            case "no_menu" -> { if (mc.getOverlay() != null || !(mc.screen instanceof FbMenuScreen)) { TODO.addFirst(op); wait = 20; pass(mc); } }
             case "menu" -> mc.setScreen(new FbMenuScreen());
             case "livro" -> { FbBookScreen.shown = v.isEmpty() ? -1 : Integer.parseInt(v); mc.setScreen(new FbBookScreen()); }
             // Espera chegar perto de um ponto, com o chao embaixo ja carregado.

@@ -47,14 +47,14 @@ final class FbTheftScreen extends Screen {
             float k = i / 96f, a = angle(k);
             boolean gold = k >= from && k <= from + zone;
             float x = cx + Mth.cos(a) * r, y = cy + Mth.sin(a) * r;
-            if (pass == 0) FbDraw.ring(g, x, y, gold ? 4.6f : 3.4f, SmpQuestHud.alpha(0x120C10, in * .9f));
-            else FbDraw.ring(g, x, y, gold ? 3.2f : 1.8f, SmpQuestHud.alpha(gold ? result == 0 ? 0x8A7440 : FbDraw.GOLD : 0x6E5A48, in));
+            if (pass == 0) FbDraw.disc(g, x, y, gold ? 4.6f : 3.4f, SmpQuestHud.alpha(0x120C10, in * .9f));
+            else FbDraw.disc(g, x, y, gold ? 3.2f : 1.8f, SmpQuestHud.alpha(gold ? result == 0 ? 0x8A7440 : FbDraw.GOLD : 0x6E5A48, in));
         }
         float k = Mth.clamp(t / time, 0, 1), a = angle(k), x = cx + Mth.cos(a) * r, y = cy + Mth.sin(a) * r;
         int c = result == 1 ? 0x9FE07A : result == 0 ? 0xE0644F : FbDraw.CREAM;
         FbDraw.glow(g, x, y, 13, c, in * .8f);
-        FbDraw.ring(g, x, y, 5, SmpQuestHud.alpha(0x2A1A14, in));
-        FbDraw.ring(g, x, y, 3.6f, SmpQuestHud.alpha(c, in));
+        FbDraw.disc(g, x, y, 5, SmpQuestHud.alpha(0x2A1A14, in));
+        FbDraw.disc(g, x, y, 3.6f, SmpQuestHud.alpha(c, in));
         FbDraw.image(g, "f_ladrao", cx - 11, cy - 13, 22, 22, 0xFFFFFF, in * .35f);
         FbDraw.center(g, result == 1 ? "Peguei" : result == 0 ? "Escapou" : "Clique no dourado", FbDraw.PIRATE, cx, cy + r + 8, 1.05f, c, in, true);
     }

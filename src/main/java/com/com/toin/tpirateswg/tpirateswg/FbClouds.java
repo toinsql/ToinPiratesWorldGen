@@ -322,7 +322,9 @@ public final class FbClouds {
         if (SmpLodClient.shaderpack()) return FbPackClouds.active(); // desenhadas depois da imagem do pacote
         if (cx < -47000) return true;
         // Dentro da fumaca do vulcao nao ha ceu nenhum.
+        FbProbe.begin();
         draw(level, view, projection, partial, cx, cy, cz, false, 1 - Math.min(1, SmpVolcanoSmokeClient.strength() * 1.6f));
+        FbProbe.end("NUVENS");
         return true;
     }
 
