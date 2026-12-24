@@ -427,7 +427,7 @@ public class ModCommands {
                 tx = bx; tz = bz; ty = by + 1;
             }
             final int fx = tx, fy = ty, fz = tz;
-            player.teleportTo(level, tx + 0.5, ty, tz + 0.5, player.getYRot(), player.getXRot());
+            SmpForesight.travel(player, level, fx, fz, () -> player.teleportTo(level, fx + 0.5, fy, fz + 0.5, player.getYRot(), player.getXRot()));
             source.sendSuccess(() -> Component.literal("§aTeleportado para §e" + dest + " §f(" + fx + ", " + fy + ", " + fz + ")"), false);
             return 1;
         } catch (Exception e) {

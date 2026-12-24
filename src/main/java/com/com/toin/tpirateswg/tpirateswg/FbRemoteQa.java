@@ -51,17 +51,26 @@ final class FbRemoteQa {
         worker.start();
     }
 
+    private static int idle, held;
+    private static float[] look;
+    private static java.util.function.BooleanSupplier until;
     static void log(String s) { com.mojang.logging.LogUtils.getLogger().warn("ROTEIRO | {}", s); }
 
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
         if (FILE.isEmpty()) return;
         var mc = Minecraft.getInstance();
+        // O teste nao prende o mouse de quem esta usando o computador, nem deixa o mouse mexer na camera.
+        if (mc.mouseHandler.isMouseGrabbed() && !mc.options.keyAttack.isDown()) mc.mouseHandler.releaseMouse();
+        if (look != null && mc.player != null) { mc.player.setYRot(look[0]); mc.player.setXRot(look[1]); mc.player.yRotO = look[0]; mc.player.xRotO = look[1]; }
         if (++clock % 10 == 0) try {
             Path p = Path.of(FILE);
             if (Files.exists(p)) { var all = Files.readAllLines(p); for (; read < all.size(); read++) if (!all.get(read).isBlank()) TODO.add(all.get(read).strip()); }
         } catch (Exception x) { log(x.toString()); }
-        if (wait > 0) { wait--; return; }
-        while (wait == 0 && !TODO.isEmpty()) {
+        if (wait > 0) { wait--; idle = 0; return; }
+        if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < 2400) return; log("chegou em " + held + " ticks"); until = null; held = 0; wait = 20; return; }
+        // Sem mais nada para fazer, devolve a vez a quem esta na fila.
+        if (!TODO.isEmpty()) idle = 0; else if (read > 0 && ++idle == 100) { log("fim do roteiro"); mc.stop(); return; }
+        while (wait == 0 && until == null && !TODO.isEmpty()) {
             String[] a = TODO.poll().split(" ", 2); String v = a.length > 1 ? a[1] : "";
             try { run(mc, a[0], v); log("ok " + a[0] + " " + v); } catch (Throwable x) { log("FALHA " + a[0] + " " + v + " " + x); }
         }
@@ -77,12 +86,13 @@ final class FbRemoteQa {
             case "dentro" -> { if (mc.player == null || mc.level == null) { TODO.addFirst(op); wait = 10; } }
             case "cmd" -> mc.player.connection.sendCommand(v);
             case "op" -> { var s = mc.getSingleplayerServer(); s.execute(() -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), v)); }
+            case "livre" -> look = null;
             case "foto" -> Screenshot.grab(mc.gameDirectory, "r_" + v + ".png", mc.getMainRenderTarget(), c -> {});
             case "camera" -> mc.options.setCameraType(CameraType.values()[Integer.parseInt(v)]);
             case "hud" -> mc.options.hideGui = v.equals("0");
-            case "olha" -> { var p = v.split(" "); mc.player.setYRot(Float.parseFloat(p[0])); mc.player.setXRot(Float.parseFloat(p[1])); mc.player.yRotO = mc.player.getYRot(); mc.player.xRotO = mc.player.getXRot(); }
+            case "olha" -> { var p = v.split(" "); look = new float[]{Float.parseFloat(p[0]), Float.parseFloat(p[1])}; mc.player.setYRot(Float.parseFloat(p[0])); mc.player.setXRot(Float.parseFloat(p[1])); mc.player.yRotO = mc.player.getYRot(); mc.player.xRotO = mc.player.getXRot(); }
             case "slot" -> mc.player.getInventory().selected = Integer.parseInt(v);
-            case "tecla" -> { var p = v.split(" "); for (KeyMapping k : mc.options.keyMappings) if (k.getName().equals(p[0])) { if (p.length > 1) k.setDown(p[1].equals("1")); else KeyMapping.click(k.getKey()); } }
+            case "tecla" -> { var p = v.split(" "); if (v.equals("key.attack 1")) mc.mouseHandler.grabMouse(); for (KeyMapping k : mc.options.keyMappings) if (k.getName().equals(p[0])) { if (p.length > 1) k.setDown(p[1].equals("1")); else KeyMapping.click(k.getKey()); } }
             case "fecha" -> { if (mc.screen != null) mc.screen.onClose(); }
             case "tela" -> log("tela " + mc.screen + (mc.screen == null ? "" : " " + mc.screen.getTitle().getString()));
             case "botao" -> { for (var w : java.util.List.copyOf(mc.screen.children())) if (w instanceof net.minecraft.client.gui.components.AbstractButton b && b.getMessage().getString().matches(v)) { b.onPress(); break; } }
@@ -123,7 +133,10 @@ final class FbRemoteQa {
             }
             case "perfil" -> profile(Integer.parseInt(v));
             case "menu" -> mc.setScreen(new FbMenuScreen());
-            case "livro" -> mc.setScreen(new FbBookScreen());
+            case "livro" -> { FbBookScreen.shown = v.isEmpty() ? -1 : Integer.parseInt(v); mc.setScreen(new FbBookScreen()); }
+            // Espera chegar perto de um ponto, com o chao embaixo ja carregado.
+            case "chega" -> { var a = v.split(" "); int cx = Integer.parseInt(a[0]), cz = Integer.parseInt(a[1]); until = () -> mc.player != null && Math.hypot(mc.player.getX() - cx, mc.player.getZ() - cz) < 90 && mc.level.hasChunkAt(mc.player.blockPosition()); }
+            case "sair_daqui" -> { double x0 = mc.player.getX(), z0 = mc.player.getZ(); until = () -> mc.player != null && Math.hypot(mc.player.getX() - x0, mc.player.getZ() - z0) > 300 && mc.level.hasChunkAt(mc.player.blockPosition()); }
             case "sai" -> mc.stop();
             default -> log("ordem desconhecida " + op);
         }

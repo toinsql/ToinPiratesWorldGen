@@ -201,6 +201,7 @@ final class FbPortScreen extends Screen {
         Direction bow;
         int line;
         boolean arrow, sea = true;
+        private static final net.minecraft.resources.ResourceLocation WHITE = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "textures/misc/branco.png");
         private LevelLightEngine dark;
         private final int color;
         private final float cx, cy, cz, size;
@@ -273,6 +274,8 @@ final class FbPortScreen extends Screen {
             var view = new Matrix4f(RenderSystem.getModelViewMatrix()).mul(p.last().pose());
             mesh.forEach((type, vb) -> {
                 type.setupRenderState();
+                // A hora do mundo nao escurece a miniatura.
+                RenderSystem.setShaderTexture(2, WHITE);
                 var shader = RenderSystem.getShader();
                 if (shader != null) {
                     if (shader.CHUNK_OFFSET != null) shader.CHUNK_OFFSET.set(0f, 0f, 0f);

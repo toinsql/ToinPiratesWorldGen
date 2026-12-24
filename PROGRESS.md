@@ -1957,3 +1957,16 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **Automação do GitHub:** o manifesto é refeito a cada mudança enviada à `main`. Rodou sem erro na publicação.
 - **Não testado:** importar o ZIP pela janela do Prism (a instância do autor não foi tocada), lançadores que não sejam o Prism, servidor dedicado com o pacote completo, 9 dos 11 tipos de missão jogados até o fim, porte das frutas em servidor dedicado.
 - **Provisório:** quatro cascos do porto, até o autor enviar os dele em `/floodborn navios`.
+
+### Correção de bugs e acabamento (23/12, noite) · pedido em `docs/smp/PEDIDO_CORRECOES.md`
+
+- **Lag do servidor:** Real Dominada de 346 para 14,8 ms por tique (folhas caindo, seletores com NBT e aglomeração de bichos). Depois, dois achados de fundo: `hasChunk` dizia "carregado" para chunk ainda não gerado e mods como o Sable Seas liam um bloco em seguida, parando o servidor inteiro (`ChunkWaitMixin`).
+- **Limbo do Inferno:** um bicho nascendo durante a geração pedia chunk pronto e travava para sempre (`SmpChunkWait`). Descida em sobrevivência completa.
+- **Quedas do jogo achadas nos testes:** capa do jogador sem textura (`CapeMixin`) e sorteio do mundo usado por duas linhas de execução (`SafeDiceMixin`). As duas podiam atingir qualquer jogador.
+- **Mãos:** violão no colo em primeira pessoa e atravessado no corpo em terceira; gazua plana presa no punho. Funciona com o Punchy.
+- **Nuvens com Photon:** voltaram a aparecer. Mar distante não fica mais com faixa escura no pôr do sol.
+- **Menu, horizonte e morte:** fotos do jogo com o Photon animadas por shader, navio de blocos em 3D refletido na água. `FbMenu.paint`, `menu.fsh`, `fundo.fsh`.
+- **Batalha final:** `tools/fb_divindade.py` gera o modelo; `FbJuice` cuida de tremor, clarão, céu de tempestade e raios.
+- **Pátio de Testes:** `/teste` (código em `FbPatio`).
+- **Primeira visita a Campos de Trevo:** o servidor parava 104 s porque o planejador da costa media dezenas de milhares de colunas com a pessoa já lá. Agora: relevo medido fica guardado no mundo (`SmpGround`, arquivo `tpirateswg_relevo.bin`), a ilha é preparada de longe por um único chunk (`SmpForesight`), lote reprovado para de ser medido, e `/pirates tp` só leva a pessoa quando o chão existe. Medido: 41 s com o servidor andando.
+- **Troca de mundo no mesmo jogo:** alarmes, prisões e recargas do mundo anterior vazavam para o seguinte (`FbReset`).

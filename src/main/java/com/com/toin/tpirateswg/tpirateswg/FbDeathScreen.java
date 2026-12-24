@@ -38,9 +38,11 @@ final class FbDeathScreen extends Screen {
         sinking(g, in * (1 - FbDraw.ease((age - 190) / 160)), deep);
         // Bolhas do jogo: sobem do peito e das laterais, balancando.
         for (int i = 0; i < 40; i++) {
-            float seed = (i * 7919 % 997) / 997f, sp = .5f + seed * 1.1f, rise = (age * sp + seed * 900) % (height + 60), y = height + 20 - rise;
+            float seed = (i * 7919 % 997) / 997f, sp = .5f + seed * 1.1f, rise = (age * sp + seed * 900) % (height + 60);
             boolean own = i < 14 && age < 210;
-            float x = (own ? width * .5f + (seed - .5f) * 46 : (i * 6271 % 991) / 991f * width) + 5 * Mth.sin(age * .06f + i), r = 3 + (i % 4) * 1.6f + (own ? 1 : 0);
+            // As da pessoa saem do peito; as outras, do fundo.
+            float y = own ? height * (.14f + .56f * deep) - rise % (height * .5f) : height + 20 - rise;
+            float x = (own ? width * .77f + (seed - .5f) * 46 : (i * 6271 % 991) / 991f * width) + 5 * Mth.sin(age * .06f + i), r = 3 + (i % 4) * 1.6f + (own ? 1 : 0);
             bubble(g, x, y, r, (own ? .75f : .42f) * in * Math.min(1, (height + 20 - y) / 30) * (1 - .5f * deep));
         }
         float cy = height * .27f, a = FbDraw.ease((age - 18) / 26);
@@ -102,8 +104,9 @@ final class FbDeathScreen extends Screen {
         m.hat.copyFrom(m.head); m.rightSleeve.copyFrom(m.rightArm); m.leftSleeve.copyFrom(m.leftArm); m.rightPants.copyFrom(m.rightLeg); m.leftPants.copyFrom(m.leftLeg); m.jacket.copyFrom(m.body);
         var p = g.pose();
         p.pushPose();
-        float size = height * (.36f - .17f * deep) * .5f;
-        p.translate(width * .5f, height * (.18f + .44f * deep), 100);
+        float size = height * (.46f - .16f * deep) * .5f;
+        // Ao lado do texto e atras dele.
+        p.translate(width * .77f + 6 * Mth.sin(age * .02f), height * (.14f + .56f * deep), -900);
         p.scale(size, size, -size);
         p.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-16 + 5 * flow));
         p.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-38));

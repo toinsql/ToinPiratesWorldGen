@@ -49,3 +49,13 @@ Agora bugs gerais:
 Aprimore cada detalhezinho minimo que precisa ser aprimorado no servidor. tem que ter uma gameplay extremamente boa e satisfatoria, que de cada vez mais vontade de jogar. caso eu nao tenha mais nenhuma correção, proximo passo é a otimização geral do modpack.
 Faça uma área de testes que eu entro com comandos e essa área pode me levar pra outros lugares pra eu fazer testes pra eu testar tudo e ve se to de acordo. Também me diga as melhores ilhas que vc me recomenda pra eut estar.
 Me surpreenda.
+
+## Falas durante o trabalho
+
+- "A imagem do horizonte deve ser igual a anterior, só simule. Um por do sol que vai subindo quanto mais horizonte e um barquinho que quanto mais horizonte maior o navio"
+- "E veja se o menu tá otimizado. Não é pra ser o minecraft de verdade, apenas um gif com uma qualidade alta."
+- "tipo um gif na vdd. deve ser simulado mas o menu não deve rodar o jogo literalmente com shaders pq isso seria muito pesado."
+- "Deixa a nuvem do horizonte mais parecida com as nuvens do nosso mod"
+- "E não é pra apenas aumentar o tamanho do navio, é pra colocar navios diferentes, cada vez maior."
+- "E faça as pegadas também contarem quando o jogador so da um toquinho no chao, contando que toque no chao e ande um pouquinhozinho. Pra quando o jogador andar pulando ainda ter pegadas, pq atualmente ta sem pegadas."
+- "E também faça os seus clientes de teste durarem menos, pq ta mt tempo sem fazer nada e o outro projeto também precisa ser testado. Continue trabalhando, mas com essas coisas na cabeça"

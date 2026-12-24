@@ -50,6 +50,7 @@ final class FbFx {
     private record Print(UUID ship, Vec3 at, float yaw, boolean left, float loud, int tint, long born) {}
     private static final ArrayDeque<Print> PRINTS = new ArrayDeque<>();
     private static final Map<Integer, Vec3> LAST = new HashMap<>();
+    private static final java.util.Set<Integer> ALOFT = new java.util.HashSet<>();
     private static final Map<Integer, Boolean> FOOT = new HashMap<>();
     private static List<Vec3> arc = List.of();
     private static boolean lands;
@@ -117,14 +118,17 @@ final class FbFx {
         long now = mc.level.getGameTime();
         while (!PRINTS.isEmpty() && now - PRINTS.peekFirst().born > 180) PRINTS.removeFirst();
         for (var p : mc.level.players()) {
-            if (!p.onGround() || p.isSpectator() || p.isInvisible() || p.isInWater() || p.isPassenger() || p.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition()) > 48 * 48) { LAST.remove(p.getId()); continue; }
+            if (p.isSpectator() || p.isInvisible() || p.isInWater() || p.isPassenger() || p.getAbilities().flying || p.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition()) > 48 * 48) { LAST.remove(p.getId()); ALOFT.remove(p.getId()); continue; }
+            // No ar guarda o ultimo passo: quem anda pulando so encosta um instante, e esse toque tambem marca.
+            if (!p.onGround()) { ALOFT.add(p.getId()); continue; }
+            boolean landed = ALOFT.remove(p.getId());
             if (role(p, Role.LADRAO) || p.getItemBySlot(EquipmentSlot.FEET).isEmpty() && p.isCrouching()) continue;
             var ship = ModList.get().isLoaded("sable") ? Decks.of(p) : null;
             var at = ship == null ? p.position() : Decks.local(p);
             var last = LAST.get(p.getId());
-            if (last == null || last.distanceToSqr(at) > 36) { LAST.put(p.getId(), at); continue; }
+            if (last == null || last.distanceToSqr(at) > 100) { LAST.put(p.getId(), at); continue; }
             double d = at.subtract(last).horizontalDistance();
-            if (d < (p.isSprinting() ? 1.15 : .72)) continue;
+            if (d < (landed ? .08 : p.isSprinting() ? 1.15 : .72)) continue;
             LAST.put(p.getId(), at);
             var under = ship == null ? mc.level.getBlockState(p.getOnPos()) : net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState();
             boolean soft = under.is(net.minecraft.tags.BlockTags.SAND) || under.is(net.minecraft.tags.BlockTags.DIRT) || under.is(net.minecraft.tags.BlockTags.SNOW) || under.is(net.minecraft.world.level.block.Blocks.GRAVEL) || under.is(net.minecraft.world.level.block.Blocks.MUD);

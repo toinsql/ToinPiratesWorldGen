@@ -43,6 +43,7 @@ vec3 hour(vec3 night, vec3 dusk, vec3 day) {
 // Navio em volta do pe dele; y para cima, em alturas de tela.
 vec4 ship(vec2 q) {
     if (Fade.z < 0.5) return vec4(0.0);
+    q.x += 0.012 * q.y * q.y * sin(Time * 0.7);
     vec2 uv = q / (SHEET * 1.02 * Place.y) + vec2(0.5, ROW);
     if (uv.x < 0.002 || uv.x > 0.998 || uv.y < 0.002 || uv.y > 0.998) return vec4(0.0);
     return textureLod(Sampler1, uv, 0.0);

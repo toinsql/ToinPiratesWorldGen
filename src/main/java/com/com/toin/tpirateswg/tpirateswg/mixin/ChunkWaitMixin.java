@@ -27,4 +27,15 @@ public abstract class ChunkWaitMixin {
         var ready = holder == null ? null : holder.getChunkIfPresent(status);
         cir.setReturnValue(ready != null || !load ? ready : SmpChunkWait.blank(level, x, z));
     }
+
+    /**
+     * "Esta carregado?" no jogo so diz que alguem pediu o chunk. Varios mods perguntam isso e leem um bloco em seguida, e o servidor
+     * inteiro para ate o terreno nascer: era o tranco ao chegar em mar novo. Aqui a resposta e sobre o chunk pronto.
+     */
+    @Inject(method = "hasChunk", at = @At("RETURN"), cancellable = true)
+    private void tpirateswg$really(int x, int z, CallbackInfoReturnable<Boolean> cir) {
+        if (!cir.getReturnValue() || Thread.currentThread() != mainThread) return;
+        var holder = getVisibleChunkIfPresent(net.minecraft.world.level.ChunkPos.asLong(x, z));
+        if (holder != null && holder.currentlyLoading == null && holder.getChunkIfPresent(ChunkStatus.FULL) == null) cir.setReturnValue(false);
+    }
 }

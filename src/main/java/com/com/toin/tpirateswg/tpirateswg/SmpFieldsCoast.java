@@ -70,10 +70,13 @@ final class SmpFieldsCoast {
             for(int n:tile) {
                 var lot=lots.get(n);
                 int lo=320, hi=-64;
+                // Reprovado nao volta atras: para de medir assim que passa do limite.
+                sample:
                 for(int u:new int[]{-7,0,7})for(int v:new int[]{-8,0,8}) {
                     int h=local.at(lot.x()+u,lot.z()+v);
                     lo=Math.min(lo,h);
                     hi=Math.max(hi,h);
+                    if(lo<65 || hi>135 || hi-lo>3)break sample;
                 }
                 if(lo<65 || hi>135 || hi-lo>3)continue;
                 results[n]=new Candidate(new SmpRoutes.Site("campos_barn",lot.x(),hi-1,lot.z(),0,model),hi-lo,lot.shore());

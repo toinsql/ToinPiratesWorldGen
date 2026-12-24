@@ -24,6 +24,7 @@ final class SmpRouteHeights {
     /** Altura preliminar por quarto de chunk. O jogo a refaz em cada NoiseChunk, e e ela que custa caro. */
     private final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap preliminary=new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
     private final int width;
+    private final SmpGround ground;
 
     SmpRouteHeights(NaturalChunkGenerator generator, LevelHeightAccessor level, RandomState random) {
         this.generator=generator;
@@ -32,11 +33,21 @@ final class SmpRouteHeights {
         settings=generator.generatorSettings().value();
         noise=settings.noiseSettings().clampToHeightAccessor(level);
         width=noise.getCellWidth();
+        ground=SmpGround.of(random);
     }
 
     int at(int x,int z) {
-        if(SmpTerrain.custom(generator.naturalBiomes(),x,z))
-            return generator.getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1;
+        int known=ground.get(x,z);
+        if(SmpTerrain.custom(generator.naturalBiomes(),x,z)) {
+            if(known!=SmpGround.NONE)return known;
+            known=generator.getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,level,random)-1;
+            ground.put(x,z,known);
+            return known;
+        }
+        if(known!=SmpGround.NONE) {
+            double changed=SmpRemake.height(generator.naturalBiomes(),x,z,known);
+            return Double.isNaN(changed) ? known : (int)Math.floor(changed);
+        }
         int u=Math.floorMod(x,width), v=Math.floorMod(z,width);
         var grid=cells.get(ChunkPos.asLong(x-u,z-v));
         if(grid==null) {
@@ -72,6 +83,11 @@ final class SmpRouteHeights {
             var grid=new int[width*width];
             for(int v=0;v<width;v++)for(int u=0;u<width;u++)grid[v*width+u]=floor[(b*width+v)*size+a*width+u];
             cells.putIfAbsent(ChunkPos.asLong(x0+a*width,z0+b*width),grid);
+            for(int v=0;v<width;v++)for(int u=0;u<width;u++) {
+                int px=x0+a*width+u, pz=z0+b*width+v;
+                // Chao proprio da ilha nao vem do ruido: cada um guarda o seu.
+                if(!SmpTerrain.custom(generator.naturalBiomes(),px,pz))ground.put(px,pz,grid[v*width+u]);
+            }
         }
     }
 

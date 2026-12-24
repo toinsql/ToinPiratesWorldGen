@@ -97,7 +97,7 @@ final class FbMenuScreen extends TitleScreen {
         var skin = FbSkinsClient.mine();
         FbDraw.rect(g, x - 1, y + 3 * s, x + 31 * s, y + 35 * s, SmpQuestHud.alpha(0xE9C78E, .9f * a));
         if (a > .5f) FbDraw.face(g, skin.texture(), x, y + 4 * s, 30 * s);
-        FbDraw.text(g, who, FbDraw.BOOK, x + 38 * s, y + 3 * s, s, 0xF6E7CB, a, true);
+        FbDraw.text(g, who, FbDraw.BOOK, x + 38 * s, y + .5f * s, s, 0xF6E7CB, a, true);
         if (!last.chosen()) { FbDraw.text(g, "Ninguém ainda conhece esse nome.", FbDraw.SLANT, x + 38 * s, y + 16 * s, .95f * s, 0xE4C3A2, a, true); return; }
         var title = last.title();
         FbDraw.text(g, title.label, FbDraw.PIRATE, x + 38 * s, y + 13 * s, 1.35f * s, 0xFFD27A, a, true);

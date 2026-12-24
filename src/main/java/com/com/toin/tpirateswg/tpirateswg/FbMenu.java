@@ -158,6 +158,10 @@ final class FbMenu {
 
     // ---- Desenho -------------------------------------------------------------------------------------------------------------------
 
+    private static ShaderInstance horizon;
+    private static String drawn, framed;
+    private static float lit;
+    private static long painted;
     private static final String[] HOURS = {"menu_mar_noite", "menu_mar", "menu_mar_dia"};
 
     /** O mar do menu acompanha o relogio de quem joga. */
@@ -172,22 +176,46 @@ final class FbMenu {
         paint(mc.getMainRenderTarget(), null, clock(), .5f + .2f * Math.min(wide, 2) / wide, 1, lx, ly, light, dark);
     }
 
-    /** A mesma cena num quadro pequeno, com a hora e o navio pedidos. Devolve a textura, de cabeca para baixo como toda folha de desenho. */
-    static int picture(float hour, String ship) {
-        if (shader == null) return 0;
+    /** O quadro do livro. Sol de 0 (noite) a 1 (alto); o navio cresce junto. Devolve a textura, de cabeca para baixo como toda folha de desenho. */
+    static int picture(float sun, String ship, float size) {
+        if (horizon == null) return 0;
         if (frame == null) { frame = new com.mojang.blaze3d.pipeline.TextureTarget(696, 552, false, Minecraft.ON_OSX); frame.setFilterMode(org.lwjgl.opengl.GL11.GL_LINEAR); }
+        // Trinta quadros por segundo bastam para uma pintura; entre um e outro o livro so mostra a mesma folha.
+        long clock = System.nanoTime();
+        if (ship.equals(framed) && sun == lit && clock - painted < 31_000_000L) return frame.getColorTextureId();
+        framed = ship; lit = sun; painted = clock;
         boolean cut = org.lwjgl.opengl.GL11.glIsEnabled(org.lwjgl.opengl.GL11.GL_SCISSOR_TEST);
         var box = new int[4];
         if (cut) { org.lwjgl.opengl.GL11.glGetIntegerv(org.lwjgl.opengl.GL11.GL_SCISSOR_BOX, box); RenderSystem.disableScissor(); }
-        paint(frame, ship, hour, .46f, switch (ship) { case "chalupa" -> .62f; case "nau" -> .78f; case "galera" -> .92f; default -> 1.02f; }, 0, 0, 1, 0);
+        boolean afloat = sail(ship);
+        frame.bindWrite(true);
+        RenderSystem.disableDepthTest();
+        RenderSystem.disableBlend();
+        RenderSystem.setShader(() -> horizon);
+        RenderSystem.setShaderTexture(0, ResourceLocation.withDefaultNamespace("textures/block/water_still.png"));
+        if (afloat) RenderSystem.setShaderTexture(1, sheet.getColorTextureId());
+        RenderSystem.setShaderTexture(3, ResourceLocation.withDefaultNamespace("textures/environment/sun.png"));
+        horizon.safeGetUniform("Size").set((float) frame.width, (float) frame.height);
+        horizon.safeGetUniform("Time").set((System.nanoTime() - BORN) / 1e9f);
+        horizon.safeGetUniform("Rise").set(sun);
+        horizon.safeGetUniform("Boat").set(Math.max(26, size * 42 + 5), size, afloat ? 1 : 0);
+        screen();
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
         if (cut) RenderSystem.enableScissor(box[0], box[1], box[2], box[3]);
         return frame.getColorTextureId();
     }
 
+    private static void screen() {
+        var b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        b.addVertex(-1, -1, 0); b.addVertex(1, -1, 0); b.addVertex(1, 1, 0); b.addVertex(-1, 1, 0);
+        BufferUploader.drawWithShader(b.buildOrThrow());
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+    }
+
     private static void paint(com.mojang.blaze3d.pipeline.RenderTarget to, String name, float hour, float place, float size, float lx, float ly, float light, float dark) {
         float now = (System.nanoTime() - BORN) / 1e9f;
-        boolean afloat = sail(name, now, lx);
+        boolean afloat = sail(name);
         int h = net.minecraft.util.Mth.clamp((int) hour, 0, 2);
         float turn = h == 2 ? 0 : FbDraw.ease((hour - h - .38f) / .24f);
         to.bindWrite(true);
@@ -236,8 +264,10 @@ final class FbMenu {
         return java.util.Optional.empty();
     }
 
-    private static boolean sail(String name, float time, float look) {
+    /** O navio de blocos e montado uma vez so e vira imagem. Dali em diante o menu custa o mesmo que mostrar uma foto. */
+    private static boolean sail(String name) {
         var key = name == null ? "" : name;
+        if (key.equals(drawn) && sheet != null) return true;
         var ship = SHIPS.computeIfAbsent(key, FbMenu::build).orElse(null);
         if (ship == null) return false;
         if (sheet == null) { sheet = new com.mojang.blaze3d.pipeline.TextureTarget(SW, SH, true, Minecraft.ON_OSX); sheet.setClearColor(0, 0, 0, 0); sheet.setFilterMode(org.lwjgl.opengl.GL11.GL_LINEAR); }
@@ -250,13 +280,14 @@ final class FbMenu {
         stack.pushMatrix();
         stack.identity().scale(1, -1, 1).translate(-SW / 2f, -SH / 2f, -(400 + reach));
         RenderSystem.applyModelViewMatrix();
-        float wide = 1010, turn = 180 - ship.bow.toYRot() + 52 + 3 * (float) Math.sin(time * .11) + look * 2.5f;
+        float wide = 1010, turn = 180 - ship.bow.toYRot() + 52;
         boolean ok = true;
-        try { ship.draw(new com.mojang.blaze3d.vertex.PoseStack(), SW / 2f, ROW - ship.sink(wide), wide, turn, 5 + (float) Math.sin(time * .5), time * 20, 1); }
+        try { ship.draw(new com.mojang.blaze3d.vertex.PoseStack(), SW / 2f, ROW - ship.sink(wide), wide, turn, 5, 0, 1); }
         catch (RuntimeException e) { LogUtils.getLogger().warn("Navio do menu desligado", e); SHIPS.put(key, java.util.Optional.empty()); ok = false; }
         stack.popMatrix();
         RenderSystem.applyModelViewMatrix();
         RenderSystem.restoreProjectionMatrix();
+        drawn = ok ? key : null;
         return ok;
     }
 
@@ -287,6 +318,7 @@ final class FbMenu {
         @SubscribeEvent static void shaders(RegisterShadersEvent e) throws IOException {
             e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "menu"), DefaultVertexFormat.POSITION), s -> shader = s);
             e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "fundo"), DefaultVertexFormat.POSITION), s -> below = s);
+            e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "horizonte"), DefaultVertexFormat.POSITION), s -> { horizon = s; drawn = null; });
         }
     }
 }

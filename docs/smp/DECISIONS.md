@@ -320,3 +320,22 @@ Tudo fica atrás de `islets: true` no atlas SMP. Mundos já criados não têm es
 - Os ajustes escolhidos pelo autor no Prism seguem no pacote. Ficaram de fora o do LootPlus (cada Rerí cairia como um item separado) e o do ServerCore (cita uma categoria de bicho que não existe no pacote).
 - As telas de primeira abertura do Create Deep Seas já vêm fechadas. A do AnalogLib, que pede para baixar FFmpeg e yt-dlp, fica à escolha de cada jogador.
 - Nenhuma faixa de estrela ou missão cobre outra faixa nem a Divindade durante a luta.
+
+
+**Correção de bugs e acabamento · autor, 23/12/2026.** Pedido literal em `docs/smp/PEDIDO_CORRECOES.md`. Falas dadas durante o trabalho:
+- "O violão em primeira pessoa nao precisa aparecer inteiro, coloque a visao ser como seria a visao de alguem que realmente ta com um violao na mao." Violão no colo, braço esquerdo no braço dele, tampo cortado pela borda da tela.
+- "A gazua também ta horrivel, ta voando, nao precisava colocar 3D." Item plano comum, preso no punho.
+- "os efeitos dentro das nuvens deve colocar um fog que nao da de ver nada em volta, nao apenas fumaça na cara." Névoa em camadas no próprio mundo (`FbCloudDive.mist`), com ou sem shader.
+- "nos seus testes, desative o mod que faz o minecraft ficar com fps limitado." O Dynamic FPS sai só da instalação de teste; no pacote continua.
+- **Fila de clientes:** 15 segundos contados depois que o cliente da IA fecha, zerando se outro abrir.
+
+Decisões do agente dentro do pedido:
+- **Menu, horizonte e morte** usam fotos do próprio jogo com o Photon, tiradas do mesmo ponto em três horas, animadas por shader. O navio é de blocos, desenhado em 3D e refletido na água: o maior enviado pelo autor em `/floodborn navios`, ou o galeão lido do mod instalado (nada dele é redistribuído). O menu segue o relógio de quem joga: dia das 8 às 16, noite das 20 às 5, tarde no resto.
+- **Batalha final:** Divindade 65% maior, ato novo ABISMO, cinco golpes novos, tempestade local, raios em volta da arena e céu de cada fase. A frase "Vocês aprenderam a nadar" foi retirada por ordem do autor.
+- **Dinheiro:** barra de ouro vale 2.000 Reri e nenhuma missão paga em ouro.
+- **Vaga da bainha** (`sheath`, Ace's Spell Utils) removida; a do Fighting Arts fica.
+- **Pátio de Testes** em X = -40.000, Z = 0, por `/teste`. Fica longe das ilhas e só administração entra.
+- **Quadro do horizonte · autor, 23/12:** a mesma cena de antes (sol subindo, navio na água), simulada com peças do Minecraft. Um navio diferente por título: jangada, veleiro, chalupa, nau, galeão e capitânia, lidos dos mods instalados (`data/tpirateswg/quadros` e `navios`). Nuvens de cubos como as do nosso céu (`horizonte.fsh`).
+- **Menu é um "gif" · autor, 23/12:** foto do jogo mais um shader leve. O navio é desenhado uma vez e vira imagem. Medido em placa integrada: 1,1 ms por quadro em 1920x1080; o quadro do livro, 2,5 ms a 30 por segundo.
+- **Pegadas · autor, 23/12:** todo toque no chão com um pouco de avanço marca, inclusive andando aos pulos.
+- **Testes curtos · autor, 23/12:** o cliente de QA fecha sozinho quando o roteiro acaba (`FbRemoteQa`), não prende o mouse e nunca fica aberto à espera de código.

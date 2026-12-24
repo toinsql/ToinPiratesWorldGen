@@ -162,21 +162,28 @@ final class FbBookScreen extends Screen {
 
     // ---- Horizonte ---------------------------------------------------------------------------------------
 
+    /** So para teste: mostra o quadro de um titulo qualquer. */
+    static int shown = -1;
+    /** Um navio por titulo, cada um maior que o outro: da jangada do naufrago a nau capitania. */
+    private static final String[] SHIPS = {"jangada", "veleiro", "chalupa", "nau", "galeao", "almirante"};
+    private static final float[] GROW = {.17f, .29f, .42f, .56f, .72f, .95f};
+
     private void horizon(GuiGraphics g, int mx, int my) {
         var me = FbPerson.mine;
         var title = me.title();
         float x = lx(), y = top + 15, w = 116, h = 92;
         // 0 na noite do naufrago, 1 com o sol inteiro no alto.
         double total = me.total();
-        int o = title.ordinal();
+        int o = shown < 0 ? title.ordinal() : shown;
         double to = o + 1 < Title.values().length ? Title.values()[o + 1].need : title.need + 1400;
         float sun = (float) Math.min(1, (o + Math.min(1, (total - title.need) / (to - title.need))) / 6);
+        if (shown >= 0) sun = (shown + .5f) / 6;
         sun *= FbDraw.ease((age - 4) / 40);
         FbDraw.rect(g, x - 2, y - 2, x + w + 2, y + h + 2, 0xFF4A2E1E);
         FbDraw.rect(g, x - 1, y - 1, x + w + 1, y + h + 1, 0xFFC79A54);
         g.flush();
-        // O mar do proprio jogo: anoitecido para o naufrago, dia claro para a lenda. O navio cresce com o nome.
-        int id = FbMenu.picture(sun * 2, o < 2 ? "chalupa" : o < 4 ? "nau" : o < 6 ? "galera" : "galeao");
+        // Noite para o naufrago; o sol sobe e o barquinho vira navio conforme o horizonte cresce.
+        int id = FbMenu.picture(sun, SHIPS[Math.min(o, SHIPS.length - 1)], GROW[Math.min(o, GROW.length - 1)]);
         if (id != 0) {
             com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(0, id);
             com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader);
@@ -190,7 +197,7 @@ final class FbBookScreen extends Screen {
         var mc = minecraft;
         FbDraw.rect(g, x - 1, y + h + 7, x + 25, y + h + 33, 0xFF4A2E1E);
         FbDraw.face(g, mc.player.getSkin().texture(), x, y + h + 8, 24);
-        FbDraw.text(g, mc.player.getGameProfile().getName(), FbDraw.BOOK, x + 30, y + h + 8, Math.min(1, 84f / FbDraw.width(mc.player.getGameProfile().getName(), FbDraw.BOOK)), FbDraw.INK, 1, false);
+        FbDraw.text(g, mc.player.getGameProfile().getName(), FbDraw.BOOK, x + 30, y + h + 5.5f, Math.min(1, 84f / FbDraw.width(mc.player.getGameProfile().getName(), FbDraw.BOOK)), FbDraw.INK, 1, false);
         FbDraw.text(g, title.label, FbDraw.PIRATE, x + 30, y + h + 19, 1.25f, FbDraw.RED, 1, false);
         FbClient.lives(g, x + 31, y + h + 46, me.lives(), 1);
         FbDraw.text(g, me.lives() == 1 ? "1 vida" : me.lives() + " vidas", FbDraw.SLANT, x + 68, y + h + 45, .95f, FbDraw.SEPIA, 1, false);

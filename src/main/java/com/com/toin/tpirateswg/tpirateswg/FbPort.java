@@ -205,17 +205,19 @@ final class FbPort {
         return recipe(server.getStructureManager().get(ResourceLocation.parse(o.get("modelo").getAsString())).orElse(null), id, o);
     }
 
+    private static final Set<String> FRAMED = Set.of("jangada", "veleiro", "almirante");
+
     /** O navio do menu, em blocos, sem mundo aberto: o do autor guardado na ultima partida, ou o galeao lido do mod instalado. */
     static CompoundTag menuShip(String name) throws java.io.IOException {
         var kept = FMLPaths.CONFIGDIR.get().resolve(tpirateswg.MODID).resolve("menu_navio.nbt");
         if (name == null && Files.exists(kept)) return NbtIo.readCompressed(kept, NbtAccounter.create(64L << 20));
-        try (var in = FbPort.class.getResourceAsStream("/data/tpirateswg/navios/" + (name == null ? "galeao" : name) + ".json")) {
+        try (var in = FbPort.class.getResourceAsStream("/data/tpirateswg/" + (FRAMED.contains(name == null ? "" : name) ? "quadros/" : "navios/") + (name == null ? "galeao" : name) + ".json")) {
             var o = JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
             var id = ResourceLocation.parse(o.get("modelo").getAsString());
-            var mod = net.neoforged.fml.ModList.get().getModFileById(id.getNamespace());
-            if (mod == null) return null;
-            var file = mod.getFile().findResource("data/" + id.getNamespace() + "/structure/" + id.getPath() + ".nbt");
-            if (!Files.exists(file)) return null;
+            // A pasta de dados nem sempre tem o nome do mod: procura em todos.
+            String path = "data/" + id.getNamespace() + "/structure/" + id.getPath() + ".nbt";
+            var file = net.neoforged.fml.ModList.get().getModFiles().stream().map(m -> m.getFile().findResource(path)).filter(Files::exists).findFirst().orElse(null);
+            if (file == null) return null;
             var t = new StructureTemplate();
             try (var raw = Files.newInputStream(file)) { t.load(BuiltInRegistries.BLOCK.asLookup(), NbtIo.readCompressed(raw, NbtAccounter.create(64L << 20))); }
             var hull = recipe(t, "galeao", o);
@@ -226,6 +228,13 @@ final class FbPort {
     private static Hull recipe(StructureTemplate t, String id, JsonObject o) {
         if (t == null) { LogUtils.getLogger().warn("Navio {} sem o mod do casco {}", id, o.get("modelo")); return null; }
         var map = cells(t);
+        // So para ver no quadro: o modelo como o mod fez, sem agua nem marcas de montagem.
+        if (o.has("quadro")) {
+            var keep = o.has("caixa") ? o.getAsJsonArray("caixa") : null;
+            map.values().removeIf(p -> p.state.is(Blocks.JIGSAW) || p.state.is(Blocks.STRUCTURE_BLOCK) || p.state.is(Blocks.ICE) || p.state.is(net.minecraft.tags.BlockTags.CORAL_BLOCKS) || p.state.is(Blocks.KELP) || p.state.is(Blocks.SEAGRASS)
+                    || keep != null && (p.at.getX() < keep.get(0).getAsInt() || p.at.getY() < keep.get(1).getAsInt() || p.at.getZ() < keep.get(2).getAsInt() || p.at.getX() > keep.get(3).getAsInt() || p.at.getY() > keep.get(4).getAsInt() || p.at.getZ() > keep.get(5).getAsInt()));
+            return finish(id, o, map, List.of(), null, null, null, id);
+        }
         for (var r : o.getAsJsonArray("tira")) { var a = r.getAsJsonArray(); for (int x = a.get(0).getAsInt(); x <= a.get(3).getAsInt(); x++) map.remove(new BlockPos(x, a.get(1).getAsInt(), a.get(2).getAsInt())); }
         var pal = new ArrayList<BlockState>();
         for (var s : o.getAsJsonArray("paleta")) pal.add(parse(s.getAsString()));
