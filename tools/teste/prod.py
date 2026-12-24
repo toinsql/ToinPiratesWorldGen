@@ -26,9 +26,9 @@ if falta: print('faltam',len(falta),falta[:4])
 main=caminho('com.mojang:minecraft:1.21.1:client')
 v={'auth_player_name':'Dev','version_name':'1.21.1','game_directory':str(game),'assets_root':str(P/'assets'),'assets_index_name':mc['assetIndex']['id'],'auth_uuid':'380df991f603344ca090369bad2a924a','auth_access_token':'0','user_type':'legacy','version_type':'release'}
 args=re.sub(r'\$\{(\w+)\}',lambda m:v[m[1]].replace(' ','\0'),nf['minecraftArguments']).split(' '); args=[a.replace('\0',' ') for a in args]
-java='C:/Users/toins/OneDrive/Desktop/Misc/graalvm-jdk-21.0.11+9.1/bin/java.exe'
+java=os.environ.get('JAVA','C:/Users/toins/AppData/Roaming/PrismLauncher/java/java-runtime-delta/bin/java.exe')
 f=S/'prod.args'; f.write_text('-cp "'+os.pathsep.join(str(p).replace('\\','/') for p in [*cp.values(),main])+'"\n',encoding='utf8')
-cmd=[java,'-Djava.io.tmpdir=F:/Minecraft/PiratesWorldGen/tmp-principal/tmp','-Xms512m','-Xmx'+os.environ.get('HEAP','5g'),os.environ.get('GC','-XX:+UseSerialGC'),f'-Dforgewrapper.librariesDir={L}',f"-Dforgewrapper.installer={caminho('net.neoforged:neoforge:21.1.268:installer')}",f'-Dforgewrapper.minecraft={main}',*mc['+jvmArgs'],*extra,'@'+str(f),nf['mainClass'],*args]
+cmd=[java,'-Djava.io.tmpdir=F:/Minecraft/PiratesWorldGen/tmp-principal/tmp','-Xms512m','-Xmx'+os.environ.get('HEAP','5g'),os.environ.get('GC','-XX:+UseSerialGC'),*os.environ.get('CC','-XX:ReservedCodeCacheSize=512m').split(),f'-Dforgewrapper.librariesDir={L}',f"-Dforgewrapper.installer={caminho('net.neoforged:neoforge:21.1.268:installer')}",f'-Dforgewrapper.minecraft={main}',*mc['+jvmArgs'],*extra,'@'+str(f),nf['mainClass'],*args]
 print(len(cp),'bibliotecas',flush=True)
 livre=subprocess.run(['powershell','-NoProfile','-File',str(S/'mc_running.ps1')],capture_output=True,text=True).stdout
 if 'livre' not in livre: sys.exit('ja ha um Minecraft aberto: '+livre)

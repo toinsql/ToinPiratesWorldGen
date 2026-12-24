@@ -1,0 +1,26 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+opcao dist 10
+opcao sim 6
+opcao part 0
+conecta localhost:25577
+dentro
+espera 100
+senha marteste77
+espera 200
+funcoes navegador mergulhador
+espera 900
+fecha
+mede srv_a 8 6
+foto s_ilha
+espera 1200
+fecha
+mede srv_b 8 8
+foto s_ilha10
+espera 800
+mede srv_c 8 8
+foto s_fim
+memoria srv
+sai

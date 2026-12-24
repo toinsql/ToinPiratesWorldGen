@@ -1,0 +1,45 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+abre lag
+dentro
+espera 100
+fecha
+shader 0
+opcao dist 10
+opcao sim 12
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op weather clear 100000
+mar 0 -3500
+junto
+espera 500
+escondidos 0
+ondas HIGH
+espera 60
+mede aquece 8 8
+mede mar_h1 8 8
+foto t_high
+ondas MEDIUM
+espera 40
+mede mar_m1 8 8
+foto t_medium
+ondas LOW
+espera 40
+mede mar_l1 8 8
+foto t_low
+escondidos 1
+espera 40
+mede mar_l_e 8 8
+ondas HIGH
+espera 40
+mede mar_h_e 8 8
+escondidos 0
+espera 40
+mede mar_h2 8 8
+sai

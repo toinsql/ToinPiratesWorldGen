@@ -1,0 +1,61 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+abre lag
+dentro
+espera 100
+foto g_mundo
+fecha
+shader 0
+opcao dist 10
+opcao sim 12
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op effect give Dev saturation infinite 1 true
+op weather clear 100000
+livro
+espera 30
+foto g_livro
+fecha
+op gamemode survival Dev
+vila ilha_do_japao 0 -6 2
+junto
+espera 200
+evento festa
+espera 60
+foto g_festa
+missoes R
+espera 40
+foto g_missao
+fama 0
+op effect clear Dev resistance
+teste prender
+espera 1500
+guardas
+foto g_cela
+teste levantar
+espera 40
+op effect give Dev resistance infinite 10 true
+op tp Dev 0 90 0
+cmd pirates tp reino_central
+junto
+espera 600
+portos
+guardas
+foto g_reino
+op tp Dev 385 90 0
+junto
+espera 200
+portos
+foto g_doca
+estado
+opcoes
+espera 20
+foto g_opcoes
+fecha
+sai

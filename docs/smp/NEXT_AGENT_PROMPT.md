@@ -1,3 +1,11 @@
+**24/12/2026 · OTIMIZAÇÃO GERAL · em `codex/principal-ceu-inferno`, sem push, pacote NÃO publicado.** Números, recusas e a lista "Instalar na instância" em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md); decisões em DECISIONS.md.
+- **Medir:** `tools/teste/roda.sh <roteiro>` abre o jogo no Java da Microsoft do Prism com 3.500 MB, segue `roteiros/<nome>.txt` e guarda as medidas. Ordem `mede <nome> <espera> <segundos>`. `tabela.py log` monta a tabela antes/depois. Trocar o `S=` no topo dos scripts.
+- **Comparar só rodada com rodada**, na mesma cena e na mesma altura do roteiro: nos dois primeiros minutos o Java ainda compila e o mesmo lugar rende metade.
+- **Não compilar com servidor e cliente abertos:** falta memória e o vigia derruba o servidor.
+- **Servidor:** `srv.py` sobe a pasta descartável e lê comandos de `ordens.txt`. A lista do que tirar está no relatório.
+- **Paradas:** o vigia de `FbRemoteQa` escreve `parada de N s` com as pilhas. `SmpLife.town` nessa lista vem da ordem de teste `vila`, não do jogo.
+- **Chaves para comparar:** `troca longe|luz|menu|frutas 0|1`, `perfil_video LEVE|MEDIO|BONITO`, `ondas LOW|MEDIUM|HIGH|ULTRA`.
+
 **24/12/2026 · RODADA FINAL · em `codex/principal-ceu-inferno`, sem push, pacote NÃO publicado.** Pedido literal em `docs/smp/PEDIDO_RODADA_FINAL.md`, decisões em DECISIONS.md, provas em PROGRESS.md, otimização em `docs/smp/PLANO_OTIMIZACAO.md`.
 - **Ferramentas do teste** em `tools/teste/` (roteiros prontos em `roteiros/`). Os caminhos no topo dos scripts apontam para a pasta de rascunho da sessão de 24/12: trocar `S=`.
 - **Teste:** `go.sh` copia o mundo do autor, abre o jogo com o JAR e segue um roteiro de texto. Ordens novas em `FbRemoteQa`: `missoes`, `pedido`, `garcons`, `fama`, `ouro`, `guardas`, `portos`, `barco`, `casco`, `conves`, `voo`, `mira`, `junto`. O `junto` espera o servidor alcançar o cliente: usar depois de toda obra pesada. O vigia escreve `parada de N s` com o que o servidor fazia.

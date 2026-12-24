@@ -1,0 +1,33 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+espera 100
+mede menu 6 6
+abre lag
+dentro
+espera 100
+fecha
+shader mellow
+opcao dist 10
+opcao sim 12
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op effect give Dev saturation infinite 1 true
+op weather clear 100000
+mar 0 -3500
+junto
+espera 600
+mede mar_mellow 8 8
+foto h_mar
+baratie 0 7 -12 0 11 0
+junto
+espera 600
+mede baratie_mellow 8 8
+foto h_baratie
+estado
+sai

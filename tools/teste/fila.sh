@@ -1,5 +1,5 @@
 # Fila do autor (23/12): so passa depois de 15 s seguidos sem nenhum outro cliente de Minecraft.
-S=C:/Users/toins/AppData/Local/Temp/claude/s/422203442070/scratchpad
+S=C:/Users/toins/AppData/Local/Temp/claude/s/567898896614/scratchpad
 desde=0; avisou=0; fim=$((SECONDS+${FILA_MAX:-10800}))
 while :; do
   if powershell -NoProfile -File $S/mc_running.ps1 >/dev/null; then

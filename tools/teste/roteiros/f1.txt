@@ -1,0 +1,53 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+espera 120
+mede menu 6 6
+foto c_menu
+abre lag
+dentro
+espera 100
+fecha
+shader 0
+opcao dist 10
+opcao sim 12
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op weather clear 100000
+mar 0 -3500
+junto
+espera 500
+mede mar_a 6 6
+mede mar_b 8 8
+foto u_mar
+espera 60
+vila ilha_real_dominada 0 -22 4
+olha 0 4
+junto
+espera 600
+mede dom_a 6 6
+mede dom_b 8 8
+foto u_dom
+memoria dom
+perfil_video LEVE
+espera 300
+mede dom_leve 8 6
+foto f_dom_leve
+perfil_video BONITO
+espera 300
+mede dom_bonito 8 6
+foto f_dom_bonito
+perfil_video MEDIO
+espera 300
+mede dom_medio 8 6
+foto f_dom_medio
+opcoes
+espera 20
+foto f_opcoes
+fecha
+sai

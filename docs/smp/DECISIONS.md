@@ -1,3 +1,14 @@
+**Otimização geral · 24/12/2026 · pedido do autor.** Meta: 1080p com 100 quadros por segundo, ou 60 firmes, em PC com vídeo integrado e 8 GB, e servidor pago de 4 GB para o Java. Sem mudar regra, dano, saque, tempo, tamanho de ilha nem a cara do jogo.
+1. **Só fica o que mediu ganho.** Provas em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md). ImmediatelyFast, Noisium e o descanso de bichos escondidos foram testados e recusados.
+2. **Conserto de mod alheio é por mixin nosso**, sem tocar nem redistribuir o código deles: Quark, ProgressiveStages, Alex's Caves, Grappling Hook, Veil, AzureLib, GeckoLib e Sable Seas.
+3. **Opções de vídeo em três conjuntos** (Leve, Médio, Bonito), escolhidos sozinhos só na primeira abertura; depois quem manda é a pessoa. O botão "Desempenho" fica na tela de Opções.
+4. **Ondas:** o Leve usa o nível MEDIUM do Sable Seas. O LOW foi recusado porque achata o mar perto do barco.
+5. **Memória pelo PC:** o atualizador escolhe 3.500, 4.500 ou 6.000 MB, nunca mais que metade, e não mexe se a pessoa trocou à mão.
+6. **Java:** o atualizador põe os argumentos medidos uma única vez, só onde a pessoa não escreveu os dela. ZGC foi recusado: com 3.500 MB o jogo caiu para 2,5 quadros. Medir sempre no Java da Microsoft que o Prism usa, porque o GraalVM demora mais a aquecer e engana.
+7. **Mapa pronto** é comando de operador (`/pirates preparar`). O mapa inteiro nunca foi rodado, por ordem do autor.
+8. **Bichos longe** pensam em passo lento a partir de 48 blocos e mais lento a partir de 96. Quem está perto, luta, cai, queima, tem dono, leva alguém ou é chefe não muda; idade, sumiço e ovos seguem o relógio normal.
+
+
 **Mundo vivo: gente, missões, clima local, mares, pesca, mapas e atmosfera · decisão do autor · 23/12/2026.** Vale em mundo SMP novo (`islets: true`).
 1. **Missões** não aparecem mais no chat nem ao pisar na ilha. A pessoa as encontra ao conversar, entrar em uma construção ou por um acontecimento. Surgem na tela com animação e ficam em um cartão no canto superior até o fim. A recompensa é outra, anunciada junto do pedido, e **nunca é dica de tesouro**. A HUD de missões completa vem depois, com o horizonte.
 2. **Tesouro se acha por mapa perdido**, na própria ilha ou em outra. O mapa usa o Pirate Maps do autor.

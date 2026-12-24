@@ -1,0 +1,69 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+abre lag
+dentro
+espera 100
+fecha
+shader 0
+opcao dist 10
+opcao sim 12
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op effect give Dev saturation infinite 1 true
+op weather clear 100000
+pilares 1
+junto
+espera 400
+mede pilar 8 6
+barco 1
+junto
+espera 60
+casco
+conves 5
+junto
+espera 200
+mede navio 8 8
+foto d_navio
+barco 0 0
+junto
+barco 2 3
+junto
+espera 200
+mede navios 8 6
+casco
+op gamemode survival Dev
+slot 8
+teste divindade
+cena despertar
+semcena
+segue 2
+recua 20
+espera 60
+mede div_1 8 8
+foto d_div1
+teste ato diluvio
+semcena
+espera 80
+mede div_diluvio 8 8
+foto d_diluvio
+selos
+espera 10
+teste ato fim_do_mundo
+semcena
+espera 60
+mede div_fim 8 8
+foto d_fim
+teste ato espaco
+semcena
+espera 60
+mede div_espaco 8 8
+foto d_espaco
+memoria d1
+estado
+sai

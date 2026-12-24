@@ -2,6 +2,28 @@
 
 Máquina das medições: Ryzen 5 5600G com vídeo integrado Vega, 16 GB, 1920×1080, distância de visão 10, simulação 12, sem shader, mundo local (cliente e servidor no mesmo PC). Base medida com 6 GB para o Java. Depois das mudanças, tudo com **3.500 MB**.
 
+## Antes e depois, nas mesmas cenas
+
+Base: JAR de 23/12, 6 GB para o Java, visão 10. Leve: conjunto novo do pacote para PC fraco, 3.500 MB, visão 8. TABELA_MEDIO
+
+| Cena | Quadros na base | Quadros no Leve | COL_MEDIO | 1 % piores: base → Leve | Tique do servidor: base → Leve |
+|---|---|---|---|---|---|
+| Menu | 6,6 | **59,6** (travado em 60 pelo jogo) | M_menu | 0,5 → 45 | – |
+| Mar, logo ao abrir o jogo | 18,2 | **50,2** | M_mar | 0,2 → 17 | 22,6 → 25,2 ms |
+| Mar, jogo aquecido | – | **88,8** | M_mar_quente | – → 31 | – → 17,3 ms |
+| Reino Central | 51,4 | **119,2** | M_reino | 17 → 47 | 35,5 → 10,1 ms |
+| Ilha Real Dominada | 33,4 | **110,7** | M_dominada | 12 → 39 | 108,8 → 16,6 ms |
+| Ilha do Japão | 38,5 | **110,1** | M_japao | 11 → 49 | 51,9 → 15,1 ms |
+| Árvore da Vida | 75,4 | **132,1** | M_arvore | 17 → 41 | 25,0 → 18,2 ms |
+| Baratiê | 30,7 | **111,6** | M_baratie | 12 → 34 | 41,9 → 26,2 ms |
+| Porto Celeste | 65,6 | **124,7** | M_porto | 23 → 43 | 25,5 → 15,9 ms |
+| Inferno | 111,3 | **233,6** | M_inferno | 39 → 78 | 27,1 → 12,0 ms |
+| Tempestade à noite | 36,1 | **87,1** | M_tempestade | 12 → 32 | 39,6 → 17,1 ms |
+
+Num servidor dedicado, com 2.500 MB no jogo e os dois programas no mesmo PC, a rua da Dominada ficou em 97 a 101 quadros e o servidor em 25 ms por tique.
+
+**Ao abrir o jogo**, os dois primeiros minutos rendem metade: o Java ainda está compilando o pacote. Isso não some, só encurta.
+
 ## O que pesava e o que mudou
 
 | Peso achado | O que foi feito | Antes | Depois |
@@ -24,6 +46,8 @@ Máquina das medições: Ryzen 5 5600G com vídeo integrado Vega, 16 GB, 1920×1
 | Receitas liberadas uma a uma pelo Quark na primeira entrada, cada uma percorrendo todas as conquistas | `UnlockIndexMixin` + `RecipeUnlockedMixin`: índice por receita, mesmos prêmios | 3,5 s de servidor parado | some da lista de paradas |
 | Conquistas filtradas pelo ProgressiveStages comparando todas com todas | `HiddenAdvancementsMixin`: conjunto no lugar da lista | 2 s parado na entrada | some da lista; entrada inteira 4,5 → 2,3 s |
 | Água marcada na geração recalculada toda de uma vez quando a ilha entra em jogo | `StillWaterMixin`: fonte cercada fica quieta; o resto corre nos 3 s seguintes, com a mesma conta | 60 % do servidor na chegada; 17,3 s de atraso | some da lista; 2,0 s de atraso |
+| Sable perguntando a forma de cada peça na posição (0,0,0) do mundo; a verga do navio olha os vizinhos e obrigava a gerar o centro do Reino na hora | `LoneShapeMixin`: pergunta a um mundo vazio | parada de 8 s ao construir navio longe do Reino | VER_FORMA |
+| Mundo e jogador gravados em pedaços de 8 KB, cada um esperando o disco | `OneWriteMixin`: um pedaço só, com a mesma confirmação do disco | parada de 2,2 s ao salvar | VER_SALVAR |
 | Osso de animação procurado por nome no modelo inteiro, todo quadro | `ModelPartNameMixin`: a primeira busca vale para sempre | 2,5 % do quadro no mar | 0 |
 
 ## Mapa pronto: `/pirates preparar`
@@ -49,3 +73,35 @@ Com 4 GB o preparo chegava a parar para sempre esperando memória. Agora ele med
 - `server.properties`: `level-type=tpirateswg:smp`, `view-distance=10`, `simulation-distance=6`, `sync-chunk-writes=false`, `allow-flight=true`.
 - Java 21 com `-Xms2g -Xmx4g -XX:+UseG1GC -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=100 -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem`. Sem os ajustes houve três limpezas completas de 0,7 s em um minuto de preparo; com eles, uma em quase três minutos.
 - O processo ocupa 4,6 a 5,2 GB com `-Xmx4g`. Plano de host de **6 GB** para cima.
+
+## Testado e recusado
+
+| O quê | Por quê |
+|---|---|
+| ImmediatelyFast 1.6.15 | mesmos quadros e +320 MB |
+| Noisium 2.3.0 | mesmo ritmo de geração (31 a 48 chunks por segundo) |
+| Descanso de bichos escondidos no cliente | 3,85 → 3,73 ms por quadro, dentro do ruído |
+| Ondas no nível LOW | 57 contra 46 quadros no mar, mas achata as ondas perto do barco |
+| ScalableLux 0.3.0-alpha | não instalado: luz é 5 % da geração e a versão é alfa |
+| ZGC geracional | com 3.500 MB não acompanha: 2,5 quadros no mar, memória cheia o tempo todo |
+| Krypton FNP, Clumps, Particle Core | não instalados: rede, orbes e partículas não aparecem entre os custos medidos |
+
+Nenhum mod novo entra no pacote.
+
+## Instalar na instância
+
+Pasta da instância do autor: a do Prism chamada `pirata aiai novo`. Fechar o Prism antes de mexer no `instance.cfg`, porque ele regrava o arquivo ao sair.
+
+| Onde | O quê | Valor |
+|---|---|---|
+| `minecraft/mods/tpirateswg-2.0.0.jar` | trocar pelo novo | `build/libs/tpirateswg-2.0.0.jar` da branch `codex/principal-ceu-inferno` |
+| `minecraft/floodborn/atualizador.jar` | trocar pelo novo | `FLOODBORN/atualizador.jar` |
+| `minecraft/config/spark/config.json` | criar ou editar | `"backgroundProfiler": false` |
+| `instance.cfg`, chave `OverrideMemory` | conferir | `true` |
+| `instance.cfg`, chave `MaxMemAlloc` | trocar | `6000` neste PC de 16 GB (4500 em 12 GB, MEM8 em 8 GB) |
+| `instance.cfg`, chave `OverrideJavaArgs` | trocar | `true` |
+| `instance.cfg`, chave `JvmArgs` | trocar | `"-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:ReservedCodeCacheSize=512m -XX:G1HeapRegionSize=4M -XX:G1NewSizePercent=20 -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=40 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=20 -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem"` |
+
+- **Mods novos:** nenhum. **Mods retirados:** nenhum.
+- As opções de vídeo do autor ficam como estão. Quem quiser outro conjunto usa o botão "Desempenho" na tela de Opções.
+- Nos arquivos do pacote (`F:/Minecraft/PiratesWorldGen/FLOODBORN`) isso já está aplicado, junto de `arquivos/options.txt` com `mipmapLevels:2`. **Não foi publicado.**

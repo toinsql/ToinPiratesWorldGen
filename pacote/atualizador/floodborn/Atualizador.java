@@ -309,12 +309,36 @@ public final class Atualizador {
         return cfg.substring(0, m.start(1)) + want + cfg.substring(m.end(1));
     }
 
+    /** Argumentos do Java medidos em 24/12/2026 com 3.500 MB: gaveta de codigo maior e limpezas curtas. */
+    static final String JAVA = "-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:ReservedCodeCacheSize=512m -XX:G1HeapRegionSize=4M -XX:G1NewSizePercent=20 -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=40 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=20 -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem";
+
+    private static String value(String cfg, String key) { var m = java.util.regex.Pattern.compile("(?m)^" + key + "=(.*)$").matcher(cfg); return m.find() ? m.group(1).strip().replaceAll("^\"|\"$", "") : ""; }
+
+    private static String with(String cfg, String key, String value) {
+        var m = java.util.regex.Pattern.compile("(?m)^" + key + "=.*$").matcher(cfg);
+        if (m.find()) return cfg.substring(0, m.start()) + key + "=" + value + cfg.substring(m.end());
+        // Linha nova logo depois da memoria, dentro da mesma parte do arquivo.
+        var at = java.util.regex.Pattern.compile("(?m)^MaxMemAlloc=.*\\R").matcher(cfg);
+        return at.find() ? cfg.substring(0, at.end()) + key + "=" + value + "\n" + cfg.substring(at.end()) : cfg;
+    }
+
+    /** Poe os argumentos uma unica vez, e so onde a pessoa nao escreveu os dela. Depois disso, tirar ou trocar no Prism vale. */
+    static String armed(String cfg, String before) {
+        String now = value(cfg, "JvmArgs");
+        if (before.equals(JAVA) || !now.isEmpty() && !now.equals(before) || now.equals(JAVA) && value(cfg, "OverrideJavaArgs").equals("true")) return null;
+        return with(with(cfg, "OverrideJavaArgs", "true"), "JvmArgs", '"' + JAVA + '"');
+    }
+
+    private static String armedBefore(Path game) throws IOException { var f = game.resolve("floodborn/java.txt"); return Files.exists(f) ? Files.readString(f).trim() : ""; }
+
     private static String ours(Path game) throws IOException { var f = game.resolve("floodborn/memoria.txt"); return Files.exists(f) ? Files.readString(f).trim() : ""; }
 
     /** O Prism guarda os ajustes na cabeca e regrava o arquivo ao sair, entao a troca espera ele fechar. Vale a partir da proxima vez que o Prism abrir. */
     private static void tune(Path game) throws IOException {
         var cfg = instance(game);
-        if (cfg == null || !Files.exists(cfg) || tuned(Files.readString(cfg), ours(game), memoryFor(installed())) == null) return;
+        // Instancia nova ja vem com os argumentos: fica anotado, para respeitar quem os tirar depois.
+        if (cfg != null && Files.exists(cfg) && value(Files.readString(cfg), "JvmArgs").equals(JAVA)) write(game.resolve("floodborn/java.txt"), JAVA);
+        if (cfg == null || !Files.exists(cfg) || tuned(Files.readString(cfg), ours(game), memoryFor(installed())) == null && armed(Files.readString(cfg), armedBefore(game)) == null) return;
         var prism = ProcessHandle.current().parent().orElse(null);
         if (prism == null) return;
         var self = Path.of(URI.create(Atualizador.class.getProtectionDomain().getCodeSource().getLocation().toString()));
@@ -331,10 +355,11 @@ public final class Atualizador {
             pause(1500);
             int want = memoryFor(installed());
             var cfg = instance(game);
-            String text = tuned(Files.readString(cfg), ours(game), want);
-            if (text == null) return;
-            write(cfg, text);
-            write(game.resolve("floodborn/memoria.txt"), Integer.toString(want));
+            String old = Files.readString(cfg), text = tuned(old, ours(game), want), java = armed(text == null ? old : text, armedBefore(game));
+            if (text == null && java == null) return;
+            write(cfg, java == null ? text : java);
+            if (text != null) write(game.resolve("floodborn/memoria.txt"), Integer.toString(want));
+            if (java != null) write(game.resolve("floodborn/java.txt"), JAVA);
         }
     }
 

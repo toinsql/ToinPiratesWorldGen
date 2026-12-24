@@ -58,6 +58,9 @@
     "FarRestMixin",
     "MagnetScanMixin",
     "UnlockIndexMixin",
+    "OneWriteMixin",
+    "LoneShapeMixin",
+    "LoneMassMixin",
     "HiddenAdvancementsMixin",
     "RecipeUnlockedMixin",
     "StillWaterMixin",
@@ -69,6 +72,8 @@
   ],
   "client": [
     "BackSlotScreenMixin",
+    "HullBoxesMixin",
+    "HullPlaneMixin",
     "ModelPartNameMixin",
     "WindAlwaysMixin",
     "DeepSeasButtonMixin",
