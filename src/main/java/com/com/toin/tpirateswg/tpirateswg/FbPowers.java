@@ -109,6 +109,9 @@ final class FbPowers {
         static void leave(ServerPlayer p) { var s = fightingarts.StyleService.current(p); if (s != null && s.mode() != fightingarts.StyleMode.NONE) fightingarts.StyleService.toggle(p, s.mode()); }
     }
 
+    /** Sai do estilo de luta antes de alguem mexer nas armas dele. */
+    static void sheathe(ServerPlayer p) { if (ARTS) Arts.leave(p); }
+
     private static String fight(ServerPlayer p, String style) {
         var me = FbPerson.of(p);
         if (!fruit(p).isEmpty()) return "Quem comeu uma fruta não usa estilo de luta.";

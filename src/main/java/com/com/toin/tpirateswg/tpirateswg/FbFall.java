@@ -330,6 +330,7 @@ final class FbFall {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void hurt(LivingIncomingDamageEvent e) {
         if (e.getSource().getEntity() instanceof ServerPlayer q && helpless(q)) { e.setCanceled(true); return; }
+        if (caged(e.getEntity()) && e.getSource().getEntity() instanceof Mob) { e.setCanceled(true); return; }
         if (!(e.getEntity() instanceof ServerPlayer p) || !helpless(p) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         e.setCanceled(true);
         // Golpe de um rival encurta o tempo; monstro ja perdeu o interesse.
@@ -338,7 +339,7 @@ final class FbFall {
     }
 
     @SubscribeEvent static void target(LivingChangeTargetEvent e) {
-        if (e.getNewAboutToBeSetTarget() instanceof ServerPlayer p && (helpless(p) || caged(p) && e.getEntity() instanceof Mob m && !m.getPersistentData().getBoolean("fb_irritado"))) e.setCanceled(true);
+        if (e.getNewAboutToBeSetTarget() instanceof ServerPlayer p && (helpless(p) || caged(p))) e.setCanceled(true);
     }
 
     // ---- Vidas -----------------------------------------------------------------------------

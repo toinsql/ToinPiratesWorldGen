@@ -40,7 +40,17 @@ import org.lwjgl.opengl.GL11;
  */
 @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
 public final class FbClouds {
-    static final int BASE = 192, N = 32, TALL = 320, REACH = 4000;
+    static final int BASE = 192, DEEP = -84, N = 32, TALL = 320, REACH = 4000;
+    /** No Mar do Ceu as ilhas boiam acima de um mar de nuvens; no resto do mundo as nuvens ficam sobre a cabeca. */
+    static int base(double wx) { return wx > 47000 ? DEEP : BASE; }
+    /** 1 = enxerga; cegueira e escuridao apagam as nuvens junto com o resto do mundo. */
+    private static float sight = 1, sightBefore = 1;
+    static float sight(float partial) { return Mth.lerp(partial, sightBefore, sight); }
+    private static float eyes(net.minecraft.world.entity.LivingEntity p) {
+        if (p.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)) return 0;
+        var dark = p.getEffect(net.minecraft.world.effect.MobEffects.DARKNESS);
+        return dark == null ? 1 : 1 - dark.getBlendFactor(p, 1);
+    }
     /** Deriva das frentes de SmpClimate.front, para nuvem e chuva andarem juntas. */
     private static final double DX = 1500 / 26000., DZ = -1500 / 61000.;
     private static final int[] SPLIT = {0, 440, 1150}, LIFE = {160, 420, 900};
@@ -124,7 +134,8 @@ public final class FbClouds {
             float fx = gx - g, fz = gz - h;
             float[] w = new float[3];
             for (int n = 0; n < 3; n++) w[n] = Mth.lerp(fz, Mth.lerp(fx, wet[n][g + h * grid], wet[n][g + 1 + h * grid]), Mth.lerp(fx, wet[n][g + (h + 1) * grid], wet[n][g + 1 + (h + 1) * grid]));
-            float humid = w[0], rain = w[1], storm = w[2];
+            boolean deep = wx > 47000;
+            float humid = deep ? .9f : w[0], rain = deep ? Math.min(.35f, w[1]) : w[1], storm = deep ? 0 : w[2];
             gloom[i + k * side] = Math.min(1, rain * .55f + storm * .45f);
             if (storms && rain < .03f) continue;
             double x = ox + (i - .5) * voxel, z = oz + (k - .5) * voxel;
@@ -134,6 +145,7 @@ public final class FbClouds {
             double lift = Math.min(1.25, Math.max(0, body));
             double tower = Mth.clamp(.5 + 1.1 * noise(p, x / 210 + 7, morph * .3, z / 210 - 31), 0, 1);
             double high = lift * (34 + 62 * humid + 22 * rain) * (.55 + .95 * tower) + storm * lift * (30 + 190 * tower * tower);
+            if (deep) high = Math.min(high, 62);
             double low = (1 - Math.min(1, lift * 1.7)) * 22 * (1 - .6 * rain);
             int most = Math.min(tall, (int) ((high * 1.9 + 26) / voxel) + 1);
             for (int y = 0; y < most; y++) {
@@ -205,18 +217,22 @@ public final class FbClouds {
 
     /** Quanto a camera esta dentro de uma nuvem, 0 a 1. Mesma conta da malha, num ponto so. */
     static float inside(double wx, double wy, double wz, long now) {
-        double at = wy - BASE;
+        boolean deep = wx > 47000;
+        double at = wy - base(wx);
         if (at < -12 || at > TALL || wx < -47000 || seed == Long.MIN_VALUE || SmpClimate.CLIENT.rules == null) return 0;
         var p = table;
         var clima = SmpClimate.CLIENT;
         float rain = clima.rain(wx, wz, now), humid = storms ? rain * .6f : clima.humid(wx, wz, now), storm = rain > .02f ? clima.thunder(wx, wz, now) : 0;
         if (storms && rain < .03f) return 0;
+        if (deep) { humid = .9f; rain = Math.min(.35f, rain); storm = 0; }
         double x = wx - now * DX, z = wz - now * DZ, morph = now / 2600.;
         double c = .5 + .62 * noise(p, x / 430, morph * .22, z / 430) + .34 * noise(p, x / 170 + 40, morph * .5, z / 170) + .14 * noise(p, x / 66, morph, z / 66 + 90);
         double body = (c - Mth.lerp(rain, Mth.lerp(humid, .64, .44), .08)) / .30;
         if (body < -.12) return 0;
         double lift = Math.min(1.25, Math.max(0, body)), tower = Mth.clamp(.5 + 1.1 * noise(p, x / 210 + 7, morph * .3, z / 210 - 31), 0, 1);
-        double high = lift * (34 + 62 * humid + 22 * rain) * (.55 + .95 * tower) + storm * lift * (30 + 190 * tower * tower), low = (1 - Math.min(1, lift * 1.7)) * 22 * (1 - .6 * rain);
+        double high = lift * (34 + 62 * humid + 22 * rain) * (.55 + .95 * tower) + storm * lift * (30 + 190 * tower * tower);
+        if (deep) high = Math.min(high, 62);
+        double low = (1 - Math.min(1, lift * 1.7)) * 22 * (1 - .6 * rain);
         double puff = .95 * noise(p, x / 74, at / 58 - morph * .8, z / 74) + .55 * noise(p, x / 30 + 11, at / 26 - morph, z / 30);
         double in = Math.min(high * (1 + .95 * puff) - at, at - low - 15 * puff) + (body < 0 ? body * 90 : 0);
         return (float) Mth.clamp((in + 3) / 11, 0, 1);
@@ -249,13 +265,15 @@ public final class FbClouds {
         var mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || mc.isPaused()) return;
         flashBefore = flash;
+        sightBefore = sight;
+        sight += (eyes(mc.player) - sight) * .35f;
         flash = Math.max(0, flash * (RANDOM.nextInt(4) == 0 ? 1.25f : .74f) - .02f);
         long now = mc.level.getGameTime();
         var eye = mc.gameRenderer.getMainCamera().getPosition();
-        if (mc.level.getSkyFlashTime() > 0 && flash < .5f) { flash = 1.3f; flashAt = new Vec3(eye.x + RANDOM.nextGaussian() * 90, BASE + 30, eye.z + RANDOM.nextGaussian() * 90); }
+        if (mc.level.getSkyFlashTime() > 0 && flash < .5f) { flash = 1.3f; flashAt = new Vec3(eye.x + RANDOM.nextGaussian() * 90, base(eye.x) + 30, eye.z + RANDOM.nextGaussian() * 90); }
         else if (flash < .05f && RANDOM.nextInt(26) == 0 && SmpClimate.rules(mc.level)) {
             double a = RANDOM.nextDouble() * Math.TAU, d = 150 + 2200 * RANDOM.nextDouble(), x = eye.x + Math.cos(a) * d, z = eye.z + Math.sin(a) * d;
-            if (SmpClimate.CLIENT.thunder(x, z, now) > .4f) { flash = 1; flashAt = new Vec3(x, BASE + 25 + RANDOM.nextInt(60), z); }
+            if (SmpClimate.CLIENT.thunder(x, z, now) > .4f) { flash = 1; flashAt = new Vec3(x, base(x) + 25 + RANDOM.nextInt(60), z); }
         }
         if (now % 40 == 0) NODES.values().removeIf(n -> { if (n.asked || now - n.seen < 200 && n.seen <= now) return false; n.close(); return true; });
     }
@@ -308,6 +326,7 @@ public final class FbClouds {
 
     static void draw(ClientLevel level, Matrix4f view, Matrix4f projection, float partial, double cx, double cy, double cz, boolean only, float alpha) {
         var mc = Minecraft.getInstance();
+        alpha *= sight(partial);
         if (shader == null || alpha < .01f || SmpClimate.CLIENT.rules == null) return;
         long now = level.getGameTime(), s = SmpClimate.CLIENT.rules.seed();
         if (storms != only || seed != s) {
@@ -336,6 +355,8 @@ public final class FbClouds {
             BUSY.decrementAndGet();
         }
         boolean fancy = mc.options.getCloudsType() == CloudStatus.FANCY || only;
+        final int BASE = base(cx);
+        ground = BASE;
         double time = now + partial, x = cx - time * DX, z = cz - time * DZ, reach = fancy ? REACH : 2200;
         // O jogo corta a vista em quatro vezes a distancia de blocos; as nuvens vao muito alem.
         float f0 = .05f, f1 = 7000;
@@ -408,9 +429,11 @@ public final class FbClouds {
         RenderSystem.disableBlend();
     }
 
+    private static int ground = BASE;
+
     private static void one(Node n, VertexBuffer mesh, com.mojang.blaze3d.shaders.Uniform offset, double x, double y, double z) {
         if (offset == null) return;
-        offset.set((float) (n.x * (double) n.size() - x), (float) (BASE - y), (float) (n.z * (double) n.size() - z));
+        offset.set((float) (n.x * (double) n.size() - x), (float) (ground - y), (float) (n.z * (double) n.size() - z));
         offset.upload();
         mesh.bind();
         mesh.draw();

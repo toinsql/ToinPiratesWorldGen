@@ -94,6 +94,7 @@ final class FbDeathScreen extends Screen {
         g.flush();
         var skin = minecraft.player.getSkin();
         var m = skin.model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM ? slim : wide;
+        m.young = false; // o modelo nasce de crianca: cabeca enorme em corpo pequeno
         m.setAllVisible(true);
         float t = age * .045f, flow = Mth.sin(t);
         m.head.xRot = .55f + .08f * flow; m.head.yRot = .12f * Mth.sin(t * .7f); m.head.zRot = .10f * flow;

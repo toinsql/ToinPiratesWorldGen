@@ -17,7 +17,7 @@ final class FbReset {
             Map.entry(FbBounty.class, "PENDING"), Map.entry(FbCook.class, "MADE SEASONED"), Map.entry(FbCrew.class, "INVITES"),
             Map.entry(FbFall.class, "DOWN FINAL FREE"), Map.entry(FbGold.class, "ALARM"), Map.entry(FbGunner.class, "MARKED SHOTS"),
             Map.entry(FbLocks.class, "JOBS"), Map.entry(FbLogin.class, "WAIT SHUT"), Map.entry(FbPatio.class, "LATER WAITS"),
-            Map.entry(FbPrison.class, "CHASES CROWDS"), Map.entry(FbPush.class, "LAST"), Map.entry(FbRoles.class, "ON SCARED"),
+            Map.entry(FbPrison.class, "CHASES CROWDS PRY"), Map.entry(FbPush.class, "LAST"), Map.entry(FbRoles.class, "ON SCARED"),
             Map.entry(FbShips.class, "DRIVE DRIVE_UNTIL DOCKS"), Map.entry(FbStealth.class, "SEEN NOISE LAST"), Map.entry(FbTheft.class, "HANDS WITNESSES"),
             Map.entry(SmpPurpose.class, "READY SHOWN SEEN"), Map.entry(SmpRealmPortal.class, "COOLDOWNS ACTIVE_CROSSINGS"),
             Map.entry(SmpTalk.class, "TALKS SONGS"), Map.entry(SmpVolcanoRide.class, "RIDES LAST COOLDOWN"));
@@ -47,6 +47,31 @@ final class FbReset {
             slot.getMethod("set", player, stack).invoke(null, p, net.minecraft.world.item.ItemStack.EMPTY);
             p.getInventory().placeItemBackInInventory(held.copy());
         } catch (ReflectiveOperationException x) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] o espaco das costas do Arsenal mudou: {}", x.toString()); }
+    }
+
+    /** Tudo o que se veste fora do inventario: armas do estilo de luta, amuletos, aneis, cinto. */
+    static void strip(net.minecraft.server.level.ServerPlayer p, java.util.List<net.minecraft.world.item.ItemStack> out) {
+        var mods = net.neoforged.fml.ModList.get();
+        if (mods.isLoaded("fightingarts")) Style.take(p, out);
+        if (mods.isLoaded("curios")) Charms.take(p, out);
+    }
+
+    private static final class Style {
+        static void take(net.minecraft.server.level.ServerPlayer p, java.util.List<net.minecraft.world.item.ItemStack> out) {
+            FbPowers.sheathe(p);
+            var w = fightingarts.StyleWeapons.of(p);
+            for (int i = 0; i < w.getContainerSize(); i++) { var s = w.getItem(i); if (!s.isEmpty()) { out.add(s.copy()); w.setItem(i, net.minecraft.world.item.ItemStack.EMPTY); } }
+            w.setChanged();
+        }
+    }
+
+    private static final class Charms {
+        static void take(net.minecraft.server.level.ServerPlayer p, java.util.List<net.minecraft.world.item.ItemStack> out) {
+            top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).ifPresent(all -> {
+                var h = all.getEquippedCurios();
+                for (int i = 0; i < h.getSlots(); i++) { var s = h.getStackInSlot(i); if (!s.isEmpty()) { out.add(s.copy()); h.setStackInSlot(i, net.minecraft.world.item.ItemStack.EMPTY); } }
+            });
+        }
     }
 
     /** Alguns guardam a lista numa classe de dentro. */

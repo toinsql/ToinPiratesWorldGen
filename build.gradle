@@ -286,7 +286,7 @@ dependencies {
     compileOnly files("run/compile-libs/aeroportals-1.21.1-1.2.0.jar")
     compileOnly files(sableJar)
     // cbcJar: canhoes do Create Big Cannons, so para compilar a mira do artilheiro.
-    compileOnly fileTree('run/mods') { include 'createbigcannons-*.jar', 'create-1.21.1-*.jar', 'irons_spellbooks-*.jar', 'fighting-arts-*.jar' }
+    compileOnly fileTree('run/mods') { include 'createbigcannons-*.jar', 'create-1.21.1-*.jar', 'irons_spellbooks-*.jar', 'fighting-arts-*.jar', 'curios-neoforge-*.jar', 'corpse-neoforge-*.jar' }
     compileOnly fileTree('run/compile-libs') { include 'spmovesets-*.jar' }
     compileOnly files(layout.buildDirectory.file('ponder-api/ponder.jar')).builtBy(ponderApi)
     compileOnly files(layout.buildDirectory.file('sable-api/companion.jar')).builtBy(sableCompanion)

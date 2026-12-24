@@ -311,7 +311,7 @@ final class FbDivine {
     // ---- No mundo ------------------------------------------------------------------------------------------------------
 
     @SubscribeEvent static void world(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_PARTICLES)) return;
         var mc = Minecraft.getInstance();
         if (mc.level == null) return;
         FbDivinity boss = null;
@@ -319,15 +319,7 @@ final class FbDivine {
         else for (var e : mc.level.entitiesForRendering()) if (e instanceof FbDivinity d) { boss = d; break; }
         var eye = event.getCamera().getPosition();
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false), now = FbClient.clock() + partial;
-        RenderSystem.enableBlend();
-        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
-        RenderSystem.disableCull();
-        RenderSystem.depthMask(false);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        var mv = RenderSystem.getModelViewStack();
-        mv.pushMatrix();
-        mv.mul(event.getModelViewMatrix());
-        RenderSystem.applyModelViewMatrix();
+        FbInk.on(event);
         if (water != null) water(eye, now - waterAt);
         for (var w : WAVES) wave(((Vec3) w[0]).subtract(eye), 2 + (Float) w[2] * (now - (Long) w[1]));
         for (int kind = 0; kind < 4; kind++) {
@@ -355,12 +347,7 @@ final class FbDivine {
         if (water != null) for (int i = 0; i < 4; i++) { float t = now - waterAt; column(b, water.add(POSTS[i][0], 1, POSTS[i][1]).subtract(eye), eye, 1.1f, 40, SmpQuestHud.alpha(TINT[i], .75f * FbDraw.ease(t / 20) * (1 - FbDraw.ease((t - 220) / 30)))); }
         if (boss != null && boss.doing() == FbDivinity.Move.OLHAR) gaze(b, boss, eye, now, partial);
         end(b);
-        mv.popMatrix();
-        RenderSystem.applyModelViewMatrix();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.depthMask(true);
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
+        FbInk.off();
     }
 
     /** O redemoinho: aneis de espuma que afundam girando, cada vez mais rapidos. */

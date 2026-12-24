@@ -26,6 +26,9 @@ final class FbScore {
     private static int fight, victory;
     private static float fightK;
     private static LivingEntity rival;
+    /** A trilha da entrada do Inferno segue ate o fim dela depois que a pessoa volta a mandar no barco. */
+    private static final int HELL = 2682;
+    private static int hell;
 
     private FbScore() {}
 
@@ -42,7 +45,12 @@ final class FbScore {
             case DILUVIO, ABISMO -> "epica.diluvio";
         };
         if (victory > 0) { victory--; return "epica.vitoria"; }
-        if (SmpVolcanoSmokeClient.riding()) return SmpVolcanoSmokeClient.hellSide() ? "epica.inferno" : "epica.vulcao";
+        if (SmpVolcanoSmokeClient.riding()) {
+            if (!SmpVolcanoSmokeClient.hellSide()) { hell = 0; return "epica.vulcao"; }
+            hell++;
+            return "epica.inferno";
+        }
+        if (hell > 0) { if (p.getX() < -47000 && p.isAlive() && hell++ < HELL) return "epica.inferno"; hell = 0; }
         if (mc.level.getGameTime() % 10 == 0) {
             rival = null;
             double near = 44 * 44;
@@ -65,7 +73,7 @@ final class FbScore {
         if (!ON.containsKey(id)) { var t = new Track(id); ON.put(id, t); mc.getSoundManager().play(t); }
     }
 
-    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { ON.values().forEach(Track::end); ON.clear(); fight = victory = 0; rival = null; }
+    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { ON.values().forEach(Track::end); ON.clear(); fight = victory = hell = 0; rival = null; }
 
     private static final class Track extends AbstractTickableSoundInstance {
         float goal = 1;

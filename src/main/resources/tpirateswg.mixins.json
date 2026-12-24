@@ -48,6 +48,7 @@
   ],
   "client": [
     "BackSlotScreenMixin",
+    "WindAlwaysMixin",
     "DeepSeasButtonMixin",
     "AnalogWelcomeMixin",
     "ChartNamesMixin",

@@ -23,6 +23,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
@@ -96,10 +97,10 @@ final class FbPrison {
         String key = key(p.serverLevel(), p.blockPosition());
         if (key == null || Log.get(p.serverLevel()).data.contains(key)) return;
         var def = FbHorizon.island(p);
-        if (def == null || def.hub() || def.islet()) return;
+        if (def == null || def.islet()) return;
         // So existe cativeiro onde existe quem prenda.
         if (kind(p.serverLevel(), def) == null && p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(72, 40, 72), FbPrison::captor).isEmpty()) return;
-        site(p.serverLevel(), p, key, 40);
+        site(p.serverLevel(), p, key, false);
     }
 
     /** Que tipo de captor vive nesta ilha. */
@@ -109,36 +110,63 @@ final class FbPrison {
         return all.isEmpty() ? null : all.get(Math.floorMod(def.id().hashCode(), all.size()));
     }
 
-    private static boolean site(ServerLevel level, ServerPlayer p, String key, int far) {
+    /** O miolo da cidade: a pessoa com mais vizinhos por perto. Sem cidade, a construcao mais proxima. */
+    private static BlockPos town(ServerLevel level, ServerPlayer p, String key) {
+        var folk = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(120, 60, 120), m -> SmpNpcs.person(m) && !(m instanceof net.minecraft.world.entity.npc.WanderingTrader));
+        Mob best = null;
+        int most = 2;
+        for (int i = 0; i < folk.size() && i < 60; i++) {
+            var a = folk.get(i);
+            int n = 0;
+            for (var b : folk) if (a.distanceToSqr(b) < 32 * 32) n++;
+            if (n > most && key.equals(key(level, a.blockPosition()))) { most = n; best = a; }
+        }
+        return best == null ? null : best.blockPosition();
+    }
+
+    /** Na cidade da ilha, encostada nas casas; sem cidade, perto de uma construcao. force aceita quase qualquer chao. */
+    private static boolean site(ServerLevel level, ServerPlayer p, String key, boolean force) {
+        var town = town(level, p, key);
         var rng = RandomSource.create(p.getUUID().getLeastSignificantBits() ^ level.getGameTime() ^ System.nanoTime());
-        BlockPos best = null;
-        Direction bestSide = Direction.NORTH;
+        BlockPos best = null, from = town == null ? p.blockPosition() : town;
         double score = -1e9;
-        int unloaded = 0, bad = 0, steep = 0, people = 0;
-        for (int n = 0; n < 90; n++) {
-            double a = rng.nextDouble() * Math.TAU, d = far + rng.nextDouble() * 50;
-            int x = p.getBlockX() + (int) (Math.cos(a) * d), z = p.getBlockZ() + (int) (Math.sin(a) * d);
+        var look = p.getLookAngle();
+        for (int n = 0; n < 170; n++) {
+            double a = rng.nextDouble() * Math.TAU, d = town == null ? 26 + rng.nextDouble() * 55 : 12 + rng.nextDouble() * (force ? 70 : 48);
+            int x = from.getX() + (int) (Math.cos(a) * d) - 7, z = from.getZ() + (int) (Math.sin(a) * d) - 3;
+            double away = Math.hypot(x + 7 - p.getX(), z + 3 - p.getZ());
+            if (away < (force ? 14 : 30)) continue;
             int low = 999, high = -999;
             boolean ok = true;
             double s = 0;
-            for (int i = -1; i <= 15 && ok; i += 4) for (int j = -1; j <= 7 && ok; j += 4) {
+            for (int i = -1; i <= 15 && ok; i += 2) for (int j = -1; j <= 7 && ok; j += 2) {
                 var chunk = level.getChunkSource().getChunkNow(x + i >> 4, z + j >> 4);
-                if (chunk == null) { ok = false; unloaded++; break; }
+                if (chunk == null) { ok = false; break; }
                 int y = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + i & 15, z + j & 15) + 1;
                 int top = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x + i & 15, z + j & 15) + 1;
                 low = Math.min(low, y); high = Math.max(high, y);
-                var ground = chunk.getBlockState(new BlockPos(x + i, y - 1, z + j));
-                if (!ground.getFluidState().isEmpty() || !ground.isSolid() || top > y + 1 || !(ground.is(net.minecraft.tags.BlockTags.DIRT) || ground.is(net.minecraft.tags.BlockTags.SAND) || ground.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || ground.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER) || ground.is(net.minecraft.tags.BlockTags.TERRACOTTA))) { ok = false; bad++; }
-                if (!chunk.getAllReferences().isEmpty()) s += 1;
+                var pos = new BlockPos.MutableBlockPos(x + i, y - 1, z + j);
+                var ground = chunk.getBlockState(pos);
+                if (!ground.getFluidState().isEmpty() || !ground.isSolid() || high - low > (force ? 5 : 3) || top > y + 1 && !force) { ok = false; break; }
+                boolean soil = ground.is(net.minecraft.tags.BlockTags.DIRT) || ground.is(net.minecraft.tags.BlockTags.SAND) || ground.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || ground.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER) || ground.is(net.minecraft.tags.BlockTags.TERRACOTTA) || ground.is(net.minecraft.tags.BlockTags.SNOW);
+                if (!soil) {
+                    // Calcada serve; telhado e piso de casa, nao: por baixo deles ha um vao.
+                    s -= ground.is(Blocks.DIRT_PATH) ? 1.2 : .5;
+                    for (int k = 2; k <= 5 && ok; k++) if (!chunk.getBlockState(pos.setY(y - k)).isSolid()) ok = false;
+                }
             }
-            if (ok && high - low > 3) steep++;
-            if (!ok || high - low > 3 || key(level, new BlockPos(x, 0, z)) == null || !key(level, new BlockPos(x, 0, z)).equals(key)) continue;
-            if (!level.getEntitiesOfClass(net.minecraft.world.entity.npc.AbstractVillager.class, new AABB(new BlockPos(x, low, z)).inflate(36)).isEmpty()) { people++; continue; }
-            s -= (high - low) * 2 + d * .02;
+            if (!ok || !key.equals(key(level, new BlockPos(x + 7, 0, z + 3)))) continue;
+            if (town != null && Math.abs(low - town.getY()) > (force ? 24 : 12)) continue;
+            // Ninguem fica preso debaixo da peca.
+            if (!level.getEntitiesOfClass(LivingEntity.class, new AABB(x - 1, low - 1, z - 1, x + 16, low + 8, z + 8), e -> !(e instanceof net.minecraft.world.entity.animal.Animal)).isEmpty()) continue;
+            s -= (high - low) * 2.5 + d * .05;
+            // Nada de cela brotando na frente dos olhos.
+            double seen = ((x + 7 - p.getX()) * look.x + (z + 3 - p.getZ()) * look.z) / Math.max(1, away);
+            if (seen > .4 && away < 90) s -= 14;
+            if (town == null) for (var c = 0; c < 1; c++) { var chunk = level.getChunkSource().getChunkNow(x + 7 >> 4, z + 3 >> 4); if (chunk != null && !chunk.getAllReferences().isEmpty()) s += 5; }
             if (s > score) { score = s; best = new BlockPos(x, low, z); }
         }
-        if (best == null && far == 14) tpirateswg.LOGGER.info("[floodborn] sem lugar para cativeiro perto de {}: {} fora do mapa carregado, {} chao ruim, {} inclinado, {} perto de gente", p.blockPosition(), unloaded, bad, steep, people);
-        if (best == null) return false;
+        if (best == null || !force && score < -13) return false;
         build(level, best, key);
         return true;
     }
@@ -172,6 +200,12 @@ final class FbPrison {
     private static void peep(ServerLevel level, BlockPos at) {
         var hole = at.offset(4, 1, 2);
         if (!level.getBlockState(hole).isAir()) level.setBlock(hole, Blocks.AIR.defaultBlockState(), 3);
+        // Mato entre a mao do preso e o cinto do carcereiro atrapalha o furto.
+        for (var q : BlockPos.betweenClosed(at.offset(2, 0, -2), at.offset(6, 2, 4))) if (plant(level.getBlockState(q))) level.setBlock(q, Blocks.AIR.defaultBlockState(), 18);
+    }
+
+    static boolean plant(net.minecraft.world.level.block.state.BlockState s) {
+        return !s.isAir() && s.getFluidState().isEmpty() && (s.canBeReplaced() || s.getBlock() instanceof net.minecraft.world.level.block.BushBlock || s.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock || s.is(net.minecraft.tags.BlockTags.FLOWERS));
     }
 
     private static void foot(ServerLevel level, BlockPos at, net.minecraft.world.level.block.Block block) {
@@ -193,7 +227,7 @@ final class FbPrison {
         String key = key(level, p.blockPosition());
         if (key == null) return;
         var log = Log.get(level);
-        if (!log.data.contains(key) && !site(level, p, key, 34) && !site(level, p, key, 18)) return;
+        if (!log.data.contains(key) && !site(level, p, key, false) && !site(level, p, key, true)) return;
         var c = new Chase(p, killer, key);
         CHASES.add(c);
         FbFall.captor(p, killer.getUUID());
@@ -257,7 +291,7 @@ final class FbPrison {
         String key = key(level, p.blockPosition());
         if (key == null) return "Vá para uma ilha primeiro.";
         var log = Log.get(level);
-        if (!log.data.contains(key) && !site(level, p, key, 34) && !site(level, p, key, 14)) return "Não achei lugar plano para a cela aqui. Ande um pouco e tente de novo.";
+        if (!log.data.contains(key) && !site(level, p, key, false) && !site(level, p, key, true)) return "Não achei lugar plano para a cela aqui. Ande um pouco e tente de novo.";
         var g = FbEntities.GUARD.get().create(level);
         if (g == null) return "Sem guarda.";
         g.moveTo(p.position());
@@ -300,6 +334,7 @@ final class FbPrison {
         var left = new ArrayList<ItemStack>();
         var inv = p.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) { var s = inv.getItem(i); if (!s.isEmpty()) { left.add(s.copy()); inv.setItem(i, ItemStack.EMPTY); } }
+        FbReset.strip(p, left);
         for (var t : site.getList("baus", Tag.TAG_LONG)) {
             if (!(level.getBlockEntity(BlockPos.of(((net.minecraft.nbt.LongTag) t).getAsLong())) instanceof RandomizableContainerBlockEntity box)) continue;
             for (int i = 0; i < box.getContainerSize() && !left.isEmpty(); i++) if (box.getItem(i).isEmpty()) box.setItem(i, left.remove(0));
@@ -339,8 +374,62 @@ final class FbPrison {
         if (!(event.getEntity() instanceof Mob m) || m.level().isClientSide || m.tickCount % 20 != 0 || !m.getPersistentData().contains("fb_posto")) return;
         if (m.getTarget() != null && m.getTarget().isAlive() && m.distanceToSqr(m.getTarget()) < 30 * 30) return;
         var post = BlockPos.of(m.getPersistentData().getLong("fb_posto")).getBottomCenter();
+        if (rest(m, post)) return;
         if (m.position().distanceToSqr(post) > 2.5) m.getNavigation().moveTo(post.x, post.y, post.z, 1);
         else { m.getNavigation().stop(); m.setYRot(180); m.yBodyRot = 180; m.setYHeadRot(180 + 40 * (float) Math.sin(m.tickCount * .011)); if (m.getHealth() < m.getMaxHealth()) m.heal(1); }
+    }
+
+    /** De tempos em tempos o carcereiro larga o posto: vai olhar um barulho, comer alguma coisa, e volta. E a melhor hora para forcar a grade. */
+    private static boolean rest(Mob m, Vec3 post) {
+        var d = m.getPersistentData();
+        long now = m.level().getGameTime(), back = d.getLong("fb_volta");
+        if (back == 0 || now > back + 9000) { d.putLong("fb_volta", now); return false; }
+        if (now < back) {
+            var spot = BlockPos.of(d.getLong("fb_passeio")).getBottomCenter();
+            if (m.position().distanceToSqr(spot) > 4 && m.tickCount % 40 == 0) m.getNavigation().moveTo(spot.x, spot.y, spot.z, .75);
+            else if (m.position().distanceToSqr(spot) <= 4 && m.tickCount % 100 == 0) { m.swing(InteractionHand.MAIN_HAND); m.playSound(SoundEvents.GENERIC_EAT, .6f, .9f); }
+            return true;
+        }
+        if (now - back < 3600 + Math.floorMod(m.getUUID().getLeastSignificantBits() + back, 3000)) return false;
+        var level = (ServerLevel) m.level();
+        for (int n = 0; n < 12; n++) {
+            var to = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway((net.minecraft.world.entity.PathfinderMob) m, 22, 6, post.add(0, 0, 3));
+            if (to == null || to.distanceTo(post) < 13) continue;
+            d.putLong("fb_passeio", BlockPos.containing(to).asLong());
+            d.putLong("fb_volta", now + 1100 + m.getRandom().nextInt(500));
+            m.getNavigation().moveTo(to.x, to.y, to.z, .75);
+            m.playAmbientSound();
+            for (var p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(BlockPos.containing(post)).inflate(9), q -> FbPerson.of(q).jailed())) FbRoles.tell(p, "O carcereiro saiu. Segure usar no portão, de mãos vazias, para forçar a grade.");
+            return true;
+        }
+        d.putLong("fb_volta", now);
+        return false;
+    }
+
+    /** Forcar a grade leva doze segundos e faz barulho. Com o carcereiro por perto, nem adianta comecar. */
+    private static final java.util.Map<UUID, long[]> PRY = new java.util.HashMap<>();
+    private static void pry(ServerPlayer p, CompoundTag site, BlockPos gate) {
+        var level = p.serverLevel();
+        long now = level.getGameTime();
+        var k = PRY.computeIfAbsent(p.getUUID(), x -> new long[2]);
+        if (now - k[0] > 12) k[1] = Math.max(0, k[1] - (now - k[0]));
+        long gone = Math.min(5, now - k[0]);
+        k[0] = now;
+        var near = level.getEntitiesOfClass(Mob.class, new AABB(gate).inflate(9), FbFall::guard);
+        if (!near.isEmpty()) {
+            k[1] = 0;
+            if (p.tickCount % 3 == 0) { level.playSound(null, gate, SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1, .8f); FbRoles.tell(p, "Trancada. O carcereiro leva a chave."); }
+            near.get(0).getLookControl().setLookAt(p, 60, 40);
+            return;
+        }
+        k[1] += gone;
+        if (now % 16 < gone) { level.playSound(null, gate, SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, .8f, .7f + .5f * k[1] / 240f); p.swing(InteractionHand.MAIN_HAND, true); }
+        FbNet.send(p, "socorrendo", FbNet.tag("v", k[1] / 240f, "l", "Forçando a grade"));
+        if (k[1] < 240) return;
+        PRY.remove(p.getUUID());
+        shut(level, site, false);
+        level.playSound(null, gate, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1, .7f);
+        FbRoles.tell(p, "Cedeu. Corra antes que ele volte.");
     }
 
     static ItemStack keyFor(int teeth) { var s = new ItemStack(FbItems.CELL_KEY.get()); s.set(FbItems.TEETH.get(), teeth); return s; }
@@ -379,6 +468,7 @@ final class FbPrison {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         ItemStack key = ItemStack.EMPTY;
         for (var s : List.of(p.getMainHandItem(), p.getOffhandItem())) if (s.is(FbItems.CELL_KEY.get()) && s.getOrDefault(FbItems.TEETH.get(), 0) == site.getInt("dente")) key = s;
+        if (key.isEmpty() && FbPerson.of(p).jailed() && p.getMainHandItem().isEmpty()) { pry(p, site, event.getPos()); return; }
         if (key.isEmpty()) { p.serverLevel().playSound(null, event.getPos(), SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1, .8f); FbRoles.tell(p, "Trancada. O carcereiro leva a chave."); return; }
         key.shrink(1);
         shut(p.serverLevel(), site, false);
@@ -412,6 +502,8 @@ final class FbPrison {
             return;
         }
         if (p.tickCount % 100 == 0) peep(level, BlockPos.of(site.getLong("pos")));
+        // Quem prendeu ja venceu: ninguem bate em quem esta atras da grade.
+        for (var m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), m -> m.getTarget() == p)) { m.setTarget(null); m.setLastHurtByMob(null); }
         var at = cell(site);
         if (p.position().distanceTo(at) > 3.4) leave(p);
         else if (p.tickCount % 1200 == 0 && level.getEntity(site.hasUUID("guarda") ? site.getUUID("guarda") : UUID.randomUUID()) == null) {
@@ -467,7 +559,7 @@ final class FbPrison {
     static BlockPos qa(ServerPlayer p) {
         String key = key(p.serverLevel(), p.blockPosition());
         var log = Log.get(p.serverLevel());
-        for (int n = 0; n < 12 && key != null && !log.data.contains(key); n++) site(p.serverLevel(), p, key, 14);
+        for (int n = 0; n < 12 && key != null && !log.data.contains(key); n++) site(p.serverLevel(), p, key, true);
         return key == null || !log.data.contains(key) ? null : BlockPos.of(log.data.getCompound(key).getLong("pos"));
     }
 }

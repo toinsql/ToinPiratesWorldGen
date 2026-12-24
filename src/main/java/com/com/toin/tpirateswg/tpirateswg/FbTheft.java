@@ -110,7 +110,7 @@ final class FbTheft {
         if (e instanceof ServerPlayer q) { FbNet.send(q, "aviso", FbNet.tag("t", "Alguém enfiou a mão no seu bolso!")); FbRoles.tell(p, "Sentiu a sua mão."); q.serverLevel().playSound(null, q.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, .5f, 1.2f); return; }
         if (e instanceof Mob m && (FbFall.guard(m) || m instanceof FbGuard)) {
             m.getPersistentData().putBoolean("fb_irritado", true);
-            if (m instanceof FbGuard g) g.blame(p, 1200); else if (!FbPerson.of(p).jailed()) m.setTarget(p); else { p.hurt(p.damageSources().mobAttack(m), 3); m.swing(InteractionHand.MAIN_HAND); }
+            if (m instanceof FbGuard g) g.blame(p, 1200); else if (!FbPerson.of(p).jailed()) m.setTarget(p); else { m.getLookControl().setLookAt(p, 60, 60); m.swing(InteractionHand.MAIN_HAND); m.getPersistentData().putLong("fb_volta", p.level().getGameTime()); p.serverLevel().playSound(null, m.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, .35f, 1.7f); }
             FbRoles.tell(p, "O guarda percebeu!");
             return;
         }

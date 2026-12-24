@@ -58,6 +58,7 @@ public final class FbGuard extends PathfinderMob {
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.05, true));
+        goalSelector.addGoal(3, new Suspect());
         goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, .7));
         goalSelector.addGoal(4, new OpenDoorGoal(this, true));
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, .55, .006f));
@@ -74,8 +75,42 @@ public final class FbGuard extends PathfinderMob {
     private boolean hunts(ServerPlayer p) {
         if (p.isCreative() || p.isSpectator() || !FbPerson.of(p).state().isEmpty()) return false;
         if (p.getUUID().equals(wanted) && level().getGameTime() < memory) return true;
-        return !FbItems.masked(p) && FbBounty.hunted(p) && distanceToSqr(p) < Math.pow(FbBounty.reach(p), 2);
+        return known(p) && marine((ServerLevel) level(), blockPosition());
     }
+
+    private boolean known(ServerPlayer p) { return !FbItems.masked(p) && !p.isCreative() && !p.isSpectator() && FbPerson.of(p).state().isEmpty() && FbBounty.hunted(p) && distanceToSqr(p) < Math.pow(FbBounty.reach(p), 2); }
+
+    /** Bases da Marinha: so nelas o cartaz basta para prender. No resto do mar, o guarda desconfia e vai atras olhando. */
+    private static final java.util.Set<String> MARINE = java.util.Set.of("ilha_real_larimar", "ilha_real_heliotropio", "porto_dos_quebra_gelos", "ilha_do_farol", "fortaleza_subaquatica", "porto_celeste");
+    static boolean marine(ServerLevel level, BlockPos at) {
+        if (!(level.getChunkSource().getGenerator() instanceof NaturalChunkGenerator g) || g.naturalBiomes().chart() == null) return false;
+        var def = g.naturalBiomes().chart().definition(g.naturalBiomes().layout().cellAt(at.getX(), at.getZ()));
+        return def != null && MARINE.contains(def.id());
+    }
+
+    /** Segue de longe quem tem cartaz, sem tirar os olhos. Para quando a pessoa para. */
+    private final class Suspect extends net.minecraft.world.entity.ai.goal.Goal {
+        private ServerPlayer who;
+        private int bored;
+        Suspect() { setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        @Override public boolean canUse() {
+            if (getTarget() != null || tickCount % 10 != 0 || bored-- > 0) return false;
+            who = null;
+            for (var p : ((ServerLevel) level()).players()) if (known(p) && hasLineOfSight(p) && (who == null || distanceToSqr(p) < distanceToSqr(who))) who = p;
+            return who != null;
+        }
+        @Override public boolean canContinueToUse() { return getTarget() == null && who.isAlive() && known(who) && distanceToSqr(who) < 34 * 34 && (home == null || distanceToSqr(home.getCenter()) < 48 * 48); }
+        @Override public void stop() { getNavigation().stop(); bored = 12; }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+        @Override public void tick() {
+            getLookControl().setLookAt(who, 40, 40);
+            double d = distanceTo(who);
+            if (d > 8.5 && tickCount % 10 == 0) getNavigation().moveTo(who, d > 16 ? .95 : .7);
+            else if (d < 6.5) getNavigation().stop();
+            if (tickCount % 260 == getId() % 260 && d < 14) { FbRoles.tell(who, SAY[random.nextInt(SAY.length)]); playSound(SoundEvents.VILLAGER_NO, .4f, .7f); }
+        }
+    }
+    private static final String[] SAY = {"Guarda: \"Conheço esse rosto de algum cartaz.\"", "Guarda: \"Estou de olho em você.\"", "Guarda: \"Aqui você ainda não fez nada. Que continue assim.\"", "Guarda: \"Mãos onde eu possa ver.\""};
 
     void blame(ServerPlayer p, int ticks) {
         wanted = p.getUUID();

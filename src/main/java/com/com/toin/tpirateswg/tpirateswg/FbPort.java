@@ -472,21 +472,29 @@ final class FbPort {
     private static final double[][] SHOW = {{1, .16}, {1, .62}, {-1, .24}, {-1, .74}};
 
     @SubscribeEvent static void visit(PlayerTickEvent.Post event) {
-        if (!READY || !(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 100 != 47 || Math.abs(p.getBlockX()) > PIER + 60 || Math.abs(p.getBlockZ()) > PIER + 60) return;
+        if (!READY || !(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 100 != 47 || Math.abs(p.getBlockX()) > PIER + 260 || Math.abs(p.getBlockZ()) > PIER + 260) return;
         var level = p.serverLevel();
         if (!SmpNpcs.smp(level) || !SmpKingdom.contains(((NaturalChunkGenerator) level.getChunkSource().getGenerator()).naturalBiomes(), BlockPos.ZERO)) return;
         var quay = Quay.get(level);
-        if (p.getBlockZ() > PIER - 130 && Math.abs(p.getBlockX()) < 90) {
+        // Os dois portos existem desde a primeira visita, venha a pessoa de onde vier: um de cada vez, com o trecho carregado de proposito.
+        boolean south = !quay.data.contains("cais_navios") || !quay.data.contains("armador") || p.getBlockZ() > PIER - 130 && Math.abs(p.getBlockX()) < 90;
+        if (south) {
+            if (!quay.data.contains("armador")) hold(level, new BlockPos(0, 0, PIER - 60));
             if (!pier(level, quay, "cais_navios", Direction.SOUTH)) return;
             staff(level, quay, "armador", new BlockPos(0, 0, PIER - 14), SmpNpcEntity.Role.ARMADOR);
             for (int i = 0; i < 4; i++) if (show(level, quay, i)) return;
+            if (!quay.data.contains("armador")) return;
         }
-        if (p.getBlockX() > PIER - 130 && Math.abs(p.getBlockZ()) < 90) {
+        if (!quay.data.contains("cais_doca") || !quay.data.contains("carpinteiro") || !quay.data.contains("doca") || p.getBlockX() > PIER - 130 && Math.abs(p.getBlockZ()) < 90) {
+            if (!quay.data.contains("carpinteiro") || !quay.data.contains("doca")) hold(level, new BlockPos(PIER - 60, 0, 0));
             if (!pier(level, quay, "cais_doca", Direction.EAST)) return;
             staff(level, quay, "carpinteiro", new BlockPos(PIER - 14, 0, 0), SmpNpcEntity.Role.CARPINTEIRO);
             docks(level, quay);
         }
     }
+
+    private static final net.minecraft.server.level.TicketType<net.minecraft.world.level.ChunkPos> HOLD = net.minecraft.server.level.TicketType.create("tpirateswg_porto", java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong), 260);
+    private static void hold(ServerLevel level, BlockPos at) { var c = new net.minecraft.world.level.ChunkPos(at); level.getChunkSource().addRegionTicket(HOLD, c, 9, c); }
 
     private static void staff(ServerLevel level, Quay quay, String key, BlockPos at, SmpNpcEntity.Role role) {
         if (quay.data.contains(key) || level.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null) return;

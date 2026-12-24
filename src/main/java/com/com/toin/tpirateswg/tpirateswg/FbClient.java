@@ -117,7 +117,7 @@ final class FbClient {
         FbNet.onClient("frente", t -> note(t.getString("t") + "  " + (t.getInt("n") >= 1000 ? FbMoney.brief(t.getInt("v")) + " de " + FbMoney.brief(t.getInt("n")) : t.getInt("v") + " de " + t.getInt("n")), 0xBFE3A0));
         FbNet.onClient("convite", t -> { invite = t.getString("p") + " chama você para o bando " + t.getString("n"); inviteLeft = 600; FbDraw.sound(SoundEvents.BELL_BLOCK, 1.2f, .7f); });
         FbNet.onClient("caido", t -> { fall = t; left = t.getFloat("r"); help = t.getFloat("v"); });
-        FbNet.onClient("socorrendo", t -> { saving = 6; savingK = t.getFloat("v"); savingName = t.getString("n"); });
+        FbNet.onClient("socorrendo", t -> { saving = 6; savingK = t.getFloat("v"); savingName = t.contains("l") ? t.getString("l") : "Levantando " + t.getString("n"); });
         FbNet.onClient("levantou", t -> { FbFx.dropRescue(); FbDraw.sound(SoundEvents.PLAYER_BREATH, 1, 1); });
         FbNet.onClient("preso", t -> { banner(new Banner("preso", "", "Preso", "Seus pertences estão guardados na torre ao lado. Alguém tem a chave.", 0xC9C4B8, 0)); penalty = 300; });
         FbNet.onClient("pena", t -> pena = t);
@@ -186,6 +186,24 @@ final class FbClient {
 
     @SubscribeEvent static void joined(ClientPlayerNetworkEvent.LoggingIn e) { FbSkinsClient.tell(); }
 
+    /** Agachado e de maos vazias, a mao passa pelo mato e chega em quem esta atras dele. */
+    @SubscribeEvent static void reach(net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered e) {
+        var mc = Minecraft.getInstance();
+        if (!e.isUseItem() || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || mc.player == null || !mc.player.isCrouching() || !mc.player.getMainHandItem().isEmpty()
+                || !(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK || !FbPrison.plant(mc.level.getBlockState(hit.getBlockPos()))) return;
+        double far = mc.player.entityInteractionRange();
+        var from = mc.player.getEyePosition(); var dir = mc.player.getViewVector(1); var to = from.add(dir.scale(far));
+        // Parede continua sendo parede: so a colisao de verdade segura a mao.
+        var wall = mc.level.clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+        double reach = wall.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? far * far : wall.getLocation().distanceToSqr(from);
+        var got = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(mc.player, from, to, mc.player.getBoundingBox().expandTowards(dir.scale(far)).inflate(1), x -> !x.isSpectator() && x.isPickable(), reach);
+        if (got == null) return;
+        e.setCanceled(true);
+        e.setSwingHand(false);
+        if (mc.gameMode.interactAt(mc.player, got.getEntity(), got, e.getHand()).consumesAction()) return;
+        mc.gameMode.interact(mc.player, got.getEntity(), e.getHand());
+    }
+
     @SubscribeEvent static void deathScreen(ScreenEvent.Opening e) { if (e.getNewScreen() instanceof DeathScreen && death != null) e.setNewScreen(new FbDeathScreen(death)); }
 
     private static int life(Banner b) { return b.kind.equals("capitulo") ? 260 : b.kind.equals("preso") ? 170 : 110; }
@@ -212,7 +230,7 @@ final class FbClient {
         else if (state.equals("fantasma")) ghost(g, w, h, now);
         else if (!SmpTalkClient.active() && mc.screen == null) abilities(g, w, h, now);
         if (state.equals("preso")) jail(g, w, h);
-        if (saving > 0) { FbDraw.center(g, "Levantando " + savingName, FbDraw.PIRATE, w / 2f, h / 2f + 22, 1, FbDraw.CREAM, 1, true); FbDraw.bar(g, w / 2f - 50, h / 2f + 38, 100, 4, savingK, 0x8FD98A, 1); }
+        if (saving > 0) { FbDraw.center(g, savingName, FbDraw.PIRATE, w / 2f, h / 2f + 22, 1, FbDraw.CREAM, 1, true); FbDraw.bar(g, w / 2f - 50, h / 2f + 38, 100, 4, savingK, 0x8FD98A, 1); }
         if (carrying() && mc.screen == null) FbDraw.center(g, "Agachado + botão direito: pôr no chão", FbDraw.BOOK, w / 2f, h - 66, .85f, FbDraw.CREAM, .8f, true);
         if (inviteLeft > 0) { float a = Math.min(1, inviteLeft / 20f); FbDraw.image(g, "bilhete", w / 2f - 100, 20, 200, 44, 0xFFFFFF, a); FbDraw.fit(g, invite, FbDraw.BOOK, w / 2f, 31, 1, 180, FbDraw.INK, a, false); FbDraw.center(g, FIRST.getTranslatedKeyMessage().getString() + " aceita", FbDraw.PIRATE, w / 2f, 45, .8f, FbDraw.RED, a, false); }
         if (FbMinimap.on() && !SmpTalkClient.active() && mc.screen == null && !state.equals("fantasma")) FbMinimap.draw(g, w, h);
@@ -226,8 +244,8 @@ final class FbClient {
         for (int i = 0; i < 2; i++) {
             var r = me.role(i);
             if (r == null) continue;
-            float cx = w / 2f + 91 + 18 + i * 28, cy = h - 14;
-            if (Minecraft.getInstance().options.mainHand().get() == net.minecraft.world.entity.HumanoidArm.LEFT && !Minecraft.getInstance().player.getOffhandItem().isEmpty()) cx += 28;
+            // Coluna na beira direita, acima dos paineis de combate: ao lado da barra ficam o dash, a mao de apoio e o aviso de armadura.
+            float cx = w - 17, cy = h - 92 - i * 30;
             long ready = me.d.getLong("recarga" + i), wait = Math.max(1, me.d.getLong("espera" + i)), until = me.d.getLong("ativa" + i);
             float cool = Mth.clamp((ready - now) / wait, 0, 1);
             boolean on = until > now;
@@ -237,7 +255,7 @@ final class FbClient {
             FbDraw.image(g, "f_" + r.key(), cx - 7.5f, cy - 7.5f, 15, 15, 0xFFFFFF, cool > 0 && !on ? .45f : 1);
             if (cool > 0 && !on) FbDraw.center(g, cool * wait > 1200 ? (int) Math.ceil(cool * wait / 1200) + "m" : String.valueOf((int) Math.ceil(cool * wait / 20)), FbDraw.PIRATE, cx, cy - 6, .95f, FbDraw.CREAM, 1, true);
             String key = (i == 0 ? FIRST : SECOND).getTranslatedKeyMessage().getString();
-            FbDraw.fit(g, key.equalsIgnoreCase("caps lock") ? "Caps" : key, FbDraw.BOOK, cx, cy - 21, .7f, 26, FbDraw.CREAM, .75f, true);
+            FbDraw.fit(g, key.equalsIgnoreCase("caps lock") ? "Caps" : key, FbDraw.BOOK, cx - 24, cy - 3, .7f, 22, FbDraw.CREAM, .75f, true);
         }
     }
 

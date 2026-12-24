@@ -64,8 +64,8 @@ final class SmpSkyClient {
         }
         if (event.getStage() != (pack ? RenderLevelStageEvent.Stage.AFTER_LEVEL : RenderLevelStageEvent.Stage.AFTER_SKY)) return;
         if (shader == null || event.getCamera().getFluidInCamera() != FogType.NONE || event.getCamera().getPosition().x < -47000) return;
-        float open = 1 - Math.max(SmpClimateClient.fog, SmpRemakeClient.murk());
-        float aurora = SmpClimateClient.aurora * open, eclipse = SmpClimateClient.eclipse, bow = SmpClimateClient.rainbow * open * Math.clamp((mc.level.getSkyDarken(1) - .35f) * 2.2f, 0, 1), stars = SmpClimateClient.stars * open;
+        float open = (1 - Math.max(SmpClimateClient.fog, SmpRemakeClient.murk())) * FbClouds.sight(1);
+        float aurora = SmpClimateClient.aurora * open, eclipse = SmpClimateClient.eclipse * FbClouds.sight(1), bow = SmpClimateClient.rainbow * open * Math.clamp((mc.level.getSkyDarken(1) - .35f) * 2.2f, 0, 1), stars = SmpClimateClient.stars * open;
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         if (pack && eclipse > .003f) shade(mc, eclipse);
         if (pack && SmpClimateClient.fog > .01f && event.getCamera().getPosition().y < 150) {
