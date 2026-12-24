@@ -342,3 +342,4 @@ Decisões do agente dentro do pedido:
 - **Navio do menu · autor, 23/12:** blocos de verdade desenhados a cada quadro, vistos de popa em três quartos, com a proa para a esquerda e para longe, rumo à ilha: o destino fica sempre à frente. Sobe, desce e balança na onda, com corte na linha da água, reflexo próprio e esteira (`FbMenu.cruise`, `Hull.sail`, `menu.fsh`). O navio do livro continua sendo uma imagem.
 - **Menu tem duas horas:** pôr do sol de dia e luar das 20 h às 5 h, as duas a partir da mesma foto.
 - **Dinheiro em baú é Reri:** ouro e esmeralda soltos em qualquer baú viram Reri (barra 36, esmeralda 30). Ouro em barra só de minério, receita ou roubo, porque vale 2.000 no comerciante (`SmpLoot.coins`).
+- **Violão em primeira pessoa · autor, 24/12:** as cordas ficam viradas para fora, nunca para o rosto de quem toca, e o violão fica encostado no corpo. Quem toca vê as costas e a quina de cima da caixa (`FbPose.hands`, "violao").

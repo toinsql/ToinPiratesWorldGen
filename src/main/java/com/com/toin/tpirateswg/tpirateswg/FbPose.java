@@ -211,20 +211,20 @@ public final class FbPose {
                 item(pose, buf, light, me, new net.minecraft.world.item.ItemStack(FbItems.PICK.get()), .06f, -.22f + .01f * wig - down, -.86f, 10 + 5 * wig, 100, 20, .42f);
             }
             case "violao" -> {
-                // Caixa no colo a direita, braco subindo para a esquerda, cordas viradas para cima e para a frente.
+                // Visto por quem toca: costas e quina de cima da caixa, encostadas no corpo. As cordas olham para fora, nunca para o rosto.
                 float on = playing(me, partial), beat = on * Mth.sin(t * 1.5f), breathe = .008f * Mth.sin(t * .12f);
                 float chord = on > 0 ? (float) Math.floor(t / 24) % 3 : 0, slide = on == 0 ? 0 : Mth.lerp(FbDraw.ease(Math.min(1, t % 24 / 5)), ((chord + 2) % 3), chord);
                 pose.pushPose();
-                pose.translate(.40f + T[0], -.58f + breathe - down + T[1], -.86f + T[2]);
-                pose.mulPose(Axis.YP.rotationDegrees(-2 + T[3]));
-                pose.mulPose(Axis.XP.rotationDegrees(152 + T[4]));
-                pose.mulPose(Axis.ZP.rotationDegrees(105 + T[5]));
+                pose.translate(.18f + T[0], -.45f + breathe - down + T[1], -.56f + T[2]);
+                pose.mulPose(Axis.YP.rotationDegrees(-10 + T[3]));
+                pose.mulPose(Axis.XP.rotationDegrees(30 + T[4]));
+                pose.mulPose(Axis.ZP.rotationDegrees(80 + T[5]));
                 pose.scale(1.02f, 1.02f, 1.02f);
                 pose.translate(0, 6 / 16f, 0);
                 Minecraft.getInstance().getItemRenderer().renderStatic(me, guitar(me), ItemDisplayContext.NONE, false, pose, buf, me.level(), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
                 pose.popPose();
-                arm(pose, buf, light, me, true, .37f + .015f * beat + T[6], -.31f + .035f * beat + breathe - down + T[7], -.82f + T[8], -58 + T[9], 30 + T[10], -12 + 10 * beat);
-                arm(pose, buf, light, me, false, -.36f + .07f * slide + T[11], -.24f - .014f * slide + breathe - down + T[12], -.88f + T[13], -44 + T[14], -30 + T[15], 24 + 5 * slide);
+                arm(pose, buf, light, me, true, .30f + .010f * beat + T[6], -.30f + .030f * beat + breathe - down + T[7], -.76f + T[8], -78 + T[9], 30 + T[10], -12 + 6 * beat);
+                arm(pose, buf, light, me, false, -.42f + .05f * slide + T[11], -.33f - .009f * slide + breathe - down + T[12], -.68f + T[13], -60 + T[14], -10 + T[15], 24 + 3 * slide);
             }
             default -> {
                 float sway = .015f * Mth.sin(t * .35f);
