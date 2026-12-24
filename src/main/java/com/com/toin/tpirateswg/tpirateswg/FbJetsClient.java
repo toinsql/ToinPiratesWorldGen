@@ -93,28 +93,27 @@ final class FbJetsClient {
         RenderSystem.disableBlend();
     }
 
+    // Cada ponto da coluna serve a quatro quadros vizinhos: a conta e feita uma vez por anel e guardada.
+    private static final int RING = 21, WIDTH = 7;
+    private static float[] low = new float[RING * WIDTH], high = new float[RING * WIDTH];
+
     private static void column(BufferBuilder b, double x, double y, double z, double h, double now, float day, int around, int rows) {
         double tall = (FbJets.TOP - 63) * h;
-        for (int layer = 0; layer < 3; layer++) {
-            double[] prev = null, rad = new double[around + 1];
-            for (int j = 0; j <= rows; j++) {
-                double v = (double) j / rows, base = FbJets.WIDE * (layer == 0 ? .55 : layer == 1 ? .8 : 1) * (1 + .9 * Math.pow(1 - v, 9) + 1.7 * Math.pow(v, 14)) * (.92 + .08 * Math.sin(now * .5 + v * 25));
-                double[] cur = new double[around + 1];
-                for (int k = 0; k <= around; k++) {
-                    double a = k * Math.TAU / around;
-                    cur[k] = base * (1 + .13 * Math.sin(a * 3 + v * 19 - now * .55 + layer) + .08 * Math.sin(a * 7 - v * 47 - now * .9));
-                }
-                if (prev != null) for (int k = 0; k < around; k++) for (int c = 0; c < 4; c++) {
-                    boolean up = c > 1;
-                    int q = c == 1 || c == 2 ? k + 1 : k;
-                    double vv = up ? v : v - 1. / rows, a = q * Math.TAU / around + vv * 1.4 * (layer - 1), r = (up ? cur : prev)[q];
-                    double foam = .5 + .5 * Math.sin(Math.floorMod(q, around) * 2.4 + vv * 60 - now * 1.1 + layer * 2), edge = Math.max(Math.pow(1 - vv, 6), Math.pow(vv, 7));
-                    float w = (float) Math.min(1, .45 + .4 * foam + .5 * edge);
-                    float al = (float) ((layer == 0 ? .85 : layer == 1 ? .5 : .28 + .3 * foam) * (1 - .75 * Math.pow(vv, 10)));
-                    b.addVertex((float) (x + r * Math.cos(a)), (float) (y + vv * tall), (float) (z + r * Math.sin(a))).setColor((.35f + .65f * w) * day, (.72f + .28f * w) * day, (.9f + .1f * w) * day, al);
-                }
-                prev = cur;
+        for (int layer = 0; layer < 3; layer++) for (int j = 0; j <= rows; j++) {
+            double v = (double) j / rows, base = FbJets.WIDE * (layer == 0 ? .55 : layer == 1 ? .8 : 1) * (1 + .9 * Math.pow(1 - v, 9) + 1.7 * Math.pow(v, 14)) * (.92 + .08 * Math.sin(now * .5 + v * 25));
+            double edge = Math.max(Math.pow(1 - v, 6), Math.pow(v, 7)), clear = 1 - .75 * Math.pow(v, 10), twist = v * 1.4 * (layer - 1);
+            for (int k = 0; k <= around; k++) {
+                double a = k * Math.TAU / around, r = base * (1 + .13 * Math.sin(a * 3 + v * 19 - now * .55 + layer) + .08 * Math.sin(a * 7 - v * 47 - now * .9));
+                double foam = .5 + .5 * Math.sin(Math.floorMod(k, around) * 2.4 + v * 60 - now * 1.1 + layer * 2);
+                float w = (float) Math.min(1, .45 + .4 * foam + .5 * edge);
+                int q = k * WIDTH;
+                high[q] = (float) (x + r * Math.cos(a + twist)); high[q + 1] = (float) (y + v * tall); high[q + 2] = (float) (z + r * Math.sin(a + twist));
+                high[q + 3] = (.35f + .65f * w) * day; high[q + 4] = (.72f + .28f * w) * day; high[q + 5] = (.9f + .1f * w) * day;
+                high[q + 6] = (float) ((layer == 0 ? .85 : layer == 1 ? .5 : .28 + .3 * foam) * clear);
             }
+            if (j > 0) for (int k = 0; k < around; k++) { dot(b, low, k); dot(b, low, k + 1); dot(b, high, k + 1); dot(b, high, k); }
+            var was = low; low = high; high = was;
         }
     }
+    private static void dot(BufferBuilder b, float[] p, int k) { int q = k * WIDTH; b.addVertex(p[q], p[q + 1], p[q + 2]).setColor(p[q + 3], p[q + 4], p[q + 5], p[q + 6]); }
 }

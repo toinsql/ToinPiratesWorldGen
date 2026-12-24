@@ -4,6 +4,8 @@
   "package": "com.com.toin.tpirateswg.tpirateswg.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "LateSaveMixin",
+    "LatePlayerMixin",
     "CarvedChunkMixin",
     "LeanTemplatesMixin",
     "SpentNoiseMixin",
@@ -80,6 +82,10 @@
   ],
   "client": [
     "BackSlotScreenMixin",
+    "SeaReuseMixin",
+    "SeaMarginMixin",
+    "SeaTileMixin",
+    "SailRestMixin",
     "HullBoxesMixin",
     "HullPlaneMixin",
     "LightFlywheelMixin",
