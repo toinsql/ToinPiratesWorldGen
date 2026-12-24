@@ -30,7 +30,6 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = tpirateswg.MODID)
 public final class SmpRealmPortal {
     private static final Map<UUID, Long> COOLDOWNS = new HashMap<>();
-    private static final Map<UUID, SmpTransit.Crossing> ACTIVE_CROSSINGS = new HashMap<>();
 
     @SubscribeEvent
     static void onServerTick(ServerTickEvent.Post event) {
@@ -40,19 +39,6 @@ public final class SmpRealmPortal {
         var chart = gen.naturalBiomes().chart();
         if (chart == null || chart.atlas.version() != 2) return;
         long now = level.getGameTime();
-
-        // 1. Poll any in-flight Sable ship crossings
-        if (!ACTIVE_CROSSINGS.isEmpty()) {
-            var it = ACTIVE_CROSSINGS.entrySet().iterator();
-            while (it.hasNext()) {
-                var e = it.next();
-                var res = e.getValue().poll();
-                if (res != SmpTransit.Result.WAITING) {
-                    COOLDOWNS.put(e.getKey(), now + 120L);
-                    it.remove();
-                }
-            }
-        }
 
         // Only scan every 4 ticks to keep MSPT near zero
         if ((now & 3L) != 0L) return;
@@ -75,7 +61,7 @@ public final class SmpRealmPortal {
                     int skyX = chart.atlas.offset() + Mth.clamp((int) Math.round(px / 4.0), -7000, 7000);
                     int skyZ = Mth.clamp((int) Math.round(pz / 3.0), -10000, 10000);
                     transferPlayerOrShip(level, player, skyX, 152, skyZ, false,
-                            "§b✦ Você atravessou a camada de nuvens e alcançou os Mares do Céu!");
+                            "Você rompeu a última camada de nuvens. Aqui em cima também tem mar.");
                     COOLDOWNS.put(player.getUUID(), now + 120L);
                 }
             } else if (realm == SmpAtlas.HELL) {
@@ -86,7 +72,7 @@ public final class SmpRealmPortal {
                     int sx = Mth.clamp((int) Math.round((px - chart.atlas.offset()) * 2.0), -25000, 25000);
                     int sz = Mth.clamp((int) Math.round(pz * 2.0), -25000, 25000);
                     transferPlayerOrShip(level, player, sx, 260, sz, false,
-                            "§b✦ Você caiu abaixo das nuvens — descida suavizada de volta à Superfície!");
+                            "As nuvens não seguraram você. Lá vem o mar.");
                     COOLDOWNS.put(player.getUUID(), now + 120L);
                 }
             }
@@ -96,7 +82,7 @@ public final class SmpRealmPortal {
     private static void transferPlayerOrShip(ServerLevel level, ServerPlayer player,
                                              int tx, int ty, int tz, boolean hell, String message) {
         // Attempt Sable ship translation first when Sable is loaded and player is aboard a vessel
-        if (ModList.get().isLoaded("sable") && tryStartSableCrossing(level, player, tx, ty, tz, message)) {
+        if (FbJets.cross(level, player, new BlockPos(tx, tx > 48000 ? 205 : 200, tz), tx < 48000)) {
             return;
         }
         player.addEffect(new MobEffectInstance(hell ? MobEffects.FIRE_RESISTANCE : MobEffects.SLOW_FALLING, 300, 0));
@@ -106,24 +92,6 @@ public final class SmpRealmPortal {
                 28, 1.5, 1.0, 1.5, 0.05);
         level.playSound(null, new BlockPos(tx, ty, tz),
                 hell ? SoundEvents.PORTAL_TRAVEL : SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS, 0.8f, 1.1f);
-        player.sendSystemMessage(Component.literal(message));
-    }
-
-    private static boolean tryStartSableCrossing(ServerLevel level, ServerPlayer player,
-                                                 int tx, int ty, int tz, String message) {
-        try {
-            var tracked = dev.ryanhcode.sable.Sable.HELPER.getTrackingSubLevel(player);
-            if (!(tracked instanceof ServerSubLevel ship)) return false;
-            UUID sid = ship.getUniqueId();
-            if (ACTIVE_CROSSINGS.containsKey(sid)) return true;
-            var pos = ship.logicalPose().position();
-            var offset = new BlockPos(tx - Mth.floor(pos.x()), ty - Mth.floor(pos.y()), tz - Mth.floor(pos.z()));
-            var crossing = new SmpTransit.Crossing(ship, offset, 200);
-            ACTIVE_CROSSINGS.put(sid, crossing);
-            player.sendSystemMessage(Component.literal("§e✦ Preparando travessia da embarcação... " + message));
-            return true;
-        } catch (Throwable ignored) {
-            return false;
-        }
+        FbRoles.tell(player, message);
     }
 }

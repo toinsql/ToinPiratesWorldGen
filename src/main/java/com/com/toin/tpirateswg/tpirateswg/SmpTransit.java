@@ -29,6 +29,9 @@ final class SmpTransit {
     private static final TicketType<UUID> ARRIVAL = TicketType.create("tpirateswg:smp_arrival", UUID::compareTo, 3200);
 
     /** One short-lived ticket per crossing. Poll on later server ticks, never block on a chunk future. */
+    /** Cabe um navio de uns cem blocos com folga. */
+    private static final int REACH = 6;
+
     static final class Destination implements AutoCloseable {
         private final ServerLevel level;
         private final ChunkPos chunk;
@@ -43,12 +46,12 @@ final class SmpTransit {
             this.level = level;
             chunk = new ChunkPos(target);
             deadline = level.getGameTime() + preparationTicks;
-            level.getChunkSource().addRegionTicket(ARRIVAL, chunk, 3, ticket);
+            level.getChunkSource().addRegionTicket(ARRIVAL, chunk, REACH, ticket);
         }
 
         boolean ready() {
             if (closed) return false;
-            for (int x = chunk.x - 1; x <= chunk.x + 1; x++) for (int z = chunk.z - 1; z <= chunk.z + 1; z++) {
+            for (int x = chunk.x - 3; x <= chunk.x + 3; x++) for (int z = chunk.z - 3; z <= chunk.z + 3; z++) {
                 // FULL terrain can precede the entity index. A collision query would then miss occupants.
                 if (level.getChunkSource().getChunkNow(x, z) == null || !level.areEntitiesLoaded(ChunkPos.asLong(x, z))
                         || !level.isPositionEntityTicking(new BlockPos(x << 4, 0, z << 4))) return false;
@@ -239,7 +242,13 @@ final class SmpTransit {
         var container = SubLevelContainer.getContainer(level);
         if (container == null || !parts.contains(ship)) return refused(ship, "missing assembly");
         var hull = bounds(parts);
-        if (hull.getXsize() > 7 || hull.getYsize() > 4 || hull.getZsize() > 7) return refused(ship, "size");
+        // Navio de verdade: mesma translacao do Portal do Vulcao, sem limite de tamanho, com o destino ja carregado.
+        if (hull.getXsize() > 7 || hull.getYsize() > 4 || hull.getZsize() > 7) {
+            var goal = hull.move(dx, dy, dz);
+            for (int x = Mth.floor(goal.minX) >> 4; x <= Mth.floor(goal.maxX) >> 4; x++) for (int z = Mth.floor(goal.minZ) >> 4; z <= Mth.floor(goal.maxZ) >> 4; z++)
+                if (level.getChunkSource().getChunkNow(x, z) == null) return refused(ship, "unloaded edge");
+            return translateAssembly(ship, dx, dy, dz, crew);
+        }
         for (var part : parts) {
             if (container.getSubLevel(part.getUniqueId()) != part || hasUnsupportedLink(part)) return refused(ship, "part or link");
         }

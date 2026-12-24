@@ -12,5 +12,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "snownee.jade.overlay.OverlayRenderer", remap = false)
 abstract class QuietJadeMixin {
     @Inject(method = "shouldShow", at = @At("HEAD"), cancellable = true, require = 0)
-    private static void tpirateswg$quiet(CallbackInfoReturnable<Boolean> cir) { if (FbQuiet.bar()) cir.setReturnValue(false); }
+    private static void tpirateswg$quiet(CallbackInfoReturnable<Boolean> cir) { if (FbQuiet.bar() || FbQuiet.jailed()) cir.setReturnValue(false); }
 }

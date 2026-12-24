@@ -51,6 +51,30 @@ final class FbRemoteQa {
         worker.start();
     }
 
+    /** Vigia: quando o servidor para por mais de um segundo e meio, anota onde ele estava. */
+    private static void watch() {
+        var worker = new Thread(() -> {
+            int tick = -1; long since = System.nanoTime(); var seen = new java.util.HashMap<String, Integer>(); int shots = 0;
+            while (true) {
+                try { Thread.sleep(50); } catch (InterruptedException e) { return; }
+                var s = Minecraft.getInstance().getSingleplayerServer();
+                if (s == null || !s.isReady()) { tick = -1; since = System.nanoTime(); continue; }
+                double still = (System.nanoTime() - since) / 1e9;
+                if (s.getTickCount() != tick) {
+                    if (shots > 0 && still > 1.5) { int n = shots; var out = new StringBuilder(String.format("parada de %.1f s", still)); seen.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(26).forEach(e -> out.append(" | ").append(e.getValue() * 100 / n).append("% ").append(e.getKey())); log(out.toString()); }
+                    tick = s.getTickCount(); since = System.nanoTime(); seen.clear(); shots = 0; continue;
+                }
+                if (still < .4) continue;
+                shots++;
+                var once = new java.util.HashSet<String>();
+                for (var f : s.getRunningThread().getStackTrace()) { String c = f.getClassName(); if (c.startsWith("java.") || c.startsWith("jdk.")) continue; String k = c.substring(c.lastIndexOf('.') + 1) + "." + f.getMethodName(); if (!k.contains("lambda") && !k.contains("MinecraftServer") && !k.contains("EventLoop") && once.add(k)) seen.merge(k, 1, Integer::sum); }
+            }
+        }, "vigia");
+        worker.setDaemon(true);
+        worker.start();
+    }
+    private static boolean watching;
+
     private static int idle, held;
     private static float[] look;
     private static java.util.function.BooleanSupplier until;
@@ -58,6 +82,7 @@ final class FbRemoteQa {
 
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
         if (FILE.isEmpty()) return;
+        if (!watching) { watching = true; watch(); }
         var mc = Minecraft.getInstance();
         // O teste nao prende o mouse de quem esta usando o computador, nem deixa o mouse mexer na camera.
         if (mc.mouseHandler.isMouseGrabbed() && !mc.options.keyAttack.isDown()) mc.mouseHandler.releaseMouse();
@@ -172,6 +197,15 @@ final class FbRemoteQa {
                 var q = best.logicalPose().position(); double y = q.y() + (v.isEmpty() ? 6 : Double.parseDouble(v)); me.fallDistance = 0; me.teleportTo(l, q.x(), y, q.z(), 0, 0); log("conves em " + (int) q.x() + " " + (int) y + " " + (int) q.z()); }); }
             // Espera o servidor alcancar o cliente, depois de uma obra pesada.
             case "junto" -> { var done = new java.util.concurrent.atomic.AtomicInteger(); var s = mc.getSingleplayerServer(); s.execute(() -> s.tell(new net.minecraft.server.TickTask(s.getTickCount() + 20, () -> done.set(1)))); until = () -> done.get() == 1; }
+            // Boiam mesmo? O relatorio do proprio Sable Seas e o vao seco do casco.
+            case "casco" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var l = me.serverLevel();
+                for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var q = sub.logicalPose().position(); if (me.distanceToSqr(q.x(), q.y(), q.z()) > 300 * 300) continue;
+                    String all = "?"; try { all = String.valueOf(Class.forName("com.toin.piratesableseas.hull.NavalPhysics").getMethod("report", net.minecraft.server.level.ServerLevel.class, dev.ryanhcode.sable.sublevel.ServerSubLevel.class, boolean.class).invoke(null, l, sub, true)); } catch (ReflectiveOperationException x) { all = x.toString(); }
+                    String dry = "?"; try { var map = Class.forName("com.toin.piratesableseas.hull.HullInteriorManager").getMethod("getOrComputeFloodInterior", net.minecraft.world.level.Level.class, Object.class, long.class).invoke(null, l, sub, l.getGameTime()); dry = map == null ? "sem mapa" : "" + map.getClass().getMethod("interiorCount").invoke(map); } catch (ReflectiveOperationException x) { dry = x.toString(); }
+                    log(String.format("casco em %.1f %.1f %.1f seco %s relatorio %s", q.x(), q.y(), q.z(), dry, all.replace('\n', '/'))); } }); }
+            // Vai para perto do evento em curso e olha para ele, do alto.
+            case "mira" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var at = SmpEvents.where(me); if (at == null) { log("mira sem evento"); return; }
+                double back = v.isEmpty() ? 9 : Double.parseDouble(v); var from = at.getCenter().add(0, back * .55, back); me.teleportTo(s.overworld(), from.x, from.y - 1.6, from.z, 180, 0); mc.execute(() -> look = new float[]{180, (float) Math.toDegrees(Math.atan2(.55, 1))}); log("mira " + at.toShortString()); }); }
             case "voo" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var on = FbTrust.ship(me); log("voo eu " + me.blockPosition().toShortString() + " no navio " + (on != null) + " subidas " + FbJets.qa() + " confianca " + (on == null ? "-" : FbTrust.level(on, s.overworld().getGameTime()))); }); }
             case "garcons" -> { var s = mc.getSingleplayerServer(); s.execute(() -> SmpRestaurant.waiters(s.overworld()).forEach(x -> log("garcom " + x))); }
             case "segue" -> follow = v;

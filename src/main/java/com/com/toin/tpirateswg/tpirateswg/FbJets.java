@@ -39,7 +39,7 @@ final class FbJets {
 
     private static BlockPos spot;
     private static SmpAtlas.Chart known;
-    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; SmpTransit.Crossing crossing; int calm = -1; BlockPos to; List<ServerPlayer> crew; }
+    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; int calm = -1, mode, still; double last; BlockPos to; List<ServerPlayer> crew; }
     private static final Map<UUID, Flight> FLIGHTS = new HashMap<>();
 
     private FbJets() {}
@@ -79,7 +79,7 @@ final class FbJets {
     }
     @SubscribeEvent static void login(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) tell(p); }
     @SubscribeEvent static void stop(ServerStoppedEvent e) { FLIGHTS.values().forEach(FbJets::drop); FLIGHTS.clear(); known = null; spot = null; }
-    private static void drop(Flight f) { if (f.ahead != null) f.ahead.close(); if (f.crossing != null) f.crossing.close(); }
+    private static void drop(Flight f) { if (f.ahead != null) f.ahead.close(); }
 
     @SubscribeEvent static void tick(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) return;
@@ -125,6 +125,9 @@ final class FbJets {
         }
     }
 
+    /** Travessia livre de navio: 1 sobe para o ceu por conta propria, 2 cai das nuvens de volta ao mar. */
+    static boolean cross(ServerLevel level, ServerPlayer p, BlockPos to, boolean down) { return ModList.get().isLoaded("sable") && Ships.cross(level, p, to, down); }
+
     static String qa() { var out = new StringBuilder(); for (var f : FLIGHTS.values()) out.append("[idade ").append(f.age).append(" furos ").append(f.holes).append(" calma ").append(f.calm).append("]"); return out.toString(); }
 
     private static void flights(ServerLevel level) {
@@ -159,6 +162,37 @@ final class FbJets {
             return true;
         }
 
+        static boolean cross(ServerLevel level, ServerPlayer p, BlockPos to, boolean down) {
+            if (!(Sable.HELPER.getTrackingOrVehicleSubLevel(p) instanceof ServerSubLevel ship)) return false;
+            var parts = FbShips.Hull.parts(ship);
+            for (var part : parts) if (FLIGHTS.containsKey(part.getUniqueId())) return true;
+            var f = new Flight();
+            f.mode = down ? 2 : 1;
+            f.ship = ship;
+            f.to = down ? open(to) : to;
+            var pos = ship.logicalPose().position();
+            f.from = new Vec3(pos.x(), pos.y(), pos.z());
+            f.crew = new ArrayList<>();
+            for (var q : level.players()) if (Sable.HELPER.getTrackingOrVehicleSubLevel(q) instanceof ServerSubLevel s && parts.contains(s)) f.crew.add(q);
+            try { f.ahead = new SmpTransit.Destination(level, f.to, 900); } catch (IllegalArgumentException e) { return false; }
+            FLIGHTS.put(ship.getUniqueId(), f);
+            for (var q : f.crew) FbRoles.tell(q, down ? "O mar de nuvens segura o casco por um instante." : "O navio rompe a última camada de nuvens.");
+            return true;
+        }
+
+        /** Mar aberto mais perto: navio que volta do ceu nao pousa em ilha. */
+        private static BlockPos open(BlockPos to) {
+            var isles = known.sites().map(s -> s.island()).filter(i -> known.atlas.realm(i.x()) == SmpAtlas.SURFACE).toList();
+            for (int d = 0; d <= 3000; d += 120) for (int a = 0; a < 16; a++) {
+                int x = to.getX() + (int) (d * Math.cos(a * Math.PI / 8)), z = to.getZ() + (int) (d * Math.sin(a * Math.PI / 8));
+                boolean free = Math.hypot(x, z) > 1100;
+                for (var i : isles) if (Math.hypot(i.x() - x, i.z() - z) < i.radius() + 140) { free = false; break; }
+                if (free) return new BlockPos(x, to.getY(), z);
+                if (d == 0) break;
+            }
+            return to;
+        }
+
         private static void hold(ServerSubLevel ship, double vx, double vy, double vz, double spin, double grip) {
             for (var part : FbShips.Hull.parts(ship)) {
                 var b = RigidBodyHandle.of(part);
@@ -176,6 +210,26 @@ final class FbJets {
             if (f.ship.isRemoved()) return true;
             var pos = f.ship.logicalPose().position();
             f.age++;
+            if (f.mode > 0 && f.calm < 0) {
+                hold(f.ship, 0, f.mode == 2 && pos.y() < 2 ? 1.5 : 0, 0, 0, .4);
+                if (f.age % 3 == 0) FbShow.at(level, ParticleTypes.CLOUD, pos.x(), pos.y() - 2, pos.z(), 30, 8, 1, 8, .02);
+                if (!f.ahead.ready()) return f.ahead.timedOut();
+                var step = f.to.subtract(BlockPos.containing(pos.x(), pos.y(), pos.z()));
+                f.crew.removeIf(q -> q.hasDisconnected() || !q.isAlive() || q.level() != level);
+                if (!SmpTransit.translateAssembly(f.ship, step.getX(), step.getY(), step.getZ(), f.crew)) return true;
+                f.calm = 0;
+                for (var q : f.crew) FbRoles.tell(q, f.mode == 2 ? "O mar lá embaixo! As nuvens descem o navio devagar." : "Chegamos aos mares do céu!");
+                return false;
+            }
+            if (f.mode == 1) { hold(f.ship, 0, 0, 0, 0, .3); return ++f.calm > 60; }
+            if (f.mode == 2) {
+                double y = pos.y() - level.getSeaLevel();
+                hold(f.ship, 0, y > 50 ? -11 : y > 14 ? -4 : -1.2, 0, 0, .3);
+                f.still = Math.abs(pos.y() - f.last) < .01 ? f.still + 1 : 0;
+                f.last = pos.y();
+                if (f.calm % 3 == 0 && y > 20) FbShow.at(level, ParticleTypes.CLOUD, pos.x(), pos.y() - 3, pos.z(), 18, 7, 1, 7, .02);
+                return ++f.calm > 900 || y < 1 || f.still > 20;
+            }
             if (f.calm >= 0) {
                 // No ceu a agua ainda segura o navio um pouco: da tempo de ligar os motores.
                 f.calm++;
@@ -194,13 +248,17 @@ final class FbJets {
             }
             if (f.age > 1200) return true;
             if (left > 25 && f.age < 500) return false;
-            if (f.crossing == null) {
-                if (!f.ahead.ready()) return f.ahead.timedOut();
-                f.crossing = new SmpTransit.Crossing(f.ship, f.to.subtract(BlockPos.containing(pos.x(), pos.y(), pos.z())), 200);
+            if (!f.ahead.ready()) {
+                if (!f.ahead.timedOut()) return false;
+                for (var q : f.crew) FbRoles.tell(q, "O pilar perdeu a força antes da hora. Tente de novo.");
+                return true;
             }
-            var r = f.crossing.poll();
-            if (r == SmpTransit.Result.WAITING) return false;
-            if (r != SmpTransit.Result.ARRIVED) { for (var q : f.crew) FbRoles.tell(q, "O pilar perdeu a força antes da hora. Tente de novo com todos de pé no convés e a âncora recolhida."); return true; }
+            var step = f.to.subtract(BlockPos.containing(pos.x(), pos.y(), pos.z()));
+            f.crew.removeIf(q -> q.hasDisconnected() || !q.isAlive() || q.level() != level);
+            if (!SmpTransit.translateAssembly(f.ship, step.getX(), step.getY(), step.getZ(), f.crew)) {
+                for (var q : f.crew) FbRoles.tell(q, "O pilar não conseguiu levar o navio. Recolha a âncora, solte as cordas e tente de novo.");
+                return true;
+            }
             f.calm = 0;
             for (var q : f.crew) {
                 FbHorizon.deed(q, FbPerson.Path.NAVEGADOR, "pilar_do_ceu", 40, "Um pilar de água do Larimar cuspiu nosso navio para dentro das nuvens.");
@@ -224,31 +282,31 @@ final class FbJets {
             return best;
         }
 
-        /** Um furo novo, da metade do casco para baixo. */
+        /** Um furo novo, da metade do vao seco para baixo: sai de dentro do casco ate achar a parede. */
         static boolean hole(ServerLevel level, ServerSubLevel ship) {
-            var plot = ship.getPlot();
-            var a = plot.getChunkMin(); var b = plot.getChunkMax();
-            var chunks = new ArrayList<ChunkPos>();
-            for (int x = a.x; x <= b.x; x++) for (int z = a.z; z <= b.z; z++) chunks.add(new ChunkPos(x, z));
-            Collections.shuffle(chunks, new java.util.Random(level.random.nextLong()));
-            RandomSource r = level.random;
-            for (var c : chunks) {
-                var holder = plot.getChunkHolder(plot.toLocal(c));
-                if (holder == null || holder.getChunk() == null) continue;
-                var chunk = holder.getChunk();
-                for (int i = 0; i < chunk.getSectionsCount(); i++) {
-                    var s = chunk.getSection(i);
-                    if (s.hasOnlyAir()) continue;
-                    for (int t = 0; t < 220; t++) {
-                        int x = r.nextInt(16), y = r.nextInt(16), z = r.nextInt(16);
-                        if (!s.getBlockState(x, y, z).blocksMotion()) continue;
-                        if (puncture(level, new BlockPos(c.getMinBlockX() + x, (chunk.getSectionYFromSectionIndex(i) << 4) + y, c.getMinBlockZ() + z))) return true;
+            for (var part : FbShips.Hull.parts(ship)) {
+                try {
+                    var map = Class.forName("com.toin.piratesableseas.hull.HullInteriorManager").getMethod("getOrComputeFloodInterior", net.minecraft.world.level.Level.class, Object.class, long.class).invoke(null, level, part, level.getGameTime());
+                    if (map == null) continue;
+                    if (inside == null) { inside = map.getClass().getMethod("isInterior", int.class, int.class, int.class); int i = 0; for (String n : new String[]{"minX", "minY", "minZ", "maxX", "maxY", "maxZ"}) SPAN[i++] = map.getClass().getMethod(n); }
+                    int[] v = new int[6];
+                    for (int i = 0; i < 6; i++) v[i] = (Integer) SPAN[i].invoke(map);
+                    RandomSource r = level.random;
+                    int tall = Math.max(1, (v[4] - v[1]) / 2 + 1);
+                    for (int t = 0; t < 900; t++) {
+                        int x = v[0] + r.nextInt(v[3] - v[0] + 1), y = v[1] + r.nextInt(tall), z = v[2] + r.nextInt(v[5] - v[2] + 1);
+                        if (!(Boolean) inside.invoke(map, x, y, z)) continue;
+                        var d = net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r);
+                        for (int k = 0; k < 40 && (Boolean) inside.invoke(map, x, y, z); k++) { x += d.getStepX(); z += d.getStepZ(); }
+                        if (puncture(level, new BlockPos(x, y, z))) return true;
                     }
-                }
+                } catch (ReflectiveOperationException e) { return false; }
             }
             return false;
         }
 
+        private static java.lang.reflect.Method inside;
+        private static final java.lang.reflect.Method[] SPAN = new java.lang.reflect.Method[6];
         private static java.lang.reflect.Method pierce;
         private static boolean none;
         private static boolean puncture(ServerLevel level, BlockPos at) {

@@ -19,7 +19,7 @@ final class FbReset {
             Map.entry(FbLocks.class, "JOBS"), Map.entry(FbLogin.class, "WAIT SHUT"), Map.entry(FbPatio.class, "LATER WAITS"),
             Map.entry(FbPrison.class, "CHASES CROWDS PRY"), Map.entry(FbPush.class, "LAST"), Map.entry(FbRoles.class, "ON SCARED"),
             Map.entry(FbShips.class, "DRIVE DRIVE_UNTIL DOCKS"), Map.entry(FbStealth.class, "SEEN NOISE LAST"), Map.entry(FbTheft.class, "HANDS WITNESSES"),
-            Map.entry(SmpPurpose.class, "READY SHOWN SEEN"), Map.entry(SmpRealmPortal.class, "COOLDOWNS ACTIVE_CROSSINGS"),
+            Map.entry(SmpPurpose.class, "READY SHOWN SEEN"), Map.entry(SmpRealmPortal.class, "COOLDOWNS"),
             Map.entry(SmpTalk.class, "TALKS SONGS"), Map.entry(SmpVolcanoRide.class, "RIDES LAST COOLDOWN"));
 
     private FbReset() {}

@@ -152,6 +152,15 @@ final class SmpEvents {
         return true;
     }
 
+    /** Teste: onde esta acontecendo o evento de quem testa. */
+    static BlockPos where(ServerPlayer p) {
+        var s = STATES.get(p.getUUID());
+        if (s == null) return null;
+        if (s.mob != null && p.serverLevel().getEntity(s.mob) != null) return p.serverLevel().getEntity(s.mob).blockPosition();
+        var foe = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(60), m -> m.getTags().contains(RAIDER)).stream().min(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(p)));
+        return foe.isPresent() ? foe.get().blockPosition() : s.at;
+    }
+
     private static void end(State s) { s.kind = ""; s.mob = null; s.at = null; }
 
     private static int prize(ServerPlayer p, double k) { return (int) Math.round(k * (5 + 5 * SmpTough.tier(p.serverLevel(), p.getBlockX(), p.getBlockZ()))) * 100; }
