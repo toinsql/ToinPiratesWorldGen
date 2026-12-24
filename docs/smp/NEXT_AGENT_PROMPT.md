@@ -4,6 +4,9 @@
 - **Não compilar com servidor e cliente abertos:** falta memória e o vigia derruba o servidor.
 - **Servidor:** `srv.py` sobe a pasta descartável e lê comandos de `ordens.txt`. A lista do que tirar está no relatório.
 - **Paradas:** o vigia de `FbRemoteQa` escreve `parada de N s` com as pilhas. `SmpLife.town` nessa lista vem da ordem de teste `vila`, não do jogo.
+- **Memória:** `memoria <nome>` guarda o histograma; `cresce.py a.txt b.txt` mostra o que cresceu; `vigia_mem.sh` acompanha de fora e, com `DUMP=1`, tira o retrato quando enche. Roteiro da viagem longa: `v15`.
+- **Conferir a data do registro** antes de ler uma medida: a pasta `<nome>med` guarda a rodada velha até a nova terminar. Usar nome novo a cada rodada.
+- **Falta:** PC de 8 GB de verdade, vários jogadores juntos e placa de vídeo própria.
 - **Chaves para comparar:** `troca longe|luz|menu|frutas 0|1`, `perfil_video LEVE|MEDIO|BONITO`, `ondas LOW|MEDIUM|HIGH|ULTRA`.
 
 **24/12/2026 · RODADA FINAL · em `codex/principal-ceu-inferno`, sem push, pacote NÃO publicado.** Pedido literal em `docs/smp/PEDIDO_RODADA_FINAL.md`, decisões em DECISIONS.md, provas em PROGRESS.md, otimização em `docs/smp/PLANO_OTIMIZACAO.md`.

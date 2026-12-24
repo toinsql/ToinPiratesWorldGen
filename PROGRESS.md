@@ -2025,10 +2025,13 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 ### 2026-12-24 · Otimização geral · Claude
 - **IMPLEMENTADO E MEDIDO** na branch `codex/principal-ceu-inferno`, sem push e sem publicar. Números, recusas e a lista "Instalar na instância" em [OTIMIZACAO.md](docs/smp/qa/reports/OTIMIZACAO.md).
 - **Cliente:** nas ilhas, de 31–75 para 98–127 quadros no conjunto Médio e 110–132 no Leve, com 3.500 MB no lugar de 6 GB. Menu de 6,6 para 60. Convés de navio grande de 36 para 52–54: **a meta de 60 não foi alcançada ali**.
-- **Memória:** o Java do cliente fica com 2,0 a 2,3 GB vivos depois da limpeza. PROVA_V15
+- **Memória:** o Java do cliente fica com 2,0 a 2,3 GB vivos depois da limpeza. Viagem de 18 minutos entre três ilhas com só 3.000 MB, sem estouro nem parada (antes estourava sempre no mesmo ponto: castelos de 1,3 milhão de blocos do When Dungeons Arise lidos inteiros; agora `FbTemplates` lê compacto, com 8.244 estruturas comparadas e zero diferenças).
 - **Servidor dedicado** com o pacote inteiro em 4 GB: abre, aceita entrada e fica 10 minutos numa ilha sem queda, 25 ms por tique. Retirar os 16 mods de cliente listados.
 - **`/pirates preparar`** provado em Baratiê e Dominada, com desligamento normal, morte forçada e continuação. O mapa inteiro não foi rodado.
 - **Paradas achadas e retiradas:** entrada no mundo, chegada em ilha, gravação do mundo e montagem de navio longe do Reino.
 - **Flywheel** no automático passa a usar o modo leve em vídeo integrado: 20 para 6 ms de vídeo por quadro com navio.
-- **Aviso para quem testar:** com o relógio parado (`doDaylightCycle false`), o BadOptimizations pode prender a cor do céu calculada de noite e o alto do céu sai preto. PROVA_CEU
-- PROVA_SISTEMAS
+- **Aviso para quem testar:** com o relógio parado (`doDaylightCycle false`), o BadOptimizations prende a cor do céu do último clima: o mundo de teste abre em tempestade e, mandando a hora antes do `weather clear`, o alto do céu sai preto. Provado com duas fotos da mesma cena: soltar o relógio devolve o azul. No jogo normal não acontece.
+- **Trava do servidor corrigida:** batida de navio podia prender o servidor para sempre (`StepChunkMixin`, `HullImpactMixin`). Detalhes no relatório.
+- **Passada nos sistemas:** livro, festa, missão paga, prisão, portos, navios e os quatro palcos da Divindade, com fotos conferidas.
+- **Shader Mellow** em vídeo integrado: 37 quadros no mar e 56 no Baratiê, abaixo da meta.
+- **Sem provar:** PC de 8 GB de verdade, vários jogadores juntos, placa de vídeo própria e o mapa inteiro.

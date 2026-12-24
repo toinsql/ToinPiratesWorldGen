@@ -1,0 +1,27 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+abre lag
+dentro
+espera 100
+fecha
+shader 0
+opcao dist 10
+opcao sim 12
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op weather clear 100000
+mar 0 -3500
+junto
+espera 400
+foto s3_preso
+op gamerule doDaylightCycle true
+espera 60
+foto s3_solto
+estado
+sai

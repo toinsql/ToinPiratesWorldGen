@@ -52,6 +52,7 @@ No Médio, os 1 % piores ficaram entre 31 e 59 quadros nas cenas aquecidas, e o 
 | Mundo e jogador gravados em pedaços de 8 KB, cada um esperando o disco | `OneWriteMixin`: um pedaço só, com a mesma confirmação do disco | parada de 2,2 s ao salvar | some da lista |
 | Mar recortado em volta do casco: cada pedaço de água olhava todas as caixas do navio, em cada camada de espuma | `HullBoxesMixin` + `FbHullBoxes`: caixas separadas por quadrados de 2 blocos; `HullPlaneMixin`: dispensa seis raízes por corte. Recorte comparado em 200 mil pedaços: zero diferenças | 35 quadros no convés | 40 a 45 |
 | Flywheel (rodas e eixos do Create) no modo `indirect`, pesado para o vídeo integrado assim que há peça mecânica no navio | `LightFlywheelMixin`: no automático, vídeo integrado usa `flywheel:instancing`; placa própria e escolha manual ficam como estão. Fotos comparadas: mesma imagem | 19 a 21 ms de vídeo por quadro | 5,7 ms |
+| Primeira conta da rota até o balcão da ilha, feita no tique do jogador | `SmpMarket.warm`: nasce em segundo plano | parada de 2,6 s | some da lista |
 | Osso de animação procurado por nome no modelo inteiro, todo quadro | `ModelPartNameMixin`: a primeira busca vale para sempre | 2,5 % do quadro no mar | 0 |
 
 ## Navio e Divindade
@@ -67,7 +68,32 @@ Convés da Nau (1.074 blocos), mar aberto, conjunto Médio, 3.500 MB, jogo aquec
 
 **A meta de 60 não foi alcançada no convés de navio grande.** O que sobra é cálculo do próprio Sable Seas: mar em volta do casco (6 ms), pano das velas simulado 60 vezes por segundo (2 ms) e o tique do cliente (4 ms), em pedaços de menos de 5 % cada. Baixar mais exige ondas ou velas mais pobres, e o autor pediu para não deixar feio. O conjunto Leve quase não muda essa cena, porque o peso está perto do barco.
 
-Divindade (Médio, 3.500 MB, uma medida por palco, antes dos dois ajustes acima): luta 50,7; dilúvio 61,3; fim do mundo 83,6; espaço 97,0.
+Com o jogo ainda frio (dois minutos depois de entrar), a mesma Nau dá 37 a 43 quadros, e três navios juntos, 26 a 28.
+
+Divindade, Médio, 3.500 MB, uma medida por palco. As duas rodadas novas têm a câmera e as fotos dos quatro palcos conferidas:
+
+| Palco | Antes do casco e do Flywheel | Depois (duas rodadas) |
+|---|---|---|
+| Luta | 50,7 | 60,7 e 58,7 |
+| Dilúvio | 61,3 | 58,0 e 79,5 |
+| Fim do mundo | 83,6 | 86,2 e 86,1 |
+| Espaço | 97,0 | 104,4 e 105,2 |
+
+## Trava do servidor achada no caminho
+
+Um navio batendo podia **travar o servidor para sempre**, para todo mundo. O aviso de batida do Sable Seas pergunta que bloco há do outro lado; quando não há bloco, a física manda a posição (0, 0, 0), no centro do Reino. Com esse pedaço fora da memória, o jogo parava para carregá-lo no meio da conta da física, o carregamento mudava um bloco e a física ficava esperando por ela mesma. Aconteceu numa rodada de teste: um tique de mais de quatro minutos, sem volta.
+
+`PhysicsStepMixin` e `StepChunkMixin`: durante a conta da física, pedaço ausente responde na hora, sem carregar. `HullImpactMixin`: a resposta para a batida é pedra, que é o bloco que existe em (0, 0, 0), então o dano no casco fica igual. Depois disso o mesmo roteiro rodou duas vezes até o fim, e numa delas o registro mostra o mesmo pedido pelo pedaço 0, 0 sendo atendido sem travar.
+
+## Shader leve (Mellow)
+
+Médio, 3.500 MB, jogo frio: menu 59,7; mar aberto 37,4; Baratiê 56,1. Fotos conferidas: água, luz e nuvens corretas. **Com shader a meta não é alcançada em vídeo integrado**; o pacote vem com ele desligado.
+
+## Passada nos sistemas
+
+Uma rodada em sobrevivência, com fotos: menu, livro, festa da ilha, missão aceita, cumprida e paga, prisão com guarda e carcereiro, soltura, portos do Reino e da doca, moradores, tela de Opções com o botão Desempenho, três navios e os quatro palcos da Divindade. Tudo funcionou. Ali apareceu uma parada de 2,6 s ao pisar pela primeira vez numa ilha com rotas: era a conta do caminho até o balcão da feira, feita só para acender o brilho dele. Agora ela nasce em segundo plano (`SmpMarket.warm`) e a parada não voltou.
+
+Controle com os argumentos padrão do Java no lugar dos escolhidos (`f5`): o mar dá 30 quadros logo na entrada e 52 depois, e a Dominada 98 a 103.
 
 ## Memória em viagem longa
 
@@ -99,7 +125,7 @@ Pior quadro das 15 medidas: 68 ms. A memória viva oscila com os castelos gigant
 
 | Prova | Resultado |
 |---|---|
-| Baratiê (6.509 chunks) | pronto em 168 s |
+| Baratiê (6.509 chunks) | pronto em 168 s; com o JAR final, 153 s e nenhuma linha de atraso |
 | Ilha Real Dominada (25.745 chunks) | pronta, em várias aberturas do servidor |
 | Desligar no meio | parou em 33–38 %, reabriu e continuou sozinho 30 s depois |
 | Processo morto à força | parou em 13,7 %, reabriu e continuou |
@@ -130,6 +156,14 @@ Com 4 GB o preparo chegava a parar para sempre esperando memória. Agora ele med
 | Krypton FNP, Clumps, Particle Core | não instalados: rede, orbes e partículas não aparecem entre os custos medidos |
 
 Nenhum mod novo entra no pacote.
+
+## O que ficou sem provar
+
+- **PC de 8 GB de verdade.** Só foi imitado o limite de memória do Java. Com 3.000 a 3.500 MB para o Java, o processo inteiro ocupa 5,8 a 6,5 GB: num PC de 8 GB cabe, mas com navegador aberto ele vai usar o disco como memória.
+- **Convés de navio grande a 60 quadros** e **shader em vídeo integrado**: medidos, abaixo da meta.
+- **Mapa inteiro** com `/pirates preparar`: nunca rodado, por ordem do autor.
+- **Vários jogadores ao mesmo tempo** no servidor: só houve um.
+- **Placa de vídeo própria** e conjunto Bonito: sem máquina para medir.
 
 ## Instalar na instância
 

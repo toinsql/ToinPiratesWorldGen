@@ -1,0 +1,41 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+abre lag
+dentro
+espera 100
+fecha
+shader 0
+opcao dist 10
+opcao sim 12
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamemode creative Dev
+op effect give Dev resistance infinite 10 true
+op weather clear 100000
+op time set 3000
+mar 0 -3500
+junto
+espera 100
+vila ilha_do_japao 0 -22 4
+olha 0 -25
+junto
+espera 200
+foto s2_preso
+op gamerule doDaylightCycle true
+espera 60
+foto s2_solto
+op gamerule doDaylightCycle false
+espera 20
+op tp Dev 385 66 0
+olha 0 -25
+junto
+espera 200
+foto s2_doca
+op gamerule doDaylightCycle true
+espera 60
+foto s2_doca_solto
+estado
+sai
