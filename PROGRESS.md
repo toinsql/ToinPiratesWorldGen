@@ -2035,3 +2035,9 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Passada nos sistemas:** livro, festa, missão paga, prisão, portos, navios e os quatro palcos da Divindade, com fotos conferidas.
 - **Shader Mellow** em vídeo integrado: 37 quadros no mar e 56 no Baratiê, abaixo da meta.
 - **Sem provar:** PC de 8 GB de verdade, vários jogadores juntos, placa de vídeo própria e o mapa inteiro.
+
+### 2026-12-24 · Última conferência da rodada final · principal
+- **Regressão achada na conferência com o JAR da otimização (`af69d9e`):** ao chegar ao céu, a pessoa caiu sozinha e o navio ficou lá em cima. Uma baleia do Naturalist parou o servidor por 15,5 s (perguntava se a cauda estava na água de um trecho não gerado). Ao voltar, o servidor correu 240 tiques de uma vez e soltou a pessoa antes de o convés existir na tela dela.
+- **Correção:** `WhaleDepthMixin` (trecho não gerado conta como água) e `FbJets`: a chegada segue o relógio, não os tiques atrasados; a pessoa só é solta com o terreno na tela; quem atravessar o convés logo depois volta ao lugar (`catchFallen`, três vezes no máximo).
+- **Prova (tS):** com parada proposital de 12 s no meio da subida (ordem nova `trava <ms>`), subiu com 16 furos, voltou ao mar no convés e a confiança chegou ao nível 4 no mesmo navio.
+- **Treino além das dez estrelas:** confirmado no jogo, 62,4 de vida contra 60 no lendário.

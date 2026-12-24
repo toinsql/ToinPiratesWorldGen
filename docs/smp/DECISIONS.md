@@ -380,3 +380,4 @@ Decisões do agente dentro do pedido:
 - **Âncora viaja com o navio:** antes de uma travessia entre mares ela é recolhida e, na chegada, volta ao cabrestante (`FbStow`). Quem viaja é mantido no convés durante o salto (`FbJets.seats`).
 - **Etiqueta de bloco com nome inexistente** perde só esse nome, nunca a etiqueta inteira (`TagHoleMixin`). Vale para todo mod do pacote.
 - **Passar água por cima da borda** é a mecânica do Sable Seas do autor e não foi alterada.
+- **Travessia segue o relógio, não os tiques:** depois de uma parada o servidor corre os tiques atrasados de uma vez; soltar gente por contagem de tiques derruba quem ainda não recebeu o convés (`FbJets`).

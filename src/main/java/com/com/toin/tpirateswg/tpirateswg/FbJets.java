@@ -39,7 +39,7 @@ final class FbJets {
 
     private static BlockPos spot;
     private static SmpAtlas.Chart known;
-    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; int calm = -1, mode, still; double last; BlockPos to; List<ServerPlayer> crew; int hush, fog = -1; final Map<UUID, Vec3> seat = new HashMap<>(); final Map<UUID, net.minecraft.world.entity.decoration.ArmorStand> pins = new HashMap<>(); }
+    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; int calm = -1, mode, still; double last; BlockPos to; List<ServerPlayer> crew; int hush, fog = -1, back; long step; boolean out; final Map<UUID, Vec3> seat = new HashMap<>(); final Map<UUID, net.minecraft.world.entity.decoration.ArmorStand> pins = new HashMap<>(); }
     private static final Map<UUID, Flight> FLIGHTS = new HashMap<>();
 
     private FbJets() {}
@@ -240,7 +240,7 @@ final class FbJets {
                 if (local == null || q.hasDisconnected() || !q.isAlive() || q.level() != level || q.isSpectator()) continue;
                 var at = pose.transformPosition(local).add(0, .6, 0);
                 q.fallDistance = 0;
-                if (q.tickCount % 5 == 0 && f.hush++ < 8) q.displayClientMessage(net.minecraft.network.chat.Component.empty(), true); // apaga o "Shift para descer"
+                if (q.tickCount % 5 == 0 && (f.hush++ < 8 || f.calm >= 0 && f.calm < 30)) q.displayClientMessage(net.minecraft.network.chat.Component.empty(), true); // apaga o "Shift para descer"
                 var seat = f.pins.get(q.getUUID());
                 if (seat == null || seat.isRemoved()) {
                     seat = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
@@ -292,6 +292,25 @@ final class FbJets {
             f.pins.clear();
         }
 
+        /** Quem atravessou o conves logo depois de solto volta para o lugar em que estava. Tres vezes no maximo: quem quer pular, pula. */
+        private static void catchFallen(ServerLevel level, Flight f) {
+            if (f.mode == 2 || f.back >= 3 || f.age % 5 != 0) return;
+            var parts = FbShips.Hull.parts(f.ship);
+            for (var q : f.crew) {
+                var local = f.seat.get(q.getUUID());
+                if (local == null || q.hasDisconnected() || !q.isAlive() || q.level() != level || q.isSpectator() || q.isPassenger() || q.getAbilities().flying || q.isFallFlying()) continue;
+                if (Sable.HELPER.getTrackingOrVehicleSubLevel(q) instanceof ServerSubLevel s && parts.contains(s)) continue;
+                var at = f.ship.logicalPose().transformPosition(local);
+                if (q.getY() > at.y - 4 || Math.hypot(q.getX() - at.x, q.getZ() - at.z) > 48) continue;
+                f.back++;
+                q.fallDistance = 0;
+                q.teleportTo(at.x, at.y + .2, at.z);
+                q.setDeltaMovement(Vec3.ZERO);
+                q.hurtMarked = true;
+                tpirateswg.LOGGER.info("[floodborn] {} atravessou o conves e voltou ao lugar", q.getGameProfile().getName());
+            }
+        }
+
         /** Fecha a nuvem em volta da tripulacao antes do salto. true = ainda fechando. */
         private static boolean cover(Flight f) {
             if (f.fog < 0) { f.fog = 0; for (var q : f.crew) FbNet.send(q, "travessia", FbNet.tag("f", 1f)); }
@@ -303,8 +322,14 @@ final class FbJets {
             if (f.ship.isRemoved()) return true;
             var pos = f.ship.logicalPose().position();
             f.age++;
-            boolean free = f.mode == 2 ? f.calm >= 0 && pos.y() - level.getSeaLevel() < 5 : f.calm >= 60;
-            if (free) release(f); else seats(level, f);
+            if (f.calm >= 0) {
+                // Depois de uma parada o servidor corre os tiques atrasados de uma vez. A chegada segue o relogio, para dar tempo de o conves aparecer na tela de cada um.
+                long now = System.nanoTime();
+                if (now - f.step < 40_000_000L) { if (!f.out) seats(level, f); hold(f.ship, 0, 0, 0, 0, .3); return false; }
+                f.step = now;
+            }
+            boolean free = f.out || (f.mode == 2 ? f.calm >= 0 && pos.y() - level.getSeaLevel() < 5 : f.calm >= 60 && (f.calm >= 200 || SmpVolcanoRide.crewHasTerrain(f.crew)));
+            if (!free) seats(level, f); else if (!f.out) { f.out = true; release(f); } else catchFallen(level, f);
             // A nuvem so abre quando o outro mar ja esta na tela de todos.
             if (f.calm >= 0 && f.fog >= 0 && (f.calm > 25 && SmpVolcanoRide.crewHasTerrain(f.crew) || f.calm > 110)) { f.fog = -1; for (var q : f.crew) FbNet.send(q, "travessia", FbNet.tag("f", 0f)); }
             if (f.mode > 0 && f.calm < 0) {
@@ -319,7 +344,7 @@ final class FbJets {
                 for (var q : f.crew) FbRoles.tell(q, f.mode == 2 ? "O mar lá embaixo! As nuvens descem o navio devagar." : "Chegamos aos mares do céu!");
                 return false;
             }
-            if (f.mode == 1) { hold(f.ship, 0, 0, 0, 0, .3); return ++f.calm > 60; }
+            if (f.mode == 1) { hold(f.ship, 0, 0, 0, 0, .3); return ++f.calm > 100 && f.out; }
             if (f.mode == 2) {
                 double y = pos.y() - level.getSeaLevel();
                 hold(f.ship, 0, y > 50 ? -11 : y > 14 ? -4 : -1.2, 0, 0, .3);
@@ -334,7 +359,7 @@ final class FbJets {
                 hold(f.ship, 0, f.calm < 60 ? 0 : -.6, 0, 0, .35);
                 if (f.calm % 3 == 0) FbShow.at(level, ParticleTypes.CLOUD, pos.x(), pos.y() - 3, pos.z(), 24, 7, 1, 7, .02);
                 if (f.calm == 160) for (var q : f.crew) FbRoles.tell(q, "A água está acabando. Motores e balões, agora!");
-                return f.calm > 260;
+                return f.calm > 260 && f.out;
             }
             double rise = Math.min(34, 4 + f.age * .7), left = TOP - pos.y();
             if (left < 60) rise = Math.max(3, rise * left / 60);

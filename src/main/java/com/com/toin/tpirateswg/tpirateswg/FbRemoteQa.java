@@ -351,6 +351,7 @@ final class FbRemoteQa {
                     for (var sec : c.getSections()) if (!sec.hasOnlyAir()) { for (var q : new net.minecraft.world.level.block.Block[]{FbBlocks.BILHETE.get(), FbBlocks.ALTAR.get()}) if (sec.maybeHas(z -> z.is(q))) sec.getStates().count((z, k) -> { if (z.is(q)) n.merge(q == FbBlocks.ALTAR.get() ? "altar" : "bilhete", k, Integer::sum); }); } }
                 n.put("aldeoes", level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, me.getBoundingBox().inflate(150)).size()); n.put("sem_saque", empty); n.put("com_saque", full); log("conta " + n + " pequenos " + SmpTiny.DONE);
             }); }
+            case "trava" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { Thread.sleep(Integer.parseInt(v)); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }); }
             case "sai" -> mc.stop();
             default -> log("ordem desconhecida " + op);
         }
