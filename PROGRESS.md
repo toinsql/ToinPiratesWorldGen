@@ -1991,3 +1991,13 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **24/12 · Números presos pelo SPMovesets (relato do autor).** Causa: `ClientLoginHandler` marcava a fruta como ativa em todo login, com ou sem fruta, e `ClientKey` engolia as teclas da barra de itens. Agora o servidor só avisa "ativa" para quem comeu uma fruta e a ligou (`FruitStateHelper.shown`, `FruitIdentity.update`), no port. `/testes` passou a valer como `/teste`. Prova no jogo: roteiro `rK` na fila, resultado abaixo quando rodar.
 - **24/12 · Violão em primeira pessoa** refeito com as cordas para fora e mais perto. Ajustado numa prévia com o modelo real; falta a foto no jogo (roteiro `rK`).
 - **24/12 · Espaço das costas:** o pedido original foi atendido no mod errado (bainha do Ace's Spell Utils). O certo é o Arsenal. Desligado; prova no jogo no roteiro `rK`.
+
+## 24/12/2026 · Rodada final (pedido em `docs/smp/PEDIDO_RODADA_FINAL.md`)
+Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA, dB, tA a tF.
+- **Divindade:** as quatro fases, as cenas, os 20 golpes, escudo com três selos, correntes do Dragão, julgamento com quebra da estrela, golpe em conjunto e tela dos novos reis. Trilhas despertar, dilúvio, fim, divindade e reis tocaram.
+- **Missões:** entrega, achado, marcos, acampamento, defesa, caça, mineração e carta jogadas até o pagamento. Resgate: a pessoa solta agora alcança quem a salvou, mesmo a mais de 48 blocos ou em trecho descarregado.
+- **Árvore da Vida:** oito andares de desafio vencidos em ordem (o 7 é a vila), chefe no nono, 34 casas.
+- **Pequeninos:** 295 construções pequenas e 52 moradores em volta do centro. As casas nascem depois da vegetação (`SmpLife.after`), porque o miolo antigo reservava o terreno.
+- **Baratiê:** 40 clientes, 6 cozinheiros e 6 garçons; pedido pago, cozinha e prato na mesa em cerca de 30 s. Garçom levava até seis minutos para começar a servir; corrigido.
+- **Japão:** 60 moradores em volta, 16 altares, 65 placas, nenhum baú sem saque. **Real Dominada:** cidade inteira; a peça `dominada_memorial` agora sempre acha lugar.
+- **Partículas no mínimo** (opção do autor) apagavam vento e efeitos nossos; corrigido.
