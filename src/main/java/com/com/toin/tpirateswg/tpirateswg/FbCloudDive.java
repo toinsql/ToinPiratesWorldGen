@@ -21,17 +21,23 @@ final class FbCloudDive {
     private static float in, before, wet, wetBefore, run, runBefore, gloom;
     private static Vec3 last = Vec3.ZERO, move = Vec3.ZERO;
 
+    /** Tiques de nuvem mandados pelo servidor: esconde o salto do navio entre mares. */
+    private static int crossing;
+
     private FbCloudDive() {}
+
+    static void init() { FbNet.onClient("travessia", t -> crossing = t.getFloat("f") > 0 ? 240 : 0); }
 
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         before = in; wetBefore = wet; runBefore = run;
-        if (mc.level == null || mc.player == null) { in = wet = 0; return; }
+        if (mc.level == null || mc.player == null) { in = wet = crossing = 0; return; }
         if (mc.isPaused()) return;
         var eye = mc.gameRenderer.getMainCamera().getPosition();
         move = eye.distanceToSqr(last) > 400 ? Vec3.ZERO : eye.subtract(last);
         last = eye;
         float to = SmpClimate.rules(mc.level) && (!SmpLodClient.shaderpack() || FbPackClouds.active()) ? FbClouds.inside(eye.x, eye.y, eye.z, mc.level.getGameTime()) : 0;
+        if (crossing > 0) { crossing--; to = 1; }
         if (to > .3f && in < .12f && before <= in) FbDraw.sound(SoundEvents.BREEZE_IDLE_AIR, .55f, .35f);
         in += (to - in) * .3f;
         if (in < .004f) in = 0;

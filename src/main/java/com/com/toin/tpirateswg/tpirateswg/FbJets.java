@@ -39,7 +39,7 @@ final class FbJets {
 
     private static BlockPos spot;
     private static SmpAtlas.Chart known;
-    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; int calm = -1, mode, still; double last; BlockPos to; List<ServerPlayer> crew; int hush; final Map<UUID, Vec3> seat = new HashMap<>(); final Map<UUID, net.minecraft.world.entity.decoration.ArmorStand> pins = new HashMap<>(); }
+    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; int calm = -1, mode, still; double last; BlockPos to; List<ServerPlayer> crew; int hush, fog = -1; final Map<UUID, Vec3> seat = new HashMap<>(); final Map<UUID, net.minecraft.world.entity.decoration.ArmorStand> pins = new HashMap<>(); }
     private static final Map<UUID, Flight> FLIGHTS = new HashMap<>();
 
     private FbJets() {}
@@ -263,6 +263,7 @@ final class FbJets {
                     seat.teleportTo(at.x, at.y, at.z);
                     q.teleportTo(level, at.x, at.y, at.z, q.getYRot(), q.getXRot());
                     q.startRiding(seat, true);
+                    f.hush = 0;
                 } else {
                     seat.setPos(at.x, at.y, at.z);
                     if (q.getVehicle() != seat) q.startRiding(seat, true);
@@ -271,6 +272,7 @@ final class FbJets {
         }
 
         static void release(Flight f) {
+            if (f.fog >= 0) { f.fog = -1; for (var q : f.crew) if (!q.hasDisconnected()) FbNet.send(q, "travessia", FbNet.tag("f", 0f)); }
             if (f.pins.isEmpty()) return;
             var pose = f.ship.logicalPose();
             for (var q : f.crew) {
@@ -290,6 +292,12 @@ final class FbJets {
             f.pins.clear();
         }
 
+        /** Fecha a nuvem em volta da tripulacao antes do salto. true = ainda fechando. */
+        private static boolean cover(Flight f) {
+            if (f.fog < 0) { f.fog = 0; for (var q : f.crew) FbNet.send(q, "travessia", FbNet.tag("f", 1f)); }
+            return ++f.fog < 14;
+        }
+
         /** true = acabou. */
         static boolean fly(ServerLevel level, Flight f) {
             if (f.ship.isRemoved()) return true;
@@ -297,10 +305,13 @@ final class FbJets {
             f.age++;
             boolean free = f.mode == 2 ? f.calm >= 0 && pos.y() - level.getSeaLevel() < 5 : f.calm >= 60;
             if (free) release(f); else seats(level, f);
+            // A nuvem so abre quando o outro mar ja esta na tela de todos.
+            if (f.calm >= 0 && f.fog >= 0 && (f.calm > 25 && SmpVolcanoRide.crewHasTerrain(f.crew) || f.calm > 110)) { f.fog = -1; for (var q : f.crew) FbNet.send(q, "travessia", FbNet.tag("f", 0f)); }
             if (f.mode > 0 && f.calm < 0) {
                 hold(f.ship, 0, f.mode == 2 && pos.y() < 2 ? 1.5 : 0, 0, 0, .4);
                 if (f.age % 3 == 0) FbShow.at(level, ParticleTypes.CLOUD, pos.x(), pos.y() - 2, pos.z(), 30, 8, 1, 8, .02);
                 if (!f.ahead.ready()) return f.ahead.timedOut();
+                if (cover(f)) return false;
                 var step = f.to.subtract(BlockPos.containing(pos.x(), pos.y(), pos.z()));
                 f.crew.removeIf(q -> q.hasDisconnected() || !q.isAlive() || q.level() != level);
                 if (!SmpTransit.translateAssembly(f.ship, step.getX(), step.getY(), step.getZ(), f.crew)) return true;
@@ -340,6 +351,7 @@ final class FbJets {
                 for (var q : f.crew) FbRoles.tell(q, "O pilar perdeu a força antes da hora. Tente de novo.");
                 return true;
             }
+            if (cover(f)) return false;
             var step = f.to.subtract(BlockPos.containing(pos.x(), pos.y(), pos.z()));
             f.crew.removeIf(q -> q.hasDisconnected() || !q.isAlive() || q.level() != level);
             if (!SmpTransit.translateAssembly(f.ship, step.getX(), step.getY(), step.getZ(), f.crew)) {

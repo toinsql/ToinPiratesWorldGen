@@ -569,7 +569,7 @@ public final class SmpVolcanoRide {
         return false;
     }
 
-    private static boolean crewHasTerrain(List<ServerPlayer> crew) {
+    static boolean crewHasTerrain(List<ServerPlayer> crew) {
         for (var p : crew) {
             var view = p.getChunkTrackingView();
             int cx = p.getBlockX() >> 4, cz = p.getBlockZ() >> 4;

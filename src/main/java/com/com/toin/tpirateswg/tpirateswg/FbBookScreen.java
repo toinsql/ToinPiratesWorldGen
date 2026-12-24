@@ -206,7 +206,8 @@ final class FbBookScreen extends Screen {
             float k = n == FbHorizon.STEPS.length ? 1 : (float) ((v - lo) / (hi - lo));
             int color = n >= 5 ? 0xC98A12 : FbFx.mix(path.color, 0x2A1810, .25f);
             FbDraw.text(g, path.label, FbDraw.PIRATE, rx(), y - 1, .8f, FbDraw.INK, 1, false);
-            String at = n + " de 10";
+            int more = FbHorizon.beyond(v);
+            String at = more > 0 ? "10 + treino " + more : n + " de 10";
             FbDraw.text(g, at, FbDraw.SLANT, rx() + 116 - FbDraw.width(at, FbDraw.SLANT) * .8f, y, .8f, FbDraw.SEPIA, 1, false);
             FbDraw.rect(g, rx(), y + 10, rx() + 116, y + 13.5f, SmpQuestHud.alpha(FbDraw.SEPIA, .35f));
             FbDraw.rect(g, rx(), y + 10, rx() + 116 * k * FbDraw.ease((age - 2) / 20), y + 13.5f, 0xFF000000 | color);
@@ -256,7 +257,7 @@ final class FbBookScreen extends Screen {
         FbDraw.rect(g, x - 1, y + h + 7, x + 25, y + h + 33, 0xFF4A2E1E);
         FbDraw.face(g, mc.player.getSkin().texture(), x, y + h + 8, 24);
         FbDraw.text(g, mc.player.getGameProfile().getName(), FbDraw.BOOK, x + 30, y + h + 5.5f, Math.min(1, 84f / FbDraw.width(mc.player.getGameProfile().getName(), FbDraw.BOOK)), FbDraw.INK, 1, false);
-        FbDraw.text(g, title.label, FbDraw.PIRATE, x + 30, y + h + 19, 1.25f, FbDraw.RED, 1, false);
+        FbDraw.text(g, title.label, FbDraw.PIRATE, x + 30, y + h + 19, Math.min(1.25f, 84 / Math.max(1, FbDraw.width(title.label, FbDraw.PIRATE))), FbDraw.RED, 1, false);
         FbClient.lives(g, x + 31, y + h + 46, me.lives(), 1);
         FbDraw.text(g, me.lives() == 1 ? "1 vida" : me.lives() + " vidas", FbDraw.SLANT, x + 68, y + h + 45, .95f, FbDraw.SEPIA, 1, false);
         if (FbDraw.over(mx, my, x, y + h + 40, 100, 16)) tip = Component.literal("Cada vela é uma vida. Sem nenhuma, você vira fantasma até alguém usar a Âncora da Alma no seu corpo.");

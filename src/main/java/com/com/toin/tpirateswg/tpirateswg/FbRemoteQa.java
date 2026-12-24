@@ -206,6 +206,18 @@ final class FbRemoteQa {
             // Vai para perto do evento em curso e olha para ele, do alto.
             case "mira" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var at = SmpEvents.where(me); if (at == null) { log("mira sem evento"); return; }
                 double back = v.isEmpty() ? 9 : Double.parseDouble(v); var from = at.getCenter().add(0, back * .55, back); me.teleportTo(s.overworld(), from.x, from.y - 1.6, from.z, 180, 0); mc.execute(() -> look = new float[]{180, (float) Math.toDegrees(Math.atan2(.55, 1))}); log("mira " + at.toShortString()); }); }
+            // Prova dos numeros: atributos, efeitos e quanto de um golpe de 10 passa.
+            case "forca" -> { var s = mc.getSingleplayerServer(); s.execute(() -> {
+                var me = s.getPlayerList().getPlayers().getFirst(); var out = new StringBuilder("forca " + v);
+                for (var a : java.util.List.of(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, net.minecraft.world.entity.ai.attributes.Attributes.LUCK, net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_BREAK_SPEED))
+                    out.append(' ').append(a.value().getDescriptionId().replaceAll(".*\\.", "")).append(' ').append(Math.round(me.getAttributeValue(a) * 1000) / 1000.0);
+                for (var x : me.getActiveEffects()) out.append(" | ").append(x.getEffect().value().getDescriptionId()).append(' ').append(x.getAmplifier() + 1).append(" por ").append(x.getDuration() / 20).append("s");
+                log(out.toString()); }); }
+            // Confianca do navio em que a pessoa esta: "confia 1799" deixa a um segundo de "companheiros".
+            case "confia" -> { var s = mc.getSingleplayerServer(); int n = Integer.parseInt(v); s.execute(() -> {
+                var me = s.getPlayerList().getPlayers().getFirst(); var all = FbPerson.of(me).d.getList("navios", 10);
+                var id = FbTrust.ship(me); for (var x : all) { var c = (net.minecraft.nbt.CompoundTag) x; if (c.getUUID("id").equals(id)) c.putInt("s", n * 3); }
+                log("confia navio " + id + " navios " + all.size()); }); }
             case "voo" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var on = FbTrust.ship(me); log("voo eu " + me.blockPosition().toShortString() + " no navio " + (on != null) + " subidas " + FbJets.qa() + " confianca " + (on == null ? "-" : FbTrust.level(on, s.overworld().getGameTime()))); }); }
             case "garcons" -> { var s = mc.getSingleplayerServer(); s.execute(() -> SmpRestaurant.waiters(s.overworld()).forEach(x -> log("garcom " + x))); }
             case "segue" -> follow = v;

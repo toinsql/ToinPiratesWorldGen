@@ -70,13 +70,19 @@ final class FbHorizon {
             note(p, path, "Passei a ser conhecido como " + now.label + ".");
             for (var q : p.server.getPlayerList().getPlayers()) if (q != p) q.sendSystemMessage(net.minecraft.network.chat.Component.literal(p.getGameProfile().getName() + " agora é " + now.label + ".").withColor(now.color));
         } else if (star(was) != star(was + v)) { strengthen(p); FbNet.send(p, "estrela", FbNet.tag("p", path.ordinal(), "n", star(was + v))); }
+        else if (beyond(was + v) > beyond(was)) {
+            strengthen(p);
+            FbRoles.tell(p, path.label + ": além das dez estrelas, você ficou um pouco mais forte. Treino " + beyond(was + v) + ".");
+        }
     }
 
     /** Pontos de cada ponta: cinco de prata e cinco de ouro, cada uma bem mais longe que a anterior. */
     static final int[] STEPS = {20, 70, 170, 340, 620, 1050, 1700, 2650, 4000, 6000};
     static int star(double v) { int n = 0; while (n < STEPS.length && v >= STEPS[n]) n++; return n; }
-    /** 0 a 1 ao longo das dez pontas, sem degraus. */
-    static double height(double v) { int n = star(v); if (n == STEPS.length) return 1; double lo = n == 0 ? 0 : STEPS[n - 1]; return (n + (v - lo) / (STEPS[n] - lo)) / STEPS.length; }
+    /** Depois da decima ponta o corpo segue aprendendo, sem teto e cada vez mais devagar: 15 graus ao dobrar o que ja fez, mais 15 ao dobrar de novo. */
+    static int beyond(double v) { double top = STEPS[STEPS.length - 1]; return v <= top ? 0 : (int) (15 * Math.log(v / top) / Math.log(2)); }
+    /** 0 a 1 ao longo das dez pontas, sem degraus; passa de 1 em quem treina alem delas. */
+    static double height(double v) { int n = star(v); if (n == STEPS.length) return 1 + beyond(v) * .01; double lo = n == 0 ? 0 : STEPS[n - 1]; return (n + (v - lo) / (STEPS[n] - lo)) / STEPS.length; }
 
     static void note(ServerPlayer p, Path path, String text) {
         var d = FbPerson.of(p).d;
