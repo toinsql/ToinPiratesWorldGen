@@ -135,6 +135,13 @@ final class FbRemoteQa {
                 if (at != null && v.equals("ir")) { double x = at.x() + 4.2, z = at.z(); int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z)); me.teleportTo(l, x, Math.max(y, at.y() - 1), z, 90, 25); } }); }
             // Aperta e solta uma tecla pelo mesmo caminho do teclado de verdade.
             case "aperta" -> { int k = Integer.parseInt(v); long w = mc.getWindow().getWindow(); mc.keyboardHandler.keyPress(w, k, 0, 1, 0); mc.keyboardHandler.keyPress(w, k, 0, 0, 0); }
+            case "costas" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try {
+                // Poe uma espada no espaco retirado e simula a entrada: ela tem de voltar para o inventario.
+                var me = s.getPlayerList().getPlayers().getFirst(); var c = Class.forName("com.moonfazer.arsenal.backslot.BackSlot"); var P = net.minecraft.world.entity.player.Player.class;
+                c.getMethod("set", P, net.minecraft.world.item.ItemStack.class).invoke(null, me, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                FbReset.back(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(me));
+                log("costas agora " + c.getMethod("get", P).invoke(null, me) + " espadas no inventario " + me.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND_SWORD));
+            } catch (ReflectiveOperationException x) { log("costas " + x); } }); }
             case "mao" -> log("mao casa " + (mc.player.getInventory().selected + 1) + " fruta ativa " + FbGuests.fruit() + (mc.screen == null ? "" : " tela " + mc.screen));
             case "fruta" -> { var s = mc.getSingleplayerServer(); s.execute(() -> spmovesets.spmovesets.config.PlayerConfigOps.setFruit(s.getPlayerList().getPlayers().getFirst(), v == null || v.equals("nenhuma") ? "" : v)); }
             case "ajuste" -> { var p = v.split(" "); for (int i = 0; i + 1 < p.length; i += 2) FbPose.T[Integer.parseInt(p[i])] = Float.parseFloat(p[i + 1]); }

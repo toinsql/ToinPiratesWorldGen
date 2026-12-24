@@ -36,6 +36,19 @@ final class FbReset {
         });
     }
 
+    /** Quem tinha arma no espaco das costas do Arsenal, que saiu do inventario, recebe de volta ao entrar. */
+    @SubscribeEvent static void back(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("arsenal") || !(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)) return;
+        try {
+            var slot = Class.forName("com.moonfazer.arsenal.backslot.BackSlot");
+            var player = net.minecraft.world.entity.player.Player.class; var stack = net.minecraft.world.item.ItemStack.class;
+            var held = (net.minecraft.world.item.ItemStack) slot.getMethod("get", player).invoke(null, p);
+            if (held.isEmpty()) return;
+            slot.getMethod("set", player, stack).invoke(null, p, net.minecraft.world.item.ItemStack.EMPTY);
+            p.getInventory().placeItemBackInInventory(held.copy());
+        } catch (ReflectiveOperationException x) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] o espaco das costas do Arsenal mudou: {}", x.toString()); }
+    }
+
     /** Alguns guardam a lista numa classe de dentro. */
     private static java.util.List<Class<?>> family(Class<?> c) { var all = new java.util.ArrayList<Class<?>>(java.util.List.of(c)); all.addAll(java.util.List.of(c.getDeclaredClasses())); return all; }
 }

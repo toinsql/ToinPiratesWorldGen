@@ -343,3 +343,4 @@ Decisões do agente dentro do pedido:
 - **Menu tem duas horas:** pôr do sol de dia e luar das 20 h às 5 h, as duas a partir da mesma foto.
 - **Dinheiro em baú é Reri:** ouro e esmeralda soltos em qualquer baú viram Reri (barra 36, esmeralda 30). Ouro em barra só de minério, receita ou roubo, porque vale 2.000 no comerciante (`SmpLoot.coins`).
 - **Violão em primeira pessoa · autor, 24/12:** as cordas ficam viradas para fora, nunca para o rosto de quem toca, e o violão fica encostado no corpo. Quem toca vê as costas e a quina de cima da caixa (`FbPose.hands`, "violao").
+- **Sem espaço das costas (Arsenal) · autor, 24/12:** o espaço da espadinha no inventário não existe; o do Fighting Arts fica. As armas do Arsenal continuam. Item que estava guardado volta ao inventário na entrada (`BackSlotScreenMixin`, `BackSlotMixin`, `FbReset.back`).

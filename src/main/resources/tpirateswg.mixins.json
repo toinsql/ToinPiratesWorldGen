@@ -4,6 +4,7 @@
   "package": "com.com.toin.tpirateswg.tpirateswg.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BackSlotMixin",
     "ChunkWaitMixin",
     "ChunkStepMixin",
     "LeavesMixin",
@@ -46,6 +47,7 @@
     "SafeDiceMixin"
   ],
   "client": [
+    "BackSlotScreenMixin",
     "DeepSeasButtonMixin",
     "AnalogWelcomeMixin",
     "ChartNamesMixin",
