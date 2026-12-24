@@ -169,10 +169,26 @@ final class SmpMarket implements Merchant {
         return district!=null && district.routes()?SmpRoutes.counter(level,island):localCounter(island);
     }
 
+    private static final java.util.Map<Object,java.util.Map<NaturalIslands.Island,Boolean>> WARM=java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    /** A primeira conta das rotas de uma ilha leva segundos. Ela nasce fora do tique; o brilho do balcao espera. */
+    private static boolean warm(net.minecraft.server.level.ServerLevel level,NaturalIslands.Island island,SmpPorts region) {
+        if(region.theme().equals("light"))return true;
+        var known=WARM.computeIfAbsent(level.getChunkSource().getGenerator(),g->new java.util.concurrent.ConcurrentHashMap<>());
+        var state=known.putIfAbsent(island,false);
+        if(state==null)net.minecraft.Util.backgroundExecutor().execute(()->{
+            try { districtCounter(level,island,region); }
+            catch(RuntimeException ex) { com.mojang.logging.LogUtils.getLogger().warn("Balcao da ilha {}: {}",island.biomeIndex(),ex.toString()); }
+            finally { known.put(island,true); }
+        });
+        return Boolean.TRUE.equals(state);
+    }
+
     /** Existing counters embedded in the scenery have no merchant entity to identify them. */
     static void showCounter(ServerPlayer player, NaturalIslands.Island island, SmpPorts region) {
         if(region==null || (!region.routes() && region.market()==null && island.biomeIndex()!=SmpClownPlacement.KIND)
                 || player.containerMenu!=player.inventoryMenu)return;
+        if(!warm(player.serverLevel(),island,region))return;
         var pos=districtCounter(player.serverLevel(),island,region);
         if(pos==null || !pos.closerToCenterThan(player.position(),8))return;
         var level=player.serverLevel();
