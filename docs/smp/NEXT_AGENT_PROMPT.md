@@ -1,4 +1,4 @@
-**23/12/2026 · CORREÇÃO DE BUGS E ACABAMENTO · em `codex/principal-ceu-inferno`, sem push e sem versão nova publicada.** Pedido literal em `docs/smp/PEDIDO_CORRECOES.md`, decisões e provas nas entradas de 23/12 de DECISIONS.md e PROGRESS.md.
+**23/12/2026 · CORREÇÃO DE BUGS E ACABAMENTO · em `codex/principal-ceu-inferno`, sem push; pacote publicado em 24/12 (2026.12.24-0303).** Pedido literal em `docs/smp/PEDIDO_CORRECOES.md`, decisões e provas nas entradas de 23/12 de DECISIONS.md e PROGRESS.md.
 - **Pátio de Testes do autor:** `/teste` no jogo (`FbPatio`). `/teste voltar` devolve a pessoa.
 - **Teste do principal:** jogo final com o JAR em `tmp-principal/real`, dirigido por um roteiro de texto (`-Dtpirateswg.roteiro=arquivo`, ordens em `FbRemoteQa`). Fecha sozinho. Esperar 15 s sem nenhum Minecraft aberto antes de abrir. Heap de 6 GB: com 8 GB o computador do autor (16 GB) usa o disco como memória e as medidas de lag não valem.
 - **Chegada em ilha nova:** `ChunkWaitMixin`, `SmpGround`, `SmpForesight`. Não voltar a ler chunk que ainda não existe na linha principal.
