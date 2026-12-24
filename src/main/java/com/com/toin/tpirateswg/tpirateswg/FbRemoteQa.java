@@ -302,6 +302,7 @@ final class FbRemoteQa {
             case "perfil_video" -> FbProfile.apply(FbProfile.Kind.valueOf(v));
             case "animacoes" -> log(FbAnimations.state());
             case "troca" -> { var a = v.split(" "); log(FbTune.set(a[0], a[1].equals("1"))); }
+            case "prio" -> { Thread.currentThread().setPriority(Integer.parseInt(v)); log("desenho em prioridade " + Thread.currentThread().getPriority() + " na linha " + Thread.currentThread().getName()); }
             case "escala" -> { FbScale.fixed = v.equals("auto") ? -1 : Integer.parseInt(v); log(FbPace.state()); }
             case "folga" -> { FbPace.on = !v.equals("0"); FbPace.fixed = v.equals("auto") || v.equals("0") ? -1 : Integer.parseInt(v); log(FbPace.state()); }
             case "memoria" -> FbProbe.memory(v);

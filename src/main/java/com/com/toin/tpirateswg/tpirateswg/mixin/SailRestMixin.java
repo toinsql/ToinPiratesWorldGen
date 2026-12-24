@@ -17,6 +17,7 @@ public abstract class SailRestMixin {
     private void tpirateswg$rest(double now, int n, double a, double b, double c, double d, double e, double f, int g, byte[] h, double i, double j, double k, double l, double m, CallbackInfo ci) {
         if (FbPace.level() == 0 || !Double.isFinite(last) || now < last || now - last >= .5) return;
         if (FbPace.heavy() && now - last < .06) { ci.cancel(); return; }
-        if (now - last > .055) last = now - .055;
+        double most = FbPace.level() > 2 ? .0345 : .055;
+        if (now - last > most) last = now - most;
     }
 }

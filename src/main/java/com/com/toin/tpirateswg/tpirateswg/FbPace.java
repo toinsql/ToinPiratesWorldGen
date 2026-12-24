@@ -31,6 +31,15 @@ public final class FbPace {
     public static boolean heavy() { return heavy; }
     /** O mar deste quadro pode usar a malha do quadro anterior. */
     public static boolean reuse() { return reuse; }
+    private static Runnable held;
+    private static Object heldIn;
+    /** Trabalho do tique que pode esperar um quadro. Nunca se perde nem se acumula: se outro chegar antes, o guardado roda na hora. */
+    public static void later(Object level, Runnable work) {
+        release();
+        if (level() == 0) { work.run(); return; }
+        held = work; heldIn = level;
+    }
+    private static void release() { var w = held; held = null; if (w != null && Minecraft.getInstance().level == heldIn) w.run(); heldIn = null; }
     static void drawn(boolean again) { streak = again ? streak + 1 : 0; }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void tick(ClientTickEvent.Pre e) { ticked = true; }
@@ -38,6 +47,7 @@ public final class FbPace {
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void frame(RenderFrameEvent.Pre e) {
         long now = System.nanoTime();
         heavy = ticked; ticked = false;
+        if (!heavy) release();
         float ms = last == 0 ? 0 : (now - last) / 1e6f;
         last = now;
         var mc = Minecraft.getInstance();

@@ -85,6 +85,8 @@
     "MainTargetAccessor",
     "WorldScaleMixin",
     "GlassRestMixin",
+    "LaterDripMixin",
+    "DryHoldMixin",
     "SeaReuseMixin",
     "SeaMarginMixin",
     "SeaTileMixin",
