@@ -1,0 +1,111 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 10
+opcao part 2
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+pilares 1
+junto
+espera 100
+etiqueta minecraft:logs minecraft:mineable/pickaxe minecraft:mineable/axe minecraft:mineable/shovel sable:light
+barco 1
+junto
+espera 40
+casco
+espera 100
+casco
+conves 5
+junto
+espera 20
+op gamemode survival Dev
+op effect give Dev resistance infinite 10 true
+espera 60
+voo
+casco
+foto vento1
+olha 90 -5
+espera 10
+foto vento2
+jato 20
+junto
+espera 20
+voo
+foto jn1
+espera 60
+voo
+tecla key.sneak 1
+espera 6
+tecla key.sneak 0
+foto jn2
+espera 100
+voo
+foto jn3
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+espera 20
+voo
+casco
+olha 0 12
+espera 5
+foto jn4
+espera 40
+voo
+espera 40
+voo
+espera 40
+voo
+espera 40
+voo
+espera 40
+voo
+casco
+olha 180 5
+espera 5
+tecla key.sneak 1
+espera 6
+tecla key.sneak 0
+foto jn5
+espera 300
+voo
+casco
+olha 0 10
+espera 5
+foto jn6
+espera 100
+voo
+espera 100
+voo
+espera 100
+voo
+espera 100
+voo
+casco
+foto jn7
+vila ilha_do_japao 0 -6 2
+junto
+espera 40
+sai

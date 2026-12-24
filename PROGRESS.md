@@ -2015,4 +2015,9 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Navio, ida e volta ao céu (tJ6):** subiu com a pessoa e 15 furos, ficou uns 13 s seguro pelas nuvens, caiu de volta ao mar com a pessoa no convés e continuou boiando (reserva 231). A tripulação viaja em assento invisível (`FbJets.seats`), como na descida do vulcão; agachar não derruba.
 - **Resgate (tM):** 4 de 4 em 190 tiques, pago, sem nada sobreposto na tela.
 - **Chegada ao Japão:** achada mais uma parada de 15,2 s, do Progressive Stages (`StageBiomeMixin`).
+- **Travessia coberta por nuvem (tR):** a nuvem fecha antes do salto e só abre com o outro mar já na tela (`FbCloudDive.crossing`, `FbJets.cover`). Fotos s00 a s11 e d00 a d25.
+- **Horizonte lendário em número (tQ):** 11 para 30 corações, dano 2,6 vezes, dureza 12, passo +40%, mineração 3 vezes, pressa 2. Depois das dez estrelas o treino segue sem teto, 15 graus a cada vez que se dobra o que já foi feito (`FbHorizon.beyond`); esse trecho compila, falta ver no jogo.
+- **Pratos do Baratiê:** comer dá os dois efeitos do cardápio por 12 minutos.
+- **Confiança do navio:** nível 4 lido no jogo depois da travessia, no mesmo navio.
+- **Não testado:** dois jogadores ao mesmo tempo e servidor dedicado com o pacote inteiro (este entra na otimização, D7).
 

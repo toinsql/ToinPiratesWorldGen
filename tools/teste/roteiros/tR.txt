@@ -1,0 +1,149 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 10
+opcao part 2
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+pilares 1
+junto
+espera 100
+etiqueta minecraft:logs minecraft:mineable/pickaxe minecraft:mineable/axe minecraft:mineable/shovel sable:light
+barco 1
+junto
+espera 40
+casco
+espera 100
+casco
+conves 5
+junto
+espera 20
+op gamemode survival Dev
+op effect give Dev resistance infinite 10 true
+espera 60
+voo
+casco
+foto vento1
+olha 90 -5
+espera 10
+foto vento2
+jato 20
+junto
+espera 20
+voo
+foto jn1
+espera 60
+voo
+tecla key.sneak 1
+espera 6
+tecla key.sneak 0
+foto jn2
+espera 12
+foto s00
+espera 12
+foto s01
+espera 12
+foto s02
+espera 12
+foto s03
+espera 12
+foto s04
+espera 12
+foto s05
+espera 12
+foto s06
+espera 12
+foto s07
+espera 12
+foto s08
+espera 12
+foto s09
+espera 12
+foto s10
+espera 12
+foto s11
+espera 240
+espera 14
+foto d00
+espera 14
+foto d01
+espera 14
+foto d02
+espera 14
+foto d03
+espera 14
+foto d04
+espera 14
+foto d05
+espera 14
+foto d06
+espera 14
+foto d07
+espera 14
+foto d08
+espera 14
+foto d09
+espera 14
+foto d10
+espera 14
+foto d11
+espera 14
+foto d12
+espera 14
+foto d13
+espera 14
+foto d14
+espera 14
+foto d15
+espera 14
+foto d16
+espera 14
+foto d17
+espera 14
+foto d18
+espera 14
+foto d19
+espera 14
+foto d20
+espera 14
+foto d21
+espera 14
+foto d22
+espera 14
+foto d23
+espera 14
+foto d24
+espera 14
+foto d25
+espera 260
+voo
+foto jn7
+confia 597
+espera 160
+voo
+foto confia1
+confia 1797
+espera 160
+voo
+confia 17997
+espera 160
+voo
+foto confia5
+op floodborn caminho Dev combatente 8000
+op floodborn caminho Dev combatente 18000
+espera 30
+forca alem
+foto alem
+livro
+espera 20
+foto livro
+livro 1
+espera 20
+foto livro1
+livro 2
+espera 20
+foto livro2
+sai

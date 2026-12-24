@@ -1,0 +1,66 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 10
+opcao part 2
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+forca antes
+op floodborn caminho Dev combatente 10000
+op floodborn caminho Dev navegador 10000
+op floodborn caminho Dev artifice 10000
+op floodborn caminho Dev explorador 10000
+espera 60
+forca lendario
+op floodborn caminho Dev combatente 9000
+op floodborn caminho Dev combatente 9000
+espera 45
+forca alem
+op gamemode survival Dev
+op effect give Dev hunger 60 80 true
+op item replace entity Dev weapon.mainhand with minecraft:cooked_beef[custom_data={fb_prato:1}] 4
+espera 200
+op effect clear Dev hunger
+olha 0 -80
+tecla key.use 1
+espera 60
+tecla key.use 0
+forca prato1
+foto prato
+op item replace entity Dev weapon.mainhand with minecraft:cooked_beef[custom_data={fb_prato:4}] 4
+op effect give Dev hunger 30 80 true
+espera 120
+op effect clear Dev hunger
+tecla key.use 1
+espera 60
+tecla key.use 0
+forca prato4
+op gamemode creative Dev
+pilares 1
+junto
+espera 60
+barco 1
+junto
+espera 60
+conves 5
+junto
+espera 60
+voo
+confia 597
+espera 160
+voo
+foto confia1
+confia 1797
+espera 160
+voo
+confia 17997
+espera 160
+voo
+foto confia5
+livro
+espera 20
+foto livro
+sai
