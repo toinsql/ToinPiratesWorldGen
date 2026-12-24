@@ -11,6 +11,7 @@
     "ArrivalTickMixin",
     "ArrivalWaitMixin",
     "ChunkWaitMixin",
+    "ReelSpotMixin",
     "TagHoleMixin",
     "TideScanMixin",
     "ChunkStepMixin",

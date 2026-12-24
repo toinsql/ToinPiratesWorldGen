@@ -21,4 +21,17 @@ public abstract class ArrivalMoveMixin {
         player.serverLevel().getChunkSource().move(player);
         ci.cancel();
     }
+
+    /**
+     * Depois de um salto entre mares, o ultimo passo mandado do lugar antigo pode chegar atrasado. O Sable desliga o limite de velocidade
+     * em cima de navio, e o jogo procuraria parede por 114 mil blocos de caminho: servidor parado para sempre. Vale a posicao do servidor.
+     */
+    @Inject(method = "handleMovePlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isPassenger()Z", ordinal = 0), cancellable = true)
+    private void tpirateswg$leap(ServerboundMovePlayerPacket packet, CallbackInfo ci) {
+        double dx = packet.getX(player.getX()) - player.getX(), dz = packet.getZ(player.getZ()) - player.getZ();
+        if (dx * dx + dz * dz < 200 * 200) return;
+        com.mojang.logging.LogUtils.getLogger().info("[floodborn] passo de {} blocos ignorado", (int) Math.sqrt(dx * dx + dz * dz));
+        ((ServerGamePacketListenerImpl) (Object) this).teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
+        ci.cancel();
+    }
 }
