@@ -382,3 +382,7 @@ Decisões do agente dentro do pedido:
 - **Passar água por cima da borda** é a mecânica do Sable Seas do autor e não foi alterada.
 - **Travessia segue o relógio, não os tiques:** depois de uma parada o servidor corre os tiques atrasados de uma vez; soltar gente por contagem de tiques derruba quem ainda não recebeu o convés (`FbJets`).
 - **Última prova antes de instalar ou publicar:** abrir o JAR com a cópia da pasta `config` e do `options.txt` da instância do autor, não só com os ajustes de teste. Foi assim que apareceu a queda do ModernFix.
+- **Desenho no mundo troca a câmera, nunca multiplica (24/12):** conforme o momento do quadro, o jogo já guardou ou não a rotação da câmera. Multiplicar de novo aplica a rotação duas vezes, e o desenho anda junto com a tela. Era o defeito das pegadas, corrigido em 23/12 e reaberto no dia seguinte pelo conserto do shader. Todo desenho novo usa `FbInk.on` ou `FbInk.view`.
+- **Gráficos do mod · autor, 24/12:** tela própria em Opções (`FbGraphics`) para nuvens, aurora, estrelas cadentes e os outros efeitos. Nenhuma opção muda regra do jogo: a estrela que cai no mundo, os avisos de golpe e a fumaça que esconde a passagem do vulcão aparecem sempre.
+- **Meta de desempenho · autor, 24/12:** 60 quadros estáveis o tempo todo em PC mais fraco que o do autor. Medir com o processo limitado e olhar os piores quadros, não só a média.
+- **Tudo no GitHub · autor, 24/12:** enviar cada avanço a `github` (`ToinPiratesWorldGen`). Publicar aos jogadores continua dependendo de ordem.

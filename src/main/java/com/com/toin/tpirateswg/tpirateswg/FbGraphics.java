@@ -42,7 +42,7 @@ public final class FbGraphics {
         FUMACA("Fumaça do vulcão", "Quantidade de rolos de fumaça no vulcão e na descida.", 1, 2, 2, "Pouca", "Média", "Toda"),
         PEGADAS("Pegadas", "Marcas de passos no chão.", 1, 2, 2, "Desligadas", "Só perto", "Todas"),
         ITENS("Brilho dos itens", "Anel, feixe e nome nos itens caídos, e a estrela na mochila.", 1, 1, 1, "Desligado", "Ligado"),
-        PEDACOS("Blocos arremessados", "Pedaços do chão que voam nos golpes da Divindade.", 1, 2, 2, "Desligados", "Poucos", "Todos"),
+        PEDACOS("Blocos no ar", "Pedaços do chão que voam nos golpes da Divindade.", 1, 2, 2, "Desligados", "Poucos", "Todos"),
         TREMOR("Tremor da tela", "Força do tremor nas pancadas e explosões.", 3, 3, 3, "Desligado", "Fraco", "Médio", "Normal"),
         CLAROES("Clarões", "Força dos clarões que cobrem a tela.", 2, 2, 2, "Mínimos", "Fracos", "Normais");
 
@@ -126,7 +126,7 @@ public final class FbGraphics {
 
     @SubscribeEvent static void button(ScreenEvent.Init.Post e) {
         if (e.getScreen() instanceof OptionsScreen s)
-            e.addListener(Button.builder(Component.literal("Gráficos do mod"), b -> Minecraft.getInstance().setScreen(new Page(s))).bounds(6, 6, 120, 20)
+            e.addListener(Button.builder(Component.literal(s.width < 480 ? "Efeitos" : "Gráficos do mod"), b -> Minecraft.getInstance().setScreen(new Page(s))).bounds(6, 6, Math.clamp(s.width / 2 - 162, 60, 120), 20)
                 .tooltip(Tooltip.create(Component.literal("Nuvens, aurora, estrelas cadentes, neblina e os outros efeitos do mod"))).build());
     }
 }
