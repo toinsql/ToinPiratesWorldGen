@@ -353,6 +353,11 @@ final class SmpTransit {
             hulls.add(snapshot);
         }
         for (var snapshot : hulls) snapshot.place(dx, dy, dz);
+        // Tripulante no assento da viagem: quem o leva e o assento, mas a tela dele tambem precisa saber que o casco pulou.
+        for (var p : crew) if (!aboard.contains(p) && p.level() == level && NetworkRegistry.hasChannel(p.connection, SmpHullSync.TYPE.id())) for (var h : hulls) {
+            var pos = h.part.logicalPose().position();
+            PacketDistributor.sendToPlayer(p, new SmpHullSync(h.part.getUniqueId(), pos.x(), pos.y(), pos.z()));
+        }
         for (var e : aboard) {
             if (e instanceof ServerPlayer p) {
                 if (NetworkRegistry.hasChannel(p.connection, SmpHullSync.TYPE.id())) {

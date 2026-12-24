@@ -45,7 +45,7 @@ public final class SmpRealmPortal {
 
         // 2. Scan players for Volcano <-> Inferno, Waterfall/Altitude -> Sky, and Sky Void -> Surface
         for (var player : level.players()) {
-            if (player.isSpectator() || !player.isAlive()) continue;
+            if (player.isSpectator() || !player.isAlive() || FbJets.aboard(player.getUUID())) continue;
             if (COOLDOWNS.getOrDefault(player.getUUID(), 0L) > now) continue;
 
             double px = player.getX(), py = player.getY(), pz = player.getZ();

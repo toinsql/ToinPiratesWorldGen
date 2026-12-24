@@ -2012,3 +2012,7 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Pilares do Céu:** navio de 1.074 blocos sobe com a tripulação e abre 15 furos. Âncora no fundo é recolhida (`FbStow`) e volta ao cabrestante na chegada.
 - **Trava eterna ao chegar ao céu com navio** (o Sable desliga o limite de velocidade em cima de navio, e o jogo procurava parede por 114 mil blocos): `ArrivalMoveMixin`.
 - **Reel and Ripple** parava o servidor por 34 s procurando pontos de pesca em mar não gerado: `ReelSpotMixin`.
+- **Navio, ida e volta ao céu (tJ6):** subiu com a pessoa e 15 furos, ficou uns 13 s seguro pelas nuvens, caiu de volta ao mar com a pessoa no convés e continuou boiando (reserva 231). A tripulação viaja em assento invisível (`FbJets.seats`), como na descida do vulcão; agachar não derruba.
+- **Resgate (tM):** 4 de 4 em 190 tiques, pago, sem nada sobreposto na tela.
+- **Chegada ao Japão:** achada mais uma parada de 15,2 s, do Progressive Stages (`StageBiomeMixin`).
+

@@ -12,6 +12,7 @@
     "ArrivalWaitMixin",
     "ChunkWaitMixin",
     "ReelSpotMixin",
+    "StageBiomeMixin",
     "TagHoleMixin",
     "TideScanMixin",
     "ChunkStepMixin",

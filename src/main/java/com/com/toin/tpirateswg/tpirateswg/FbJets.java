@@ -39,7 +39,7 @@ final class FbJets {
 
     private static BlockPos spot;
     private static SmpAtlas.Chart known;
-    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; int calm = -1, mode, still; double last; BlockPos to; List<ServerPlayer> crew; final Map<UUID, Vec3> seat = new HashMap<>(); }
+    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; int calm = -1, mode, still; double last; BlockPos to; List<ServerPlayer> crew; int hush; final Map<UUID, Vec3> seat = new HashMap<>(); final Map<UUID, net.minecraft.world.entity.decoration.ArmorStand> pins = new HashMap<>(); }
     private static final Map<UUID, Flight> FLIGHTS = new HashMap<>();
 
     private FbJets() {}
@@ -111,6 +111,7 @@ final class FbJets {
             if (b > BLAST - 40) continue;
             for (var p : near) {
                 double d = Math.hypot(p.getX() - at.getX() - .5, p.getZ() - at.getZ() - .5);
+                if (aboard(p.getUUID())) continue;
                 if (d > WIDE + 6 || p.getY() > TOP || p.isSpectator() || p.getAbilities().flying) continue;
                 if (ModList.get().isLoaded("sable") && Ships.launch(level, p, at)) continue;
                 if (d > WIDE) continue;
@@ -128,15 +129,25 @@ final class FbJets {
     /** Travessia livre de navio: 1 sobe para o ceu por conta propria, 2 cai das nuvens de volta ao mar. */
     static boolean cross(ServerLevel level, ServerPlayer p, BlockPos to, boolean down) { return ModList.get().isLoaded("sable") && Ships.cross(level, p, to, down); }
 
+    /** A pessoa esta presa ao conves, no meio da travessia. */
+    static boolean aboard(UUID who) { for (var f : FLIGHTS.values()) if (f.pins.containsKey(who)) return true; return false; }
+
+    private static boolean loose;
+    /** Agachar no meio do ceu nao joga ninguem do navio. */
+    @SubscribeEvent static void rise(net.neoforged.neoforge.event.entity.EntityMountEvent e) {
+        if (!e.isDismounting() || loose || e.getLevel().isClientSide || !(e.getEntityMounting() instanceof ServerPlayer p) || !p.isAlive() || p.hasDisconnected()) return;
+        for (var f : FLIGHTS.values()) if (f.pins.get(p.getUUID()) == e.getEntityBeingMounted() && !e.getEntityBeingMounted().isRemoved()) { e.setCanceled(true); return; }
+    }
+
     static boolean flying(Object ship) { for (var f : FLIGHTS.values()) if (FbShips.Hull.parts(f.ship).contains(ship)) return true; return false; }
-    @SubscribeEvent static void stopping(net.neoforged.neoforge.event.server.ServerStoppingEvent e) { if (ModList.get().isLoaded("sable")) FbStow.tick(e.getServer().overworld(), true); }
+    @SubscribeEvent static void stopping(net.neoforged.neoforge.event.server.ServerStoppingEvent e) { if (ModList.get().isLoaded("sable")) { FLIGHTS.values().forEach(Ships::release); FbStow.tick(e.getServer().overworld(), true); } }
 
     static String qa() { var out = new StringBuilder(); for (var f : FLIGHTS.values()) out.append("[idade ").append(f.age).append(" furos ").append(f.holes).append(" calma ").append(f.calm).append("]"); return out.toString(); }
 
     private static void flights(ServerLevel level) {
         for (var it = FLIGHTS.entrySet().iterator(); it.hasNext(); ) {
             var f = it.next().getValue();
-            if (Ships.fly(level, f)) { drop(f); it.remove(); }
+            if (Ships.fly(level, f)) { Ships.release(f); drop(f); it.remove(); }
         }
     }
 
@@ -162,7 +173,9 @@ final class FbJets {
             try { f.ahead = new SmpTransit.Destination(level, to, 900); } catch (IllegalArgumentException e) { return true; }
             FLIGHTS.put(ship.getUniqueId(), f);
             if (FbStow.stow(ship) > 0) for (var q : f.crew) FbRoles.tell(q, "A âncora saltou do fundo e veio parar no convés!");
-            for (var q : f.crew) { q.stopRiding(); FbNet.send(q, "tremor", FbNet.tag("f", 3f)); FbRoles.tell(q, "Segurem-se! O mar está nos cuspindo para o céu!"); }
+            for (var q : f.crew) q.stopRiding();
+            board(f);
+            for (var q : f.crew) { FbNet.send(q, "tremor", FbNet.tag("f", 3f)); FbRoles.tell(q, "Segurem-se! O mar está nos cuspindo para o céu!"); }
             return true;
         }
 
@@ -181,6 +194,7 @@ final class FbJets {
             try { f.ahead = new SmpTransit.Destination(level, f.to, 900); } catch (IllegalArgumentException e) { return false; }
             FLIGHTS.put(ship.getUniqueId(), f);
             FbStow.stow(ship);
+            board(f);
             for (var q : f.crew) FbRoles.tell(q, down ? "O mar de nuvens segura o casco por um instante." : "O navio rompe a última camada de nuvens.");
             return true;
         }
@@ -210,23 +224,70 @@ final class FbJets {
             }
         }
 
-        /** Quem viaja nao cai do navio no meio do salto: guarda o lugar de cada um no conves e devolve para la quem se soltou. */
+        /**
+         * Quem viaja vai preso num assento invisivel, no lugar do conves em que estava, como na descida do vulcao: navio girando e pulando
+         * de mar em mar nao deixa ninguem para tras. Solta quando o navio assenta.
+         */
+        private static void board(Flight f) {
+            var pose = f.ship.logicalPose();
+            for (var q : f.crew) f.seat.put(q.getUUID(), pose.transformPositionInverse(q.position()));
+        }
+
         private static void seats(ServerLevel level, Flight f) {
-            var parts = FbShips.Hull.parts(f.ship);
             var pose = f.ship.logicalPose();
             for (var q : f.crew) {
-                if (q.hasDisconnected() || !q.isAlive() || q.level() != level || q.isSpectator()) continue;
-                var at = Sable.HELPER.getTrackingOrVehicleSubLevel(q);
-                if (at instanceof ServerSubLevel s && parts.contains(s)) {
-                    var local = pose.transformPositionInverse(q.position());
-                    if (local.distanceTo(new Vec3(pose.rotationPoint().x(), pose.rotationPoint().y(), pose.rotationPoint().z())) < 60) f.seat.put(q.getUUID(), local);
-                } else if (f.calm > 3 && f.age % 6 == 0 && f.seat.containsKey(q.getUUID()) && !q.getAbilities().flying && !q.isFallFlying()) {
-                    var back = pose.transformPosition(f.seat.get(q.getUUID()));
-                    q.fallDistance = 0;
-                    q.setDeltaMovement(Vec3.ZERO);
-                    q.teleportTo(level, back.x, back.y + .15, back.z, q.getYRot(), q.getXRot());
+                var local = f.seat.get(q.getUUID());
+                if (local == null || q.hasDisconnected() || !q.isAlive() || q.level() != level || q.isSpectator()) continue;
+                var at = pose.transformPosition(local).add(0, .6, 0);
+                q.fallDistance = 0;
+                if (q.tickCount % 5 == 0 && f.hush++ < 8) q.displayClientMessage(net.minecraft.network.chat.Component.empty(), true); // apaga o "Shift para descer"
+                var seat = f.pins.get(q.getUUID());
+                if (seat == null || seat.isRemoved()) {
+                    seat = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
+                    if (seat == null) continue;
+                    var tag = new net.minecraft.nbt.CompoundTag();
+                    for (var k : new String[]{"Marker", "Invisible", "NoGravity", "Invulnerable"}) tag.putBoolean(k, true);
+                    seat.readAdditionalSaveData(tag);
+                    seat.setNoGravity(true);
+                    seat.setInvulnerable(true);
+                    seat.setInvisible(true);
+                    seat.addTag("tpirateswg_volcano_seat");
+                    seat.moveTo(at.x, at.y, at.z, q.getYRot(), 0);
+                    level.addFreshEntity(seat);
+                    f.pins.put(q.getUUID(), seat);
+                    q.startRiding(seat, true);
+                } else if (seat.position().distanceToSqr(at) > 256) {
+                    loose = true;
+                    q.stopRiding();
+                    loose = false;
+                    seat.teleportTo(at.x, at.y, at.z);
+                    q.teleportTo(level, at.x, at.y, at.z, q.getYRot(), q.getXRot());
+                    q.startRiding(seat, true);
+                } else {
+                    seat.setPos(at.x, at.y, at.z);
+                    if (q.getVehicle() != seat) q.startRiding(seat, true);
                 }
             }
+        }
+
+        static void release(Flight f) {
+            if (f.pins.isEmpty()) return;
+            var pose = f.ship.logicalPose();
+            for (var q : f.crew) {
+                var seat = f.pins.remove(q.getUUID());
+                if (seat == null) continue;
+                boolean on = q.getVehicle() == seat;
+                if (on) { loose = true; q.stopRiding(); loose = false; }
+                seat.discard();
+                if (!on || f.ship.isRemoved()) continue;
+                var at = pose.transformPosition(f.seat.get(q.getUUID()));
+                q.fallDistance = 0;
+                q.teleportTo(at.x, at.y + .1, at.z);
+                q.setDeltaMovement(Vec3.ZERO);
+                q.hurtMarked = true;
+            }
+            f.pins.values().forEach(net.minecraft.world.entity.Entity::discard);
+            f.pins.clear();
         }
 
         /** true = acabou. */
@@ -234,7 +295,8 @@ final class FbJets {
             if (f.ship.isRemoved()) return true;
             var pos = f.ship.logicalPose().position();
             f.age++;
-            if (f.mode == 2 || f.calm < 60) seats(level, f);
+            boolean free = f.mode == 2 ? f.calm >= 0 && pos.y() - level.getSeaLevel() < 5 : f.calm >= 60;
+            if (free) release(f); else seats(level, f);
             if (f.mode > 0 && f.calm < 0) {
                 hold(f.ship, 0, f.mode == 2 && pos.y() < 2 ? 1.5 : 0, 0, 0, .4);
                 if (f.age % 3 == 0) FbShow.at(level, ParticleTypes.CLOUD, pos.x(), pos.y() - 2, pos.z(), 30, 8, 1, 8, .02);
