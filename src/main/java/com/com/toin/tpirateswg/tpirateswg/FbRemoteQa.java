@@ -133,6 +133,10 @@ final class FbRemoteQa {
                 for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var q = sub.logicalPose().position(); double d = me.distanceToSqr(q.x(), q.y(), q.z()); if (d < best) { best = d; at = new org.joml.Vector3d(q); } }
                 log("jangada " + (at == null ? "nenhuma" : String.format(java.util.Locale.ROOT, "%.2f %.2f %.2f distancia %.1f", at.x(), at.y(), at.z(), Math.sqrt(best))));
                 if (at != null && v.equals("ir")) { double x = at.x() + 4.2, z = at.z(); int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z)); me.teleportTo(l, x, Math.max(y, at.y() - 1), z, 90, 25); } }); }
+            // Aperta e solta uma tecla pelo mesmo caminho do teclado de verdade.
+            case "aperta" -> { int k = Integer.parseInt(v); long w = mc.getWindow().getWindow(); mc.keyboardHandler.keyPress(w, k, 0, 1, 0); mc.keyboardHandler.keyPress(w, k, 0, 0, 0); }
+            case "mao" -> log("mao casa " + (mc.player.getInventory().selected + 1) + " fruta ativa " + FbGuests.fruit() + (mc.screen == null ? "" : " tela " + mc.screen));
+            case "fruta" -> { var s = mc.getSingleplayerServer(); s.execute(() -> spmovesets.spmovesets.config.PlayerConfigOps.setFruit(s.getPlayerList().getPlayers().getFirst(), v == null || v.equals("nenhuma") ? "" : v)); }
             case "ajuste" -> { var p = v.split(" "); for (int i = 0; i + 1 < p.length; i += 2) FbPose.T[Integer.parseInt(p[i])] = Float.parseFloat(p[i + 1]); }
             case "gesto" -> { var p = v.split(" "); FbPose.act(mc.player.getUUID(), p[0], Integer.parseInt(p[1])); }
             case "vulcao" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var c = ((NaturalChunkGenerator) s.overworld().getChunkSource().getGenerator()).naturalBiomes().chart(); var a = SmpVolcanoGate.a0(c); log("vulcao " + a + " inferno " + SmpVolcanoGate.b0(c));

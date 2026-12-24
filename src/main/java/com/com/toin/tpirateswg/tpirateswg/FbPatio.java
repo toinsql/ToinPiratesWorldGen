@@ -61,7 +61,8 @@ final class FbPatio {
     private static Plate go(String name, String line, String to) { return new Plate(name, line, "ir " + to); }
 
     @SubscribeEvent static void register(RegisterCommandsEvent e) {
-        e.getDispatcher().register(Commands.literal("teste").requires(s -> s.hasPermission(2))
+        // Com ou sem o s, da no mesmo.
+        for (var name : List.of("teste", "testes")) e.getDispatcher().register(Commands.literal(name).requires(s -> s.hasPermission(2))
                 .executes(c -> run(c.getSource(), ""))
                 .then(Commands.argument("o_que", StringArgumentType.greedyString()).suggests((c, b) -> {
                     var all = new ArrayList<String>(List.of("voltar"));
