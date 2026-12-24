@@ -427,7 +427,12 @@ public class ModCommands {
                 tx = bx; tz = bz; ty = by + 1;
             }
             final int fx = tx, fy = ty, fz = tz;
-            SmpForesight.travel(player, level, fx, fz, () -> player.teleportTo(level, fx + 0.5, fy, fz + 0.5, player.getYRot(), player.getXRot()));
+            boolean open = !SmpHell.active(gen.naturalBiomes(), tx) && !key.contains("vulcao");
+            SmpForesight.travel(player, level, fx, fz, () -> {
+                // Na superficie os pes vao para o chao que existe de verdade, nunca para dentro do morro.
+                int feet = open ? level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, fx, fz) : fy;
+                player.teleportTo(level, fx + 0.5, feet <= level.getMinBuildHeight() + 1 ? fy : feet, fz + 0.5, player.getYRot(), player.getXRot());
+            });
             source.sendSuccess(() -> Component.literal("§aTeleportado para §e" + dest + " §f(" + fx + ", " + fy + ", " + fz + ")"), false);
             return 1;
         } catch (Exception e) {

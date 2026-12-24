@@ -1,7 +1,7 @@
 {
   "vertex": "tpirateswg:menu",
   "fragment": "tpirateswg:menu",
-  "samplers": [ { "name": "Sampler0" }, { "name": "Sampler1" }, { "name": "Sampler2" } ],
+  "samplers": [ { "name": "Sampler0" }, { "name": "Sampler1" }, { "name": "Sampler2" }, { "name": "Sampler3" } ],
   "uniforms": [
     { "name": "Size", "type": "float", "count": 2, "values": [1280,720] },
     { "name": "Time", "type": "float", "count": 1, "values": [0] },

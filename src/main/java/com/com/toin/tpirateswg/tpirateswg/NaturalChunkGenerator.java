@@ -477,6 +477,8 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
     @Override
     public WeightedRandomList<SpawnerData> getMobsAt(Holder<Biome> biome, StructureManager structures,
                                                        MobCategory category, BlockPos pos) {
+        // Patio de testes: lista vazia, para o jogo nem criar o bicho que seria recusado.
+        if (source.chart()!=null && FbPatio.near(pos.getX(),pos.getZ())) return WeightedRandomList.create();
         // Aneis do Inferno: criaturas do proprio bioma e das estruturas (blazes e esqueletos wither na fortaleza).
         if (source.chart()!=null && !nativeHellMobs(pos)) {
             var ids = SmpEcology.species(source,pos);

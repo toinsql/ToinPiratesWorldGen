@@ -51,7 +51,9 @@ final class FbMenu {
     /** O navio de blocos do menu, desenhado a parte para o mar poder refleti-lo. */
     private static final java.util.Map<String, java.util.Optional<FbPortScreen.Hull>> SHIPS = new java.util.HashMap<>();
     private static com.mojang.blaze3d.pipeline.TextureTarget frame;
-    private static com.mojang.blaze3d.pipeline.TextureTarget sheet;
+    private static com.mojang.blaze3d.pipeline.TextureTarget sheet, deck, echo;
+    /** Visto de tras, em tres quartos: a proa vai para longe e para a esquerda, rumo a ilha. O destino fica sempre a frente. */
+    static float TURN = -146;
     private static final int SW = 1280, SH = 1080, ROW = 860;
     private static final long BORN = System.nanoTime();
     /** Quem segura Shift ao abrir o menu ve o do jogo, para mexer em mundos antigos. */
@@ -162,10 +164,10 @@ final class FbMenu {
     private static String drawn, framed;
     private static float lit;
     private static long painted;
-    private static final String[] HOURS = {"menu_mar_noite", "menu_mar", "menu_mar_dia"};
+    private static final String[] HOURS = {"menu_mar_noite", "menu_mar"};
 
     /** O mar do menu acompanha o relogio de quem joga. */
-    private static int clock() { int h = java.time.LocalTime.now().getHour(); return h >= 20 || h < 5 ? 0 : h >= 8 && h < 16 ? 2 : 1; }
+    private static int clock() { int h = java.time.LocalTime.now().getHour(); return h >= 20 || h < 5 ? 0 : 1; }
 
     static void backdrop(GuiGraphics g, double mx, double my, float light, float dark) {
         var mc = Minecraft.getInstance();
@@ -215,16 +217,16 @@ final class FbMenu {
 
     private static void paint(com.mojang.blaze3d.pipeline.RenderTarget to, String name, float hour, float place, float size, float lx, float ly, float light, float dark) {
         float now = (System.nanoTime() - BORN) / 1e9f;
-        boolean afloat = sail(name);
-        int h = net.minecraft.util.Mth.clamp((int) hour, 0, 2);
-        float turn = h == 2 ? 0 : FbDraw.ease((hour - h - .38f) / .24f);
+        boolean afloat = cruise(name, now, lx, ly);
+        int h = net.minecraft.util.Mth.clamp((int) hour, 0, 1);
+        float turn = h == 1 ? 0 : FbDraw.ease((hour - h - .38f) / .24f);
         to.bindWrite(true);
         RenderSystem.disableDepthTest();
         RenderSystem.disableBlend();
         RenderSystem.setShader(() -> shader);
         RenderSystem.setShaderTexture(0, FbDraw.art(HOURS[h]));
-        if (afloat) RenderSystem.setShaderTexture(1, sheet.getColorTextureId());
-        RenderSystem.setShaderTexture(2, FbDraw.art(HOURS[Math.min(2, h + 1)]));
+        if (afloat) { RenderSystem.setShaderTexture(1, deck.getColorTextureId()); RenderSystem.setShaderTexture(3, echo.getColorTextureId()); }
+        RenderSystem.setShaderTexture(2, FbDraw.art(HOURS[Math.min(1, h + 1)]));
         shader.safeGetUniform("Size").set((float) to.width, (float) to.height);
         shader.safeGetUniform("Time").set(now);
         shader.safeGetUniform("Look").set(lx, ly);
@@ -289,6 +291,70 @@ final class FbMenu {
         RenderSystem.restoreProjectionMatrix();
         drawn = ok ? key : null;
         return ok;
+    }
+
+    /** Distancia da camera e altura dela sobre o mar, em tamanhos de navio; foco em alturas de folha. */
+    private static final float AWAY = 1.3f, FOCUS = 1.16f, RISE = .135f / 1.02f;
+
+    /** O navio do menu e vivo: os blocos sao desenhados a cada quadro, de popa em tres quartos, subindo e descendo na onda. */
+    private static boolean cruise(String name, float time, float lx, float ly) {
+        var key = name == null ? "" : name;
+        var ship = SHIPS.computeIfAbsent(key, FbMenu::build).orElse(null);
+        if (ship == null) return false;
+        if (deck == null) {
+            deck = new com.mojang.blaze3d.pipeline.TextureTarget(SW, SH, true, Minecraft.ON_OSX); deck.setClearColor(0, 0, 0, 0); deck.setFilterMode(org.lwjgl.opengl.GL11.GL_LINEAR);
+            echo = new com.mojang.blaze3d.pipeline.TextureTarget(SW / 2, SH / 2, true, Minecraft.ON_OSX); echo.setClearColor(0, 0, 0, 0); echo.setFilterMode(org.lwjgl.opengl.GL11.GL_LINEAR);
+        }
+        float size = ship.size(), away = size * AWAY, eye = away * RISE / FOCUS, near = size * .08f, far = size * 4;
+        // O centro da folha nao e o centro do olhar: o horizonte da camera cai em cima do horizonte da foto.
+        float row = 1 - ROW / (float) SH + RISE, k = near / FOCUS, half = SW / (float) SH / 2;
+        var proj = new org.joml.Matrix4f().setFrustum(-half * k, half * k, -row * k, (1 - row) * k, near, far);
+        float swell = org.joml.Math.sin(time * .74f), after = org.joml.Math.sin(time * .74f - 1.1f);
+        var view = new org.joml.Matrix4f().translate(0, -eye, -away).rotateY((float) Math.toRadians(TURN + ship.bow.toYRot() + lx * 2.5f + .9f * Math.sin(time * .21)));
+        var hull = new org.joml.Matrix4f(view).translate(0, size * .006f * swell, 0);
+        // Arfada no eixo da proa, balanco no eixo do comprimento.
+        var fore = ship.bow.step();
+        hull.rotate((float) Math.toRadians(2.1 * after), new org.joml.Vector3f(-fore.z, 0, fore.x)).rotate((float) Math.toRadians(1.9 * Math.sin(time * .53 + .6)), fore);
+        var stack = RenderSystem.getModelViewStack();
+        RenderSystem.backupProjectionMatrix();
+        RenderSystem.setProjectionMatrix(proj, com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+        stack.pushMatrix();
+        stack.identity();
+        RenderSystem.applyModelViewMatrix();
+        boolean ok = true;
+        try {
+            deck.clear(Minecraft.ON_OSX);
+            deck.bindWrite(true);
+            // A lamina da agua entra so na profundidade: o que afunda some na linha certa, bloco por bloco.
+            RenderSystem.enableDepthTest(); RenderSystem.depthMask(true); RenderSystem.disableCull(); RenderSystem.colorMask(false, false, false, false);
+            RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionShader);
+            var b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+            float w = size * 1.6f;
+            b.addVertex(view, -w, 0, -w); b.addVertex(view, w, 0, -w); b.addVertex(view, w, 0, w); b.addVertex(view, -w, 0, w);
+            BufferUploader.drawWithShader(b.buildOrThrow());
+            RenderSystem.colorMask(true, true, true, true); RenderSystem.enableCull();
+            ship.sail(hull, proj, time * 20, false);
+            echo.clear(Minecraft.ON_OSX);
+            echo.bindWrite(true);
+            // No reflexo o corte e o contrario: a janela da camera comeca na agua, so entra o que esta embaixo dela.
+            var sea = new org.joml.Matrix4f(view).invert().transpose().transform(new org.joml.Vector4f(0, -1, 0, 0));
+            var cut = oblique(proj, sea);
+            RenderSystem.setProjectionMatrix(cut, com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+            var under = new org.joml.Matrix4f(view).scale(1, -1, 1).mul(new org.joml.Matrix4f(view).invert().mul(hull)).scale(1, -1, 1);
+            ship.sail(under, cut, time * 20, true);
+        } catch (RuntimeException e) { LogUtils.getLogger().warn("Navio do menu desligado", e); SHIPS.put(key, java.util.Optional.empty()); ok = false; }
+        RenderSystem.colorMask(true, true, true, true);
+        stack.popMatrix();
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.restoreProjectionMatrix();
+        return ok;
+    }
+
+    /** Troca o plano de perto da camera por um plano qualquer (Lengyel). */
+    private static org.joml.Matrix4f oblique(org.joml.Matrix4f proj, org.joml.Vector4f plane) {
+        var q = new org.joml.Vector4f((Math.signum(plane.x) + proj.m20()) / proj.m00(), (Math.signum(plane.y) + proj.m21()) / proj.m11(), -1, (1 + proj.m22()) / proj.m32());
+        var c = new org.joml.Vector4f(plane).mul(2 / plane.dot(q));
+        return new org.joml.Matrix4f(proj).m02(c.x).m12(c.y).m22(c.z + 1).m32(c.w);
     }
 
     static void logo(GuiGraphics g, float x, float y, float scale, float a) {

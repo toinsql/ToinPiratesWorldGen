@@ -107,6 +107,7 @@ final class SmpEcology {
     }
 
     private static boolean forbidden(MobSpawnEvent event, MobSpawnType reason) {
+        if (reason == MobSpawnType.NATURAL && FbPatio.near(event.getX(), event.getZ())) return true;
         return event.getLevel().getLevel().getChunkSource().getGenerator() instanceof NaturalChunkGenerator g
                 && forbidden(g.naturalBiomes(),event.getEntity().blockPosition(),reason,
                         BuiltInRegistries.ENTITY_TYPE.getKey(event.getEntity().getType()));

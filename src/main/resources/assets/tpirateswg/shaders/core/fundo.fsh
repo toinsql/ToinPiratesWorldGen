@@ -25,6 +25,12 @@ void main() {
     vec2 w = vec2(noise(p * 5.0 + vec2(t, t * 0.7)) + 0.5 * noise(p * 11.0 - t), noise(p * 5.0 + vec2(9.0 - t * 0.8, t)) + 0.5 * noise(p * 11.0 + t + 4.0)) / 1.5 - 0.5;
     uv += w * 0.022;
     vec3 col = textureLod(Sampler0, vec2(clamp(uv.x, 0.002, 0.998), clamp(1.0 - uv.y, 0.002, 0.998)), 0.0).rgb;
+    // A pele do mar por baixo: malha de luz em quadradinhos, presa a superficie que fica para tras.
+    vec2 q0 = c * zoom - vec2(0.0, 0.42 + 0.10 * Deep.x);
+    float away = 0.10 + abs(q0.y) * 0.9;
+    vec2 net = floor(vec2(q0.x / away, 1.0 / away) * 26.0) / 26.0;
+    float ripple = abs(noise(net * 3.0 + vec2(t, -t * 0.6)) - noise(net * 3.0 + vec2(7.0 - t * 0.8, t)));
+    col += vec3(0.30, 0.62, 0.60) * pow(1.0 - min(ripple * 3.4, 1.0), 3.0) * smoothstep(0.62, 0.10, length(q0 * vec2(0.7, 1.0))) * 0.55;
     float lum = dot(col, vec3(0.3, 0.5, 0.2));
     // Raios descem da claridade, em faixas que se mexem devagar.
     vec2 from = vec2(wide * 0.5, 1.25);

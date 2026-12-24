@@ -298,6 +298,46 @@ final class FbPortScreen extends Screen {
             p.popPose();
         }
 
+        /** Tamanho em blocos, para quem monta a propria camera. */
+        float size() { return size; }
+
+        /**
+         * O mesmo casco visto por uma camera de verdade, com a agua no zero da altura e o centro do casco na origem. Virado, desenha o
+         * reflexo: o que esta acima da agua aparece embaixo dela.
+         */
+        void sail(Matrix4f view, Matrix4f proj, float time, boolean mirrored) {
+            var m = new Matrix4f(view);
+            if (mirrored) m.scale(1, -1, 1);
+            m.translate(-cx, -line - .55f, -cz);
+            RenderSystem.enableDepthTest();
+            RenderSystem.depthMask(true);
+            float fog = RenderSystem.getShaderFogStart();
+            RenderSystem.setShaderFogStart(1e9f);
+            if (mirrored) org.lwjgl.opengl.GL11.glFrontFace(org.lwjgl.opengl.GL11.GL_CW);
+            mesh.forEach((type, vb) -> {
+                type.setupRenderState();
+                RenderSystem.setShaderTexture(2, WHITE);
+                var shader = RenderSystem.getShader();
+                if (shader != null) {
+                    if (shader.CHUNK_OFFSET != null) shader.CHUNK_OFFSET.set(0f, 0f, 0f);
+                    vb.bind();
+                    vb.drawWithShader(m, proj, shader);
+                }
+                type.clearRenderState();
+            });
+            VertexBuffer.unbind();
+            org.lwjgl.opengl.GL11.glFrontFace(org.lwjgl.opengl.GL11.GL_CCW);
+            RenderSystem.setShaderFogStart(fog);
+            RenderSystem.enableDepthTest();
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            RenderSystem.disableCull();
+            RenderSystem.setShader(GameRenderer::getPositionColorShader);
+            RenderSystem.setShaderColor(1, 1, 1, 1);
+            sails(m, time);
+            RenderSystem.enableCull();
+        }
+
         private void sails(Matrix4f m, float time) {
             if (cloth.isEmpty()) return;
             var b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);

@@ -1970,3 +1970,8 @@ Pedido literal e plano gravados em `docs/smp/PEDIDO_HORIZONTE.md` e `docs/smp/HO
 - **Pátio de Testes:** `/teste` (código em `FbPatio`).
 - **Primeira visita a Campos de Trevo:** o servidor parava 104 s porque o planejador da costa media dezenas de milhares de colunas com a pessoa já lá. Agora: relevo medido fica guardado no mundo (`SmpGround`, arquivo `tpirateswg_relevo.bin`), a ilha é preparada de longe por um único chunk (`SmpForesight`), lote reprovado para de ser medido, e `/pirates tp` só leva a pessoa quando o chão existe. Medido: 41 s com o servidor andando.
 - **Troca de mundo no mesmo jogo:** alarmes, prisões e recargas do mundo anterior vazavam para o seguinte (`FbReset`).
+- **Tela de morte:** a superfície vista de baixo, com o sol quadrado, malha de luz e raios. O corpo desce ao lado do texto. Conferida no jogo.
+- **`/pirates tp`:** põe os pés no chão que existe. Antes a altura era fixa e a pessoa podia nascer dentro da pedra. Conferido na Cidade de Ouro e nos Pequeninos.
+- **Cidade de Ouro:** quebrar ouro chamou seis guardas na hora. Conferido.
+- **Batalha final:** Dilúvio e Abismo vistos em sobrevivência, com onda, tridente e céu vermelho.
+- **Pátio:** nenhum bicho nasce sozinho ali.

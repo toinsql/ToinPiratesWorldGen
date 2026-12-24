@@ -59,3 +59,9 @@ Me surpreenda.
 - "E não é pra apenas aumentar o tamanho do navio, é pra colocar navios diferentes, cada vez maior."
 - "E faça as pegadas também contarem quando o jogador so da um toquinho no chao, contando que toque no chao e ande um pouquinhozinho. Pra quando o jogador andar pulando ainda ter pegadas, pq atualmente ta sem pegadas."
 - "E também faça os seus clientes de teste durarem menos, pq ta mt tempo sem fazer nada e o outro projeto também precisa ser testado. Continue trabalhando, mas com essas coisas na cabeça"
+
+**Navio do menu (23/12, 23h):** "Faz o navio do menu ser realmente um navio feito de blocos do minecrat animado com uma perspectiva apontando pra meio que pra frente e não algo reto assim pq do jeito que ta ta feio e sem sentido. Faça isso SE CONSEGUIR. se não conseguir deixa do jeito que ta mesmo. Analise pra vc ver se consegue."
+
+**Proa do menu (23/12, 23h25):** "a ponta do navio do menu deve estar apontada pra frente, rumo a ilha, apontado pra esquerda também, pra ser mais cinematico e mostrar que o destino é sempre a frente"
+
+**Disco (23/12, 23h10):** "E limpa coisas do disco C que não serão mais úteis. Sem corromper nada"

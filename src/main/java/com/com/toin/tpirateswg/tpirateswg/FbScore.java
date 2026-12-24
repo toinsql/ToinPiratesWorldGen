@@ -31,6 +31,7 @@ final class FbScore {
 
     static void win() { victory = 20 * 48; fight = 0; }
     /** Ha trilha de momento tocando: a musica do lugar espera. */
+    static String playing() { return ON.keySet().toString(); }
     static boolean busy() { return !ON.isEmpty(); }
 
     private static String want(Minecraft mc) {

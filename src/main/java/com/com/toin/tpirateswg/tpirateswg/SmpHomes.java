@@ -69,6 +69,21 @@ final class SmpHomes {
         return SmpClimate.wet(level, BlockPos.containing(at));
     }
 
+    /** Quantos moradores, quantos com casa, quantos debaixo de teto e quantos na agua. */
+    static String census(ServerLevel level, Vec3 at) {
+        int all = 0, housed = 0, in = 0, wet = 0, abed = 0;
+        double far = 0;
+        for (var m : level.getEntitiesOfClass(PathfinderMob.class, new AABB(at, at).inflate(140, 90, 140), x -> x instanceof AbstractVillager && lives(x))) {
+            all++;
+            boolean own = m.getPersistentData().contains(HOME);
+            if (own) { housed++; far += m.position().distanceTo(BlockPos.of(m.getPersistentData().getLong(HOME)).getBottomCenter()); }
+            if (roofed(level, m.blockPosition()) || m.isSleeping()) in++;
+            if (m.isInWater()) wet++;
+            if (m.isSleeping()) abed++;
+        }
+        return "moradores " + all + " com casa " + housed + " sob teto " + in + " dormindo " + abed + " na agua " + wet + " distancia media de casa " + (housed == 0 ? 0 : Math.round(far / housed));
+    }
+
     // ---- Casa ----------------------------------------------------------------------------------------------
 
     private static BlockPos home(ServerLevel level, PathfinderMob m, int beat) {

@@ -1,7 +1,8 @@
 #version 150
 
 uniform sampler2D Sampler0; // o mar fotografado dentro do jogo
-uniform sampler2D Sampler1; // o navio de blocos, desenhado agora
+uniform sampler2D Sampler1; // o navio de blocos, desenhado agora e ja cortado na agua
+uniform sampler2D Sampler3; // o mesmo navio de cabeca para baixo, so o que o mar espelha
 uniform vec2 Size;
 uniform float Time;
 uniform vec2 Look; // rato, -1 a 1
@@ -40,14 +41,11 @@ vec3 hour(vec3 night, vec3 dusk, vec3 day) {
     return h < 1.0 ? mix(night, dusk, h) : mix(dusk, day, h - 1.0);
 }
 
-// Navio em volta do pe dele; y para cima, em alturas de tela.
-vec4 ship(vec2 q) {
-    if (Fade.z < 0.5) return vec4(0.0);
-    q.x += 0.012 * q.y * q.y * sin(Time * 0.7);
-    vec2 uv = q / (SHEET * 1.02 * Place.y) + vec2(0.5, ROW);
-    if (uv.x < 0.002 || uv.x > 0.998 || uv.y < 0.002 || uv.y > 0.998) return vec4(0.0);
-    return textureLod(Sampler1, uv, 0.0);
-}
+// Folha em volta do pe do navio; y para cima, em alturas de tela.
+vec2 leaf(vec2 q) { return q / (SHEET * 1.02 * Place.y) + vec2(0.5, ROW); }
+bool off(vec2 uv) { return Fade.z < 0.5 || uv.x < 0.002 || uv.x > 0.998 || uv.y < 0.002 || uv.y > 0.998; }
+vec4 ship(vec2 q) { vec2 uv = leaf(q); return off(uv) ? vec4(0.0) : textureLod(Sampler1, uv, 0.0); }
+vec4 mirror(vec2 q) { vec2 uv = leaf(q); return off(uv) ? vec4(0.0) : textureLod(Sampler3, uv, 0.0) * smoothstep(0.0, 0.10, uv.y); }
 
 void main() {
     float wide = Size.x / Size.y, ratio = 16.0 / 9.0;
@@ -82,29 +80,39 @@ void main() {
         float path = exp(-abs(uv.x - SUN.x + tilt.x * 0.03) / (0.030 + down * 0.30));
         float spark = smoothstep(0.17, 0.34, tilt.y + 0.10 * hash(floor(gl_FragCoord.xy / 2.0) + floor(Time * 7.0)));
         c += hour(vec3(0.30, 0.36, 0.50), WARM, vec3(0.9, 0.95, 1.0)) * path * spark * 0.22 * smoothstep(0.0, 0.03, down);
-        // Reflexo do casco, quebrado pela onda.
-        vec2 q = vec2(p.x, 2.0 * foot.y - p.y) - foot;
-        if (q.y > 0.0) {
-            vec4 echo = ship(vec2(q.x + tilt.x * (0.020 + q.y * 0.10), q.y * 1.25 + tilt.y * (0.02 + q.y * 0.16)));
-            c = mix(c, echo.rgb * hour(vec3(0.10, 0.13, 0.20), vec3(0.34, 0.31, 0.36), vec3(0.42, 0.50, 0.55)), echo.a * 0.66 * exp(-q.y * 3.2));
+        // Esteira: nasce na popa e abre em V na direcao de quem olha. Contas no plano do mar, em tamanhos de navio.
+        vec2 e = p - foot;
+        float z = 1.3 * 0.135 / max(0.135 - e.y, 0.02);
+        vec2 at = vec2(e.x * z / 1.183, 1.3 - z), bow = vec2(-0.559, -0.829);
+        float back = -dot(at, bow) - 0.36, side = abs(at.x * bow.y - at.y * bow.x);
+        if (Fade.z > 0.5 && back > 0.0) {
+            float arm = 0.075 + back * 0.30, lace = noise(vec2(side * 34.0, back * 13.0 - Time * 1.5)) * 0.6 + noise(vec2(side * 80.0 + 9.0, back * 31.0 - Time * 2.6)) * 0.4;
+            float edge = exp(-abs(side - arm) / (0.016 + back * 0.045)), churn = smoothstep(arm, 0.0, side) * exp(-back * 2.6);
+            float wake = (edge * 0.8 * exp(-back * 1.5) + churn) * smoothstep(0.30, 0.72, lace) * smoothstep(0.0, 0.05, back);
+            c = mix(c, hour(vec3(0.42, 0.50, 0.66), vec3(0.96, 0.84, 0.76), vec3(1.0)), clamp(wake, 0.0, 1.0) * 0.62);
         }
+        // Reflexo do casco, quebrado pela onda: perto fica nitido, longe se desfaz.
+        vec2 q = p - foot;
+        float loose = clamp(-q.y * 2.2 + 0.10, 0.0, 1.0);
+        vec4 echo = mirror(q + tilt * vec2(0.075, 0.055) * loose);
+        c = mix(c, echo.rgb * hour(vec3(0.10, 0.13, 0.20), vec3(0.34, 0.31, 0.36), vec3(0.42, 0.50, 0.55)), echo.a * 0.70 * (1.0 - 0.55 * loose));
     }
     vec2 q = p - foot;
-    float roll = 0.014 * sin(Time * 0.62) + 0.006 * sin(Time * 1.13);
-    vec2 r = mat2(cos(roll), -sin(roll), sin(roll), cos(roll)) * q;
-    float water = 0.0045 * sin(p.x * 34.0 + Time * 1.5) + 0.0030 * sin(p.x * 71.0 - Time * 2.1);
-    vec4 s = ship(r);
-    if (q.y > water) {
-        // Contraluz: o lado do sol acende, o resto fica na sombra azulada do fim da tarde.
-        vec2 to = normalize(vec2(-0.8, 0.35));
-        float rim = s.a * (1.0 - ship(r + to * 0.0045).a) + 0.5 * s.a * (1.0 - ship(r + to * 0.010).a);
-        float lift = smoothstep(0.0, 0.75, q.y);
-        vec3 lit = s.rgb * mix(hour(vec3(0.17, 0.21, 0.33), vec3(0.56, 0.44, 0.50), vec3(0.80, 0.84, 0.90)), hour(vec3(0.30, 0.36, 0.52), vec3(1.0, 0.78, 0.66), vec3(1.05, 1.03, 1.0)), 0.35 + 0.65 * lift) + hour(vec3(0.20, 0.26, 0.40), WARM, vec3(0.35)) * rim * 0.42;
-        c = mix(c, lit, s.a);
-    } else if (q.y > water - 0.016) {
-        float near = ship(vec2(r.x, 0.012)).a, foam = near * smoothstep(-0.016, 0.0, q.y - water) * (0.45 + 0.55 * noise(vec2(p.x * 90.0, Time * 1.8)));
-        c = mix(c, hour(vec3(0.40, 0.46, 0.60), vec3(0.93, 0.84, 0.78), vec3(0.96, 0.99, 1.0)), foam * 0.75);
+    vec4 s = ship(q);
+    if (down > 0.0) {
+        // Espuma so onde o casco encosta no mar: navio logo acima, reflexo logo abaixo.
+        float lap = 0.5 + 0.5 * noise(vec2(p.x * 60.0, Time * 1.6));
+        float touch = ship(q + vec2(0.0, 0.004 + 0.010 * lap)).a * mirror(q - vec2(0.0, 0.004)).a * (1.0 - s.a);
+        float splash = s.a * (1.0 - ship(q - vec2(0.0, 0.007 * lap)).a) * mirror(q - vec2(0.0, 0.010)).a;
+        c = mix(c, hour(vec3(0.40, 0.46, 0.60), vec3(0.93, 0.84, 0.78), vec3(0.96, 0.99, 1.0)), clamp(touch * 0.70, 0.0, 1.0));
+        s.a *= 1.0 - 0.6 * splash;
     }
+    // Contraluz: o lado do sol acende, o resto fica na sombra azulada do fim da tarde.
+    vec2 to = normalize(vec2(-0.8, 0.35));
+    float rim = s.a * (1.0 - ship(q + to * 0.0045).a) + 0.5 * s.a * (1.0 - ship(q + to * 0.010).a);
+    float lift = smoothstep(-0.10, 0.70, q.y);
+    vec3 lit = s.rgb * mix(hour(vec3(0.42, 0.50, 0.72), vec3(0.78, 0.62, 0.62), vec3(0.80, 0.84, 0.90)), hour(vec3(0.62, 0.72, 0.98), vec3(1.18, 0.94, 0.78), vec3(1.05, 1.03, 1.0)), 0.35 + 0.65 * lift) + hour(vec3(0.20, 0.26, 0.40), WARM, vec3(0.35)) * rim * 0.42;
+    c = mix(c, lit, s.a);
     // Vinheta e o lado escuro onde fica o menu.
     vec2 v = gl_FragCoord.xy / Size;
     c *= mix(1.0, 0.34, Fade.y * smoothstep(0.55, 0.0, v.x));

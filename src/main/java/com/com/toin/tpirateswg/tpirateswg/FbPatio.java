@@ -102,6 +102,9 @@ final class FbPatio {
         return true;
     }
 
+    /** No patio so existe o que a pessoa chamar. */
+    static boolean near(double x, double z) { return Math.abs(x - X) < 260 && Math.abs(z - Z - 60) < 320; }
+
     private static void later(ServerLevel l, int ticks, Runnable what) { LATER.add(new Later(l.getGameTime() + ticks, what)); }
 
     private static int run(CommandSourceStack source, String order) {

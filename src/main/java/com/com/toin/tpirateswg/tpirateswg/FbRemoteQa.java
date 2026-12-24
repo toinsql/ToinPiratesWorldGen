@@ -107,6 +107,20 @@ final class FbRemoteQa {
                 log("estado fps " + mc.getFps() + " mspt " + (s == null ? "?" : s.getAverageTickTimeNanos() / 1_000_000f) + " chunks " + (s == null ? "?" : s.overworld().getChunkSource().getLoadedChunksCount()) + " entidades " + n
                     + " em " + (p == null ? "?" : p.blockPosition() + " chao " + l.getBlockState(p.blockPosition().below()) + " vida " + p.getHealth()) + " " + kinds.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(14).toList());
             }
+            case "caindo" -> {
+                // De onde vem o que despenca: amostra com o bloco e o que ha em volta.
+                var s = mc.getSingleplayerServer();
+                s.execute(() -> { int n = 0; for (var en : s.overworld().getAllEntities()) if (en instanceof net.minecraft.world.entity.item.FallingBlockEntity f && n++ < 14) { var a = f.getStartPos(); log("caindo " + a.toShortString() + " agora " + f.getBlockY() + " " + f.getBlockState().getBlock() + " acima " + s.overworld().getBlockState(a.above()).getBlock() + " no lugar " + s.overworld().getBlockState(a).getBlock() + " bioma " + s.overworld().getBiome(a).unwrapKey().map(k -> k.location().toString()).orElse("?")); } log("caindo total " + n); });
+            }
+            case "glerro" -> {
+                // Mostra quem provoca erro na placa: as tres primeiras pilhas.
+                org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL43.GL_DEBUG_OUTPUT); org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL43.GL_DEBUG_OUTPUT_SYNCHRONOUS);
+                var left = new int[]{3};
+                org.lwjgl.opengl.GL43.glDebugMessageCallback((src, type, id, sev, len, msg, user) -> { if (type == org.lwjgl.opengl.GL43.GL_DEBUG_TYPE_ERROR && left[0]-- > 0) { var b = new StringBuilder("glerro " + org.lwjgl.system.MemoryUtil.memUTF8(msg, len)); var tr = Thread.currentThread().getStackTrace(); for (int i = 3; i < Math.min(tr.length, 34); i++) b.append("\n   ").append(tr[i]); log(b.toString()); } }, 0);
+            }
+            case "moradores" -> { var s = mc.getSingleplayerServer(); var at = mc.player.position(); s.execute(() -> log(SmpHomes.census(s.overworld(), at) + " hora " + s.overworld().getDayTime() % 24000)); }
+            case "musica" -> log("musica " + FbScore.playing());
+            case "quebra" -> { if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult h) { log("quebra " + h.getBlockPos().toShortString() + " " + mc.level.getBlockState(h.getBlockPos()).getBlock()); var s = mc.getSingleplayerServer(); s.execute(() -> s.getPlayerList().getPlayers().getFirst().gameMode.destroyBlock(h.getBlockPos())); } }
             case "ajuste" -> { var p = v.split(" "); for (int i = 0; i + 1 < p.length; i += 2) FbPose.T[Integer.parseInt(p[i])] = Float.parseFloat(p[i + 1]); }
             case "gesto" -> { var p = v.split(" "); FbPose.act(mc.player.getUUID(), p[0], Integer.parseInt(p[1])); }
             case "vulcao" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var c = ((NaturalChunkGenerator) s.overworld().getChunkSource().getGenerator()).naturalBiomes().chart(); var a = SmpVolcanoGate.a0(c); log("vulcao " + a + " inferno " + SmpVolcanoGate.b0(c));
