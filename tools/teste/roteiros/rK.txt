@@ -1,0 +1,79 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 4
+espera 20
+mao
+aperta 51
+espera 3
+mao
+aperta 55
+espera 3
+mao
+aperta 49
+espera 3
+mao
+foto n0
+aperta 88
+espera 30
+mao
+aperta 53
+espera 3
+mao
+fruta pyro
+espera 50
+mao
+aperta 88
+espera 50
+mao
+foto n1
+aperta 50
+espera 5
+mao
+aperta 57
+espera 3
+mao
+espera 60
+aperta 88
+espera 50
+mao
+aperta 52
+espera 3
+mao
+aperta 88
+espera 80
+mao
+fruta nenhuma
+espera 50
+mao
+aperta 54
+espera 3
+mao
+foto n2
+cmd teste kit bardo
+espera 30
+op item replace entity Dev weapon.mainhand with tpirateswg:violao
+espera 60
+mao
+foto v0
+tecla key.use 1
+espera 26
+foto v1
+espera 5
+foto v2
+tecla key.use 0
+camera 2
+espera 20
+foto v3
+camera 0
+costas
+espera 20
+aperta 69
+espera 20
+tela
+foto i0
+espacos
+fecha
+sai

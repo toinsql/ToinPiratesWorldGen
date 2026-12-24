@@ -1,0 +1,27 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 4
+op gamemode survival Dev
+espera 40
+aperta 69
+espera 30
+espacos
+foto i1
+fecha
+op gamemode creative Dev
+espera 20
+slot 5
+op item replace entity Dev weapon.mainhand with tpirateswg:violao
+op weather clear
+op time set 6000
+espera 60
+camera 1
+espera 30
+foto v4
+camera 2
+espera 30
+foto v5
+sai
