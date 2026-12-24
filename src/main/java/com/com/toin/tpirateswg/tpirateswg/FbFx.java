@@ -124,8 +124,10 @@ final class FbFx {
         while (!PRINTS.isEmpty() && now - PRINTS.peekFirst().born > 180) PRINTS.removeFirst();
         while (!BLOOD.isEmpty() && now - BLOOD.peekFirst().born > WET) BLOOD.removeFirst();
         for (var p : mc.level.players()) bleed(mc, p, now);
-        for (var p : mc.level.players()) {
-            if (p.isSpectator() || p.isInvisible() || p.isInWater() || p.isPassenger() || p.getAbilities().flying || p.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition()) > 48 * 48) { LAST.remove(p.getId()); ALOFT.remove(p.getId()); continue; }
+        int steps = FbGraphics.get(FbGraphics.Opt.PEGADAS), walk = steps == 1 ? 16 : 48;
+        if (steps == 0) PRINTS.clear();
+        else for (var p : mc.level.players()) {
+            if (p.isSpectator() || p.isInvisible() || p.isInWater() || p.isPassenger() || p.getAbilities().flying || p.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition()) > walk * walk) { LAST.remove(p.getId()); ALOFT.remove(p.getId()); continue; }
             // No ar guarda o ultimo passo: quem anda pulando so encosta um instante, e esse toque tambem marca.
             if (!p.onGround()) { ALOFT.add(p.getId()); continue; }
             boolean landed = ALOFT.remove(p.getId());

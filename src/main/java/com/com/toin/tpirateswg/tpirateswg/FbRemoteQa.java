@@ -298,6 +298,8 @@ final class FbRemoteQa {
                 area.entrySet().stream().sorted((x, y) -> Long.compare(y.getValue()[1], x.getValue()[1])).limit(30).forEach(e -> log("ATLAS " + e.getKey() + " | " + e.getValue()[0] + " figuras | " + e.getValue()[1] / 1000 + " mil px | guardadas " + e.getValue()[2] / 1000));
             }
             case "funcoes" -> { var a = v.split(" "); FbNet.up("funcoes", FbNet.tag("a", a[0], "b", a.length > 1 ? a[1] : "")); mc.setScreen(null); }
+            case "grafico" -> { var p = v.split(" "); log(FbGraphics.set(p[0], Integer.parseInt(p[1]))); }
+            case "graficos" -> mc.setScreen(new FbGraphics.Page(null));
             case "ondas" -> FbProfile.sea(v); // LOW MEDIUM HIGH ULTRA
             case "perfil_video" -> FbProfile.apply(FbProfile.Kind.valueOf(v));
             case "animacoes" -> log(FbAnimations.state());

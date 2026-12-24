@@ -331,7 +331,7 @@ public final class FbClouds {
     static void draw(ClientLevel level, Matrix4f view, Matrix4f projection, float partial, double cx, double cy, double cz, boolean only, float alpha) {
         var mc = Minecraft.getInstance();
         alpha *= sight(partial);
-        if (shader == null || alpha < .01f || SmpClimate.CLIENT.rules == null) return;
+        if (shader == null || alpha < .01f || SmpClimate.CLIENT.rules == null || !FbGraphics.on(FbGraphics.Opt.NUVENS)) return;
         long now = level.getGameTime(), s = SmpClimate.CLIENT.rules.seed();
         if (storms != only || seed != s) {
             clear();
@@ -361,7 +361,7 @@ public final class FbClouds {
         boolean fancy = mc.options.getCloudsType() == CloudStatus.FANCY || only;
         final int BASE = base(cx);
         ground = BASE;
-        double time = now + partial, x = cx - time * DX, z = cz - time * DZ, reach = fancy ? REACH : 2200;
+        double time = now + partial, x = cx - time * DX, z = cz - time * DZ, reach = (fancy ? REACH : 2200) * FbGraphics.of(FbGraphics.Opt.NUVENS, 0, .35f, .65f, 1);
         // O jogo corta a vista em quatro vezes a distancia de blocos; as nuvens vao muito alem.
         float f0 = .05f, f1 = 7000;
         var frustum = new Frustum(view, new Matrix4f(projection).m22(-(f1 + f0) / (f1 - f0)).m32(-2 * f1 * f0 / (f1 - f0)));

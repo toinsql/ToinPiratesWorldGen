@@ -97,7 +97,7 @@ final class SmpItemGlow {
             var to = e.position().add(0, .25, 0).subtract(eye);
             double d = to.length(), dot = to.dot(way) / Math.max(.01, d);
             if (e.onGround() && d < 7 && dot > close - .02 / Math.max(1, d)) { close = Math.max(close, dot); best = e; }
-            if (worth(e.getItem()) >= 2 && mc.level.random.nextInt(9) == 0) {
+            if (FbGraphics.on(FbGraphics.Opt.ITENS) && worth(e.getItem()) >= 2 && mc.level.random.nextInt(9) == 0) {
                 int c = color(e.getItem());
                 mc.level.addParticle(new DustParticleOptions(Vec3.fromRGB24(c).toVector3f(), .55f), e.getX() + (mc.level.random.nextDouble() - .5) * .5, e.getY() + .1 + mc.level.random.nextDouble() * .9, e.getZ() + (mc.level.random.nextDouble() - .5) * .5, 0, .03, 0);
             }
@@ -112,7 +112,7 @@ final class SmpItemGlow {
     private static final boolean BEAMS = net.neoforged.fml.ModList.get().isLoaded("lootbeams");
 
     @SubscribeEvent static void world(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || near.isEmpty()) return;
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || near.isEmpty() || !FbGraphics.on(FbGraphics.Opt.ITENS)) return;
         var mc = Minecraft.getInstance();
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         var cam = event.getCamera().getPosition();
@@ -238,7 +238,7 @@ final class SmpItemGlow {
                 } });
                 g.pose().popPose();
             }
-            if (FRESH[i] > 0) star(g, x + 14, y + 2, t, gold(s));
+            if (FRESH[i] > 0 && FbGraphics.on(FbGraphics.Opt.ITENS)) star(g, x + 14, y + 2, t, gold(s));
         }
     }
 }
