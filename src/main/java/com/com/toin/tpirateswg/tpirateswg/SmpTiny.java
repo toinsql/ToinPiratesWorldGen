@@ -40,13 +40,14 @@ final class SmpTiny {
     /** Contagem para o teste: trechos visitados, sem chao plano, casas e gente. */
     static final java.util.concurrent.atomic.AtomicIntegerArray DONE = new java.util.concurrent.atomic.AtomicIntegerArray(5);
 
-    static void put(SmpLife.Land land, NaturalIslands.Island island, SplittableRandom rng) {
+    static void put(SmpLife.Land land, NaturalIslands.Island island, boolean old, SplittableRandom rng) {
         double far = Math.hypot(land.x0 + 8 - island.x(), land.z0 + 8 - island.z());
         boolean city = far < CAPITAL;
         DONE.incrementAndGet(0);
         if (!city && rng.nextInt(100) >= 58) return;
-        if (city) streets(land, island);
-        int made = 0, want = city ? 4 : 3, folk = city ? 2 : 1;
+        // O miolo antigo ja tem as ruas dele.
+        if (city && !old) streets(land, island);
+        int made = 0, want = city ? 4 : 3, folk = city ? rng.nextInt(3) == 0 ? 0 : 1 : rng.nextInt(4) == 0 ? 1 : 0;
         for (int n = 0; n < 90 && made < want; n++) {
             int cx = 3 + rng.nextInt(10), cz = 3 + rng.nextInt(10), kind = rng.nextInt(9);
             int y = land.flat(cx, cz, 3, n < 45 ? 2 : 3);
@@ -62,8 +63,9 @@ final class SmpTiny {
                 case 7 -> market(land, cx, cz, rng);
                 default -> square(land, cx, y, cz);
             }
+            lawn(land, cx, cz);
             path(land, cx + f.getStepX() * 3, cz + f.getStepZ() * 3, f);
-            if (folk > 0 && (city || rng.nextInt(3) > 0) && folk-- > 0) person(land, cx + f.getStepX() * 3 + rng.nextInt(-1, 2), cz + f.getStepZ() * 3 + rng.nextInt(-1, 2), rng);
+            if (folk-- > 0) person(land, cx + f.getStepX() * 3 + rng.nextInt(-1, 2), cz + f.getStepZ() * 3 + rng.nextInt(-1, 2), rng);
             made++;
             DONE.incrementAndGet(3);
         }
@@ -81,6 +83,14 @@ final class SmpTiny {
             int h = (land.x0 + x) * 73856093 ^ (land.z0 + z) * 19349663;
             if (way < 1.1) land.set(x, land.y(x, z), z, st((h >>> 5) % 5 == 0 ? Blocks.COARSE_DIRT : (h >>> 5) % 7 == 0 ? Blocks.GRAVEL : Blocks.DIRT_PATH));
             else if (Math.floorMod(h, 29) == 0) { land.soft(x, land.y(x, z) + 1, z, st(Blocks.SPRUCE_FENCE)); land.soft(x, land.y(x, z) + 2, z, st(Blocks.LANTERN)); }
+        }
+    }
+
+    /** Grama aparada em volta: com a altura deles, mato comum e floresta. */
+    private static void lawn(SmpLife.Land land, int cx, int cz) {
+        for (int x = cx - 5; x <= cx + 5; x++) for (int z = cz - 5; z <= cz + 5; z++) {
+            if (x < 0 || x > 15 || z < 0 || z > 15 || (x - cx) * (x - cx) + (z - cz) * (z - cz) > 27) continue;
+            for (int v = 2; v > 0; v--) { var s = land.get(x, land.y(x, z) + v, z); if (s.is(Blocks.SHORT_GRASS) || s.is(Blocks.TALL_GRASS) || s.is(Blocks.FERN) || s.is(Blocks.LARGE_FERN) || s.is(net.minecraft.tags.BlockTags.TALL_FLOWERS)) land.set(x, land.y(x, z) + v, z, st(Blocks.AIR)); }
         }
     }
 

@@ -169,7 +169,7 @@ final class SmpRestaurant {
         if (post.role == SmpNpcEntity.Role.COZINHEIRO) npc.setItemInHand(InteractionHand.MAIN_HAND, stack(h.rng.nextBoolean() ? "farmersdelight:iron_knife" : "farmersdelight:skillet", Items.IRON_SHOVEL));
         level.addFreshEntity(npc);
         post.act = walk ? "chega" : "";
-        post.clock = 2400 + h.rng.nextInt(4800);
+        post.clock = post.role == SmpNpcEntity.Role.GARCOM ? 40 + h.rng.nextInt(240) : 2400 + h.rng.nextInt(4800);
         if (walk) go(npc, post.at, .55);
         return npc;
     }
@@ -227,7 +227,7 @@ final class SmpRestaurant {
                 post.act = "volta"; post.clock = 500; go(npc, post.at, .6);
             } else if (npc.getNavigation().isDone()) go(npc, post.goal, .6);
         } else if (post.act.equals("volta")) {
-            if (npc.distanceToSqr(post.at.getCenter()) < 4 || post.clock <= 0) { post.act = ""; post.clock = 100 + h.rng.nextInt(300); } else if (npc.getNavigation().isDone()) go(npc, post.at, .6);
+            if (npc.distanceToSqr(post.at.getCenter()) < 4 || post.clock <= 0) { post.act = ""; post.clock = 60 + h.rng.nextInt(180); } else if (npc.getNavigation().isDone()) go(npc, post.at, .6);
         } else if (post.clock <= 0) {
             // So mesas do salao: o resto da casa cabe a quem tem escada nas pernas.
             var tables = java.util.Arrays.stream(PLAN.mesas).filter(t -> t.m[1] == PLAN.balcao[0][1] && Math.abs(t.m[2]) < 27).toList();
@@ -359,10 +359,13 @@ final class SmpRestaurant {
     static String qa(ServerPlayer p, String dish) {
         for (var h : HOUSES.values()) { var o = h.orders.get(p.getUUID()); if (o == null) continue;
             var npc = p.serverLevel().getEntity(o.waiter.who) instanceof SmpNpcEntity n ? n : null;
-            String said = !dish.isEmpty() && npc != null && o.phase.equals("cardapio") ? " resposta '" + choose(p, npc, "prato_" + dish) + "'" : "";
+            String said = "";
+            if (!dish.isEmpty() && npc != null && o.phase.equals("cardapio")) { SmpTalk.pick(p, "prato_" + dish); said = " escolheu " + dish; }
             return o.phase + " prato " + o.dish + " relogio " + o.clock + " garcom a " + (npc == null ? "?" : (int) npc.distanceTo(p)) + said; }
         return "sem pedido; na mao " + p.getInventory().items.stream().filter(s -> s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains("fb_prato")).map(s -> s.getHoverName().getString()).toList() + " efeitos " + p.getActiveEffects().stream().map(e -> e.getEffect().getRegisteredName()).toList();
     }
+
+    static boolean busy(ServerPlayer p, LivingEntity npc) { var o = order(p, npc); return o != null && (o.phase.equals("leva") || o.phase.equals("cozinha") || o.phase.equals("sirva")); }
 
     static boolean waiting(ServerPlayer p, LivingEntity npc) { var o = order(p, npc); return o != null && o.phase.equals("cardapio"); }
 

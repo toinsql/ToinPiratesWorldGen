@@ -653,7 +653,7 @@ final class SmpErrands {
         a.putLong("visto", level.getGameTime());
         if (v.isNoAi()) v.setNoAi(false);
         double d = v.distanceToSqr(player);
-        if (d > 9 && d < 48 * 48) {
+        if (d > 9 && !player.isPassenger()) {
             v.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET, new net.minecraft.world.entity.ai.memory.WalkTarget(player, .85f, 2));
             if (d > 18 * 18) { var p = SmpNpcs.free(level, player.blockPosition(), v.getType(), new SplittableRandom(level.getGameTime()), 12); if (p != null) v.moveTo(p.getX() + .5, p.getY(), p.getZ() + .5, v.getYRot(), 0); }
         }

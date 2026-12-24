@@ -579,7 +579,7 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         // Povoados, santuarios e placas entram antes da mata; os bilhetes, nos troncos que ela deixou.
         SmpLife.before(this, level, chunk, structures);
         decorate(level, chunk, structures);
-        SmpLife.after(this, chunk);
+        SmpLife.after(this, level, chunk);
         // Garganta do Vulcao: tuneis e lava da calha por ultimo, sobre a decoracao do bioma.
         if (source.chart() != null && source.chart().atlas.version() == 2) SmpVolcanoGate.carve(source.chart(), chunk);
     }

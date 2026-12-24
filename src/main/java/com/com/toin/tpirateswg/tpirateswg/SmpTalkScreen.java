@@ -102,6 +102,7 @@ final class SmpTalkScreen extends Screen {
         float in = SmpQuestHud.out((age + partial - 6) / 12);
         if (in <= .02f) return;
         int bar = Math.round(height * .085f), w = Math.min(330, Math.max(210, width * 52 / 100)), h = 74, x = 14 - Math.round((1 - in) * 20), y = height - bar - h - 6;
+        if (say.choices().size() > 2) w = Math.min(w, Math.max(170, columnX() - 14 - 8));
         SmpTalkClient.nine(g, "dialogue", x, y, w, h, 180, 48, 22, 20, 22, 16, in);
         var npc = SmpTalkClient.npc();
         if (npc != null) {

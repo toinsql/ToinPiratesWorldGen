@@ -247,6 +247,21 @@ final class SmpLife {
                 if (ok[i]) good++;
             }
         }
+        /** Depois de tudo pronto: so gramado livre, sem copa em cima. */
+        Land(ChunkAccess chunk) {
+            this.chunk = chunk;
+            x0 = chunk.getPos().getMinBlockX(); z0 = chunk.getPos().getMinBlockZ();
+            for (int i = 0; i < 256; i++) {
+                int x = x0 + (i & 15), z = z0 + (i >> 4), y = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                top[i] = y;
+                road[i] = 999;
+                var s = chunk.getBlockState(p.set(x, y, z));
+                var above = chunk.getBlockState(p.set(x, y + 1, z));
+                ok[i] = y >= 63 && (s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.PODZOL) || s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.DIRT)) && above.getFluidState().isEmpty() && (above.isAir() || above.canBeReplaced() || above.is(BlockTags.FLOWERS));
+                for (int v = 2; v < 9 && ok[i]; v++) { var o = chunk.getBlockState(p.set(x, y + v, z)); if (!o.isAir() && !o.canBeReplaced() && !o.is(BlockTags.FLOWERS)) ok[i] = false; }
+                if (ok[i]) good++;
+            }
+        }
         BlockState get(int x, int y, int z) { return chunk.getBlockState(p.set(x0 + x, y, z0 + z)); }
         void set(int x, int y, int z, BlockState s) { if (x >= 0 && x < 16 && z >= 0 && z < 16) { chunk.setBlockState(p.set(x0 + x, y, z0 + z), s, false); kept.put(p.asLong(), s); } }
         void soft(int x, int y, int z, BlockState s) { if (x >= 0 && x < 16 && z >= 0 && z < 16) { var o = get(x, y, z); if (o.isAir() || o.canBeReplaced() && o.getFluidState().isEmpty()) set(x, y, z, s); } }
@@ -305,7 +320,7 @@ final class SmpLife {
             if (d < town.r) { if (rng.nextInt(3) == 0) stall(land, town, rng); return; }
             if (d < town.r + 24 && rng.nextInt(4) == 0) { sign(gen, land, island, def, town, rng); return; }
         }
-        if (def.id().equals("ilha_dos_pequeninos")) { if (rng.nextInt(26) == 0) sign(gen, land, island, def, town, rng); else SmpTiny.put(land, island, rng); return; }
+        if (def.id().equals("ilha_dos_pequeninos")) { if (rng.nextInt(26) == 0) sign(gen, land, island, def, town, rng); return; }
         if (kind == 0) { if (rng.nextInt(60) == 0) sign(gen, land, island, def, town, rng); return; }
         int roll = rng.nextInt(def.repeatable() ? 420 : 200);
         // No Japao, um santuario a cada poucos passos e placas altas em toda encruzilhada.
@@ -759,7 +774,7 @@ final class SmpLife {
     // ---------------------------------------------------------------- bilhetes nas arvores
 
     /** Depois da vegetacao: um papel pregado num tronco, a altura dos olhos. */
-    static void after(NaturalChunkGenerator gen, ChunkAccess chunk) {
+    static void after(NaturalChunkGenerator gen, WorldGenLevel level, ChunkAccess chunk) {
         var src = gen.naturalBiomes();
         var chart = src.chart();
         if (DATA == null || chart == null || chart.atlas.version() != 2) return;
@@ -769,6 +784,8 @@ final class SmpLife {
         var island = src.layout().cellAt(mx, mz);
         var def = chart.definition(island);
         if (def == null || island.interior(mx, mz) < 4 || !def.repeatable() && level(def.id()) < 0 && !def.hub()) return;
+        // As casinhas vem depois da mata e do que a ilha ja tinha: ocupam os gramados que sobraram.
+        if (def.id().equals(SmpTiny.ID) && chunk instanceof ProtoChunk && island.interior(mx, mz) > 14) SmpTiny.put(new Land(chunk), island, gen.reserved(level, island, cp), new SplittableRandom(SmpClimate.mix(island.salt() ^ 0x74696E79L ^ cp.toLong() * 0x9E3779B97F4A7C15L)));
         var rng = new SplittableRandom(SmpClimate.mix(island.salt() ^ 0x70617065L ^ cp.toLong() * 0x9E3779B97F4A7C15L));
         if (rng.nextInt(def.repeatable() ? 34 : def.id().equals("ilha_do_japao") ? 6 : 17) != 0) return;
         var p = new BlockPos.MutableBlockPos();

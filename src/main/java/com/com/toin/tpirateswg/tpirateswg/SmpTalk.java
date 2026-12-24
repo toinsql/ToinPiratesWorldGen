@@ -163,7 +163,7 @@ final class SmpTalk {
         if (talk != null && tell) PacketDistributor.sendToPlayer(player, new Say(-1, "", Component.empty(), List.of()));
     }
 
-    private static void pick(ServerPlayer player, String id) {
+    static void pick(ServerPlayer player, String id) {
         var talk = TALKS.get(player.getUUID());
         if (talk == null || !talk.npc.isAlive()) return;
         var npc = talk.npc;
@@ -313,6 +313,8 @@ final class SmpTalk {
             end(player, true);
             return;
         }
+        // Pedido anotado: o garcom vai para a cozinha mesmo com a conversa ainda na tela.
+        if (SmpRestaurant.busy(player, npc)) return;
         if (npc instanceof Mob mob) {
             mob.getNavigation().stop();
             mob.getLookControl().setLookAt(player, 40, 40);
