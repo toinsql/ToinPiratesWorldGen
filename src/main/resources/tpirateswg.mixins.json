@@ -82,6 +82,8 @@
   ],
   "client": [
     "BackSlotScreenMixin",
+    "MainTargetAccessor",
+    "WorldScaleMixin",
     "SeaReuseMixin",
     "SeaMarginMixin",
     "SeaTileMixin",

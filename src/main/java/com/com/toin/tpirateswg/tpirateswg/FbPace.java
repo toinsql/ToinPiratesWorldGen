@@ -41,7 +41,8 @@ public final class FbPace {
         float ms = last == 0 ? 0 : (now - last) / 1e6f;
         last = now;
         var mc = Minecraft.getInstance();
-        if (mc.level == null || mc.isPaused() || !mc.isWindowActive() && fixed < 0 && System.getProperty("tpirateswg.roteiro") == null) { filled = 0; level = 0; reuse = false; return; }
+        if (on) FbScale.begin();
+        if (mc.level == null || mc.isPaused() || !mc.isWindowActive() && fixed < 0 && System.getProperty("tpirateswg.roteiro") == null) { filled = 0; level = 0; reuse = false; FbScale.rest(); return; }
         int n = level();
         reuse = n > 0 && (heavy ? streak < (n > 1 ? 2 : 1) : n > 1 && streak < 1) && FbSeaMesh.age(now) + ms < (n > 2 ? 60 : 34);
         // Paradas de verdade (carga, troca de mundo) nao dizem nada sobre a folga do PC.
@@ -49,6 +50,7 @@ public final class FbPace {
         RING[at] = ms; at = (at + 1) % RING.length; if (filled < RING.length) filled++;
         if (filled < RING.length || ++wait < 30) return;
         wait = 0;
+        FbScale.judge();
         int late = 0; float sum = 0;
         for (float f : RING) { sum += f; if (f > 15.6f) late++; }
         float mean = sum / RING.length;
@@ -57,5 +59,7 @@ public final class FbPace {
         else calm = 0;
     }
 
-    static String state() { return "folga nivel " + level() + (fixed >= 0 ? " fixo" : "") + " malhas do mar repetidas " + FbSeaMesh.again + " de " + (FbSeaMesh.again + FbSeaMesh.built); }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void drawn(RenderFrameEvent.Post e) { if (on) FbScale.end(); }
+
+    static String state() { return "folga nivel " + level() + (fixed >= 0 ? " fixo" : "") + ", escala do mundo " + FbScale.now() + ", video " + Math.round(FbScale.video() * 10) / 10. + " ms, malhas do mar repetidas " + FbSeaMesh.again + " de " + (FbSeaMesh.again + FbSeaMesh.built); }
 }
