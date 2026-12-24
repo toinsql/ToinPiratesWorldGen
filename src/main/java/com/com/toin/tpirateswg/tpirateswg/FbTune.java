@@ -17,13 +17,13 @@ import net.neoforged.fml.ModList;
 
 /** Economias de desempenho. Cada uma tem chave propria para medir com e sem, na mesma cena (ordem "troca" dos testes). */
 public final class FbTune {
-    public static volatile boolean far = true, light = true, menu = true;
+    public static volatile boolean far = true, light = true, menu = true, fruits = true;
     private static final int NEAR = 48, AWAY = 96;
 
     private FbTune() {}
 
     static String set(String name, boolean on) {
-        switch (name) { case "longe" -> far = on; case "luz" -> light = on; case "menu" -> menu = on; default -> { return "chave desconhecida " + name; } }
+        switch (name) { case "longe" -> far = on; case "luz" -> light = on; case "menu" -> menu = on; case "frutas" -> fruits = on; default -> { return "chave desconhecida " + name; } }
         return "troca " + name + " " + (on ? "ligada" : "desligada");
     }
 

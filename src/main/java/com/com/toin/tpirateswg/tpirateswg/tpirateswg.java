@@ -132,10 +132,14 @@ public class tpirateswg {
         });
         AeroPortalsCompat.register();
         StudioHttpServer.startServer();
+        modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent e) -> e.enqueueWork(FbTrim::loaded));
+        NeoForge.EVENT_BUS.addListener(FbTrim::count);
 
         // AQUI: Registramos a matemática do Logue Pose apenas se estivermos jogando (dist == CLIENT)
         if (FMLEnvironment.dist == Dist.CLIENT) {
             FbTune.libraries();
+            FbAnimations.register(modEventBus);
+            FbProfile.register();
             modEventBus.addListener(ExampleModClient::onClientSetup);
             FbClient.register(modEventBus);
             modEventBus.addListener(ExampleModClient::registerPoseFrames);

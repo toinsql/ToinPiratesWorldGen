@@ -112,6 +112,7 @@ final class FbRemoteQa {
     private static void run(Minecraft mc, String op, String v) throws Exception {
         switch (op) {
             case "abre" -> { mc.options.pauseOnLostFocus = false; if (mc.getOverlay() != null || !(mc.screen instanceof FbMenuScreen)) { TODO.addFirst("abre " + v); wait = 20; pass(mc); return; } wait = 40; mc.tell(() -> mc.createWorldOpenFlows().openWorld(v, () -> log("nao abriu"))); }
+            case "conecta" -> { mc.options.pauseOnLostFocus = false; if (mc.getOverlay() != null || !(mc.screen instanceof FbMenuScreen)) { TODO.addFirst("conecta " + v); wait = 20; pass(mc); return; } wait = 40; mc.tell(() -> net.minecraft.client.gui.screens.ConnectScreen.startConnecting(mc.screen, mc, net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(v), new net.minecraft.client.multiplayer.ServerData("teste", v, net.minecraft.client.multiplayer.ServerData.Type.OTHER), false, null)); }
             case "espera" -> wait = Integer.parseInt(v);
             case "dentro" -> { if (mc.player == null || mc.level == null) { TODO.addFirst(op); wait = 10; } }
             case "cmd" -> mc.player.connection.sendCommand(v);
@@ -274,6 +275,20 @@ final class FbRemoteQa {
                 }
                 float w = (float) yaw; log("mar " + bx + " " + bz + " ilhas " + best + " olhar " + (int) yaw); s.getPlayerList().getPlayers().getFirst().teleportTo(level, bx + .5, 72, bz + .5, w, 0); mc.execute(() -> look = new float[]{w, 0}); arrived = true; }); }
             // troca <chave> <0|1>: liga e desliga uma economia para medir com e sem, sem fechar o jogo.
+            case "atlas" -> {
+                var a = (net.minecraft.client.renderer.texture.TextureAtlas) mc.getTextureManager().getTexture(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS);
+                var area = new java.util.HashMap<String, long[]>(); long all = 0, kept = 0;
+                for (var id : a.getTextures().keySet()) {
+                    var c = a.getSprite(id).contents(); long px = (long) c.width() * c.height(); all += px;
+                    long own = (long) c.getOriginalImage().getWidth() * c.getOriginalImage().getHeight(); kept += own;
+                    var parts = id.getPath().split("/");
+                    var k = area.computeIfAbsent(id.getNamespace() + ":" + parts[0] + (parts.length > 2 ? "/" + parts[1] : "") + " " + c.width(), x -> new long[3]); k[0]++; k[1] += px; k[2] += own;
+                }
+                log("ATLAS " + a.getTextures().keySet().size() + " figuras, " + all / 1_000_000 + " MP em uso, imagens guardadas " + kept / 1_000_000 + " MP");
+                area.entrySet().stream().sorted((x, y) -> Long.compare(y.getValue()[1], x.getValue()[1])).limit(30).forEach(e -> log("ATLAS " + e.getKey() + " | " + e.getValue()[0] + " figuras | " + e.getValue()[1] / 1000 + " mil px | guardadas " + e.getValue()[2] / 1000));
+            }
+            case "perfil_video" -> FbProfile.apply(FbProfile.Kind.valueOf(v));
+            case "animacoes" -> log(FbAnimations.state());
             case "troca" -> { var a = v.split(" "); log(FbTune.set(a[0], a[1].equals("1"))); }
             case "memoria" -> FbProbe.memory(v);
             case "despejo" -> FbProbe.dump(v);

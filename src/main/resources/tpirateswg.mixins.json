@@ -83,7 +83,11 @@
     "CapeMixin",
     "QuietToastMixin",
     "QuietJadeMixin",
-    "SeaLightMixin"
+    "SeaLightMixin",
+    "FruitStageMixin",
+    "LateAnimationMixin",
+    "EntityAtlasMixin",
+    "VeilQuietMixin"
   ],
   "injectors": {
     "defaultRequire": 1
