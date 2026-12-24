@@ -16,9 +16,15 @@ public abstract class ArrivalMoveMixin {
 
     @Inject(method = "handleMovePlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V", shift = At.Shift.AFTER), cancellable = true)
     private void tpirateswg$ground(ServerboundMovePlayerPacket packet, CallbackInfo ci) {
-        if (player.serverLevel().getChunkSource().getChunkNow(player.getBlockX() >> 4, player.getBlockZ() >> 4) != null) return;
+        var chunks = player.serverLevel().getChunkSource();
+        int cx = player.getBlockX() >> 4, cz = player.getBlockZ() >> 4;
+        if (chunks.getChunkNow(cx, cz) != null) {
+            // O ServerCore recusa o passo enquanto o vizinho nao estiver pronto. Sem pedir os vizinhos aqui, a recusa duraria para sempre e a pessoa ficaria num mar vazio.
+            for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) if (chunks.getChunkNow(cx + x, cz + z) == null) { chunks.move(player); return; }
+            return;
+        }
         // E este pacote que faz o jogo pedir os chunks do lugar novo: sem isto a pessoa esperaria para sempre.
-        player.serverLevel().getChunkSource().move(player);
+        chunks.move(player);
         ci.cancel();
     }
 

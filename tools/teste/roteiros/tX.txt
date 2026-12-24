@@ -1,0 +1,52 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+espera 20
+foto x0
+vila ilha_do_japao 0 -10 4
+junto
+espera 100
+estado
+olha 0 -5
+espera 5
+foto x1
+olha 0 60
+espera 5
+foto x2
+olha 180 10
+espera 200
+foto x3
+camera 1
+espera 5
+foto x4
+camera 0
+estado
+mede japao 40 15
+vila ilha_real_dominada 0 -10 4
+junto
+espera 200
+estado
+foto y0
+mede dominada 40 15
+cmd pirates tp baratie
+espera 260
+estado
+foto y1
+cmd pirates tp ilha_dos_pequeninos
+espera 260
+estado
+foto y2
+cmd pirates tp cidade_de_ouro
+espera 260
+estado
+foto y3
+cmd pirates tp reino_central
+espera 260
+estado
+foto y4
+sai
