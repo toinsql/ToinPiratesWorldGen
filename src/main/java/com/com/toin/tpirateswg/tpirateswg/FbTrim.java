@@ -129,8 +129,11 @@ public final class FbTrim {
             open();
             var bakery = get(manager, "modelBakery");
             if (bakery == null) return;
+            var parts = List.of("modelResources", "unbakedCache", "topLevelModels", "bakedCache");
+            // Com os modelos sob demanda do ModernFix (dynamic_resources) os moldes seguem em uso e ele mesmo solta os parados.
+            for (var name : parts) if (!get(bakery, name).getClass().getName().startsWith("java.util.")) { LOG.info("Moldes de modelos ficam com o ModernFix"); return; }
             int gone = 0;
-            for (var name : List.of("modelResources", "unbakedCache", "topLevelModels", "bakedCache")) { gone += ((Map<?, ?>) get(bakery, name)).size(); put(bakery, name, new HashMap<>()); }
+            for (var name : parts) { gone += ((Map<?, ?>) get(bakery, name)).size(); put(bakery, name, new HashMap<>()); }
             LOG.info("Moldes de modelos soltos: {}", gone);
         } catch (Throwable t) { LOG.warn("Moldes de modelos ficam como estao: {}", t.toString()); }
     }

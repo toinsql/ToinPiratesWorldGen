@@ -381,3 +381,4 @@ Decisões do agente dentro do pedido:
 - **Etiqueta de bloco com nome inexistente** perde só esse nome, nunca a etiqueta inteira (`TagHoleMixin`). Vale para todo mod do pacote.
 - **Passar água por cima da borda** é a mecânica do Sable Seas do autor e não foi alterada.
 - **Travessia segue o relógio, não os tiques:** depois de uma parada o servidor corre os tiques atrasados de uma vez; soltar gente por contagem de tiques derruba quem ainda não recebeu o convés (`FbJets`).
+- **Última prova antes de instalar ou publicar:** abrir o JAR com a cópia da pasta `config` e do `options.txt` da instância do autor, não só com os ajustes de teste. Foi assim que apareceu a queda do ModernFix.

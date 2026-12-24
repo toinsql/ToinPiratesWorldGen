@@ -18,6 +18,7 @@
     "ArrivalWaitMixin",
     "ChunkWaitMixin",
     "ReelSpotMixin",
+    "DeckWeightMixin",
     "StageBiomeMixin",
     "WhaleDepthMixin",
     "TagHoleMixin",

@@ -1,0 +1,43 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+pilares 1
+junto
+espera 100
+etiqueta minecraft:logs minecraft:mineable/pickaxe minecraft:mineable/axe minecraft:mineable/shovel sable:light
+barco 1
+junto
+espera 40
+casco
+espera 100
+casco
+conves 5
+junto
+espera 20
+op gamemode survival Dev
+op effect give Dev resistance infinite 10 true
+espera 60
+voo
+casco
+foto vento1
+olha 90 -5
+espera 10
+foto vento2
+op gamemode creative Dev
+vila ilha_real_dominada 0 -10 4
+junto
+espera 200
+foto dominada
+mede dominada 60 15
+vila ilha_do_japao 0 -10 4
+junto
+espera 200
+op time set 3000
+espera 40
+foto japao
+sai
