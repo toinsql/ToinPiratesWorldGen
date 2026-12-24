@@ -39,7 +39,7 @@ final class FbJets {
 
     private static BlockPos spot;
     private static SmpAtlas.Chart known;
-    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; int calm = -1, mode, still; double last; BlockPos to; List<ServerPlayer> crew; }
+    private static final class Flight { ServerSubLevel ship; Vec3 from; int age, holes; double turn; SmpTransit.Destination ahead; int calm = -1, mode, still; double last; BlockPos to; List<ServerPlayer> crew; final Map<UUID, Vec3> seat = new HashMap<>(); }
     private static final Map<UUID, Flight> FLIGHTS = new HashMap<>();
 
     private FbJets() {}
@@ -210,11 +210,31 @@ final class FbJets {
             }
         }
 
+        /** Quem viaja nao cai do navio no meio do salto: guarda o lugar de cada um no conves e devolve para la quem se soltou. */
+        private static void seats(ServerLevel level, Flight f) {
+            var parts = FbShips.Hull.parts(f.ship);
+            var pose = f.ship.logicalPose();
+            for (var q : f.crew) {
+                if (q.hasDisconnected() || !q.isAlive() || q.level() != level || q.isSpectator()) continue;
+                var at = Sable.HELPER.getTrackingOrVehicleSubLevel(q);
+                if (at instanceof ServerSubLevel s && parts.contains(s)) {
+                    var local = pose.transformPositionInverse(q.position());
+                    if (local.distanceTo(new Vec3(pose.rotationPoint().x(), pose.rotationPoint().y(), pose.rotationPoint().z())) < 60) f.seat.put(q.getUUID(), local);
+                } else if (f.calm > 3 && f.age % 6 == 0 && f.seat.containsKey(q.getUUID()) && !q.getAbilities().flying && !q.isFallFlying()) {
+                    var back = pose.transformPosition(f.seat.get(q.getUUID()));
+                    q.fallDistance = 0;
+                    q.setDeltaMovement(Vec3.ZERO);
+                    q.teleportTo(level, back.x, back.y + .15, back.z, q.getYRot(), q.getXRot());
+                }
+            }
+        }
+
         /** true = acabou. */
         static boolean fly(ServerLevel level, Flight f) {
             if (f.ship.isRemoved()) return true;
             var pos = f.ship.logicalPose().position();
             f.age++;
+            if (f.mode == 2 || f.calm < 60) seats(level, f);
             if (f.mode > 0 && f.calm < 0) {
                 hold(f.ship, 0, f.mode == 2 && pos.y() < 2 ? 1.5 : 0, 0, 0, .4);
                 if (f.age % 3 == 0) FbShow.at(level, ParticleTypes.CLOUD, pos.x(), pos.y() - 2, pos.z(), 30, 8, 1, 8, .02);

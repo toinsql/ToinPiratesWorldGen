@@ -2008,3 +2008,7 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Caído e morte:** rastro de sangue por onde a pessoa se arrasta, cabeça no tamanho certo, tela limpa.
 - **Defeito achado e corrigido:** `ChunkWaitMixin` respondia "não carregado" para blocos de navio desde 23/12, o que impedia furos no casco.
 - **Batalha com shader (Photon):** 18 fotos, avisos no chão, vórtice, quatro palcos e tela dos reis sem piscar.
+- **Defeito grave achado e corrigido (24/12, 6h30):** no pacote completo, o Create Submarine cita blocos inexistentes e o jogo descartava as etiquetas inteiras `logs`, `mineable/pickaxe`, `axe` e `shovel`, e com elas a `sable:light`. Efeito: ferramenta sem efeito próprio, receita com tronco falhando e **todo navio de madeira pesando o dobro**. `TagHoleMixin` deixa de fora só o nome que falta. Conferido: zero etiquetas perdidas (eram 27); nau de massa 976 e reserva −15 para massa 693 e reserva +268.
+- **Pilares do Céu:** navio de 1.074 blocos sobe com a tripulação e abre 15 furos. Âncora no fundo é recolhida (`FbStow`) e volta ao cabrestante na chegada.
+- **Trava eterna ao chegar ao céu com navio** (o Sable desliga o limite de velocidade em cima de navio, e o jogo procurava parede por 114 mil blocos): `ArrivalMoveMixin`.
+- **Reel and Ripple** parava o servidor por 34 s procurando pontos de pesca em mar não gerado: `ReelSpotMixin`.
