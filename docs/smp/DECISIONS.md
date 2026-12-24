@@ -344,3 +344,20 @@ Decisões do agente dentro do pedido:
 - **Dinheiro em baú é Reri:** ouro e esmeralda soltos em qualquer baú viram Reri (barra 36, esmeralda 30). Ouro em barra só de minério, receita ou roubo, porque vale 2.000 no comerciante (`SmpLoot.coins`).
 - **Violão em primeira pessoa · autor, 24/12:** as cordas ficam viradas para fora, nunca para o rosto de quem toca, e o violão fica encostado no corpo. Quem toca vê as costas e a quina de cima da caixa (`FbPose.hands`, "violao").
 - **Sem espaço das costas (Arsenal) · autor, 24/12:** o espaço da espadinha no inventário não existe; o do Fighting Arts fica. As armas do Arsenal continuam. Item que estava guardado volta ao inventário na entrada (`BackSlotScreenMixin`, `BackSlotMixin`, `FbReset.back`).
+
+### Rodada final · autor, 24/12/2026 (pedido literal em `PEDIDO_RODADA_FINAL.md`)
+- **Guardas:** gente só ataca quem errou (bater, roubar, quebrar ouro). Recompensa vira caça apenas em ilha da marinha; nas outras o guarda desconfia, encara e segue. A capital não é ilha da marinha. Prisão dentro da cidade da ilha; o guarda sai do posto às vezes; preso não apanha.
+- **Reino Central:** os dois portos (compra e conserto) nascem na primeira visita, venha a pessoa de onde vier (`FbPort.visit`).
+- **Pedidos:** nada de desafio ao pisar na ilha. Quem pede é morador, bilhete preso em árvore ou acontecimento (`SmpErrands`, `recados.json`, `SmpEvents`). Só segredo de ilha se anuncia sozinho.
+- **Baratiê** refeito do zero por `tools/baratie.py`: cozinheiros, garçons e clientes de verdade, cardápio pago, espera na mesa (`SmpRestaurant`).
+- **Árvore da Vida:** torre por dentro, andares com desafio e chefe, galhos com pontes e casas (`SmpLifeTower`).
+- **Pequeninos:** capital com ruas, casas de cogumelo, toco, abóbora e bota, feira e gente de 40% do tamanho; chá de encolher para quem visita (`SmpTiny`).
+- **Japão e demais habitadas:** cidade maior, vilarejos pelo resto da ilha, santuários, placas altas e bilhetes (`SmpLife`, `vida.json`).
+- **Baús:** todo baú, barril ou caixa que nasceu vazio recebe saque do lugar na primeira abertura (`SmpStock`). A contagem de "sem saque" num mundo fechado não é defeito.
+- **Horizonte de dez pontas**, com status no livro e treino além do lendário.
+- **Pilares do Céu:** jatos de água no Larimar lançam o navio ao céu com furos no casco. A subida pela cachoeira saiu (`FbJets`).
+- **Confiança do navio** pelo formato do casco; por dentro pode mudar à vontade (`FbTrust`).
+- **Corpo único:** o do Corpse deu lugar ao nosso, que dá para carregar; a bússola da morte aponta para ele (`FbBody`).
+- **Peças desativadas** em `desativados.json`; o remo e o motorzinho ficam.
+- **Divindade em quatro fases:** duas na arena, uma no End com o Dragão, uma no espaço. Barra própria, cenas entre fases, selos, correntes e golpe em conjunto; dom permanente por função, tela dos novos reis e relíquias (`FbDivinity`, `FbDivineStage`, `FbFilm`, `FbKings`, `FbRelics`).
+- **Efeito que informa aparece sempre:** partículas nossas ignoram o "mínimo" das opções (`FbShow`). O jogo do autor usa o mínimo, e era por isso que o vento do Sable Seas sumia (`WindAlwaysMixin`).
