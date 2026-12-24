@@ -88,8 +88,10 @@ final class SmpClearings {
                 Site best=null;
                 int least=3;
                 double bestCampCost=Double.POSITIVE_INFINITY;
-                for(int n=0;n<(forestOutpost || casinoDiscovery || harbourLot || pirateDiscovery?768:
-                        cabin || coreto || pirateTent?384:crown?320:192);n++) {
+                for(int n=0;n<(forestOutpost && !crown || casinoDiscovery || harbourLot || pirateDiscovery?768:
+                        cabin || coreto || pirateTent?384:crown?1600:192);n++) {
+                    // Real Dominada: se o terreno desta seed nao deu lote perfeito, aceita um degrau a mais e vizinho mais perto.
+                    if(crown && n>=(forestOutpost?768:320)) { if(best!=null)break; least=5; }
                     var cp=new ChunkPos((centerX>>4)+rng.nextInt(-extent,extent+1),
                             (centerZ>>4)+rng.nextInt(-extent,extent+1));
                     if(harbourLot || pirateTent) {
@@ -123,7 +125,7 @@ final class SmpClearings {
                     int minMargin=harbourLot || pirateTent?12:pirateDiscovery?65:
                             district.theme().equals("wreck")?18:crown?24:coreto?12:casinoDiscovery?45:100;
                     int minSeparation=harbourLot?2:pirateDiscovery?5:district.theme().equals("wreck")?2:
-                            crown?5:coreto?3:casinoDiscovery?5:12;
+                            crown?n>=768?3:5:coreto?3:casinoDiscovery?5:12;
                     if(inland<minInland || inland>i.radius()*.8 || SmpSalmoura.margin(i,x,z)<minMargin
                             || district.theme().equals("tide") && SmpTideCoast.near(i,district,x,z,32)
                             || !district.repeat() && result.stream().anyMatch(s->s.chunk.getChessboardDistance(candidate)<minSeparation))continue;
@@ -199,7 +201,7 @@ final class SmpClearings {
                     }
                     if(district.theme().equals("light") && (name.equals("sea_pair") || name.equals("sea_hut"))
                             && !SmpLighthouseWreck.clearance(generator,level,random,model,x,z,high))continue;
-                    if(crown && (high-low>1 || !forestOutpost
+                    if(crown && (high-low>(n>=768?3:1) || !forestOutpost
                             && !SmpRealDominadaLanding.courtReachable(i,district,heights,cp)))continue;
                     least=high-low;
                     best=new Site(name,cp,(low+high)/2-1,turn);

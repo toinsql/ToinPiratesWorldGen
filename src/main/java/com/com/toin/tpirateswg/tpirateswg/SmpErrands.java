@@ -609,8 +609,9 @@ final class SmpErrands {
             v.setPersistenceRequired();
             v.setGlowingTag(true);
             v.setCustomName(Component.literal("Pessoa presa").withStyle(ChatFormatting.GOLD));
-            level.addFreshEntity(v);
+            v.getPersistentData().putUUID(HELD, player.getUUID());
             a.putUUID("preso", v.getUUID());
+            level.addFreshEntity(v);
             int born = 0;
             for (int n = 0; n < a.getInt("n"); n++) { var p = spot(level, null, at, rng, 3, 8); if (p != null && raider(player, a, p, n, false) != null) born++; }
             a.putInt("n", Math.max(1, born));
@@ -624,14 +625,29 @@ final class SmpErrands {
             if (v != a.getInt("v")) { a.putInt("v", v); sync(player); }
             if (left > 0 || player.blockPosition().distSqr(at) > 30) return;
             a.putBoolean("solto", true);
+            a.putLong("visto", level.getGameTime());
             Log.get(level).setDirty();
             player.displayClientMessage(Component.literal("Obrigado! Vou atrás de você."), true);
             level.playSound(null, at, SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1, 1);
             sync(player);
         }
         if (!(level.getEntity(a.getUUID("preso")) instanceof Villager v)) {
-            // Fora da area carregada: espera. Se sumiu de vez, aparece ao lado de quem resgatou.
-            if (level.getGameTime() - a.getLong("visto") > 1200 && a.contains("visto")) { a.putBoolean("montado", false); a.remove("visto"); }
+            // Ficou para tras, longe demais: alcanca quem a salvou. A antiga some quando o trecho dela carregar.
+            if (level.getGameTime() - a.getLong("visto") < 160 || player.getVehicle() != null || FbFall.down(player)) return;
+            var p = SmpNpcs.free(level, player.blockPosition(), EntityType.VILLAGER, new SplittableRandom(level.getGameTime()), 10);
+            var again = p == null ? null : EntityType.VILLAGER.create(level);
+            if (again == null) return;
+            again.moveTo(p.getX() + .5, p.getY(), p.getZ() + .5, 0, 0);
+            again.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null);
+            again.setInvulnerable(true);
+            again.setPersistenceRequired();
+            again.setGlowingTag(true);
+            again.setCustomName(Component.literal("Pessoa presa").withStyle(ChatFormatting.GOLD));
+            again.getPersistentData().putUUID(HELD, player.getUUID());
+            a.putUUID("preso", again.getUUID());
+            a.putLong("visto", level.getGameTime());
+            Log.get(level).setDirty();
+            level.addFreshEntity(again);
             return;
         }
         a.putLong("visto", level.getGameTime());
@@ -645,9 +661,18 @@ final class SmpErrands {
             v.setInvulnerable(false);
             v.setGlowingTag(false);
             v.setCustomName(null);
+            v.getPersistentData().remove(HELD);
             FbShow.at(level, ParticleTypes.HEART, v.getX(), v.getY() + 2, v.getZ(), 6, .4, .3, .4, 0);
             done(player, a);
         }
+    }
+
+    private static final String HELD = "fb_preso";
+
+    @net.neoforged.bus.api.SubscribeEvent static void stale(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        if (!(e.getEntity() instanceof Villager v) || !(e.getLevel() instanceof ServerLevel level) || !v.getPersistentData().hasUUID(HELD)) return;
+        for (var t : Log.get(level).active(v.getPersistentData().getUUID(HELD))) if (((CompoundTag) t).hasUUID("preso") && ((CompoundTag) t).getUUID("preso").equals(v.getUUID())) return;
+        e.setCanceled(true);
     }
 
     private static void visit(ServerPlayer player, CompoundTag a) {

@@ -344,6 +344,17 @@ final class SmpRestaurant {
         return null;
     }
 
+    /** Teste dirigido: onde esta cada garcom, o que faz e se acha caminho. */
+    static List<String> waiters(ServerLevel level) {
+        var out = new ArrayList<String>();
+        for (var h : HOUSES.values()) for (var post : h.posts) if (post.role == SmpNpcEntity.Role.GARCOM) {
+            if (post.who == null || !(level.getEntity(post.who) instanceof SmpNpcEntity n)) { out.add("vago"); continue; }
+            var to = post.goal == null ? post.at : post.goal; var path = n.getNavigation().createPath(to, 1); var back = n.getNavigation().createPath(post.at, 1);
+            out.add(n.blockPosition().toShortString() + " faz '" + post.act + "' relogio " + post.clock + " posto " + post.at.toShortString() + " meta " + to.toShortString() + " ida " + (path == null ? "nada" : path.canReach() + "/" + path.getNodeCount()) + " volta " + (back == null ? "nada" : back.canReach() + "/" + back.getNodeCount()) + " anda " + !n.getNavigation().isDone() + " em " + level.getBlockState(n.blockPosition()).getBlock().getDescriptionId());
+        }
+        return out;
+    }
+
     /** Teste dirigido: em que pe esta o pedido; com um prato, responde ao garcom. */
     static String qa(ServerPlayer p, String dish) {
         for (var h : HOUSES.values()) { var o = h.orders.get(p.getUUID()); if (o == null) continue;

@@ -70,6 +70,8 @@ public class SmpNpcEntity extends AbstractVillager {
         entityData.set(ROLE, role.ordinal());
         home = at.immutable();
         restrictTo(home, role.staff() ? 200 : role.counter ? 2 : 14);
+        // Quem trabalha num salao grande precisa enxergar o caminho inteiro.
+        if (role.staff()) { getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(72); getNavigation().setMaxVisitedNodesMultiplier(6); }
     }
 
     /** De noite e na chuva o posto e a casa; de dia volta ao trabalho. */

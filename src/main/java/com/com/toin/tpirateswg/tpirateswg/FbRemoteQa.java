@@ -171,6 +171,7 @@ final class FbRemoteQa {
                 if (best == null) { log("conves sem navio"); return; }
                 var q = best.logicalPose().position(); double y = q.y() + (v.isEmpty() ? 6 : Double.parseDouble(v)); me.fallDistance = 0; me.teleportTo(l, q.x(), y, q.z(), 0, 0); log("conves em " + (int) q.x() + " " + (int) y + " " + (int) q.z()); }); }
             case "voo" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var on = FbTrust.ship(me); log("voo eu " + me.blockPosition().toShortString() + " no navio " + (on != null) + " subidas " + FbJets.qa() + " confianca " + (on == null ? "-" : FbTrust.level(on, s.overworld().getGameTime()))); }); }
+            case "garcons" -> { var s = mc.getSingleplayerServer(); s.execute(() -> SmpRestaurant.waiters(s.overworld()).forEach(x -> log("garcom " + x))); }
             case "segue" -> follow = v;
             // Afasta a pessoa da chefe, dentro do palco, para a foto pegar as duas.
             case "recua" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); for (var e : me.serverLevel().getAllEntities()) if (e instanceof FbDivinity b) {
