@@ -45,7 +45,7 @@ import org.joml.Vector4f;
 /** Desenhos dentro do mundo: olhos sobre quem desconfia, pegadas, arco do canhao e marcas de lugares. */
 @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
 final class FbFx {
-    private static final class Eye { float k, shown; boolean sees; int left; }
+    private static final class Eye { float k, shown, pop = -99; int stage; boolean sees; int left; }
     private static final Map<Integer, Eye> EYES = new HashMap<>();
     private record Print(UUID ship, Vec3 at, float yaw, boolean left, float loud, int tint, long born) {}
     private static final ArrayDeque<Print> PRINTS = new ArrayDeque<>();
@@ -131,9 +131,33 @@ final class FbFx {
             float yaw = (float) Math.toDegrees(Math.atan2(at.z - last.z, at.x - last.x)) - 90;
             boolean left = FOOT.merge(p.getId(), true, (a, b) -> !a);
             double side = left ? .13 : -.13, r = Math.toRadians(yaw);
-            PRINTS.add(new Print(ship, at.add(Math.cos(r) * side, .012, Math.sin(r) * side), yaw, left, soft ? .62f : .26f, tint(p, soft), now));
+            var foot = at.add(Math.cos(r) * side, 0, Math.sin(r) * side);
+            // So fica marca onde a sola inteira cabe na mesma face do chao.
+            Double ground = ship == null ? floor(mc.level, foot, r) : Double.valueOf(at.y);
+            if (ground == null) continue;
+            PRINTS.add(new Print(ship, new Vec3(foot.x, ground, foot.z), yaw, left, soft ? .55f : .20f, tint(p, soft), now));
             while (PRINTS.size() > 400) PRINTS.removeFirst();
         }
+    }
+
+    private static final double SOLE = .125, LONG = .25;
+
+    /** Altura do chao sob os quatro cantos da sola; nula se ela passaria da beirada, cairia em planta ou em degrau. */
+    private static Double floor(net.minecraft.world.level.Level level, Vec3 at, double r) {
+        double c = Math.cos(r), s = Math.sin(r), y = Double.NaN;
+        for (int i = 0; i < 4; i++) {
+            double qx = (i & 1) == 0 ? -SOLE : SOLE, qz = i < 2 ? -LONG * .8 : LONG * .8, x = at.x + qx * c - qz * s, z = at.z + qx * s + qz * c, top = Double.NaN;
+            for (int dy = 0; dy < 2 && Double.isNaN(top); dy++) {
+                var pos = BlockPos.containing(x, at.y - .01 - dy, z);
+                var shape = level.getBlockState(pos).getCollisionShape(level, pos);
+                if (shape.isEmpty()) continue;
+                double lx = x - pos.getX(), lz = z - pos.getZ();
+                for (var b : shape.toAabbs()) if (lx >= b.minX && lx <= b.maxX && lz >= b.minZ && lz <= b.maxZ) top = Double.isNaN(top) ? pos.getY() + b.maxY : Math.max(top, pos.getY() + b.maxY);
+            }
+            if (Double.isNaN(top) || Math.abs(top - at.y) > .07 || !Double.isNaN(y) && Math.abs(top - y) > .001) return null;
+            y = top;
+        }
+        return y;
     }
 
     private static boolean role(Player p, Role r) { var t = FbPerson.other(p); return t.getString("f0").equals(r.key()) || t.getString("f1").equals(r.key()); }
@@ -162,110 +186,105 @@ final class FbFx {
 
     // ---- No mundo --------------------------------------------------------------------------------------
 
+    /** Tinta no chao: mesma receita da sombra das criaturas, com a luz do lugar e sem brigar com o bloco. */
+    private static final class Ink extends net.minecraft.client.renderer.RenderType {
+        private Ink() { super("", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 0, false, false, () -> {}, () -> {}); }
+        static final java.util.function.Function<String, net.minecraft.client.renderer.RenderType> GROUND = net.minecraft.Util.memoize(n -> create("tpirateswg_chao_" + n, DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false, true,
+                CompositeState.builder().setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_SHADER).setTextureState(new TextureStateShard(FbDraw.art(n), false, false)).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL)
+                        .setLightmapState(LIGHTMAP).setOverlayState(OVERLAY).setLayeringState(VIEW_OFFSET_Z_LAYERING).setWriteMaskState(COLOR_WRITE).createCompositeState(false)));
+    }
+
+    static final String[] EYE = {"olho_fechado", "olho_desconfiado", "olho_alerta"};
+    private static net.minecraft.client.resources.model.ModelResourceLocation model(int i) { return net.minecraft.client.resources.model.ModelResourceLocation.standalone(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "item/" + EYE[i])); }
+    static void models(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) { for (int i = 0; i < 3; i++) e.register(model(i)); }
+
     @SubscribeEvent static void render(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) { eye = event.getCamera().getPosition(); VIEW.set(event.getProjectionMatrix()).mul(event.getModelViewMatrix()); return; }
+        // Junto das criaturas, com o mesmo desenho delas: vale com e sem shader.
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
         var mc = Minecraft.getInstance();
         Camera cam = event.getCamera();
         eye = cam.getPosition();
-        VIEW.set(event.getProjectionMatrix()).mul(event.getModelViewMatrix());
         if (mc.level == null || PRINTS.isEmpty() && EYES.isEmpty() && arc.isEmpty()) return;
-        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false), now = mc.level.getGameTime() + partial;
         var pose = new PoseStack();
-        RenderSystem.enableBlend();
-        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
-        RenderSystem.disableCull();
-        RenderSystem.depthMask(false);
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        var mv = RenderSystem.getModelViewStack();
-        mv.pushMatrix();
-        mv.mul(event.getModelViewMatrix());
-        RenderSystem.applyModelViewMatrix();
-        if (!PRINTS.isEmpty()) prints(pose, mc.level.getGameTime() + partial, partial);
-        if (!arc.isEmpty()) arc(pose, cam, mc.level.getGameTime() + partial);
-        if (!EYES.isEmpty()) eyes(pose, cam, partial, mc.level.getGameTime() + partial);
-        mv.popMatrix();
-        RenderSystem.applyModelViewMatrix();
-        RenderSystem.depthMask(true);
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
+        var buf = mc.renderBuffers().bufferSource();
+        if (!PRINTS.isEmpty()) prints(pose, buf, now, partial);
+        if (!arc.isEmpty()) arc(pose, buf, cam, now);
+        if (!EYES.isEmpty()) eyes(pose, buf, partial, now);
+        buf.endBatch();
     }
 
-    private static BufferBuilder begin(String tex) { RenderSystem.setShaderTexture(0, FbDraw.art(tex)); return Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR); }
-    private static void end(BufferBuilder b) { var m = b.build(); if (m != null) BufferUploader.drawWithShader(m); }
+    private static void vertex(com.mojang.blaze3d.vertex.VertexConsumer b, PoseStack.Pose m, float x, float y, float z, float u, float v, int color, int light) {
+        b.addVertex(m, x, y, z).setColor(color).setUv(u, v).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY).setLight(light).setNormal(m, 0, 1, 0);
+    }
 
-    private static void prints(PoseStack pose, float now, float partial) {
-        var b = begin("pegada");
+    private static void prints(PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buf, float now, float partial) {
+        var type = Ink.GROUND.apply("pegada");
+        var b = buf.getBuffer(type);
+        var level = Minecraft.getInstance().level;
         for (var p : PRINTS) {
             float age = now - p.born, a = p.loud * Math.min(1, (180 - age) / 70f);
-            if (a <= .01f) continue;
-            double r = Math.toRadians(p.yaw), c = Math.cos(r), s = Math.sin(r), w = .1, h = .17;
+            if (a <= .01f || p.ship == null && p.at.distanceToSqr(eye) > 40 * 40) continue;
+            double r = Math.toRadians(p.yaw), c = Math.cos(r), s = Math.sin(r);
             var pts = new Vec3[4];
-            double[][] q = {{-w, h}, {w, h}, {w, -h}, {-w, -h}};
-            for (int i = 0; i < 4; i++) pts[i] = p.at.add(q[i][0] * c - q[i][1] * s, 0, q[i][0] * s + q[i][1] * c);
+            for (int i = 0; i < 4; i++) { double qx = i == 0 || i == 3 ? -SOLE : SOLE, qz = i < 2 ? LONG : -LONG; pts[i] = p.at.add(qx * c - qz * s, .002, qx * s + qz * c); }
             if (p.ship != null) { pts = Decks.world(p.ship, pts, partial); if (pts == null) continue; }
-            int col = SmpQuestHud.alpha(p.tint, a);
+            else if (level.getBlockState(BlockPos.containing(p.at.x, p.at.y - .01, p.at.z)).isAir()) continue;
+            int col = SmpQuestHud.alpha(p.tint, a), light = net.minecraft.client.renderer.LevelRenderer.getLightColor(level, BlockPos.containing(pts[0].x, pts[0].y + .3, pts[0].z));
             float u0 = p.left ? 0 : 1, u1 = 1 - u0;
-            for (int i = 0; i < 4; i++) b.addVertex(pose.last(), (float) (pts[i].x - eye.x), (float) (pts[i].y - eye.y), (float) (pts[i].z - eye.z)).setUv(i == 0 || i == 3 ? u0 : u1, i < 2 ? 0 : 1).setColor(col);
+            for (int i = 0; i < 4; i++) vertex(b, pose.last(), (float) (pts[i].x - eye.x), (float) (pts[i].y - eye.y), (float) (pts[i].z - eye.z), i == 0 || i == 3 ? u0 : u1, i < 2 ? 0 : 1, col, light);
         }
-        end(b);
     }
 
-    private static void board(BufferBuilder b, PoseStack pose, Quaternionf rot, Vec3 at, float w, float h, float v0, float v1, int color) {
-        pose.pushPose();
-        pose.translate(at.x - eye.x, at.y - eye.y, at.z - eye.z);
-        pose.mulPose(rot);
-        var m = pose.last();
-        b.addVertex(m, -w, h, 0).setUv(0, v0).setColor(color);
-        b.addVertex(m, w, h, 0).setUv(1, v0).setColor(color);
-        b.addVertex(m, w, -h, 0).setUv(1, v1).setColor(color);
-        b.addVertex(m, -w, -h, 0).setUv(0, v1).setColor(color);
-        pose.popPose();
-    }
-
-    /** O olho abre conforme a suspeita: fechado, entreaberto, arregalado. */
-    private static void eyes(PoseStack pose, Camera cam, float partial, float now) {
+    /** O olho e uma peca pequena de verdade em cima da cabeca: fechado, desconfiado, arregalado. */
+    private static void eyes(PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buf, float partial, float now) {
         var mc = Minecraft.getInstance();
         boolean sneaky = mc.player.isCrouching() || role(mc.player, Role.LADRAO);
-        RenderSystem.disableDepthTest();
-        for (int pass = 0; pass < 3; pass++) {
-            var b = begin("olho_" + pass);
-            for (var it : EYES.entrySet()) {
-                var e = it.getValue();
-                int stage = e.shown < .12f ? 0 : e.shown < .62f ? 1 : 2;
-                if (stage != pass || !sneaky && (e.shown < .06f || e.shown > .985f) || !(mc.level.getEntity(it.getKey()) instanceof Entity m)) continue;
-                double d = m.distanceTo(mc.player);
-                float a = (float) Mth.clamp(1.15 - d / 22, .25, 1) * (e.left > 6 ? 1 : e.left / 6f) * (stage == 0 ? .5f : 1);
-                int c = mix(0xF4F1E8, 0xF2B23A, Mth.clamp(e.shown * 1.8f, 0, 1));
-                if (e.shown > .6f) c = mix(c, 0xE23A2E, (e.shown - .6f) / .35f);
-                float s = .24f + (stage == 2 ? .05f + .02f * Mth.sin(now * .7f) : 0);
-                board(b, pose, cam.rotation(), m.getPosition(partial).add(0, m.getBbHeight() + .55, 0), s, s, 0, 1, SmpQuestHud.alpha(c, a));
-            }
-            end(b);
+        var stack = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ENDER_EYE);
+        for (var it : EYES.entrySet()) {
+            var e = it.getValue();
+            int stage = e.shown < .12f ? 0 : e.shown < .62f ? 1 : 2;
+            if (!sneaky && (e.shown < .06f || e.shown > .985f) || !(mc.level.getEntity(it.getKey()) instanceof Entity m)) continue;
+            if (stage != e.stage) { e.stage = stage; e.pop = now; }
+            float in = Math.min(1, e.left / 5f), pop = Math.max(0, 1 - (now - e.pop) / 6f), size = in * (.42f + .16f * pop + (stage == 2 ? .05f : 0));
+            if (size < .02f) continue;
+            var at = m.getPosition(partial);
+            pose.pushPose();
+            pose.translate(at.x - eye.x, at.y - eye.y + m.getBbHeight() + .42 + .035 * Mth.sin(now * .09f + it.getKey()) + .1 * pop, at.z - eye.z);
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees((float) Math.toDegrees(Math.atan2(eye.x - at.x, eye.z - at.z)) + (stage == 2 ? 5 * Mth.sin(now * 1.4f) : 0)));
+            pose.scale(size, size, size);
+            int light = net.minecraft.client.renderer.LevelRenderer.getLightColor(mc.level, BlockPos.containing(at.x, at.y + m.getBbHeight() + .4, at.z));
+            // Quem procura brilha um pouco no escuro.
+            light = net.minecraft.client.renderer.LightTexture.pack(Math.max(net.minecraft.client.renderer.LightTexture.block(light), stage * 4 + 3), net.minecraft.client.renderer.LightTexture.sky(light));
+            mc.getItemRenderer().render(stack, net.minecraft.world.item.ItemDisplayContext.NONE, false, pose, buf, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, mc.getModelManager().getModel(model(stage)));
+            pose.popPose();
         }
-        RenderSystem.enableDepthTest();
     }
 
     static int mix(int a, int b, float t) { t = Mth.clamp(t, 0, 1); int r = 0; for (int i = 0; i < 24; i += 8) r |= (int) Mth.lerp(t, a >> i & 255, b >> i & 255) << i; return r; }
 
-    private static void arc(PoseStack pose, Camera cam, float now) {
+    private static void arc(PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buf, Camera cam, float now) {
         float fade = Math.min(1, arcLeft / 8f);
-        var b = begin("estrela");
+        int full = net.minecraft.client.renderer.LightTexture.FULL_BRIGHT;
+        var b = buf.getBuffer(Ink.GROUND.apply("estrela"));
         for (int i = 1; i < arc.size() - 1; i++) {
             var p = arc.get(i);
             double d = p.distanceTo(eye);
             float s = (float) (.05 + d * .0035), run = .55f + .45f * Mth.sin(i * .6f - now * .45f);
-            board(b, pose, cam.rotation(), p, s, s, 0, 1, SmpQuestHud.alpha(mix(0xF2C75C, 0xE0644F, i / (float) arc.size()), fade * run * (i < 3 ? .3f : .9f)));
+            int col = SmpQuestHud.alpha(mix(0xF2C75C, 0xE0644F, i / (float) arc.size()), fade * run * (i < 3 ? .3f : .9f));
+            pose.pushPose();
+            pose.translate(p.x - eye.x, p.y - eye.y, p.z - eye.z);
+            pose.mulPose(cam.rotation());
+            for (int q = 0; q < 4; q++) vertex(b, pose.last(), q == 0 || q == 3 ? -s : s, q < 2 ? s : -s, 0, q == 0 || q == 3 ? 0 : 1, q < 2 ? 0 : 1, col, full);
+            pose.popPose();
         }
-        end(b);
         if (!lands || arc.isEmpty()) return;
         var c = arc.get(arc.size() - 1);
-        b = begin("anel_mira");
-        float r = 2.2f + .25f * Mth.sin(now * .25f);
+        b = buf.getBuffer(Ink.GROUND.apply("anel_mira"));
+        float r = 2.2f + .25f * Mth.sin(now * .25f), x = (float) (c.x - eye.x), y = (float) (c.y - eye.y) + .06f, z = (float) (c.z - eye.z);
         int col = SmpQuestHud.alpha(0xE0644F, fade * .95f);
-        float x = (float) (c.x - eye.x), y = (float) (c.y - eye.y) + .12f, z = (float) (c.z - eye.z);
-        var m = pose.last();
-        b.addVertex(m, x - r, y, z - r).setUv(0, 0).setColor(col); b.addVertex(m, x + r, y, z - r).setUv(1, 0).setColor(col); b.addVertex(m, x + r, y, z + r).setUv(1, 1).setColor(col); b.addVertex(m, x - r, y, z + r).setUv(0, 1).setColor(col);
-        end(b);
+        for (int q = 0; q < 4; q++) vertex(b, pose.last(), q == 0 || q == 3 ? x - r : x + r, y, q < 2 ? z - r : z + r, q == 0 || q == 3 ? 0 : 1, q < 2 ? 0 : 1, col, full);
     }
 
     // ---- Marcas na tela ----------------------------------------------------------------------------------

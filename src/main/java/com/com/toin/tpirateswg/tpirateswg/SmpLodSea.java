@@ -34,6 +34,8 @@ final class SmpLodSea {
     /** Cor lida, ou nulo enquanto nenhuma amostra serviu. */
     static float[] color() { return known ? COLOR : null; }
 
+    static float dusk;
+
     static void sample(Minecraft mc, Vec3 eye, float yaw, Matrix4f view, Matrix4f projection, int cut) {
         if (wait > 0) {
             if (--wait == 0) read();
@@ -114,7 +116,7 @@ final class SmpLodSea {
         int count = 0;
         for (int n = 0; n < W * H; n++) {
             int red = DATA.get(n * 4) & 255, green = DATA.get(n * 4 + 1) & 255, blue = DATA.get(n * 4 + 2) & 255;
-            if (blue + 3 < green) continue;
+            if (dusk < .5f && blue + 3 < green) continue;
             count++;
             sum[0] += red; sum[1] += green; sum[2] += blue;
         }

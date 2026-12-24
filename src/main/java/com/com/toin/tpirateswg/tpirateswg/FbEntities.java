@@ -13,7 +13,7 @@ final class FbEntities {
             () -> EntityType.Builder.<FbGuard>of(FbGuard::new, MobCategory.MISC).sized(.6f, 1.95f).clientTrackingRange(10).build("guarda"));
 
     static final Supplier<EntityType<FbDivinity>> DIVINITY = ModRegistries.ENTITIES.register("divindade",
-            () -> EntityType.Builder.<FbDivinity>of(FbDivinity::new, MobCategory.MISC).sized(3.6f, 9.5f).eyeHeight(8).clientTrackingRange(16).updateInterval(1).fireImmune().build("divindade"));
+            () -> EntityType.Builder.<FbDivinity>of(FbDivinity::new, MobCategory.MISC).sized(5.4f, 15.5f).eyeHeight(13).clientTrackingRange(16).updateInterval(1).fireImmune().build("divindade"));
 
     private FbEntities() {}
 

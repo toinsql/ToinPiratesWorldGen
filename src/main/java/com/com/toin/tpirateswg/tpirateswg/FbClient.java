@@ -68,11 +68,14 @@ final class FbClient {
             var id = ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "quantia");
             // Moeda, moedas, nota, notas, maco.
             ItemProperties.register(FbMoney.RERI.get(), id, (s, l, en, n) -> { int v = FbMoney.value(s); return v < 50 ? 0 : v < 250 ? .2f : v < 1000 ? .4f : v < 4000 ? .6f : .8f; });
+            ItemProperties.register(FbItems.GUITAR.get(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "tocando"), (s, l, en, n) -> en != null && en.isUsingItem() && en.getUseItem() == s ? 1 : 0);
             ItemProperties.register(FbMoney.BAG.get(), id, (s, l, en, n) -> FbMoney.value(s) > 0 ? 1 : 0);
         }));
         bus.addListener(FbTiles::register);
         bus.addListener(FbDivine::layers);
-        FbDivine.init();
+        bus.addListener(FbPose::layers);
+        bus.addListener(FbFx::models);
+        FbDivine.init(); FbJuice.init();
         messages();
     }
 
@@ -161,6 +164,7 @@ final class FbClient {
         NOTES.removeIf(n -> now - n.born > 90 || n.born > now);
         if (banner == null && !BANNERS.isEmpty() && !FbDivine.near() && !SmpQuestHud.announcing() && !FbScene.active() && !SmpTalkClient.active() && mc.screen == null) { banner = BANNERS.pollFirst(); bannerAge = 0; }
         else if (banner != null && ++bannerAge > life(banner)) banner = null;
+        FbShove.tick(mc);
         String state = FbPerson.mine.state();
         // A pessoa caida continua rastejando tambem no proprio cliente.
         if (state.equals("caido")) mc.player.setForcedPose(net.minecraft.world.entity.Pose.SWIMMING);

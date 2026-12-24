@@ -13,18 +13,25 @@ import org.lwjgl.glfw.GLFW;
 final class FbPauseScreen extends PauseScreen {
     private record Row(String text, Runnable run) {}
 
-    private final List<Row> rows;
+    private List<Row> rows;
     private final float[] glow = new float[6];
     private float age;
     private int pick = -1;
 
     FbPauseScreen() {
         super(true);
-        rows = List.of(new Row("Voltar ao mar", () -> { minecraft.setScreen(null); minecraft.mouseHandler.grabMouse(); }),
+        fill();
+    }
+
+    private void fill() {
+        var out = new java.util.ArrayList<>(List.of(new Row("Voltar ao mar", () -> { minecraft.setScreen(null); minecraft.mouseHandler.grabMouse(); }),
                 new Row("Horizonte", () -> { if (FbPerson.mine.chosen()) { FbNet.up("livro"); minecraft.setScreen(new FbBookScreen()); } }),
                 new Row("Aparência", () -> minecraft.setScreen(new FbSkinScreen(this))),
                 new Row("Opções", () -> minecraft.setScreen(new OptionsScreen(this, minecraft.options))),
-                new Row("Deixar o navio", this::leave));
+                new Row("Deixar o navio", this::leave)));
+        // So aparece com um pacote de shader ligado.
+        if (SmpLodClient.shaderpack()) out.add(4, new Row(FbPackClouds.on() ? "Nuvens: do FLOODBORN" : "Nuvens: do shader", () -> { FbPackClouds.toggle(); fill(); }));
+        rows = out;
     }
 
     private void leave() {

@@ -77,6 +77,8 @@ final class FbMenuScreen extends TitleScreen {
             FbMenu.item(g, rows.get(i).text, x, rowY(i), s, glow[i], a * FbDraw.ease((age - 8 - i * 4) / 14));
         }
         horizon(g, a * FbDraw.ease((age - 26) / 20), s);
+        String radio = FbGuests.note();
+        if (!radio.isEmpty()) FbDraw.text(g, radio, FbDraw.BOOK, width - FbDraw.width(radio, FbDraw.BOOK) * .85f * s - 13, height - 16, .85f * s, 0xE4CDB0, a * .8f, true);
         String news = FbUpdate.text();
         if (!news.isEmpty()) {
             float w = FbDraw.width(news, FbDraw.BOOK) * s;

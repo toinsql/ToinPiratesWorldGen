@@ -489,5 +489,61 @@
         "stream": true
       }
     ]
+  },
+  "epica.despertar": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_despertar",
+        "stream": true
+      }
+    ]
+  },
+  "epica.divindade": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_divindade",
+        "stream": true
+      }
+    ]
+  },
+  "epica.diluvio": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_diluvio",
+        "stream": true
+      }
+    ]
+  },
+  "epica.vitoria": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_vitoria",
+        "stream": true
+      }
+    ]
+  },
+  "epica.vulcao": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_vulcao",
+        "stream": true
+      }
+    ]
+  },
+  "epica.inferno": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_inferno",
+        "stream": true
+      }
+    ]
+  },
+  "epica.chefe": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_chefe",
+        "stream": true
+      }
+    ]
   }
 }

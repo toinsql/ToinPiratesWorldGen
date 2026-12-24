@@ -70,6 +70,10 @@ public class SmpNpcEntity extends AbstractVillager {
         restrictTo(home, role.counter ? 2 : 14);
     }
 
+    /** De noite e na chuva o posto e a casa; de dia volta ao trabalho. */
+    void inside(BlockPos roof) { restrictTo(roof, 3); }
+    void outside() { if (home != null && !getRestrictCenter().equals(home)) restrictTo(home, role().counter ? 2 : 14); }
+
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new TradeWithPlayerGoal(this));
@@ -101,6 +105,8 @@ public class SmpNpcEntity extends AbstractVillager {
 
     @Override public MerchantOffers getOffers() {
         var out = super.getOffers();
+        // Quem entende de rota vende a bussola do mar dele, tambem nos mundos que ja existiam.
+        if (!level().isClientSide && (role() == Role.CARTOGRAFA || role() == Role.ARMADOR || role() == Role.CAPITAO) && out.stream().noneMatch(o -> o.getResult().getItem() instanceof LoguePoseItem)) sell(25, new ItemStack(pose()), 2);
         long day = level().getDayTime() / 24000;
         if (!level().isClientSide && day != stocked) { stocked = day; out.forEach(MerchantOffer::resetUses); }
         return out;
@@ -111,6 +117,11 @@ public class SmpNpcEntity extends AbstractVillager {
         if (!isAlive() || isTrading() || hand != InteractionHand.MAIN_HAND) return super.mobInteract(player, hand);
         if (!level().isClientSide && !getOffers().isEmpty()) { setTradingPlayer(player); openTradingScreen(player, getDisplayName(), 1); }
         return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    private Item pose() {
+        var sea = LogPoseSea.at(level(), blockPosition());
+        return (sea == LogPoseSea.LARIMAR ? ModRegistries.LOGUE_POSE_LARIMAR : sea == LogPoseSea.HELIOTROPIO ? ModRegistries.LOGUE_POSE_HELIOTROPIO : ModRegistries.LOGUE_POSE).get();
     }
 
     private static ItemStack item(String id, int n) {
@@ -146,7 +157,7 @@ public class SmpNpcEntity extends AbstractVillager {
                 sell(3, item("minecraft:cake", 1), 4);
             }
             case MERCADOR -> {
-                buy(Items.GOLD_INGOT, 4, 1);
+                buy(Items.GOLD_INGOT, 1, FbMoney.GOLD / FbMoney.EMERALD);
                 sell(6, item("minecraft:nautilus_shell", 1), 4);
                 sell(12, item("minecraft:saddle", 1), 2);
                 sell(8, item("minecraft:name_tag", 1), 3);

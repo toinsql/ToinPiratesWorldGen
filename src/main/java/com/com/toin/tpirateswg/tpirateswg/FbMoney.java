@@ -36,6 +36,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class FbMoney {
     /** Quanto vale uma esmeralda nas trocas antigas. */
     static final int EMERALD = 100;
+    /** Uma barra de ouro no balcao. */
+    static final int GOLD = 2000;
     /** Cada ponto de desconto do jogo vale isto. */
     static final int STEP = 10;
     static final int WAD = 10_000, POUCH = 1_000_000, CHEST = 10_000_000;
@@ -208,7 +210,11 @@ public final class FbMoney {
         for (int i = 0; i < offers.size(); i++) {
             var o = offers.get(i);
             int a = worth(o.getBaseCostA()), b = o.getItemCostB().map(c -> worth(c.itemStack())).orElse(0), r = worth(o.getResult());
+            // Moradores antigos ainda guardavam o preco velho do ouro.
+            if (r == 0 && loose(o.getResult()) && o.getBaseCostA().is(Items.GOLD_INGOT) && value(o.getResult()) < GOLD * o.getBaseCostA().getCount()) r = 1;
             if (a == 0 && b == 0 && r == 0) continue;
+            // Ouro vale por barra, em qualquer balcao.
+            if (r > 0 && o.getBaseCostA().is(Items.GOLD_INGOT)) r = Math.max(r, GOLD * o.getBaseCostA().getCount());
             var first = o.getItemCostA();
             var second = o.getItemCostB();
             if (b > 0) { second = a > 0 ? Optional.empty() : Optional.of(first); first = cost(a + b); } else if (a > 0) first = cost(a);

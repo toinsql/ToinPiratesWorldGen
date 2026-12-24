@@ -185,7 +185,7 @@ final class SmpPurpose {
         var pool = PRIZES[Math.clamp((int) (grade / 2), 0, PRIZES.length - 1)];
         long salt = SmpClimate.mix(here.island.salt() ^ here.key.hashCode());
         var out = new ArrayList<ItemStack>();
-        out.add(new ItemStack(Items.GOLD_INGOT, Math.clamp((int) Math.round(3 + grade * 1.8), 3, 24)));
+        out.add(FbMoney.of(Math.clamp((int) Math.round(1.5 + grade * .85) * 1000, 1500, FbMoney.WAD)));
         var pick = pool[(int) Math.floorMod(salt, (long) pool.length)].split("\\*");
         BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(pick[0])).ifPresent(i -> out.add(new ItemStack(i, pick.length > 1 ? Integer.parseInt(pick[1]) : 1)));
         return out;
@@ -291,7 +291,7 @@ final class SmpPurpose {
         SmpQuests.send(player, SmpQuests.Phase.FIM, q, "");
         // A paga entra quando a faixa a mostra na tela.
         player.getServer().tell(new net.minecraft.server.TickTask(player.getServer().getTickCount() + 34, () -> {
-            for (var stack : q.reward()) player.getInventory().placeItemBackInInventory(stack.copy());
+            for (var stack : q.reward()) if (FbMoney.loose(stack)) FbMoney.pay(player, FbMoney.value(stack), "Missão cumprida"); else player.getInventory().placeItemBackInInventory(stack.copy());
             player.giveExperiencePoints(30 + (int) (40 * here.generator.naturalBiomes().chart().grade(here.island.x(), here.island.z())));
         }));
         NeoForge.EVENT_BUS.post(new SmpQuestEvent(player, here.key, SmpQuestEvent.Stage.COMPLETED));

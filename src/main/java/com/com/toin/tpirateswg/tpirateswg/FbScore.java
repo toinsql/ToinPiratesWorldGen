@@ -1,0 +1,82 @@
+package com.com.toin.tpirateswg.tpirateswg;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/** Trilha dos momentos grandes: descida do vulcao, chefes, a Divindade em cada ato e a vitoria. Uma passa para a outra sem corte. */
+@EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
+final class FbScore {
+    private static final Map<String, Track> ON = new HashMap<>();
+    /** Quanto tempo a batalha segura a trilha depois do ultimo golpe perto. */
+    private static int fight, victory;
+    private static float fightK;
+    private static LivingEntity rival;
+
+    private FbScore() {}
+
+    static void win() { victory = 20 * 48; fight = 0; }
+    /** Ha trilha de momento tocando: a musica do lugar espera. */
+    static boolean busy() { return !ON.isEmpty(); }
+
+    private static String want(Minecraft mc) {
+        var p = mc.player;
+        for (var e : mc.level.entitiesForRendering()) if (e instanceof FbDivinity d) return switch (d.phase()) {
+            case DESPERTAR, FIM -> "epica.despertar";
+            case CORPO, ASAS, CAIDA -> "epica.divindade";
+            case DILUVIO, ABISMO -> "epica.diluvio";
+        };
+        if (victory > 0) { victory--; return "epica.vitoria"; }
+        if (SmpVolcanoSmokeClient.riding()) return SmpVolcanoSmokeClient.hellSide() ? "epica.inferno" : "epica.vulcao";
+        if (mc.level.getGameTime() % 10 == 0) {
+            rival = null;
+            double near = 44 * 44;
+            for (var e : mc.level.entitiesForRendering())
+                if (e instanceof LivingEntity b && b instanceof Enemy && b.isAlive() && b.getMaxHealth() >= 150 && b.distanceToSqr(p) < near && (b.hurtTime > 0 || b.getHealth() < b.getMaxHealth() || b instanceof net.minecraft.world.entity.Mob m && m.isAggressive())) { near = b.distanceToSqr(p); rival = b; }
+            if (rival != null) fight = 160;
+        }
+        if (fight > 0) { fight--; return "epica.chefe"; }
+        return "";
+    }
+
+    @SubscribeEvent static void tick(ClientTickEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || mc.isPaused()) return;
+        String id = want(mc);
+        ON.values().removeIf(Track::isStopped);
+        ON.forEach((k, t) -> t.goal = k.equals(id) ? 1 : 0);
+        if (id.isEmpty()) return;
+        mc.getMusicManager().stopPlaying();
+        if (!ON.containsKey(id)) { var t = new Track(id); ON.put(id, t); mc.getSoundManager().play(t); }
+    }
+
+    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { ON.values().forEach(Track::end); ON.clear(); fight = victory = 0; rival = null; }
+
+    private static final class Track extends AbstractTickableSoundInstance {
+        float goal = 1;
+        Track(String id) {
+            super(SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, id)), SoundSource.MUSIC, SoundInstance.createUnseededRandom());
+            looping = true; relative = true; attenuation = Attenuation.NONE; volume = .01f;
+        }
+        @Override public boolean canStartSilent() { return true; }
+        void end() { stop(); }
+        @Override public void tick() {
+            volume = Mth.approach(volume, goal, goal > volume ? .03f : .018f);
+            if (goal == 0 && volume <= .001f) stop();
+        }
+    }
+}

@@ -1,11 +1,13 @@
 {
   "vertex": "tpirateswg:menu",
   "fragment": "tpirateswg:menu",
-  "samplers": [ { "name": "Sampler0" } ],
+  "samplers": [ { "name": "Sampler0" }, { "name": "Sampler1" }, { "name": "Sampler2" } ],
   "uniforms": [
     { "name": "Size", "type": "float", "count": 2, "values": [1280,720] },
     { "name": "Time", "type": "float", "count": 1, "values": [0] },
     { "name": "Look", "type": "float", "count": 2, "values": [0,0] },
-    { "name": "Fade", "type": "float", "count": 2, "values": [1,0] }
+    { "name": "Fade", "type": "float", "count": 3, "values": [1,0,1] },
+    { "name": "Hour", "type": "float", "count": 2, "values": [1,0] },
+    { "name": "Place", "type": "float", "count": 2, "values": [0.5,1] }
   ]
 }

@@ -47,7 +47,12 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
 final class FbMenu {
     static final String NAME = "FLOODBORN", MOTTO = "A Nova Era dos Piratas", WORLD = "FLOODBORN";
-    private static ShaderInstance shader;
+    private static ShaderInstance shader, below;
+    /** O navio de blocos do menu, desenhado a parte para o mar poder refleti-lo. */
+    private static final java.util.Map<String, java.util.Optional<FbPortScreen.Hull>> SHIPS = new java.util.HashMap<>();
+    private static com.mojang.blaze3d.pipeline.TextureTarget frame;
+    private static com.mojang.blaze3d.pipeline.TextureTarget sheet;
+    private static final int SW = 1280, SH = 1080, ROW = 860;
     private static final long BORN = System.nanoTime();
     /** Quem segura Shift ao abrir o menu ve o do jogo, para mexer em mundos antigos. */
     private static boolean plain;
@@ -153,24 +158,106 @@ final class FbMenu {
 
     // ---- Desenho -------------------------------------------------------------------------------------------------------------------
 
+    private static final String[] HOURS = {"menu_mar_noite", "menu_mar", "menu_mar_dia"};
+
+    /** O mar do menu acompanha o relogio de quem joga. */
+    private static int clock() { int h = java.time.LocalTime.now().getHour(); return h >= 20 || h < 5 ? 0 : h >= 8 && h < 16 ? 2 : 1; }
+
     static void backdrop(GuiGraphics g, double mx, double my, float light, float dark) {
         var mc = Minecraft.getInstance();
         int w = g.guiWidth(), h = g.guiHeight();
         if (shader == null) { g.fillGradient(0, 0, w, h, 0xFF101830, 0xFF7A3A40); return; }
         g.flush();
+        float lx = (float) (mx / w * 2 - 1), ly = (float) (my / h * 2 - 1), wide = mc.getWindow().getWidth() / (float) mc.getWindow().getHeight();
+        paint(mc.getMainRenderTarget(), null, clock(), .5f + .2f * Math.min(wide, 2) / wide, 1, lx, ly, light, dark);
+    }
+
+    /** A mesma cena num quadro pequeno, com a hora e o navio pedidos. Devolve a textura, de cabeca para baixo como toda folha de desenho. */
+    static int picture(float hour, String ship) {
+        if (shader == null) return 0;
+        if (frame == null) { frame = new com.mojang.blaze3d.pipeline.TextureTarget(696, 552, false, Minecraft.ON_OSX); frame.setFilterMode(org.lwjgl.opengl.GL11.GL_LINEAR); }
+        boolean cut = org.lwjgl.opengl.GL11.glIsEnabled(org.lwjgl.opengl.GL11.GL_SCISSOR_TEST);
+        var box = new int[4];
+        if (cut) { org.lwjgl.opengl.GL11.glGetIntegerv(org.lwjgl.opengl.GL11.GL_SCISSOR_BOX, box); RenderSystem.disableScissor(); }
+        paint(frame, ship, hour, .46f, switch (ship) { case "chalupa" -> .62f; case "nau" -> .78f; case "galera" -> .92f; default -> 1.02f; }, 0, 0, 1, 0);
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+        if (cut) RenderSystem.enableScissor(box[0], box[1], box[2], box[3]);
+        return frame.getColorTextureId();
+    }
+
+    private static void paint(com.mojang.blaze3d.pipeline.RenderTarget to, String name, float hour, float place, float size, float lx, float ly, float light, float dark) {
+        float now = (System.nanoTime() - BORN) / 1e9f;
+        boolean afloat = sail(name, now, lx);
+        int h = net.minecraft.util.Mth.clamp((int) hour, 0, 2);
+        float turn = h == 2 ? 0 : FbDraw.ease((hour - h - .38f) / .24f);
+        to.bindWrite(true);
         RenderSystem.disableDepthTest();
         RenderSystem.disableBlend();
         RenderSystem.setShader(() -> shader);
-        RenderSystem.setShaderTexture(0, FbDraw.art("galeao"));
-        shader.safeGetUniform("Size").set((float) mc.getWindow().getWidth(), (float) mc.getWindow().getHeight());
-        shader.safeGetUniform("Time").set((System.nanoTime() - BORN) / 1e9f);
-        shader.safeGetUniform("Look").set((float) (mx / w * 2 - 1), (float) (my / h * 2 - 1));
-        shader.safeGetUniform("Fade").set(light, dark);
+        RenderSystem.setShaderTexture(0, FbDraw.art(HOURS[h]));
+        if (afloat) RenderSystem.setShaderTexture(1, sheet.getColorTextureId());
+        RenderSystem.setShaderTexture(2, FbDraw.art(HOURS[Math.min(2, h + 1)]));
+        shader.safeGetUniform("Size").set((float) to.width, (float) to.height);
+        shader.safeGetUniform("Time").set(now);
+        shader.safeGetUniform("Look").set(lx, ly);
+        shader.safeGetUniform("Fade").set(light, dark, afloat ? 1 : 0);
+        shader.safeGetUniform("Hour").set((float) h, turn);
+        shader.safeGetUniform("Place").set(place, size);
         var b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
         b.addVertex(-1, -1, 0); b.addVertex(1, -1, 0); b.addVertex(1, 1, 0); b.addVertex(-1, 1, 0);
         BufferUploader.drawWithShader(b.buildOrThrow());
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
+    }
+
+    /** O fundo da tela de morte: a superficie de verdade, vista de baixo, cada vez mais longe. */
+    static void abyss(GuiGraphics g, float deep, float in) {
+        if (below == null) { g.fillGradient(0, 0, g.guiWidth(), g.guiHeight(), SmpQuestHud.alpha(0x0C2C40, in), SmpQuestHud.alpha(0x01060C, in)); return; }
+        g.flush();
+        var w = Minecraft.getInstance().getWindow();
+        RenderSystem.disableDepthTest();
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.setShader(() -> below);
+        RenderSystem.setShaderTexture(0, FbDraw.art("fundo_mar"));
+        below.safeGetUniform("Size").set((float) w.getWidth(), (float) w.getHeight());
+        below.safeGetUniform("Time").set((System.nanoTime() - BORN) / 1e9f);
+        below.safeGetUniform("Deep").set(deep, in);
+        var b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        b.addVertex(-1, -1, 0); b.addVertex(1, -1, 0); b.addVertex(1, 1, 0); b.addVertex(-1, 1, 0);
+        BufferUploader.drawWithShader(b.buildOrThrow());
+    }
+
+    private static java.util.Optional<FbPortScreen.Hull> build(String name) {
+        try {
+            var t = FbPort.menuShip(name.isEmpty() ? null : name);
+            if (t != null) { var hull = new FbPortScreen.Hull(t); hull.sea = false; return java.util.Optional.of(hull); }
+        } catch (Exception | LinkageError e) { LogUtils.getLogger().warn("Menu sem navio {}: {}", name, e.toString()); }
+        return java.util.Optional.empty();
+    }
+
+    private static boolean sail(String name, float time, float look) {
+        var key = name == null ? "" : name;
+        var ship = SHIPS.computeIfAbsent(key, FbMenu::build).orElse(null);
+        if (ship == null) return false;
+        if (sheet == null) { sheet = new com.mojang.blaze3d.pipeline.TextureTarget(SW, SH, true, Minecraft.ON_OSX); sheet.setClearColor(0, 0, 0, 0); sheet.setFilterMode(org.lwjgl.opengl.GL11.GL_LINEAR); }
+        sheet.clear(Minecraft.ON_OSX);
+        sheet.bindWrite(true);
+        RenderSystem.backupProjectionMatrix();
+        float reach = SH / 2f / (float) Math.tan(Math.toRadians(13));
+        RenderSystem.setProjectionMatrix(new org.joml.Matrix4f().setPerspective((float) Math.toRadians(26), SW / (float) SH, 50, 12000), com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+        var stack = RenderSystem.getModelViewStack();
+        stack.pushMatrix();
+        stack.identity().scale(1, -1, 1).translate(-SW / 2f, -SH / 2f, -(400 + reach));
+        RenderSystem.applyModelViewMatrix();
+        float wide = 1010, turn = 180 - ship.bow.toYRot() + 52 + 3 * (float) Math.sin(time * .11) + look * 2.5f;
+        boolean ok = true;
+        try { ship.draw(new com.mojang.blaze3d.vertex.PoseStack(), SW / 2f, ROW - ship.sink(wide), wide, turn, 5 + (float) Math.sin(time * .5), time * 20, 1); }
+        catch (RuntimeException e) { LogUtils.getLogger().warn("Navio do menu desligado", e); SHIPS.put(key, java.util.Optional.empty()); ok = false; }
+        stack.popMatrix();
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.restoreProjectionMatrix();
+        return ok;
     }
 
     static void logo(GuiGraphics g, float x, float y, float scale, float a) {
@@ -199,6 +286,7 @@ final class FbMenu {
     static final class Setup {
         @SubscribeEvent static void shaders(RegisterShadersEvent e) throws IOException {
             e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "menu"), DefaultVertexFormat.POSITION), s -> shader = s);
+            e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "fundo"), DefaultVertexFormat.POSITION), s -> below = s);
         }
     }
 }

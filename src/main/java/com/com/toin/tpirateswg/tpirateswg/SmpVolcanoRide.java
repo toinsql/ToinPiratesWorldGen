@@ -40,7 +40,7 @@ import org.joml.Vector3d;
 @EventBusSubscriber(modid = tpirateswg.MODID)
 public final class SmpVolcanoRide {
     private static final TicketType<UUID> RIDE = TicketType.create("tpirateswg:volcano_ride", UUID::compareTo); // sem prazo: com 200 ticks expirava antes do salto e o Sable descarregava o navio
-    private static final double FOG_BEFORE = 170, FOG_AFTER = 120;
+    private static final double FOG_BEFORE = 170, FOG_AFTER = 60;
     private static final Map<UUID, Ride> RIDES = new HashMap<>();
     private static final Map<UUID, Vec3> LAST = new HashMap<>();
     private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
@@ -217,6 +217,10 @@ public final class SmpVolcanoRide {
         final Map<ServerPlayer, net.minecraft.world.entity.decoration.ArmorStand> seats = new HashMap<>();
         boolean unpin;
         int waited;
+        /** Relogio de verdade: com o servidor lento a viagem anda o mesmo tanto por segundo e nenhuma espera se estica. */
+        long clock = System.nanoTime(), stopped, blocked;
+        double dt = .05;
+        int astray;
         /** Chunks presos agora: em volta do veículo, à frente dele, no salto e na chegada. */
         final java.util.Set<ChunkPos> held = new java.util.HashSet<>();
 
@@ -266,8 +270,9 @@ public final class SmpVolcanoRide {
         double targetSpeed(double s) {
             double fromJump = fromJump(s);
             if (fromJump > -FOG_BEFORE && fromJump < FOG_AFTER) return 9;
-            if (s < at[1] || s > at[at.length - 2]) return 7;
-            return 16;
+            if (s < at[1]) return 9;
+            if (s > at[at.length - 2]) return 10;
+            return fromJump > 0 == hellward() ? 24 : 19;
         }
 
         /** Rumo ao Inferno: depois do salto o trilho fica no X do Inferno. */
@@ -284,7 +289,8 @@ public final class SmpVolcanoRide {
             double d = fromJump(s);
             if (hellward()) {
                 if (d < 0) return (float) (Math.min(1, s / 40) * ramp(d, -300, -45, .34, 1));
-                return (float) (d < 140 ? ramp(d, 25, 140, 1, .42) : ramp(d, 140, 430, .42, 0));
+                // A cortina abre logo: um minuto inteiro sem ver nada parecia que o jogo tinha travado.
+                return (float) (d < 80 ? ramp(d, 12, 80, 1, .3) : ramp(d, 80, 190, .3, 0));
             }
             if (d < 0) return (float) (d > -140 ? ramp(d, -140, -25, .42, 1) : ramp(d, -430, -140, 0, .42));
             double left = total() - s;
@@ -339,16 +345,30 @@ public final class SmpVolcanoRide {
         if (now % 200 == 0) LAST.keySet().retainAll(seen);
 
         // 2. Descidas em curso
+        var more = new ArrayList<Ride>();
         for (var it = RIDES.values().iterator(); it.hasNext(); ) {
             Ride ride = it.next();
+            boolean broke = !ride.carrier.valid() && ride.carrier instanceof EntityCarrier e && !(e.root instanceof ServerPlayer);
             if (!advance(level, ride)) {
+                if (broke) afoot(ride, more);
                 if (ride.s < ride.total()) { ride.carrier.release(Vec3.ZERO); ride.unpin = true; pin(ride); }
                 it.remove();
                 COOLDOWN.put(ride.carrier.key(), now + 60);
                 for (var held : ride.held) level.getChunkSource().removeRegionTicket(RIDE, held, 3, ride.carrier.key());
                 ride.held.clear();
-                for (var p : ride.crew) smoke(p, 0, 0);
+                for (var p : ride.crew) if (more.stream().noneMatch(r -> r.crew.contains(p))) smoke(p, 0, 0);
             }
+        }
+        for (var ride : more) { RIDES.put(ride.carrier.key(), ride); hold(level, ride); tpirateswg.LOGGER.warn("SMP volcano ride goes on without the boat {}", ride.carrier.key()); }
+    }
+
+    /** O barco quebrou no caminho: quem estava nele termina a descida em vez de ficar preso no meio do túnel. */
+    private static void afoot(Ride ride, List<Ride> more) {
+        for (var p : ride.crew()) {
+            var next = new Ride(new EntityCarrier(p), ride.points, ride.jumpIndex, ride.shift);
+            next.s = ride.s; next.speed = ride.speed; next.hold = ride.hold; next.stopped = ride.stopped;
+            next.crew.add(p);
+            more.add(next);
         }
     }
 
@@ -414,20 +434,28 @@ public final class SmpVolcanoRide {
             if (++ride.lonely > 40) { tpirateswg.LOGGER.warn("SMP volcano ride lost its crew {}", c.key()); return false; }
         } else ride.lonely = 0;
         for (var p : crew) p.fallDistance = 0;
+        long nano = System.nanoTime();
+        ride.dt = Math.clamp((nano - ride.clock) / 1e9, .05, .3);
+        ride.clock = nano;
+        // Mudou de modo ou foi levado para outro lugar no meio da descida: a viagem acaba ali, sem puxar de volta.
+        if (c instanceof EntityCarrier e && (e.root.isSpectator() || e.position().distanceTo(ride.point(ride.s)) > 60 && ++ride.astray > 30)) { tpirateswg.LOGGER.warn("SMP volcano ride left behind {}", c.key()); return false; }
+        if (c.position().distanceTo(ride.point(ride.s)) <= 60) ride.astray = 0;
         pin(ride);
         if (level.getGameTime() % 10 == 0) hold(level, ride);
         if (ride.hold >= 0) {
             // Parado na fumaça até cada cliente ter recebido os chunks em volta.
-            ride.hold++;
+            if (ride.hold++ == 0) ride.stopped = nano;
             c.step(ride.point(ride.s), Vec3.ZERO);
-            if (ride.hold < 10 || (ride.hold < 200 && !(crewHasTerrain(crew) && loadedAhead(level, ride)))) return true;
+            if (ride.hold < 10 || (nano - ride.stopped < 10_000_000_000L && !(crewHasTerrain(crew) && loadedAhead(level, ride)))) return true;
             tpirateswg.LOGGER.warn("SMP volcano ride terrain ready after {} ticks", ride.hold);
             ride.hold = -1;
             ride.speed = 4;
         }
+        boolean late = false;
         if (loadedAhead(level, ride)) ride.waited = 0;
-        else if (++ride.waited == 200) tpirateswg.LOGGER.warn("SMP volcano ride terrain still missing near {}, going on", ride.point(ride.s));
-        if (ride.waited > 0 && ride.waited < 200) { // freia e espera o terreno em vez de entrar no vazio
+        else if (ride.waited++ == 0) ride.blocked = nano;
+        else if ((late = nano - ride.blocked > 8_000_000_000L) && ride.waited % 100 == 0) tpirateswg.LOGGER.warn("SMP volcano ride terrain still missing near {}, going on", ride.point(ride.s));
+        if (ride.waited > 0 && !late) { // freia e espera o terreno em vez de entrar no vazio
             ride.speed = Math.max(0, ride.speed - .8);
             if (ride.speed < .5) {
                 c.step(ride.point(ride.s), Vec3.ZERO);
@@ -435,7 +463,7 @@ public final class SmpVolcanoRide {
                 return true;
             }
         }
-        double next = ride.s + ride.speed / 20.0;
+        double next = ride.s + ride.speed * ride.dt;
         if (ride.s < ride.jumpAt() && next >= ride.jumpAt()) {
             Vec3 there = ride.point(ride.jumpAt());
             c.step(there, Vec3.ZERO);

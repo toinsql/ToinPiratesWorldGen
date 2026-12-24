@@ -203,6 +203,25 @@ public final class FbClouds {
         for (var c : q) out.addVertex(c[0], c[1], c[2]).setColor(color).setNormal(nx, ny, nz);
     }
 
+    /** Quanto a camera esta dentro de uma nuvem, 0 a 1. Mesma conta da malha, num ponto so. */
+    static float inside(double wx, double wy, double wz, long now) {
+        double at = wy - BASE;
+        if (at < -12 || at > TALL || wx < -47000 || seed == Long.MIN_VALUE || SmpClimate.CLIENT.rules == null) return 0;
+        var p = table;
+        var clima = SmpClimate.CLIENT;
+        float rain = clima.rain(wx, wz, now), humid = storms ? rain * .6f : clima.humid(wx, wz, now), storm = rain > .02f ? clima.thunder(wx, wz, now) : 0;
+        if (storms && rain < .03f) return 0;
+        double x = wx - now * DX, z = wz - now * DZ, morph = now / 2600.;
+        double c = .5 + .62 * noise(p, x / 430, morph * .22, z / 430) + .34 * noise(p, x / 170 + 40, morph * .5, z / 170) + .14 * noise(p, x / 66, morph, z / 66 + 90);
+        double body = (c - Mth.lerp(rain, Mth.lerp(humid, .64, .44), .08)) / .30;
+        if (body < -.12) return 0;
+        double lift = Math.min(1.25, Math.max(0, body)), tower = Mth.clamp(.5 + 1.1 * noise(p, x / 210 + 7, morph * .3, z / 210 - 31), 0, 1);
+        double high = lift * (34 + 62 * humid + 22 * rain) * (.55 + .95 * tower) + storm * lift * (30 + 190 * tower * tower), low = (1 - Math.min(1, lift * 1.7)) * 22 * (1 - .6 * rain);
+        double puff = .95 * noise(p, x / 74, at / 58 - morph * .8, z / 74) + .55 * noise(p, x / 30 + 11, at / 26 - morph, z / 30);
+        double in = Math.min(high * (1 + .95 * puff) - at, at - low - 15 * puff) + (body < 0 ? body * 90 : 0);
+        return (float) Mth.clamp((in + 3) / 11, 0, 1);
+    }
+
     // ---- Vida dos pedacos ---------------------------------------------------------------------------------------------------
 
     private static Node node(int level, int x, int z) { return NODES.computeIfAbsent((long) level << 60 | (x & 0x3FFFFFFFL) << 30 | z & 0x3FFFFFFFL, k -> new Node(level, x, z)); }
@@ -279,9 +298,11 @@ public final class FbClouds {
 
     /** Verdadeiro quando estas nuvens tomaram o lugar das do jogo. */
     public static boolean render(ClientLevel level, Matrix4f view, Matrix4f projection, float partial, double cx, double cy, double cz) {
-        if (shader == null || !SmpClimate.rules(level) || SmpLodClient.shaderpack()) return false;
+        if (shader == null || !SmpClimate.rules(level)) return false;
+        if (SmpLodClient.shaderpack()) return FbPackClouds.active(); // desenhadas depois da imagem do pacote
         if (cx < -47000) return true;
-        draw(level, view, projection, partial, cx, cy, cz, false, 1);
+        // Dentro da fumaca do vulcao nao ha ceu nenhum.
+        draw(level, view, projection, partial, cx, cy, cz, false, 1 - Math.min(1, SmpVolcanoSmokeClient.strength() * 1.6f));
         return true;
     }
 

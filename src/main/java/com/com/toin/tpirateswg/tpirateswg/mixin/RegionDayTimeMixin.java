@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class RegionDayTimeMixin {
     @Inject(method = "getDayTime", at = @At("RETURN"), cancellable = true)
     private void tpirateswg$local(CallbackInfoReturnable<Long> cir) {
-        cir.setReturnValue(SmpRemakeClient.dayTime(cir.getReturnValue()));
+        cir.setReturnValue(com.com.toin.tpirateswg.tpirateswg.FbJuice.sky(SmpRemakeClient.dayTime(cir.getReturnValue())));
     }
 }

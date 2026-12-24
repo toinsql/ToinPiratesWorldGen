@@ -152,6 +152,7 @@ final class FbPrison {
         if (tower) for (int x = 1; x <= 5; x++) for (int z = 1; z <= 5; z++) if (!level.getBlockState(at.offset(8 + x, 0, z)).isAir()) foot(level, at.offset(8 + x, -1, z), Blocks.COBBLESTONE);
         for (int y = 0; y < 3; y++) level.setBlock(at.offset(3, y, 2), Blocks.DARK_OAK_FENCE_GATE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), 3);
         for (int x = 3; x <= 4; x++) for (int z = 3; z <= 4; z++) for (int y = 0; y < 3; y++) if (!level.getBlockState(at.offset(x, y, z)).isAir()) level.setBlock(at.offset(x, y, z), Blocks.AIR.defaultBlockState(), 3);
+        peep(level, at);
         level.setBlock(at.offset(4, 2, 4), Blocks.CHAIN.defaultBlockState(), 3);
         level.setBlock(at.offset(6, 0, 1), Blocks.CAMPFIRE.defaultBlockState().setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false), 3);
         var chests = new ListTag();
@@ -165,6 +166,12 @@ final class FbPrison {
         log.data.put(key, FbNet.tag("pos", at.asLong(), "baus", chests, "dente", 1 + rng.nextInt(0xFFFE)));
         log.setDirty();
         tpirateswg.LOGGER.info("[floodborn] cativeiro da ilha {} em {} {} {}", key, at.getX(), at.getY(), at.getZ());
+    }
+
+    /** Abertura na altura dos olhos, ao lado do portao: o carcereiro fica de costas para ela, com a chave ao alcance da mao. */
+    private static void peep(ServerLevel level, BlockPos at) {
+        var hole = at.offset(4, 1, 2);
+        if (!level.getBlockState(hole).isAir()) level.setBlock(hole, Blocks.AIR.defaultBlockState(), 3);
     }
 
     private static void foot(ServerLevel level, BlockPos at, net.minecraft.world.level.block.Block block) {
@@ -244,11 +251,27 @@ final class FbPrison {
         return true;
     }
 
+    /** Pelo patio de testes: direto para a cela desta ilha. null se deu certo. */
+    static String arrest(ServerPlayer p) {
+        var level = p.serverLevel();
+        String key = key(level, p.blockPosition());
+        if (key == null) return "Vá para uma ilha primeiro.";
+        var log = Log.get(level);
+        if (!log.data.contains(key) && !site(level, p, key, 34) && !site(level, p, key, 14)) return "Não achei lugar plano para a cela aqui. Ande um pouco e tente de novo.";
+        var g = FbEntities.GUARD.get().create(level);
+        if (g == null) return "Sem guarda.";
+        g.moveTo(p.position());
+        level.addFreshEntity(g);
+        jail(p, new Chase(p, g, key), log.data.getCompound(key));
+        return null;
+    }
+
     private static void jail(ServerPlayer p, Chase c, CompoundTag site) {
         var level = p.serverLevel();
         FbFall.free(p);
         level.getChunk(BlockPos.of(site.getLong("pos")));
         shut(level, site, true);
+        peep(level, BlockPos.of(site.getLong("pos")));
         store(p, level, site);
         FbFall.rise(p, p.getMaxHealth(), false);
         var me = FbPerson.of(p);
@@ -269,6 +292,7 @@ final class FbPrison {
         }
         FbHorizon.note(p, FbPerson.Path.EXPLORADOR, "Acordei numa jaula. Levaram tudo o que eu tinha.");
         for (var q : p.server.getPlayerList().getPlayers()) if (q != p && FbCrew.allies(p, q)) q.sendSystemMessage(Component.literal(p.getGameProfile().getName() + " foi levado preso. O cativeiro fica perto de " + pos.getX() + ", " + pos.getZ() + ".").withColor(0xE08A5A));
+        FbRoles.tell(p, "O carcereiro fica de costas para a abertura da grade. Mãos vazias, agachado: a chave está no cinto dele.");
         FbNet.send(p, "preso", FbNet.tag("x", pos.getX(), "z", pos.getZ()));
     }
 
@@ -316,7 +340,7 @@ final class FbPrison {
         if (m.getTarget() != null && m.getTarget().isAlive() && m.distanceToSqr(m.getTarget()) < 30 * 30) return;
         var post = BlockPos.of(m.getPersistentData().getLong("fb_posto")).getBottomCenter();
         if (m.position().distanceToSqr(post) > 2.5) m.getNavigation().moveTo(post.x, post.y, post.z, 1);
-        else { m.getNavigation().stop(); m.setYRot(180); m.setYHeadRot(180 + 40 * (float) Math.sin(m.tickCount * .011)); if (m.getHealth() < m.getMaxHealth()) m.heal(1); }
+        else { m.getNavigation().stop(); m.setYRot(180); m.yBodyRot = 180; m.setYHeadRot(180 + 40 * (float) Math.sin(m.tickCount * .011)); if (m.getHealth() < m.getMaxHealth()) m.heal(1); }
     }
 
     static ItemStack keyFor(int teeth) { var s = new ItemStack(FbItems.CELL_KEY.get()); s.set(FbItems.TEETH.get(), teeth); return s; }
@@ -387,6 +411,7 @@ final class FbPrison {
             p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE);
             return;
         }
+        if (p.tickCount % 100 == 0) peep(level, BlockPos.of(site.getLong("pos")));
         var at = cell(site);
         if (p.position().distanceTo(at) > 3.4) leave(p);
         else if (p.tickCount % 1200 == 0 && level.getEntity(site.hasUUID("guarda") ? site.getUUID("guarda") : UUID.randomUUID()) == null) {

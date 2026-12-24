@@ -16,14 +16,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
 
 /** Os gestos: bater carteira, abrir cadeado, tocar, carregar alguem nos bracos e acordar na praia. */
-@EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
 public final class FbPose {
     private record Act(String what, long from, long to) {}
     private static final Map<UUID, Act> ACTS = new HashMap<>();
@@ -39,18 +33,26 @@ public final class FbPose {
 
     static void clear() { ACTS.clear(); }
 
+    /** O violao na mao principal, tocando ou so no colo. */
+    private static net.minecraft.world.item.ItemStack guitar(LivingEntity e) { var s = e.isUsingItem() ? e.getUseItem() : e.getMainHandItem(); return s.is(FbItems.GUITAR.get()) ? s : net.minecraft.world.item.ItemStack.EMPTY; }
+    /** 0 parado com ele no colo, 1 tocando. */
+    private static float playing(LivingEntity e, float partial) { return e.isUsingItem() ? Mth.clamp((e.getTicksUsingItem() + partial) / 6f, 0, 1) : 0; }
+
     /** O gesto agora, ou "". */
     static String doing(LivingEntity e) {
-        if (e.isUsingItem() && e.getUseItem().is(FbItems.GUITAR.get())) return "violao";
         var p = e.getFirstPassenger();
+        if (e instanceof Player && !(p instanceof Player || p instanceof FbBody) && !guitar(e).isEmpty() && !e.isSleeping() && !e.isSwimming() && !e.isFallFlying()) return "violao";
         if (e instanceof Player && (p instanceof Player || p instanceof FbBody)) return "carregando";
         var a = ACTS.get(e.getUUID());
-        return a == null || e.level().getGameTime() > a.to ? "" : a.what;
+        if (a == null || e.level().getGameTime() > a.to) return "";
+        // Sem a tela do cadeado nao ha gazua nenhuma, mesmo que o aviso do servidor atrase.
+        if (a.what.equals("gazua") && e == Minecraft.getInstance().player && !(Minecraft.getInstance().screen instanceof FbPickScreen) && e.level().getGameTime() > a.from + 10) return "";
+        return a.what;
     }
 
     /** Entrada e saida macias, 0 a 1. */
     private static float weight(LivingEntity e, String what, float partial) {
-        if (what.equals("violao")) return Mth.clamp((e.getTicksUsingItem() + partial) / 6f, 0, 1);
+        if (what.equals("violao")) return 1;
         var a = ACTS.get(e.getUUID());
         if (a == null || !a.what.equals(what)) return 1;
         float t = e.level().getGameTime() + partial;
@@ -68,7 +70,7 @@ public final class FbPose {
                 float in = .5f + .5f * Mth.sin(t * .42f);
                 turn(m.rightArm, k, -1.35f - .18f * in, -.25f + .08f * Mth.sin(t * .9f), .05f);
                 turn(m.leftArm, k, -.55f, .35f, -.12f);
-                m.body.xRot = Mth.lerp(k, m.body.xRot, .42f);
+                m.body.xRot = Mth.lerp(k, m.body.xRot, .16f);
                 m.head.yRot += k * .5f * Mth.sin(t * .23f);
             }
             case "gazua" -> {
@@ -78,11 +80,14 @@ public final class FbPose {
                 m.head.yRot = Mth.lerp(k * .6f, m.head.yRot, 0);
             }
             case "violao" -> {
-                float beat = Mth.sin(t * 1.5f);
-                turn(m.rightArm, k, -.72f + .14f * beat, -.62f, .06f * beat);
-                turn(m.leftArm, k, -1.12f, .72f + .06f * Mth.sin(t * .37f), -.12f);
-                m.head.zRot += k * .09f * Mth.sin(t * .37f);
-                m.head.xRot = Mth.lerp(k * .7f, m.head.xRot, .22f + .05f * beat);
+                float on = playing(e, partial), beat = on * Mth.sin(t * 1.5f);
+                // Direita dedilha sobre a boca do violao; esquerda corre pelo braco do instrumento.
+                turn(m.rightArm, k, -.80f + .09f * beat + T[16], -.44f + .05f * beat + T[17], T[18]);
+                turn(m.leftArm, k, -1.30f + on * .03f * Mth.sin(t * .26f) + T[19], -.42f - on * .07f * Mth.sin(t * .26f) + T[20], T[21]);
+                k *= .15f + .85f * on;
+                m.head.zRot += k * .07f * Mth.sin(t * .37f);
+                m.head.xRot = Mth.lerp(k * .7f, m.head.xRot, .28f + .04f * beat);
+                m.head.yRot = Mth.lerp(k * .5f, m.head.yRot, -.35f);
             }
             case "carregando" -> {
                 float sway = .04f * Mth.sin(t * .35f);
@@ -126,59 +131,119 @@ public final class FbPose {
         return true;
     }
 
+    /** Violao atravessado no peito de quem toca, preso ao corpo e nao a mao. */
+    static final class Guitar extends net.minecraft.client.renderer.entity.layers.RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+        Guitar(net.minecraft.client.renderer.entity.RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> r) { super(r); }
+        @Override public void render(PoseStack pose, MultiBufferSource buf, int light, AbstractClientPlayer p, float limb, float amount, float partial, float age, float yaw, float pitch) {
+            if (p.isInvisible() || !doing(p).equals("violao")) return;
+            pose.pushPose();
+            getParentModel().body.translateAndRotate(pose);
+            pose.translate((-3f + T[22]) / 16, (9.6f + T[23]) / 16f, (-5f + T[24]) / 16);
+            pose.mulPose(Axis.YP.rotationDegrees(14 + T[25]));
+            pose.mulPose(Axis.XP.rotationDegrees(-6 + T[26]));
+            pose.mulPose(Axis.ZP.rotationDegrees(-114 + T[27]));
+            pose.scale(.9f + T[28], .9f + T[28], .9f + T[28]);
+            pose.translate(0, 6 / 16f, 0);
+            Minecraft.getInstance().getItemRenderer().renderStatic(p, guitar(p), ItemDisplayContext.NONE, false, pose, buf, p.level(), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, p.getId());
+            pose.popPose();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    static void layers(net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers e) {
+        for (var skin : e.getSkins()) if (e.getSkin(skin) instanceof PlayerRenderer r) r.addLayer(new Guitar(r));
+    }
+
     // ---- Primeira pessoa ---------------------------------------------------------------------------
 
-    @SubscribeEvent(priority = EventPriority.HIGH) static void hands(RenderHandEvent event) {
-        var mc = Minecraft.getInstance();
-        if (mc.player == null) return;
-        if (FbScene.active()) { event.setCanceled(true); return; }
-        String state = FbPerson.mine.state();
-        if (state.equals("caido") || state.equals("fantasma")) { event.setCanceled(true); return; }
-        String what = doing(mc.player);
-        if (!what.equals("roubo") && !what.equals("gazua") && !what.equals("violao") && !what.equals("carregando")) return;
-        event.setCanceled(true);
-        if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
-        float partial = event.getPartialTick(), k = FbDraw.ease(weight(mc.player, what, partial)), t = mc.player.tickCount + partial;
-        var pose = event.getPoseStack();
-        var buf = event.getMultiBufferSource();
-        int light = event.getPackedLight();
+    /** Ajuste fino ao vivo, so nos testes. */
+    static final float[] T = new float[32];
+
+    private static boolean hidden() { String s = FbPerson.mine.state(); return FbScene.active() || s.equals("caido") || s.equals("fantasma"); }
+
+    /** Nenhum mod de bracos desenha enquanto o gesto ou o mapa aberto esta na tela. Devolve se ja desenhou tudo. */
+    public static boolean takeOver(float partial, PoseStack pose, MultiBufferSource.BufferSource buffers, net.minecraft.client.player.LocalPlayer me, int light, float mainDrop, float offDrop) {
+        if (hidden()) return true;
+        String what = doing(me);
+        if (what.equals("roubo") || what.equals("gazua") || what.equals("violao") || what.equals("carregando")) {
+            pose.pushPose();
+            sway(me, pose, partial, .35f);
+            hands(what, me, pose, buffers, light, partial);
+            pose.popPose();
+            return true;
+        }
+        var main = me.getMainHandItem();
+        var off = me.getOffhandItem();
+        if (!chart(main) && !chart(off)) return false;
+        // O mapa desenha as proprias maos: entrega o quadro so para ele, com o balanco normal do jogo.
+        pose.pushPose();
+        sway(me, pose, partial, 1);
+        float pitch = Mth.lerp(partial, me.xRotO, me.getXRot()), swing = me.getAttackAnim(partial);
+        var swinging = me.swingingArm == null ? net.minecraft.world.InteractionHand.MAIN_HAND : me.swingingArm;
+        boolean drew = net.neoforged.neoforge.client.ClientHooks.renderSpecificFirstPersonHand(net.minecraft.world.InteractionHand.MAIN_HAND, pose, buffers, light, partial, pitch, swinging == net.minecraft.world.InteractionHand.MAIN_HAND ? swing : 0, mainDrop, main);
+        if (!off.isEmpty()) drew |= net.neoforged.neoforge.client.ClientHooks.renderSpecificFirstPersonHand(net.minecraft.world.InteractionHand.OFF_HAND, pose, buffers, light, partial, pitch, swinging == net.minecraft.world.InteractionHand.OFF_HAND ? swing : 0, offDrop, off);
+        pose.popPose();
+        return drew;
+    }
+
+    private static boolean chart(net.minecraft.world.item.ItemStack s) { return !s.isEmpty() && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("pirate_maps"); }
+
+    /** O atraso das maos quando a camera gira. */
+    private static void sway(net.minecraft.client.player.LocalPlayer me, PoseStack pose, float partial, float k) {
+        float x = Mth.lerp(partial, me.xBobO, me.xBob), y = Mth.lerp(partial, me.yBobO, me.yBob);
+        pose.mulPose(Axis.XP.rotationDegrees((me.getViewXRot(partial) - x) * .1f * k));
+        pose.mulPose(Axis.YP.rotationDegrees((me.getViewYRot(partial) - y) * .1f * k));
+    }
+
+    private static void hands(String what, AbstractClientPlayer me, PoseStack pose, MultiBufferSource buf, int light, float partial) {
+        float k = FbDraw.ease(weight(me, what, partial)), t = me.tickCount + partial, down = (1 - k) * .9f;
         switch (what) {
             case "roubo" -> {
                 // A mao direita desliza para a frente, os dedos hesitam e voltam.
                 float in = .5f + .5f * Mth.sin(t * .42f);
-                arm(pose, buf, light, mc.player, true, .34f - .1f * in, Mth.lerp(k, -1.5f, -.62f + .03f * Mth.sin(t * .9f)), -.62f - .34f * in * k, -72, 12, -8 + 3 * Mth.sin(t * 1.1f));
-                arm(pose, buf, light, mc.player, false, -.6f, Mth.lerp(k, -1.6f, -.95f), -.72f, -60, -24, 14);
+                arm(pose, buf, light, me, true, .26f - .1f * in, -.40f + .02f * Mth.sin(t * .9f) - down, -.70f - .30f * in * k, -76, 16, -10 + 5 * Mth.sin(t * 1.1f));
+                arm(pose, buf, light, me, false, -.42f, -.56f - down, -.66f, -64, -22, 12);
             }
             case "gazua" -> {
                 float wig = Mth.sin(t * .9f);
-                arm(pose, buf, light, mc.player, true, .30f, Mth.lerp(k, -1.5f, -.72f + .012f * wig), -.78f, -78, 26, -6 + 4 * wig);
-                arm(pose, buf, light, mc.player, false, -.34f, Mth.lerp(k, -1.5f, -.74f), -.8f, -76, -28, 4);
-                item(pose, buf, light, mc.player, new net.minecraft.world.item.ItemStack(FbItems.PICK.get()), .06f, Mth.lerp(k, -1.2f, -.30f + .01f * wig), -.95f, 10 + 5 * wig, 100, 20, .42f);
+                arm(pose, buf, light, me, true, .20f, -.36f + .01f * wig - down, -.74f, -66, 34, -10 + 6 * wig);
+                arm(pose, buf, light, me, false, -.20f, -.38f - down, -.78f, -66, -34, 8);
+                item(pose, buf, light, me, new net.minecraft.world.item.ItemStack(FbItems.PICK.get()), .06f, -.22f + .01f * wig - down, -.86f, 10 + 5 * wig, 100, 20, .42f);
             }
             case "violao" -> {
-                float beat = Mth.sin(t * 1.5f);
-                item(pose, buf, light, mc.player, mc.player.getUseItem(), -.02f, Mth.lerp(k, -1.4f, -.56f), -.86f, 12, 176, -68 + 1.5f * Mth.sin(t * .37f), .98f);
-                arm(pose, buf, light, mc.player, true, .42f + .03f * beat, Mth.lerp(k, -1.6f, -.74f + .05f * beat), -.52f, -64, 42, -4 + 8 * beat);
-                arm(pose, buf, light, mc.player, false, -.72f, Mth.lerp(k, -1.6f, -.62f), -.86f, -84, -26, 18 + 2 * Mth.sin(t * .37f));
+                // Caixa no colo a direita, braco subindo para a esquerda, cordas viradas para cima e para a frente.
+                float on = playing(me, partial), beat = on * Mth.sin(t * 1.5f), breathe = .008f * Mth.sin(t * .12f);
+                float chord = on > 0 ? (float) Math.floor(t / 24) % 3 : 0, slide = on == 0 ? 0 : Mth.lerp(FbDraw.ease(Math.min(1, t % 24 / 5)), ((chord + 2) % 3), chord);
+                pose.pushPose();
+                pose.translate(.40f + T[0], -.58f + breathe - down + T[1], -.86f + T[2]);
+                pose.mulPose(Axis.YP.rotationDegrees(-2 + T[3]));
+                pose.mulPose(Axis.XP.rotationDegrees(152 + T[4]));
+                pose.mulPose(Axis.ZP.rotationDegrees(105 + T[5]));
+                pose.scale(1.02f, 1.02f, 1.02f);
+                pose.translate(0, 6 / 16f, 0);
+                Minecraft.getInstance().getItemRenderer().renderStatic(me, guitar(me), ItemDisplayContext.NONE, false, pose, buf, me.level(), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
+                pose.popPose();
+                arm(pose, buf, light, me, true, .37f + .015f * beat + T[6], -.31f + .035f * beat + breathe - down + T[7], -.82f + T[8], -58 + T[9], 30 + T[10], -12 + 10 * beat);
+                arm(pose, buf, light, me, false, -.36f + .07f * slide + T[11], -.24f - .014f * slide + breathe - down + T[12], -.88f + T[13], -44 + T[14], -30 + T[15], 24 + 5 * slide);
             }
             default -> {
-                float sway = .02f * Mth.sin(t * .35f);
-                arm(pose, buf, light, mc.player, true, .52f, -.82f + sway, -.72f, -70, 8, 0);
-                arm(pose, buf, light, mc.player, false, -.52f, -.82f - sway, -.72f, -70, -8, 0);
+                float sway = .015f * Mth.sin(t * .35f);
+                arm(pose, buf, light, me, true, .36f, -.52f + sway, -.86f, -72, 14, 0);
+                arm(pose, buf, light, me, false, -.36f, -.52f - sway, -.86f, -72, -14, 0);
             }
         }
     }
 
+    /** Punho em (x, y, z); o braco volta dali para o ombro, embaixo e perto da camera. rx deita, ry abre para o lado, rz gira o pulso. */
     private static void arm(PoseStack pose, MultiBufferSource buf, int light, AbstractClientPlayer p, boolean right, float x, float y, float z, float rx, float ry, float rz) {
         if (p.isInvisible() || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer r)) return;
         pose.pushPose();
         pose.translate(x, y, z);
         pose.mulPose(Axis.YP.rotationDegrees(ry));
         pose.mulPose(Axis.XP.rotationDegrees(rx));
-        pose.mulPose(Axis.ZP.rotationDegrees(rz));
-        pose.mulPose(Axis.ZP.rotationDegrees(180));
-        // O braco do modelo nasce no ombro; aqui o punho fica na origem.
-        pose.translate(right ? 5 / 16f : -5 / 16f, -12 / 16f, 0);
+        pose.mulPose(Axis.YP.rotationDegrees(rz));
+        // No modelo o ombro fica em cima (y = 2) e a mao em y = 12: a mao vai para a origem.
+        pose.translate(right ? 6 / 16f : -6 / 16f, -11 / 16f, 0);
         if (right) r.renderRightHand(pose, buf, light, p); else r.renderLeftHand(pose, buf, light, p);
         pose.popPose();
     }

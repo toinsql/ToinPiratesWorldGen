@@ -165,7 +165,9 @@ final class SmpAmbience {
 
         @SubscribeEvent(priority = EventPriority.LOW) static void music(SelectMusicEvent event) {
             var mc = Minecraft.getInstance();
-            if (mc.level == null || mc.player == null || !SmpClimate.rules(mc.level)) return;
+            if (mc.level == null || mc.player == null) return;
+            if (FbScore.busy()) { event.setMusic(null); return; }
+            if (!SmpClimate.rules(mc.level)) return;
             var old = event.getOriginalMusic();
             // Chefe e creditos mandam; o Inferno fica com a trilha dos biomas dele.
             if (place.isEmpty() || place.equals("inferno") || old != null && old.getEvent().value().getLocation().getPath().contains("dragon")) return;

@@ -3,7 +3,7 @@ import json, math, random, sys
 from pathlib import Path
 from PIL import Image
 R = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/tpirateswg'
-S = 256
+S = 512
 random.seed(77)
 body = Image.new('RGBA', (S, S)); glow = Image.new('RGBA', (S, S)); B = body.load(); G = glow.load()
 parts = []; cur = [0, 0, 0]
@@ -18,36 +18,61 @@ SHADE = {'top': 1.08, 'bottom': .62, 'left': .84, 'front': 1.0, 'right': .84, 'b
 
 def noise(x, y, s): return math.sin(x*.9+s)*.5 + math.sin(y*.6+s*2.1)*.5
 def marble(f, x, y, w, h, s):
-    c = mix(hexa('d9d6e4'), hexa('9d98b8'), .35 + .35*(y/max(1, h)) + .12*noise(x, y, s))
-    v = abs(math.sin(x*.35 + y*.22 + s + 1.4*math.sin(y*.17+s)))
-    if v < .07: return hexa('6fd6e8'), hexa('49c4e0')
-    if v < .13: return mix(c, hexa('6a6590'), .5), None
+    c = mix(hexa('b9bccb'), hexa('5d6484'), .18 + .5*(y/max(1, h)) + .16*noise(x, y, s))
+    v = abs(math.sin(x*.42 + y*.27 + s + 1.5*math.sin(y*.21+s)))
+    if v < .075: return hexa('7ff0ff'), hexa('3fd0f0')
+    if v < .17: return mix(c, hexa('2c3150'), .55), None
+    if (x*13 + y*29 + int(s*17)) % 23 == 0: return hexa('dfe3ea'), None      # craca
+    if f in ('left', 'right', 'back', 'bottom') and noise(x*1.3, y*1.3, s+2) > .55: return mix(c, hexa('2f6d62'), .6), None  # limo
     return c, None
 def gold(f, x, y, w, h, s):
-    c = mix(hexa('f4d27a'), hexa('9a6a2a'), .15 + .6*((x+y*2) % 7)/7); edge = x in (0, w-1) or y in (0, h-1)
-    return (mix(c, hexa('fff2c0'), .45) if edge and f in ('top', 'front') else c), (hexa('7a4c14') if edge else None)
+    c = mix(hexa('e9bf5e'), hexa('77501f'), .1 + .7*((x+y*2) % 7)/7); edge = x in (0, w-1) or y in (0, h-1)
+    if noise(x*1.6, y*1.6, s) > .45: c = mix(c, hexa('4f9a86'), .7)            # azinhavre de quem dormiu no fundo
+    return (mix(c, hexa('ffe9a8'), .5) if edge and f in ('top', 'front') else c), (hexa('6b4212') if edge else None)
+def coral(f, x, y, w, h, s):
+    c = mix(hexa('e0566f'), hexa('7a2148'), y/max(1, h)*.8 + .2*noise(x, y, s))
+    return (hexa('ffd0c4') if (x*5 + y*3 + int(s*9)) % 9 == 0 else c), None
+def iron(f, x, y, w, h, s):
+    c = mix(hexa('5a6070'), hexa('2a2d3a'), y/max(1, h)*.7 + .25*noise(x, y, s))
+    return (hexa('9a5a34') if noise(x*1.4, y*1.7, s+4) > .5 else c), None
 def water(f, x, y, w, h, s):
-    k = y/max(1, h-1); c = mix(hexa('cfeef6'), hexa('17466e'), min(1, k*1.15)); st = math.sin(x*1.7+s*3) + math.sin(y*.5+x*.8+s)
-    if st > 1.1: c = mix(c, hexa('ffffff'), .5)
-    a = 235 if k < .55 else int(235 - 150*(k-.55)/.45)
+    k = y/max(1, h-1); c = mix(hexa('8fd9ea'), hexa('0b2c50'), min(1, k*1.2)); st = math.sin(x*1.7+s*3) + math.sin(y*.5+x*.8+s)
+    if st > 1.1: c = mix(c, hexa('e8fdff'), .55)
+    a = 238 if k < .55 else int(238 - 150*(k-.55)/.45)
     if k > .8 and (x*7+int(s*13)) % 3 == 0: a = 0
-    return c+(a,), (mix((0, 0, 0), hexa('2f8fb4'), .55*(1-k)) if st > .7 else None)
+    return c+(a,), (mix((0, 0, 0), hexa('2f9fcc'), .7*(1-k)) if st > .7 else None)
+def hair(f, x, y, w, h, s):
+    k = y/max(1, h-1); c = mix(hexa('2f86b0'), hexa('0a1f3f'), k*.9 + .12*noise(x, y, s)); lit = (x*3 + int(s*5) + y//5) % 5 == 0
+    if lit: c = mix(c, hexa('a8f4ff'), .6)
+    return c+(240 if k < .7 or (x*5+int(s*11)) % 3 else 0,), (mix((0, 0, 0), hexa('4fd6f4'), .75*(1-.6*k)) if lit else None)
 def core(f, x, y, w, h, s): c = mix(hexa('ffffff'), hexa('66e4ff'), (abs(x-w/2)+abs(y-h/2))/(w/2+h/2)); return c, c
 def dark(f, x, y, w, h, s): c = mix(hexa('2a2440'), hexa('151126'), y/max(1, h)); return c, None
+def face(f, x, y, w, h, s):
+    c, g = marble(f, x, y, w, h, s); g = None; c = mix(hexa('c9ccd8'), hexa('6d7492'), y/max(1, h)*.8)
+    if f != 'front': return c, None
+    m = min(x, w-1-x)
+    if y in (4, 5) and m in (1, 2): return (hexa('ffffff'), hexa('c8fbff')) if y == 4 or m == 2 else (hexa('8ff2ff'), hexa('6fe6ff'))
+    if y == 3 and m in (0, 1, 2): return hexa('2a2e4a'), None
+    if y > 5 and m == 1: return hexa('7ff0ff'), hexa('45d4f4')               # lagrima acesa
+    if y == 8 and m == 3: return hexa('4a3a5c'), None
+    if (x, y) in ((5, 0), (5, 1), (4, 2), (6, 2), (6, 7), (5, 9)): return hexa('1c1f38'), None
+    return c, None
 def veil(f, x, y, w, h, s):
-    k = y/max(1, h-1); c = mix(hexa('f0eaf6'), hexa('a7a0c4'), k*.8 + .1*noise(x, y, s)); fold = (x+int(s)) % 4 == 0
-    if fold: c = mix(c, hexa('77709a'), .4)
-    if f == 'front' and h > 9 and abs(x-w/2+.5) < 1.2 and 3 <= y <= h-3: return hexa('eafcff'), hexa('9df0ff')
-    a = 255 if k < .75 or (x*5+int(s*7)) % 3 else 0
+    k = y/max(1, h-1); c = mix(hexa('8f97b4'), hexa('313757'), k*.9 + .1*noise(x, y, s)); fold = (x+int(s)) % 4 == 0
+    if fold: c = mix(c, hexa('1f2440'), .5)
+    a = 255 if k < .7 or (x*5+int(s*7)) % 3 else 0
     return c+(a,), None
 def feather(col):
-    a, b = hexa(col), mix(hexa(col), (255, 255, 255), .75)
+    a = hexa(col); deep = mix(a, hexa('0d1230'), .78); lit = mix(a, (255, 255, 255), .38)
     def m(f, x, y, w, h, s):
-        k = y/max(1, h-1); mid = abs(x-(w-1)/2)
-        c = mix(b, a, min(1, k*1.1 + (0 if mid < 1 else .15))); 
-        if (x+y) % 5 == 0: c = mix(c, a, .4)
-        alpha = 225 if k < .8 else int(225*(1-(k-.8)/.24))
-        return c+(max(30, alpha),), mix((0, 0, 0), c, .85 if mid < 1 else .5)
+        k = y/max(1, h-1); mid = abs(x-(w-1)/2); rim = x in (0, w-1)
+        c = mix(deep, a, .1 + .55*k if h > 5 else .8)
+        tip = h <= 5
+        if mid < .8: c = mix(a, lit, 1 if tip else .35)
+        elif (y + int(mid*2)) % 4 == 0: c = mix(c, hexa('0d1230'), .4)       # barbas
+        if tip: c = mix(c, lit, .25 + .6*k)
+        g = lit if tip and (mid < .8 or k > .6) else mix((0, 0, 0), a, .8) if mid < .8 or tip else mix((0, 0, 0), a, .3*k)
+        return c+(245,), g
     return m
 
 def box(x, y, z, w, h, d, mat, seed=None):
@@ -65,31 +90,43 @@ def part(name, pivot, boxes, rot=(0, 0, 0), parent='root'): parts.append(dict(n=
 A = math.radians
 
 # Coordenadas de modelo: y para baixo, chao em 24. Desenhado em escala 2.
-part('tronco', (0, -28, 0), [box(-7, -10, -4, 14, 8, 8, marble), box(-6, -2, -3, 12, 4, 7, marble), box(-5, 2, -3, 10, 6, 6, marble), box(-8, -12, -5, 16, 3, 10, gold), box(-5, 7, -4, 10, 2, 8, gold)])
+part('tronco', (0, -28, 0), [box(-7, -10, -4, 14, 8, 8, marble), box(-6, -2, -3, 12, 4, 7, marble), box(-5, 2, -3, 10, 6, 6, marble), box(-8, -12, -5, 16, 3, 10, gold), box(-5, 7, -4, 10, 2, 8, gold), box(-6, -9, -5, 3, 1, 1, gold), box(3, -9, -5, 3, 1, 1, gold), box(-4.5, -9, -5, 1, 7, 1, gold), box(3.5, -9, -5, 1, 7, 1, gold), box(-3, -1, -4.4, 6, 1, 1, gold), box(-2, 2, -3.6, 4, 1, 1, dark), box(-2, 4, -3.6, 4, 1, 1, dark), box(-9, -13, 1, 3, 3, 3, coral), box(6, -14, 1, 2, 4, 3, coral)])
 part('vao', (0, -5, -4), [box(-3, -3, -.6, 6, 6, 1, dark)], parent='tronco')
 part('coracao', (0, -5, -5), [box(-2, -2, -2, 4, 4, 4, core)], parent='tronco')
-part('cabeca', (0, -12, 0), [box(-1.5, -4, -1.5, 3, 4, 3, marble), box(-4, -14, -4, 8, 10, 8, marble)], parent='tronco')
-part('veu', (0, -14, 0), [box(-4.5, 0, -4.7, 9, 13, 1, veil, 2), box(-4.7, 0, -4, 1, 14, 8, veil, 4), box(3.7, 0, -4, 1, 14, 8, veil, 6), box(-4.5, 0, 3.7, 9, 20, 1, veil, 8)], parent='cabeca')
-part('coroa', (0, -13, 0), [box(-5, -2, -5, 10, 2, 10, gold)] + [box(x, -2-h, z, 1, h, 1, gold) for x, z, h in ((-5, -5, 5), (4, -5, 5), (-.5, -5, 9), (-5, 4, 4), (4, 4, 4), (-5, -.5, 6), (4, -.5, 6))], parent='cabeca')
-for ring, n, r, w, h in (('halo', 14, 17, 7, 2), ('halo2', 9, 25, 5, 3)):
+part('cabeca', (0, -12, 0), [box(-1.5, -4, -1.5, 3, 4, 3, marble), box(-4, -14, -4, 8, 10, 8, face, 3)], parent='tronco')
+part('veu', (0, -14, 0), [box(-4.8, -.4, -3.6, 1, 13, 8, veil, 4), box(3.8, -.4, -3.6, 1, 13, 8, veil, 6), box(-4.5, -.4, 3.8, 9, 14, 1, veil, 8), box(-5, -.6, -4.6, 10, 2, 1, veil, 2)], parent='cabeca')
+for i in range(9):  # cabelo de agua, das temporas ate as costas
+    q = i/8; an = -math.pi*.62 + q*math.pi*1.24; x, z = 5.0*math.sin(an), 4.9*math.cos(an); ln = (20, 27, 33, 38, 41, 38, 33, 27, 20)[i]
+    part('cabelo_%d' % i, (x, -12.5, z), [box(-1.5, 0, -.5, 3, ln//2, 1, hair)], (.10, an, 0), 'cabeca')
+    part('cabelo_%d_b' % i, (0, ln//2, 0), [box(-1, 0, -.4, 2, ln-ln//2, 1, hair)], (.12, 0, 0), 'cabelo_%d' % i)
+part('coroa', (0, -13, 0), [box(-5, -2, -5, 10, 2, 10, gold)] + [box(x, -2-h, z, 1, h, 1, gold) for x, z, h in ((-5, -5, 6), (4, -5, 3), (-.5, -5, 11), (-5, 4, 4), (4, 4, 4), (-5, -.5, 8), (4, -.5, 7), (-3, -5, 8), (2, -5, 8))] + [box(-2, -4, -5.6, 4, 3, 1, core, 1), box(4.4, -6, -2, 2, 4, 2, coral), box(5.4, -9, -1.6, 1, 4, 1, coral), box(-6.2, -5, 1, 2, 4, 2, coral)], parent='cabeca')
+for ring, n, r, w, h in (('halo', 16, 19, 8, 3), ('halo2', 9, 28, 5, 2)):
     part(ring, (0, -9, 7), [], parent='cabeca')
     for i in range(n):
         if ring == 'halo' and i in (2, 3): continue  # quebrado
-        a = 2*math.pi*i/n; part('%s_%d' % (ring, i), (r*math.sin(a), -r*math.cos(a), 0), [box(-w/2, -h/2, -.5, w, h, 1, gold)] + ([box(-.5, -h/2-4, -.5, 1, 4, 1, gold)] if i % 2 == 0 else []), (0, 0, a), ring)
+        a = 2*math.pi*i/n; part('%s_%d' % (ring, i), (r*math.sin(a), -r*math.cos(a), 0), [box(-w/2, -h/2, -.5, w, h, 1, gold)] + ([box(-1, -h/2-6, -1, 2, 6, 2, gold), box(-.5, h/2, -.4, 1, 13, 1, gold)] if i % 2 == 0 and ring == 'halo' else [box(-.5, -h/2-3, -.5, 1, 3, 1, gold)] if i % 2 == 0 else []), (0, 0, a), ring)
 for s, n in ((-1, 'e'), (1, 'd')):
     part('ombro_'+n, (s*9.5, -9, 0), [box(-3, -3, -3, 6, 6, 6, gold), box(-2, 2, -2, 4, 13, 4, marble)], (0, 0, -s*.32), 'tronco')
+    part('placa_'+n, (0, -2, 0), [box(-4, -2, -4, 8, 3, 8, gold), box(-4.6 if s < 0 else 1.6, -5, -3, 3, 4, 6, marble), box(-6 if s < 0 else 4, -9, -1, 2, 7, 2, coral), box(-3 if s < 0 else 1, -8, 1, 2, 5, 2, coral), box(-7.4 if s < 0 else 5.4, -6, 0, 2, 2, 1, coral)], (0, 0, s*.18), 'ombro_'+n)
     part('antebraco_'+n, (0, 19, 0), [box(-2.5, 0, -2.5, 5, 4, 5, gold), box(-2, 4, -2, 4, 11, 4, marble)], (-.35, 0, 0), 'ombro_'+n)
     part('mao_'+n, (0, 19, 0), [box(-3, 0, -1.5, 6, 6, 3, marble)] + [box(-3+i*1.7, 6, -1, 1, 5 if i in (1, 2) else 4, 2, marble) for i in range(4)] + [box(3 if s < 0 else -4, 1, -1, 1, 4, 2, marble)], (0, 0, 0), 'antebraco_'+n)
+part('tridente', (0, 5, 0), [box(-1, -1, -30, 2, 2, 52, iron), box(-1.5, -1.5, -34, 3, 3, 5, gold), box(-6, -1, -33, 12, 2, 2, gold)] + [box(x-1, -1, -33-l, 2, 2, l, gold) for x, l in ((-6, 11), (0, 16), (6, 11))] + [box(x-.5, -.5, -33-l-3, 1, 1, 3, core) for x, l in ((-6, 11), (0, 16), (6, 11))] + [box(-1.5, -1.5, 20, 3, 3, 3, gold)], parent='mao_d')
+# Correntes de quem ela afundou, com ancoras na ponta.
+for i, (a, ln) in enumerate(((.55, 7), (-.75, 5), (2.5, 6), (-2.35, 8))):
+    part('corrente_%d' % i, (7*math.sin(a), -19, -6.4*math.cos(a)), [box(-1 if q % 2 else -.5, q*3, -.5 if q % 2 else -1, 2 if q % 2 else 1, 3, 1 if q % 2 else 2, iron) for q in range(ln)] + [box(-.5, ln*3, -.5, 1, 7, 1, iron), box(-2.5, ln*3+1, -.5, 5, 1, 1, iron), box(-3, ln*3+6, -.5, 6, 2, 1, iron), box(-4, ln*3+4, -.5, 1, 3, 1, iron), box(3, ln*3+4, -.5, 1, 3, 1, iron)], (-.14 if abs(a) < 1.5 else .14, 0, 0))
 # Saia de agua: tres andares de panos.
 for j, (y, n, r, w, h, t) in enumerate(((-19, 8, 4.5, 5, 18, .16), (-9, 10, 6.5, 6, 20, .2), (2, 12, 9, 7, 20, .24))):
     for i in range(n):
         a = 2*math.pi*(i+.5*j)/n; part('saia_%d_%d' % (j, i), (r*math.sin(a), y, r*math.cos(a)), [box(-w/2, 0, -.5, w, h, 1, water)], (t, a, 0))
 # Quatro asas, uma por Angel Piece.
-for k, (name, col, up, s) in enumerate((('silencio', '7fd4ff', 1, -1), ('ruina', '6fd36a', -1, -1), ('ascensao', 'b48cff', 1, 1), ('cinzas', 'ff9a4a', -1, 1))):
+for k, (name, col, up, s) in enumerate((('silencio', '2f93dc', 1, -1), ('ruina', '37a046', -1, -1), ('ascensao', '7a46dc', 1, 1), ('cinzas', 'e2601c', -1, 1))):
     part('asa_'+name, (s*3, -9 if up > 0 else -3, 5), [box(0 if s > 0 else -8, -1.5, -1, 8, 3, 2, gold)], (0, s*.35, 0), 'tronco')
-    for i in range(6):
-        ln = (30, 34, 32, 27, 21, 15)[i] - (0 if up > 0 else 5); ang = (math.pi*.98 - i*.27) if up > 0 else (.95 - i*.17 + .15)
-        part('pena_%s_%d' % (name, i), (s*(7 + i*.3), -.5+i*.4, .2*i), [box(-2, 0, -.5, 4, ln-8, 1, feather(col)), box(-1.5, ln-8, -.4, 3, 5, 1, feather(col)), box(-.5, ln-3, -.3, 1, 3, 1, feather(col))], (0, 0, -s*ang), 'asa_'+name)
+    for i in range(8):
+        ln = (33, 40, 41, 37, 32, 27, 21, 15)[i] - (0 if up > 0 else 6); ang = (math.pi*1.0 - i*.215) if up > 0 else (1.08 - i*.135)
+        part('pena_%s_%d' % (name, i), (s*(7 + i*.35), -.5+i*.4, .22*i), [box(-2.5, 0, -.5, 5, ln-11, 1, feather(col)), box(-2, ln-11, -.45, 4, 5, 1, feather(col)), box(-1.5, ln-6, -.4, 3, 4, 1, feather(col)), box(-.5, ln-2, -.35, 1, 3, 1, feather(col))], (0, 0, -s*ang), 'asa_'+name)
+    for i in range(5):
+        ln = (15, 17, 16, 13, 10)[i]; ang = (math.pi*.95 - i*.33) if up > 0 else (1.0 - i*.2)
+        part('cobertura_%s_%d' % (name, i), (s*(6 + i*.4), -.5+i*.4, -.9), [box(-2.5, 0, -.5, 5, ln-3, 1, feather(col)), box(-1.5, ln-3, -.45, 3, 3, 1, feather(col))], (0, 0, -s*ang), 'asa_'+name)
 
 (R/'models/entity').mkdir(parents=True, exist_ok=True); (R/'textures/entity').mkdir(parents=True, exist_ok=True)
 (R/'models/entity/divindade.json').write_text(json.dumps(dict(w=S, h=S, parts=parts), separators=(',', ':')), encoding='utf8')

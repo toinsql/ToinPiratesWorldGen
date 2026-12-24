@@ -17,6 +17,13 @@ Todos vieram do [OpenGameArt](https://opengameart.org) e a página de cada um in
 | bicho/corvo | crow | fvcalderan |
 | bicho/gaivota_1 a 4 | Seagull Ambient | Rango Mango |
 | musica/another_august, musica/november_snow, musica/town | Another August, November Snow, TownTheme | cynicmusic |
+| musica/epica_despertar | Epic Endgame Cinematic | cynicmusic |
+| musica/epica_divindade | The Final Battle | skrjablin |
+| musica/epica_diluvio | Boss Battle Music | Juhani Junkala (SubspaceAudio) |
+| musica/epica_vulcao | Time of the Apocalypse (trecho) | The Oracle |
+| musica/epica_inferno | The March of Devils Dome | Eldritch Grim |
+| musica/epica_chefe | Determined Pursuit (epic orchestra loop) | Emma_MA |
+| musica/epica_vitoria | Savior of Humanity (trecho) | northivanastan |
 | musica/bluebonnet | Bluebonnet in B major (looped) | Kistol |
 | musica/celtic | celtic | stereoscopic |
 | musica/contemplation | Contemplation | Joth |

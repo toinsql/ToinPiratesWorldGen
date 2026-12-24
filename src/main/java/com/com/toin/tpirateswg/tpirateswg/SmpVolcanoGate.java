@@ -86,6 +86,12 @@ final class SmpVolcanoGate {
         return new SmpTerrain.Column(-64, h, Blocks.BASALT, r < .22 ? Blocks.MAGMA_BLOCK : Blocks.BLACKSTONE, Blocks.WATER, false);
     }
 
+    /** Canal, cratera, túnel e calha: caminho de quem viaja, sem criatura hostil nascendo em cima do barco. */
+    static boolean inPassage(SmpAtlas.Chart c, double x, double z) {
+        if (Math.abs(x - c.volcanoX) <= PIT + 6) return z <= c.volcanoZ + c.volcanoRadius + 20 && z >= c.volcanoZ - PIT - tunnelLength(c) - 30;
+        return Math.abs(x - c.hellEntryX) <= 34 && z >= riverStartZ(c) - 40 && z <= c.hellEntryZ + 120;
+    }
+
     /** Região reservada à Garganta no Inferno (sem estruturas nem anéis). */
     static boolean inHellGorge(SmpAtlas.Chart c, int x, int z) {
         return Math.abs(x - c.hellEntryX) <= 100 && z >= riverStartZ(c) - 10 && z <= c.hellEntryZ + 120;

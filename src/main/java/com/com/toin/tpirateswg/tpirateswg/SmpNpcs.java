@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.npc.Villager;
@@ -30,6 +31,13 @@ public final class SmpNpcs {
     }
 
     public static boolean person(Entity e) { return e instanceof SmpNpcEntity || e.getType() == net.minecraft.world.entity.EntityType.VILLAGER || e.getType() == net.minecraft.world.entity.EntityType.WANDERING_TRADER; }
+
+    /** O que cabe no colo: bicho manso de tamanho normal. */
+    public static boolean liftable(Entity e) {
+        if (e instanceof net.minecraft.world.entity.monster.Enemy || person(e) || e instanceof FbGuard || e instanceof FbBody || e instanceof Player) return false;
+        if (e instanceof net.minecraft.world.entity.Mob m && (FbPrison.captor(m) || m.getTarget() != null || m.getMaxHealth() > 80)) return false;
+        return e.getBbWidth() <= 1.5f && e.getBbHeight() <= 1.9f;
+    }
 
     static String role(Entity e) {
         if (e instanceof SmpNpcEntity npc) return npc.role().key();

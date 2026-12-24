@@ -200,7 +200,8 @@ final class FbPortScreen extends Screen {
         private final List<int[]> cloth = new ArrayList<>();
         Direction bow;
         int line;
-        boolean arrow;
+        boolean arrow, sea = true;
+        private LevelLightEngine dark;
         private final int color;
         private final float cx, cy, cz, size;
 
@@ -289,7 +290,7 @@ final class FbPortScreen extends Screen {
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
             RenderSystem.setShaderColor(1, 1, 1, 1);
             sails(p.last().pose(), time);
-            water(p.last().pose(), time, a);
+            if (sea) water(p.last().pose(), time, a);
             RenderSystem.enableCull();
             p.popPose();
         }
@@ -329,14 +330,22 @@ final class FbPortScreen extends Screen {
             BufferUploader.drawWithShader(b.buildOrThrow());
         }
 
+        /** Quanto a linha da agua fica abaixo do centro do desenho, para um dado tamanho na tela. */
+        float sink(float wide) { return (cy - line) * wide / size; }
         void close() { mesh.values().forEach(VertexBuffer::close); mesh.clear(); }
 
         @Override public BlockState getBlockState(BlockPos p) { return cells.getOrDefault(p, Blocks.AIR.defaultBlockState()); }
         @Override public FluidState getFluidState(BlockPos p) { return Fluids.EMPTY.defaultFluidState(); }
         @Override public BlockEntity getBlockEntity(BlockPos p) { return null; }
         @Override public float getShade(Direction d, boolean shade) { return !shade ? 1 : switch (d) { case DOWN -> .55f; case UP -> 1; case NORTH, SOUTH -> .82f; default -> .66f; }; }
-        @Override public LevelLightEngine getLightEngine() { return Minecraft.getInstance().level.getLightEngine(); }
-        @Override public int getBlockTint(BlockPos p, ColorResolver r) { return Minecraft.getInstance().level.getBlockTint(Minecraft.getInstance().player.blockPosition(), r); }
+        @Override public LevelLightEngine getLightEngine() { var mc = Minecraft.getInstance();
+            if (mc.level != null) return mc.level.getLightEngine();
+            var self = this;
+            return dark == null ? dark = new LevelLightEngine(new net.minecraft.world.level.chunk.LightChunkGetter() {
+                @Override public net.minecraft.world.level.chunk.LightChunk getChunkForLighting(int x, int z) { return null; }
+                @Override public net.minecraft.world.level.BlockGetter getLevel() { return self; }
+            }, false, false) : dark; }
+        @Override public int getBlockTint(BlockPos p, ColorResolver r) { var mc = Minecraft.getInstance(); return mc.level == null || mc.player == null ? 0x6FA04A : mc.level.getBlockTint(mc.player.blockPosition(), r); }
         @Override public int getBrightness(LightLayer l, BlockPos p) { return 15; }
         @Override public int getRawBrightness(BlockPos p, int dark) { return 15; }
         @Override public int getHeight() { return 384; }

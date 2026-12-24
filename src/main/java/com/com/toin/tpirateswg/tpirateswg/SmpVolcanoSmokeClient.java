@@ -110,7 +110,8 @@ public final class SmpVolcanoSmokeClient {
 
     @SubscribeEvent
     static void onRender(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || scene == null) return;
+        // Depois das nuvens: antes disso elas apareciam por cima da fumaca.
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER || scene == null) return;
         var mc = Minecraft.getInstance();
         if (mc.level == null) return;
         var cam = event.getCamera().getPosition();
@@ -266,6 +267,10 @@ public final class SmpVolcanoSmokeClient {
     }
 
     // ------------------------------------------------------------------ névoa, cor e câmera
+
+    /** Ainda no trilho da Garganta, com fumaca ou tremor chegando do servidor. */
+    static boolean riding() { return scene != null && (shakeTarget > .02f || current > .05f); }
+    static boolean hellSide() { return inHell(); }
 
     static float smoke() { return Math.min(1, current * 4); }
 

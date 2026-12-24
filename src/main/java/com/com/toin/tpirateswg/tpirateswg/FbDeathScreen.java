@@ -33,20 +33,16 @@ final class FbDeathScreen extends Screen {
     @Override public void render(GuiGraphics g, int mx, int my, float partial) {
         age += partial;
         float in = FbDraw.ease(age / 26), deep = FbDraw.ease(age / 150);
-        // A agua escurece de cima para baixo.
-        g.fillGradient(0, 0, width, height, SmpQuestHud.alpha(FbFx.mix(0x2C7C92, 0x0C2C40, deep), .93f * in), SmpQuestHud.alpha(FbFx.mix(0x0A3448, 0x01060C, deep), .98f * in));
-        // Raios da superficie, cada vez mais fracos.
-        for (int i = 0; i < 9; i++) {
-            float x = width * (.12f + i * .095f) + 14 * Mth.sin(age * .02f + i * 1.7f), a = .085f * in * (1 - deep * .75f) * (.6f + .4f * Mth.sin(age * .035f + i * 2.3f));
-            for (int k = 0; k < 14; k++) FbDraw.line(g, x + (i - 4) * k * 1.4f, height * k / 20f, x + (i - 4) * (k + 1) * 1.4f, height * (k + 1) / 20f, 9 + k * 2.2f, SmpQuestHud.alpha(0xBFF0F0, Math.max(.017f, a * (1 - k / 14f))));
+        FbMenu.abyss(g, deep, in);
+        // O corpo desce devagar, com os bracos soltos, ate sumir no escuro.
+        sinking(g, in * (1 - FbDraw.ease((age - 190) / 160)), deep);
+        // Bolhas do jogo: sobem do peito e das laterais, balancando.
+        for (int i = 0; i < 40; i++) {
+            float seed = (i * 7919 % 997) / 997f, sp = .5f + seed * 1.1f, rise = (age * sp + seed * 900) % (height + 60), y = height + 20 - rise;
+            boolean own = i < 14 && age < 210;
+            float x = (own ? width * .5f + (seed - .5f) * 46 : (i * 6271 % 991) / 991f * width) + 5 * Mth.sin(age * .06f + i), r = 3 + (i % 4) * 1.6f + (own ? 1 : 0);
+            bubble(g, x, y, r, (own ? .75f : .42f) * in * Math.min(1, (height + 20 - y) / 30) * (1 - .5f * deep));
         }
-        FbDraw.glow(g, width / 2f, -10, 120 * (1 - .4f * deep), 0xD8F8F4, .4f * in * (1 - .6f * deep));
-        for (int i = 0; i < 46; i++) {
-            float seed = (i * 7919 % 997) / 997f, sp = .35f + seed * .9f, y = height + 20 - (age * sp + seed * 900) % (height + 40), x = (i * 6271 % 991) / 991f * width + 6 * Mth.sin(age * .05f + i), r = .7f + seed * 2.1f;
-            FbDraw.ring(g, x, y, r, SmpQuestHud.alpha(0xCFF4F4, .2f * in));
-            FbDraw.ring(g, x - r * .3f, y - r * .3f, r * .35f, SmpQuestHud.alpha(0xFFFFFF, .5f * in));
-        }
-        FbDraw.image(g, "vinheta", -width * .05f, -height * .05f, width * 1.1f, height * 1.1f, 0, in);
         float cy = height * .27f, a = FbDraw.ease((age - 18) / 26);
         FbDraw.center(g, last ? "Seu corpo ficou" : "O mar levou você", FbDraw.PIRATE, width / 2f, cy - 6 * (1 - a), 2.9f, 0xEAF6F2, a, true);
         FbDraw.fit(g, t.getString("c"), FbDraw.SLANT, width / 2f, cy + 33, 1.1f, width * .8f, 0xA9D4D8, FbDraw.ease((age - 34) / 20), true);
@@ -69,6 +65,58 @@ final class FbDeathScreen extends Screen {
             FbDraw.center(g, last ? "Levantar como fantasma" : "Voltar à superfície", FbDraw.PIRATE, width / 2f, y, 1.4f, hot ? FbDraw.GOLD : 0xEAF6F2, ba, true);
         }
         if (leaving >= 0) { leaving += partial; g.fill(0, 0, width, height, SmpQuestHud.alpha(0, FbDraw.ease(leaving / 16))); if (leaving > 18 && leaving < 900) { leaving = 1000; FbNet.up("renascer"); } if (leaving > 1080) leaving = 17; }
+    }
+
+    private static final net.minecraft.resources.ResourceLocation BUBBLE = net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/particle/bubble.png");
+
+    private static void bubble(GuiGraphics g, float x, float y, float r, float a) {
+        if (a < .02f) return;
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.setColor(1, 1, 1, a);
+        g.pose().pushPose();
+        g.pose().translate(x - r, y - r, 0);
+        g.pose().scale(r / 4, r / 4, 1);
+        g.blit(BUBBLE, 0, 0, 0, 0, 8, 8, 8, 8);
+        g.pose().popPose();
+        g.setColor(1, 1, 1, 1);
+    }
+
+    private net.minecraft.client.model.PlayerModel<net.minecraft.client.player.AbstractClientPlayer> wide, slim;
+
+    private void sinking(GuiGraphics g, float a, float deep) {
+        if (a < .03f || minecraft.player == null) return;
+        if (wide == null) {
+            wide = new net.minecraft.client.model.PlayerModel<>(minecraft.getEntityModels().bakeLayer(net.minecraft.client.model.geom.ModelLayers.PLAYER), false);
+            slim = new net.minecraft.client.model.PlayerModel<>(minecraft.getEntityModels().bakeLayer(net.minecraft.client.model.geom.ModelLayers.PLAYER_SLIM), true);
+        }
+        g.flush();
+        var skin = minecraft.player.getSkin();
+        var m = skin.model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM ? slim : wide;
+        m.setAllVisible(true);
+        float t = age * .045f, flow = Mth.sin(t);
+        m.head.xRot = .55f + .08f * flow; m.head.yRot = .12f * Mth.sin(t * .7f); m.head.zRot = .10f * flow;
+        m.rightArm.xRot = -.35f + .10f * flow; m.rightArm.zRot = 2.05f + .13f * Mth.sin(t * .9f);
+        m.leftArm.xRot = -.25f - .10f * flow; m.leftArm.zRot = -1.85f - .13f * Mth.sin(t * .8f + 1);
+        m.rightLeg.xRot = -.30f + .10f * Mth.sin(t * .8f + 2); m.leftLeg.xRot = -.62f - .10f * flow;
+        m.rightLeg.zRot = .10f; m.leftLeg.zRot = -.12f;
+        m.hat.copyFrom(m.head); m.rightSleeve.copyFrom(m.rightArm); m.leftSleeve.copyFrom(m.leftArm); m.rightPants.copyFrom(m.rightLeg); m.leftPants.copyFrom(m.leftLeg); m.jacket.copyFrom(m.body);
+        var p = g.pose();
+        p.pushPose();
+        float size = height * (.36f - .17f * deep) * .5f;
+        p.translate(width * .5f, height * (.18f + .44f * deep), 100);
+        p.scale(size, size, -size);
+        p.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-16 + 5 * flow));
+        p.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-38));
+        p.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180 + 24 + age * .12f));
+        p.translate(0, -.6f, 0);
+        com.mojang.blaze3d.platform.Lighting.setupForEntityInInventory();
+        com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
+        int tint = FbFx.mix(0x9CC8D4, 0x24485A, deep);
+        m.renderToBuffer(p, g.bufferSource().getBuffer(net.minecraft.client.renderer.RenderType.entityTranslucent(skin.texture())), net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, SmpQuestHud.alpha(tint, a));
+        g.flush();
+        com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
+        com.mojang.blaze3d.systems.RenderSystem.disableDepthTest();
+        p.popPose();
     }
 
     private boolean button(double mx, double my) { return FbDraw.over(mx, my, width / 2f - 90, height * .8f - 5, 180, 30); }

@@ -351,16 +351,19 @@ final class SmpLod {
                 y = column.top();
                 under = column.bottom();
             } else if (y < 63) continue;
+            // Ilha de relevo proprio (o vulcao, por exemplo): a coluna ja sabe qual bloco fica por cima.
+            else if (SmpTerrain.custom(src, x, z)) column = SmpTerrain.column(src, x, z);
             var look = look(src.islandBiome(x, z));
             int slope = sky ? 0 : Math.max(Math.abs(heights[j * (N + 1) + i + 1] - y), Math.abs(heights[(j + 1) * (N + 1) + i] - y));
-            int color = column != null && !column.surface().defaultBlockState().is(BlockTags.DIRT) ? color(column.surface().defaultBlockState())
+            int color = column != null && column.top() >= 62 && !column.surface().defaultBlockState().isAir() && !column.surface().defaultBlockState().is(BlockTags.DIRT) ? color(column.surface().defaultBlockState())
                     : look.snow || y > 210 ? 0xE9F0F2 : slope > 7 ? 0x84847F : !sky && y < 66 ? 0xD8CB97 : look.bare >= 0 ? look.bare : look.grass;
             out.top[k] = level(y);
             out.base[k] = level(under);
             out.ground[k] = pack(shade(color, .93 + .12 * hash(x, z)));
             // Arvore solta num campo e palpite: vira so um tom no chao. Copa em relevo apenas onde o bioma e mata fechada.
-            if (look.cover < .5) {
-                if (slope <= 7 && y >= 66 && look.bare < 0) out.ground[k] = pack(shade(mix(color, look.leaves, look.cover * .5), .93 + .12 * hash(x, z)));
+            boolean rock = column != null && !column.surface().defaultBlockState().is(BlockTags.DIRT) && !sky;
+            if (look.cover < .5 || rock) {
+                if (!rock && slope <= 7 && y >= 66 && look.bare < 0) out.ground[k] = pack(shade(mix(color, look.leaves, look.cover * .5), .93 + .12 * hash(x, z)));
                 continue;
             }
             double clump = .5 + .5 * NaturalIslands.noise(71, x / 38., z / 38.);

@@ -397,6 +397,10 @@ public class ModCommands {
                         default -> key;
                     };
                     var site = chart.findSite(mapped);
+                    // "japao", "real dominada" ou "campos" tambem servem.
+                    String bare = mapped.trim().replace(' ', '_').replaceFirst("^(ilha|bioma)_(d[aeo]s?_)?", "");
+                    if (site == null) site = chart.sites().filter(s -> s.definition().id().replaceFirst("^(ilha|bioma)_(d[aeo]s?_)?", "").equals(bare)).findFirst()
+                            .or(() -> chart.sites().filter(s -> bare.length() > 2 && s.definition().id().replace("_", "").contains(bare.replace("_", ""))).findFirst()).orElse(null);
                     if (site == null) {
                         source.sendFailure(Component.literal("§cDestino desconhecido: " + dest));
                         return 0;

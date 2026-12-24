@@ -86,6 +86,15 @@ final class FbLocks {
         return l;
     }
 
+    /** Bau do patio de testes, ja trancado. */
+    static void trial(ServerLevel level, BlockPos at) {
+        var be = level.getBlockEntity(at);
+        if (be == null) return;
+        var l = be.getData(TYPE);
+        l.teeth = 1 + level.random.nextInt(0xFFFE); l.pins = 4;
+        be.setData(TYPE, l); be.setChanged();
+    }
+
     @SubscribeEvent static void placed(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof ServerPlayer)) return;
         var be = level.getBlockEntity(event.getPos());

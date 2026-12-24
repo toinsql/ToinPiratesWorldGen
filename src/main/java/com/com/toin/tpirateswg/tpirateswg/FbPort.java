@@ -98,6 +98,11 @@ final class FbPort {
             } catch (Exception e) { LogUtils.getLogger().error("Navio {} ignorado", id, e); }
         });
         own(server);
+        try {
+            // O navio que aparece no menu: o maior dos construidos pelo autor. Sem nenhum, o menu monta o galeao do porto.
+            var all = OWN.values().stream().map(Own::hull).filter(java.util.Objects::nonNull).max(java.util.Comparator.comparingInt(h -> h.blocks.size())).orElse(null);
+            if (all != null) NbtIo.writeCompressed(model(all), FMLPaths.CONFIGDIR.get().resolve(tpirateswg.MODID).resolve("menu_navio.nbt"));
+        } catch (Exception e) { LogUtils.getLogger().warn("Navio do menu nao gravado: {}", e.toString()); }
         LogUtils.getLogger().info("Porto: {} navios fixos, {} especiais", FIXED.size(), SPECIAL.size());
     }
 
@@ -197,7 +202,28 @@ final class FbPort {
     private static BlockPos pos(JsonArray a) { return new BlockPos(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt()); }
 
     private static Hull recipe(MinecraftServer server, String id, JsonObject o) {
-        var t = server.getStructureManager().get(ResourceLocation.parse(o.get("modelo").getAsString())).orElse(null);
+        return recipe(server.getStructureManager().get(ResourceLocation.parse(o.get("modelo").getAsString())).orElse(null), id, o);
+    }
+
+    /** O navio do menu, em blocos, sem mundo aberto: o do autor guardado na ultima partida, ou o galeao lido do mod instalado. */
+    static CompoundTag menuShip(String name) throws java.io.IOException {
+        var kept = FMLPaths.CONFIGDIR.get().resolve(tpirateswg.MODID).resolve("menu_navio.nbt");
+        if (name == null && Files.exists(kept)) return NbtIo.readCompressed(kept, NbtAccounter.create(64L << 20));
+        try (var in = FbPort.class.getResourceAsStream("/data/tpirateswg/navios/" + (name == null ? "galeao" : name) + ".json")) {
+            var o = JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            var id = ResourceLocation.parse(o.get("modelo").getAsString());
+            var mod = net.neoforged.fml.ModList.get().getModFileById(id.getNamespace());
+            if (mod == null) return null;
+            var file = mod.getFile().findResource("data/" + id.getNamespace() + "/structure/" + id.getPath() + ".nbt");
+            if (!Files.exists(file)) return null;
+            var t = new StructureTemplate();
+            try (var raw = Files.newInputStream(file)) { t.load(BuiltInRegistries.BLOCK.asLookup(), NbtIo.readCompressed(raw, NbtAccounter.create(64L << 20))); }
+            var hull = recipe(t, "galeao", o);
+            return hull == null ? null : model(hull);
+        }
+    }
+
+    private static Hull recipe(StructureTemplate t, String id, JsonObject o) {
         if (t == null) { LogUtils.getLogger().warn("Navio {} sem o mod do casco {}", id, o.get("modelo")); return null; }
         var map = cells(t);
         for (var r : o.getAsJsonArray("tira")) { var a = r.getAsJsonArray(); for (int x = a.get(0).getAsInt(); x <= a.get(3).getAsInt(); x++) map.remove(new BlockPos(x, a.get(1).getAsInt(), a.get(2).getAsInt())); }

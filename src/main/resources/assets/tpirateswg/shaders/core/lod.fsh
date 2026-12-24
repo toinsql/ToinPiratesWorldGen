@@ -15,6 +15,7 @@ uniform sampler2D SceneDepth;
 uniform mat4 Seen;            // camera do jogo e a inversa
 uniform mat4 Unseen;
 uniform float Rim;            // passe da emenda: so o fio de pixels entre a agua de verdade e o vazio
+uniform float Dusk;           // sol baixo: a agua fica laranja e nao pode ser confundida com sargaco
 uniform float Edge;           // onde a agua de verdade termina; zero = nao ha o que copiar
 
 out vec4 fragColor;
@@ -32,7 +33,7 @@ vec4 water(vec2 dir, float at) {
     float off = abs(back.y / back.w - rel.y);
     vec3 seen = textureLod(Scene, uv, 0.0).rgb;
     // Sargaco e folha flutuante nao sao agua: sem isto apareceriam espelhados no mar de longe.
-    float plant = smoothstep(0.02, 0.10, seen.g - seen.b);
+    float plant = smoothstep(0.02, 0.10, seen.g - seen.b) * (1.0 - Dusk);
     return vec4(seen, rim.x * rim.y * (1.0 - smoothstep(2.5, 5.0, off)) * (1.0 - plant));
 }
 

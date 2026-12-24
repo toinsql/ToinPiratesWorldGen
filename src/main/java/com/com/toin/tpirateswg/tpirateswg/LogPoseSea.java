@@ -17,6 +17,16 @@ enum LogPoseSea {
         this.spritePrefix = spritePrefix;
     }
 
+    static LogPoseSea at(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+        // No atlas do SMP os mares sao maiores que no mundo antigo.
+        if (level instanceof net.minecraft.server.level.ServerLevel l && l.getChunkSource().getGenerator() instanceof NaturalChunkGenerator g && g.naturalBiomes().chart() != null) {
+            int edge = g.naturalBiomes().chart().atlas.barrier();
+            return pos.getZ() < -edge ? LARIMAR : pos.getZ() > edge ? HELIOTROPIO : SALMOURA;
+        }
+        for (var sea : values()) if (sea.contains(pos.getZ())) return sea;
+        return SALMOURA;
+    }
+
     boolean contains(int z) {
         return z >= minZ && z <= maxZ;
     }

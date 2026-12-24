@@ -27,6 +27,9 @@ final class FbBookScreen extends Screen {
 
     private float age, turned = 99, left, top;
     private int flip = 1, page, color, sign;
+    /** O que estava aberto antes da folha virar. */
+    private int fromTab, fromPage;
+    private static final float TURN = 13;
     private EditBox name;
     /** Areas clicaveis do quadro atual. */
     private record Hot(float x, float y, float w, float h, Runnable run) {}
@@ -57,12 +60,13 @@ final class FbBookScreen extends Screen {
 
     private void open(int n) {
         if (n == tab && page == 0) return;
-        flip = n > tab ? 1 : -1;
+        if (turned < TURN) return;
+        flip = n > tab ? 1 : -1; fromTab = tab; fromPage = page;
         tab = n; page = 0; turned = 0;
         FbDraw.sound(SoundEvents.BOOK_PAGE_TURN, .9f + (float) Math.random() * .2f, 1);
     }
 
-    private void leaf(int by, int pages) { int n = Mth.clamp(page + by, 0, pages - 1); if (n != page) { flip = by; page = n; turned = 0; FbDraw.sound(SoundEvents.BOOK_PAGE_TURN, 1.1f, 1); } }
+    private void leaf(int by, int pages) { int n = Mth.clamp(page + by, 0, pages - 1); if (n != page && turned >= TURN) { flip = by; fromTab = tab; fromPage = page; page = n; turned = 0; FbDraw.sound(SoundEvents.BOOK_PAGE_TURN, 1.1f, 1); } }
 
     @Override public void render(GuiGraphics g, int mx, int my, float partial) {
         age += partial;
@@ -84,18 +88,64 @@ final class FbBookScreen extends Screen {
             hots.add(new Hot(x, top - 16, 46, 20, () -> open(n)));
         }
         FbDraw.image(g, "livro", left, top, 300, 190, 0xFFFFFF, in);
-        switch (tab) { case 0 -> horizon(g, mx, my); case 1 -> roles(g); case 2 -> story(g, mx, my); case 3 -> crew(g, mx, my, partial); default -> diary(g, mx, my); }
+        if (turned >= TURN) spread(g, mx, my, partial);
+        else turning(g, FbDraw.ease(turned / TURN));
         name.visible = tab == 3 && !data.contains("bando");
         if (!name.visible) name.setFocused(false);
-        // Folha virando.
-        if (turned < 9) {
-            float k = turned / 9, a = FbDraw.ease(k), x0 = left + 150, w = 136 * Mth.cos(a * Mth.PI) * flip;
-            float lx = Math.min(x0, x0 + w), rx = Math.max(x0, x0 + w);
-            FbDraw.rect(g, lx, top + 8 - 5 * Mth.sin(a * Mth.PI), rx, top + 182 - 5 * Mth.sin(a * Mth.PI), SmpQuestHud.alpha(0xE9D6AC, 1));
-            FbDraw.rect(g, w > 0 ? rx - 7 : lx, top + 8 - 5 * Mth.sin(a * Mth.PI), w > 0 ? rx : lx + 7, top + 182 - 5 * Mth.sin(a * Mth.PI), SmpQuestHud.alpha(0x6A4A2A, .25f));
-        }
         p.popPose();
         if (tip != null) g.renderTooltip(font, font.split(tip, 180), mx, my);
+    }
+
+    private void spread(GuiGraphics g, int mx, int my, float partial) {
+        switch (tab) { case 0 -> horizon(g, mx, my); case 1 -> roles(g); case 2 -> story(g, mx, my); case 3 -> crew(g, mx, my, partial); default -> diary(g, mx, my); }
+    }
+
+    /** Uma metade do livro, de antes ou de depois, recortada em x0..x1 e espremida contra a lombada quando esta na folha que gira. */
+    private void half(GuiGraphics g, boolean before, float x0, float x1, float squash, float lift) {
+        if (x1 - x0 < .5f) return;
+        int t = tab, n = page;
+        if (before) { tab = fromTab; page = fromPage; }
+        g.enableScissor(Math.round(x0), (int) top - 10, Math.round(x1), (int) top + 200);
+        var p = g.pose();
+        p.pushPose();
+        if (squash < 1) { p.translate(left + 150, -lift, 12); p.scale(squash, 1, 1); p.translate(-left - 150, 0, 0); }
+        FbDraw.image(g, "livro", left, top, 300, 190, 0xFFFFFF, 1);
+        spread(g, -999, -999, 0);
+        p.popPose();
+        g.flush();
+        g.disableScissor();
+        tab = t; page = n;
+    }
+
+    /** A folha leva a pagina velha embora e traz a nova no verso: nada muda antes de a folha passar por cima. */
+    private void turning(GuiGraphics g, float k) {
+        var links = List.copyOf(hots);
+        float mid = left + 150, c = Mth.cos(k * Mth.PI), w = 146, edge = mid + w * c * flip, lift = 6 * Mth.sin(k * Mth.PI), wide = Math.max(.02f, Math.abs(c));
+        boolean first = c > 0;
+        if (flip > 0) {
+            half(g, true, left - 4, first ? mid : edge, 1, 0);
+            half(g, false, first ? edge : mid, left + 304, 1, 0);
+            half(g, first, Math.min(mid, edge), Math.max(mid, edge), wide, lift);
+        } else {
+            half(g, false, left - 4, first ? edge : mid, 1, 0);
+            half(g, true, first ? mid : edge, left + 304, 1, 0);
+            half(g, first, Math.min(mid, edge), Math.max(mid, edge), wide, lift);
+        }
+        // Luz do papel dobrando e sombra que a folha joga na pagina de baixo.
+        var p = g.pose();
+        p.pushPose();
+        p.translate(0, 0, 14);
+        float a = Mth.sin(k * Mth.PI), side = edge > mid ? 1 : -1;
+        for (int i = 0; i < 12; i++) {
+            float x0 = mid + (edge - mid) * i / 12, x1 = mid + (edge - mid) * (i + 1) / 12;
+            FbDraw.rect(g, Math.min(x0, x1), top + 6 - lift, Math.max(x0, x1), top + 184 - lift, SmpQuestHud.alpha(i < 5 ? 0x2A1608 : 0xFFF3D2, a * (i < 5 ? .20f * (5 - i) / 5 : .16f * (i - 4) / 7)));
+            float s0 = edge + side * i * 1.6f;
+            FbDraw.rect(g, Math.min(s0, s0 + side * 1.6f), top + 7, Math.max(s0, s0 + side * 1.6f), top + 183, SmpQuestHud.alpha(0x2A1608, a * .26f * (1 - i / 12f)));
+        }
+        p.popPose();
+        hots.clear();
+        hots.addAll(links);
+        tip = null;
     }
 
     private float lx() { return left + 20; }
@@ -115,29 +165,27 @@ final class FbBookScreen extends Screen {
     private void horizon(GuiGraphics g, int mx, int my) {
         var me = FbPerson.mine;
         var title = me.title();
-        float x = lx(), y = top + 15, w = 116, h = 92, now = FbClient.clock() + age % 1;
+        float x = lx(), y = top + 15, w = 116, h = 92;
         // 0 na noite do naufrago, 1 com o sol inteiro no alto.
         double total = me.total();
         int o = title.ordinal();
         double to = o + 1 < Title.values().length ? Title.values()[o + 1].need : title.need + 1400;
         float sun = (float) Math.min(1, (o + Math.min(1, (total - title.need) / (to - title.need))) / 6);
         sun *= FbDraw.ease((age - 4) / 40);
-        float sea = y + h * .66f, sy = sea + 13 - sun * 62, cx = x + w / 2;
-        int skyTop = tone(sun, 0x070B1C, 0x1E2C58, 0x3E78B4), skyLow = tone(sun, 0x141C3A, 0xE0794A, 0xF6D898), water = tone(sun, 0x0A1226, 0x3A4468, 0x2C7E9A);
         FbDraw.rect(g, x - 2, y - 2, x + w + 2, y + h + 2, 0xFF4A2E1E);
         FbDraw.rect(g, x - 1, y - 1, x + w + 1, y + h + 1, 0xFFC79A54);
-        g.enableScissor((int) x, (int) y, (int) (x + w), (int) (y + h));
-        int bands = 24;
-        for (int i = 0; i < bands; i++) FbDraw.rect(g, x, y + (sea - y) * i / bands, x + w, y + (sea - y) * (i + 1) / bands + .2f, 0xFF000000 | FbFx.mix(skyTop, skyLow, (float) Math.pow(i / (bands - 1f), 1.5)));
-        for (int i = 0; i < 34; i++) { float a = (1 - sun * 1.5f) * (.4f + .4f * Mth.sin(now * .08f + i * 2)); if (a > .03f) { float px = x + (i * 7919 % 997) / 997f * w, py = y + (i * 6271 % 991) / 991f * h * .5f; FbDraw.rect(g, px, py, px + .6f, py + .6f, SmpQuestHud.alpha(0xFFF4DC, a)); } }
-        FbDraw.glow(g, cx, sy, 40, tone(sun, 0xB06A48, 0xFFB060, 0xFFF0C0), .5f + .3f * sun);
-        FbDraw.ring(g, cx, sy, 11, 0xFF000000 | tone(sun, 0xC8603A, 0xFFC060, 0xFFF6D0));
-        FbDraw.ring(g, cx, sy, 8.5f, 0xFF000000 | tone(sun, 0xDC7A48, 0xFFD890, 0xFFFFF0));
-        for (int i = 0; i < 16; i++) FbDraw.rect(g, x, sea + i * (y + h - sea) / 16, x + w, sea + (i + 1) * (y + h - sea) / 16 + .2f, 0xFF000000 | FbFx.mix(FbFx.mix(water, skyLow, .3f), FbFx.mix(water, 0x040810, .45f), i / 15f));
-        for (int i = 0; i < 14; i++) { float yy = sea + 1 + i * 2.2f, ww = (4 + i * 1.7f) * (.7f + .3f * Mth.sin(now * .11f + i * 1.9f)); FbDraw.rect(g, cx - ww + Mth.sin(now * .05f + i), yy, cx + ww, yy + .8f, SmpQuestHud.alpha(tone(sun, 0xD08050, 0xFFC880, 0xFFF4C8), (.25f + .5f * sun) * (1 - i / 16f))); }
-        // O navio cresce com o nome: do bote ao veleiro.
-        ship(g, x + 26 + 3 * Mth.sin(now * .02f), sea + 7 + .7f * Mth.sin(now * .07f), .55f + o * .11f, o, FbFx.mix(0x05070E, 0x2A1C18, sun));
-        g.disableScissor();
+        g.flush();
+        // O mar do proprio jogo: anoitecido para o naufrago, dia claro para a lenda. O navio cresce com o nome.
+        int id = FbMenu.picture(sun * 2, o < 2 ? "chalupa" : o < 4 ? "nau" : o < 6 ? "galera" : "galeao");
+        if (id != 0) {
+            com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(0, id);
+            com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader);
+            com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1, 1, 1, 1);
+            var m = g.pose().last().pose();
+            var b = com.mojang.blaze3d.vertex.Tesselator.getInstance().begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX);
+            b.addVertex(m, x, y + h, 0).setUv(0, 0); b.addVertex(m, x + w, y + h, 0).setUv(1, 0); b.addVertex(m, x + w, y, 0).setUv(1, 1); b.addVertex(m, x, y, 0).setUv(0, 1);
+            com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(b.buildOrThrow());
+        }
         // Embaixo do quadro: rosto, nome e titulo.
         var mc = minecraft;
         FbDraw.rect(g, x - 1, y + h + 7, x + 25, y + h + 33, 0xFF4A2E1E);
@@ -170,26 +218,6 @@ final class FbBookScreen extends Screen {
             "Cresce ao criar e montar o que nunca montou. Dá alcance e mineração mais rápida.",
             "Cresce com tesouros, cadeados e furtos. Dá sorte, passo furtivo e mão leve.",
             "Cresce ao negociar com gente e portos diferentes. Baixa os preços."};
-
-    private static int tone(float k, int a, int b, int c) { return k < .5f ? FbFx.mix(a, b, k * 2) : FbFx.mix(b, c, k * 2 - 1); }
-
-    private static void ship(GuiGraphics g, float x, float y, float s, int grade, int c) {
-        var p = g.pose();
-        p.pushPose();
-        p.translate(x, y, 0);
-        p.scale(s, s, 1);
-        int k = 0xFF000000 | c;
-        for (int i = 0; i < 6; i++) FbDraw.rect(g, -14 + i * .9f, -5 + i, 13 - i * 1.3f, -4 + i, k);
-        FbDraw.line(g, 11, -5, 18, -9, 1, k);
-        if (grade > 0) for (int m = 0; m < Math.min(3, 1 + grade / 2); m++) {
-            float mx = m == 0 ? -1 : m == 1 ? -9 : 7, mh = m == 0 ? 25 : 19;
-            FbDraw.rect(g, mx - .5f, -5 - mh, mx + .5f, -5, k);
-            int sails = grade >= 3 ? 3 : 2;
-            for (int i = 0; i < sails; i++) { float sy = -4 - mh + 2 + i * (mh - 6) / sails, sw = 4.2f + i * 1.3f; for (int j = 0; j < 5; j++) FbDraw.rect(g, mx - sw + .3f * j, sy + j, mx + sw + (float) Math.sin(j / 4f * Math.PI) * 1.4f, sy + j + 1, k); }
-            if (grade >= 4) FbDraw.rect(g, mx, -7 - mh, mx + 5, -5 - mh, k);
-        }
-        p.popPose();
-    }
 
     // ---- Funcoes ------------------------------------------------------------------------------------------------
 

@@ -63,8 +63,8 @@ public final class SmpClimateClient {
         stars = ease(stars, c.stars(x, z, now, day), .01f);
         glow = ease(glow, c.glow(x, z, now, own ? shown : day), .01f);
         rainbow = ease(rainbow, own ? 0 : c.rainbow(x, z, now, day), .004f);
-        level.setRainLevel(rain);
-        level.setThunderLevel(thunder);
+        level.setRainLevel(Math.max(rain, FbJuice.rain));
+        level.setThunderLevel(Math.max(thunder, FbJuice.thunder));
         flash = Math.max(0, flash - .12f);
         if (glow > .1f) tide(level, eye);
         if (stars > .3f && RANDOM.nextInt(4) == 0 && level.canSeeSky(mc.player.blockPosition()))
