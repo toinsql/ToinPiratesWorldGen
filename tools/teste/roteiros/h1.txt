@@ -24,6 +24,11 @@ junto
 espera 600
 mede mar_mellow 8 8
 foto h_mar
+op gamerule doDaylightCycle true
+espera 40
+foto h_mar_solto
+op gamerule doDaylightCycle false
+op time set 3000
 baratie 0 7 -12 0 11 0
 junto
 espera 600

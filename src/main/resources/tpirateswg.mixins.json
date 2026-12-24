@@ -4,6 +4,9 @@
   "package": "com.com.toin.tpirateswg.tpirateswg.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "CarvedChunkMixin",
+    "LeanTemplatesMixin",
+    "SpentNoiseMixin",
     "BackSlotMixin",
     "ArrivalChunkMixin",
     "ArrivalLifeMixin",
@@ -74,6 +77,7 @@
     "BackSlotScreenMixin",
     "HullBoxesMixin",
     "HullPlaneMixin",
+    "LightFlywheelMixin",
     "ModelPartNameMixin",
     "WindAlwaysMixin",
     "DeepSeasButtonMixin",

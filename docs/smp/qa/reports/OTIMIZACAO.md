@@ -4,23 +4,25 @@ Máquina das medições: Ryzen 5 5600G com vídeo integrado Vega, 16 GB, 1920×1
 
 ## Antes e depois, nas mesmas cenas
 
-Base: JAR de 23/12, 6 GB para o Java, visão 10. Leve: conjunto novo do pacote para PC fraco, 3.500 MB, visão 8. TABELA_MEDIO
+Base: JAR de 23/12, 6 GB para o Java, visão 10. Leve: conjunto novo do pacote para PC fraco, 3.500 MB, visão 8. Médio: a mesma visão 10 da base, com a cara de sempre, 3.500 MB.
 
-| Cena | Quadros na base | Quadros no Leve | COL_MEDIO | 1 % piores: base → Leve | Tique do servidor: base → Leve |
+| Cena | Quadros na base | Quadros no Leve | Quadros no Médio | 1 % piores: base → Leve | Tique do servidor: base → Leve |
 |---|---|---|---|---|---|
-| Menu | 6,6 | **59,6** (travado em 60 pelo jogo) | M_menu | 0,5 → 45 | – |
-| Mar, logo ao abrir o jogo | 18,2 | **50,2** | M_mar | 0,2 → 17 | 22,6 → 25,2 ms |
-| Mar, jogo aquecido | – | **88,8** | M_mar_quente | – → 31 | – → 17,3 ms |
-| Reino Central | 51,4 | **119,2** | M_reino | 17 → 47 | 35,5 → 10,1 ms |
-| Ilha Real Dominada | 33,4 | **110,7** | M_dominada | 12 → 39 | 108,8 → 16,6 ms |
-| Ilha do Japão | 38,5 | **110,1** | M_japao | 11 → 49 | 51,9 → 15,1 ms |
-| Árvore da Vida | 75,4 | **132,1** | M_arvore | 17 → 41 | 25,0 → 18,2 ms |
-| Baratiê | 30,7 | **111,6** | M_baratie | 12 → 34 | 41,9 → 26,2 ms |
-| Porto Celeste | 65,6 | **124,7** | M_porto | 23 → 43 | 25,5 → 15,9 ms |
-| Inferno | 111,3 | **233,6** | M_inferno | 39 → 78 | 27,1 → 12,0 ms |
-| Tempestade à noite | 36,1 | **87,1** | M_tempestade | 12 → 32 | 39,6 → 17,1 ms |
+| Menu | 6,6 | **59,6** (travado em 60 pelo jogo) | 59,6 | 0,5 → 45 | – |
+| Mar, logo ao abrir o jogo | 18,2 | **50,2** | 38,3 | 0,2 → 17 | 22,6 → 25,2 ms |
+| Mar, jogo aquecido | – | **88,8** | **88,1** | – → 31 | – → 17,3 ms |
+| Reino Central | 51,4 | **119,2** | **108,7** | 17 → 47 | 35,5 → 10,1 ms |
+| Ilha Real Dominada | 33,4 | **110,7** | **105,7** | 12 → 39 | 108,8 → 16,6 ms |
+| Ilha do Japão | 38,5 | **110,1** | **98,1** | 11 → 49 | 51,9 → 15,1 ms |
+| Árvore da Vida (câmera dentro do tronco, nas três) | 75,4 | **132,1** | **115,2** | 17 → 41 | 25,0 → 18,2 ms |
+| Baratiê | 30,7 | **111,6** | **109,6** | 12 → 34 | 41,9 → 26,2 ms |
+| Porto Celeste | 65,6 | **124,7** | **126,7** | 23 → 43 | 25,5 → 15,9 ms |
+| Inferno | 111,3 | **233,6** | **190,6** | 39 → 78 | 27,1 → 12,0 ms |
+| Tempestade à noite | 36,1 | **87,1** | **82,8** | 12 → 32 | 39,6 → 17,1 ms |
 
 Num servidor dedicado, com 2.500 MB no jogo e os dois programas no mesmo PC, a rua da Dominada ficou em 97 a 101 quadros e o servidor em 25 ms por tique.
+
+No Médio, os 1 % piores ficaram entre 31 e 59 quadros nas cenas aquecidas, e o tique do servidor entre 13,7 e 25,7 ms.
 
 **Ao abrir o jogo**, os dois primeiros minutos rendem metade: o Java ainda está compilando o pacote. Isso não some, só encurta.
 
@@ -46,9 +48,50 @@ Num servidor dedicado, com 2.500 MB no jogo e os dois programas no mesmo PC, a r
 | Receitas liberadas uma a uma pelo Quark na primeira entrada, cada uma percorrendo todas as conquistas | `UnlockIndexMixin` + `RecipeUnlockedMixin`: índice por receita, mesmos prêmios | 3,5 s de servidor parado | some da lista de paradas |
 | Conquistas filtradas pelo ProgressiveStages comparando todas com todas | `HiddenAdvancementsMixin`: conjunto no lugar da lista | 2 s parado na entrada | some da lista; entrada inteira 4,5 → 2,3 s |
 | Água marcada na geração recalculada toda de uma vez quando a ilha entra em jogo | `StillWaterMixin`: fonte cercada fica quieta; o resto corre nos 3 s seguintes, com a mesma conta | 60 % do servidor na chegada; 17,3 s de atraso | some da lista; 2,0 s de atraso |
-| Sable perguntando a forma de cada peça na posição (0,0,0) do mundo; a verga do navio olha os vizinhos e obrigava a gerar o centro do Reino na hora | `LoneShapeMixin`: pergunta a um mundo vazio | parada de 8 s ao construir navio longe do Reino | VER_FORMA |
-| Mundo e jogador gravados em pedaços de 8 KB, cada um esperando o disco | `OneWriteMixin`: um pedaço só, com a mesma confirmação do disco | parada de 2,2 s ao salvar | VER_SALVAR |
+| Sable perguntando a forma de cada peça na posição (0,0,0) do mundo; a verga do navio olha os vizinhos e obrigava a gerar o centro do Reino na hora | `LoneShapeMixin`: pergunta a um mundo vazio | parada de 8 s ao construir navio longe do Reino | some da lista |
+| Mundo e jogador gravados em pedaços de 8 KB, cada um esperando o disco | `OneWriteMixin`: um pedaço só, com a mesma confirmação do disco | parada de 2,2 s ao salvar | some da lista |
+| Mar recortado em volta do casco: cada pedaço de água olhava todas as caixas do navio, em cada camada de espuma | `HullBoxesMixin` + `FbHullBoxes`: caixas separadas por quadrados de 2 blocos; `HullPlaneMixin`: dispensa seis raízes por corte. Recorte comparado em 200 mil pedaços: zero diferenças | 35 quadros no convés | 40 a 45 |
+| Flywheel (rodas e eixos do Create) no modo `indirect`, pesado para o vídeo integrado assim que há peça mecânica no navio | `LightFlywheelMixin`: no automático, vídeo integrado usa `flywheel:instancing`; placa própria e escolha manual ficam como estão. Fotos comparadas: mesma imagem | 19 a 21 ms de vídeo por quadro | 5,7 ms |
 | Osso de animação procurado por nome no modelo inteiro, todo quadro | `ModelPartNameMixin`: a primeira busca vale para sempre | 2,5 % do quadro no mar | 0 |
+
+## Navio e Divindade
+
+Convés da Nau (1.074 blocos), mar aberto, conjunto Médio, 3.500 MB, jogo aquecido.
+
+| | Antes | Depois |
+|---|---|---|
+| Quadros por segundo | 35,9 | **52 a 54** |
+| 1 % piores | 23 | 26 a 29 |
+| Processador por quadro | 21,3 ms | 14,3 a 14,8 ms |
+| Vídeo por quadro | 20,9 ms | 5,7 ms |
+
+**A meta de 60 não foi alcançada no convés de navio grande.** O que sobra é cálculo do próprio Sable Seas: mar em volta do casco (6 ms), pano das velas simulado 60 vezes por segundo (2 ms) e o tique do cliente (4 ms), em pedaços de menos de 5 % cada. Baixar mais exige ondas ou velas mais pobres, e o autor pediu para não deixar feio. O conjunto Leve quase não muda essa cena, porque o peso está perto do barco.
+
+Divindade (Médio, 3.500 MB, uma medida por palco, antes dos dois ajustes acima): luta 50,7; dilúvio 61,3; fim do mundo 83,6; espaço 97,0.
+
+## Memória em viagem longa
+
+Navegação de uns 20 minutos entre Dominada, Japão, Baratiê e mar aberto, sempre por trechos novos. Com 3.000 MB o jogo **estourava** no mesmo ponto, duas vezes seguidas: a memória saltava centenas de MB em cinco segundos e tudo parava. O retrato da memória mostrou três causas, todas corrigidas no mod:
+
+| Causa | Antes | Depois |
+|---|---|---|
+| Castelos do When Dungeons Arise com 1,2 e 1,35 milhão de blocos num arquivo só, lidos e convertidos inteiros quando o jogador chega perto (`FbTemplates`) | mais de 500 MB para abrir um | menos de 300 MB contando o próprio Java; lista pronta com uns 24 MB |
+| Conversor de estruturas antigas, que guardava as contas para sempre (`FbOldPieces`, só com até 4,5 GB para o Java) | uns 200 MB presos | uns 45 MB depois de um a dois minutos parado |
+| Contas de relevo guardadas em pedaços de mapa já escavados (`CarvedChunkMixin`) | presas até o pedaço ficar pronto | soltas ao fim das cavernas |
+
+Prova de que nada mudou: as **8.244 estruturas** de todos os mods foram lidas pelos dois caminhos e comparadas bloco a bloco. Zero diferenças, e a leitura caiu de 37,7 para 24,7 s. Isso também alivia o servidor pago.
+
+Depois, com os mesmos **3.000 MB** (500 a menos que o pacote dá ao PC de 8 GB), 18 minutos de mundo sem estouro, sem queda e sem parada fora da entrada no mundo e das ordens do próprio teste:
+
+| Volta | Dominada | Japão | Baratiê | Memória viva | Processo |
+|---|---|---|---|---|---|
+| 1 | 67,8 | 90,8 | 94,5 | 2002 MB | 5855 MB |
+| 2 | 97,5 | 110,2 | 115,4 | 2013 MB | 5829 MB |
+| 3 | 111,0 | 119,5 | 110,1 | 2124 MB | 5797 MB |
+| 4 | 103,7 | 116,2 | 102,1 | 2289 MB | 5786 MB |
+| 5 | 127,9 | 110,7 | 114,6 | 2379 MB | 5833 MB |
+
+Pior quadro das 15 medidas: 68 ms. A memória viva oscila com os castelos gigantes por perto e volta a cair; não é vazamento.
 
 ## Mapa pronto: `/pirates preparar`
 
@@ -98,7 +141,7 @@ Pasta da instância do autor: a do Prism chamada `pirata aiai novo`. Fechar o Pr
 | `minecraft/floodborn/atualizador.jar` | trocar pelo novo | `FLOODBORN/atualizador.jar` |
 | `minecraft/config/spark/config.json` | criar ou editar | `"backgroundProfiler": false` |
 | `instance.cfg`, chave `OverrideMemory` | conferir | `true` |
-| `instance.cfg`, chave `MaxMemAlloc` | trocar | `6000` neste PC de 16 GB (4500 em 12 GB, MEM8 em 8 GB) |
+| `instance.cfg`, chave `MaxMemAlloc` | trocar | `6000` neste PC de 16 GB (4500 em 12 GB, 3500 em 8 GB) |
 | `instance.cfg`, chave `OverrideJavaArgs` | trocar | `true` |
 | `instance.cfg`, chave `JvmArgs` | trocar | `"-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:ReservedCodeCacheSize=512m -XX:G1HeapRegionSize=4M -XX:G1NewSizePercent=20 -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=40 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=20 -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem"` |
 

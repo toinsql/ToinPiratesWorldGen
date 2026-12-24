@@ -1,0 +1,34 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+perfil_video LEVE
+espera 200
+abre lag
+dentro
+espera 100
+fecha
+shader 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op effect give Dev saturation infinite 1 true
+op weather clear 100000
+pilares 0
+junto
+espera 200
+barco 1
+junto
+espera 60
+conves 5
+junto
+espera 600
+mede lv_frio 2 8
+espera 701
+foto n6_1
+mede lv_navio 2 10
+foto n6_2
+estado
+sai

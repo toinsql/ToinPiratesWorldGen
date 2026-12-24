@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /** Tres conjuntos de opcoes de video. O primeiro sai sozinho na primeira abertura do pacote, pelo video e pela memoria do PC; depois quem manda e a pessoa. */
-final class FbProfile {
+public final class FbProfile {
     enum Kind {
         LEVE("Leve", 8, 5, 1, 2, .75, false, ParticleStatus.DECREASED, GraphicsStatus.FAST, "MEDIUM"),
         MEDIO("Médio", 10, 6, 2, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "HIGH"),
@@ -54,9 +54,13 @@ final class FbProfile {
     /** Ate 12 GB e sempre Leve. Com mais, video integrado fica no Medio e placa propria no Bonito. */
     static Kind fit(long megas, String card) {
         if (megas < 12_500) return Kind.LEVE;
+        return own(card) ? Kind.BONITO : Kind.MEDIO;
+    }
+
+    /** Placa de video propria, e nao o video que vem dentro do processador. */
+    public static boolean own(String card) {
         var c = card.toLowerCase(Locale.ROOT);
-        boolean own = c.contains("geforce") || c.contains("rtx") || c.contains("gtx") || c.contains("quadro") || c.contains("radeon rx") || c.contains("radeon pro") || c.contains("arc(tm) a") || c.contains("arc(tm) b") || c.contains("arc a") || c.contains("arc b");
-        return own ? Kind.BONITO : Kind.MEDIO;
+        return c.contains("geforce") || c.contains("rtx") || c.contains("gtx") || c.contains("quadro") || c.contains("radeon rx") || c.contains("radeon pro") || c.contains("arc(tm) a") || c.contains("arc(tm) b") || c.contains("arc a") || c.contains("arc b");
     }
 
     static void apply(Kind k) {

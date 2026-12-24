@@ -1,0 +1,49 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+espera 120
+abre lag
+dentro
+espera 100
+fecha
+shader 0
+opcao dist 10
+opcao sim 12
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning true
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+tecla key.jump 1
+espera 2
+tecla key.jump 0
+espera 4
+tecla key.jump 1
+espera 2
+tecla key.jump 0
+op weather clear 100000
+vila ilha_do_japao 0 -22 4
+olha 0 4
+junto
+espera 400
+memoria a
+mar 1600 -4700
+junto
+espera 100
+memoria b
+espera 100
+memoria c
+espera 200
+memoria d
+baratie 0 7 -12 0 11 0
+junto
+espera 200
+memoria e
+espera 400
+memoria f
+mede fim 2 6
+estado
+sai

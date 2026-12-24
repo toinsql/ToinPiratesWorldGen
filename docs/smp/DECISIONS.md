@@ -7,6 +7,8 @@
 6. **Java:** o atualizador põe os argumentos medidos uma única vez, só onde a pessoa não escreveu os dela. ZGC foi recusado: com 3.500 MB o jogo caiu para 2,5 quadros. Medir sempre no Java da Microsoft que o Prism usa, porque o GraalVM demora mais a aquecer e engana.
 7. **Mapa pronto** é comando de operador (`/pirates preparar`). O mapa inteiro nunca foi rodado, por ordem do autor.
 8. **Bichos longe** pensam em passo lento a partir de 48 blocos e mais lento a partir de 96. Quem está perto, luta, cai, queima, tem dono, leva alguém ou é chefe não muda; idade, sumiço e ovos seguem o relógio normal.
+9. **Flywheel no automático** usa `flywheel:instancing` em vídeo integrado (`LightFlywheelMixin`): mesma imagem e um quarto do custo de vídeo no convés. Placa própria e escolha manual não mudam. Arquivo `-client` do pacote só entra em instalação nova, por isso a escolha está no mod.
+10. **Navio grande** ficou em 52 a 54 quadros no PC de teste. Não empobrecer ondas nem velas para chegar a 60 sem o autor pedir.
 
 
 **Mundo vivo: gente, missões, clima local, mares, pesca, mapas e atmosfera · decisão do autor · 23/12/2026.** Vale em mundo SMP novo (`islets: true`).

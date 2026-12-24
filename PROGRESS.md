@@ -2021,3 +2021,14 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Confiança do navio:** nível 4 lido no jogo depois da travessia, no mesmo navio.
 - **Não testado:** dois jogadores ao mesmo tempo e servidor dedicado com o pacote inteiro (este entra na otimização, D7).
 
+
+### 2026-12-24 · Otimização geral · Claude
+- **IMPLEMENTADO E MEDIDO** na branch `codex/principal-ceu-inferno`, sem push e sem publicar. Números, recusas e a lista "Instalar na instância" em [OTIMIZACAO.md](docs/smp/qa/reports/OTIMIZACAO.md).
+- **Cliente:** nas ilhas, de 31–75 para 98–127 quadros no conjunto Médio e 110–132 no Leve, com 3.500 MB no lugar de 6 GB. Menu de 6,6 para 60. Convés de navio grande de 36 para 52–54: **a meta de 60 não foi alcançada ali**.
+- **Memória:** o Java do cliente fica com 2,0 a 2,3 GB vivos depois da limpeza. PROVA_V15
+- **Servidor dedicado** com o pacote inteiro em 4 GB: abre, aceita entrada e fica 10 minutos numa ilha sem queda, 25 ms por tique. Retirar os 16 mods de cliente listados.
+- **`/pirates preparar`** provado em Baratiê e Dominada, com desligamento normal, morte forçada e continuação. O mapa inteiro não foi rodado.
+- **Paradas achadas e retiradas:** entrada no mundo, chegada em ilha, gravação do mundo e montagem de navio longe do Reino.
+- **Flywheel** no automático passa a usar o modo leve em vídeo integrado: 20 para 6 ms de vídeo por quadro com navio.
+- **Aviso para quem testar:** com o relógio parado (`doDaylightCycle false`), o BadOptimizations pode prender a cor do céu calculada de noite e o alto do céu sai preto. PROVA_CEU
+- PROVA_SISTEMAS

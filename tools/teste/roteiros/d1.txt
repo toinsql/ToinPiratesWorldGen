@@ -27,9 +27,14 @@ espera 60
 casco
 conves 5
 junto
-espera 200
+espera 700
 mede navio 8 8
 foto d_navio
+op gamerule doDaylightCycle true
+espera 40
+foto d_navio_solto
+op gamerule doDaylightCycle false
+op time set 3000
 barco 0 0
 junto
 barco 2 3

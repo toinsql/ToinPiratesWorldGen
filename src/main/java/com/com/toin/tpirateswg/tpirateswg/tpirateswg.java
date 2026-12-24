@@ -113,6 +113,7 @@ public class tpirateswg {
         SmpCanopyNest.REGISTER.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(FbOldPieces.class);
         modEventBus.addListener(this::addCreative);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 

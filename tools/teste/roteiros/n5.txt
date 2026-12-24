@@ -1,0 +1,94 @@
+no_menu
+janela 1920 1080
+opcao vsync 0
+opcao fps 260
+abre lag
+dentro
+espera 100
+fecha
+shader 0
+opcao dist 10
+opcao sim 12
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op effect give Dev saturation infinite 1 true
+op weather clear 100000
+pilares 1
+junto
+espera 200
+barco 1
+junto
+espera 60
+conves 5
+junto
+espera 600
+mede nx_frio 4 8
+espera 700
+mede nx_normal 2 6
+foto n5_1
+espera 40
+foto n5_2
+espera 40
+foto n5_3
+espera 40
+foto n5_4
+espera 40
+foto n5_5
+espera 40
+foto n5_6
+espera 40
+foto n5_7
+espera 40
+foto n5_8
+espera 40
+foto n5_9
+espera 40
+foto n5_10
+espera 40
+foto n5_11
+espera 40
+foto n5_12
+espera 40
+foto n5_13
+espera 40
+foto n5_14
+espera 40
+foto n5_15
+espera 40
+foto n5_16
+espera 40
+foto n5_17
+espera 40
+foto n5_18
+espera 40
+foto n5_19
+espera 40
+foto n5_20
+espera 40
+foto n5_21
+espera 40
+foto n5_22
+espera 40
+cmd flywheel backend flywheel:instancing
+espera 200
+mede nx_inst 2 6
+barco 1
+espera 100
+barco 1
+junto
+espera 60
+conves 5
+junto
+espera 700
+mede nx_tres_inst 2 6
+foto n5_tres_inst
+cmd flywheel backend flywheel:indirect
+espera 200
+mede nx_tres_ind 2 6
+foto n5_tres_ind
+estado
+sai
