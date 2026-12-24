@@ -1,3 +1,10 @@
+**24/12/2026 · RODADA FINAL · em `codex/principal-ceu-inferno`, sem push, pacote NÃO publicado.** Pedido literal em `docs/smp/PEDIDO_RODADA_FINAL.md`, decisões em DECISIONS.md, provas em PROGRESS.md, otimização em `docs/smp/PLANO_OTIMIZACAO.md`.
+- **Teste:** `go.sh` copia o mundo do autor, abre o jogo com o JAR e segue um roteiro de texto. Ordens novas em `FbRemoteQa`: `missoes`, `pedido`, `garcons`, `fama`, `ouro`, `guardas`, `portos`, `barco`, `casco`, `conves`, `voo`, `mira`, `junto`. O `junto` espera o servidor alcançar o cliente: usar depois de toda obra pesada. O vigia escreve `parada de N s` com o que o servidor fazia.
+- **Efeito que informa** usa `FbShow` (vale mesmo com partículas no mínimo, que é a opção do autor).
+- **Navio subindo ao céu** (`FbJets`): `SmpTransit.translateAssembly`, sem limite de tamanho. A volta com navio também passa por `FbJets.cross`.
+- **Pequeninos** (`SmpTiny`) nascem depois da vegetação, em `SmpLife.after`.
+- **Veil** come os parênteses de `(a > b ? c : d)` dentro de contas de shader: usar variável à parte.
+
 **23/12/2026 · CORREÇÃO DE BUGS E ACABAMENTO · em `codex/principal-ceu-inferno`, sem push; pacote publicado em 24/12 (2026.12.24-0303).** Pedido literal em `docs/smp/PEDIDO_CORRECOES.md`, decisões e provas nas entradas de 23/12 de DECISIONS.md e PROGRESS.md.
 - **Pátio de Testes do autor:** `/teste` no jogo (`FbPatio`). `/teste voltar` devolve a pessoa.
 - **Teste do principal:** jogo final com o JAR em `tmp-principal/real`, dirigido por um roteiro de texto (`-Dtpirateswg.roteiro=arquivo`, ordens em `FbRemoteQa`). Fecha sozinho. Esperar 15 s sem nenhum Minecraft aberto antes de abrir. Heap de 6 GB: com 8 GB o computador do autor (16 GB) usa o disco como memória e as medidas de lag não valem.
