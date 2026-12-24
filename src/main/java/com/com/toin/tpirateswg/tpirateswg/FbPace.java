@@ -44,7 +44,7 @@ public final class FbPace {
         if (on) FbScale.begin();
         if (mc.level == null || mc.isPaused() || !mc.isWindowActive() && fixed < 0 && System.getProperty("tpirateswg.roteiro") == null) { filled = 0; level = 0; reuse = false; FbScale.rest(); return; }
         int n = level();
-        reuse = n > 0 && (heavy ? streak < (n > 1 ? 2 : 1) : n > 1 && streak < 1) && FbSeaMesh.age(now) + ms < (n > 2 ? 60 : 34);
+        reuse = n > 0 && (heavy ? streak < (n > 1 ? 2 : 1) : n > 1 && streak < 1) && FbSeaMesh.age(now) + ms < (n > 2 ? 85 : n > 1 ? 60 : 40);
         // Paradas de verdade (carga, troca de mundo) nao dizem nada sobre a folga do PC.
         if (ms <= 0 || ms > 250) return;
         RING[at] = ms; at = (at + 1) % RING.length; if (filled < RING.length) filled++;

@@ -1,0 +1,65 @@
+no_menu
+janela @JAN@
+opcao vsync 0
+opcao fps 260
+perfil_video LEVE
+espera 100
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op weather clear 100000
+mede recem 12 0
+pilares 1
+junto
+espera 200
+barco 1
+junto
+espera 60
+casco
+conves 5
+junto
+espera 300
+mede navio 10 6
+foto @N@_navio
+barco 0 0
+junto
+barco 2 3
+junto
+espera 160
+mede navios 10 6
+foto @N@_navios
+cmd pirates clima tempestade 30
+espera 160
+mede tempestade 10 0
+foto @N@_tempestade
+cmd pirates clima limpo 30
+cmd pirates tp ilha_do_japao
+espera 10
+mede chegada 25 0
+junto
+espera 100
+mede japao 10 5
+foto @N@_japao
+pilares 1
+junto
+espera 100
+op gamemode survival Dev
+slot 8
+teste divindade
+cena despertar
+semcena
+segue 2
+recua 20
+espera 60
+mede batalha 10 6
+foto @N@_batalha
+memoria w
+estado
+sai

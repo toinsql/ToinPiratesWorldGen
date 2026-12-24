@@ -30,10 +30,13 @@ public final class FbDisk {
         try (var out = new ByteArrayOutputStream(1 << 18)) { NbtIo.writeCompressed(tag, out); whole = out.toByteArray(); }
         catch (Exception e) { return false; }
         last = LINE.submit(() -> {
+            long from = System.nanoTime();
             try {
                 var fresh = Files.createTempFile(folder, prefix, ".dat");
                 Files.write(fresh, whole, StandardOpenOption.SYNC, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
                 Util.safeReplaceFile(file, fresh, old);
+                long ms = (System.nanoTime() - from) / 1000000;
+                if (ms > 250) com.mojang.logging.LogUtils.getLogger().info("Disco lento: {} levou {} ms, sem parar o servidor", file.getFileName(), ms);
             } catch (Exception e) { com.mojang.logging.LogUtils.getLogger().error("Gravacao de {} falhou", file, e); }
         });
         return true;
