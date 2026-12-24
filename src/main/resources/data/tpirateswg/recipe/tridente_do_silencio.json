@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " FF",
+    " TF",
+    "N  "
+  ],
+  "key": {
+    "F": {
+      "item": "tpirateswg:fragmento_da_divindade"
+    },
+    "T": {
+      "item": "minecraft:trident"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    }
+  },
+  "result": {
+    "id": "tpirateswg:tridente_do_silencio",
+    "count": 1
+  }
+}

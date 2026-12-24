@@ -23,6 +23,9 @@ Todos vieram do [OpenGameArt](https://opengameart.org) e a página de cada um in
 | musica/epica_vulcao | Time of the Apocalypse (trecho) | The Oracle |
 | musica/epica_inferno | The March of Devils Dome | Eldritch Grim |
 | musica/epica_chefe | Determined Pursuit (epic orchestra loop) | Emma_MA |
+| musica/epica_fim | Final Stand, fase 2.2 heavy drums | DraymaDev |
+| musica/epica_espaco | Final Stand, fase 4.1 final max | DraymaDev |
+| musica/epica_reis | Epic transformation | autoria indicada na página da obra |
 | musica/epica_vitoria | Savior of Humanity (trecho) | northivanastan |
 | musica/bluebonnet | Bluebonnet in B major (looped) | Kistol |
 | musica/celtic | celtic | stereoscopic |

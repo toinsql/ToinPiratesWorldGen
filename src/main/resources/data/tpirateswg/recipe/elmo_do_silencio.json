@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PFP",
+    "PAP",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "F": {
+      "item": "tpirateswg:fragmento_da_divindade"
+    },
+    "A": {
+      "item": "minecraft:netherite_helmet"
+    }
+  },
+  "result": {
+    "id": "tpirateswg:elmo_do_silencio",
+    "count": 1
+  }
+}

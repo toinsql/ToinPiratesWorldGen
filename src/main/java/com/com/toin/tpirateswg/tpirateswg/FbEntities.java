@@ -15,6 +15,9 @@ final class FbEntities {
     static final Supplier<EntityType<FbDivinity>> DIVINITY = ModRegistries.ENTITIES.register("divindade",
             () -> EntityType.Builder.<FbDivinity>of(FbDivinity::new, MobCategory.MISC).sized(5.4f, 15.5f).eyeHeight(13).clientTrackingRange(16).updateInterval(1).fireImmune().build("divindade"));
 
+    static final Supplier<EntityType<FbSeal>> SEAL = ModRegistries.ENTITIES.register("selo_da_divindade",
+            () -> EntityType.Builder.<FbSeal>of(FbSeal::new, MobCategory.MISC).sized(2.4f, 3.4f).clientTrackingRange(16).updateInterval(1).fireImmune().noSave().build("selo_da_divindade"));
+
     private FbEntities() {}
 
     static void init() {}

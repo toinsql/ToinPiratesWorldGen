@@ -1,0 +1,4 @@
+{
+  "aviso": "O estaleiro deste mundo não usa esta peça. Procure a do Sable Seas.",
+  "itens": ["create_high_seas:*_sail", "create_high_seas:rudder", "create_high_seas:anchor", "create_high_seas:buoy", "create_high_seas:wind_vane", "minecraft:recovery_compass"]
+}

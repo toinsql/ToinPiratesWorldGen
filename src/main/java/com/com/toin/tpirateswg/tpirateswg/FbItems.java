@@ -49,7 +49,7 @@ final class FbItems {
 
     private FbItems() {}
 
-    static void init() { FbMoney.init(); FbBlocks.init(); }
+    static void init() { FbMoney.init(); FbBlocks.init(); FbRelics.all(); }
 
     private static Supplier<Item> plain(String id, int stack, Rarity rarity, String... lines) {
         return ModRegistries.ITEMS.register(id, () -> new Told(new Item.Properties().stacksTo(stack).rarity(rarity), lines));

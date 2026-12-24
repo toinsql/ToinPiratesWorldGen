@@ -162,10 +162,6 @@ public final class SmpRemakeClient {
         }
         var f = spot("ilha_da_cachoeira");
         if (f != null && Math.hypot(x - f.x(), z - f.z()) < 190) {
-            for (int i = 0; i < 9; i++) {
-                double h = RANDOM.nextDouble() * 190, a = h / 11 + now * .11 + (i % 3) * 2.094, r = 8 + 2 * Math.sin(h / 30);
-                mc.level.addAlwaysVisibleParticle(i % 3 == 0 ? ParticleTypes.GLOW : ParticleTypes.END_ROD, true, f.x() + 46.5 + r * Math.cos(a), 64 + h, f.z() + 22.5 + r * Math.sin(a), -Math.sin(a) * .12, .22, Math.cos(a) * .12);
-            }
             for (int i = 0; i < 8; i++) mc.level.addAlwaysVisibleParticle(ParticleTypes.CLOUD, true, f.x() + (RANDOM.nextDouble() - .5) * 46, 63.5, f.z() - 40 + RANDOM.nextDouble() * 16, (RANDOM.nextDouble() - .5) * .16, .08 + RANDOM.nextDouble() * .1, .06);
         }
     }

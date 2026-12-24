@@ -49,6 +49,11 @@ final class FbFx {
     private static final Map<Integer, Eye> EYES = new HashMap<>();
     private record Print(UUID ship, Vec3 at, float yaw, boolean left, float loud, int tint, long born) {}
     private static final ArrayDeque<Print> PRINTS = new ArrayDeque<>();
+    /** Sangue de quem esta caido: gotas pelo caminho e poca onde a pessoa para. */
+    private record Blood(UUID ship, Vec3 at, float turn, float size, int shape, long born) {}
+    private static final ArrayDeque<Blood> BLOOD = new ArrayDeque<>();
+    private static final int WET = 3600, DRY = 700;
+    private static final Map<Integer, Object[]> BLED = new HashMap<>();
     private static final Map<Integer, Vec3> LAST = new HashMap<>();
     private static final java.util.Set<Integer> ALOFT = new java.util.HashSet<>();
     private static final Map<Integer, Boolean> FOOT = new HashMap<>();
@@ -92,7 +97,7 @@ final class FbFx {
 
     static void dropRescue() { MARKS.removeIf(m -> "f_medico".equals(m.icon)); }
 
-    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { EYES.clear(); PRINTS.clear(); LAST.clear(); FOOT.clear(); MARKS.clear(); arc = List.of(); }
+    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { EYES.clear(); PRINTS.clear(); BLOOD.clear(); BLED.clear(); LAST.clear(); FOOT.clear(); MARKS.clear(); arc = List.of(); }
 
     // ---- Apelido atras da parede ----------------------------------------------------------------
 
@@ -117,6 +122,8 @@ final class FbFx {
         if (arcLeft > 0 && --arcLeft == 0) arc = List.of();
         long now = mc.level.getGameTime();
         while (!PRINTS.isEmpty() && now - PRINTS.peekFirst().born > 180) PRINTS.removeFirst();
+        while (!BLOOD.isEmpty() && now - BLOOD.peekFirst().born > WET) BLOOD.removeFirst();
+        for (var p : mc.level.players()) bleed(mc, p, now);
         for (var p : mc.level.players()) {
             if (p.isSpectator() || p.isInvisible() || p.isInWater() || p.isPassenger() || p.getAbilities().flying || p.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition()) > 48 * 48) { LAST.remove(p.getId()); ALOFT.remove(p.getId()); continue; }
             // No ar guarda o ultimo passo: quem anda pulando so encosta um instante, e esse toque tambem marca.
@@ -144,13 +151,71 @@ final class FbFx {
         }
     }
 
+    private static void bleed(Minecraft mc, Player p, long now) {
+        if (!FbPerson.stateOf(p).equals("caido") || p.isSpectator() || p.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition()) > 64 * 64) { if (!BLED.isEmpty()) BLED.remove(p.getId()); return; }
+        var r = mc.level.random;
+        if (p.isInWater()) { if (now % 6 == 0) mc.level.addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.45f, .02f, .02f), 1.6f), p.getRandomX(.7), p.getY() + .1, p.getRandomZ(.7), 0, .02, 0); return; }
+        if (now % 9 == 0) mc.level.addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.5f, .02f, .02f), .7f), p.getRandomX(.4), p.getY() + .28, p.getRandomZ(.4), 0, -.05, 0);
+        if (!p.onGround() && !p.isPassenger()) return;
+        var ship = ModList.get().isLoaded("sable") ? Decks.of(p) : null;
+        var at = ship == null ? p.position() : Decks.local(p);
+        var old = BLED.get(p.getId());
+        boolean first = old == null || !java.util.Objects.equals(old[0], ship) || ((Vec3) old[1]).distanceToSqr(at) > 60;
+        double moved = first ? 9 : at.distanceTo((Vec3) old[1]);
+        long since = first ? 99 : now - (Long) old[2];
+        // Carregada nas costas de alguem, ela pinga de longe em longe; rastejando, deixa uma trilha; parada, faz poca.
+        if (moved < .32 && since < 24 || p.isPassenger() && since < 12) return;
+        BLED.put(p.getId(), new Object[]{ship, at, now});
+        int n = moved < .32 ? 1 : 2;
+        for (int i = 0; i < n; i++) {
+            double spread = moved < .32 ? .45 : .2, a = r.nextDouble() * Math.TAU, d = spread * Math.sqrt(r.nextDouble());
+            float size = moved < .32 ? .26f + r.nextFloat() * .22f : i == 0 ? .2f + r.nextFloat() * .16f : .07f + r.nextFloat() * .07f;
+            var spot = at.add(d * Math.cos(a), 0, d * Math.sin(a));
+            if (ship == null) {
+                Double y = p.isPassenger() ? drop(mc.level, spot) : Double.valueOf(spot.y);
+                if (y == null) continue;
+                y = floor(mc.level, new Vec3(spot.x, y, spot.z), 0, size * .85, size * .85);
+                if (y == null) { size = .09f; y = floor(mc.level, new Vec3(spot.x, spot.y, spot.z), 0, size, size); }
+                if (y == null) continue;
+                spot = new Vec3(spot.x, y, spot.z);
+            }
+            BLOOD.add(new Blood(ship, spot, r.nextInt(4) * Mth.HALF_PI, size, r.nextInt(4), now));
+        }
+        while (BLOOD.size() > 700) BLOOD.removeFirst();
+    }
+
+    private static Double drop(net.minecraft.world.level.Level level, Vec3 at) {
+        var hit = level.clip(new net.minecraft.world.level.ClipContext(at.add(0, .1, 0), at.add(0, -4, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+        return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? null : hit.getLocation().y;
+    }
+
+    private static void stains(float now, float partial) {
+        var b = begin("sangue");
+        var level = Minecraft.getInstance().level;
+        int k = 0;
+        for (var p : BLOOD) {
+            float age = now - p.born, a = .86f * Math.min(1, (WET - age) / DRY), grow = SmpQuestHud.out(Math.min(1, age / 14));
+            if (a <= .01f || p.ship == null && p.at.distanceToSqr(eye) > 48 * 48) continue;
+            double c = Math.cos(p.turn) * p.size * grow, s = Math.sin(p.turn) * p.size * grow, up = .003 + (k++ % 16) * .0004;
+            var pts = new Vec3[]{p.at.add(-c + s, up, -s - c), p.at.add(c + s, up, s - c), p.at.add(c - s, up, s + c), p.at.add(-c - s, up, -s + c)};
+            if (p.ship != null) { pts = Decks.world(p.ship, pts, partial); if (pts == null) continue; }
+            else if (level.getBlockState(BlockPos.containing(p.at.x, p.at.y - .01, p.at.z)).isAir()) continue;
+            // Fresco e vivo, depois escurece e seca.
+            float lit = FbInk.light(level, BlockPos.containing(pts[0].x, pts[0].y + .3, pts[0].z)), u = (p.shape & 1) * .5f, v = (p.shape >> 1) * .5f;
+            int col = SmpQuestHud.alpha(mix(0, mix(0xA01010, 0x4A0E0A, Math.min(1, age / 1600)), lit), a);
+            for (int i = 0; i < 4; i++) b.addVertex((float) (pts[i].x - eye.x), (float) (pts[i].y - eye.y), (float) (pts[i].z - eye.z)).setUv(u + (i == 1 || i == 2 ? .5f : 0), v + (i > 1 ? .5f : 0)).setColor(col);
+        }
+        end(b);
+    }
+
     private static final double SOLE = .125, LONG = .25;
 
     /** Altura do chao sob os quatro cantos da sola; nula se ela passaria da beirada, cairia em planta ou em degrau. */
-    private static Double floor(net.minecraft.world.level.Level level, Vec3 at, double r) {
+    private static Double floor(net.minecraft.world.level.Level level, Vec3 at, double r) { return floor(level, at, r, SOLE, LONG * .8); }
+    private static Double floor(net.minecraft.world.level.Level level, Vec3 at, double r, double wide, double tall) {
         double c = Math.cos(r), s = Math.sin(r), y = Double.NaN;
         for (int i = 0; i < 4; i++) {
-            double qx = (i & 1) == 0 ? -SOLE : SOLE, qz = i < 2 ? -LONG * .8 : LONG * .8, x = at.x + qx * c - qz * s, z = at.z + qx * s + qz * c, top = Double.NaN;
+            double qx = (i & 1) == 0 ? -wide : wide, qz = i < 2 ? -tall : tall, x = at.x + qx * c - qz * s, z = at.z + qx * s + qz * c, top = Double.NaN;
             for (int dy = 0; dy < 2 && Double.isNaN(top); dy++) {
                 var pos = BlockPos.containing(x, at.y - .01 - dy, z);
                 var shape = level.getBlockState(pos).getCollisionShape(level, pos);
@@ -207,9 +272,10 @@ final class FbFx {
             eyes(new PoseStack(), buf, partial, now);
             buf.endBatch();
         }
-        if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) || PRINTS.isEmpty() && arc.isEmpty()) return;
+        if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) || PRINTS.isEmpty() && arc.isEmpty() && BLOOD.isEmpty()) return;
         eye = cam.getPosition();
         FbInk.on(event);
+        if (!BLOOD.isEmpty()) stains(now, partial);
         if (!PRINTS.isEmpty()) prints(now, partial);
         if (!arc.isEmpty()) arc(cam, now);
         FbInk.off();

@@ -41,6 +41,14 @@ final class FbShips {
     private FbShips() {}
 
     /** Navio em que a pessoa esta, ou null. */
+    /** Posicao no mundo de quem esta em cima de um navio. */
+    static Vec3 world(net.minecraft.world.entity.Entity e) {
+        var s = SABLE ? Sable.HELPER.getContaining(e.level(), e.blockPosition()) : null;
+        if (s == null) return e.position();
+        var v = s.logicalPose().transformPosition(new Vector3d(e.getX(), e.getY(), e.getZ()));
+        return new Vec3(v.x, v.y, v.z);
+    }
+
     static Object on(ServerPlayer p) { return SABLE ? Hull.of(p) : null; }
 
     /** Posicao no convés, para pegadas e passos andarem com o navio. */
@@ -54,7 +62,7 @@ final class FbShips {
     static String dock(ServerPlayer p) { return SABLE ? Hull.dock(p) : "Nenhum navio à vista."; }
 
     @SubscribeEvent static void pilot(PlayerTickEvent.Post event) {
-        if (SABLE && event.getEntity() instanceof ServerPlayer p && p.tickCount % 5 == 0 && FbPerson.is(p, Role.TIMONEIRO)) Hull.pilot(p);
+        if (SABLE && event.getEntity() instanceof ServerPlayer p && p.tickCount % 5 == 0) Hull.pilot(p);
     }
 
     @SubscribeEvent static void docks(LevelTickEvent.Post event) {
@@ -101,9 +109,13 @@ final class FbShips {
         static void pilot(ServerPlayer p) {
             var ship = of(p);
             if (ship == null || !steering(p)) return;
+            int bond = FbTrust.level(ship.getUniqueId(), p.level().getGameTime());
+            boolean helm = FbPerson.is(p, Role.TIMONEIRO), divine = FbRelics.divine(p.serverLevel(), ship.getUniqueId());
+            if (!helm && !divine && bond == 0) return;
             boolean hands = FbRoles.active(p, FbRoles.Active.TIMONEIRO);
+            double more = (divine ? 1.6 : 1) * (FbKings.king(p, Role.TIMONEIRO) ? 1.7 : 1), base = hands ? 1.6 : helm ? 1.2 : 1, turn = hands ? 2.4 : helm ? 1.15 : 1;
             for (var part : parts(ship)) {
-                DRIVE.put(part.getUniqueId(), hands ? new double[]{1.6, 2.4} : new double[]{1.2, 1.15});
+                DRIVE.put(part.getUniqueId(), new double[]{base * more * (1 + .08 * bond), turn * Math.sqrt(more) * (1 + .07 * bond)});
                 DRIVE_UNTIL.put(part.getUniqueId(), p.level().getGameTime() + 12);
             }
         }

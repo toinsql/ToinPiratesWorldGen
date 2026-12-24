@@ -381,6 +381,7 @@ public class ModCommands {
             switch (key) {
                 case "vulcao", "ilha_do_vulcao" -> { tx = chart.volcanoX; ty = 135; tz = chart.volcanoZ; }
                 case "cachoeira", "ilha_da_cachoeira" -> { tx = chart.waterfallX; ty = 95; tz = chart.waterfallZ; }
+                case "pilares", "jatos" -> { var at = FbJets.spot(level); tx = at.getX() + 45; ty = 70; tz = at.getZ() + 60; }
                 case "inferno", "rio", "luxuria", "anel_luxuria" -> { tx = chart.hellEntryX; ty = 0; tz = SmpVolcanoGate.riverStartZ(chart) - 60; }
                 case "flegetonte", "anel_flegetonte" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 3 + 600; }
                 case "cemiterio", "anel_cemiterio" -> { tx = chart.hellCoreX + 120; ty = 85; tz = chart.hellCoreZ + SmpAtlas.HELL_RING * 2 + 600; }

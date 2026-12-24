@@ -172,5 +172,14 @@
   "item.tpirateswg.lagrima_da_divindade": "Tear of the Divinity",
   "entity.tpirateswg.divindade": "The Divinity",
   "block.tpirateswg.bilhete": "Note",
-  "block.tpirateswg.altar": "Altar"
+  "block.tpirateswg.altar": "Altar",
+  "item.tpirateswg.fragmento_da_divindade": "Shard of the Divinity",
+  "item.tpirateswg.coroa_dos_mares": "Crown of the Seas",
+  "item.tpirateswg.tridente_do_silencio": "Trident of Silence",
+  "item.tpirateswg.coracao_do_navio": "Heart of the Ship",
+  "item.tpirateswg.elmo_do_silencio": "Helm of Silence",
+  "item.tpirateswg.peitoral_do_silencio": "Chestplate of Silence",
+  "item.tpirateswg.calca_do_silencio": "Leggings of Silence",
+  "item.tpirateswg.botas_do_silencio": "Boots of Silence",
+  "entity.tpirateswg.selo_da_divindade": "Seal of the Divinity"
 }

@@ -67,7 +67,7 @@ final class FbRemoteQa {
             if (Files.exists(p)) { var all = Files.readAllLines(p); for (; read < all.size(); read++) if (!all.get(read).isBlank()) TODO.add(all.get(read).strip()); }
         } catch (Exception x) { log(x.toString()); }
         if (wait > 0) { wait--; idle = 0; return; }
-        if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < 2400) return; log("chegou em " + held + " ticks"); until = null; held = 0; wait = 20; return; }
+        if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < 2400) return; log("chegou em " + held + " ticks"); until = null; held = 0; wait = quick ? 0 : 20; quick = false; return; }
         // Sem mais nada para fazer, devolve a vez a quem esta na fila.
         if (!TODO.isEmpty()) idle = 0; else if (read > 0 && ++idle == 100) { log("fim do roteiro"); mc.stop(); return; }
         while (wait == 0 && until == null && !TODO.isEmpty()) {
@@ -80,6 +80,7 @@ final class FbRemoteQa {
     private static void pass(Minecraft mc) { if (mc.screen != null && mc.getOverlay() == null && !mc.screen.getClass().getName().startsWith("net.minecraft")) for (var w : java.util.List.copyOf(mc.screen.children()).reversed()) if (w instanceof net.minecraft.client.gui.components.Button b && b.active && b.visible) { log("aperta " + b.getMessage().getString()); b.onPress(); return; } }
 
     private static volatile boolean arrived;
+    private static boolean quick;
 
     private static void run(Minecraft mc, String op, String v) throws Exception {
         switch (op) {
@@ -137,6 +138,21 @@ final class FbRemoteQa {
                 if (at != null && v.equals("ir")) { double x = at.x() + 4.2, z = at.z(); int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z)); me.teleportTo(l, x, Math.max(y, at.y() - 1), z, 90, 25); } }); }
             // Aperta e solta uma tecla pelo mesmo caminho do teclado de verdade.
             case "aperta" -> { int k = Integer.parseInt(v); long w = mc.getWindow().getWindow(); mc.keyboardHandler.keyPress(w, k, 0, 1, 0); mc.keyboardHandler.keyPress(w, k, 0, 0, 0); }
+            case "espacos" -> { var m = mc.player.inventoryMenu; for (int i = 0; i < m.slots.size(); i++) { var q = m.slots.get(i); if (i > 45 || q.x == 77 || q.y == 44) log("espaco " + i + " " + q.x + "," + q.y + " " + q.getClass().getName() + " ativo " + q.isActive()); }
+                if (mc.screen != null) for (var w : mc.screen.children()) log("botao " + w.getClass().getName() + (w instanceof net.minecraft.client.gui.components.AbstractWidget a ? " " + a.getX() + "," + a.getY() + " " + a.getWidth() + "x" + a.getHeight() + " " + a.visible : "")); }
+            // Estado da luta final e golpes de mentira: "deus" conta, "fere 40" tira vida dela, "selos" quebra o que estiver de pe.
+            case "deus", "fere", "selos" -> { var s = mc.getSingleplayerServer(); s.execute(() -> {
+                var me = s.getPlayerList().getPlayers().getFirst(); FbDivinity b = null; int seals = 0;
+                for (var w : s.getAllLevels()) for (var e : w.getAllEntities()) { if (e instanceof FbDivinity d) b = d; if (e instanceof FbSeal q) { seals++; if (op.equals("selos")) { q.invulnerableTime = 0; q.hurt(q.damageSources().playerAttack(me), 10000); } } }
+                if (b == null) { log("deus nenhuma; eu em " + me.serverLevel().dimension().location() + " " + me.blockPosition().toShortString()); return; }
+                if (op.equals("fere")) for (int i = 0; i < Integer.parseInt(v); i++) { b.invulnerableTime = 0; b.hurt(b.damageSources().playerAttack(me), 60); }
+                log("deus fase " + b.stage() + " " + b.phase() + " golpe " + b.doing() + " forma " + b.form() + " escudo " + b.shielded() + " vida " + (int) b.getHealth() + "/" + (int) b.getMaxHealth() + " selos " + seals + " eu " + me.serverLevel().dimension().location() + " " + me.blockPosition().toShortString() + " vida " + (int) me.getHealth() + " ela " + b.blockPosition().toShortString());
+            }); }
+            case "teste" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), "teste " + v); }); }
+            case "cena" -> { quick = true; until = () -> FbFilm.now().equals(v); }
+            case "semcena" -> until = () -> !FbFilm.on();
+            case "quadro" -> { int n = Integer.parseInt(v); quick = true; until = () -> FbFilm.time() >= n || !FbFilm.on(); }
+            case "vira" -> { FbDivinity b = null; for (var e : mc.level.entitiesForRendering()) if (e instanceof FbDivinity d) b = d; if (b != null) { var d = b.position().add(0, v.isEmpty() ? 7 : Double.parseDouble(v), 0).subtract(mc.player.getEyePosition()); look = new float[]{(float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90, (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance()))}; } }
             case "costas" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try {
                 // Poe uma espada no espaco retirado e simula a entrada: ela tem de voltar para o inventario.
                 var me = s.getPlayerList().getPlayers().getFirst(); var c = Class.forName("com.moonfazer.arsenal.backslot.BackSlot"); var P = net.minecraft.world.entity.player.Player.class;
@@ -193,6 +209,14 @@ final class FbRemoteQa {
                 s.getPlayerList().getPlayers().getFirst().teleportTo(level, at.x, at.y, at.z, yaw, pitch); mc.execute(() -> look = new float[]{yaw, pitch}); arrived = true;
             }); }
             case "torre" -> { arrived = false; until = () -> arrived && mc.player != null && mc.level.hasChunkAt(mc.player.blockPosition()); var s = mc.getSingleplayerServer(); s.execute(() -> { log("torre " + SmpLifeTower.qa(s.getPlayerList().getPlayers().getFirst(), v)); arrived = true; }); }
+            case "pilares" -> { arrived = false; until = () -> arrived && mc.player != null && mc.level.hasChunkAt(mc.player.blockPosition()); var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var at = FbJets.spot(s.overworld()); log("pilares " + at + " chuva d'agua em " + (FbJets.QUIET + FbJets.WARN - FbJets.phase(0, s.overworld().getGameTime()))); me.teleportTo(s.overworld(), at.getX() + 70, 74, at.getZ() - 60, 48, -18); arrived = true; }); }
+            case "jato" -> { var s = mc.getSingleplayerServer(); until = () -> { int t = FbJets.phase(0, mc.level.getGameTime()); return t > FbJets.QUIET + FbJets.WARN + Integer.parseInt(v.isEmpty() ? "30" : v) && t < FbJets.CYCLE - 40; }; }
+            case "derruba" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.invulnerableTime = 0; me.hurt(me.damageSources().generic(), 9999); log("derrubado " + FbPerson.of(me).state()); }); }
+            case "morre" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.hurt(me.damageSources().genericKill(), Float.MAX_VALUE); log("morreu " + me.isDeadOrDying() + " estado " + FbPerson.of(me).state()); }); }
+            case "volta" -> mc.player.respawn();
+            case "corpos" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); int n = 0; for (var l : s.getAllLevels()) for (var e : l.getAllEntities()) { if (e instanceof FbBody b) { n++; log("corpo " + b.ownerName() + " em " + b.blockPosition() + " com coisas " + b.hasThings()); } else if (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace().equals("corpse")) log("CORPO DO OUTRO MOD " + e); } var st = me.getPersistentData().getCompound("pirate_maps_recovery"); log("corpos " + n + " bussola " + (st.contains("position") ? net.minecraft.core.BlockPos.of(st.getLong("position")) : "nada") + " fim " + st.getBoolean("done") + " itens " + me.getInventory().items.stream().filter(x -> !x.isEmpty()).count()); }); }
+            case "revista" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); for (var e : me.serverLevel().getAllEntities()) if (e instanceof FbBody b && me.getUUID().equals(b.owner())) { b.search(me); break; } log("revista itens " + me.getInventory().items.stream().filter(x -> !x.isEmpty()).count()); }); }
+            case "leva" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); for (var e : me.serverLevel().getAllEntities()) if (e instanceof FbBody b) { me.teleportTo(b.getX(), b.getY(), b.getZ()); FbFall.carry(me, b); break; } log("carrega " + me.getPassengers()); }); }
             case "calote" -> { var s = mc.getSingleplayerServer(); s.execute(() -> log("calote " + SmpRestaurant.brawl(s.getPlayerList().getPlayers().getFirst()))); }
             case "senta" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); for (var b : net.minecraft.core.BlockPos.withinManhattan(me.blockPosition(), 9, 2, 9)) if (me.level().getBlockState(b).getBlock() instanceof com.simibubi.create.content.contraptions.actors.seat.SeatBlock && !com.simibubi.create.content.contraptions.actors.seat.SeatBlock.isSeatOccupied(me.level(), b)) { com.simibubi.create.content.contraptions.actors.seat.SeatBlock.sitDown(me.level(), b.immutable(), me); log("sentou " + b.toShortString()); break; } }); }
             case "gente" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var n = new java.util.TreeMap<String, Integer>(); for (var q : me.serverLevel().getEntitiesOfClass(SmpNpcEntity.class, me.getBoundingBox().inflate(120))) n.merge(q.role().key() + (q.isPassenger() ? "_sentado" : ""), 1, Integer::sum); log("gente " + n); }); }
@@ -204,7 +228,7 @@ final class FbRemoteQa {
             case "conta" -> { var s = mc.getSingleplayerServer(); s.execute(() -> {
                 var me = s.getPlayerList().getPlayers().getFirst(); var level = me.serverLevel(); var n = new java.util.TreeMap<String, Integer>(); int empty = 0, full = 0;
                 for (int cx = -9; cx <= 9; cx++) for (int cz = -9; cz <= 9; cz++) { var c = level.getChunkSource().getChunkNow((me.getBlockX() >> 4) + cx, (me.getBlockZ() >> 4) + cz); if (c == null) continue; n.merge("chunks", 1, Integer::sum);
-                    for (var b : c.getBlockEntities().values()) { String k = net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(b.getType()).getPath(); if (k.equals("sign") || k.equals("bell") || k.equals("bed") || k.equals("campfire")) n.merge(k, 1, Integer::sum); if (b instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity r) { if (r.getLootTable() == null) empty++; else full++; } }
+                    for (var b : c.getBlockEntities().values()) { String k = net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(b.getType()).getPath(); if (k.equals("sign") || k.equals("bell") || k.equals("bed") || k.equals("campfire")) n.merge(k, 1, Integer::sum); if (b instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity r) { if (r.getLootTable() != null || !r.isEmpty()) full++; else { empty++; n.merge("vazio:" + k, 1, Integer::sum); } } }
                     for (var sec : c.getSections()) if (!sec.hasOnlyAir()) { for (var q : new net.minecraft.world.level.block.Block[]{FbBlocks.BILHETE.get(), FbBlocks.ALTAR.get()}) if (sec.maybeHas(z -> z.is(q))) sec.getStates().count((z, k) -> { if (z.is(q)) n.merge(q == FbBlocks.ALTAR.get() ? "altar" : "bilhete", k, Integer::sum); }); } }
                 n.put("aldeoes", level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, me.getBoundingBox().inflate(150)).size()); n.put("sem_saque", empty); n.put("com_saque", full); log("conta " + n);
             }); }

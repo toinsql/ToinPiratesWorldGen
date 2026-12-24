@@ -83,8 +83,9 @@ final class FbFall {
     // ---- Cair -------------------------------------------------------------------
 
     @SubscribeEvent(priority = EventPriority.HIGH) static void dying(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !SmpNpcs.smp(p.level()) || p.isCreative()) return;
+        if (!(event.getEntity() instanceof ServerPlayer p) || !SmpNpcs.smp(p.level()) && FbDivineStage.of(p) == null || p.isCreative()) return;
         var me = FbPerson.of(p);
+        if (FbDivineStage.of(p) != null && (FINAL.contains(p.getUUID()) || me.downed() || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) && !me.ghost() && FbPerson.of(p).d.contains("divindade_volta")) { FINAL.remove(p.getUUID()); DOWN.remove(p.getUUID()); event.setCanceled(true); if (FbDivineStage.expel(p)) return; }
         if (FINAL.remove(p.getUUID())) { die(p, event.getSource()); return; }
         // Vazio e comando matam na hora; o resto derruba.
         if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) || me.downed() || me.ghost()) { if (!me.ghost()) die(p, event.getSource()); return; }
@@ -174,7 +175,7 @@ final class FbFall {
 
     // ---- Levantar -------------------------------------------------------------------
 
-    private static int need(ServerPlayer savior) { return savior != null && FbPerson.is(savior, Role.MEDICO) ? REVIVE * 2 / 5 : REVIVE; }
+    private static int need(ServerPlayer savior) { return FbKings.king(savior, Role.MEDICO) ? 8 : savior != null && FbPerson.is(savior, Role.MEDICO) ? REVIVE * 2 / 5 : REVIVE; }
 
     private static void rescue(ServerPlayer p, Fall f) {
         f.rescue++;
@@ -251,6 +252,7 @@ final class FbFall {
             if (event.getHand() == InteractionHand.MAIN_HAND && who instanceof ServerPlayer p && FbPerson.of(p).state().isEmpty()) {
                 if (p.getMainHandItem().is(FbItems.ANCHOR.get())) FbBody.recall(p, body);
                 else if (p.isShiftKeyDown()) carry(p, body);
+                else body.search(p);
             }
             return;
         }

@@ -70,6 +70,7 @@ public class tpirateswg {
                 output.accept(ModRegistries.FRAGMENTO_ESTELAR.get());
                 for (int v : new int[]{10, 100, 1000, FbMoney.WAD}) output.accept(FbMoney.of(v));
                 FbItems.all().forEach(i -> output.accept(i.get()));
+                FbRelics.all().forEach(i -> output.accept(i.get()));
                 output.accept(FbBlocks.MURAL_ITEM.get());
             }).build());
 
@@ -94,8 +95,10 @@ public class tpirateswg {
         FbItems.init();
         FbEntities.init();
         FbEffects.TYPES.register(modEventBus);
+        FbRelics.register(modEventBus);
         FbBlocks.register(modEventBus);
         modEventBus.addListener(FbEntities::attributes);
+        modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FbUnused::tabs);
         FbRoles.init(); FbFall.init(); FbBounty.init(); FbTheft.init(); FbLocks.init(); FbCrew.init(); SmpErrands.serverSide(); FbArrival.init(); FbPowers.init(); FbPort.init(); FbPush.init(); FbSkins.init(); FbLogin.init();
 
         BLOCKS.register(modEventBus);

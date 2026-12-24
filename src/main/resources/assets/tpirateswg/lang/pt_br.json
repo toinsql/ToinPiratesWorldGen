@@ -282,5 +282,14 @@
   "biome.regions_unexplored.windswept_maple_forest": "Bordos ao Vento",
   "biome.regions_unexplored.wisteria_grove": "Bosque das Glicínias",
   "block.tpirateswg.bilhete": "Bilhete",
-  "block.tpirateswg.altar": "Altar"
+  "block.tpirateswg.altar": "Altar",
+  "item.tpirateswg.fragmento_da_divindade": "Fragmento da Divindade",
+  "item.tpirateswg.coroa_dos_mares": "Coroa dos Mares",
+  "item.tpirateswg.tridente_do_silencio": "Tridente do Silêncio",
+  "item.tpirateswg.coracao_do_navio": "Coração do Navio",
+  "item.tpirateswg.elmo_do_silencio": "Elmo do Silêncio",
+  "item.tpirateswg.peitoral_do_silencio": "Peitoral do Silêncio",
+  "item.tpirateswg.calca_do_silencio": "Calças do Silêncio",
+  "item.tpirateswg.botas_do_silencio": "Botas do Silêncio",
+  "entity.tpirateswg.selo_da_divindade": "Selo da Divindade"
 }

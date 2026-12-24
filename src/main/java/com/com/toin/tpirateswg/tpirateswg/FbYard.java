@@ -342,6 +342,21 @@ final class FbYard {
         }
     }
 
+    /** Fecha um furo so; devolve onde era, ou nulo se o casco esta inteiro. */
+    static BlockPos patchOne(ServerLevel level, ServerSubLevel ship) {
+        String id = ship.getUniqueId().toString();
+        try {
+            var type = Class.forName("com.toin.piratesableseas.hull.HullDamageData");
+            var data = type.getMethod("get", ServerLevel.class).invoke(null, level);
+            for (var e : List.copyOf(((Map<?, ?>) type.getField("damage").get(data)).entrySet())) if (id.equals(e.getValue().getClass().getMethod("shipId").invoke(e.getValue()))) {
+                long at = ((Number) e.getKey()).longValue();
+                type.getMethod("remove", long.class).invoke(data, at);
+                return BlockPos.of(at);
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) { LogUtils.getLogger().warn("Remendo do navio indisponivel: {}", e.toString()); }
+        return null;
+    }
+
     @EventBusSubscriber(modid = tpirateswg.MODID)
     static final class Clock {
         private Clock() {}

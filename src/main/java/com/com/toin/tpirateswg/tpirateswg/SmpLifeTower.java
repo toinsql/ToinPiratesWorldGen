@@ -219,6 +219,10 @@ final class SmpLifeTower {
             double a = v * Math.TAU / veins;
             for (int y = 2; y < 12; y++) { a += .03 * Math.sin(y + v); var b = r.at(a, r.r + 1); m.set(b.getX(), r.y + y, b.getZ(), y % 3 == 0 ? Blocks.SHROOMLIGHT : Blocks.HONEYCOMB_BLOCK); }
         }
+        // Luz da seiva: enche o salao sem lampada a vista. No andar dos vaga-lumes fica so um fiapo.
+        int glow = i == 6 ? 4 : i == BOSS || i == VILLAGE ? 14 : 12;
+        for (int u = -r.r; u <= r.r; u += 6) for (int w = -r.r; w <= r.r; w += 6) if (Math.hypot(u, w) < r.r - 2) for (int y = 4; y < 14; y += 7)
+            m.set(r.x + u, r.y + y, r.z + w, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, glow));
         var c = new BlockPos(r.x, r.y + 1, r.z);
         switch (i) {
             case 1 -> { for (int k = 0; k < 9; k++) { var b = r.at(k * .7 + .2, 9 + k % 3 * 3); m.tube(b.getX(), r.y - 1, b.getZ(), b.getX() + g.nextInt(-3, 4), r.y + 16, b.getZ() + g.nextInt(-3, 4), 1.3, .8, .1, SmpSculpt.solid(Blocks.MANGROVE_ROOTS)); for (int y = 1; y < 15; y++) m.set(b.getX(), r.y + y, b.getZ(), Blocks.MUDDY_MANGROVE_ROOTS); } }
@@ -289,6 +293,8 @@ final class SmpLifeTower {
                 }
             }
         }
+        for (var lot : lots) p.homes.add(new BlockPos(Mth.floor(lot[0]), (int) lot[1] + 1, Mth.floor(lot[2])));
+        if (m == null) return;
         // Pontes: cada plataforma procura a vizinha mais proxima de outro galho.
         var linked = new HashSet<Long>();
         int bridges = 0;
@@ -326,7 +332,6 @@ final class SmpLifeTower {
                 int size = lot[7] > .9 ? 9 : 7;
                 SmpRemakeTowns.house(m, x, y, z, size, size, n % 5 == 0 ? 9 : 5, facing, SmpRemakeTowns.WOOD, g);
             }
-            p.homes.add(new BlockPos(x, y + 1, z));
             n++;
         }
         // Tesouro na varanda alta, atras da porta de ambar.
@@ -379,6 +384,7 @@ final class SmpLifeTower {
             var g = (NaturalChunkGenerator) level.getChunkSource().getGenerator();
             int gy = Math.max(68, g.getBaseHeight(island.x(), island.z(), Heightmap.Types.OCEAN_FLOOR_WG, level, level.getChunkSource().randomState()) - 1);
             p = plan(island.x(), gy, island.z(), island.salt(), SmpRemakeIslands.treeShape(island.x(), gy, island.z(), TALL, WIDE, CROWN, 21, .02, new SplittableRandom(island.salt())));
+            branches(null, p, new SplittableRandom(island.salt()));
             PLANS.put(island, p);
         }
         r = new Run(island, p);

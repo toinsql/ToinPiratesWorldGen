@@ -105,6 +105,7 @@ final class FbRoles {
     }
 
     static void strengthen(ServerPlayer p) {
+        FbKings.strengthen(p);
         var me = FbPerson.of(p);
         FbHorizon.modify(p, Attributes.JUMP_STRENGTH, "ladrao_pulo", me.is(Role.LADRAO) ? .1 : 0, Operation.ADD_VALUE);
         FbHorizon.modify(p, Attributes.SAFE_FALL_DISTANCE, "ladrao_queda", me.is(Role.LADRAO) ? 2 : 0, Operation.ADD_VALUE);
@@ -137,8 +138,9 @@ final class FbRoles {
         if (now < ready && !(a == Active.CARPINTEIRO)) { tell(p, a.label + ": pronta em " + time((ready - now) / 20)); return; }
         String fail = begin(p, a);
         if (fail != null) { if (!fail.isEmpty()) tell(p, fail); return; }
-        me.d.putLong("recarga" + slot, now + a.wait * 20L);
-        me.d.putLong("espera" + slot, a.wait * 20L);
+        long rest = a.wait * (FbKings.king(p) ? 7L : 20L);
+        me.d.putLong("recarga" + slot, now + rest);
+        me.d.putLong("espera" + slot, rest);
         me.d.putLong("ativa" + slot, now + a.time * 20L);
         me.touch(false);
         if (a.time > 0) ON.computeIfAbsent(p.getUUID(), k -> new ArrayList<>()).add(new Running(a, slot, now + a.time * 20L, new CompoundTag()));
@@ -274,7 +276,7 @@ final class FbRoles {
 
     // ---- Descobertas ------------------------------------------------------------------
 
-    private static void islands(ServerPlayer p, int ticks) {
+    static void islands(ServerPlayer p, int ticks) {
         if (!(p.serverLevel().getChunkSource().getGenerator() instanceof NaturalChunkGenerator g) || g.naturalBiomes().chart() == null) return;
         var chart = g.naturalBiomes().chart();
         var home = g.naturalBiomes().layout().cellAt(p.getBlockX(), p.getBlockZ());

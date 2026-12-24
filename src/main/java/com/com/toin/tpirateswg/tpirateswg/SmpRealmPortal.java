@@ -68,22 +68,7 @@ public final class SmpRealmPortal {
             if (realm == SmpAtlas.SURFACE) {
                 // A. Vulcao -> Inferno: SmpVolcanoGate (translacao exata pelo gemeo da cratera).
 
-                // B. Waterfall updraft -> Mar Claro (Porto Celeste)
-                double dFall = Math.hypot(px - chart.waterfallX - 46.5, pz - chart.waterfallZ - 22.5); // coluna de luz ao lado do lago
-                if (dFall <= 12) {
-                    if (py >= 62 && py < 258 && !player.isShiftKeyDown()) {
-                        var v = player.getDeltaMovement();
-                        player.setDeltaMovement(v.x, Math.min(0.65, Math.max(v.y + 0.16, 0.25)), v.z);
-                        player.hurtMarked = true;
-                        level.sendParticles(ParticleTypes.CLOUD, px, py, pz, 4, 0.6, 0.2, 0.6, 0.02);
-                    }
-                    if (py >= 256) {
-                        transferPlayerOrShip(level, player, chart.portoCelesteX, 148, chart.portoCelesteZ, false,
-                                "§b✦ As correntes da Cachoeira levaram você ao Porto Celeste (Mar Claro)!");
-                        COOLDOWNS.put(player.getUUID(), now + 120L);
-                        continue;
-                    }
-                }
+                // B. A subida pela agua agora e com o navio, nos Pilares do Ceu (FbJets).
 
                 // C. High-altitude free flight -> Sky (X + 96000)
                 if (py >= (SmpRemakeWorld.tall(px, pz) ? 497 : 295)) {

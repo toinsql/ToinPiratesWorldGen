@@ -82,6 +82,7 @@ final class FbClient {
     private static void messages() {
         FbPerson.client();
         FbFx.init();
+        FbJetsClient.init();
         SmpErrandsClient.init();
         FbNet.onClient("aviso", t -> note(t.getString("t"), FbDraw.CREAM));
         FbNet.onClient("dinheiro", t -> { long now = clock(); gain = now - gainAt < 60 ? gain + t.getLong("n") : t.getLong("n"); gainAt = now; gainWhy = t.getString("s"); FbDraw.sound(SoundEvents.CHAIN_PLACE, 1.7f, .35f); });

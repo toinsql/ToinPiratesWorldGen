@@ -47,9 +47,10 @@ final class FbPatio {
 
     private static final Stall[] STALLS = {
             new Stall("Passeio", Blocks.LIGHT_BLUE_WOOL, go("Reino Central", "a capital", "reino_central"), go("Pequeninos", "a sua favorita", "ilha_dos_pequeninos"), go("Real Dominada", "a que travava", "ilha_real_dominada"), go("Cidade de Ouro", "guardas e ouro", "cidade_de_ouro"), go("Ilha do Vulcão", "por fora", "ilha_do_vulcao"), go("Porto Celeste", "o céu", "porto_celeste")),
-            new Stall("Mais ilhas", Blocks.LIME_WOOL, go("Baratiê", "restaurante", "baratie"), go("Japão", "", "ilha_do_japao"), go("Cachoeira", "subida ao céu", "ilha_da_cachoeira"), go("Árvore da Vida", "", "ilha_da_arvore_da_vida"), go("Porto Quebra-gelo", "", "porto_dos_quebra_gelos"), go("Warden", "à noite", "ilha_do_warden")),
+            new Stall("Mais ilhas", Blocks.LIME_WOOL, go("Baratiê", "restaurante", "baratie"), go("Japão", "", "ilha_do_japao"), go("Pilares do Céu", "jatos de água", "pilares"), go("Árvore da Vida", "", "ilha_da_arvore_da_vida"), go("Porto Quebra-gelo", "", "porto_dos_quebra_gelos"), go("Warden", "à noite", "ilha_do_warden")),
             new Stall("Inferno", Blocks.RED_WOOL, new Plate("Descer de barco", "Garganta do Vulcão", "descida"), go("Primeiro anel", "a chegada", "inferno"), go("Cemitério", "", "cemiterio"), go("Flegetonte", "", "flegetonte"), go("Limbo", "", "limbo"), go("Ignis", "chefe", "ignis")),
             new Stall("A Divindade", Blocks.CYAN_WOOL, new Plate("Começar a luta", "aqui no mar", "divindade"), new Plate("Pular a", "abertura", "ato corpo"), new Plate("Ir para", "as quatro asas", "ato asas"), new Plate("Ir para", "o dilúvio", "ato diluvio"), new Plate("Ir para", "o fundo do mar", "ato abismo"), new Plate("Parar", "a luta", "ato parar")),
+            new Stall("Divindade: fim", Blocks.BLACK_WOOL, new Plate("Terceira fase", "o Fim e o dragão", "ato fim_do_mundo"), new Plate("Correntes", "soltar o dragão", "ato correntes"), new Plate("Última fase", "o espaço", "ato espaco"), new Plate("Estrela", "a que cai", "ato estrela"), new Plate("Todos juntos", "o último golpe", "ato juntos"), new Plate("Vencer", "e ver a tela final", "ato vence")),
             new Stall("Vida de pirata", Blocks.ORANGE_WOOL, new Plate("Ladrão", "gazuas e máscara", "kit ladrao"), new Plate("Bardo", "violão", "kit bardo"), new Plate("Navegador", "bússola e mapa", "kit navegador"), new Plate("Baú trancado", "para arrombar", "bau"), new Plate("Bater carteira", "um morador", "morador"), new Plate("100 mil Reri", "", "reri")),
             new Stall("Quedas", Blocks.PURPLE_WOOL, new Plate("Agonizar", "perto da morte", "cair"), new Plate("Ser preso", "abra a cela", "prender"), new Plate("Levantar", "e soltar", "levantar"), new Plate("Guerreiro", "ferro e comida", "kit guerreiro"), new Plate("Chefe", "da trilha épica", "chefe"), new Plate("Limpar", "o que surgiu aqui", "limpar")),
             new Stall("Frutas", Blocks.MAGENTA_WOOL, new Plate("Uma fruta", "sorteada", "fruta"), new Plate("Sem fruta", "números livres", "sem_fruta"), new Plate("Menu do poder", "R liga e desliga", "ajuda_fruta"), new Plate("Navios", "seus .nbt", "navios"), new Plate("Jangada", "empurre com o corpo", "jangada"), new Plate("Escolher função", "de novo", "funcao")),
@@ -263,6 +264,7 @@ final class FbPatio {
     }
 
     private static String act(ServerPlayer p, ServerLevel l, String name) {
+        l = p.serverLevel();
         var b = boss(p, l);
         if (b == null) return "Ela não está por perto. Comece a luta primeiro.";
         if (name.equals("parar")) { b.stop(); return "A luta parou."; }

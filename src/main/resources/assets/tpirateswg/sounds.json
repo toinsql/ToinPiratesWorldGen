@@ -545,5 +545,29 @@
         "stream": true
       }
     ]
+  },
+  "epica.fim": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_fim",
+        "stream": true
+      }
+    ]
+  },
+  "epica.espaco": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_espaco",
+        "stream": true
+      }
+    ]
+  },
+  "epica.reis": {
+    "sounds": [
+      {
+        "name": "tpirateswg:musica/epica_reis",
+        "stream": true
+      }
+    ]
   }
 }

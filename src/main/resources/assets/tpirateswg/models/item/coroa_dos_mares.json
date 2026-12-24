@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:item/generated",
+  "loader": "neoforge:separate_transforms",
+  "textures": {
+    "layer0": "tpirateswg:item/coroa_dos_mares",
+    "particle": "tpirateswg:item/coroa_dos_mares"
+  },
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "tpirateswg:item/coroa_dos_mares"
+    }
+  },
+  "perspectives": {
+    "head": {
+      "parent": "tpirateswg:item/coroa_dos_mares_cabeca"
+    }
+  }
+}

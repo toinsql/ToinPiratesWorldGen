@@ -32,6 +32,10 @@ final class FbScore {
 
     private FbScore() {}
 
+    private static int kings;
+    private static String last = "";
+    /** A tela dos novos reis leva a trilha dela ate o fim. */
+    static void kings(int ticks) { kings = ticks; victory = fight = 0; }
     static void win() { victory = 20 * 48; fight = 0; }
     /** Ha trilha de momento tocando: a musica do lugar espera. */
     static String playing() { return ON.keySet().toString(); }
@@ -40,10 +44,15 @@ final class FbScore {
     private static String want(Minecraft mc) {
         var p = mc.player;
         for (var e : mc.level.entitiesForRendering()) if (e instanceof FbDivinity d) return switch (d.phase()) {
-            case DESPERTAR, FIM -> "epica.despertar";
+            case DESPERTAR, JUNTOS -> "epica.despertar";
+            case FIM -> "epica.reis";
             case CORPO, ASAS, CAIDA -> "epica.divindade";
-            case DILUVIO, ABISMO -> "epica.diluvio";
+            case QUEDA, DILUVIO, ABISMO -> "epica.diluvio";
+            case RASGO, FENDA, DRAGAO, CORRENTES, LIVRE -> "epica.fim";
+            case SUBIDA, NOITE, ESPACO -> "epica.espaco";
         };
+        if (kings > 0) { kings--; return "epica.reis"; }
+        if (FbFilm.on()) return last;
         if (victory > 0) { victory--; return "epica.vitoria"; }
         if (SmpVolcanoSmokeClient.riding()) {
             if (!SmpVolcanoSmokeClient.hellSide()) { hell = 0; return "epica.vulcao"; }
@@ -66,6 +75,7 @@ final class FbScore {
         var mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || mc.isPaused()) return;
         String id = want(mc);
+        last = id;
         ON.values().removeIf(Track::isStopped);
         ON.forEach((k, t) -> t.goal = k.equals(id) ? 1 : 0);
         if (id.isEmpty()) return;
@@ -73,7 +83,7 @@ final class FbScore {
         if (!ON.containsKey(id)) { var t = new Track(id); ON.put(id, t); mc.getSoundManager().play(t); }
     }
 
-    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { ON.values().forEach(Track::end); ON.clear(); fight = victory = hell = 0; rival = null; }
+    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { ON.values().forEach(Track::end); ON.clear(); fight = victory = hell = kings = 0; rival = null; last = ""; }
 
     private static final class Track extends AbstractTickableSoundInstance {
         float goal = 1;

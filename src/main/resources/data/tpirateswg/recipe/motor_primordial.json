@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FAF",
+    "EME",
+    "FAF"
+  ],
+  "key": {
+    "F": {
+      "item": "tpirateswg:fragmento_da_divindade"
+    },
+    "A": {
+      "item": "create:precision_mechanism"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "M": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "create:creative_motor",
+    "count": 1
+  }
+}

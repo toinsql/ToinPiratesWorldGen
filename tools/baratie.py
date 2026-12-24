@@ -644,6 +644,8 @@ def hat():
                 xs = [a for a in range(4, 10) if (side * a, 34 + j, q) in B]
                 if xs:
                     put(side * max(xs), 34 + j, q, "black_concrete")
+                    if (side * (max(xs) - 1), 34 + j, q) not in B:   # por dentro a parede continua inteira
+                        put(side * (max(xs) - 1), 34 + j, q, "red_wool" if 34 + j in (HAT + 2, HAT + 3) else "white_concrete")
         for z in (-3, 3):
             put(side * [a for a in range(4, 10) if (side * a, 37, z) in B][-1], 37, z, "black_concrete")
     for z0 in (-1, 1):

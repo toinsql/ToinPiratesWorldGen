@@ -187,14 +187,15 @@ final class FbBookScreen extends Screen {
                 {"Alcance", num(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE)) + " blocos"},
                 {"Mineração", "+" + Math.round(200 * FbHorizon.height(me.path(FbPerson.Path.ARTIFICE))) + "%"},
                 {"Sorte", num(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.LUCK))},
+                {"Você e o navio", FbTrust.NAMES[Math.clamp(me.d.getInt("navio_nivel"), 0, 5)]},
                 {"Desconto", Math.round(40 * me.mastery(FbPerson.Path.COMERCIANTE)) + "%"}};
         float y = top + 37;
         for (var r : rows) {
             FbDraw.text(g, r[0], FbDraw.BOOK, lx(), y, .85f, FbDraw.INK, 1, false);
             float w = FbDraw.width(r[1], FbDraw.SLANT) * .85f, k = Math.min(1, 74 / Math.max(1, w));
             FbDraw.text(g, r[1], FbDraw.SLANT, lx() + 116 - w * k, y, .85f * k, FbDraw.RED, 1, false);
-            FbDraw.rect(g, lx(), y + 9, lx() + 116, y + 9.4f, SmpQuestHud.alpha(FbDraw.SEPIA, .3f));
-            y += 11.2f;
+            FbDraw.rect(g, lx(), y + 8.7f, lx() + 116, y + 9.1f, SmpQuestHud.alpha(FbDraw.SEPIA, .3f));
+            y += 10.6f;
         }
         head(g, "Os caminhos", rx());
         y = top + 36;

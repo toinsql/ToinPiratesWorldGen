@@ -703,12 +703,6 @@ final class SmpRemakeIslands {
             double a = g.nextDouble(Math.PI, Math.TAU), r = g.nextDouble(44, 62);
             m.ball(s.x() + r * Math.cos(a), 62, s.z() + r * Math.sin(a), g.nextDouble(4, 9), g.nextDouble(4, 9), g.nextDouble(4, 9), .25, ROCK);
         }
-        // Base do redemoinho luminoso que leva ao Céu.
-        int cx = s.x() + 46, cz = s.z() + 22;
-        m.disc(cx, 62, cz, 0, 13, mix(Blocks.PRISMARINE_BRICKS, 60, Blocks.DARK_PRISMARINE, 28, Blocks.SEA_LANTERN, 12));
-        m.disc(cx, 63, cz, 11.4, 13, mix(Blocks.PRISMARINE_BRICKS, 85, Blocks.SEA_LANTERN, 15));
-        for (int y = 40; y < 62; y++) m.disc(cx, y, cz, 9, 11, solid(Blocks.PRISMARINE_BRICKS));
-        for (int i = 0; i < 26; i++) m.set(cx - 13 - i, 62, cz + (i % 2), Blocks.SPRUCE_PLANKS);
     }
 
     // ------------------------------------------------------------------ redemoinho de areia

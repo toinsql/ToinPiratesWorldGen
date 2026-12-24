@@ -136,7 +136,7 @@ final class FbGunner {
         var e = event.getEntity();
         if (way == null || e.getRemovalReason() == null || !e.getRemovalReason().shouldDestroy() || e.tickCount < 2) return;
         var at = e.position().add(e.getDeltaMovement().normalize().scale(.4));
-        level.getServer().execute(() -> level.explode(null, at.x, at.y, at.z, 2.6f, Level.ExplosionInteraction.TNT));
+        level.getServer().execute(() -> { level.explode(null, at.x, at.y, at.z, 2.6f, Level.ExplosionInteraction.TNT); if (level.getPlayerByUUID(way[0]) instanceof ServerPlayer by) FbKings.crater(level, at, by); });
     }
 
     // ---- Trajetoria -----------------------------------------------------------------------------

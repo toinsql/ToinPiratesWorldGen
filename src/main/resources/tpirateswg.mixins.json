@@ -39,7 +39,7 @@
     "HelmWindMixin",
     "HelmSpeedMixin",
     "HelmTurnMixin",
-    "HullPatchMixin",
+    "HullPatchMixin", "HullTrustMixin",
     "ChartInkMixin",
     "ChartArtMixin",
     "ChartQuillMixin",

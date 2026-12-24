@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FGF",
+    "GCG",
+    "FGF"
+  ],
+  "key": {
+    "F": {
+      "item": "tpirateswg:fragmento_da_divindade"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "createbigcannons:creative_autocannon_ammo_container",
+    "count": 1
+  }
+}

@@ -42,7 +42,9 @@ public final class FbJuice {
             case CAIDA -> { h = 13200; r = .2f; }
             case DILUVIO -> { h = 13500; r = 1; t = .9f; }
             case ABISMO -> { h = 18000; r = .6f; t = 1; b = 1; }
+            case QUEDA, RASGO -> { h = 14500; r = 1; t = 1; }
             case FIM -> h = 23300;
+            default -> h = 18000;
         }
         mood = Mth.clamp(mood + (foe != null ? .012f : -.012f), 0, 1);
         float gap = Mth.wrapDegrees((h - hour) / 24000 * 360) / 360 * 24000;

@@ -54,6 +54,16 @@ final class FbReset {
         var mods = net.neoforged.fml.ModList.get();
         if (mods.isLoaded("fightingarts")) Style.take(p, out);
         if (mods.isLoaded("curios")) Charms.take(p, out);
+        if (mods.isLoaded("cosmeticarmorreworked")) disguise(p, out);
+    }
+
+    /** Roupa por cima da armadura tambem fica no bau do carcereiro. */
+    private static void disguise(net.minecraft.server.level.ServerPlayer p, java.util.List<net.minecraft.world.item.ItemStack> out) {
+        try {
+            var set = Class.forName("lain.mods.cos.api.CosArmorAPI").getMethod("getCAStacks", java.util.UUID.class).invoke(null, p.getUUID());
+            if (!(set instanceof net.neoforged.neoforge.items.IItemHandlerModifiable h)) return;
+            for (int i = 0; i < h.getSlots(); i++) { var s = h.getStackInSlot(i); if (!s.isEmpty()) { out.add(s.copy()); h.setStackInSlot(i, net.minecraft.world.item.ItemStack.EMPTY); } }
+        } catch (ReflectiveOperationException | RuntimeException e) { com.mojang.logging.LogUtils.getLogger().warn("Roupa cosmetica fora do alcance da cadeia: {}", e.toString()); }
     }
 
     private static final class Style {
