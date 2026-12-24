@@ -96,7 +96,7 @@ public class tpirateswg {
         FbEffects.TYPES.register(modEventBus);
         FbBlocks.register(modEventBus);
         modEventBus.addListener(FbEntities::attributes);
-        FbRoles.init(); FbFall.init(); FbBounty.init(); FbTheft.init(); FbLocks.init(); FbCrew.init(); FbArrival.init(); FbPowers.init(); FbPort.init(); FbPush.init(); FbSkins.init(); FbLogin.init();
+        FbRoles.init(); FbFall.init(); FbBounty.init(); FbTheft.init(); FbLocks.init(); FbCrew.init(); SmpErrands.serverSide(); FbArrival.init(); FbPowers.init(); FbPort.init(); FbPush.init(); FbSkins.init(); FbLogin.init();
 
         BLOCKS.register(modEventBus);
         SmpPastureNest.REGISTER.register(modEventBus);

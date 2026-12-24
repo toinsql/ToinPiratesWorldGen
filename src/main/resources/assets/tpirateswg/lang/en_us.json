@@ -169,5 +169,7 @@
   "item.tpirateswg.ima_de_salmoura": "Salmoura Lodestone Shard",
   "item.tpirateswg.ima_de_larimar": "Larimar Lodestone Shard",
   "item.tpirateswg.lagrima_da_divindade": "Tear of the Divinity",
-  "entity.tpirateswg.divindade": "The Divinity"
+  "entity.tpirateswg.divindade": "The Divinity",
+  "block.tpirateswg.bilhete": "Note",
+  "block.tpirateswg.altar": "Altar"
 }

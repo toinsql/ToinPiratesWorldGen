@@ -278,7 +278,8 @@ final class SmpPurpose {
         var log = Log.get(player.serverLevel());
         int before = log.value(player.getUUID(), here.key), goal = goalCount(here.trial);
         if (before < 0 || value <= before) return;
-        reveal(player, here, How.ACASO);
+        // Autor 24/12: o desafio vem de alguem. So se revela sozinho quando ele mesmo leva a um segredo da ilha.
+        if (!log.found(player.getUUID(), here.key)) { if (!secret(here.trial)) return; reveal(player, here, How.ACASO); }
         if (value < goal) {
             log.set(player.getUUID(), here.key, value);
             boolean slow = here.trial.tipo.equals("noite");
@@ -302,6 +303,9 @@ final class SmpPurpose {
         var here = at(player.serverLevel(), player.blockPosition());
         if (here != null) advance(player, here, Log.get(player.serverLevel()).value(player.getUUID(), here.key) + more);
     }
+
+    /** O que esta embaixo, dentro ou guardado por um campeao: descobrir faz parte da ilha. */
+    private static boolean secret(Trial t) { return t.tipo.equals("elite") || t.tipo.equals("fundo") || t.tipo.equals("mergulho"); }
 
     private static void step(ServerPlayer player, Here here) {
         var log = Log.get(player.serverLevel());
@@ -370,12 +374,11 @@ final class SmpPurpose {
         if (log.done(id, here.key)) return;
         boolean found = log.found(id, here.key);
         var t = here.trial;
-        if (!found && player.tickCount % 40 == 7 && built(player)) { reveal(player, here, How.LUGAR); SmpNpcs.wanderer(player, here.island); return; }
+        if (!found && player.tickCount % 40 == 7 && built(player)) SmpNpcs.wanderer(player, here.island);
         switch (t.tipo) {
             case "topo" -> {
                 if (!player.onGround()) break;
                 if (player.getY() >= t.n) advance(player, here, 1);
-                else if (!found && player.getY() > 63 + (t.n - 63) * .6) reveal(player, here, How.ACASO);
             }
             case "fundo" -> {
                 if (player.getY() > t.n - 60 && here.island.interior(player.getBlockX(), player.getBlockZ()) > 0) {
@@ -386,7 +389,7 @@ final class SmpPurpose {
             case "mergulho" -> { if (player.isUnderWater() && (found || SEEN.merge(id, 1, Integer::sum) >= 8)) step(player, here); }
             case "noite" -> {
                 long time = Math.floorMod(level.getDayTime(), 24000L);
-                if (time > 13000 && time < 23500 && !player.isSleeping() && (found || SEEN.merge(id, 1, Integer::sum) >= 25)) step(player, here);
+                if (time > 13000 && time < 23500 && !player.isSleeping() && found) step(player, here);
             }
             case "coleta" -> gather(player, here);
             case "rota" -> route(player, here, log);
@@ -406,8 +409,7 @@ final class SmpPurpose {
         if ((seen & 1 << sector) != 0) return;
         log.set(player.getUUID(), mask, seen | 1 << sector);
         int corners = Integer.bitCount(seen | 1 << sector);
-        // Dois cantos vistos ja mostram que a pessoa quer conhecer a ilha.
-        if (corners > 1 || log.found(player.getUUID(), here.key)) advance(player, here, corners);
+        if (log.found(player.getUUID(), here.key)) advance(player, here, corners);
     }
 
     private static void summon(ServerPlayer player, Here here, Log log) {

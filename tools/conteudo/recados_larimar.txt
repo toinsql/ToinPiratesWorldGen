@@ -1,0 +1,92 @@
+ilha_real_larimar|B|minecraft:stray,minecraft:vindicator|6|O acampamento do norte recebe ordens de alguém. O rei quer a fogueira deles apagada.
+ilha_real_larimar|E|minecraft:rabbit_hide|10|A guarda da muralha perdeu dois dedos este mês. Quero costurar luvas antes do terceiro.
+ilha_real_larimar|C||1|Esta carta leva o selo real. Se perguntarem, você nunca a viu.
+ilha_real_larimar|A|minecraft:diamond|1|Uma pedra da coroa se soltou na parada de inverno. A coroa virou para o lado do furo.
+ilha_de_gelo|A|minecraft:amethyst_shard|1|Uma das inscrições quebrou e levou junto o final da história.
+ilha_de_gelo|E|minecraft:coal|16|Não consigo ler parede congelada com a mão congelada.
+ilha_de_gelo|M|luminousworld:frigid_skeleton,minecraft:stray|6|Os antigos arqueiros do castelo ainda defendem um portão que derreteu.
+ilha_iceberg|A|minecraft:compass|1|O navio preso no gelo soltou uma bússola. Ela aponta para o próprio navio.
+ilha_iceberg|E|minecraft:torch|24|Descer no gelo é fácil. Ver onde se está descendo custa tochas.
+ilha_iceberg|M|minecraft:drowned|7|A tripulação do gelo descongelou em ordem alfabética. Faltam os últimos.
+montanhas_de_gelo|R|minecraft:stray|4|Meu parceiro de corda parou de responder perto da segunda crista.
+montanhas_de_gelo|E|minecraft:lead|3|Corda velha avisa uma vez só. A minha já avisou.
+montanhas_de_gelo|A|minecraft:emerald|1|Achei uma esmeralda, escorreguei, e agora ela está mais alta do que eu.
+ilha_nevada|E|minecraft:iron_ingot|10|A máquina de degelo precisa de engrenagens e a vila precisa da máquina.
+ilha_nevada|A|minecraft:bell|1|Um dos sinos da nevasca caiu do poste. Sem ele, quem anda na neve anda em círculo.
+ilha_nevada|V||4|Quatro postes guiam quem se perde. Confira cada um antes da próxima nevasca.
+ilha_de_neve|R|minecraft:stray|4|A chaminé da última casa parou de soltar fumaça ontem. Ela mora sozinha.
+ilha_de_neve|E|minecraft:oak_log|24|A vila queima uma árvore por noite. A noite aqui tem ideias próprias de tamanho.
+ilha_de_neve|A|minecraft:iron_shovel|1|A única pá boa foi enterrada pela neve. Sim, eu ouvi o que acabei de dizer.
+ilha_de_natal|E|minecraft:red_wool|6|Costuro meias para cem portas e a lã acabou na noventa e quatro.
+ilha_de_natal|A|minecraft:red_shulker_box|1|Um presente caiu do trenó há cem anos. O destinatário ainda pergunta por ele.
+ilha_de_natal|V||5|Cinco portas sem presente. Bata em cada uma e diga que atrasou.
+ilha_da_nevoa|A|minecraft:lantern|1|Deixei um lampião aceso para achar o caminho de volta. Agora perdi os dois.
+ilha_da_nevoa|R|minecraft:zombie|4|Ouvi meu filho chamando de três lados diferentes. Só um deles é ele.
+ilha_da_nevoa|E|minecraft:lantern|4|Um lampião em cada esquina e a névoa perde a graça.
+ilha_da_escalada|E|minecraft:campfire|3|Faltam três fogueiras na rota. Quem sobe sem elas desce rápido.
+ilha_da_escalada|A|minecraft:goat_horn|1|A corneta de chamada escorregou do pico. Ela desceu mais inteira do que o dono desceria.
+ilha_da_escalada|R|minecraft:stray|3|O carregador da última expedição ficou no meio da encosta com metade da comida.
+ilha_da_tempestade|E|minecraft:copper_ingot|16|Cada haste nova é um raio a menos no meu telhado.
+ilha_da_tempestade|A|minecraft:lightning_rod|1|A melhor haste levou um raio e saiu voando orgulhosa.
+ilha_da_tempestade|M|minecraft:creeper,minecraft:zombie|7|O raio acerta os bichos e eles tomam gosto. Reduza a clientela.
+ilha_eletrica|E|minecraft:redstone|16|A ilha dá choque em tudo, menos no meu gerador.
+ilha_eletrica|A|minecraft:comparator|1|A peça central do painel pulou para fora com a última descarga.
+ilha_eletrica|V||4|Quatro postes de medição. Leia todos e não encoste em nenhum molhado.
+ilha_do_relogio|A|minecraft:clock|1|O ponteiro menor foi embora. Desde então toda hora é quase.
+ilha_do_relogio|E|minecraft:gold_ingot|6|Uma engrenagem de ouro atrasa um segundo por século. As de ferro, um século por segundo.
+ilha_do_relogio|C||1|Esta carta chega sempre um dia antes. Entregue mesmo assim.
+ilha_opalina|E|minecraft:amethyst_shard|12|Lapidar é tirar o que não é luz. Falta matéria para tirar.
+ilha_opalina|A|minecraft:prismarine_crystals|1|O cristal mais claro da oficina brilhou tanto que alguém o levou para longe.
+ilha_opalina|M|minecraft:spider,minecraft:zombie|7|Os bichos daqui comem cristal e ficam acesos por dentro. Fáceis de achar, pelo menos.
+ilha_dos_magos|E|minecraft:lapis_lazuli|16|O encantamento era para limpar a sala e funcionou no estoque inteiro.
+ilha_dos_magos|A|minecraft:enchanted_book|1|Um livro fugiu da estante. Não corra atrás, ele sente medo.
+ilha_dos_magos|R|minecraft:vex|4|Um calouro abriu a porta errada do porão. Era a certa, na verdade, e esse é o problema.
+ilha_dos_magos|B|minecraft:witch|3|Três expulsas da academia montaram a delas no mato. As aulas são piores e as provas são em nós.
+ilha_da_estrela|A|minecraft:glowstone_dust|1|A estrela perdeu uma lasca ao cair. À noite dá para ver onde.
+ilha_da_estrela|E|minecraft:glow_berries|12|As mudas perto da cratera só crescem se acharem que é noite de festa.
+ilha_da_estrela|V||5|A estrela tem cinco pontas e cada uma marcou o chão. Passe por todas sem mentir.
+ilha_da_fonte|E|minecraft:gold_nugget|16|A água cura quem dá algo em troca. Esqueci de trocar por uma semana.
+ilha_da_fonte|A|minecraft:potion|1|Um frasco da primeira água da fonte rolou pela escadaria e continuou rolando.
+ilha_da_fonte|R|minecraft:zombie|4|Um doente vinha para cá e não chegou. A estrada até a cura anda doente também.
+ilha_da_cachoeira|A|minecraft:oak_boat|1|Meu barco desceu a queda sem mim. Um de nós dois teve sorte.
+ilha_da_cachoeira|E|minecraft:rail|16|O elevador de carga parou na metade. A carga também tem família.
+ilha_da_cachoeira|M|minecraft:drowned|6|Atrás da queda há um corredor e no corredor há gente que não respira.
+ilha_de_poseidon|V||4|Quatro altares de coral. Ajoelhe em cada um e a maré esquece o seu nome.
+ilha_de_poseidon|E|minecraft:prismarine_shard|12|O templo perde uma pedra por maré. O deus ainda não percebeu e prefiro assim.
+ilha_de_poseidon|A|minecraft:trident|1|O tridente cerimonial escorregou das mãos do sacerdote mais importante. Fui eu.
+ilha_das_sereias|A|minecraft:heart_of_the_sea|1|Uma delas me deu o coração. Eu perdi. Ela canta sobre isso toda noite.
+ilha_das_sereias|E|minecraft:nautilus_shell|2|Elas conversam por conchas. A minha só pega estática.
+ilha_das_sereias|M|minecraft:drowned|7|Os que mergulharam atrás do canto continuam lá, desafinando.
+ilha_submersa|A|minecraft:golden_apple|1|Havia uma maçã de ouro na mesa do prefeito quando a cidade afundou.
+ilha_submersa|E|minecraft:glass|24|O salão de ar tem uma rachadura e uma opinião pessimista sobre amanhã.
+ilha_submersa|M|minecraft:drowned,minecraft:guardian|7|Os antigos moradores não aceitam que a cidade foi vendida ao mar.
+ilha_dos_fosseis_subaquaticos|A|minecraft:bone|1|Falta uma costela. Vinte metros de bicho e falta uma costela.
+ilha_dos_fosseis_subaquaticos|E|minecraft:brush|2|Os pincéis acabaram e o colega começou a usar picareta. Salve o osso.
+ilha_dos_fosseis_subaquaticos|M|minecraft:drowned|6|Tem um grupo desenterrando do lado de lá, sem licença e sem pulso.
+fortaleza_subaquatica|A|minecraft:trial_key|1|A chave da cela mais funda foi jogada fora por segurança. A segurança mudou de ideia.
+fortaleza_subaquatica|E|minecraft:prismarine_bricks|16|A parede de dentro está cedendo. Repare que eu disse de dentro.
+fortaleza_subaquatica|M|minecraft:drowned,minecraft:guardian|8|Os guardas antigos trocaram de lado quando pararam de respirar.
+ilha_dos_redemoinhos|A|minecraft:nautilus_shell|1|O redemoinho devolveu uma caixa e a caixa rolou. Quero o que estava dentro.
+ilha_dos_redemoinhos|E|minecraft:chain|6|As boias de aviso soltaram. Sem elas o próximo aviso é o próprio navio.
+ilha_dos_redemoinhos|C||1|Avise a ilha vizinha que a corrente mudou de lado.
+ilha_do_tornado|A|minecraft:leather_helmet|1|O vento levou meu chapéu. Ele cai sempre no mesmo lugar, só não sei qual.
+ilha_do_tornado|E|minecraft:cobblestone|48|Minha casa precisa de peso. A anterior não tinha.
+ilha_do_tornado|R|minecraft:zombie|4|O vento pousou minha tia do lado errado da ilha. Ela está furiosa e cercada.
+ilha_das_torres_gigantes|E|minecraft:ladder|24|Torre sem porta, escada sem degrau. Resolvo metade.
+ilha_das_torres_gigantes|A|minecraft:feather|1|Quem morava lá em cima deixou cair uma pena do meu tamanho.
+ilha_das_torres_gigantes|M|minecraft:skeleton|8|Os vigias do alto ainda atiram em quem chega sem asas.
+cemiterio_das_baleias|A|minecraft:bone_block|1|Entre as costelas maiores há um osso entalhado por alguém. Traga para eu ler.
+cemiterio_das_baleias|V||4|Quatro ossadas têm nome. Diga boa noite a cada uma, elas escutam.
+cemiterio_das_baleias|B|minecraft:pillager,minecraft:stray|6|Mercadores de osso acamparam entre as costelas e já escolheram as próximas.
+ilha_das_agulhas_magneticas|A|minecraft:compass|1|Minha bússola correu sozinha para o norte. O norte dela.
+ilha_das_agulhas_magneticas|E|minecraft:copper_ingot|16|Cobre não gruda nas agulhas. Meu garfo de ferro, sim, com a mão junto.
+ilha_das_agulhas_magneticas|M|alexscaves:notor,alexscaves:teletor|5|Umas máquinas pequenas puxam os pregos do meu telhado à noite.
+observatorio_boreal|A|minecraft:spyglass|1|A lente reserva rolou morro abaixo na noite do único cometa do século.
+observatorio_boreal|E|minecraft:map|2|O astrônomo desenha ilhas que não existem e agora faltou papel para as que existem.
+observatorio_boreal|V||4|Quatro marcos alinham o telescópio. Um deles anda mentindo.
+ilha_da_geleira_partida|A|minecraft:echo_shard|1|Quando a geleira abriu, algo pequeno e escuro saltou para longe da luz.
+ilha_da_geleira_partida|E|minecraft:torch|32|Quero luz em volta da rachadura. O que está lá embaixo também quer, mas problema dele.
+ilha_da_geleira_partida|M|minecraft:stray,minecraft:zombie|8|Nem tudo que descongelou estava morto. Nem tudo que estava morto parou.
+porto_dos_quebra_gelos|E|minecraft:iron_ingot|16|O casco do quebra-gelos abriu mais um dente. Preciso de aço para o sorriso.
+porto_dos_quebra_gelos|P||8|A tripulação só parte de barriga cheia e a despensa já partiu.
+porto_dos_quebra_gelos|B|minecraft:pillager|6|Contrabandistas usam a enseada ao lado para não pagar o porto. Cobre por mim.

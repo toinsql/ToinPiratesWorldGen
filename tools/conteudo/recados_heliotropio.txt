@@ -1,0 +1,111 @@
+ilha_real_heliotropio|B|minecraft:husk,minecraft:vindicator|6|O bando do sol assalta as caravanas e janta com a prata da rainha.
+ilha_real_heliotropio|E|minecraft:gold_ingot|8|A estátua nova da rainha ficou menor que a antiga. Falta ouro e sobra perigo.
+ilha_real_heliotropio|C||1|O tesoureiro quer isto fora da ilha antes que contem o cofre.
+ilha_real_heliotropio|A|minecraft:golden_chestplate|1|A couraça de gala da guarda sumiu no banquete. Ninguém viu, todos brindaram.
+ilha_do_vulcao|E|minecraft:fire_charge|4|A forja apagou ao lado de um vulcão. Já ri, agora preciso trabalhar.
+ilha_do_vulcao|R|minecraft:magma_cube|4|O ajudante foi buscar enxofre na borda e parou de assobiar.
+ilha_do_vulcao|A|minecraft:netherite_scrap|1|A última erupção cuspiu uma pedra que não derreteu. Onde caiu, a grama torrou.
+ilha_das_cobras|E|minecraft:fermented_spider_eye|2|O soro leva veneno, olho e fé. Tenho veneno.
+ilha_das_cobras|A|minecraft:turtle_egg|1|Alguém tirou um ovo do ninho e largou no mato quando ouviu a mãe.
+ilha_das_cobras|R|minecraft:cave_spider|4|O guia foi mordido no meio da trilha. Ainda grita, o que é bom sinal.
+ilha_dos_macacos|A|minecraft:golden_carrot|1|Levaram minha banana de ouro. Existe, sim. Existia.
+ilha_dos_macacos|E|minecraft:cocoa_beans|16|O rei deles aceita cacau como pedido de desculpa. Tenho muito do que me desculpar.
+ilha_dos_macacos|B|minecraft:pillager|5|Caçadores com jaulas montaram barraca. Os macacos pagam a sua ajuda com o que me roubaram.
+selva_exotica|E|minecraft:glistering_melon_slice|3|A febre da mata pede melão com ouro. A receita é cara porque funciona.
+selva_exotica|A|minecraft:enchanted_book|1|O caderno do botânico ficou onde ele parou de escrever.
+selva_exotica|R|minecraft:spider|5|A botânica encontrou a flor rara. A flor também encontrou a botânica.
+little_garden|A|minecraft:iron_axe|1|Um gigante largou um machado depois do almoço. Traga uma lasca e eu acredito.
+little_garden|E|minecraft:beef|16|Se o maior estiver de barriga cheia, eu durmo.
+little_garden|R|minecraft:zombie|4|Nosso cozinheiro foi colher ervas dentro de uma pegada e não achou a saída.
+ilha_jurassica|A|minecraft:sniffer_egg|1|Um ovo rolou do ninho e está esfriando em algum lugar.
+ilha_jurassica|E|minecraft:hay_block|6|Os mansos comem uma carroça por refeição. Se atrasar, eles comem a carroça.
+ilha_jurassica|M|alexscaves:vallumraptor|3|Eles aprenderam a abrir porta. Falta aprenderem a não abrir.
+ilha_dos_insetos|E|minecraft:honeycomb|8|Cera nas frestas e a formiga dá a volta. Sem cera, ela dá a volta por dentro.
+ilha_dos_insetos|R|minecraft:silverfish|6|O entomólogo foi carregado. Ele acenava, acho que de alegria.
+ilha_dos_insetos|M|minecraft:silverfish,alexsmobs:tarantula_hawk|8|O zumbido parou ontem. Prefiro o zumbido.
+ilha_das_aranhas|E|minecraft:shears|1|Teia demais e tesoura de menos. Hoje cortei com os dentes.
+ilha_das_aranhas|R|minecraft:cave_spider|5|Tem alguém embrulhado perto do ninho e o embrulho ainda se mexe.
+ilha_das_aranhas|M|minecraft:spider,minecraft:cave_spider|10|Elas tecem mais rápido do que eu varro.
+ilha_das_flores_gigantes|E|minecraft:bone_meal|24|Estas flores comem mais que marinheiro. E reclamam igual.
+ilha_das_flores_gigantes|A|minecraft:honey_bottle|1|A primeira colheita de néctar do ano rolou do carrinho.
+ilha_das_flores_gigantes|V||4|Quatro flores abrem hoje e fecham para sempre. Eu só consigo ver uma.
+massive_garden|A|minecraft:dirt|1|Perdi um bloco de terra de família. Sim, eu sei onde a gente está.
+massive_garden|E|minecraft:cobblestone|64|Vou fazer uma casa como se fazia: quadrada, de pedra, com orgulho.
+massive_garden|M|minecraft:creeper|5|Sssabe aquele barulho atrás da porta? Então.
+ilha_da_arvore_da_vida|E|minecraft:bone_meal|32|As raízes do lado norte amareleceram. Uma árvore assim fica doente por andares.
+ilha_da_arvore_da_vida|A|minecraft:oak_sapling|1|Uma semente caiu da copa. A última que se perdeu virou uma ilha.
+ilha_da_arvore_da_vida|R|minecraft:zombie|5|Uma colhedora desceu às raízes e a porta do tronco se fechou.
+ilha_da_arvore_da_vida|C||1|Leve notícia da árvore para outra ilha. Diga que ela ainda respira.
+ilha_da_arvore_gigante|E|minecraft:ladder|32|A escada dos antigos perdeu os degraus do meio. São os que mais fazem falta.
+ilha_da_arvore_gigante|A|minecraft:leather_boots|1|Lá em cima encontrei uma bota. Aqui embaixo deve estar a outra.
+ilha_da_arvore_gigante|M|minecraft:spider|8|A copa tem inquilinos e nenhum paga.
+ilha_elefante|E|minecraft:melon|8|A ilha está com fome. Quando ela tem fome, ela anda.
+ilha_elefante|V||4|Quatro sinos nas costas do bicho. Toque todos e ele segue devagar.
+ilha_elefante|A|minecraft:bell|1|Um sino caiu na última caminhada e ele não sabe para que lado parar.
+jaya|A|minecraft:raw_gold|1|Um sapo engoliu uma pepita e cuspiu por aí. História longa, pepita grande.
+jaya|E|minecraft:cooked_beef|8|Prometi carne a quem me contasse sobre a cidade do céu. Contaram demais.
+jaya|B|minecraft:pillager|6|Uns fortões riem de quem procura a cidade dourada. Procure os dentes deles.
+ilha_indigena|V||4|Quatro totens olham para fora. Cumprimente cada um antes de cortar um galho.
+ilha_indigena|E|minecraft:jungle_sapling|8|O que se tira se devolve. Este ano tiraram demais.
+ilha_indigena|B|minecraft:pillager|6|Madeireiros acamparam onde a mata sagrada começa. Mostre onde ela termina.
+ilha_indigena|A|minecraft:feather|1|O cocar do pajé perdeu a pena maior na última tempestade.
+ilha_do_folclore|A|minecraft:red_wool|1|Um gorro vermelho ficou preso no mato. Sem ele o dono faz qualquer favor.
+ilha_do_folclore|E|minecraft:sugar_cane|16|A Cuca só dorme uma noite a cada sete anos, e só com garapa.
+ilha_do_folclore|R|minecraft:zombie|4|Um menino seguiu o assobio. Quem assobia não tem duas pernas.
+ilha_das_miragens|V||5|Cinco poços. Só um tem água. Volte e me diga qual, eu bebi areia ontem.
+ilha_das_miragens|A|minecraft:water_bucket|1|Deixei meu cantil num oásis que não estava mais lá quando voltei.
+ilha_das_miragens|M|minecraft:husk|8|Esses aí não são miragem. Queria que fossem.
+ilha_de_cabeca_para_baixo|A|minecraft:bucket|1|Derrubei um balde e ele caiu para cima. Preciso dele aqui, seja onde for aqui.
+ilha_de_cabeca_para_baixo|E|minecraft:lead|4|Amarrar os móveis é o básico da decoração nesta ilha.
+ilha_de_cabeca_para_baixo|C||1|Escreva o endereço de ponta-cabeça. Do outro lado eles entendem.
+ilha_doce|E|minecraft:sugar|24|O telhado derreteu com a chuva e as crianças estão lambendo a calha.
+ilha_doce|A|minecraft:cookie|1|Um biscoito da primeira fornada saiu correndo. Traga inteiro, se ele deixar.
+ilha_doce|R|alexscaves:gumbeeper|3|O confeiteiro ficou preso na calda do outro lado.
+ilha_do_egito|V||4|Quatro obeliscos marcam a hora do faraó. Passe por todos enquanto há sol.
+ilha_do_egito|A|minecraft:gold_ingot|1|O escaravelho do museu fugiu da vitrine. Era de ouro. Era um escaravelho.
+ilha_do_egito|B|minecraft:husk,minecraft:vindicator|6|Saqueadores de tumba acamparam atrás das dunas e já venderam a tampa do sarcófago.
+deserto_infinito|E|minecraft:cactus|16|A cerca de cacto é a única que o vento respeita.
+deserto_infinito|A|minecraft:compass|1|Andei em linha reta, voltei ao começo e perdi a bússola no meio.
+deserto_infinito|R|minecraft:husk|5|A caravana chegou com um camelo a mais e um homem a menos.
+cactos_finados|V||4|Quatro cactos têm cruz. Regue cada um, eles eram uma família.
+cactos_finados|E|minecraft:water_bucket|2|Uma promessa de água é a única que funciona neste cemitério.
+cactos_finados|A|minecraft:poppy|1|Um dos finados largou a flor. À noite ele procura e de dia sou eu.
+ilha_do_redemoinho_de_areia|A|minecraft:gold_nugget|1|A areia engoliu um cofrinho e cuspiu a parte de fora.
+ilha_do_redemoinho_de_areia|E|minecraft:sandstone|32|Quero levantar um muro antes que a sala afunde comigo de porteiro.
+ilha_do_redemoinho_de_areia|R|minecraft:husk|5|A arqueóloga amarrou a corda em mim. A corda voltou.
+ilha_do_oeste|E|minecraft:rail|24|A linha termina num barranco e o trem das cinco não sabe.
+ilha_do_oeste|E|minecraft:tnt|2|A rocha não ouviu os argumentos da picareta.
+ilha_do_oeste|B|minecraft:pillager|6|Assaltaram o vagão do salário e gastaram metade em chapéus.
+ilha_do_velho_oeste|B|luminousworld:savannah_skeleton,minecraft:pillager|6|O bando do cartaz dorme no cânion. A cidade paga por cabeça e por silêncio.
+ilha_do_velho_oeste|A|minecraft:iron_nugget|1|A estrela do xerife caiu no duelo. Quem achar decide se devolve ou usa.
+ilha_do_velho_oeste|E|minecraft:gunpowder|12|Duelo ao meio-dia e a pólvora acabou às onze.
+ilha_queimada|E|minecraft:oak_sapling|12|A cinza é adubo. Só falta alguém acreditar nisso com uma muda na mão.
+ilha_queimada|A|minecraft:charcoal|1|Da minha casa sobrou um batente. Da porta sobrou menos.
+ilha_queimada|M|minecraft:magma_cube,minecraft:blaze|7|O fogo foi embora e deixou os filhos.
+ilha_de_fogo|A|minecraft:feather|1|Uma pena de fênix não queima a mão de quem não quer vendê-la. Traga uma.
+ilha_de_fogo|E|minecraft:magma_cream|6|O sapateiro daqui trabalha com o que não derrete. Quase nada.
+ilha_de_fogo|M|minecraft:blaze,minecraft:magma_cube|8|A praia ferve e os hóspedes dela também.
+ilha_do_lixao|A|minecraft:clock|1|Jogaram fora um relógio que ainda anda. Ele anda por aí.
+ilha_do_lixao|E|minecraft:iron_nugget|32|Pago por prego torto. Aqui o que não presta tem preço.
+ilha_do_lixao|M|minecraft:zombie|9|Alguém jogou fora o que devia ter enterrado.
+ilha_do_laboratorio|E|minecraft:glass_bottle|12|Os frascos quebraram todos no mesmo segundo. Não estou preocupado, estou anotando.
+ilha_do_laboratorio|A|minecraft:slime_ball|1|A amostra sete pediu demissão. É verde e tem pressa.
+ilha_do_laboratorio|R|alexscaves:brainiac|2|Meu assistente foi alimentar o experimento. Entenda como quiser.
+cidade_de_ouro|A|minecraft:gold_block|1|Tiraram um tijolo da avenida. A cidade inteira sente falta de um tijolo.
+cidade_de_ouro|V||4|Quatro ídolos contam quem entra e quem sai. Deixe que contem você.
+cidade_de_ouro|D|minecraft:vindicator|3|Os guardas dourados farejaram o seu bolso. Prove que ele está vazio.
+ilha_da_mao|A|minecraft:gold_nugget|1|Um pedaço do anel lascou e caiu entre os dedos.
+ilha_da_mao|V||5|Cinco dedos, cinco altares. Quem beija todos não é esmagado.
+ilha_da_mao|M|minecraft:vindicator,minecraft:zombie|8|Os ladrões de anel perderam as mãos e não perderam a vontade.
+ilha_das_fontes_termais|E|minecraft:white_wool|8|Toalha molhada não seca toalha molhada. Descobri hoje.
+ilha_das_fontes_termais|A|minecraft:leather_boots|1|Um hóspede entrou no banho de botas e saiu sem.
+ilha_das_fontes_termais|D|minecraft:magma_cube|3|O fundo da fonte acordou de mau humor e o banho tem gente dentro.
+ilha_das_raizes_afogadas|A|minecraft:chest|1|Um baú flutuou até a raiz mais alta e a maré o esqueceu lá.
+ilha_das_raizes_afogadas|E|minecraft:oak_boat|1|As raízes comeram o meu barco. Comeram devagar, eu assisti.
+ilha_das_raizes_afogadas|M|minecraft:drowned|8|As raízes puxam gente e o mar devolve de pé.
+ilha_dos_camaleoes|A|minecraft:lime_dye|1|Meu camaleão ficou da cor do mato e agora é o mato. Procure o que pisca.
+ilha_dos_camaleoes|E|minecraft:spider_eye|6|Eles só mostram a cor verdadeira de barriga cheia.
+ilha_dos_camaleoes|V||5|Cinco pedras pintadas. Uma delas não é pedra, mas não conte a ela.
+ilha_dos_frutos_proibidos|E|minecraft:apple|12|Troco uma fruta que dá medo por doze que não dão nada.
+ilha_dos_frutos_proibidos|A|minecraft:chorus_fruit|1|Um fruto mordido rolou da mesa. Quem mordeu não rolou, evaporou.
+ilha_dos_frutos_proibidos|R|minecraft:witch|3|A colhedora comeu o fruto errado e acordou noiva de três bruxas.

@@ -45,7 +45,14 @@ final class SmpQuestHud {
     static boolean hidden() { return state == SmpPurpose.State.ESCONDIDA; }
     static SmpQuests.Show active() { return active; }
 
+    /** Pedido de morador usa a mesma faixa, mas nao ocupa o cartao da ilha. */
+    private static boolean errand(SmpQuests.Show s) { return s.tipo().length() == 1; }
+
+    /** Onde termina o cartao da ilha; os pedidos ficam logo abaixo. */
+    static int bottom() { return cardTop() + (active != null && slide > .02f ? Math.round((cardHeight(Minecraft.getInstance().font, active) + 3) * out(slide)) : 0); }
+
     static void show(SmpQuests.Show s) {
+        if (errand(s)) { QUEUE.add(new Banner(s, s.phase() == SmpQuests.Phase.FIM)); return; }
         state = s.state();
         switch (s.phase()) {
             case SAIDA -> island = false;
@@ -85,13 +92,14 @@ final class SmpQuestHud {
                 if (clock == 4) play(SoundEvents.NOTE_BLOCK_HARP.value(), 1f, .7f);
                 if (clock == 8) play(SoundEvents.NOTE_BLOCK_HARP.value(), 1.5f, .8f);
                 if (clock == IN + STAY) play(SoundEvents.UI_TOAST_OUT, 1.3f, .8f);
-                if (clock >= IN + STAY + FLY) { active = banner.show; bar = ratio(active); hold = 0; pulse = 0; slide = 1; banner = null; }
+                if (clock >= IN + STAY + FLY && errand(banner.show)) banner = null;
+                else if (clock >= IN + STAY + FLY) { active = banner.show; bar = ratio(active); hold = 0; pulse = 0; slide = 1; banner = null; }
             } else {
                 if (clock == 34 || clock == 42) play(SoundEvents.ITEM_PICKUP, clock == 34 ? .9f : 1.2f, .7f);
-                if (clock >= WON) { banner = null; active = null; slide = 0; }
+                if (clock >= WON) { if (!errand(banner.show)) { active = null; slide = 0; } banner = null; }
             }
         }
-        boolean out = island && active != null && !SmpTalkClient.active() && !(banner != null && (!banner.won || clock > 12));
+        boolean out = island && active != null && !SmpTalkClient.active() && !(banner != null && !errand(banner.show) && (!banner.won || clock > 12));
         slide = Math.clamp(slide + (out ? .08f : -.08f), 0, 1);
         if (active != null) bar += (ratio(active) - bar) * .18f;
     }
@@ -106,7 +114,9 @@ final class SmpQuestHud {
         return new ItemStack(switch (tipo) {
             case "caca" -> Items.IRON_SWORD; case "elite" -> Items.NETHERITE_SWORD; case "coleta" -> Items.BUNDLE; case "minera" -> Items.IRON_PICKAXE;
             case "cria" -> Items.WHEAT; case "pesca" -> Items.FISHING_ROD; case "mergulho" -> Items.TURTLE_HELMET; case "topo" -> Items.FEATHER;
-            case "fundo" -> Items.LANTERN; case "rota" -> Items.COMPASS; default -> Items.CLOCK;
+            case "fundo" -> Items.LANTERN; case "rota" -> Items.COMPASS;
+            case "E" -> Items.BUNDLE; case "M" -> Items.IRON_SWORD; case "B" -> Items.CAMPFIRE; case "A" -> Items.SPYGLASS; case "R" -> Items.LEAD; case "V" -> Items.SOUL_LANTERN;
+            case "D" -> Items.SHIELD; case "C" -> Items.PAPER; case "P" -> Items.FISHING_ROD; case "N" -> Items.IRON_PICKAXE; default -> Items.CLOCK;
         });
     }
 
@@ -223,7 +233,7 @@ final class SmpQuestHud {
         float k = Mth.lerp(fly, 1, .42f);
         pose.scale(k, k, 1);
         float up = 10 * (1 - in);
-        centered(g, font, Component.literal("NOVA MISSÃO"), -32 - up * .4f, 1, alpha(GOLD, a));
+        centered(g, font, Component.literal(errand(s) ? "NOVO PEDIDO" : "NOVA MISSÃO"), -32 - up * .4f, 1, alpha(GOLD, a));
         rule(g, -18, 96 * out((t - 2) / 16), a);
         centered(g, font, s.name(), -10 + up, 2, alpha(CREAM, a));
         float late = out((t - 8) / 14) * (1 - fly);
@@ -286,7 +296,7 @@ final class SmpQuestHud {
         pose.pushPose();
         pose.translate(0, -2, 0);
         pose.scale(pop, pop, 1);
-        centered(g, font, Component.literal("Missão concluída"), -9, 2, alpha(GOLD, a));
+        centered(g, font, Component.literal(errand(s) ? "Pedido cumprido" : "Missão concluída"), -9, 2, alpha(GOLD, a));
         pose.popPose();
         centered(g, font, s.name(), 16, 1, alpha(CREAM, out((t - 9) / 10) * a));
         reward(g, font, s.reward(), 28, t - 30, a);

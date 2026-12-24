@@ -187,7 +187,7 @@ final class FbPrison {
         for (var c : tower ? new int[][]{{10, 8, 2}, {12, 8, 2}, {12, 8, 4}} : new int[][]{{6, 0, 3}, {6, 0, 4}, {6, 0, 5}}) {
             var pos = at.offset(c[0], c[1], c[2]);
             if (!(level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity)) level.setBlock(pos, Blocks.BARREL.defaultBlockState().setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP), 3);
-            if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity r) r.setLootTable(null);
+            if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity r) { r.setLootTable(null); r.getPersistentData().putBoolean(SmpStock.SEEN, true); }
             chests.add(net.minecraft.nbt.LongTag.valueOf(pos.asLong()));
         }
         var log = Log.get(level);

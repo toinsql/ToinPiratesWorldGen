@@ -1,0 +1,129 @@
+ilha_do_warden|E|minecraft:white_wool|16|Forro o chão da minha casa. Forro o teto. Forro o cachorro.
+ilha_do_warden|A|minecraft:echo_shard|1|Um estilhaço ainda repete a última palavra do meu mestre. Traga sem falar.
+ilha_do_warden|R|minecraft:zombie|5|Ela desceu na ponta dos pés e espirrou.
+ilha_fantasma|V||4|Quatro lápides sem nome. Leia em voz alta o que sentir em cada uma.
+ilha_fantasma|A|minecraft:soul_lantern|1|O capitão ainda procura a lanterna. Se eu a entregar, talvez ele pare de atravessar minha parede.
+ilha_fantasma|M|minecraft:vex,minecraft:phantom,minecraft:zombie|9|Morreram todos no mesmo minuto e desde então ensaiam.
+ilha_da_noite_impossivel|D|minecraft:zombie,minecraft:skeleton|4|Fique comigo até eles cansarem. Eles não cansam. Fique mesmo assim.
+ilha_da_noite_impossivel|E|minecraft:torch|48|Cada tocha compra uma hora. Estou atrasado no aluguel.
+ilha_da_noite_impossivel|A|minecraft:sunflower|1|Uma flor aqui insiste em olhar para um sol que não vem. Encontre-a.
+ilha_dos_vampiros|E|minecraft:golden_carrot|6|O sangue é moeda e eu prefiro pagar em cenoura.
+ilha_dos_vampiros|A|minecraft:glass_pane|1|Quebraram o único espelho da vila. Um caco basta para eu saber quem é quem.
+ilha_dos_vampiros|R|minecraft:vindicator|5|O jantar de hoje tem nome, sobrenome e é meu primo.
+ilha_monocromatica|E|minecraft:red_dye|8|Esqueci como é vermelho. Traga antes que eu esqueça que existe.
+ilha_monocromatica|A|minecraft:painting|1|Um quadro ainda tem cor. Esconderam dele mesmo.
+ilha_monocromatica|M|minecraft:skeleton,minecraft:enderman|7|Os que roubaram as cores são pretos e brancos por escolha.
+ilha_do_inverno_eterno|E|minecraft:blaze_powder|6|Lenha não pega mais. Preciso de fogo com raiva.
+ilha_do_inverno_eterno|A|minecraft:leather_chestplate|1|Um casaco ficou no caminho. Dentro dele deve estar o meu irmão.
+ilha_do_inverno_eterno|M|minecraft:stray|10|O inverno tem dono e o dono tem arqueiros.
+ilha_do_ultimo_farol|E|minecraft:glowstone|4|Depois desta luz não há mapa. Ajude a luz.
+ilha_do_ultimo_farol|C||1|O livro de quem passa está cheio. Leve as páginas para onde ainda há parentes.
+ilha_do_ultimo_farol|D|minecraft:drowned,minecraft:phantom|3|Todas as noites algo tenta apagar o farol. Hoje somos dois.
+ilha_dos_navios_congelados|A|minecraft:filled_map|1|O diário da frota congelou aberto na página errada.
+ilha_dos_navios_congelados|E|minecraft:flint_and_steel|1|Um navio preso, um pavio e uma péssima ideia. Falta a faísca.
+ilha_dos_navios_congelados|M|minecraft:drowned,minecraft:stray|9|A frota ainda recebe ordens. Cancele algumas.
+ilha_do_eclipse|V||4|Quatro pedras guardam o último raio de sol. Toque-as antes que esfriem.
+ilha_do_eclipse|E|minecraft:sunflower|4|Ofereça girassóis ao céu e ele pensa duas vezes.
+ilha_do_eclipse|M|minecraft:enderman,minecraft:zombie|7|A minha sombra saiu para andar e voltou com amigas.
+biblioteca_sob_o_gelo|A|minecraft:written_book|1|Um livro proibido foi devolvido no lugar errado: lá fora.
+biblioteca_sob_o_gelo|E|minecraft:leather|12|As capas estão rachando e algumas não deviam ser abertas.
+biblioteca_sob_o_gelo|R|minecraft:stray|5|O copista leu em voz alta. Ele sabia que não podia.
+ilha_da_aurora_morta|E|minecraft:amethyst_shard|16|A aurora apagou e eu tenho um plano, um espelho e poucos cristais.
+ilha_da_aurora_morta|V||5|Cinco pilares prendiam a aurora ao chão. Veja quais ainda zumbem.
+ilha_da_aurora_morta|A|minecraft:glow_ink_sac|1|O último pedaço de luz caiu do céu e não apagou.
+santuario_da_asa_norte|V||4|Quatro selos ao redor da asa. Aproxime-se de cada um em silêncio.
+santuario_da_asa_norte|A|minecraft:feather|1|Uma pena caiu longe do santuário e a neve não pousa nela.
+santuario_da_asa_norte|D|minecraft:stray|4|Eles querem a asa e hoje vieram muitos.
+ilha_radioativa|E|minecraft:iron_ingot|24|O traje de chumbo acabou. Ferro grosso e pensamento positivo devem servir.
+ilha_radioativa|A|minecraft:glowstone_dust|1|Uma amostra fugiu do pote. É a única coisa que brilha de dia, fora eu.
+ilha_radioativa|M|minecraft:creeper,minecraft:zombie|8|O brilho deixou os bichos maiores e com ideias.
+ilha_zumbificada|E|minecraft:golden_apple|1|A cura existe e tem gosto de maçã. Meu filho está no porão, amarrado, esperando.
+ilha_zumbificada|R|minecraft:zombie|7|Há gente viva no meio deles. Escutei o rádio até a pilha morrer.
+ilha_zumbificada|D|minecraft:zombie,minecraft:husk|4|A barricada aguenta uma onda. Vêm quatro.
+ilha_morta|A|minecraft:bone|1|Um osso saiu andando do túmulo do meu pai. O resto ficou, ofendido.
+ilha_morta|V||4|Quatro covas foram abertas por dentro. Veja se já voltaram.
+ilha_morta|E|minecraft:bone_meal|32|Se uma flor nascer aqui, uma só, eu ganho uma aposta com a morte.
+castelo_negro|A|minecraft:iron_helmet|1|O escudeiro perdeu o elmo do cavaleiro e desde então ele não dorme, nem morre.
+castelo_negro|E|minecraft:iron_ingot|16|O portão range e o cavaleiro culpa a mim. Me ajude a trocar as dobradiças.
+castelo_negro|M|minecraft:skeleton,minecraft:wither_skeleton|10|A guarnição não recebeu a notícia de que o rei caiu. Entregue.
+ilha_halloween|E|minecraft:pumpkin|8|Uma abóbora por porta e a noite passa sem bater. São oito portas.
+ilha_halloween|A|minecraft:carved_pumpkin|1|Uma das abóboras piscou para mim e fugiu da varanda.
+ilha_halloween|R|minecraft:witch|3|Três crianças foram pedir doce e só voltaram os baldes.
+ilha_das_cinzas_verdes|E|minecraft:bone_meal|32|Há um jardim embaixo da cinza. Eu ouço.
+ilha_das_cinzas_verdes|A|minecraft:flowering_azalea|1|Uma muda atravessou a cinza sozinha. Quero saber o segredo dela.
+ilha_das_cinzas_verdes|M|minecraft:creeper,minecraft:zombie|8|As raízes acordaram com fome de botas.
+ilha_dos_olhos|V||5|Cinco árvores olham para o mesmo ponto. Vá até cada uma e olhe de volta.
+ilha_dos_olhos|A|minecraft:ender_eye|1|Um olho caiu e rolou. Ele sabe onde está, nós não.
+ilha_dos_olhos|E|minecraft:black_wool|8|Quero uma cortina. Só isso. Uma noite sem plateia.
+ilha_do_hospital_abandonado|E|minecraft:paper|16|O prontuário escreve sozinho e está acabando a folha.
+ilha_do_hospital_abandonado|A|minecraft:potion|1|O frasco sem rótulo foi parar do lado de fora. Não deixe ninguém dar um rótulo a ele.
+ilha_do_hospital_abandonado|R|minecraft:zombie|6|Uma enfermeira ainda faz a ronda. É a única que está viva.
+far_islands|V||5|O mundo dobrou em cinco lugares. Passe por eles e me diga se voltou o mesmo.
+far_islands|A|minecraft:grass_block|1|Um bloco antigo caiu da borda. Ele lembra de quando tudo era plano.
+far_islands|E|minecraft:cobblestone|64|Construo um parapeito na beira do que existe.
+santuario_da_asa_sul|V||4|Quatro selos doentes. Toque cada um e segure a respiração.
+santuario_da_asa_sul|A|minecraft:feather|1|A pena que caiu aqui murcha o chão. Preciso dela longe das raízes.
+santuario_da_asa_sul|D|minecraft:zombie,minecraft:wither_skeleton|4|A Ruína cobra visita e trouxe a família.
+porto_celeste|E|minecraft:phantom_membrane|3|As velas daqui não pegam vento. Pegam noite.
+porto_celeste|C||1|Correio de nuvem: não molhe, não derrube, não olhe para baixo.
+porto_celeste|A|minecraft:lead|1|Uma amarra soltou e o navio quase foi sem mim. Ache a ponta.
+ilha_dos_aeronautas|E|minecraft:copper_ingot|24|O balão novo tem tudo, menos queimador. É um saco grande.
+ilha_dos_aeronautas|A|minecraft:iron_ingot|1|A hélice reserva testou o voo sem piloto e pousou por aí.
+ilha_dos_aeronautas|M|minecraft:phantom|4|Os bichos da noite confundem lona com asa.
+ilha_rosquinha|E|minecraft:sugar|16|A cobertura do lado leste sumiu. Tinha marca de dente.
+ilha_rosquinha|V||4|Dê a volta na rosquinha e pare nas quatro mordidas.
+ilha_rosquinha|A|minecraft:cookie|1|Um granulado do tamanho de um banco saiu rolando.
+cidade_dourada_celeste|A|minecraft:bell|1|O badalo do sino de ouro caiu, e a cidade esqueceu como chamar.
+cidade_dourada_celeste|E|minecraft:gold_ingot|12|Cada telhado aqui é uma promessa. Estamos devendo doze.
+cidade_dourada_celeste|D|minecraft:vindicator,minecraft:pillager|4|Subiram mercenários por um cabo e já escolheram as estátuas.
+inicio_do_arco_iris|E|minecraft:blue_dye|8|O azul está falhando no meio do arco. As pessoas caem em cinza.
+inicio_do_arco_iris|A|minecraft:prismarine_crystals|1|Um pedaço de violeta se soltou e está fingindo ser flor.
+inicio_do_arco_iris|C||1|Leve notícia ao outro lado. Diga que deste lado ainda chove com sol.
+ilha_do_deus_do_mar_claro|V||4|Quatro altares leves. Quem corre entre eles não é visto.
+ilha_do_deus_do_mar_claro|E|minecraft:feather|16|A oferenda pesa menos que a culpa. Traga penas.
+ilha_do_deus_do_mar_claro|A|minecraft:golden_boots|1|O deus tirou as sandálias e uma escorregou da nuvem.
+ilha_da_lua|A|minecraft:end_stone|1|Uma pedra pulou da cratera e continua pulando.
+ilha_da_lua|E|minecraft:glass|16|Meu capacete trincou. Tenho ar para uma conversa curta.
+ilha_da_lua|V||4|Quatro crateras têm eco e uma responde.
+arena_celestial|D|minecraft:vindicator,minecraft:breeze|4|A plateia de vento quer quatro rodadas. Eu só organizo.
+arena_celestial|A|minecraft:shield|1|O escudo do último campeão caiu para fora do círculo. Ele também.
+arena_celestial|E|minecraft:golden_apple|2|O prêmio dos vencedores foi comido pelo juiz.
+arena_glacial|D|minecraft:stray|4|O gelo lembra de quem corre. Fique quatro rodadas.
+arena_glacial|A|minecraft:diamond_sword|1|A lâmina do campeão rachou o gelo e fugiu da mão.
+arena_glacial|E|minecraft:blue_ice|4|A pista perdeu um pedaço quando ele caiu.
+ilha_das_baleias_voadoras|E|minecraft:kelp|24|Elas sobem com fome de mar. Aqui em cima só temos vento.
+ilha_das_baleias_voadoras|V||4|Quatro poleiros onde elas descansam. Deixe a mão no chão e sinta.
+ilha_das_baleias_voadoras|B|minecraft:pillager|7|Arpoadores subiram até aqui. Nem o céu fica longe o bastante deles.
+estaleiro_das_nuvens|E|minecraft:white_wool|24|Casco de nuvem leva lã por dentro. É segredo, então fale baixo.
+estaleiro_das_nuvens|A|minecraft:map|1|Uma planta do motor voou da mesa. Se alguém montar errado, a gente ouve daqui.
+estaleiro_das_nuvens|R|minecraft:vex|5|O engenheiro ficou preso na doca de testes com o teste.
+ilha_do_deus_do_mar_branco|V||4|Quatro para-raios sagrados. Fique parado em cada um. Parado.
+ilha_do_deus_do_mar_branco|E|minecraft:copper_ingot|24|O deus derreteu o altar. Ele disse que foi um elogio.
+ilha_do_deus_do_mar_branco|A|minecraft:lightning_rod|1|O cetro da tempestade caiu e ainda estala.
+final_do_arco_iris|A|minecraft:gold_ingot|1|Uma moeda pulou do pote. O dono do pote conta todas as noites.
+final_do_arco_iris|E|minecraft:gold_nugget|32|Quero encher um pote falso para enganar o dono do verdadeiro.
+final_do_arco_iris|M|minecraft:vindicator,minecraft:evoker|6|Quem veio atrás do ouro ficou, e ficou ruim.
+ilha_dos_anjos_biblicos|V||4|Quatro rodas de fogo pousaram e marcaram o chão. Não tenha medo, disseram.
+ilha_dos_anjos_biblicos|A|minecraft:ender_eye|1|Um dos olhos se fechou e caiu. Os outros ainda não perceberam.
+ilha_dos_anjos_biblicos|E|minecraft:candle|8|Uma vela para cada asa. São mais asas do que eu gostaria.
+ilha_do_deus_de_afrodite|E|minecraft:pink_petals|16|Ele só escuta quem chega florido. Eu cheguei triste.
+ilha_do_deus_de_afrodite|A|minecraft:amethyst_shard|1|Meu reflexo quebrou e um pedaço de mim ficou no jardim.
+ilha_do_deus_de_afrodite|R|minecraft:evoker|3|Minha noiva se apaixonou por uma estátua, e a estátua por ela.
+prisao_da_divindade|V||4|Quatro trancas em volta da prisão. Toque cada uma e escute do outro lado.
+prisao_da_divindade|A|minecraft:trial_key|1|Um carcereiro jogou a chave no vazio e o vazio devolveu.
+prisao_da_divindade|D|minecraft:vex,minecraft:enderman|4|Ele sente você na porta e manda recado.
+anel_luxuria|E|minecraft:gold_ingot|16|Eles vendem tudo, menos a saída. Estou economizando para perguntar de novo.
+anel_luxuria|A|minecraft:golden_helmet|1|Um chefe piglin perdeu a coroa no jogo. Quem a devolver janta com ele. À mesa, espero.
+anel_luxuria|B|minecraft:piglin_brute|4|Quatro brutos cobram pedágio de quem já perdeu tudo.
+anel_flegetonte|E|minecraft:quartz|32|As caldeiras do Inferno também enferrujam. Prefiro que não parem comigo dentro.
+anel_flegetonte|A|minecraft:blaze_rod|1|Uma vara acesa caiu do carregamento e a trilha dela ainda fumega.
+anel_flegetonte|M|minecraft:blaze,minecraft:magma_cube|10|O rio pariu de novo.
+anel_cemiterio|V||4|Quatro túmulos são de gente da superfície. Diga que alguém lembrou.
+anel_cemiterio|A|minecraft:skeleton_skull|1|Uma cabeça rolou discutindo com o próprio corpo.
+anel_cemiterio|R|minecraft:wither_skeleton|5|Enterraram um homem vivo e ele não para de bater.
+anel_limbo|E|minecraft:ghast_tear|2|Aqui nada dói. Traga uma lágrima, para eu lembrar.
+anel_limbo|A|minecraft:clock|1|Perdi a hora há quatrocentos anos. Deve estar perto.
+anel_limbo|V||4|Quatro portas sem parede. Atravesse todas e continue aqui, se conseguir.
+trono_do_nucleo|A|minecraft:netherite_scrap|1|Um fragmento da armadura dele esfriou longe do trono.
+trono_do_nucleo|E|minecraft:golden_apple|2|Quem luta com o dono do trono volta queimado ou não volta. Prepare o primeiro caso.
+trono_do_nucleo|M|minecraft:blaze,minecraft:wither_skeleton|10|A corte do trono é numerosa e educada. Mate assim mesmo.

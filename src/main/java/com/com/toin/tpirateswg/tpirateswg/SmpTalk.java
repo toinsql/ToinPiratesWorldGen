@@ -118,7 +118,7 @@ final class SmpTalk {
     private static List<Choice> menu(ServerPlayer player, LivingEntity npc) {
         var out = new ArrayList<Choice>();
         String role = SmpNpcs.role(npc);
-        if (npc.isBaby()) return List.of(choice("conversar", "Brincar um pouco", Items.WIND_CHARGE), choice("", "Até mais", Items.OAK_DOOR));
+        if (npc.isBaby() && SmpErrands.ready(player, npc.getUUID(), npc.blockPosition()) == null) return List.of(choice("conversar", "Brincar um pouco", Items.WIND_CHARGE), choice("", "Até mais", Items.OAK_DOOR));
         if (npc instanceof AbstractVillager v && !v.getOffers().isEmpty()) out.add(choice("negociar", "Ver o que tem para trocar", Items.EMERALD));
         if (role.equals("armador")) out.add(choice("navios", "Ver os navios", Items.OAK_BOAT));
         if (role.equals("carpinteiro")) {
@@ -134,6 +134,10 @@ final class SmpTalk {
         var quest = SmpPurpose.quest(player);
         if (quest != null && quest.state() == SmpPurpose.State.ESCONDIDA) out.add(choice("trabalho", "Precisa de ajuda com algo?", Items.WRITABLE_BOOK));
         else if (quest != null && quest.state() == SmpPurpose.State.ATIVA) out.add(choice("trabalho", "Sobre aquele pedido...", Items.WRITABLE_BOOK));
+        var mine = SmpErrands.ready(player, npc.getUUID(), npc.blockPosition());
+        if (mine != null) out.addFirst(choice("recado_pronto", mine.getString("t").equals("C") ? "Trouxe uma carta" : mine.getString("t").equals("E") ? "Aqui está o que pediu" : "Está feito", Items.LIME_DYE));
+        else if (SmpErrands.open(player, npc.getUUID()) != null) out.add(choice("recado_largar", "Não vou conseguir ajudar", Items.BARRIER));
+        else if (SmpErrands.offer(player, npc.getUUID(), role, npc.blockPosition()) != null) out.add(choice("recado", "Tem algum serviço para mim?", Items.PAPER));
         if (role.equals("bardo")) out.add(choice("musica", "Toque alguma coisa", Items.NOTE_BLOCK));
         if (role.equals("vigia") || role.equals("capitao")) out.add(choice("tempo", "Como vai ficar o tempo?", Items.SPYGLASS));
         out.add(choice("conversar", "Conversar", Items.CAMPFIRE));
@@ -181,6 +185,29 @@ final class SmpTalk {
                 SmpPurpose.tell(player);
                 player.serverLevel().playSound(null, npc.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, .8f, pitch(npc));
                 say(player, Component.literal(line(player, "geral", "aceito")), List.of(choice("", "Já volto", Items.OAK_DOOR), choice("volta", "Mais uma coisa", Items.CAMPFIRE)));
+            }
+            case "recado" -> {
+                var o = SmpErrands.offer(player, npc.getUUID(), SmpNpcs.role(npc), npc.blockPosition());
+                if (o == null) { say(player, Component.literal(line(player, "geral", "volta")), menu(player, npc)); return; }
+                say(player, Component.literal(o.e().x() + " ").append(capital(SmpErrands.goal(o, "outra ilha"))).append(". Pago ").append(Component.literal(FbMoney.text(SmpErrands.pay(player.serverLevel(), npc.blockPosition(), o.e().t(), o.e().n()))).withStyle(net.minecraft.ChatFormatting.GREEN)).append("."),
+                        List.of(choice("recado_sim", "Eu cuido disso", Items.LIME_DYE), choice("volta", "Agora não", Items.GRAY_DYE)));
+            }
+            case "recado_sim" -> {
+                String no = SmpErrands.accept(player, SmpErrands.offer(player, npc.getUUID(), SmpNpcs.role(npc), npc.blockPosition()), npc.getUUID(), npc.getDisplayName().getString(), npc.blockPosition(), false);
+                player.serverLevel().playSound(null, npc.blockPosition(), no == null ? SoundEvents.VILLAGER_YES : SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, .8f, pitch(npc));
+                say(player, Component.literal(no == null ? line(player, "geral", "aceito") : no), List.of(choice("", "Já volto", Items.OAK_DOOR), choice("volta", "Mais uma coisa", Items.CAMPFIRE)));
+            }
+            case "recado_pronto" -> {
+                var a = SmpErrands.ready(player, npc.getUUID(), npc.blockPosition());
+                String no = a == null ? "Ainda não." : SmpErrands.finish(player, a);
+                if (no == null) player.serverLevel().playSound(null, npc.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, .8f, pitch(npc));
+                if (no == null) player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, npc.getX(), npc.getY() + 1.6, npc.getZ(), 10, .4, .4, .4, 0);
+                say(player, Component.literal(no == null ? line(player, "geral", "gratidao") : no), menu(player, npc));
+            }
+            case "recado_largar" -> {
+                var a = SmpErrands.open(player, npc.getUUID());
+                if (a != null) SmpErrands.drop(player, a);
+                say(player, Component.literal("Entendo. Eu dou um jeito."), menu(player, npc));
             }
             case "musica" -> {
                 long now = player.level().getGameTime();

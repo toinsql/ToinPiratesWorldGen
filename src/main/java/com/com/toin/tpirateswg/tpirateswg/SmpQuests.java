@@ -41,6 +41,10 @@ final class SmpQuests {
                 q.state() == SmpPurpose.State.ESCONDIDA ? Component.empty() : SmpPurpose.goal(q.trial()), intro, q.value(), q.goal(), q.reward()));
     }
 
+    static void errand(ServerPlayer player, Phase phase, String tipo, String name, Component goal, String intro, int v, int n, List<ItemStack> reward) {
+        push(player, new Show(phase, SmpPurpose.State.ATIVA, "", tipo, Component.literal(name), goal, intro, v, Math.max(1, n), reward));
+    }
+
     static void clear(ServerPlayer player) {
         push(player, new Show(Phase.SAIDA, SmpPurpose.State.NENHUMA, "", "", Component.empty(), Component.empty(), "", 0, 1, List.of()));
     }

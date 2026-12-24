@@ -1,0 +1,60 @@
+# oficio|tipo|alvo|n|texto   (oficio: todos, bilhete, ou um oficio de morador)
+farmer|E|minecraft:bone_meal|16|A terra cansou antes de mim. Traga adubo e ela perdoa.
+farmer|M|monstros|6|Pisaram na minha horta com pés de ontem. Resolva antes do próximo ontem.
+farmer|E|minecraft:wheat_seeds|24|As aves comeram a semeadura e ainda reclamaram do sal.
+fisherman|P||5|Minhas mãos tremem e o peixe não espera. Pesque por mim, eu conto a história depois.
+fisherman|E|minecraft:string|8|A rede tem mais buraco que rede.
+fisherman|A|minecraft:fishing_rod|1|A vara do meu pai caiu do ombro em algum ponto do caminho.
+shepherd|E|minecraft:shears|1|Tosquiar na mão funciona, mas a ovelha leva para o lado pessoal.
+shepherd|A|minecraft:white_wool|1|O fardo caiu da carroça e a carroça não quis voltar.
+fletcher|E|minecraft:feather|12|Flecha sem pena é só um palito com pressa.
+fletcher|M|monstros|7|Preciso testar pontas novas. Você testa, eu anoto quem caiu.
+librarian|A|minecraft:book|1|Emprestei um livro a um viajante e ele emprestou à floresta.
+librarian|E|minecraft:paper|12|A história desta ilha está parada na melhor parte por falta de folha.
+cartographer|V||4|Meu mapa tem quatro lugares em branco. Vá até lá e me diga que não são monstros.
+cartographer|C||1|Leve este mapa ao meu colega. Ele vai dizer que está errado. Diga que é o dele.
+cleric|E|minecraft:honey_bottle|2|O remédio funciona, mas ninguém engole sem mel.
+cleric|V||3|Três velas precisam arder em três lugares hoje. Meu joelho só alcança a primeira.
+cleric|R|monstros|3|Um peregrino vinha pedir bênção e está pedindo socorro.
+armorer|E|minecraft:iron_ingot|8|Encomendaram um peitoral e eu só tenho ferro para um ombro.
+armorer|D|monstros|2|Quem mora perto da estrada precisa de armadura. Hoje eu preciso de quem a use.
+weaponsmith|B|minecraft:pillager|4|Compraram minhas espadas fiado e montaram um bando. Cobre a dívida.
+weaponsmith|E|minecraft:coal|16|A forja está fria e o cliente está quente.
+toolsmith|E|minecraft:flint|10|Acabou a pedra de amolar. A vila inteira corta pão com raiva.
+leatherworker|E|minecraft:leather|8|Uma sela pela metade é só um banco triste.
+butcher|E|minecraft:beef|8|Prometi carne a quatro mesas e tenho carne para uma cadeira.
+butcher|M|monstros|5|Sentem o cheiro do açougue de longe e não vêm comprar.
+mason|N|minecraft:stone|32|A ponte precisa de pedra e o pedreiro precisa de uma coluna nova. Comece pela pedra.
+mason|A|minecraft:iron_pickaxe|1|Minha picareta ficou na encosta quando ouvi um barulho. Eu fiz o barulho, correndo.
+taverneira|E|minecraft:cooked_beef|6|Hoje tem música, tem mesa e não tem jantar.
+taverneira|D|monstros|2|Quando a música começa, eles vêm. Segure a porta enquanto eu sirvo.
+capitao|C||1|Tenho uma dívida de honra em outra ilha e um joelho que não embarca mais.
+capitao|A|minecraft:compass|1|A bússola do meu primeiro navio rolou no mato. Ela também se aposentou.
+bardo|V||3|Escute o vento em três lugares e me conte. A canção está sem segunda parte.
+bardo|A|minecraft:music_disc_wait|1|Compus a melhor canção da vida e o vento a levou. Ela é redonda e preta.
+vigia|B|minecraft:pillager|5|Vi fumaça onde não mora ninguém. Agora mora.
+vigia|D|monstros|3|Hoje a noite tem dentes. Fique comigo até ela fechar a boca.
+mercador|C||1|Um pacote pequeno, um lugar longe e nenhuma pergunta.
+mercador|A|minecraft:bundle|1|A mula tropeçou e a mercadoria mais cara resolveu conhecer a ilha.
+andarilho|C||1|Eu ia para lá, mas as minhas lhamas votaram contra.
+andarilho|E|minecraft:hay_block|2|As lhamas não andam de barriga vazia e não param de cuspir.
+todos|A|minecraft:gold_nugget|1|Perdi o anel da minha mãe na trilha. Ele não vale nada para ninguém e tudo para mim.
+todos|A|minecraft:name_tag|1|Meu gato saiu e só achei a coleira no galho. Se achar a outra metade da história, traga.
+todos|E|minecraft:bread|6|Meu vizinho não sai de casa há três dias e finge que não está com fome.
+todos|E|minecraft:torch|24|A rua de trás está escura e a rua de trás anda aumentando.
+todos|R|monstros|3|Meu filho disse que ia só até a curva. A curva fica logo ali e ele não.
+todos|M|monstros|6|Algo arranha a minha porta à noite. Arranhe de volta.
+todos|B|minecraft:pillager|4|Gente nova na ilha, com barraca, machado e sem bons modos.
+todos|C||1|Minha irmã mora em outra ilha e acha que eu morri. Metade do tempo eu concordo.
+todos|V||3|Levava flores a três lugares desta ilha todo mês. Este mês não consigo.
+todos|P||4|Se você trouxer sorte ao meu pesqueiro, eu divido a frigideira.
+bilhete|A|minecraft:bundle|1|PERDI MINHA BOLSA por aqui. Dentro só há memórias. E dinheiro. Devolva as memórias.
+bilhete|A|minecraft:clock|1|Relógio perdido. Quem achar já sabe que horas são: hora de devolver.
+bilhete|M|monstros|8|Para quem ler isto de dia: à noite eles são oito. Deixe em zero. Pago bem.
+bilhete|B|minecraft:pillager,minecraft:vindicator|5|Há um acampamento perto desta árvore. Eu escrevo baixo. Você bate alto.
+bilhete|R|monstros|4|Se você está lendo, eles me pegaram. A letra é minha. A corda é deles.
+bilhete|V||4|Escondi quatro sinais nesta ilha. Quem encontrar todos entende por que parei de escrever.
+bilhete|N|minecraft:stone|24|Tem algo atrás da rocha. Comecei a cavar e a coragem acabou antes da pedra.
+bilhete|E|minecraft:cooked_cod|4|Deixe comida aqui e não pergunte. Já vivo nesta árvore há onze luas.
+bilhete|D|monstros|3|Quem acender o fogo aqui será visitado. Quem sobreviver será pago.
+bilhete|C||1|Achei esta carta num navio sem tripulação. O endereço ainda existe. Leve.

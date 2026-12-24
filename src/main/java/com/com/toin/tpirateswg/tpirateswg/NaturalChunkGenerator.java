@@ -576,9 +576,30 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
 
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
+        // Povoados, santuarios e placas entram antes da mata; os bilhetes, nos troncos que ela deixou.
+        SmpLife.before(this, level, chunk, structures);
         decorate(level, chunk, structures);
+        SmpLife.after(this, chunk);
         // Garganta do Vulcao: tuneis e lava da calha por ultimo, sobre a decoracao do bioma.
         if (source.chart() != null && source.chart().atlas.version() == 2) SmpVolcanoGate.carve(source.chart(), chunk);
+    }
+
+    /** Bairro, clareira ou caminho proprio que ainda vai ser desenhado neste chunk ou ao lado. */
+    boolean reserved(WorldGenLevel level, NaturalIslands.Island island, net.minecraft.world.level.ChunkPos cp) {
+        if (source.chart() == null) return true;
+        int x = cp.getMiddleBlockX(), z = cp.getMiddleBlockZ();
+        if (SmpClownPlacement.active(source, island)) return Math.hypot(x - island.x(), z - island.z()) < 190;
+        if (!SmpSalmoura.natural(island.biomeIndex())) return false;
+        if (SmpSalmoura.margin(island, x, z) < 34) return true;
+        var random = level.getLevel().getChunkSource().randomState();
+        var district = SmpPorts.get(island.biomeIndex());
+        if (district != null) {
+            if (district.offshoreVessel()) return true;
+            for (var s : clearings.plan(this, island, level, random)) if (s.chunk().getChessboardDistance(cp) <= 1) return true;
+            if (district.routes()) for (var s : routes.plan(this, island, level, random)) if (Math.abs(s.x() - x) < s.model().width() / 2 + 14 && Math.abs(s.z() - z) < s.model().length() / 2 + 14) return true;
+            if (district.fleet() != null) for (var s : fleet.plan(this, island, level, random)) if (s.near(x, z)) return true;
+        }
+        return false;
     }
 
     private void decorate(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {

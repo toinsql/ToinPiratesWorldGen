@@ -1,0 +1,120 @@
+# ilha|tipo|alvo|n|texto   (E entrega, M caca, B bando num acampamento, A achado, R resgate, V visita, D defesa, C carta para outra ilha, P pesca, N minera)
+reino_central|E|minecraft:cooked_cod|12|A cozinha do castelo prometeu peixe para o banquete e o cozinheiro prometeu a cabeça.
+reino_central|R|minecraft:pillager|3|Meu irmão foi cobrar uma dívida fora dos muros e não voltou para o jantar.
+reino_central|C||1|O conselho precisa que esta ordem chegue a outra ilha antes do próximo navio.
+reino_central|A|minecraft:golden_helmet|1|O elmo de desfile do capitão da guarda sumiu. Se o rei souber, ele some também.
+reino_central|B|minecraft:pillager|5|Tem gente armando barraca perto da estrada e cobrando pedágio em nome do rei.
+quatro_ilhas_dos_naufragos|E|minecraft:oak_planks|32|Com mais umas tábuas o meu barco flutua. Com menos, ele me abraça e a gente afunda.
+quatro_ilhas_dos_naufragos|A|minecraft:compass|1|O mar me deixou nesta praia e deixou minha bússola em outra ponta.
+quatro_ilhas_dos_naufragos|M|minecraft:drowned|4|Os que não acordaram na areia ainda andam pela água à noite. Dê descanso a eles.
+ilha_dos_campos|E|minecraft:wheat|24|O carro de grãos sai hoje e a colheita não encheu nem metade do saco.
+ilha_dos_campos|M|minecraft:zombie|8|Os mortos pisam na lavoura toda noite. Pão com pegada ninguém compra.
+ilha_dos_campos|A|minecraft:bell|1|O sino da vaca líder caiu no pasto. Sem ele o rebanho dorme no vizinho.
+ilha_tropical|P||6|A brasa está pronta, o coco está aberto, e o peixe continua no mar.
+ilha_tropical|A|minecraft:nautilus_shell|1|Minha filha perdeu a concha que canta. Desde então a casa ficou quieta demais.
+ilha_tropical|E|minecraft:tropical_fish|2|Pintei um mural do recife e esqueci as cores. Preciso de modelo vivo.
+ilha_dos_papagaios|A|minecraft:feather|1|O papagaio velho largou uma pena azul que nunca vi. Procure onde ele pousa.
+ilha_dos_papagaios|E|minecraft:melon_seeds|16|Se eu encher o cocho, eles param de repetir o que meu marido diz dormindo.
+ilha_dos_papagaios|B|minecraft:pillager|4|Caçadores de penas armaram gaiolas na mata. Desarme a mão deles, não as gaiolas.
+ilha_dos_pandas|E|minecraft:bamboo|32|O panda velho só come broto recente, e as minhas costas não são recentes.
+ilha_dos_pandas|A|minecraft:cake|1|Um panda levou o bolo do aniversário. Ainda deve ter bolo. Talvez.
+ilha_dos_pandas|V||3|Deixo água em três clareiras para os filhotes. Hoje não consigo andar tanto.
+ilha_dos_pandas_vermelhos|A|minecraft:gold_ingot|1|Eles roubam o que brilha. O que brilhava aqui era o meu dente.
+ilha_dos_pandas_vermelhos|E|minecraft:sweet_berries|20|Troco ameaça por fruta: com um cesto cheio eles deixam a despensa em paz.
+ilha_dos_pandas_vermelhos|R|minecraft:vindicator|3|O menino seguiu um rabo listrado e foi parar no acampamento errado.
+ilha_do_ovo|E|minecraft:egg|16|A omelete do festival leva cento e um ovos. Tenho oitenta e cinco e nenhuma vergonha.
+ilha_do_ovo|A|minecraft:gold_nugget|1|A galinha de estimação pôs um ovo pesado e fugiu dele. Traga antes que alguém frite.
+ilha_do_ovo|M|minecraft:fox,minecraft:zombie|5|Alguma coisa visita o galinheiro sem limpar os pés.
+ilha_do_queijo|E|minecraft:milk_bucket|2|O queijo de vinte anos precisa de leite de hoje. Não discuta com a receita.
+ilha_do_queijo|A|minecraft:shears|1|Deixei a faca de corte em algum buraco da ilha. São muitos buracos.
+ilha_do_queijo|N|minecraft:stone|24|O rato rei se mudou para trás da pedra da adega. Abra espaço para eu conversar com ele.
+ilha_da_preguica|C||1|Esta carta está aqui há nove anos. Eu ia levar amanhã.
+ilha_da_preguica|E|minecraft:white_wool|6|Minha rede furou. Trabalhar deitado no chão é trabalhar demais.
+ilha_da_preguica|A|minecraft:clock|1|Escondi o relógio para não saber as horas. Agora sinto falta de ignorá-lo.
+ilha_coco|E|minecraft:stick|24|O fogo de sinal apagou com a maré. Se um navio passar hoje, ele passa.
+ilha_coco|M|minecraft:drowned|5|Quem bebeu a água do mar voltou para buscar companhia.
+ilha_coco|A|minecraft:glass_bottle|1|Joguei uma garrafa com pedido de socorro e o vento devolveu para o outro lado da ilha.
+ilha_da_musica|A|minecraft:music_disc_cat|1|A partitura voou no terceiro compasso. O quarto ninguém lembra.
+ilha_da_musica|E|minecraft:note_block|2|A orquestra tem dois músicos e nenhum instrumento. Metade já é problema seu.
+ilha_da_musica|V||4|As quatro pedras da ilha tocam quando alguém para perto. Escute todas e me diga se desafinaram.
+ilha_violao|E|minecraft:string|12|Um violão sem corda é uma caixa triste. Tenho seis caixas tristes.
+ilha_violao|A|minecraft:stick|1|O braço do primeiro violão do mestre foi enterrado raso. A chuva deve ter mostrado.
+ilha_violao|B|minecraft:pillager|4|Uns brutos usam madeira de luthier para assar carne. Isso é assassinato.
+ilha_do_amor|E|minecraft:rose_bush|3|Vou pedir a mão dela hoje. Se eu voltar sem flor, volto sem mão.
+ilha_do_amor|A|minecraft:gold_nugget|1|O anel caiu durante o ensaio. O ensaio do pedido, não o do casamento.
+ilha_do_amor|C||1|Escrevi tudo o que não disse. Só falta alguém com coragem de navio.
+ilha_linda|E|minecraft:honey_bottle|2|As borboletas mudaram de jardim. Dizem que mel convence.
+ilha_linda|V||4|O jardim tem quatro cantos e cada um floresce diferente. Conte para quem não anda mais.
+ilha_linda|A|minecraft:flower_pot|1|O vento levou o vaso da minha avó. As flores que cresceram em volta denunciam o lugar.
+ilha_das_mulheres|M|minecraft:skeleton|8|Alguém atira mal aqui por perto e nos envergonha. Corrija.
+ilha_das_mulheres|E|minecraft:arrow|32|Gastei as flechas ensinando gente que fechava os olhos.
+ilha_das_mulheres|B|minecraft:pillager|5|Um bando apostou que esta vila cai em uma noite. Ganhe a aposta por nós.
+ilha_dos_homens|P||8|Apostei o barco que um forasteiro pesca mais que o meu cunhado.
+ilha_dos_homens|E|minecraft:cooked_salmon|6|O rodízio de peixe acabou em discussão e a discussão acabou com o peixe.
+ilha_dos_homens|A|minecraft:fishing_rod|1|A vara da sorte caiu no caminho do bar. Não pergunte de que lado do caminho.
+ilha_real_dominada|B|minecraft:pillager,minecraft:vindicator|7|O bando que cobra imposto no portão dorme fora das muralhas. Acorde todos eles.
+ilha_real_dominada|R|minecraft:vindicator|4|Prenderam o nosso ferreiro porque ele errou a espada deles de propósito.
+ilha_real_dominada|A|minecraft:golden_helmet|1|A coroa menor ficou escondida no dia da queda. Quem escondeu não durou para contar onde.
+ilha_real_dominada|D|minecraft:pillager|3|Hoje eles vêm buscar quem falou com você. Então fique.
+ilha_pirata|A|minecraft:map|1|Enterramos o mapa para ninguém achar o tesouro. Funcionou bem demais.
+ilha_pirata|B|minecraft:pillager|6|A tripulação rival acampou na nossa praia e bebeu a nossa vista.
+ilha_pirata|E|minecraft:sugar|16|Sem açúcar não há rum, e sem rum eu volto a lembrar de tudo.
+baratie|E|minecraft:cod|8|O salão está cheio e a câmara fria está vazia. Um dos dois vai mudar hoje.
+baratie|E|minecraft:kelp|16|O caldo do chef leva alga fresca. Ele prova, ele sabe, ele chuta.
+baratie|D|minecraft:drowned|3|Uns valentões do fundo querem comer sem pagar. Aqui quem não paga apanha.
+ilha_do_cassino|A|minecraft:gold_nugget|1|A ficha da sorte de um cliente rolou porta afora. Ele diz que só perde por causa disso.
+ilha_do_cassino|E|minecraft:paper|16|Os baralhos novos precisam de papel e os velhos precisam sumir.
+ilha_do_cassino|B|minecraft:vindicator|4|Quatro jogadores perderam tudo e resolveram abrir o próprio cassino, com machados.
+ilha_do_parque|E|minecraft:redstone|12|A roda-gigante parou com gente em cima. Eles estão gostando cada vez menos.
+ilha_do_parque|R|minecraft:zombie|3|Uma criança saiu da fila do carrossel atrás de um balão.
+ilha_do_parque|A|minecraft:clock|1|O relógio do parque sumiu. Agora a hora de fechar nunca chega.
+ilha_do_circo|E|minecraft:hay_block|4|Os cavalos do número final ameaçam greve por falta de feno.
+ilha_do_circo|A|minecraft:leather_boots|1|O palhaço alto perdeu um sapato. Procure algo do tamanho de um bote.
+ilha_do_circo|R|minecraft:pillager|3|A trapezista foi levada por quem não gostou do preço do ingresso.
+ilha_dos_palhacos|A|minecraft:carved_pumpkin|1|Uma das máscaras saiu andando. Traga, mas não experimente.
+ilha_dos_palhacos|M|minecraft:zombie,minecraft:skeleton|8|A plateia antiga voltou e não ri de nada.
+ilha_dos_palhacos|E|minecraft:cake|1|É para um número. A torta tem que ser boa, a cara eu arrumo.
+ilha_do_mangue|M|minecraft:slime,minecraft:bogged|5|O brejo anda engolindo canoa e devolvendo coisa pior.
+ilha_do_mangue|E|minecraft:mangrove_propagule|8|Cada raiz nova segura um palmo de ilha. Já perdemos muitos palmos.
+ilha_do_mangue|A|minecraft:bucket|1|A maré levou minha armadilha de caranguejo. Com sorte, com caranguejo.
+ilha_dos_pequeninos|E|minecraft:sweet_berries|8|Uma frutinha para você é um banquete para seis casas daqui.
+ilha_dos_pequeninos|A|minecraft:gold_nugget|1|O sino da praça é do tamanho da sua unha. Um corvo levou.
+ilha_dos_pequeninos|M|minecraft:spider|4|Para nós, uma aranha é do tamanho de um navio. Para você, é terça-feira.
+ilha_dos_pequeninos|R|minecraft:silverfish|4|Nosso batedor entrou na mata alta. Ele tem dez centímetros e muita opinião.
+ilha_da_favela|V||4|São quatro lajes e a caixa d'água de todas depende de mim. Veja se tem alguma vazando.
+ilha_da_favela|A|minecraft:leather|1|A bola caiu em algum telhado e o campeonato está parado no pior momento.
+ilha_da_favela|E|minecraft:cooked_chicken|6|Hoje é dia de laje e o churrasco ainda está cacarejando.
+ilha_da_grecia|E|minecraft:honey_bottle|2|Os deuses aceitam mel. Já tentei azeitona e veio um raio.
+ilha_da_grecia|V||4|Há quatro altares ao vento. Quem passa por todos em um dia é ouvido.
+ilha_da_grecia|A|minecraft:quartz|1|O nariz da estátua caiu de novo. Os turistas começaram a dar apelidos.
+ilha_do_coliseu|D|minecraft:zombie,minecraft:skeleton|3|A plateia pagou por três rodadas e o gladiador pegou um barco.
+ilha_do_coliseu|E|minecraft:iron_ingot|8|As espadas de treino viraram ganchos de roupa. Preciso de ferro novo.
+ilha_do_coliseu|A|minecraft:golden_sword|1|A espada do antigo campeão foi jogada para fora na última vaia.
+ilha_das_estacoes|E|minecraft:snowball|8|No lado do verão uma bola de neve vale um beijo. Preciso de oito.
+ilha_das_estacoes|V||4|Vá às quatro estações e volte antes que eu decida qual roupa usar.
+ilha_das_estacoes|A|minecraft:pumpkin_pie|1|Deixei a torta esfriando no inverno e ela foi parar no outono.
+ilha_do_japao|V||4|Quatro santuários guardam a ilha. Curve-se em cada um e o vento muda.
+ilha_do_japao|A|minecraft:iron_sword|1|A lâmina do meu avô caiu na travessia da floresta. Ela não gosta de ficar sozinha.
+ilha_do_japao|R|minecraft:vindicator|4|Levaram a filha do dono da casa de chá por causa de uma dívida que não era dela.
+ilha_do_japao|E|minecraft:cherry_sapling|4|Cada cerejeira que cai pede outra no lugar. Este ano caíram quatro.
+ilha_dos_espadachins|D|minecraft:vindicator|3|Os rivais do mestre vêm hoje em três ondas. Ele quer ver você aguentar.
+ilha_dos_espadachins|E|minecraft:flint|12|Sem pedra de amolar a escola inteira luta com colher.
+ilha_dos_espadachins|A|minecraft:stone_sword|1|Um aluno jogou a espada fora de raiva. O mestre quer os dois de volta.
+ilha_do_farol|E|minecraft:glowstone_dust|8|A lente está fraca. Ontem um navio confundiu o farol com uma vela.
+ilha_do_farol|A|minecraft:spyglass|1|Derrubei a luneta olhando uma sereia. Ou uma foca. Preciso dela para saber.
+ilha_do_farol|C||1|Este aviso de rocha precisa chegar ao porto vizinho antes do próximo casco.
+ilha_do_guarda_chuva|E|minecraft:leather|6|Conserto guarda-chuva. Numa ilha onde chove sempre. E mesmo assim faltou couro.
+ilha_do_guarda_chuva|A|minecraft:leather_boots|1|A enxurrada levou uma bota. A outra não serve sozinha.
+ilha_do_guarda_chuva|M|minecraft:zombie,minecraft:drowned|7|Com sol eles queimam. Aqui não faz sol.
+ilha_dos_estaleiros_abandonados|E|minecraft:iron_nugget|24|Os pregos acabaram na metade do casco. A metade de baixo.
+ilha_dos_estaleiros_abandonados|A|minecraft:iron_axe|1|O machado do mestre naval está por aí, enferrujando de saudade.
+ilha_dos_estaleiros_abandonados|B|minecraft:pillager|5|Tem um bando desmontando os cascos para vender como lenha.
+ilha_das_mares|A|minecraft:trident|1|A maré baixou, mostrou um tridente e subiu rindo.
+ilha_das_mares|E|minecraft:sponge|1|O porão encheu de novo. Uma esponja boa vale mais que três baldes.
+ilha_das_mares|M|minecraft:drowned|6|Quando a água sai, eles ficam. Preferia o contrário.
+ilha_dos_correios|C||1|Selo certo, endereço certo, e ninguém com barco. O correio é uma profissão de fé.
+ilha_dos_correios|A|minecraft:paper|1|O malote abriu com o vento e uma carta de amor foi parar no mato.
+ilha_dos_correios|E|minecraft:ink_sac|8|As cartas de hoje estão saindo em branco. Os clientes chamam de estilo.
+ilha_dos_moinhos|E|minecraft:wheat|32|O vento está perfeito e o moinho está mastigando ar.
+ilha_dos_moinhos|A|minecraft:white_wool|1|Uma pá do moinho soltou a lona. Ela voou como se tivesse compromisso.
+ilha_dos_moinhos|M|minecraft:silverfish,minecraft:zombie|7|Bicho na farinha eu peneiro. Zumbi na farinha eu chamo você.

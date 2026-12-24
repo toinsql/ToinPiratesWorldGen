@@ -36,6 +36,50 @@ final class FbBlocks {
     static final Supplier<BlockEntityType<Tile>> MURAL_TILE = TILES.register("mural_de_recompensas", () -> BlockEntityType.Builder.of(Tile::new, MURAL.get()).build(null));
     static final Supplier<Item> MURAL_ITEM = ModRegistries.ITEMS.register("mural_de_recompensas", () -> new BlockItem(MURAL.get(), new Item.Properties()));
 
+    static final Supplier<Note> BILHETE = SmpBlocks.REGISTER.register("bilhete", () -> new Note(BlockBehaviour.Properties.of().instabreak().sound(SoundType.WOOL).noOcclusion().noCollission().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    static final Supplier<Item> BILHETE_ITEM = ModRegistries.ITEMS.register("bilhete", () -> new BlockItem(BILHETE.get(), new Item.Properties()));
+
+    /** Papel pregado em tronco, parede ou placa. Ler nao arranca. */
+    static final class Note extends HorizontalDirectionalBlock {
+        private static final com.mojang.serialization.MapCodec<Note> CODEC = simpleCodec(Note::new);
+        Note(Properties p) { super(p); registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)); }
+        @Override protected com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
+        @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
+            var f = c.getClickedFace().getAxis().isHorizontal() ? c.getClickedFace() : c.getHorizontalDirection().getOpposite();
+            var s = defaultBlockState().setValue(FACING, f);
+            return s.canSurvive(c.getLevel(), c.getClickedPos()) ? s : null;
+        }
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return switch (s.getValue(FACING)) { case SOUTH -> box(3, 2, 0, 13, 14, 1); case NORTH -> box(3, 2, 15, 13, 14, 16); case EAST -> box(0, 2, 3, 1, 14, 13); default -> box(15, 2, 3, 16, 14, 13); };
+        }
+        @Override protected boolean canSurvive(BlockState s, net.minecraft.world.level.LevelReader l, BlockPos p) { var b = p.relative(s.getValue(FACING).getOpposite()); return l.getBlockState(b).isSolid(); }
+        @Override protected BlockState updateShape(BlockState s, Direction d, BlockState o, net.minecraft.world.level.LevelAccessor l, BlockPos p, BlockPos q) {
+            return d == s.getValue(FACING).getOpposite() && !canSurvive(s, l, p) ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : s;
+        }
+        @Override protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos p, Player who, BlockHitResult hit) {
+            if (who instanceof ServerPlayer sp) SmpErrands.paper(sp, p);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+    }
+
+    static final Supplier<Shrine> ALTAR = SmpBlocks.REGISTER.register("altar", () -> new Shrine(BlockBehaviour.Properties.of().strength(3, 1200).sound(SoundType.STONE).noOcclusion().lightLevel(s -> 9)));
+    static final Supplier<Item> ALTAR_ITEM = ModRegistries.ITEMS.register("altar", () -> new BlockItem(ALTAR.get(), new Item.Properties()));
+
+    /** Pedra de oferendas dos santuarios. */
+    static final class Shrine extends Block {
+        private static final VoxelShape BOX = net.minecraft.world.phys.shapes.Shapes.or(box(1, 0, 1, 15, 3, 15), box(4, 3, 4, 12, 11, 12), box(2, 11, 2, 14, 14, 14));
+        Shrine(Properties p) { super(p); }
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return BOX; }
+        @Override protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos p, Player who, BlockHitResult hit) {
+            if (who instanceof ServerPlayer sp) SmpEvents.pray(sp, p);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        @Override public void animateTick(BlockState s, Level l, BlockPos p, net.minecraft.util.RandomSource r) {
+            for (int i = 0; i < 2; i++) l.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, p.getX() + (i == 0 ? .28 : .72), p.getY() + 1.12, p.getZ() + .5, 0, 0, 0);
+        }
+    }
+
     private FbBlocks() {}
 
     static void init() {}

@@ -279,5 +279,7 @@
   "biome.regions_unexplored.tundra": "Tundra",
   "biome.regions_unexplored.willow_forest": "Floresta de Salgueiros",
   "biome.regions_unexplored.windswept_maple_forest": "Bordos ao Vento",
-  "biome.regions_unexplored.wisteria_grove": "Bosque das Glicínias"
+  "biome.regions_unexplored.wisteria_grove": "Bosque das Glicínias",
+  "block.tpirateswg.bilhete": "Bilhete",
+  "block.tpirateswg.altar": "Altar"
 }
