@@ -70,7 +70,9 @@
     "IrisFarMixin",
     "OverworldEffectsMixin",
     "RegionDayTimeMixin",
-    "CapeMixin"
+    "CapeMixin",
+    "QuietToastMixin",
+    "QuietJadeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

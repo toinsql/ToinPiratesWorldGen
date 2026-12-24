@@ -83,7 +83,6 @@ final class SmpErrandsClient {
                 float turn = (float) Math.toDegrees(Math.atan2(dz, dx)) - 90 - mc.player.getViewYRot(event.getPartialTick().getGameTimeDeltaPartialTick(true));
                 arrow(g, cx, y + 7, turn, a);
                 small(g, mc, d > 999 ? String.format(java.util.Locale.GERMANY, "%.1f km", d / 1000) : Math.round(d) + " m", cx, y + 14, a);
-                if (r.n > 1 && !r.back) small(g, mc, r.v + "/" + r.n, cx - 24 < x ? cx : cx, y - 1 + 1000, a);
             } else if (r.n > 1) small(g, mc, r.v + "/" + r.n, cx, y + 8, a);
             y += 24;
         }

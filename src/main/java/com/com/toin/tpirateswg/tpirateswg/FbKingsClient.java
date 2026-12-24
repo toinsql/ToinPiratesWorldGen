@@ -13,9 +13,7 @@ import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -81,13 +79,12 @@ final class FbKingsClient {
             case ARTILHEIRO -> new ItemStack(Items.FIRE_CHARGE); case LADRAO -> new ItemStack(FbItems.PICK.get()); case GUERREIRO -> new ItemStack(Items.TRIDENT); case COZINHEIRO -> new ItemStack(Items.GOLDEN_CARROT); case MEDICO -> new ItemStack(FbItems.SHELL.get());
             case TIMONEIRO -> new ItemStack(Items.RECOVERY_COMPASS); case BARDO -> new ItemStack(FbItems.GUITAR.get()); case NAVEGADOR -> new ItemStack(Items.SPYGLASS); case MERGULHADOR -> new ItemStack(FbRelics.TRIDENT.get()); case CARPINTEIRO -> new ItemStack(Items.NETHERITE_AXE); };
         d.setItemSlot(EquipmentSlot.MAINHAND, hold);
-        // Tridente e luneta tem gesto proprio do jogo enquanto estao em uso.
-        if (hold.is(Items.TRIDENT) || hold.is(Items.SPYGLASS)) d.startUsingItem(InteractionHand.MAIN_HAND);
-        if (a == Role.LADRAO) d.setPose(Pose.CROUCHING);
+        FbPose.act(id, "rei" + (a == null ? 2 : a.ordinal()), length(20) + 400);
         return d;
     }
 
     private static int each() { return kings.size() > 6 ? 72 : 104; }
+    private static int length(int n) { return OPEN + n * 104 + GROUP + FADE; }
     private static int length() { return OPEN + kings.size() * each() + GROUP + FADE; }
 
     @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { t = -1; kings = List.of(); }
@@ -167,21 +164,21 @@ final class FbKingsClient {
         FbDraw.glow(g, cx, h * .55f, h * .5f, 0xFFD27A, .55f * v);
         for (int j = 0; j < 12; j++) { double r = j * Math.PI / 6 + t * .012; FbDraw.line(g, cx, h * .5f, (float) (cx + Math.cos(r) * h * .46), (float) (h * .5f + Math.sin(r) * h * .46), 5, SmpQuestHud.alpha(0xFFE2A0, .12f * v)); }
         if (v > .15f) model(g, k, cx + slide, feet, h * .33f, (left ? -28 : 28) + 6 * Mth.sin(t * .03f), Mth.sin(t * .08f));
-        float x = left ? w * .5f : w * .06f, max = w * .44f, y = h * .2f;
+        float x = left ? w * .5f : w * .06f, max = w * .44f, y = h * .13f;
         FbDraw.text(g, k.times > 1 ? "Rei dos Mares outra vez" : "Novo Rei dos Mares", FbDraw.SLANT, x - slide * .4f, y, 1.4f, 0xFFD76A, v, true);
-        float s = Math.min(4, max / Math.max(1, FbDraw.width(k.name, FbDraw.PIRATE)));
-        FbDraw.text(g, k.name, FbDraw.PIRATE, x - slide * .6f, y + 16, s, 0xFFFFFF, v, true);
-        y += 16 + s * 11 + 8;
+        float s = Math.min(3.4f, max / Math.max(1, FbDraw.width(k.name, FbDraw.PIRATE)));
+        FbDraw.text(g, k.name, FbDraw.PIRATE, x - slide * .6f, y + 25, s, 0xFFFFFF, v, true);
+        y += 25 + s * 11 + 6;
         int n = 0;
         for (var r : new Role[]{k.a, k.b}) {
             if (r == null) continue;
             float q = v * FbDraw.ease((now - 16 - n * 12) / 12);
-            FbDraw.rect(g, x - 4, y - 4, x + max, y + 46, SmpQuestHud.alpha(0x0A1426, .62f * q)); FbDraw.rect(g, x - 4, y - 4, x - 2, y + 46, SmpQuestHud.alpha(0xFFD76A, q));
-            FbDraw.image(g, "f_" + r.key(), x + 2, y, 20, 20, 0xFFE2A0, q);
+            FbDraw.rect(g, x - 4, y - 4, x + max, y + 53, SmpQuestHud.alpha(0x0A1426, .62f * q)); FbDraw.rect(g, x - 4, y - 4, x - 2, y + 53, SmpQuestHud.alpha(0xFFD76A, q));
+            FbDraw.image(g, "anel", x, y + 1, 26, 26, 0xFFFFFF, q); FbDraw.image(g, "f_" + r.key(), x + 5, y + 6, 16, 16, 0xFFFFFF, q);
             FbDraw.text(g, r.label, FbDraw.SLANT, x + 28, y - 1, 1, 0xBFD8F0, q, true);
-            FbDraw.text(g, FbKings.GIFT[r.ordinal()][0], FbDraw.PIRATE, x + 28, y + 8, 1.5f, 0xFFE9B0, q, true);
-            FbDraw.wrap(g, FbKings.GIFT[r.ordinal()][1], FbDraw.BOOK, x + 2, y + 25, (int) max - 8, 1, 10, 0xF4F8FF, q, false);
-            y += 56; n++;
+            FbDraw.text(g, FbKings.GIFT[r.ordinal()][0], FbDraw.PIRATE, x + 28, y + 11, Math.min(1.4f, (max - 32) / FbDraw.width(FbKings.GIFT[r.ordinal()][0], FbDraw.PIRATE)), 0xFFE9B0, q, true);
+            FbDraw.wrap(g, FbKings.GIFT[r.ordinal()][1], FbDraw.BOOK, x + 2, y + 31, (int) max - 8, 1, 10, 0xF4F8FF, q, false);
+            y += 62; n++;
         }
         float q = v * FbDraw.ease((now - 40) / 12);
         FbDraw.text(g, "+10 corações, habilidades que voltam três vezes mais rápido", FbDraw.SLANT, x, y, Math.min(1, max / FbDraw.width("+10 corações, habilidades que voltam três vezes mais rápido", FbDraw.SLANT)), 0xFFF4DC, q, true);
@@ -205,6 +202,6 @@ final class FbKingsClient {
         float s = Math.min(4.2f, w * .9f / FbDraw.width("Os Novos Reis dos Mares", FbDraw.PIRATE));
         FbDraw.center(g, n > 1 ? "Os Novos Reis dos Mares" : "O Novo Rei dos Mares", FbDraw.PIRATE, w / 2f, h * .07f - (1 - in) * 20, s, 0xFFF4DC, in, true);
         FbDraw.center(g, trial ? "Ensaio: na luta de verdade, tudo isto fica para sempre." : "O mundo afundou. Vocês o fizeram flutuar.", FbDraw.SLANT, w / 2f, h * .07f + s * 11 + 2, 1.3f, 0xFFF4DC, in * FbDraw.ease((now - 40) / 24), true);
-        if (now > 90) FbDraw.center(g, "Agachar: voltar ao mar", FbDraw.SLANT, w / 2f, h - 12, .9f, 0xE0D8C0, .6f * in, true);
+        if (now > 90) FbDraw.text(g, "Agachar: voltar ao mar", FbDraw.SLANT, w - 8 - .9f * FbDraw.width("Agachar: voltar ao mar", FbDraw.SLANT), h - 12, .9f, 0xE0D8C0, .6f * in, true);
     }
 }

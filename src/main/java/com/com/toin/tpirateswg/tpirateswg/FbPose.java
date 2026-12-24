@@ -61,11 +61,22 @@ public final class FbPose {
 
     private static void turn(ModelPart m, float k, float x, float y, float z) { m.xRot = Mth.lerp(k, m.xRot, x); m.yRot = Mth.lerp(k, m.yRot, y); m.zRot = Mth.lerp(k, m.zRot, z); }
 
+    private static void hip(HumanoidModel<?> m) { turn(m.leftArm, 1, .35f, .55f, -.85f); }
     public static void apply(HumanoidModel<?> m, LivingEntity e, float age) {
         String what = doing(e);
         if (what.isEmpty() && !(e.getVehicle() instanceof Player)) return;
         float partial = age - e.tickCount, k = weight(e, what, partial), t = age;
         switch (what) {
+            // Os novos reis, cada funcao com a sua pose.
+            case "rei0" -> { turn(m.rightArm, 1, -2.7f, 0, .25f); hip(m); }
+            case "rei1" -> { turn(m.rightArm, 1, -1.05f, -.75f, 0); turn(m.leftArm, 1, -1.15f, .75f, 0); m.head.zRot = .12f; }
+            case "rei2" -> { turn(m.rightArm, 1, -3f, 0, .18f); hip(m); }
+            case "rei3" -> { turn(m.rightArm, 1, -1.45f, -.25f, 0); hip(m); }
+            case "rei4" -> { turn(m.rightArm, 1, -1.25f, -.38f, 0); turn(m.leftArm, 1, -1.25f, .38f, 0); }
+            case "rei5" -> { turn(m.rightArm, 1, -1.6f, .15f, 0); hip(m); }
+            case "rei7" -> { turn(m.rightArm, 1, -2f, -.35f, 0); hip(m); }
+            case "rei8" -> { turn(m.rightArm, 1, -.75f, 0, .4f); hip(m); }
+            case "rei9" -> { turn(m.rightArm, 1, -2.35f, -.55f, 0); hip(m); }
             case "roubo" -> {
                 float in = .5f + .5f * Mth.sin(t * .42f);
                 turn(m.rightArm, k, -1.35f - .18f * in, -.25f + .08f * Mth.sin(t * .9f), .05f);

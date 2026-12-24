@@ -486,7 +486,11 @@ public final class FbDivinity extends Mob implements Enemy {
         go(l, here);
     }
 
+    /** Ensaio: o proximo golpe escolhido a dedo. */
+    private Move wish;
+    void wish(String m) { if (trial) { wish = Move.valueOf(m); make(Move.NADA, 2); } }
     private Move choose(List<ServerPlayer> here) {
+        if (wish != null) { var m = wish; wish = null; return m; }
         boolean close = getTarget() != null && getTarget().distanceToSqr(this) < 11 * 11, team = here.size() > 1;
         if (stage() == 2 && ++storm % 7 == 0) return Move.SUBIR;
         // Nunca o mesmo golpe duas vezes seguidas: decorar uma resposta so nao salva ninguem.
@@ -750,7 +754,8 @@ public final class FbDivinity extends Mob implements Enemy {
             var bag = new ArrayList<>(List.of(Move.PALMA, Move.PALMA, Move.PALMA, Move.PALMA, Move.VARRER, Move.VARRER, Move.RAIO, Move.ESTRELAS, Move.JULGAMENTO));
             if (team) bag.add(Move.PESO);
             bag.removeIf(m -> m == last);
-            var next = bag.get(random.nextInt(bag.size()));
+            var next = wish != null ? wish : bag.get(random.nextInt(bag.size()));
+            wish = null;
             if (next == Move.PESO) { start(l, here, next); return; }
             last = next; make(next, 0); dashes = next == Move.PALMA ? (abyss() ? 3 : 2) : next == Move.VARRER ? 2 : 1;
         }
@@ -1104,7 +1109,11 @@ public final class FbDivinity extends Mob implements Enemy {
         if (p != null && invulnerableTime <= 10) FbNet.send(p, "golpe", FbNet.tag("f", Math.min(1, n / 20), "c", weak));
         // Um golpe so nunca decide a luta.
         float k = weak ? 1.6f : form() == 1 ? .3f : 1;
-        return super.hurt(s, Math.min(n * k, weak ? 90 : 55) / tough());
+        float hit = Math.min(n * k, weak ? 90 : 55) / tough();
+        // Cada acontecimento tem a sua vez: dano demais de uma vez nao pula nenhum.
+        float gate = switch (a) { case CORPO -> given == 0 ? .54f : 0; case DILUVIO -> !broke ? .69f : .35f; case DRAGAO -> .57f; case ESPACO -> stars < 3 ? new float[]{.79f, .54f, .27f}[stars] : 0; default -> 0; };
+        if (gate > 0) hit = Math.max(0, Math.min(hit, getHealth() - gate * getMaxHealth()));
+        return super.hurt(s, hit);
     }
 
     @Override public void setHealth(float h) {
@@ -1120,6 +1129,7 @@ public final class FbDivinity extends Mob implements Enemy {
     }
 
     private void end(ServerLevel l) {
+        if (act <= 2) FbDivineStage.wake(l.getServer(), arena);
         form(3);
         hover(3 + act * .045, .08); center(.1);
         if (act % 7 == 0) { l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 40, 1.4, 2, 1.4, .3); sound(SoundEvents.AMETHYST_BLOCK_RESONATE, .5f + act * .004f, 5); }

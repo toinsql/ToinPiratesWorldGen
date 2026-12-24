@@ -305,8 +305,8 @@ final class FbDivine {
             // Ela desperta virada para o norte: a camera fica na frente dela.
             float end = (float) -Math.PI / 2 + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * .075f; int hits = 0;
             for (int j = 0; j < 14; j++) {
-                float k = .55f + j * .45f / 13, a = end + Mth.lerp(k, -.75f, 0), r = Mth.lerp(k, 56, 33);
-                var at = stage.add(Math.cos(a) * r, Mth.lerp(k, 6, 4.5f), Math.sin(a) * r);
+                float k = .55f + j * .45f / 13, a = end + Mth.lerp(k, -.75f, 0), r = Mth.lerp(k, 46, 23);
+                var at = stage.add(Math.cos(a) * r, Mth.lerp(k, 6, 3.2f), Math.sin(a) * r);
                 for (int side = -1; side <= 1; side++) {
                     // So interessa o que fica fora do nucleo, que ja caiu quando ela aparece.
                     var to = stage.add(-Math.sin(a) * side * 6, 6, Math.cos(a) * side * 6);
@@ -324,7 +324,7 @@ final class FbDivine {
     static SmpTalkClient.Shot rise(Vec3 stage, float turn, float t) {
         float k = FbDraw.ease(t / 236), a = turn + Mth.lerp(k, -.75f, 0), r = Mth.lerp(k, 56, 33);
         var at = stage.add(Math.cos(a) * r, Mth.lerp(k, 6, 4.5f), Math.sin(a) * r);
-        var to = stage.add(0, Mth.lerp(FbDraw.ease((t - 60) / 130), 24, 12.5f), 0).subtract(at);
+        var to = stage.add(0, Mth.lerp(FbDraw.ease((t - 60) / 130), 20, 11), 0).subtract(at);
         float shake = t > 60 && t < 165 ? .5f : 0;
         return new SmpTalkClient.Shot(at, (float) Math.toDegrees(Math.atan2(to.z, to.x)) - 90 + shake * Mth.sin(t * 2.3f), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())) + shake * Mth.sin(t * 3.1f));
     }
@@ -339,7 +339,7 @@ final class FbDivine {
             float t = lineAge + partial, a = Math.min(Math.min(1, t / 8), (110 - t) / 18);
             String s = line.substring(0, Math.min(line.length(), (int) (t * 1.6f) + 1));
             float sc = Math.min(1.5f, w * .82f / Math.max(1, FbDraw.width(line, FbDraw.SLANT)));
-            FbDraw.text(g, s, FbDraw.SLANT, w / 2f - FbDraw.width(line, FbDraw.SLANT) * sc / 2, h * (FbFilm.on() ? .83f : .66f), sc, 0xDDF4FF, a, true);
+            FbDraw.text(g, s, FbDraw.SLANT, w / 2f - FbDraw.width(line, FbDraw.SLANT) * sc / 2, FbFilm.on() ? h * .905f : h - 74, sc, 0xDDF4FF, a, true);
         }
         if (dawn >= 0) dawn(g, w, h, dawn + partial);
     }

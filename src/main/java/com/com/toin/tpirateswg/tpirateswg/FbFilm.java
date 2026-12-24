@@ -32,6 +32,7 @@ final class FbFilm {
     private static List<Face> cast = List.of();
     private static CameraType before = CameraType.FIRST_PERSON;
     private static float turn;
+    private static int held;
     /** Clarao que cobre a troca de lugar. */
     private static int veil = -1;
     private static float shade;
@@ -55,7 +56,7 @@ final class FbFilm {
             if (t < 0) { before = mc.options.getCameraType(); if (before == CameraType.THIRD_PERSON_FRONT) before = CameraType.FIRST_PERSON; }
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             mc.setScreen(null);
-            t = 0;
+            t = 0; held = 0;
         });
         FbNet.onClient("div_escuro", m -> veil = 0);
         FbNet.onClient("div_corta", m -> stop());
@@ -69,6 +70,8 @@ final class FbFilm {
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || mc.isPaused()) return;
+        // O servidor pode andar mais devagar que a tela: a cena espera por ele antes de devolver o controle.
+        if (t == length - 17 && held++ < 300) for (var x : mc.level.entitiesForRendering()) if (x instanceof FbDivinity d && d.scene()) { t--; break; }
         if (t >= 0 && ++t > length) stop();
         if (veil >= 0) { veil++; if (veil > 14 && !(mc.screen instanceof ReceivingLevelScreen) || veil > 240) veil = -1; }
         shade = Mth.approach(shade, veil >= 0 ? 1 : 0, veil >= 0 ? .25f : .04f);
@@ -106,16 +109,17 @@ final class FbFilm {
             case "queda" -> { float a = .4f + 1.5f * k; return aim(her.add(Math.cos(a) * Mth.lerp(k, 24, 15), Mth.lerp(k, 1, 9), Math.sin(a) * Mth.lerp(k, 24, 15)), her.add(0, 9, 0), now > 20 && now < 80 ? .5f : 0, now); }
             case "rasgo" -> { float a = 1.9f - .5f * k; return aim(stage.add(Math.cos(a) * 31, Mth.lerp(k, 2.5f, 5), Math.sin(a) * 31), her.add(0, Mth.lerp(FbDraw.ease((now - 40) / 50), 7, 24), 0), now > 58 ? .7f : .1f, now); }
             case "fenda" -> {
-                if (now < 76) { float j = FbDraw.ease(now / 76); var at = stage.add(Mth.lerp(j, -52, -30), Mth.lerp(j, 24, 9), Mth.lerp(j, 58, 40)); return aim(at, dragon == null ? stage.add(0, 8, 0) : dragon.getPosition(partial).lerp(stage.add(0, 8, 0), .35), .15f, now); }
+                if (now < 34 || now < 76 && dragon == null) { float j = FbDraw.ease(now / 60); return aim(stage.add(Mth.lerp(j, -54, -36), Mth.lerp(j, 26, 12), Mth.lerp(j, 60, 44)), stage.add(0, 9, 0), .1f, now); }
+                if (now < 76) { var d = dragon.getPosition(partial); float j = (now - 34) / 42; double a = 2.2 + j * .9; return aim(d.add(Math.cos(a) * 15, Mth.lerp(j, -2, 5), Math.sin(a) * 15), d.add(0, 2.4, 0), .35f, now); }
                 float j = FbDraw.ease((now - 76) / 96), a = 1.2f + .6f * j; return aim(stage.add(Math.cos(a) * Mth.lerp(j, 27, 20), Mth.lerp(j, 6, 2.2f), Math.sin(a) * Mth.lerp(j, 27, 20)), her.add(0, 8, 0), now > 132 && now < 150 ? 1.2f : 0, now);
             }
             case "subida" -> {
                 if (now < 44) { float a = .5f + .3f * k; return aim(her.add(Math.cos(a) * 19, -7, Math.sin(a) * 19), her.add(0, 9, 0), .3f, now); }
-                float j = FbDraw.ease((now - 44) / 82); return aim(stage.add(-24, Mth.lerp(j, 6, 46), 26), dragon == null ? stage.add(0, 60, 0) : dragon.getPosition(partial).lerp(stage.add(0, 90, 0), j), .4f, now);
+                float j = FbDraw.ease((now - 44) / 82); var me = mc.player.getPosition(partial).add(0, 1, 0); double a = 2.3 - j * 1.1; return aim(me.add(Math.cos(a) * Mth.lerp(j, 9, 5.5f), Mth.lerp(j, 2.5f, -4), Math.sin(a) * Mth.lerp(j, 9, 5.5f)), me.add(0, Mth.lerp(j, .3f, 1.6f), 0), .3f, now);
             }
             case "noite" -> {
                 if (now < 64) { float j = FbDraw.ease(now / 64); return aim(stage.add(Mth.lerp(j, 40, 18), Mth.lerp(j, 26, 9), Mth.lerp(j, 48, 32)), stage.add(0, Mth.lerp(j, -14, 0), 0), 0, now); }
-                float j = FbDraw.ease((now - 64) / 90); return aim(stage.add(0, Mth.lerp(j, 5, 2.6f), Mth.lerp(j, 27, 23)), new Vec3(stage.x, Mth.lerp(j, stage.y + 1, stage.y + 36), stage.z - 40), now > 124 && now < 160 ? 1 : 0, now);
+                float j = FbDraw.ease((now - 64) / 90); return aim(stage.add(0, Mth.lerp(j, 6, 2.2f), Mth.lerp(j, 25, 19)), new Vec3(stage.x, Mth.lerp(j, stage.y + 1, stage.y + 24), stage.z - 40), now > 124 && now < 160 ? 1 : 0, now);
             }
             case "fim" -> { float a = 1.57f + 1.3f * k, r = Mth.lerp(k, 11, 25); return aim(her.add(Math.cos(a) * r, Mth.lerp(k, 1.5f, 5), Math.sin(a) * r), her.add(0, 2, 0), .1f + .9f * k, now); }
             default -> { return null; }
@@ -174,8 +178,8 @@ final class FbFilm {
     private static void name(GuiGraphics g, int w, int h, float now, String big, String small) {
         float a = now - title(), in = FbDraw.ease(a / 12), out = 1 - FbDraw.ease((now - length + 14) / 12);
         if (a < 0) return;
-        FbDraw.center(g, big, FbDraw.PIRATE, w / 2f, h * .62f, 3.2f + 1.2f * (1 - in), 0xEAF6FF, in * out, true);
-        FbDraw.center(g, small, FbDraw.SLANT, w / 2f, h * .62f + 38, 1.1f, 0x9ADCE8, FbDraw.ease((a - 8) / 14) * out, true);
+        FbDraw.center(g, big, FbDraw.PIRATE, w / 2f, h * .6f, 3.2f + 1.2f * (1 - in), 0xEAF6FF, in * out, true);
+        FbDraw.center(g, small, FbDraw.SLANT, w / 2f, h * .6f + 37, 1.1f, 0x9ADCE8, FbDraw.ease((a - 8) / 14) * out, true);
     }
 
     private static void face(GuiGraphics g, int w, int h, float now) {

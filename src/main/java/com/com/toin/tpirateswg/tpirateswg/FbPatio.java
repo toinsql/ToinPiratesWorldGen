@@ -260,7 +260,8 @@ final class FbPatio {
             for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) for (int y = heart.getY(); y <= top.getY(); y++) if (Math.max(Math.abs(x), Math.abs(z)) <= 2 - (y - heart.getY()) / 2) l.setBlock(new BlockPos(top.getX() + x, y, top.getZ() + z), (x == 0 && z == 0 && y == top.getY() ? glow[i] : Blocks.PRISMARINE_BRICKS).defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
         p.teleportTo(l, X + .5, Y + .1, cz - 20, 0, -12);
-        FbDivinity.trial(l, heart);
+        // Da tempo de o lugar aparecer para quem acabou de ser trazido: a entrada filma o grupo.
+        later(l, 50, () -> FbDivinity.trial(l, heart));
     }
 
     private static String act(ServerPlayer p, ServerLevel l, String name) {

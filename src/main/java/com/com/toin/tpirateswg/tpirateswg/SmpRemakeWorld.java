@@ -68,6 +68,7 @@ public final class SmpRemakeWorld {
         SmpRemake.clear();
         SmpRainbow.clear();
         SmpDriftIsland.clear();
+        SmpLifeTower.clear(); SmpLife.clear(); SmpRestaurant.clear();
     }
 
     private static double from(String id, double x, double z) {

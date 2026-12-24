@@ -61,13 +61,14 @@ final class FbRemoteQa {
         var mc = Minecraft.getInstance();
         // O teste nao prende o mouse de quem esta usando o computador, nem deixa o mouse mexer na camera.
         if (mc.mouseHandler.isMouseGrabbed() && !mc.options.keyAttack.isDown()) mc.mouseHandler.releaseMouse();
+        if (!follow.isEmpty() && mc.level != null && mc.player != null) for (var x : mc.level.entitiesForRendering()) if (x instanceof FbDivinity f) { var d = (f.stage() == 4 && f.form() == 1 ? net.minecraft.world.phys.Vec3.atBottomCenterOf(f.home()).add(0, 26, -70) : f.position().add(0, Double.parseDouble(follow), 0)).subtract(mc.player.getEyePosition()); look = new float[]{(float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90, (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance()))}; }
         if (look != null && mc.player != null) { mc.player.setYRot(look[0]); mc.player.setXRot(look[1]); mc.player.yRotO = look[0]; mc.player.xRotO = look[1]; }
         if (++clock % 10 == 0) try {
             Path p = Path.of(FILE);
             if (Files.exists(p)) { var all = Files.readAllLines(p); for (; read < all.size(); read++) if (!all.get(read).isBlank()) TODO.add(all.get(read).strip()); }
         } catch (Exception x) { log(x.toString()); }
         if (wait > 0) { wait--; idle = 0; return; }
-        if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < 2400) return; log("chegou em " + held + " ticks"); until = null; held = 0; wait = quick ? 0 : 20; quick = false; return; }
+        if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < (SmpErrandsQa.busy ? 16000 : 2400)) return; log("chegou em " + held + " ticks"); until = null; held = 0; wait = quick ? 0 : 20; quick = false; return; }
         // Sem mais nada para fazer, devolve a vez a quem esta na fila.
         if (!TODO.isEmpty()) idle = 0; else if (read > 0 && ++idle == 100) { log("fim do roteiro"); mc.stop(); return; }
         while (wait == 0 && until == null && !TODO.isEmpty()) {
@@ -81,6 +82,7 @@ final class FbRemoteQa {
 
     private static volatile boolean arrived;
     private static boolean quick;
+    private static String follow = "";
 
     private static void run(Minecraft mc, String op, String v) throws Exception {
         switch (op) {
@@ -143,7 +145,7 @@ final class FbRemoteQa {
             // Estado da luta final e golpes de mentira: "deus" conta, "fere 40" tira vida dela, "selos" quebra o que estiver de pe.
             case "deus", "fere", "selos" -> { var s = mc.getSingleplayerServer(); s.execute(() -> {
                 var me = s.getPlayerList().getPlayers().getFirst(); FbDivinity b = null; int seals = 0;
-                for (var w : s.getAllLevels()) for (var e : w.getAllEntities()) { if (e instanceof FbDivinity d) b = d; if (e instanceof FbSeal q) { seals++; if (op.equals("selos")) { q.invulnerableTime = 0; q.hurt(q.damageSources().playerAttack(me), 10000); } } }
+                for (var w : s.getAllLevels()) for (var e : com.google.common.collect.Lists.newArrayList(w.getAllEntities())) { if (e instanceof FbDivinity d) b = d; if (e instanceof FbSeal q) { seals++; if (op.equals("selos")) { for (int i = 0; i < 40 && !q.isRemoved() && !q.dim(); i++) q.hurt(q.damageSources().playerAttack(me), 30); } } }
                 if (b == null) { log("deus nenhuma; eu em " + me.serverLevel().dimension().location() + " " + me.blockPosition().toShortString()); return; }
                 if (op.equals("fere")) for (int i = 0; i < Integer.parseInt(v); i++) { b.invulnerableTime = 0; b.hurt(b.damageSources().playerAttack(me), 60); }
                 log("deus fase " + b.stage() + " " + b.phase() + " golpe " + b.doing() + " forma " + b.form() + " escudo " + b.shielded() + " vida " + (int) b.getHealth() + "/" + (int) b.getMaxHealth() + " selos " + seals + " eu " + me.serverLevel().dimension().location() + " " + me.blockPosition().toShortString() + " vida " + (int) me.getHealth() + " ela " + b.blockPosition().toShortString());
@@ -152,6 +154,21 @@ final class FbRemoteQa {
             case "cena" -> { quick = true; until = () -> FbFilm.now().equals(v); }
             case "semcena" -> until = () -> !FbFilm.on();
             case "quadro" -> { int n = Integer.parseInt(v); quick = true; until = () -> FbFilm.time() >= n || !FbFilm.on(); }
+            case "golpe" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { for (var w : s.getAllLevels()) for (var e : com.google.common.collect.Lists.newArrayList(w.getAllEntities())) if (e instanceof FbDivinity b) b.wish(v); }); }
+            case "missoes" -> { SmpErrandsQa.busy = true; var s = mc.getSingleplayerServer(); s.execute(() -> SmpErrandsQa.run(s.getPlayerList().getPlayers().getFirst(), v)); until = () -> !SmpErrandsQa.busy; }
+            case "pedido" -> { var s = mc.getSingleplayerServer(); s.execute(() -> log("pedido " + SmpRestaurant.qa(s.getPlayerList().getPlayers().getFirst(), v))); }
+            case "fama" -> { var s = mc.getSingleplayerServer(); s.execute(() -> FbBounty.set(s.getPlayerList().getPlayers().getFirst(), Long.parseLong(v))); }
+            // Quebra o bloco de ouro mais perto, como quem rouba a cidade.
+            case "ouro" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var l = me.serverLevel(); for (var b : net.minecraft.core.BlockPos.withinManhattan(me.blockPosition(), 40, 16, 40)) if (l.getChunkSource().getChunkNow(b.getX() >> 4, b.getZ() >> 4) != null && l.getBlockState(b).is(net.minecraft.world.level.block.Blocks.GOLD_BLOCK) && l.getBlockState(b.above()).isAir()) { me.teleportTo(b.getX() + .5, b.getY() + 1, b.getZ() + .5); log("ouro " + b.toShortString() + " quebrou " + me.gameMode.destroyBlock(b)); return; } log("ouro nao achado"); }); }
+            case "guardas" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var l = me.serverLevel(); int n = 0; var cell = FbPrison.at(l, me.blockPosition());
+                log("eu " + me.blockPosition().toShortString() + " vida " + (int) me.getHealth() + " estado " + FbPerson.of(me).state() + " preso " + FbPerson.of(me).jailed() + " cela " + (cell == null ? "-" : cell.toShortString()) + " fama " + FbPerson.of(me).bounty() + " aldeoes " + l.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, me.getBoundingBox().inflate(48)).size());
+                for (var m : l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, me.getBoundingBox().inflate(40), FbPrison::captor)) if (n++ < 8) log("guarda " + m.getName().getString() + " a " + String.format("%.1f", m.distanceTo(me)) + " alvo " + (m.getTarget() == null ? "-" : m.getTarget().getName().getString()) + " em " + l.getBlockState(m.blockPosition()).getBlock().getDescriptionId() + "/" + l.getBlockState(m.blockPosition().above()).getBlock().getDescriptionId() + " vida " + (int) m.getHealth()); }); }
+            case "portos" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var n = new java.util.TreeMap<String, String>(); for (var q : me.serverLevel().getEntitiesOfClass(SmpNpcEntity.class, me.getBoundingBox().inflate(400, 80, 400))) if (!q.role().key().equals("cozinheiro")) n.put(q.role().key(), q.blockPosition().toShortString()); log("portos " + n + " dados " + FbPort.Quay.get(s.overworld()).data.getAllKeys()); }); }
+            case "segue" -> follow = v;
+            // Afasta a pessoa da chefe, dentro do palco, para a foto pegar as duas.
+            case "recua" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); for (var e : me.serverLevel().getAllEntities()) if (e instanceof FbDivinity b) {
+                var h = b.home(); double r = Math.min(Double.parseDouble(v), FbDivineStage.radius(h) - 4); var d = b.position().subtract(h.getX() + .5, b.getY(), h.getZ() + .5).multiply(1, 0, 1); d = d.length() < 2 ? new net.minecraft.world.phys.Vec3(0, 0, 1) : d.normalize().scale(-1);
+                me.teleportTo(h.getX() + .5 + d.x * r, h.getY() + .2, h.getZ() + .5 + d.z * r); return; } }); }
             case "vira" -> { FbDivinity b = null; for (var e : mc.level.entitiesForRendering()) if (e instanceof FbDivinity d) b = d; if (b != null) { var d = b.position().add(0, v.isEmpty() ? 7 : Double.parseDouble(v), 0).subtract(mc.player.getEyePosition()); look = new float[]{(float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90, (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance()))}; } }
             case "costas" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try {
                 // Poe uma espada no espaco retirado e simula a entrada: ela tem de voltar para o inventario.

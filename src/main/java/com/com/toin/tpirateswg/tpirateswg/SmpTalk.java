@@ -266,6 +266,10 @@ final class SmpTalk {
     private static String neighbor(ServerPlayer player) {
         if (!(player.serverLevel().getChunkSource().getGenerator() instanceof NaturalChunkGenerator g) || g.naturalBiomes().chart() == null) return null;
         var chart = g.naturalBiomes().chart();
+        if (chart.atlas.realm(player.getBlockX()) == 0 && player.getRandom().nextInt(6) == 0) {
+            var at = FbJets.spot(player.serverLevel());
+            if (at != null) { double dx = at.getX() - player.getX(), dz = at.getZ() - player.getZ(); return "Dizem que dá para subir ao céu de navio. A " + COURSE[Math.floorMod(Math.round((float) (Math.atan2(dz, dx) / (Math.PI / 4))), 8)] + ", a uns " + Math.round(Math.hypot(dx, dz) / 100) * 100 + " blocos, o mar cospe pilares de água. Pare em cima quando a espuma clarear."; }
+        }
         var near = chart.sites().filter(s -> !s.definition().repeatable() && chart.atlas.realm(s.island().x()) == chart.atlas.realm(player.getBlockX()) && SmpPurpose.trial(s.definition().id()) != null
                 && Math.hypot(s.island().x() - player.getX(), s.island().z() - player.getZ()) > s.island().radius() + 200)
                 .sorted(java.util.Comparator.comparingDouble(s -> Math.hypot(s.island().x() - player.getX(), s.island().z() - player.getZ()))).limit(6).toList();

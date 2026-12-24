@@ -344,6 +344,15 @@ final class SmpRestaurant {
         return null;
     }
 
+    /** Teste dirigido: em que pe esta o pedido; com um prato, responde ao garcom. */
+    static String qa(ServerPlayer p, String dish) {
+        for (var h : HOUSES.values()) { var o = h.orders.get(p.getUUID()); if (o == null) continue;
+            var npc = p.serverLevel().getEntity(o.waiter.who) instanceof SmpNpcEntity n ? n : null;
+            String said = !dish.isEmpty() && npc != null && o.phase.equals("cardapio") ? " resposta '" + choose(p, npc, "prato_" + dish) + "'" : "";
+            return o.phase + " prato " + o.dish + " relogio " + o.clock + " garcom a " + (npc == null ? "?" : (int) npc.distanceTo(p)) + said; }
+        return "sem pedido; na mao " + p.getInventory().items.stream().filter(s -> s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains("fb_prato")).map(s -> s.getHoverName().getString()).toList() + " efeitos " + p.getActiveEffects().stream().map(e -> e.getEffect().getRegisteredName()).toList();
+    }
+
     static boolean waiting(ServerPlayer p, LivingEntity npc) { var o = order(p, npc); return o != null && o.phase.equals("cardapio"); }
 
     private static boolean fish(ItemStack s) { return s.is(net.minecraft.tags.ItemTags.FISHES) || BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("reelandripple") && s.has(DataComponents.FOOD); }

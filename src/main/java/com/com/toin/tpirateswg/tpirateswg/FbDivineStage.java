@@ -62,6 +62,9 @@ final class FbDivineStage {
         for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) if (x * x + z * z <= r * r) j.todo.add(new int[]{x, z});
         JOBS.put(stage, j);
     }
+    private static final net.minecraft.server.level.TicketType<ChunkPos> RETURN = net.minecraft.server.level.TicketType.create("tpirateswg_volta", java.util.Comparator.comparingLong(ChunkPos::toLong), 900);
+    /** Carrega o lugar da volta durante a cena final, para ninguem esperar parado. */
+    static void wake(MinecraftServer server, BlockPos arena) { var at = new ChunkPos(arena); server.overworld().getChunkSource().addRegionTicket(RETURN, at, 6, at); }
     static boolean ready(BlockPos stage) { var j = JOBS.get(stage); return j != null && j.done; }
     static void release(MinecraftServer server) {
         var l = server.getLevel(Level.END);
@@ -96,7 +99,8 @@ final class FbDivineStage {
     private static void end(ServerLevel l, BlockPos s, int x, int z) {
         double d = Math.hypot(x, z), edge = END_R + 1.6 * wave(x, z, .22, 4);
         int h = mix(x, z);
-        for (int y = 0; y < 34; y++) if (!l.getBlockState(s.offset(x, y, z)).isAir()) put(l, s, x, y, z, Blocks.AIR);
+        boolean lamp = d < 44 && Math.floorMod(x, 9) == 4 && Math.floorMod(z, 9) == 4;
+        for (int y = 0; y < 34; y++) { var was = l.getBlockState(s.offset(x, y, z)); if (!was.isAir() && !(lamp && was.is(Blocks.LIGHT))) put(l, s, x, y, z, Blocks.AIR); }
         if (d <= edge) {
             double a = Math.atan2(z, x) * 180 / Math.PI;
             boolean ring = Math.abs(d - 11) < .7 || Math.abs(d - 27) < .7, ray = d > 11 && d < 27 && Math.abs(((a + 390) % 60) - 30) < 40 / d;
@@ -111,6 +115,8 @@ final class FbDivineStage {
             if (q <= 3.2) for (int y = 0; y < tall - (q > 2.4 ? h % 4 : 0); y++) put(l, s, x, y, z, h % 17 == y % 17 ? Blocks.CRYING_OBSIDIAN : Blocks.OBSIDIAN);
             if (q < .8) put(l, s, x, tall, z, Blocks.BEDROCK);
         }
+        // Claridade sem lampada a vista: a luta precisa ser lida.
+        if (lamp) for (int y : new int[]{5, 17}) if (l.getBlockState(s.offset(x, y, z)).isAir()) put(l, s, x, y, z, Blocks.LIGHT);
         // Lascas soltas em volta.
         if (d > edge + 5 && wave(x, z, .3, 21) > 1.02) { int y = (int) (8 * wave(x, z, .05, 2)); put(l, s, x, y - 3, z, Blocks.END_STONE); if (h % 3 > 0) put(l, s, x, y - 4, z, Blocks.END_STONE); }
     }
@@ -127,7 +133,7 @@ final class FbDivineStage {
             for (int y = 2; y <= deep; y++) put(l, s, x, -y, z, h % 11 == 0 ? Blocks.AMETHYST_BLOCK : y > deep - 2 ? Blocks.BLACKSTONE : Blocks.DEEPSLATE);
         }
         for (int i = 0; i < 3; i++) {
-            double a = Math.PI / 2 + (i - 1) * 1.9; int px = (int) Math.round(Math.cos(a) * 17), pz = (int) Math.round(Math.sin(a) * 17);
+            double a = new double[]{.52, 2.62, 3.95}[i]; int px = (int) Math.round(Math.cos(a) * 17), pz = (int) Math.round(Math.sin(a) * 17);
             double q = Math.hypot(x - px, z - pz);
             if (q <= 2.3) for (int y = 0; y < 7 - (int) (q * 1.4) - h % 2; y++) put(l, s, x, y, z, h % 5 == 0 ? Blocks.AMETHYST_BLOCK : Blocks.SMOOTH_BASALT);
         }

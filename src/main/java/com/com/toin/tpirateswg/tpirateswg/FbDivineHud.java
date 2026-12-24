@@ -33,7 +33,7 @@ final class FbDivineHud {
         if (mc.isPaused()) return;
         FbDivinity boss = null;
         for (var x : mc.level.entitiesForRendering()) if (x instanceof FbDivinity d) boss = d;
-        boolean want = boss != null && !FbFilm.on() && !FbKingsClient.on();
+        boolean want = boss != null && boss.phase() != FbDivinity.Act.FIM && !FbFilm.on() && !FbKingsClient.on();
         show = Mth.approach(show, want ? 1 : 0, .06f);
         eventK = Mth.approach(eventK, live && want ? 1 : 0, .1f);
         if (left > 0) left--;
@@ -71,9 +71,9 @@ final class FbDivineHud {
         if (shield) for (int i = 0; i < 14; i++) { float u = i / 14f; FbDraw.rect(g, x0 + full * u, y0, x0 + full * (u + 1 / 28f), y1, SmpQuestHud.alpha(0xCFF4FF, (.35f + .2f * Mth.sin(t * .2f + i)) * a)); }
         FbDraw.image(g, "barra_divina", x, y, w, 72 * s, 0xFFFFFF, a);
         for (int i = 1; i <= 4; i++) { float px = g.guiWidth() / 2f + (i - 2.5f) * 13 * s * 2, py = y + 62 * s; FbDraw.glow(g, px, py, 5.5f * s * 2, i < stage ? 0x404858 : TINT[i][1], (i == stage ? .9f + .1f * Mth.sin(t * .2f) : .35f) * a); FbDraw.ring(g, px, py, 2.4f * s * 1.6f, SmpQuestHud.alpha(i < stage ? 0x303844 : TINT[i][1], (i > stage ? .5f : 1) * a)); }
-        FbDraw.center(g, NAME[stage], FbDraw.PIRATE, g.guiWidth() / 2f, y + 70 * s, 1.15f, weak ? 0xFFE08A : 0xEAF6FF, a, true);
+        FbDraw.center(g, NAME[stage], FbDraw.PIRATE, g.guiWidth() / 2f, y + 62 * s + 6, 1.15f, weak ? 0xFFE08A : 0xEAF6FF, a, true);
         if (eventK <= .02f) return;
-        float ey = y + 70 * s + 17, ew = Math.max(96, FbDraw.width(event, FbDraw.BOOK) * 1f + 18), k = a * FbDraw.ease(eventK), cx = g.guiWidth() / 2f;
+        float ey = y + 62 * s + 23, ew = Math.max(96, FbDraw.width(event, FbDraw.BOOK) * 1f + 18), k = a * FbDraw.ease(eventK), cx = g.guiWidth() / 2f;
         FbDraw.rect(g, cx - ew / 2, ey, cx + ew / 2, ey + (total > 0 ? 17 : 13), SmpQuestHud.alpha(0x0A0E1C, .72f * k));
         FbDraw.center(g, event, FbDraw.BOOK, cx, ey + 3, 1, 0xFFE9B0, k, true);
         if (total > 0) { float u = Mth.clamp(left / (float) total, 0, 1); FbDraw.rect(g, cx - ew / 2 + 5, ey + 13, cx - ew / 2 + 5 + (ew - 10) * u, ey + 14.6f, SmpQuestHud.alpha(FbFx.mix(0xFF4A32, 0x8FE8FF, u), k)); }

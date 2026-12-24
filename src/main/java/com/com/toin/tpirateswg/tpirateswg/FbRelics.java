@@ -147,6 +147,15 @@ final class FbRelics {
         p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, false));
         if (p.isInWater()) p.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 60, 0, true, false, false));
     }
+    /** Quem esta por perto abaixa a cabeca para a coroa. */
+    @SubscribeEvent static void bow(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || (p.tickCount + p.getId()) % 5 != 2 || !p.getItemBySlot(EquipmentSlot.HEAD).is(CROWN.get())) return;
+        for (var v : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(7, 3, 7), v -> (v instanceof net.minecraft.world.entity.npc.Villager || v instanceof FbGuard) && v.getTarget() == null && !v.isSleeping())) {
+            var d = p.position().subtract(v.position()).normalize();
+            v.getNavigation().stop();
+            v.getLookControl().setLookAt(v.getX() + d.x * 1.2, v.getY() + .2, v.getZ() + d.z * 1.2, 30, 60);
+        }
+    }
     @SubscribeEvent static void guard(LivingIncomingDamageEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !full(p) || e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         if (e.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FALL) || e.getSource().is(net.minecraft.tags.DamageTypeTags.IS_DROWNING)) { e.setCanceled(true); return; }
