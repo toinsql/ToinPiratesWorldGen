@@ -217,7 +217,7 @@ final class FbClient {
         String s = FbPerson.mine.state();
         if (!s.equals("caido") && !s.equals("fantasma")) return;
         var n = e.getName();
-        if (n.equals(VanillaGuiLayers.HOTBAR) || n.equals(VanillaGuiLayers.PLAYER_HEALTH) || n.equals(VanillaGuiLayers.FOOD_LEVEL) || n.equals(VanillaGuiLayers.ARMOR_LEVEL) || n.equals(VanillaGuiLayers.EXPERIENCE_BAR) || n.equals(VanillaGuiLayers.EXPERIENCE_LEVEL) || n.equals(VanillaGuiLayers.CROSSHAIR) || n.equals(VanillaGuiLayers.SELECTED_ITEM_NAME)) e.setCanceled(true);
+        if (n.getNamespace().equals("appleskin") || n.equals(VanillaGuiLayers.HOTBAR) || n.equals(VanillaGuiLayers.PLAYER_HEALTH) || n.equals(VanillaGuiLayers.FOOD_LEVEL) || n.equals(VanillaGuiLayers.ARMOR_LEVEL) || n.equals(VanillaGuiLayers.EXPERIENCE_BAR) || n.equals(VanillaGuiLayers.EXPERIENCE_LEVEL) || n.equals(VanillaGuiLayers.CROSSHAIR) || n.equals(VanillaGuiLayers.SELECTED_ITEM_NAME)) e.setCanceled(true);
     }
 
     // ---- Desenho ----------------------------------------------------------------------------------
