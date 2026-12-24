@@ -161,6 +161,8 @@ final class SmpArrival extends SavedData {
         arrive(player, state);
     }
 
+    private static final java.util.Map<UUID, Integer> LATE = new java.util.HashMap<>();
+
     static void arrive(ServerPlayer player, SmpArrival state) {
         var id = player.getUUID();
         boolean first = state.assign(id) >= 0;
@@ -168,6 +170,14 @@ final class SmpArrival extends SavedData {
         if (slot == null || (!first && (!ModList.get().isLoaded("sable")
                 || !ModList.get().isLoaded("create_high_seas") || player.blockPosition().closerThan(beach(slot), 80)))) return;
         var pos=beach(slot);
+        // Praia ainda nao carregada: a pessoa espera no ponto certo e o servidor segue; o lugar definitivo sai assim que der.
+        if (state.began != 0 && !FbPort.ready(player.serverLevel(), pos.getX() - 20, pos.getZ() - 20, pos.getX() + 20, pos.getZ() + 20)) {
+            FbPort.hold(player.serverLevel(), pos);
+            LATE.put(id, slot);
+            player.teleportTo(player.serverLevel(), pos.getX() + .5, pos.getY(), pos.getZ() + .5, 90 + 90 * (slot % 4), 0);
+            return;
+        }
+        LATE.remove(id);
         var free = state.began == 0 ? pos : FbArrival.free(player.serverLevel(), pos, slot / 4);
         player.teleportTo(player.serverLevel(),free.getX()+.5,free.getY(),free.getZ()+.5,90+90*(slot%4),0);
     }
@@ -178,6 +188,14 @@ final class SmpArrival extends SavedData {
                 || !active(player.serverLevel()) || !ModList.get().isLoaded("sable")) return;
         var state=data(player.serverLevel().getDataStorage());
         var id=player.getUUID();
+        var late = LATE.get(id);
+        if (late != null) {
+            var pos = beach(late);
+            if (!FbPort.ready(player.serverLevel(), pos.getX() - 20, pos.getZ() - 20, pos.getX() + 20, pos.getZ() + 20)) return;
+            LATE.remove(id);
+            var free = FbArrival.free(player.serverLevel(), pos, late / 4);
+            if (player.blockPosition().closerThan(pos, 12)) player.teleportTo(player.serverLevel(), free.getX() + .5, free.getY(), free.getZ() + .5, 90 + 90 * (late % 4), 0);
+        }
         var slot=state.pendingSlot(id);
         if (slot != null && player.blockPosition().closerThan(beach(slot),80)) {
             SmpRaft.deliver(player, state, attempt -> berth(slot, attempt));

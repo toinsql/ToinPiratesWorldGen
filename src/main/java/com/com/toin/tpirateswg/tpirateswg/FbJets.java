@@ -260,6 +260,7 @@ final class FbJets {
                 return true;
             }
             f.calm = 0;
+            tpirateswg.LOGGER.info("[floodborn] pilar levou o navio a {} com {} pessoas e {} furos", f.to.toShortString(), f.crew.size(), f.holes);
             for (var q : f.crew) {
                 FbHorizon.deed(q, FbPerson.Path.NAVEGADOR, "pilar_do_ceu", 40, "Um pilar de água do Larimar cuspiu nosso navio para dentro das nuvens.");
                 FbNet.send(q, "tremor", FbNet.tag("f", 2f));

@@ -190,6 +190,8 @@ public final class FbDivinity extends Mob implements Enemy {
         var here = fighters();
         for (var p : here) fought.add(p.getUUID());
         if (stage() > 2 && tickCount % 100 == 1) FbDivineStage.prepare(l.getServer(), heart);
+        // O lugar da volta fica pronto desde a ultima fase: no fim ninguem espera terreno.
+        if (stage() > 3 && tickCount % 200 == 1) FbDivineStage.wake(l.getServer(), arena);
         if (stage() == 3 && (dragon == null || dragon.isRemoved()) && phase() != Act.SUBIDA) fly(l);
         // Ninguem em pe por um tempo: ela volta a dormir e a luta recomeca do zero.
         empty = here.isEmpty() ? empty + 1 : 0;

@@ -506,7 +506,7 @@ final class FbPort {
     }
 
     private static final net.minecraft.server.level.TicketType<net.minecraft.world.level.ChunkPos> HOLD = net.minecraft.server.level.TicketType.create("tpirateswg_porto", java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong), 260);
-    private static void hold(ServerLevel level, BlockPos at) { var c = new net.minecraft.world.level.ChunkPos(at); level.getChunkSource().addRegionTicket(HOLD, c, 9, c); }
+    static void hold(ServerLevel level, BlockPos at) { var c = new net.minecraft.world.level.ChunkPos(at); level.getChunkSource().addRegionTicket(HOLD, c, 9, c); }
 
     private static void staff(ServerLevel level, Quay quay, String key, BlockPos at, SmpNpcEntity.Role role) {
         if (quay.data.contains(key) || level.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null) return;
@@ -514,6 +514,11 @@ final class FbPort {
         if (SmpNpcs.place(level, top, role, new SplittableRandom(key.hashCode())) == null) return;
         quay.data.put(key, FbNet.tag("ok", 1));
         quay.setDirty();
+    }
+
+    static boolean ready(ServerLevel level, int x0, int z0, int x1, int z1) {
+        for (int x = x0 >> 4; x <= x1 >> 4; x++) for (int z = z0 >> 4; z <= z1 >> 4; z++) if (level.getChunkSource().getChunkNow(x, z) == null) return false;
+        return true;
     }
 
     /** Navio de verdade em blocos, amarrado de proa para o pier, com as velas abertas. */
@@ -525,6 +530,9 @@ final class FbPort {
         long now = level.getGameTime();
         if (old.getLong("tenta") > now) return false;
         int sea = level.getSeaLevel(), sign = (int) SHOW[slot][0];
+        // O Sable olha os blocos vizinhos de cada tabua: sem o trecho em volta pronto o servidor inteiro espera por ele.
+        int wide = Math.max(h.length(), h.beam()) + 20, mid = (int) (SHOW[slot][0] * (SmpKingdom.PIER_HALF_WIDTH + 3 + (h.length() + 1) / 2));
+        if (!ready(level, mid - wide / 2 - 4, PIER - 58 - wide / 2, mid + wide / 2 + 4, PIER + wide / 2 + 48)) { hold(level, new BlockPos(mid, 0, PIER - 30)); return true; }
         for (long c : old.getLongArray("c")) { var at = BlockPos.of(c); level.setBlock(at, at.getY() < sea ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), FLAGS); }
         var bow = sign > 0 ? Direction.WEST : Direction.EAST;
         var r = turn(h.bow, bow);

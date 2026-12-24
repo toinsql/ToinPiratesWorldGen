@@ -36,6 +36,7 @@ public abstract class ChunkWaitMixin {
     private void tpirateswg$really(int x, int z, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValue() || Thread.currentThread() != mainThread) return;
         var holder = getVisibleChunkIfPresent(net.minecraft.world.level.ChunkPos.asLong(x, z));
-        if (holder != null && holder.currentlyLoading == null && holder.getChunkIfPresent(ChunkStatus.FULL) == null) cir.setReturnValue(false);
+        // Bloco de navio mora num trecho proprio do Sable, sempre pronto: outra classe de ChunkHolder, que nao guarda o estagio.
+        if (holder != null && holder.getClass() == ChunkHolder.class && holder.currentlyLoading == null && holder.getChunkIfPresent(ChunkStatus.FULL) == null) cir.setReturnValue(false);
     }
 }
