@@ -18,12 +18,12 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 /** Tres conjuntos de opcoes de video. O primeiro sai sozinho na primeira abertura do pacote, pelo video e pela memoria do PC; depois quem manda e a pessoa. */
 final class FbProfile {
     enum Kind {
-        LEVE("Leve", 8, 5, 1, 2, .75, false, ParticleStatus.DECREASED, GraphicsStatus.FAST),
-        MEDIO("Médio", 10, 6, 2, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY),
-        BONITO("Bonito", 12, 8, 3, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY);
-        final String title; final int far, live, blend, mip; final double bodies; final boolean shadows; final ParticleStatus dust; final GraphicsStatus look;
-        Kind(String title, int far, int live, int blend, int mip, double bodies, boolean shadows, ParticleStatus dust, GraphicsStatus look) {
-            this.title = title; this.far = far; this.live = live; this.blend = blend; this.mip = mip; this.bodies = bodies; this.shadows = shadows; this.dust = dust; this.look = look;
+        LEVE("Leve", 8, 5, 1, 2, .75, false, ParticleStatus.DECREASED, GraphicsStatus.FAST, "MEDIUM"),
+        MEDIO("Médio", 10, 6, 2, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "HIGH"),
+        BONITO("Bonito", 12, 8, 3, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "HIGH");
+        final String title; final int far, live, blend, mip; final double bodies; final boolean shadows; final ParticleStatus dust; final GraphicsStatus look; final String sea;
+        Kind(String title, int far, int live, int blend, int mip, double bodies, boolean shadows, ParticleStatus dust, GraphicsStatus look, String sea) {
+            this.title = title; this.far = far; this.live = live; this.blend = blend; this.mip = mip; this.bodies = bodies; this.shadows = shadows; this.dust = dust; this.look = look; this.sea = sea;
         }
     }
 
@@ -68,8 +68,19 @@ final class FbProfile {
         o.mipmapLevels().set(k.mip);
         if (atlas) { mc.updateMaxMipLevel(k.mip); mc.delayTextureReload(); }
         o.save();
+        sea(k.sea);
         try { Files.createDirectories(file().getParent()); Files.writeString(file(), k.name().toLowerCase(Locale.ROOT)); } catch (java.io.IOException e) { com.mojang.logging.LogUtils.getLogger().warn("Perfil de video nao gravou: {}", e.toString()); }
         com.mojang.logging.LogUtils.getLogger().info("Perfil de video: {}", k.title);
+    }
+
+    /** Alcance e detalhe das ondas, pelos niveis que o proprio Sable Seas oferece. */
+    @SuppressWarnings({"unchecked", "rawtypes"}) static void sea(String level) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("sableseas")) return;
+        try {
+            var type = Class.forName("com.toin.piratesableseas.client.GraphicsPreset");
+            for (var f : Class.forName("com.toin.piratesableseas.SableSeasConfig").getFields())
+                if (f.get(null) instanceof net.neoforged.neoforge.common.ModConfigSpec.EnumValue v && v.getDefault().getClass() == type) { v.set(Enum.valueOf((Class) type, level)); v.save(); }
+        } catch (Throwable t) { com.mojang.logging.LogUtils.getLogger().warn("Nivel do mar fica como esta: {}", t.toString()); }
     }
 
     @SubscribeEvent static void button(ScreenEvent.Init.Post e) {

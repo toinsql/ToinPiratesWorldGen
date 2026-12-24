@@ -593,6 +593,9 @@ final class FbPort {
             land = n;
             if (chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, at.getX() & 15, at.getZ() & 15) >= sea) break;
         }
+        // Os vizinhos de cada tabua tambem precisam estar prontos: sem isso o servidor inteiro espera por eles.
+        var from = BlockPos.ZERO.relative(out, land - 2); var to = BlockPos.ZERO.relative(out, PIER);
+        if (!ready(level, Math.min(from.getX(), to.getX()) - half - 16, Math.min(from.getZ(), to.getZ()) - half - 16, Math.max(from.getX(), to.getX()) + half + 16, Math.max(from.getZ(), to.getZ()) + half + 16)) return false;
         var rng = new SplittableRandom(key.hashCode());
         var todo = new ArrayList<Piece>();
         var axis = out.getAxis();
@@ -649,6 +652,8 @@ final class FbPort {
         var plank = Blocks.SPRUCE_PLANKS.defaultBlockState(); var log = Blocks.DARK_OAK_LOG.defaultBlockState();
         // Pequena e media do lado sul, grande do lado norte.
         int[] start = {PIER - 6, PIER - 6 - BAYS[0][0] - 3, PIER - 6}, side = {1, 1, -1};
+        int reach = SmpKingdom.PIER_HALF_WIDTH + 1 + BAYS[2][1] + 16;
+        if (!ready(level, PIER - 6 - BAYS[2][0] - BAYS[1][0] - 24, -reach, PIER + 16, reach)) return;
         for (int k = 0; k < 3; k++) {
             int wide = BAYS[k][0], deep = BAYS[k][1];
             for (int arm = 0; arm < 2; arm++) {

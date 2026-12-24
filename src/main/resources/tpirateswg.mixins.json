@@ -57,6 +57,10 @@
     "SafeDiceMixin",
     "FarRestMixin",
     "MagnetScanMixin",
+    "UnlockIndexMixin",
+    "HiddenAdvancementsMixin",
+    "RecipeUnlockedMixin",
+    "StillWaterMixin",
     "OffersOnDemandMixin",
     "SurfaceContextMixin",
     "SurfaceBiomeMixin",
@@ -65,6 +69,7 @@
   ],
   "client": [
     "BackSlotScreenMixin",
+    "ModelPartNameMixin",
     "WindAlwaysMixin",
     "DeepSeasButtonMixin",
     "AnalogWelcomeMixin",

@@ -128,10 +128,25 @@ final class SmpLife {
         return new Town(bx, bz, r, kind.e, kind.n, island.salt());
     }
 
+    private static final java.util.Set<NaturalIslands.Island> ASKED = ConcurrentHashMap.newKeySet();
+    private static boolean known(NaturalIslands.Island island, SmpAtlas.Definition def) {
+        if (def == null || def.repeatable()) return true;
+        var kind = DATA.ilhas.get(def.id());
+        if (kind == null || kind.n < 2) return true;
+        var town = TOWNS.get(island);
+        return town != null && (town.isEmpty() || HAMLETS.containsKey(island));
+    }
+
     /** Dentro do povoado a mata se abre: nada de tronco na rua, na praca ou no lote. */
     static boolean clearing(NaturalChunkGenerator gen, WorldGenLevel level, BlockPos pos) {
         var island = gen.naturalBiomes().layout().cellAt(pos.getX(), pos.getZ());
-        var t = around(gen, island, gen.naturalBiomes().chart().definition(island), level, pos.getX(), pos.getZ());
+        var def = gen.naturalBiomes().chart().definition(island);
+        // Muda crescendo num mundo ja pronto: achar o povoado custa segundos, entao a conta vai para tras e a muda tenta de novo depois.
+        if (level instanceof net.minecraft.server.level.ServerLevel && !known(island, def)) {
+            if (ASKED.add(island)) net.minecraft.Util.backgroundExecutor().execute(() -> { try { hamlets(gen, island, def, level); } finally { ASKED.remove(island); } });
+            return true;
+        }
+        var t = around(gen, island, def, level, pos.getX(), pos.getZ());
         if (t == null) return false;
         double d = Math.hypot(pos.getX() - t.x, pos.getZ() - t.z);
         if (d > t.r + 230) return false;

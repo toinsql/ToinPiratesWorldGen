@@ -105,6 +105,7 @@ final class FbRemoteQa {
     /** Avisos de outros mods na primeira tela: fecha como a pessoa faria. */
     private static void pass(Minecraft mc) { if (mc.screen != null && mc.getOverlay() == null && !mc.screen.getClass().getName().startsWith("net.minecraft")) for (var w : java.util.List.copyOf(mc.screen.children()).reversed()) if (w instanceof net.minecraft.client.gui.components.Button b && b.active && b.visible) { log("aperta " + b.getMessage().getString()); b.onPress(); return; } }
 
+    private static int asked;
     private static volatile boolean arrived;
     private static boolean quick;
     private static String follow = "";
@@ -116,7 +117,7 @@ final class FbRemoteQa {
             case "espera" -> wait = Integer.parseInt(v);
             // Servidor dedicado: cria ou digita a senha de teste, como a pessoa faria. So existe com o roteiro ligado.
             case "senha" -> {
-                if (!(mc.screen instanceof FbLoginScreen s)) { TODO.addFirst(op); wait = 10; pass(mc); return; }
+                if (!(mc.screen instanceof FbLoginScreen s)) { if (asked++ < 40) { TODO.addFirst(op); wait = 10; pass(mc); } return; } // o servidor lembra de quem acabou de sair
                 for (char c : v.toCharArray()) s.charTyped(c, 0);
                 s.keyPressed(258, 0, 0);
                 for (char c : v.toCharArray()) s.charTyped(c, 0);
@@ -296,6 +297,8 @@ final class FbRemoteQa {
                 log("ATLAS " + a.getTextures().keySet().size() + " figuras, " + all / 1_000_000 + " MP em uso, imagens guardadas " + kept / 1_000_000 + " MP");
                 area.entrySet().stream().sorted((x, y) -> Long.compare(y.getValue()[1], x.getValue()[1])).limit(30).forEach(e -> log("ATLAS " + e.getKey() + " | " + e.getValue()[0] + " figuras | " + e.getValue()[1] / 1000 + " mil px | guardadas " + e.getValue()[2] / 1000));
             }
+            case "funcoes" -> { var a = v.split(" "); FbNet.up("funcoes", FbNet.tag("a", a[0], "b", a.length > 1 ? a[1] : "")); mc.setScreen(null); }
+            case "ondas" -> FbProfile.sea(v); // LOW MEDIUM HIGH ULTRA
             case "perfil_video" -> FbProfile.apply(FbProfile.Kind.valueOf(v));
             case "animacoes" -> log(FbAnimations.state());
             case "troca" -> { var a = v.split(" "); log(FbTune.set(a[0], a[1].equals("1"))); }
