@@ -6,9 +6,12 @@
   "mixins": [
     "BackSlotMixin",
     "ArrivalChunkMixin",
+    "ArrivalLifeMixin",
     "ArrivalMoveMixin",
+    "ArrivalTickMixin",
     "ArrivalWaitMixin",
     "ChunkWaitMixin",
+    "TagHoleMixin",
     "TideScanMixin",
     "ChunkStepMixin",
     "LeavesMixin",

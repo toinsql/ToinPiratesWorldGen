@@ -128,6 +128,9 @@ final class FbJets {
     /** Travessia livre de navio: 1 sobe para o ceu por conta propria, 2 cai das nuvens de volta ao mar. */
     static boolean cross(ServerLevel level, ServerPlayer p, BlockPos to, boolean down) { return ModList.get().isLoaded("sable") && Ships.cross(level, p, to, down); }
 
+    static boolean flying(Object ship) { for (var f : FLIGHTS.values()) if (FbShips.Hull.parts(f.ship).contains(ship)) return true; return false; }
+    @SubscribeEvent static void stopping(net.neoforged.neoforge.event.server.ServerStoppingEvent e) { if (ModList.get().isLoaded("sable")) FbStow.tick(e.getServer().overworld(), true); }
+
     static String qa() { var out = new StringBuilder(); for (var f : FLIGHTS.values()) out.append("[idade ").append(f.age).append(" furos ").append(f.holes).append(" calma ").append(f.calm).append("]"); return out.toString(); }
 
     private static void flights(ServerLevel level) {
@@ -158,6 +161,7 @@ final class FbJets {
             for (var q : level.players()) if (Sable.HELPER.getTrackingOrVehicleSubLevel(q) instanceof ServerSubLevel s && parts.contains(s)) f.crew.add(q);
             try { f.ahead = new SmpTransit.Destination(level, to, 900); } catch (IllegalArgumentException e) { return true; }
             FLIGHTS.put(ship.getUniqueId(), f);
+            if (FbStow.stow(ship) > 0) for (var q : f.crew) FbRoles.tell(q, "A âncora saltou do fundo e veio parar no convés!");
             for (var q : f.crew) { q.stopRiding(); FbNet.send(q, "tremor", FbNet.tag("f", 3f)); FbRoles.tell(q, "Segurem-se! O mar está nos cuspindo para o céu!"); }
             return true;
         }
@@ -176,6 +180,7 @@ final class FbJets {
             for (var q : level.players()) if (Sable.HELPER.getTrackingOrVehicleSubLevel(q) instanceof ServerSubLevel s && parts.contains(s)) f.crew.add(q);
             try { f.ahead = new SmpTransit.Destination(level, f.to, 900); } catch (IllegalArgumentException e) { return false; }
             FLIGHTS.put(ship.getUniqueId(), f);
+            FbStow.stow(ship);
             for (var q : f.crew) FbRoles.tell(q, down ? "O mar de nuvens segura o casco por um instante." : "O navio rompe a última camada de nuvens.");
             return true;
         }

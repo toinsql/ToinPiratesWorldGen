@@ -331,6 +331,7 @@ final class SmpTransit {
         var parts = assembly(ship);
         var container = SubLevelContainer.getContainer(level);
         if (container == null || !parts.contains(ship)) return refused(ship, "missing assembly");
+        FbStow.stow(ship);
         for (var part : parts) if (hasUnsupportedLink(part)) return refused(ship, "anchor or rope down");
         var hull = bounds(parts);
         var aboard = new ArrayList<net.minecraft.world.entity.Entity>();

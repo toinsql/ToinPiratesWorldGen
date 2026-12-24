@@ -221,6 +221,7 @@ final class FbYard {
 
     /** Depois de o navio assentar: prende o leme ao mancal, liga a ancora ao cabrestante e solta. */
     static void fit(ServerLevel level) {
+        FbStow.tick(level, false);
         if (!TRIALS.isEmpty()) trials(level);
         if (FITTING.isEmpty()) return;
         long now = level.getGameTime();
@@ -235,15 +236,15 @@ final class FbYard {
         }
     }
 
-    private static String id(BlockEntity be) { return BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock()).toString(); }
-    private static ItemStack item(String id) { return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))); }
+    static String id(BlockEntity be) { return BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock()).toString(); }
+    static ItemStack item(String id) { return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))); }
 
     private static void anchor(ServerLevel level, BlockPos at, FbPort.Hull h) {
         String head = h.blocks().size() < 600 ? "sableseas:anchor_head_small" : h.blocks().size() < 2500 ? "sableseas:anchor_head" : "sableseas:anchor_head_large";
         use(level, at, item(head));
     }
 
-    private static void use(ServerLevel level, BlockPos at, ItemStack stack) {
+    static void use(ServerLevel level, BlockPos at, ItemStack stack) {
         var hand = FakePlayerFactory.getMinecraft(level);
         hand.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
         hand.getInventory().clearContent();
