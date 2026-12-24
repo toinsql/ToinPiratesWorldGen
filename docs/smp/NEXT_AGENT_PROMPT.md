@@ -1,7 +1,7 @@
-**24/12/2026 · FECHAMENTO · JAR `2134f9e` instalado na instância do autor às 15:14, pacote montado em `FLOODBORN/` e NÃO publicado.** Arquivos anteriores da instância em `F:/Minecraft/PiratesWorldGen/release/instancia-antes-2412/`.
+**24/12/2026 · FECHAMENTO · JAR `2134f9e` instalado na instância do autor às 15:14, pacote `2026.12.24-1814` PUBLICADO às 17:19 por ordem do autor.** Arquivos anteriores da instância em `F:/Minecraft/PiratesWorldGen/release/instancia-antes-2412/`.
 - **Antes de instalar ou publicar:** testar com a pasta `config` e o `options.txt` da instância do autor. `tmp-principal/real/config` já é essa cópia; os ajustes de teste ficaram em `config_teste` e `options_teste.txt`. Dois defeitos só apareceram assim (ModernFix `dynamic_resources` e ServerCore `prevent-moving-into-unloaded-chunks`).
 - **Medir ilha:** olhar a foto antes de aceitar o número. Mar vazio rende mais de 200 quadros. A ordem `vila` não espera o terreno nascer.
-- **Publicar:** só com ordem do autor, `python -X utf8 tools/fb_pacote.py publicar F:/Minecraft/PiratesWorldGen/FLOODBORN`.
+- **Próxima publicação:** só com nova ordem do autor, `python -X utf8 tools/fb_pacote.py publicar F:/Minecraft/PiratesWorldGen/FLOODBORN`.
 - **Sem provar:** dois jogadores juntos, PC de 8 GB, importação do ZIP no Prism.
 
 **24/12/2026 · OTIMIZAÇÃO GERAL · em `codex/principal-ceu-inferno`, sem push, pacote NÃO publicado.** Números, recusas e a lista "Instalar na instância" em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md); decisões em DECISIONS.md.
