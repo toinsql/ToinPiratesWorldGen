@@ -35,12 +35,23 @@ final class SmpTiny {
 
     private static BlockState st(Block b) { return b.defaultBlockState(); }
 
-    static void put(SmpLife.Land land, SplittableRandom rng) {
-        int made = 0;
-        for (int n = 0; n < 60 && made < 3; n++) {
+    /** Raio da capital: ruas, feira, praca e casa em quase todo canto plano. Fora dela, vilarejos. */
+    private static final double CAPITAL = 120;
+    /** Contagem para o teste: trechos visitados, sem chao plano, casas e gente. */
+    static final java.util.concurrent.atomic.AtomicIntegerArray DONE = new java.util.concurrent.atomic.AtomicIntegerArray(5);
+
+    static void put(SmpLife.Land land, NaturalIslands.Island island, SplittableRandom rng) {
+        double far = Math.hypot(land.x0 + 8 - island.x(), land.z0 + 8 - island.z());
+        boolean city = far < CAPITAL;
+        DONE.incrementAndGet(0);
+        if (!city && rng.nextInt(100) >= 58) return;
+        if (city) streets(land, island);
+        int made = 0, want = city ? 4 : 3, folk = city ? 2 : 1;
+        for (int n = 0; n < 90 && made < want; n++) {
             int cx = 3 + rng.nextInt(10), cz = 3 + rng.nextInt(10), kind = rng.nextInt(9);
-            int y = land.flat(cx, cz, 3, 2);
-            if (y == Integer.MIN_VALUE || busy(land, cx, cz)) continue;
+            int y = land.flat(cx, cz, 3, n < 45 ? 2 : 3);
+            if (y == Integer.MIN_VALUE) { DONE.incrementAndGet(1); continue; }
+            if (busy(land, cx, cz)) { DONE.incrementAndGet(2); continue; }
             var f = Direction.from2DDataValue(rng.nextInt(4));
             switch (kind) {
                 case 0, 1, 2 -> mushroom(land, cx, y, cz, f, rng);
@@ -52,13 +63,29 @@ final class SmpTiny {
                 default -> square(land, cx, y, cz);
             }
             path(land, cx + f.getStepX() * 3, cz + f.getStepZ() * 3, f);
-            for (int k = 0, folk = 1 + rng.nextInt(3); k < folk; k++) person(land, cx + f.getStepX() * 3 + rng.nextInt(-1, 2), cz + f.getStepZ() * 3 + rng.nextInt(-1, 2), rng);
+            if (folk > 0 && (city || rng.nextInt(3) > 0) && folk-- > 0) person(land, cx + f.getStepX() * 3 + rng.nextInt(-1, 2), cz + f.getStepZ() * 3 + rng.nextInt(-1, 2), rng);
             made++;
+            DONE.incrementAndGet(3);
+        }
+    }
+
+    /** Cinco ruas tortas que saem do meio e duas voltas em anel, com lampioes baixos. */
+    private static void streets(SmpLife.Land land, NaturalIslands.Island island) {
+        for (int i = 0; i < 256; i++) {
+            if (!land.ok[i]) continue;
+            int x = i & 15, z = i >> 4;
+            double dx = land.x0 + x - island.x(), dz = land.z0 + z - island.z(), r = Math.hypot(dx, dz), a = Math.atan2(dz, dx) + .22 * Math.sin(r * .07) + (island.salt() & 63) * .1;
+            double step = 2 * Math.PI / 5, off = Math.abs(a - Math.rint(a / step) * step) * r, ring = Math.min(Math.abs(r - 42 - 4 * Math.sin(a * 3)), Math.abs(r - 88 - 6 * Math.sin(a * 4)));
+            double way = Math.min(r > 5 ? off : 9, ring);
+            if (way > 1.7) continue;
+            int h = (land.x0 + x) * 73856093 ^ (land.z0 + z) * 19349663;
+            if (way < 1.1) land.set(x, land.y(x, z), z, st((h >>> 5) % 5 == 0 ? Blocks.COARSE_DIRT : (h >>> 5) % 7 == 0 ? Blocks.GRAVEL : Blocks.DIRT_PATH));
+            else if (Math.floorMod(h, 29) == 0) { land.soft(x, land.y(x, z) + 1, z, st(Blocks.SPRUCE_FENCE)); land.soft(x, land.y(x, z) + 2, z, st(Blocks.LANTERN)); }
         }
     }
 
     private static boolean busy(SmpLife.Land land, int cx, int cz) {
-        for (int x = cx - 3; x <= cx + 3; x++) for (int z = cz - 3; z <= cz + 3; z++) for (int v = 1; v < 5; v++) if (land.kept.containsKey(BlockPos.asLong(land.x0 + x, land.y(x, z) + v, land.z0 + z))) return true;
+        for (int x = cx - 3; x <= cx + 3; x++) for (int z = cz - 3; z <= cz + 3; z++) for (int v = 0; v < 5; v++) if (land.kept.containsKey(BlockPos.asLong(land.x0 + x, land.y(x, z) + v, land.z0 + z))) return true;
         return false;
     }
 
@@ -190,6 +217,7 @@ final class SmpTiny {
         t.putUUID("UUID", new java.util.UUID(rng.nextLong(), rng.nextLong()));
         t.putBoolean("PersistenceRequired", true);
         proto.addEntity(t);
+        DONE.incrementAndGet(4);
     }
 
     /** Quem mora na ilha e pequeno, inclusive quem ja estava la. */
@@ -221,7 +249,7 @@ final class SmpTiny {
     }
 
     private static void puff(ServerPlayer p, float pitch) {
-        p.serverLevel().sendParticles(ParticleTypes.POOF, p.getX(), p.getY() + .6, p.getZ(), 24, .4, .5, .4, .03);
+        FbShow.at(p.serverLevel(), ParticleTypes.POOF, p.getX(), p.getY() + .6, p.getZ(), 24, .4, .5, .4, .03);
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.PUFFER_FISH_BLOW_UP, SoundSource.PLAYERS, 1, pitch);
     }
 

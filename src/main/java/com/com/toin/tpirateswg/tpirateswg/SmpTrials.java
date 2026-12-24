@@ -285,7 +285,7 @@ final class SmpTrials {
                     lamp.getX()+.5+r*Math.cos(angle),lamp.getY()+.5-r*.09,lamp.getZ()+.5+r*Math.sin(angle),
                     3,.22,.16,.22,0);
         if(Math.floorMod(phase,1200)<300 && player.getY()<74)
-            level.sendParticles(player,net.minecraft.core.particles.ParticleTypes.CLOUD,false,
+            level.sendParticles(player,net.minecraft.core.particles.ParticleTypes.CLOUD,true,
                     player.getX(),player.getY()+1,player.getZ(),14,7,.7,7,.005);
     }
 
@@ -324,7 +324,7 @@ final class SmpTrials {
                 case 4 -> net.minecraft.core.particles.ParticleTypes.FALLING_HONEY;
                 default -> net.minecraft.core.particles.ParticleTypes.SNOWFLAKE;
             };
-            level.sendParticles(player,mote,false,pos.getX()+.5,pos.getY()+1.2,pos.getZ()+.5,8,.3,.15,.3,.01);
+            level.sendParticles(player,mote,true,pos.getX()+.5,pos.getY()+1.2,pos.getZ()+.5,8,.3,.15,.3,.01);
         }
         var message=Component.translatable("market.tpirateswg.samples",Integer.bitCount(mask));
         if(mask!=15) {

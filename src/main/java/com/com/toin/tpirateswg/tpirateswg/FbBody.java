@@ -61,7 +61,7 @@ public final class FbBody extends LivingEntity {
         if (!(level() instanceof ServerLevel level) || owner() == null) return;
         // Boia em vez de afundar.
         if (isInWater() || isInLava()) setDeltaMovement(getDeltaMovement().multiply(.9, .8, .9).add(0, .035, 0));
-        if (tickCount % 30 == 0) level.sendParticles(ParticleTypes.SOUL, getX(), getY() + .4, getZ(), 1, .4, .1, .4, .01);
+        if (tickCount % 30 == 0) FbShow.at(level, ParticleTypes.SOUL, getX(), getY() + .4, getZ(), 1, .4, .1, .4, .01);
         if (tickCount % 40 == 0) {
             var log = Souls.get(level);
             var s = log.data.getCompound(owner().toString());
@@ -85,7 +85,7 @@ public final class FbBody extends LivingEntity {
 
     private void free(ServerLevel level) {
         if (getVehicle() != null) { var v = getVehicle(); FbFall.free(this); FbFall.passengers(v); }
-        level.sendParticles(ParticleTypes.POOF, getX(), getY() + .3, getZ(), 12, .5, .1, .5, .01);
+        FbShow.at(level, ParticleTypes.POOF, getX(), getY() + .3, getZ(), 12, .5, .1, .5, .01);
         discard();
     }
 

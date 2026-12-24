@@ -242,7 +242,7 @@ final class SmpRestaurant {
     private static void cook(ServerLevel level, House h, Post post, SmpNpcEntity npc) {
         if (h.rng.nextInt(5) == 0) npc.swing(InteractionHand.MAIN_HAND);
         if (h.rng.nextInt(9) == 0) level.playSound(null, npc.blockPosition(), h.rng.nextBoolean() ? SoundEvents.CAMPFIRE_CRACKLE : SoundEvents.SMOKER_SMOKE, SoundSource.NEUTRAL, .6f, 1);
-        if (h.rng.nextInt(6) == 0) level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, npc.getX(), npc.getY() + 1.5, npc.getZ(), 1, .5, .1, .5, .005);
+        if (h.rng.nextInt(6) == 0) FbShow.at(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, npc.getX(), npc.getY() + 1.5, npc.getZ(), 1, .5, .1, .5, .005);
         if (npc.distanceToSqr(post.at.getCenter()) > 9 && npc.getNavigation().isDone()) go(npc, post.at, .5);
     }
 
@@ -288,7 +288,7 @@ final class SmpRestaurant {
                 else if (npc.getNavigation().isDone()) go(npc, pass, .75);
             }
             case "cozinha" -> {
-                for (var post : h.posts) if (post.role == SmpNpcEntity.Role.COZINHEIRO && h.rng.nextInt(3) == 0 && post.who != null && level.getEntity(post.who) instanceof SmpNpcEntity c) { c.swing(InteractionHand.MAIN_HAND); level.sendParticles(ParticleTypes.FLAME, c.getX(), c.getY() + 1.3, c.getZ(), 4, .3, .1, .3, .02); }
+                for (var post : h.posts) if (post.role == SmpNpcEntity.Role.COZINHEIRO && h.rng.nextInt(3) == 0 && post.who != null && level.getEntity(post.who) instanceof SmpNpcEntity c) { c.swing(InteractionHand.MAIN_HAND); FbShow.at(level, ParticleTypes.FLAME, c.getX(), c.getY() + 1.3, c.getZ(), 4, .3, .1, .3, .02); }
                 if (o.clock <= 0) { o.phase = "sirva"; o.clock = 700; npc.setItemInHand(InteractionHand.MAIN_HAND, plate(o)); level.playSound(null, npc.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 1.4f, 2); go(npc, beside, .7); }
             }
             case "sirva" -> {
@@ -299,7 +299,7 @@ final class SmpRestaurant {
                     var dish = plate(o);
                     if (!p.getInventory().add(dish)) p.drop(dish, false);
                     level.playSound(null, p.blockPosition(), SoundEvents.DECORATED_POT_PLACE, SoundSource.NEUTRAL, 1, 1.3f);
-                    level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, o.table.getX() + .5, o.table.getY() + 1.3, o.table.getZ() + .5, 5, .3, .1, .3, .01);
+                    FbShow.at(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, o.table.getX() + .5, o.table.getY() + 1.3, o.table.getZ() + .5, 5, .3, .1, .3, .01);
                     p.displayClientMessage(Component.literal("\"" + (o.own ? "Seu peixe, do jeito do chef." : MENU.get(o.dish).name + ". Bom apetite!") + "\"").withStyle(ChatFormatting.GOLD), true);
                     FbHorizon.deed(p, FbPerson.Path.COMERCIANTE, "baratie/" + o.dish, 8, o.dish < 0 ? "Comi no Baratiê o peixe que eu mesmo trouxe." : "Provei no Baratiê: " + MENU.get(o.dish).name + ".");
                     p.getPersistentData().putLong("fb_servido", level.getGameTime() + 400);

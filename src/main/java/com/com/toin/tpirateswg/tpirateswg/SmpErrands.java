@@ -645,7 +645,7 @@ final class SmpErrands {
             v.setInvulnerable(false);
             v.setGlowingTag(false);
             v.setCustomName(null);
-            level.sendParticles(ParticleTypes.HEART, v.getX(), v.getY() + 2, v.getZ(), 6, .4, .3, .4, 0);
+            FbShow.at(level, ParticleTypes.HEART, v.getX(), v.getY() + 2, v.getZ(), 6, .4, .3, .4, 0);
             done(player, a);
         }
     }
@@ -667,7 +667,7 @@ final class SmpErrands {
             beam(player, at.above(2), ParticleTypes.END_ROD);
             if (player.blockPosition().distSqr(at) > 14) continue;
             one.putBoolean("ok", true);
-            level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, at.getX() + .5, at.getY() + 1.5, at.getZ() + .5, 26, .3, .5, .3, .2);
+            FbShow.at(level, ParticleTypes.TOTEM_OF_UNDYING, at.getX() + .5, at.getY() + 1.5, at.getZ() + .5, 26, .3, .5, .3, .2);
             level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.4f, .7f + .15f * a.getInt("v"));
             step(player, a, 1);
         }

@@ -48,7 +48,7 @@ final class SmpClownRun {
         var gate=plan.anchor(gates.get(index));
         if(!level.hasChunkAt(gate) || !level.getBlockState(gate).is(Blocks.YELLOW_TERRACOTTA))return;
         if(player.tickCount%10==0 && gate.closerToCenterThan(player.position(),48))
-            level.sendParticles(player,ParticleTypes.WAX_ON,false,
+            level.sendParticles(player,ParticleTypes.WAX_ON,true,
                     gate.getX()+.5,gate.getY()+1.2,gate.getZ()+.5,7,.38,.25,.38,.07);
         if(!player.onGround() || !gate.equals(player.getOnPos()))return;
         if(attempt==null) {
@@ -63,7 +63,7 @@ final class SmpClownRun {
             player.displayClientMessage(Component.translatable("trial.tpirateswg.finish",ticks/20.0),false);
             var cache=plan.anchor(SmpClownModel.get().cache());
             if(level.hasChunkAt(cache) && level.getBlockState(cache).is(Blocks.CHEST))
-                level.sendParticles(player,ParticleTypes.END_ROD,false,cache.getX()+.5,cache.getY()+1.2,
+                level.sendParticles(player,ParticleTypes.END_ROD,true,cache.getX()+.5,cache.getY()+1.2,
                         cache.getZ()+.5,22,.5,.3,.5,.1);
         } else {
             RUNS.put(player,new Attempt(first,attempt.time,index+1));

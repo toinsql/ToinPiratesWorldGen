@@ -472,7 +472,7 @@ final class SmpLifeTower {
             var e = SmpRemake.summon(level, new SmpSculpt.Mob(at, type, name, hp, damage, scale, TAG));
             if (e == null) return;
             r.foes.add(e.getUUID());
-            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSS_BLOCK.defaultBlockState()), at.getX() + .5, at.getY() + .3, at.getZ() + .5, 30, .4, .3, .4, .1);
+            FbShow.at(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSS_BLOCK.defaultBlockState()), at.getX() + .5, at.getY() + .3, at.getZ() + .5, 30, .4, .3, .4, .1);
             if (e instanceof Mob m) m.setTarget(level.getNearestPlayer(m, 40));
             return;
         }
@@ -511,7 +511,7 @@ final class SmpLifeTower {
             case 4 -> {
                 int total = 1400;
                 if (r.clock % 100 == 5 && r.foes.size() < 6 + crowd * 2 && r.clock < total - 100) foe(level, r, new String[]{"mowziesmobs:foliaath|minecraft:zombie", "luminous_monsters:swamp_zombie|minecraft:zombie", "minecraft:bogged", "luminous_monsters:savanna_skeleton|minecraft:skeleton"}[level.random.nextInt(4)], null, 28, 6, 1);
-                if (r.clock % 40 == 0) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, room.x + .5, room.y + 4, room.z + .5, 10 + r.clock / 40, 1, .8, 1, .1);
+                if (r.clock % 40 == 0) FbShow.at(level, ParticleTypes.HAPPY_VILLAGER, room.x + .5, room.y + 4, room.z + .5, 10 + r.clock / 40, 1, .8, 1, .1);
                 r.bar.setProgress(Mth.clamp(r.clock / (float) total, 0, 1));
                 if (r.clock >= total) { dismiss(level, r); win(level, r, inside); }
             }
@@ -524,7 +524,7 @@ final class SmpLifeTower {
             case 6 -> {
                 for (var p : inside) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, false, false, false));
                 long lit = r.p.lamps.stream().filter(b -> level.getBlockState(b).getOptionalValue(BlockStateProperties.LIT).orElse(false)).count();
-                for (var b : r.p.lamps) if (level.random.nextInt(4) == 0) level.sendParticles(ParticleTypes.WAX_ON, b.getX() + .5, b.getY() + 1.4, b.getZ() + .5, 1, .4, .4, .4, .01);
+                for (var b : r.p.lamps) if (level.random.nextInt(4) == 0) FbShow.at(level, ParticleTypes.WAX_ON, b.getX() + .5, b.getY() + 1.4, b.getZ() + .5, 1, .4, .4, .4, .01);
                 if (r.clock % 160 == 0 && r.foes.size() < 5 + crowd) foe(level, r, "luminous_beasts:shadow|minecraft:enderman", null, 30, 7, 1);
                 r.bar.setProgress(lit / 6f);
                 if (lit >= 6) { dismiss(level, r); win(level, r, inside); }
@@ -539,8 +539,8 @@ final class SmpLifeTower {
     private static void ring(ServerLevel level, Run r, int k) {
         var b = r.p.bells.get(k);
         level.playSound(null, b, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.RECORDS, 3, (float) Math.pow(2, new int[]{-5, -1, 2, 4, 7}[k] / 12.0));
-        level.sendParticles(ParticleTypes.GLOW, b.getX() + .5, b.getY() + .8, b.getZ() + .5, 40, .4, .6, .4, .1);
-        level.sendParticles(ParticleTypes.END_ROD, b.getX() + .5, b.getY() + 1, b.getZ() + .5, 16, .1, 1.6, .1, .02);
+        FbShow.at(level, ParticleTypes.GLOW, b.getX() + .5, b.getY() + .8, b.getZ() + .5, 40, .4, .6, .4, .1);
+        FbShow.at(level, ParticleTypes.END_ROD, b.getX() + .5, b.getY() + 1, b.getZ() + .5, 16, .1, 1.6, .1, .02);
     }
 
     // ---------------------------------------------------------------- o coracao
@@ -563,9 +563,9 @@ final class SmpLifeTower {
         // Raizes: o chao brilha um segundo e meio antes de subir.
         int beat = life < .33 ? 100 : life < .66 ? 140 : 180, t = r.clock % beat;
         if (t == 0) { SPOTS.clear(); for (var p : inside) if (fit(p)) SPOTS.add(p.blockPosition()); for (int i = 0; i < (life < .66 ? 5 : 3); i++) SPOTS.add(room.at(level.random.nextDouble() * 6.28, level.random.nextDouble() * (room.r - 4))); }
-        if (t <= 30) for (var b : SPOTS) for (int k = 0; k < 16; k++) level.sendParticles(ParticleTypes.COMPOSTER, b.getX() + .5 + 2.6 * Math.cos(k * .3927), room.y + 1.15, b.getZ() + .5 + 2.6 * Math.sin(k * .3927), 1, 0, 0, 0, 0);
+        if (t <= 30) for (var b : SPOTS) for (int k = 0; k < 16; k++) FbShow.at(level, ParticleTypes.COMPOSTER, b.getX() + .5 + 2.6 * Math.cos(k * .3927), room.y + 1.15, b.getZ() + .5 + 2.6 * Math.sin(k * .3927), 1, 0, 0, 0, 0);
         if (t == 30) for (var b : SPOTS) {
-            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MANGROVE_ROOTS.defaultBlockState()), b.getX() + .5, room.y + 1.5, b.getZ() + .5, 120, 1.4, 1.2, 1.4, .3);
+            FbShow.at(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MANGROVE_ROOTS.defaultBlockState()), b.getX() + .5, room.y + 1.5, b.getZ() + .5, 120, 1.4, 1.2, 1.4, .3);
             level.playSound(null, b, SoundEvents.MANGROVE_ROOTS_BREAK, SoundSource.HOSTILE, 2, .5f);
             for (var p : inside) if (fit(p) && Math.hypot(p.getX() - b.getX() - .5, p.getZ() - b.getZ() - .5) < 2.7 && p.getY() < room.y + 3) { p.hurt(level.damageSources().mobAttack(m), 11); p.push(0, .85, 0); p.hurtMarked = true; }
         }
@@ -578,7 +578,7 @@ final class SmpLifeTower {
         }
         if (!r.foes.isEmpty() && r.clock % 20 == 0) {
             m.heal(3 * r.foes.size());
-            for (var id : r.foes) if (level.getEntity(id) instanceof LivingEntity l) { var d = m.position().add(0, 2, 0).subtract(l.position()); for (int k = 0; k < 10; k++) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, l.getX() + d.x * k / 10, l.getY() + 1 + d.y * k / 10, l.getZ() + d.z * k / 10, 1, 0, 0, 0, 0); }
+            for (var id : r.foes) if (level.getEntity(id) instanceof LivingEntity l) { var d = m.position().add(0, 2, 0).subtract(l.position()); for (int k = 0; k < 10; k++) FbShow.at(level, ParticleTypes.HAPPY_VILLAGER, l.getX() + d.x * k / 10, l.getY() + 1 + d.y * k / 10, l.getZ() + d.z * k / 10, 1, 0, 0, 0, 0); }
         }
     }
     private static final List<BlockPos> SPOTS = new ArrayList<>();
@@ -586,7 +586,7 @@ final class SmpLifeTower {
     // ---------------------------------------------------------------- vitoria
 
     private static void melt(ServerLevel level, List<BlockPos> cells) {
-        for (var b : cells) if (level.isLoaded(b) && level.getBlockState(b).is(Blocks.ORANGE_STAINED_GLASS)) { level.setBlock(b, AIR, 3); level.sendParticles(ParticleTypes.FALLING_HONEY, b.getX() + .5, b.getY() + .4, b.getZ() + .5, 5, .4, .3, .4, 0); }
+        for (var b : cells) if (level.isLoaded(b) && level.getBlockState(b).is(Blocks.ORANGE_STAINED_GLASS)) { level.setBlock(b, AIR, 3); FbShow.at(level, ParticleTypes.FALLING_HONEY, b.getX() + .5, b.getY() + .4, b.getZ() + .5, 5, .4, .3, .4, 0); }
         if (!cells.isEmpty()) level.playSound(null, cells.getFirst(), SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 3, .6f);
     }
 
@@ -659,7 +659,7 @@ final class SmpLifeTower {
         if (!p.isShiftKeyDown()) { mem.remove("fb_seiva"); p.displayClientMessage(Component.literal(to == 0 ? "Agache para descer com a seiva" : "Agache para subir com a seiva"), true); return; }
         int held = mem.getInt("fb_seiva") + 5;
         mem.putInt("fb_seiva", held);
-        level.sendParticles(ParticleTypes.FALLING_HONEY, p.getX(), p.getY() + 2, p.getZ(), 12, .5, .5, .5, 0);
+        FbShow.at(level, ParticleTypes.FALLING_HONEY, p.getX(), p.getY() + 2, p.getZ(), 12, .5, .5, .5, 0);
         if (held < 30) return;
         mem.remove("fb_seiva");
         var at = pad(r.p, to);
@@ -732,7 +732,7 @@ final class SmpLifeTower {
         p.invulnerableTime = 60;
         p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
         p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 1));
-        p.serverLevel().sendParticles(ParticleTypes.CHERRY_LEAVES, p.getX(), p.getY() + 1.5, p.getZ(), 90, 1.2, 1, 1.2, .1);
+        FbShow.at(p.serverLevel(), ParticleTypes.CHERRY_LEAVES, p.getX(), p.getY() + 1.5, p.getZ(), 90, 1.2, 1, 1.2, .1);
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1, 1.4f);
         p.displayClientMessage(Component.literal("A Semente da Vida brotou no seu lugar.").withStyle(ChatFormatting.GREEN), true);
         return true;

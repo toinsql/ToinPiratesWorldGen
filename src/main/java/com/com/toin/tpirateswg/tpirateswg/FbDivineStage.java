@@ -218,7 +218,7 @@ final class FbDivineStage {
     @SubscribeEvent static void fell(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
         if (!(e.getEntity().level() instanceof ServerLevel l) || !e.getEntity().getTags().contains(FbDivinity.MINION)) return;
         for (var p : l.getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(10), q -> !FbFall.helpless(q))) p.heal(3);
-        l.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, e.getEntity().getX(), e.getEntity().getY() + 1, e.getEntity().getZ(), 6, .4, .4, .4, .1);
+        FbShow.at(l, net.minecraft.core.particles.ParticleTypes.HEART, e.getEntity().getX(), e.getEntity().getY() + 1, e.getEntity().getZ(), 6, .4, .4, .4, .1);
     }
 
     /** Quem saiu no meio e voltou depois do fim. */

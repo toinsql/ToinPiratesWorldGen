@@ -89,7 +89,7 @@ final class FbRelics {
         Tide(Properties p) { super(Tiers.NETHERITE, p); }
         @Override public boolean hurtEnemy(ItemStack s, LivingEntity to, LivingEntity by) {
             if (by.level() instanceof ServerLevel l && !(by instanceof Player p && p.getAttackStrengthScale(.5f) < .5f)) {
-                l.sendParticles(ParticleTypes.SPLASH, to.getX(), to.getY() + 1, to.getZ(), 120, 1.6, .5, 1.6, .4);
+                FbShow.at(l, ParticleTypes.SPLASH, to.getX(), to.getY() + 1, to.getZ(), 120, 1.6, .5, 1.6, .4);
                 l.playSound(null, to.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_1.value(), SoundSource.PLAYERS, .8f, 1.3f);
                 for (var e : l.getEntitiesOfClass(LivingEntity.class, to.getBoundingBox().inflate(4, 2, 4), e -> e != by && e != to && e instanceof net.minecraft.world.entity.monster.Enemy)) { e.hurt(l.damageSources().indirectMagic(by, by), 8); e.push(e.getX() - by.getX() > 0 ? .5 : -.5, .3, e.getZ() - by.getZ() > 0 ? .5 : -.5); }
             }
@@ -101,7 +101,7 @@ final class FbRelics {
             p.setDeltaMovement(way.scale(2.1).add(0, .25, 0)); p.hurtMarked = true; p.fallDistance = 0;
             p.startAutoSpinAttack(16, 12, s);
             p.getCooldowns().addCooldown(this, 70);
-            if (level instanceof ServerLevel l) { l.sendParticles(ParticleTypes.SPLASH, p.getX(), p.getY() + .5, p.getZ(), 200, 1, .5, 1, .5); l.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, 1, .8f); s.hurtAndBreak(1, p, EquipmentSlot.MAINHAND); p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, false, false)); }
+            if (level instanceof ServerLevel l) { FbShow.at(l, ParticleTypes.SPLASH, p.getX(), p.getY() + .5, p.getZ(), 200, 1, .5, 1, .5); l.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, 1, .8f); s.hurtAndBreak(1, p, EquipmentSlot.MAINHAND); p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, false, false)); }
             return InteractionResultHolder.sidedSuccess(s, level.isClientSide);
         }
         @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> out, TooltipFlag f) { line(out, "Cada golpe solta uma onda em volta do alvo."); line(out, "Botão direito: atravesse o campo dentro da maré."); }
@@ -130,7 +130,7 @@ final class FbRelics {
             FbRoles.tell(p, "O casco pulsou. Nada mais vai furá-lo, e ele corre como nunca.");
             var at = FbShips.world(p);
             p.serverLevel().playSound(null, at.x, at.y, at.z, SoundEvents.CONDUIT_ACTIVATE, SoundSource.PLAYERS, 2, .7f);
-            p.serverLevel().sendParticles(ParticleTypes.NAUTILUS, at.x, at.y + 1, at.z, 200, 3, 2, 3, .6);
+            FbShow.at(p.serverLevel(), ParticleTypes.NAUTILUS, at.x, at.y + 1, at.z, 200, 3, 2, 3, .6);
             return InteractionResultHolder.consume(s);
         }
         @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> out, TooltipFlag f) { line(out, "Use a bordo: aquele navio nunca mais fura,"); line(out, "se remenda sozinho e corre 60% mais, com qualquer um no leme."); }
@@ -165,7 +165,7 @@ final class FbRelics {
         e.setCanceled(true);
         p.setHealth(Math.max(p.getHealth(), p.getMaxHealth() * .5f)); p.invulnerableTime = 40;
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1, 1.4f);
-        p.serverLevel().sendParticles(ParticleTypes.NAUTILUS, p.getX(), p.getY() + 1, p.getZ(), 80, .6, .8, .6, .5);
+        FbShow.at(p.serverLevel(), ParticleTypes.NAUTILUS, p.getX(), p.getY() + 1, p.getZ(), 80, .6, .8, .6, .5);
         FbRoles.tell(p, "O silêncio engoliu o golpe.");
     }
 }

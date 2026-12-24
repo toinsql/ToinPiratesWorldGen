@@ -123,7 +123,7 @@ final class FbCook {
         if (SEASONED.getOrDefault(dead.getUUID(), 0L) > level.getGameTime()) {
             SEASONED.remove(dead.getUUID());
             event.getDrops().add(new ItemEntity(level, dead.getX(), dead.getY() + .5, dead.getZ(), delicacy(dead)));
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, dead.getX(), dead.getY() + 1, dead.getZ(), 12, .4, .4, .4, 0);
+            FbShow.at(level, ParticleTypes.HAPPY_VILLAGER, dead.getX(), dead.getY() + 1, dead.getZ(), 12, .4, .4, .4, 0);
         }
     }
 
@@ -145,7 +145,7 @@ final class FbCook {
         for (var m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16, 8, 16), m -> m instanceof Enemy)) {
             SEASONED.put(m.getUUID(), level.getGameTime() + left + 200);
             m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 30, 0, false, false));
-            level.sendParticles(ParticleTypes.WAX_ON, m.getX(), m.getY() + m.getBbHeight() * .7, m.getZ(), 5, .3, .3, .3, 0);
+            FbShow.at(level, ParticleTypes.WAX_ON, m.getX(), m.getY() + m.getBbHeight() * .7, m.getZ(), 5, .3, .3, .3, 0);
         }
         if (SEASONED.size() > 400) SEASONED.values().removeIf(t -> t < level.getGameTime());
     }

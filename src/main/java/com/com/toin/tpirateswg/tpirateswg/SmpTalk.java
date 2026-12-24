@@ -221,7 +221,7 @@ final class SmpTalk {
                 var a = SmpErrands.ready(player, npc.getUUID(), npc.blockPosition());
                 String no = a == null ? "Ainda não." : SmpErrands.finish(player, a);
                 if (no == null) player.serverLevel().playSound(null, npc.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, .8f, pitch(npc));
-                if (no == null) player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, npc.getX(), npc.getY() + 1.6, npc.getZ(), 10, .4, .4, .4, 0);
+                if (no == null) FbShow.at(player.serverLevel(), net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, npc.getX(), npc.getY() + 1.6, npc.getZ(), 10, .4, .4, .4, 0);
                 say(player, Component.literal(no == null ? line(player, "geral", "gratidao") : no), menu(player, npc));
             }
             case "recado_largar" -> {

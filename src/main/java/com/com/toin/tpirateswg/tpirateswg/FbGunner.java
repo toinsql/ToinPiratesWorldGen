@@ -123,8 +123,8 @@ final class FbGunner {
             var dir = v.normalize().lerp(want, e.tickCount < 6 ? .04 : .2).normalize();
             e.setDeltaMovement(dir.scale(speed));
             e.hasImpulse = true;
-            level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, e.getX(), e.getY(), e.getZ(), 1, 0, 0, 0, .01);
-            level.sendParticles(ParticleTypes.FLAME, e.getX(), e.getY(), e.getZ(), 3, .1, .1, .1, .02);
+            FbShow.at(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, e.getX(), e.getY(), e.getZ(), 1, 0, 0, 0, .01);
+            FbShow.at(level, ParticleTypes.FLAME, e.getX(), e.getY(), e.getZ(), 3, .1, .1, .1, .02);
             return;
         }
         way[1] = null;

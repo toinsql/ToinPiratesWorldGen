@@ -177,7 +177,7 @@ final class FbRoles {
     }
 
     private static void sound(ServerPlayer p, net.minecraft.sounds.SoundEvent s, float pitch) { p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), s, SoundSource.PLAYERS, 1, pitch); }
-    private static void smoke(ServerPlayer p) { p.serverLevel().sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + 1, p.getZ(), 24, .3, .6, .3, .02); }
+    private static void smoke(ServerPlayer p) { FbShow.at(p.serverLevel(), ParticleTypes.SMOKE, p.getX(), p.getY() + 1, p.getZ(), 24, .3, .6, .3, .02); }
 
     static boolean watery(Mob m) { return m.getType().getCategory().getName().contains("water") || m instanceof net.minecraft.world.entity.animal.WaterAnimal || m.canBreatheUnderwater() && (m.isInWater() || m.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation); }
 
@@ -187,7 +187,7 @@ final class FbRoles {
             m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 1));
             SCARED.put(m.getUUID(), p.level().getGameTime() + ticks);
             m.setTarget(null);
-            p.serverLevel().sendParticles(ParticleTypes.ANGRY_VILLAGER, m.getX(), m.getEyeY() + .4, m.getZ(), 2, .2, .1, .2, 0);
+            FbShow.at(p.serverLevel(), ParticleTypes.ANGRY_VILLAGER, m.getX(), m.getEyeY() + .4, m.getZ(), 2, .2, .1, .2, 0);
         }
     }
 
@@ -216,14 +216,14 @@ final class FbRoles {
         switch (r.what) {
             case LADRAO -> { if (now % 5 == 0) FbTheft.peek(p); }
             case GUERREIRO -> {
-                if (now % 4 == 0) level.sendParticles(ParticleTypes.CRIT, p.getX(), p.getY() + 1, p.getZ(), 2, .4, .6, .4, .1);
+                if (now % 4 == 0) FbShow.at(level, ParticleTypes.CRIT, p.getX(), p.getY() + 1, p.getZ(), 2, .4, .6, .4, .1);
                 if (now % 20 == 0) fear(p, (int) (r.end - now));
             }
             case COZINHEIRO -> { if (now % 20 == 0) FbCook.season(p, (int) (r.end - now)); }
             case BARDO -> {
                 if (now % 10 == 0) for (var q : FbCrew.near(p, 20)) {
                     q.addEffect(new MobEffectInstance(FbEffects.WAR_SONG, 30, 0, true, false, true));
-                    level.sendParticles(ParticleTypes.NOTE, q.getX(), q.getY() + 2.2, q.getZ(), 1, .3, .1, .3, 1);
+                    FbShow.at(level, ParticleTypes.NOTE, q.getX(), q.getY() + 2.2, q.getZ(), 1, .3, .1, .3, 1);
                 }
                 if (now % 8 == 0) FbGuitar.note(p, (int) (now / 8));
             }

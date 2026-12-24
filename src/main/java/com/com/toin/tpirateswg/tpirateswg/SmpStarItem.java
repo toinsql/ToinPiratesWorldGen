@@ -29,7 +29,7 @@ final class SmpStarItem extends Item {
             boolean night = SmpClimate.night(server.getDayTime()) > .3;
             if (SmpClimate.rules(server)) SmpClimate.force(server, night ? SmpClimate.Kind.AURORA : SmpClimate.Kind.ARCO_IRIS, player.getBlockX(), player.getBlockZ(), 420, 3600);
             player.addEffect(new MobEffectInstance(MobEffects.LUCK, 3600, 1, true, true));
-            server.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.6, player.getZ(), 40, .3, .6, .3, .12);
+            FbShow.at(server, ParticleTypes.END_ROD, player.getX(), player.getY() + 1.6, player.getZ(), 40, .3, .6, .3, .12);
             stack.consume(1, player);
         }
         player.getCooldowns().addCooldown(this, 100);

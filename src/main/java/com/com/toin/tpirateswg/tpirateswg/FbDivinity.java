@@ -196,13 +196,13 @@ public final class FbDivinity extends Mob implements Enemy {
         if (empty > (stage() > 2 ? 240 : 1200)) { leave(); return; }
         if (scene()) { if (act % 5 == 1) FbDivineStage.spare(crowd(130)); play(l); return; }
         omens(l); tide(l); ground(l);
-        if (tickCount % 3 == 0 && form() == 0) l.sendParticles(ParticleTypes.FALLING_WATER, getX(), getY() + 5, getZ(), fury() ? 14 : 5, 1.6, 2.6, 1.6, 0);
+        if (tickCount % 3 == 0 && form() == 0) FbShow.at(l, ParticleTypes.FALLING_WATER, getX(), getY() + 5, getZ(), fury() ? 14 : 5, 1.6, 2.6, 1.6, 0);
         if (--horde < 0 && phase() != Act.CAIDA && phase() != Act.JUNTOS && !here.isEmpty()) call(l, here);
         float life = getHealth() / getMaxHealth();
         switch (phase()) {
             case CORPO -> { drift(here, 2.2, .3); pick(l, here); if (given == 0 && life < .55f) split(l); }
             case ASAS -> guard(l, here);
-            case CAIDA -> { hover(.2, .16); if (act % 8 == 0) l.sendParticles(ParticleTypes.FALLING_WATER, getX(), getY() + 6, getZ(), 30, 1.5, 2, 1.5, 0); if (act > 190) { say("Basta."); sound(SoundEvents.ENDER_DRAGON_GROWL, .55f, 5); quake(2.4, position()); lift(position(), 12, 1.2); phase(Act.CORPO); } }
+            case CAIDA -> { hover(.2, .16); if (act % 8 == 0) FbShow.at(l, ParticleTypes.FALLING_WATER, getX(), getY() + 6, getZ(), 30, 1.5, 2, 1.5, 0); if (act > 190) { say("Basta."); sound(SoundEvents.ENDER_DRAGON_GROWL, .55f, 5); quake(2.4, position()); lift(position(), 12, 1.2); phase(Act.CORPO); } }
             case DILUVIO -> {
                 drift(here, 2.6, .42); pick(l, here);
                 if (!broke && life < .7f && doing() == Move.NADA) shield(l, here);
@@ -316,7 +316,7 @@ public final class FbDivinity extends Mob implements Enemy {
         for (int i = 0; i < want; i++) {
             var at = some(24);
             var e = SmpRemake.summon(l, new SmpSculpt.Mob(BlockPos.containing(at.x, floor() + (stage() == 4 ? 4 : 0), at.z), kinds[random.nextInt(kinds.length)], null, 22 + 6 * stage(), 3 + stage(), 1, MINION));
-            if (e instanceof Mob m) { m.setTarget(here.get(random.nextInt(here.size()))); l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, floor() + 1, at.z, 40, .4, 1, .4, .06); }
+            if (e instanceof Mob m) { m.setTarget(here.get(random.nextInt(here.size()))); FbShow.at(l, ParticleTypes.SOUL_FIRE_FLAME, at.x, floor() + 1, at.z, 40, .4, 1, .4, .06); }
         }
     }
 
@@ -366,7 +366,7 @@ public final class FbDivinity extends Mob implements Enemy {
                 var s = l.getBlockState(at);
                 if (!s.is(Blocks.TINTED_GLASS) && !s.is(Blocks.POLISHED_BLACKSTONE)) continue;
                 l.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-                if ((x * 31 + z * 17 + y) % 9 == 0) l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, s), at.getX() + .5, at.getY() + .5, at.getZ() + .5, 6, .4, .4, .4, .1);
+                if ((x * 31 + z * 17 + y) % 9 == 0) FbShow.at(l, new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, s), at.getX() + .5, at.getY() + .5, at.getZ() + .5, 6, .4, .4, .4, .1);
             }
             if (act % 5 == 0) quake(.35 + (act - 60) * .01, mid());
             if (act % 6 == 0) { sound(SoundEvents.GLASS_BREAK, .4f + l.random.nextFloat() * .3f, 4); if (act % 24 == 0) sound(SoundEvents.TRIDENT_THUNDER.value(), .6f, 4); }
@@ -379,7 +379,7 @@ public final class FbDivinity extends Mob implements Enemy {
                 var s = l.getBlockState(at);
                 if (!s.is(Blocks.OBSIDIAN) && !s.is(Blocks.CRYING_OBSIDIAN) && !s.is(Blocks.SEA_LANTERN)) continue;
                 l.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-                if ((x * 31 + z * 17 + y) % 11 == 0) l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, s), at.getX() + .5, at.getY() + .5, at.getZ() + .5, 5, .4, .4, .4, .1);
+                if ((x * 31 + z * 17 + y) % 11 == 0) FbShow.at(l, new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, s), at.getX() + .5, at.getY() + .5, at.getZ() + .5, 5, .4, .4, .4, .1);
             }
             if (act % 15 == 0) sound(SoundEvents.DEEPSLATE_BREAK, .5f, 5);
         }
@@ -473,7 +473,7 @@ public final class FbDivinity extends Mob implements Enemy {
             warn("A Asa " + (i == 0 ? "do " : i == 3 ? "das " : "da ") + WING[i] + " se partiu.");
             quake(1.8, position()); flash(TINT[i], .35f);
             sound(SoundEvents.BEACON_DEACTIVATE, .6f, 5); sound(SoundEvents.TRIDENT_THUNDER.value(), 1.1f, 4);
-            l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 6, getZ(), 120, 2, 3, 2, .35);
+            FbShow.at(l, ParticleTypes.END_ROD, getX(), getY() + 6, getZ(), 120, 2, 3, 2, .35);
         }
         if (wings() == 0) { warn("Ela caiu. Batam agora!"); quake(2.6, position()); sound(SoundEvents.ENDER_DRAGON_HURT, .5f, 5); omens.clear(); cast("presagio_fim", new CompoundTag()); event("", 0); phase(Act.CAIDA); return; }
         if (act % 110 == 60) spears(l, here, 1);
@@ -563,7 +563,7 @@ public final class FbDivinity extends Mob implements Enemy {
             case FENDAS -> { if (move > 44) make(Move.NADA, pause); }
             case PESO -> { if (move == 30) spears(l, List.of(), 0); if (move > 80) make(Move.NADA, pause); }
             case BOLHA -> { if (move == 20) line(here); if (move > 44) make(Move.NADA, pause); }
-            case TONTA -> { if (move % 10 == 0) l.sendParticles(ParticleTypes.ENCHANTED_HIT, getX(), getY() + 12, getZ(), 30, 1.6, .6, 1.6, .2); if (move > 100) { sound(SoundEvents.ENDER_DRAGON_GROWL, .6f, 5); make(Move.NADA, pause); } }
+            case TONTA -> { if (move % 10 == 0) FbShow.at(l, ParticleTypes.ENCHANTED_HIT, getX(), getY() + 12, getZ(), 30, 1.6, .6, 1.6, .2); if (move > 100) { sound(SoundEvents.ENDER_DRAGON_GROWL, .6f, 5); make(Move.NADA, pause); } }
             default -> make(Move.NADA, pause);
         }
     }
@@ -598,7 +598,7 @@ public final class FbDivinity extends Mob implements Enemy {
 
     /** Desfaz-se em agua e volta nas costas de alguem. */
     private void vanish(ServerLevel l, List<ServerPlayer> here, int pause) {
-        if (move == 5) { l.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 6, getZ(), 400, 1.6, 5, 1.6, .5); l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 6, getZ(), 80, 1.4, 4, 1.4, .08); sound(SoundEvents.ILLUSIONER_MIRROR_MOVE, .5f, 5); }
+        if (move == 5) { FbShow.at(l, ParticleTypes.SPLASH, getX(), getY() + 6, getZ(), 400, 1.6, 5, 1.6, .5); FbShow.at(l, ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 6, getZ(), 80, 1.4, 4, 1.4, .08); sound(SoundEvents.ILLUSIONER_MIRROR_MOVE, .5f, 5); }
         if (move == 8) {
             var p = here.get(random.nextInt(here.size()));
             setTarget(p);
@@ -606,7 +606,7 @@ public final class FbDivinity extends Mob implements Enemy {
             var at = keep(p.position().add(back), 40);
             setPos(at.x, floor() + 1.6, at.z);
             face(p.position(), 360);
-            l.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 6, getZ(), 400, 1.6, 5, 1.6, .5);
+            FbShow.at(l, ParticleTypes.SPLASH, getX(), getY() + 6, getZ(), 400, 1.6, 5, 1.6, .5);
             sound(SoundEvents.WARDEN_ATTACK_IMPACT, .5f, 5);
             var way = Vec3.directionFromRotation(0, getYRot());
             for (int i = 0; i < 5; i++) omen(position().add(way.yRot((i - 2) * .5f).scale(6.5)), 3.2, 13, 15, 1);
@@ -634,7 +634,7 @@ public final class FbDivinity extends Mob implements Enemy {
     void broken(FbSeal s) {
         var l = (ServerLevel) level();
         int left;
-        l.sendParticles(ParticleTypes.FLASH, s.getX(), s.getY() + s.getBbHeight() / 2, s.getZ(), 2, .2, .2, .2, 0);
+        FbShow.at(l, ParticleTypes.FLASH, s.getX(), s.getY() + s.getBbHeight() / 2, s.getZ(), 2, .2, .2, .2, 0);
         lift(s.position(), 6, 1.2);
         switch (s.kind()) {
             case BOLHA -> { s.discard(); sound(SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, .5f, 3); }
@@ -701,7 +701,7 @@ public final class FbDivinity extends Mob implements Enemy {
         for (var s : chains) s.discard(); chains.clear();
         entityData.set(SHIELD, false); event("", 0);
         phase(Act.LIVRE);
-        if (dragon != null) { dragon.free = true; l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, dragon.getX(), dragon.getY(), dragon.getZ(), 6, 4, 2, 4, 0); }
+        if (dragon != null) { dragon.free = true; FbShow.at(l, ParticleTypes.EXPLOSION_EMITTER, dragon.getX(), dragon.getY(), dragon.getZ(), 6, 4, 2, 4, 0); }
         sound(SoundEvents.ENDER_DRAGON_GROWL, 1.2f, 10); sound(SoundEvents.CHAIN_BREAK, .4f, 8); quake(3, position()); flash(0xD8A0FF, .6f);
         warn("O Dragão está livre, e está do lado de vocês!");
         setPos(getX(), floor() + 3, getZ());
@@ -724,7 +724,7 @@ public final class FbDivinity extends Mob implements Enemy {
     /** Cada tique do rasante. */
     void breath(FbDivineDragon d, double k) {
         if (scene() || !(level() instanceof ServerLevel l)) return;
-        l.sendParticles(ParticleTypes.DRAGON_BREATH, d.getX(), d.getY() - 1.5, d.getZ(), 60, 2.4, 1.6, 2.4, .08);
+        FbShow.at(l, ParticleTypes.DRAGON_BREATH, d.getX(), d.getY() - 1.5, d.getZ(), 60, 2.4, 1.6, 2.4, .08);
         if (d.free) {
             if (given == 0 && d.position().subtract(position()).horizontalDistance() < 9) {
                 given = 1;
@@ -745,7 +745,7 @@ public final class FbDivinity extends Mob implements Enemy {
     private void space(ServerLevel l, List<ServerPlayer> here) {
         if (here.isEmpty()) return;
         float life = getHealth() / getMaxHealth();
-        if (open > 0) { hover(1.4, .2); if (--open == 0) { form(1); setPos(chest()); say("Isso... não... é... seu!"); make(Move.NADA, 26); } else { if (open % 6 == 0) l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 12, 1, 1, 1, .1); return; } }
+        if (open > 0) { hover(1.4, .2); if (--open == 0) { form(1); setPos(chest()); say("Isso... não... é... seu!"); make(Move.NADA, 26); } else { if (open % 6 == 0) FbShow.at(l, ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 12, 1, 1, 1, .1); return; } }
         if (doing() == Move.NADA) {
             form(1); setPos(chest()); face(mid(), 360);
             if (--rest > 0) return;
@@ -854,7 +854,7 @@ public final class FbDivinity extends Mob implements Enemy {
     /** Um golpe de cada pessoa em pe, ou ela se refaz. */
     private void together(ServerLevel l, List<ServerPlayer> here) {
         hover(1.6, .2);
-        if (act % 12 == 0) { sound(SoundEvents.WARDEN_HEARTBEAT, .6f + act * .002f, 9); quake(.5, position()); l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 24, 1, 1, 1, .2); }
+        if (act % 12 == 0) { sound(SoundEvents.WARDEN_HEARTBEAT, .6f + act * .002f, 9); quake(.5, position()); FbShow.at(l, ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 24, 1, 1, 1, .2); }
         if (!here.isEmpty() && here.stream().allMatch(p -> struck.contains(p.getUUID()))) { event("", 0); phase(Act.FIM); film("fim"); quake(4, position()); flash(0xFFFFFF, 1); sound(SoundEvents.ENDER_DRAGON_DEATH, .6f, 10); return; }
         if (act < 280) return;
         event("", 0);
@@ -888,13 +888,13 @@ public final class FbDivinity extends Mob implements Enemy {
             var pull = in.scale(.052 * k * (1.25 - d / 60)).add(new Vec3(-in.z, 0, in.x).scale(.03 * k));
             SmpPull.apply(p, pull, 1, .4);
         }
-        if (move % 3 == 0) for (int i = 0; i < 5; i++) { double a = move * .19 + i * Math.PI * .4, r = 13 - (move % 40) * .28; l.sendParticles(ParticleTypes.SPLASH, mid().x + Math.cos(a) * r, heart.getY() + .4, mid().z + Math.sin(a) * r, 9, .5, .2, .5, .1); }
+        if (move % 3 == 0) for (int i = 0; i < 5; i++) { double a = move * .19 + i * Math.PI * .4, r = 13 - (move % 40) * .28; FbShow.at(l, ParticleTypes.SPLASH, mid().x + Math.cos(a) * r, heart.getY() + .4, mid().z + Math.sin(a) * r, 9, .5, .2, .5, .1); }
         if (move % 16 == 0) { sound(SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT, .5f + move * .004f, 5); quake(.25 + move * .005, mid()); }
         if (move != 130) return;
         sound(SoundEvents.GENERIC_EXPLODE.value(), .5f, 6); sound(SoundEvents.WARDEN_SONIC_BOOM, .6f, 5);
         quake(3.2, mid()); flash(0xBFEFFF, .55f);
-        l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, mid().x, heart.getY() + 1, mid().z, 5, 5, .5, 5, 0);
-        l.sendParticles(ParticleTypes.SPLASH, mid().x, heart.getY() + 1, mid().z, 500, 6, 2, 6, .5);
+        FbShow.at(l, ParticleTypes.EXPLOSION_EMITTER, mid().x, heart.getY() + 1, mid().z, 5, 5, .5, 5, 0);
+        FbShow.at(l, ParticleTypes.SPLASH, mid().x, heart.getY() + 1, mid().z, 500, 6, 2, 6, .5);
         for (var p : l.getEntitiesOfClass(LivingEntity.class, new AABB(heart).inflate(14, 8, 14), this::prey)) {
             var out = p.position().subtract(mid()).multiply(1, 0, 1);
             if (out.length() > 13) continue;
@@ -930,8 +930,8 @@ public final class FbDivinity extends Mob implements Enemy {
                 var side = new Vec3(-lane.z, 0, lane.x); if (p.position().subtract(from).dot(side) < 0) side = side.scale(-1);
                 p.push(side.x * 1.4 + lane.x * .7, .7, side.z * 1.4 + lane.z * .7); p.hurtMarked = true;
             }
-            l.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1, getZ(), 40, 1.6, 1, 1.6, .15); if (move % 2 == 0) lift(position(), 5, 1);
-            l.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 1, getZ(), 90, 2, 1, 2, .3);
+            FbShow.at(l, ParticleTypes.CLOUD, getX(), getY() + 1, getZ(), 40, 1.6, 1, 1.6, .15); if (move % 2 == 0) lift(position(), 5, 1);
+            FbShow.at(l, ParticleTypes.SPLASH, getX(), getY() + 1, getZ(), 90, 2, 1, 2, .3);
             if (move % 3 == 0) quake(1.4, position());
             return;
         }
@@ -982,7 +982,7 @@ public final class FbDivinity extends Mob implements Enemy {
         long now = l.getGameTime();
         pools.removeIf(q -> now > q.until);
         if (tickCount % 10 == 0) for (var q : pools) {
-            l.sendParticles(ParticleTypes.REVERSE_PORTAL, q.at.x, q.at.y + .3, q.at.z, 16, q.r * .4, .2, q.r * .4, .04);
+            FbShow.at(l, ParticleTypes.REVERSE_PORTAL, q.at.x, q.at.y + .3, q.at.z, 16, q.r * .4, .2, q.r * .4, .04);
             for (var p : l.getEntitiesOfClass(LivingEntity.class, new AABB(q.at, q.at).inflate(q.r, 2, q.r), this::prey)) if (p.position().subtract(q.at).horizontalDistance() < q.r) hurt(p, q.damage);
         }
         for (var s : List.copyOf(strips)) {
@@ -1005,17 +1005,17 @@ public final class FbDivinity extends Mob implements Enemy {
             if (o.kind == 6) { weight(l, o); continue; }
             if (o.kind == 7) { pools.add(new Pool(o.at, o.r, now + 220, 4)); cast("presagio", FbNet.tag("x", o.at.x, "y", o.at.y, "z", o.at.z, "r", (float) o.r, "t", 1, "k", 7, "d", 220)); l.playSound(null, BlockPos.containing(o.at), SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.HOSTILE, 3, .6f); }
             if (o.kind == 1 || o.kind == 3 || o.kind == 5 || o.kind == 9 || o.kind == 10 && random.nextInt(3) == 0) lift(o.at, o.r, o.kind == 5 ? 2 : 1.1);
-            if (o.kind == 2) { l.sendParticles(ParticleTypes.SPLASH, o.at.x, o.at.y + 1, o.at.z, 70, .7, 2.4, .7, .6); l.sendParticles(ParticleTypes.BUBBLE_POP, o.at.x, o.at.y + 2, o.at.z, 24, .6, 2, .6, .2); l.playSound(null, BlockPos.containing(o.at), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 1.4f, .6f + l.random.nextFloat() * .3f); }
+            if (o.kind == 2) { FbShow.at(l, ParticleTypes.SPLASH, o.at.x, o.at.y + 1, o.at.z, 70, .7, 2.4, .7, .6); FbShow.at(l, ParticleTypes.BUBBLE_POP, o.at.x, o.at.y + 2, o.at.z, 24, .6, 2, .6, .2); l.playSound(null, BlockPos.containing(o.at), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 1.4f, .6f + l.random.nextFloat() * .3f); }
             else if (o.kind == 3) {
-                l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.DARK_OAK_PLANKS.defaultBlockState()), o.at.x, o.at.y + 1.5, o.at.z, 260, 3, 1.4, 3, .4);
-                l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, o.at.x, o.at.y + .6, o.at.z, 34, 3, .4, 3, .06);
+                FbShow.at(l, new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.DARK_OAK_PLANKS.defaultBlockState()), o.at.x, o.at.y + 1.5, o.at.z, 260, 3, 1.4, 3, .4);
+                FbShow.at(l, ParticleTypes.CAMPFIRE_COSY_SMOKE, o.at.x, o.at.y + .6, o.at.z, 34, 3, .4, 3, .06);
                 l.playSound(null, BlockPos.containing(o.at), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 5, .5f); l.playSound(null, BlockPos.containing(o.at), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.HOSTILE, 5, .5f);
                 quake(2.2, o.at);
             }
-            else if (o.kind == 5) { l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, o.at.x, o.at.y + 1, o.at.z, 4, 3, .4, 3, 0); l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, o.at.x, o.at.y + .4, o.at.z, 60, o.r * .5, .3, o.r * .5, .08); l.playSound(null, BlockPos.containing(o.at), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.HOSTILE, 7, .4f); l.playSound(null, BlockPos.containing(o.at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 5, .5f); quake(3, o.at); }
-            else if (o.kind == 9) { l.sendParticles(ParticleTypes.EXPLOSION, o.at.x, o.at.y + .6, o.at.z, 6, 1.2, .3, 1.2, 0); l.sendParticles(ParticleTypes.END_ROD, o.at.x, o.at.y + .6, o.at.z, 40, .6, .4, .6, .3); l.playSound(null, BlockPos.containing(o.at), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.HOSTILE, 4, .5f); quake(.8, o.at); }
-            else if (o.kind == 0) { l.sendParticles(ParticleTypes.SPLASH, o.at.x, o.at.y + .3, o.at.z, 60, o.r * .4, .4, o.r * .4, .4); l.sendParticles(ParticleTypes.END_ROD, o.at.x, o.at.y + 1, o.at.z, 14, .3, 2, .3, .12); l.playSound(null, BlockPos.containing(o.at), SoundEvents.TRIDENT_HIT_GROUND, SoundSource.HOSTILE, 1.6f, .7f); }
-            else { l.sendParticles(ParticleTypes.EXPLOSION, o.at.x, o.at.y + .6, o.at.z, 5, 1.6, .2, 1.6, 0); l.sendParticles(ParticleTypes.CLOUD, o.at.x, o.at.y + .3, o.at.z, 60, 1.5, .1, 1.5, .22); l.playSound(null, BlockPos.containing(o.at), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.HOSTILE, 3, .6f); quake(1.3, o.at); }
+            else if (o.kind == 5) { FbShow.at(l, ParticleTypes.EXPLOSION_EMITTER, o.at.x, o.at.y + 1, o.at.z, 4, 3, .4, 3, 0); FbShow.at(l, ParticleTypes.CAMPFIRE_COSY_SMOKE, o.at.x, o.at.y + .4, o.at.z, 60, o.r * .5, .3, o.r * .5, .08); l.playSound(null, BlockPos.containing(o.at), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.HOSTILE, 7, .4f); l.playSound(null, BlockPos.containing(o.at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 5, .5f); quake(3, o.at); }
+            else if (o.kind == 9) { FbShow.at(l, ParticleTypes.EXPLOSION, o.at.x, o.at.y + .6, o.at.z, 6, 1.2, .3, 1.2, 0); FbShow.at(l, ParticleTypes.END_ROD, o.at.x, o.at.y + .6, o.at.z, 40, .6, .4, .6, .3); l.playSound(null, BlockPos.containing(o.at), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.HOSTILE, 4, .5f); quake(.8, o.at); }
+            else if (o.kind == 0) { FbShow.at(l, ParticleTypes.SPLASH, o.at.x, o.at.y + .3, o.at.z, 60, o.r * .4, .4, o.r * .4, .4); FbShow.at(l, ParticleTypes.END_ROD, o.at.x, o.at.y + 1, o.at.z, 14, .3, 2, .3, .12); l.playSound(null, BlockPos.containing(o.at), SoundEvents.TRIDENT_HIT_GROUND, SoundSource.HOSTILE, 1.6f, .7f); }
+            else { FbShow.at(l, ParticleTypes.EXPLOSION, o.at.x, o.at.y + .6, o.at.z, 5, 1.6, .2, 1.6, 0); FbShow.at(l, ParticleTypes.CLOUD, o.at.x, o.at.y + .3, o.at.z, 60, 1.5, .1, 1.5, .22); l.playSound(null, BlockPos.containing(o.at), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.HOSTILE, 3, .6f); quake(1.3, o.at); }
             for (var p : l.getEntitiesOfClass(LivingEntity.class, new AABB(o.at, o.at).inflate(o.r + 1, 4, o.r + 1), this::prey)) if (p.position().subtract(o.at).horizontalDistance() < o.r + .3) { hurt(p, o.damage); if (o.kind > 0) { p.push(0, o.kind == 5 ? 1.15 : o.kind == 2 ? .95 : .75, 0); p.hurtMarked = true; } }
         }
     }
@@ -1024,7 +1024,7 @@ public final class FbDivinity extends Mob implements Enemy {
     private void weight(ServerLevel l, Omen o) {
         var here = fighters();
         var in = here.stream().filter(p -> p.position().subtract(o.at).horizontalDistance() < o.r + .4).toList();
-        l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, o.at.x, o.at.y + 1, o.at.z, 3, 2, .3, 2, 0);
+        FbShow.at(l, ParticleTypes.EXPLOSION_EMITTER, o.at.x, o.at.y + 1, o.at.z, 3, 2, .3, 2, 0);
         l.playSound(null, BlockPos.containing(o.at), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.HOSTILE, 7, .5f);
         quake(2.6, o.at); lift(o.at, 8, 1.7);
         if (in.isEmpty() && here.size() > 1) { warn("Ninguém segurou o peso."); for (var p : here) hurt(p, 15); }
@@ -1132,11 +1132,11 @@ public final class FbDivinity extends Mob implements Enemy {
         if (act <= 2) FbDivineStage.wake(l.getServer(), arena);
         form(3);
         hover(3 + act * .045, .08); center(.1);
-        if (act % 7 == 0) { l.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 40, 1.4, 2, 1.4, .3); sound(SoundEvents.AMETHYST_BLOCK_RESONATE, .5f + act * .004f, 5); }
+        if (act % 7 == 0) { FbShow.at(l, ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 40, 1.4, 2, 1.4, .3); sound(SoundEvents.AMETHYST_BLOCK_RESONATE, .5f + act * .004f, 5); }
         if (act > 60 && act % Math.max(4, 22 - act / 12) == 0) { quake(.6 + act * .01, position()); flash(0xFFFFFF, .12f + act * .001f); sound(SoundEvents.GLASS_BREAK, .4f + act * .003f, 8); }
         if (act == 90) say("Que barulho bonito vocês fazem.");
         if (act == 160) say("Agora é com vocês.");
-        if (act == 214) { sound(SoundEvents.GENERIC_EXPLODE.value(), .4f, 14); sound(SoundEvents.TOTEM_USE, .5f, 10); flash(0xFFFFFF, 1); quake(4, position()); l.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, getX(), getY() + 2, getZ(), 500, 3, 4, 3, .8); }
+        if (act == 214) { sound(SoundEvents.GENERIC_EXPLODE.value(), .4f, 14); sound(SoundEvents.TOTEM_USE, .5f, 10); flash(0xFFFFFF, 1); quake(4, position()); FbShow.at(l, ParticleTypes.TOTEM_OF_UNDYING, getX(), getY() + 2, getZ(), 500, 3, 4, 3, .8); }
         if (act < 236) return;
         var server = l.getServer();
         var all = crowd(130).stream().filter(p -> fought.contains(p.getUUID())).toList();

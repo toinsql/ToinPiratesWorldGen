@@ -128,7 +128,7 @@ final class FbStealth {
         boolean clean = m.getTarget() != p && suspicion(m, p) < .6f;
         if (clean && (melee && behind(m, p) || !melee && suspicion(m, p) < .2f) && !FbBounty.boss(m)) {
             event.setAmount(event.getAmount() * (melee ? FbPerson.is(p, Role.LADRAO) ? 4 : 3 : 1.6f));
-            p.serverLevel().sendParticles(ParticleTypes.CRIT, m.getX(), m.getY(.7), m.getZ(), 16, .3, .3, .3, .3);
+            FbShow.at(p.serverLevel(), ParticleTypes.CRIT, m.getX(), m.getY(.7), m.getZ(), 16, .3, .3, .3, .3);
             p.serverLevel().playSound(null, m.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1, .6f);
             FbNet.send(p, "costas", FbNet.tag("i", m.getId()));
         }

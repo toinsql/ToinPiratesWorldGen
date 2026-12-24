@@ -262,7 +262,7 @@ public final class SmpAngelPieces {
 
         var beaconPos = st.is(Blocks.END_ROD) ? pos : pos.above();
         level.setBlockAndUpdate(beaconPos, Blocks.BEACON.defaultBlockState());
-        level.sendParticles(ParticleTypes.END_ROD, beaconPos.getX() + 0.5, beaconPos.getY() + 1.2, beaconPos.getZ() + 0.5,
+        FbShow.at(level, ParticleTypes.END_ROD, beaconPos.getX() + 0.5, beaconPos.getY() + 1.2, beaconPos.getZ() + 0.5,
                 40, 0.8, 1.5, 0.8, 0.06);
         level.playSound(null, beaconPos, SoundEvents.BEACON_ACTIVATE, SoundSource.MASTER, 1.4f, 1.15f);
         spawnVisualBolt(level, beaconPos);
@@ -297,7 +297,7 @@ public final class SmpAngelPieces {
         for (int[] off : new int[][]{{0, -8}, {0, 8}, {8, 0}, {-8, 0}}) {
             spawnVisualBolt(level, new BlockPos(cx + off[0], baseY + 2, cz + off[1]));
         }
-        level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, cx + 0.5, baseY + 10, cz + 0.5,
+        FbShow.at(level, ParticleTypes.TOTEM_OF_UNDYING, cx + 0.5, baseY + 10, cz + 0.5,
                 160, 5.0, 5.0, 5.0, 0.2);
         level.playSound(null, new BlockPos(cx, baseY + 6, cz), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 2.0f, 1.0f);
         level.playSound(null, new BlockPos(cx, baseY + 6, cz), SoundEvents.BEACON_POWER_SELECT, SoundSource.MASTER, 2.0f, 1.0f);

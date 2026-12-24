@@ -102,7 +102,7 @@ public final class SmpRealmPortal {
         player.addEffect(new MobEffectInstance(hell ? MobEffects.FIRE_RESISTANCE : MobEffects.SLOW_FALLING, 300, 0));
         player.fallDistance = 0;
         player.teleportTo(level, tx + 0.5, ty, tz + 0.5, player.getYRot(), player.getXRot());
-        level.sendParticles(hell ? ParticleTypes.FLAME : ParticleTypes.CLOUD, tx + 0.5, ty + 1, tz + 0.5,
+        FbShow.at(level, hell ? ParticleTypes.FLAME : ParticleTypes.CLOUD, tx + 0.5, ty + 1, tz + 0.5,
                 28, 1.5, 1.0, 1.5, 0.05);
         level.playSound(null, new BlockPos(tx, ty, tz),
                 hell ? SoundEvents.PORTAL_TRAVEL : SoundEvents.ELYTRA_FLYING, SoundSource.PLAYERS, 0.8f, 1.1f);

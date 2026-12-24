@@ -98,7 +98,7 @@ final class FbJets {
             if (t < QUIET) continue;
             if (t < QUIET + WARN) {
                 if ((t - QUIET) % 20 < 2) level.playSound(null, at, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.WEATHER, 6, .5f + (t - QUIET) / 160f);
-                if ((t - QUIET) % 6 < 2) level.sendParticles(ParticleTypes.BUBBLE_POP, at.getX() + .5, 63.2, at.getZ() + .5, 40, WIDE * .5, .1, WIDE * .5, .05);
+                if ((t - QUIET) % 6 < 2) FbShow.at(level, ParticleTypes.BUBBLE_POP, at.getX() + .5, 63.2, at.getZ() + .5, 40, WIDE * .5, .1, WIDE * .5, .05);
                 continue;
             }
             int b = t - QUIET - WARN;
@@ -124,6 +124,8 @@ final class FbJets {
             }
         }
     }
+
+    static String qa() { var out = new StringBuilder(); for (var f : FLIGHTS.values()) out.append("[idade ").append(f.age).append(" furos ").append(f.holes).append(" calma ").append(f.calm).append("]"); return out.toString(); }
 
     private static void flights(ServerLevel level) {
         for (var it = FLIGHTS.entrySet().iterator(); it.hasNext(); ) {
@@ -178,14 +180,14 @@ final class FbJets {
                 // No ceu a agua ainda segura o navio um pouco: da tempo de ligar os motores.
                 f.calm++;
                 hold(f.ship, 0, f.calm < 60 ? 0 : -.6, 0, 0, .35);
-                if (f.calm % 3 == 0) level.sendParticles(ParticleTypes.CLOUD, pos.x(), pos.y() - 3, pos.z(), 24, 7, 1, 7, .02);
+                if (f.calm % 3 == 0) FbShow.at(level, ParticleTypes.CLOUD, pos.x(), pos.y() - 3, pos.z(), 24, 7, 1, 7, .02);
                 if (f.calm == 160) for (var q : f.crew) FbRoles.tell(q, "A água está acabando. Motores e balões, agora!");
                 return f.calm > 260;
             }
             double rise = Math.min(34, 4 + f.age * .7), left = TOP - pos.y();
             if (left < 60) rise = Math.max(3, rise * left / 60);
             hold(f.ship, (f.from.x - pos.x()) * .2, rise, (f.from.z - pos.z()) * .2, f.turn, .3);
-            if (f.age % 2 == 0) level.sendParticles(ParticleTypes.SPLASH, pos.x(), pos.y() - 2, pos.z(), 60, 6, 2, 6, .5);
+            if (f.age % 2 == 0) FbShow.at(level, ParticleTypes.SPLASH, pos.x(), pos.y() - 2, pos.z(), 60, 6, 2, 6, .5);
             if (f.age % 9 == 0 && f.age > 12) {
                 if (hole(level, f.ship)) f.holes++;
                 for (var q : f.crew) FbNet.send(q, "tremor", FbNet.tag("f", 1.1f));

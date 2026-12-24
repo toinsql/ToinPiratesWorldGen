@@ -207,7 +207,7 @@ public final class FbTrust {
                 if (at == null) continue;
                 var w = part.logicalPose().transformPosition(new org.joml.Vector3d(at.getX() + .5, at.getY() + .5, at.getZ() + .5));
                 p.serverLevel().playSound(null, w.x, w.y, w.z, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.2f, .7f);
-                p.serverLevel().sendParticles(ParticleTypes.SOUL, w.x, w.y + .4, w.z, 8, .4, .4, .4, .02);
+                FbShow.at(p.serverLevel(), ParticleTypes.SOUL, w.x, w.y + .4, w.z, 8, .4, .4, .4, .02);
                 return;
             }
         }

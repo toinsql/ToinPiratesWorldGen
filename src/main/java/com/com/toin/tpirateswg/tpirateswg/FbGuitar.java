@@ -61,7 +61,7 @@ final class FbGuitar extends Item {
         int t = 72000 - left, every = level.isNight() ? 6 : 4;
         if (!(level instanceof ServerLevel server) || t % every != 0) return;
         play(server, e, level.isNight() ? 1 : 0, t / every, .9f);
-        if (t % (every * 4) == 0) server.sendParticles(ParticleTypes.NOTE, e.getX(), e.getY() + 2.1, e.getZ(), 1, .3, .1, .3, 1);
+        if (t % (every * 4) == 0) FbShow.at(server, ParticleTypes.NOTE, e.getX(), e.getY() + 2.1, e.getZ(), 1, .3, .1, .3, 1);
         if (e instanceof ServerPlayer p && t == 200) FbHorizon.deed(p, FbPerson.Path.EXPLORADOR, "musica", 4, "Toquei até alguém parar para ouvir.");
     }
 

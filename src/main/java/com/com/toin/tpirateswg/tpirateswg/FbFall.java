@@ -114,7 +114,7 @@ final class FbFall {
         FbHorizon.modify(p, Attributes.JUMP_STRENGTH, "caido", -1, Operation.ADD_MULTIPLIED_TOTAL);
         p.setForcedPose(Pose.SWIMMING);
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1, .8f);
-        p.serverLevel().sendParticles(ParticleTypes.POOF, p.getX(), p.getY() + .2, p.getZ(), 14, .5, .1, .5, .02);
+        FbShow.at(p.serverLevel(), ParticleTypes.POOF, p.getX(), p.getY() + .2, p.getZ(), 14, .5, .1, .5, .02);
         for (var m : p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(40), m -> m.getTarget() == p)) { m.setTarget(null); m.setLastHurtByMob(null); }
         for (var q : FbCrew.near(p, 200)) if (q != p) FbNet.send(q, "socorro", FbNet.tag("id", p.getUUID(), "n", p.getGameProfile().getName(), "x", p.getX(), "y", p.getY(), "z", p.getZ()));
         if (!jailed && source.getEntity() instanceof Mob killer) FbPrison.hunt(p, killer);
@@ -181,7 +181,7 @@ final class FbFall {
         f.rescue++;
         if (f.rescue % 10 == 0) {
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, .7f, 1 + .5f * f.rescue / need(f.savior));
-            p.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + .4, p.getZ(), 2, .4, .2, .4, 0);
+            FbShow.at(p.serverLevel(), ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + .4, p.getZ(), 2, .4, .2, .4, 0);
         }
         if (f.rescue < need(f.savior)) return;
         var s = f.savior;
@@ -189,7 +189,7 @@ final class FbFall {
         if (!medic) { var kit = s.getMainHandItem().is(FbItems.KIT.get()) ? s.getMainHandItem() : s.getOffhandItem(); if (!kit.is(FbItems.KIT.get())) { f.savior = null; return; } if (!s.isCreative()) kit.shrink(1); }
         rise(p, p.getMaxHealth() * (medic ? .6f : .35f), !medic);
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, .5f, 1.4f);
-        p.serverLevel().sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.2, p.getZ(), 6, .4, .4, .4, 0);
+        FbShow.at(p.serverLevel(), ParticleTypes.HEART, p.getX(), p.getY() + 1.2, p.getZ(), 6, .4, .4, .4, 0);
         FbNet.send(p, "levantou", new CompoundTag());
         FbHorizon.deed(s, FbPerson.Path.COMBATENTE, "resgate/" + p.getUUID(), 6, "Levantei " + p.getGameProfile().getName() + " no meio da luta.");
     }
@@ -403,7 +403,7 @@ final class FbFall {
             p.setHealth(p.getMaxHealth());
             p.getFoodData().setFoodLevel(20);
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1, .8f);
-            p.serverLevel().sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + 1, p.getZ(), 40, .5, 1, .5, .05);
+            FbShow.at(p.serverLevel(), ParticleTypes.SOUL, p.getX(), p.getY() + 1, p.getZ(), 40, .5, 1, .5, .05);
             FbNet.send(p, "levantou", new CompoundTag());
         }
         FbHorizon.strengthen(p);
@@ -417,7 +417,7 @@ final class FbFall {
         if (!p.isSpectator()) p.setGameMode(GameType.SPECTATOR);
         if (p.getCamera() != p) p.setCamera(p);
         if (p.tickCount % 10 == 0) FbBody.leash(p);
-        if (p.tickCount % 6 == 0) p.serverLevel().sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + 1, p.getZ(), 1, .2, .4, .2, .005);
+        if (p.tickCount % 6 == 0) FbShow.at(p.serverLevel(), ParticleTypes.SOUL, p.getX(), p.getY() + 1, p.getZ(), 1, .2, .4, .2, .005);
     }
 
     private static void haunt(ServerPlayer p, CompoundTag t) {

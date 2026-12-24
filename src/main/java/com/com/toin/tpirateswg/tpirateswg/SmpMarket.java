@@ -179,7 +179,7 @@ final class SmpMarket implements Merchant {
         if(!level.hasChunkAt(pos) || !level.getBlockState(pos).is(region.counterBlock()))return;
         // The stadium pillar is capped. Highlight the exposed seaward face.
         double z=pos.getZ()+(region.amphitheatre()?1.12:.5);
-        level.sendParticles(player,net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,false,
+        level.sendParticles(player,net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,true,
                 pos.getX()+.5,pos.getY()+(region.amphitheatre()?.55:1.2),z,3,.14,.1,.06,0);
         if(player.tickCount%60==0 && player.canInteractWithBlock(pos,0)
                 && player.pick(player.blockInteractionRange(),1,false) instanceof net.minecraft.world.phys.BlockHitResult hit
@@ -235,7 +235,7 @@ final class SmpMarket implements Merchant {
                 float pitchScale=(float)Math.pow(2,(pitch(string)-12)/12.);
                 room.playSound(null,key,SoundEvents.NOTE_BLOCK_GUITAR.value(),SoundSource.RECORDS,
                         n<0?.23f:.65f,pitchScale);
-                room.sendParticles(player,net.minecraft.core.particles.ParticleTypes.NOTE,false,
+                room.sendParticles(player,net.minecraft.core.particles.ParticleTypes.NOTE,true,
                         key.getX()+.5,key.getY()+1.2,key.getZ()+.5,0,pitch(string)/24.,0,0,1);
             }
             if(n>=0) {

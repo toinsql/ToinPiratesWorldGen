@@ -56,7 +56,7 @@ final class FbDivineDragon extends EnderDragon {
         setPos(position().add(step)); setDeltaMovement(step.scale(.5));
         if (step.horizontalDistanceSqr() > 1e-3) { float y = (float) Math.toDegrees(Math.atan2(step.z, step.x)) - 90 + 180; setYRot(Mth.approachDegrees(getYRot(), y, a == null ? 5 : 16)); yBodyRot = getYRot(); }
         if (tickCount % 14 == 0) level().playSound(null, getX(), getY(), getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 4, .9f);
-        if (!free && tickCount % 4 == 0) ((ServerLevel) level()).sendParticles(ParticleTypes.PORTAL, getX(), getY() + 2, getZ(), 12, 3, 1.5, 3, .3);
+        if (!free && tickCount % 4 == 0) FbShow.at(((ServerLevel) level()), ParticleTypes.PORTAL, getX(), getY() + 2, getZ(), 12, 3, 1.5, 3, .3);
     }
 
     @Override public boolean hurt(EnderDragonPart part, DamageSource s, float n) { return false; }

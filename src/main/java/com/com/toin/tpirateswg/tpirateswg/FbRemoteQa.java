@@ -103,7 +103,7 @@ final class FbRemoteQa {
             case "botao" -> { for (var w : java.util.List.copyOf(mc.screen.children())) if (w instanceof net.minecraft.client.gui.components.AbstractButton b && b.getMessage().getString().matches(v)) { b.onPress(); break; } }
             case "clique" -> { var p = v.split(" "); double x = Double.parseDouble(p[0]) * mc.screen.width, y = Double.parseDouble(p[1]) * mc.screen.height; mc.screen.mouseClicked(x, y, 0); mc.screen.mouseReleased(x, y, 0); }
             case "digita" -> { for (char c : v.toCharArray()) mc.screen.charTyped(c, 0); }
-            case "opcao" -> { var p = v.split(" "); if (p[0].equals("dist")) mc.options.renderDistance().set(Integer.parseInt(p[1])); if (p[0].equals("sim")) mc.options.simulationDistance().set(Integer.parseInt(p[1])); }
+            case "opcao" -> { var p = v.split(" "); if (p[0].equals("dist")) mc.options.renderDistance().set(Integer.parseInt(p[1])); if (p[0].equals("part")) mc.options.particles().set(net.minecraft.client.ParticleStatus.byId(Integer.parseInt(p[1]))); if (p[0].equals("sim")) mc.options.simulationDistance().set(Integer.parseInt(p[1])); }
             case "fichas" -> log("fichas " + SmpTileRepair.fixed);
             case "estado" -> {
                 var s = mc.getSingleplayerServer(); var l = mc.level; var p = mc.player;
@@ -164,6 +164,13 @@ final class FbRemoteQa {
                 log("eu " + me.blockPosition().toShortString() + " vida " + (int) me.getHealth() + " estado " + FbPerson.of(me).state() + " preso " + FbPerson.of(me).jailed() + " cela " + (cell == null ? "-" : cell.toShortString()) + " fama " + FbPerson.of(me).bounty() + " aldeoes " + l.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, me.getBoundingBox().inflate(48)).size());
                 for (var m : l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, me.getBoundingBox().inflate(40), FbPrison::captor)) if (n++ < 8) log("guarda " + m.getName().getString() + " a " + String.format("%.1f", m.distanceTo(me)) + " alvo " + (m.getTarget() == null ? "-" : m.getTarget().getName().getString()) + " em " + l.getBlockState(m.blockPosition()).getBlock().getDescriptionId() + "/" + l.getBlockState(m.blockPosition().above()).getBlock().getDescriptionId() + " vida " + (int) m.getHealth()); }); }
             case "portos" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var n = new java.util.TreeMap<String, String>(); for (var q : me.serverLevel().getEntitiesOfClass(SmpNpcEntity.class, me.getBoundingBox().inflate(400, 80, 400))) if (!q.role().key().equals("cozinheiro")) n.put(q.role().key(), q.blockPosition().toShortString()); log("portos " + n + " dados " + FbPort.Quay.get(s.overworld()).data.getAllKeys()); }); }
+            // Navio no primeiro pilar do ceu, e depois quem testa em pe no conves.
+            case "barco" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); log("barco " + FbPort.qa(me, Integer.parseInt(v), FbJets.jets(FbJets.spot(s.overworld())).getFirst())); }); }
+            case "conves" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var l = me.serverLevel(); dev.ryanhcode.sable.sublevel.SubLevel best = null; double far = 1e9;
+                for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var q = sub.logicalPose().position(); double d = me.distanceToSqr(q.x(), q.y(), q.z()); if (d < far) { far = d; best = sub; } }
+                if (best == null) { log("conves sem navio"); return; }
+                var q = best.logicalPose().position(); double y = q.y() + (v.isEmpty() ? 6 : Double.parseDouble(v)); me.fallDistance = 0; me.teleportTo(l, q.x(), y, q.z(), 0, 0); log("conves em " + (int) q.x() + " " + (int) y + " " + (int) q.z()); }); }
+            case "voo" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var on = FbTrust.ship(me); log("voo eu " + me.blockPosition().toShortString() + " no navio " + (on != null) + " subidas " + FbJets.qa() + " confianca " + (on == null ? "-" : FbTrust.level(on, s.overworld().getGameTime()))); }); }
             case "segue" -> follow = v;
             // Afasta a pessoa da chefe, dentro do palco, para a foto pegar as duas.
             case "recua" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); for (var e : me.serverLevel().getAllEntities()) if (e instanceof FbDivinity b) {
@@ -247,7 +254,7 @@ final class FbRemoteQa {
                 for (int cx = -9; cx <= 9; cx++) for (int cz = -9; cz <= 9; cz++) { var c = level.getChunkSource().getChunkNow((me.getBlockX() >> 4) + cx, (me.getBlockZ() >> 4) + cz); if (c == null) continue; n.merge("chunks", 1, Integer::sum);
                     for (var b : c.getBlockEntities().values()) { String k = net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(b.getType()).getPath(); if (k.equals("sign") || k.equals("bell") || k.equals("bed") || k.equals("campfire")) n.merge(k, 1, Integer::sum); if (b instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity r) { if (r.getLootTable() != null || !r.isEmpty()) full++; else { empty++; n.merge("vazio:" + k, 1, Integer::sum); } } }
                     for (var sec : c.getSections()) if (!sec.hasOnlyAir()) { for (var q : new net.minecraft.world.level.block.Block[]{FbBlocks.BILHETE.get(), FbBlocks.ALTAR.get()}) if (sec.maybeHas(z -> z.is(q))) sec.getStates().count((z, k) -> { if (z.is(q)) n.merge(q == FbBlocks.ALTAR.get() ? "altar" : "bilhete", k, Integer::sum); }); } }
-                n.put("aldeoes", level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, me.getBoundingBox().inflate(150)).size()); n.put("sem_saque", empty); n.put("com_saque", full); log("conta " + n);
+                n.put("aldeoes", level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, me.getBoundingBox().inflate(150)).size()); n.put("sem_saque", empty); n.put("com_saque", full); log("conta " + n + " pequenos " + SmpTiny.DONE);
             }); }
             case "sai" -> mc.stop();
             default -> log("ordem desconhecida " + op);

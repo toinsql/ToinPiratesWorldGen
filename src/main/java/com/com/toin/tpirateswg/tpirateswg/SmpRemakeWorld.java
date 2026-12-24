@@ -201,7 +201,7 @@ public final class SmpRemakeWorld {
             p.teleportTo(level, i.x() + .5, 66, i.z() + 318.5, 0, -20);
             SmpPull.apply(p, new Vec3(0, 1.5, .35), 0, 1.5);
             p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0, true, false));
-            level.sendParticles(ParticleTypes.SPLASH, p.getX(), 64, p.getZ(), 220, 2, 1, 2, .4);
+            FbShow.at(level, ParticleTypes.SPLASH, p.getX(), 64, p.getZ(), 220, 2, 1, 2, .4);
             level.playSound(null, p.blockPosition(), SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, SoundSource.PLAYERS, 2, .8f);
             return;
         }
@@ -270,7 +270,7 @@ public final class SmpRemakeWorld {
             if (Math.abs(p.getX() - a.getX() - .5) > 1.8 || Math.abs(p.getZ() - a.getZ() - .5) > 1.8 || Math.abs(p.getY() - a.getY() - 1) > 1.2) continue;
             var to = SmpFarLands.landing(i, n);
             COOLDOWN.put(p.getUUID(), now + 40);
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX(), p.getY() + 1, p.getZ(), 90, .6, 1, .6, .2);
+            FbShow.at(level, ParticleTypes.REVERSE_PORTAL, p.getX(), p.getY() + 1, p.getZ(), 90, .6, 1, .6, .2);
             p.teleportTo(level, to.getX() + .5, to.getY() + 1.1, to.getZ() + .5, -90 + level.random.nextInt(120) - 60, 0);
             p.resetFallDistance();
             p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 70, 0, true, false));
@@ -305,8 +305,8 @@ public final class SmpRemakeWorld {
         double ux = dx / Math.max(1, d), uz = dz / Math.max(1, d), run = (phase - 60) / 70.;
         double cx = p.getX() - ux * (24 - 40 * run), cz = p.getZ() - uz * (24 - 40 * run);
         double cy = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) cx, (int) cz);
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SNOW_BLOCK.defaultBlockState()), cx, cy + 1.5, cz, 90, 5, 1.6, 5, .3);
-        level.sendParticles(ParticleTypes.CLOUD, cx, cy + 2, cz, 34, 5, 2, 5, .08);
+        FbShow.at(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SNOW_BLOCK.defaultBlockState()), cx, cy + 1.5, cz, 90, 5, 1.6, 5, .3);
+        FbShow.at(level, ParticleTypes.CLOUD, cx, cy + 2, cz, 34, 5, 2, 5, .08);
         if (phase % 8 == 0) level.playSound(null, cx, cy, cz, SoundEvents.SNOW_BREAK, SoundSource.WEATHER, 4, .5f);
         if (Math.hypot(cx - p.getX(), cz - p.getZ()) < 7 && Math.abs(cy - y) < 14) {
             SmpPull.apply(p, new Vec3(ux * .22, .06, uz * .22), 1, .5);

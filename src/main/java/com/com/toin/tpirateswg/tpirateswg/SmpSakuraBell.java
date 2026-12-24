@@ -52,7 +52,7 @@ final class SmpSakuraBell {
         if(!((net.minecraft.world.level.block.BellBlock)Blocks.BELL).attemptToRing(player,level,bell,null))return;
         petals.shrink(1);
         journal.putLong(key,day);
-        level.sendParticles(ParticleTypes.CHERRY_LEAVES,bell.getX()+.5,bell.getY()+.3,bell.getZ()+.5,28,1,.4,1,.025);
+        FbShow.at(level, ParticleTypes.CHERRY_LEAVES,bell.getX()+.5,bell.getY()+.3,bell.getZ()+.5,28,1,.4,1,.025);
         var gift=new ItemStack(Items.CHERRY_SAPLING);
         if(!player.addItem(gift))player.drop(gift,false);
         player.displayClientMessage(Component.translatableWithFallback("trip.tpirateswg.sakura_sapling",

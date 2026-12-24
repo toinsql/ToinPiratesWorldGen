@@ -167,13 +167,13 @@ final class SmpEvents {
                     var away = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(m, 18, 6, p.position());
                     if (away != null) m.getNavigation().moveTo(away.x, away.y, away.z, m.distanceToSqr(p) < 60 ? 1.25 : 1);
                 }
-                level.sendParticles(ParticleTypes.CLOUD, m.getX(), m.getY() + .1, m.getZ(), 2, .1, 0, .1, .01);
+                FbShow.at(level, ParticleTypes.CLOUD, m.getX(), m.getY() + .1, m.getZ(), 2, .1, 0, .1, .01);
             }
             case "saque" -> {
                 var foes = level.getEntitiesOfClass(Mob.class, new AABB(s.at).inflate(80, 40, 80), m -> m.isAlive() && m.getTags().contains(RAIDER));
                 if (foes.isEmpty()) {
                     for (var q : level.players()) if (q.blockPosition().distSqr(s.at) < 80 * 80) { FbMoney.pay(q, prize(q, 1.6), "Defendeu a vila"); FbHorizon.deed(q, FbPerson.Path.COMBATENTE, "saque/" + s.at.asLong(), 14, "Defendi uma vila de saqueadores."); q.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 12000, 0)); }
-                    for (var v : people(p, 40)) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + 2, v.getZ(), 6, .3, .3, .3, 0);
+                    for (var v : people(p, 40)) FbShow.at(level, ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + 2, v.getZ(), 6, .3, .3, .3, 0);
                     end(s);
                 } else if (s.left <= 0) { foes.forEach(net.minecraft.world.entity.Entity::discard); end(s); }
                 else if (s.left % 200 == 0) for (var m : foes) if (m.getTarget() == null) m.setTarget(p);
@@ -183,7 +183,7 @@ final class SmpEvents {
                 var rng = level.random;
                 for (var v : people(p, 48)) {
                     if (v.blockPosition().distSqr(s.at) > 25) v.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET, new net.minecraft.world.entity.ai.memory.WalkTarget(s.at, .6f, 2));
-                    else { if (v.onGround() && rng.nextInt(2) == 0) v.jumpFromGround(); level.sendParticles(ParticleTypes.NOTE, v.getX(), v.getY() + 2.2, v.getZ(), 1, .3, .1, .3, rng.nextDouble()); }
+                    else { if (v.onGround() && rng.nextInt(2) == 0) v.jumpFromGround(); FbShow.at(level, ParticleTypes.NOTE, v.getX(), v.getY() + 2.2, v.getZ(), 1, .3, .1, .3, rng.nextDouble()); }
                 }
                 if (s.left % 100 == 0) firework(level, s.at.getX() + rng.nextInt(9) - 4, s.at.getY() + 1, s.at.getZ() + rng.nextInt(9) - 4, rng.nextInt(16));
                 if (p.blockPosition().distSqr(s.at) < 100) { p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, false)); if (s.left == 400) { p.getFoodData().eat(8, .8f); p.displayClientMessage(Component.literal("Alguém enche o seu prato e não aceita não como resposta."), true); } }
@@ -194,7 +194,7 @@ final class SmpEvents {
                 for (int i = 0; i < 10; i++) level.players().forEach(q -> { if (q.distanceToSqr(from) < 200 * 200) level.sendParticles(q, ParticleTypes.FLAME, true, from.x, from.y, from.z, 6, .8, .8, .8, .02); });
                 if (s.left > 0) return;
                 level.playSound(null, s.at, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.AMBIENT, 5, .6f);
-                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, s.at.getX() + .5, s.at.getY() + 1, s.at.getZ() + .5, 1, 0, 0, 0, 0);
+                FbShow.at(level, ParticleTypes.EXPLOSION_EMITTER, s.at.getX() + .5, s.at.getY() + 1, s.at.getZ() + .5, 1, 0, 0, 0, 0);
                 var box = net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState().setValue(net.minecraft.world.level.block.BarrelBlock.FACING, net.minecraft.core.Direction.UP);
                 level.setBlockAndUpdate(s.at, box);
                 if (level.getBlockEntity(s.at) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity b) b.setItem(13, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "fragmento_estelar")), 1 + level.random.nextInt(2)));
@@ -216,7 +216,7 @@ final class SmpEvents {
             }
             case "doente" -> {
                 if (!(level.getEntity(s.mob) instanceof Villager v) || s.left <= 0) { if (s.mob != null && level.getEntity(s.mob) instanceof Villager v) v.setGlowingTag(false); end(s); return; }
-                level.sendParticles(ParticleTypes.SNEEZE, v.getX(), v.getEyeY(), v.getZ(), 1, .1, .1, .1, 0);
+                FbShow.at(level, ParticleTypes.SNEEZE, v.getX(), v.getEyeY(), v.getZ(), 1, .1, .1, .1, 0);
                 var hand = p.getMainHandItem();
                 if (v.distanceToSqr(p) > 6 || !p.isShiftKeyDown() || !(hand.is(Items.APPLE) || hand.is(Items.GOLDEN_APPLE) || hand.is(Items.HONEY_BOTTLE) || hand.is(Items.MUSHROOM_STEW) || hand.is(Items.RABBIT_STEW) || hand.is(Items.BEETROOT_SOUP) || hand.is(Items.MELON_SLICE) || hand.is(Items.SWEET_BERRIES))) {
                     if (v.distanceToSqr(p) < 9 && s.left % 60 == 0) p.displayClientMessage(Component.literal("Agache perto com uma fruta, mel ou sopa na mão."), true);
@@ -225,7 +225,7 @@ final class SmpEvents {
                 hand.shrink(1);
                 v.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
                 v.setGlowingTag(false);
-                level.sendParticles(ParticleTypes.HEART, v.getX(), v.getY() + 2, v.getZ(), 8, .4, .3, .4, 0);
+                FbShow.at(level, ParticleTypes.HEART, v.getX(), v.getY() + 2, v.getZ(), 8, .4, .3, .4, 0);
                 level.playSound(null, v.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1, 1);
                 FbMoney.pay(p, prize(p, .8), "Gratidão");
                 FbHorizon.deed(p, FbPerson.Path.EXPLORADOR, "cuidado/" + v.getUUID(), 7, "Cuidei de alguém que passou mal na rua.");
@@ -253,7 +253,7 @@ final class SmpEvents {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p)) return;
         FbMoney.pay(p, prize(p, 1.1), "Bolsa devolvida");
         FbHorizon.deed(p, FbPerson.Path.CACADOR, "gatuno", 9, "Peguei um ladrão no meio da rua.");
-        for (var v : people(p, 24)) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + 2, v.getZ(), 5, .3, .3, .3, 0);
+        for (var v : people(p, 24)) FbShow.at(level, ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + 2, v.getZ(), 5, .3, .3, .3, 0);
     }
 
     // ---------------------------------------------------------------- reza
@@ -280,8 +280,8 @@ final class SmpEvents {
         var list = List.of(MobEffects.LUCK, MobEffects.DOLPHINS_GRACE, MobEffects.DIG_SPEED, MobEffects.MOVEMENT_SPEED, MobEffects.DAMAGE_RESISTANCE, MobEffects.NIGHT_VISION, MobEffects.HEALTH_BOOST, MobEffects.DAMAGE_BOOST);
         p.addEffect(new MobEffectInstance(list.get(rng.nextInt(list.size())), gift ? 14400 : 6000, 0));
         p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
-        level.sendParticles(ParticleTypes.END_ROD, at.getX() + .5, at.getY() + 1.3, at.getZ() + .5, 30, .4, .6, .4, .03);
-        level.sendParticles(ParticleTypes.CHERRY_LEAVES, at.getX() + .5, at.getY() + 3, at.getZ() + .5, 24, 1.6, .5, 1.6, 0);
+        FbShow.at(level, ParticleTypes.END_ROD, at.getX() + .5, at.getY() + 1.3, at.getZ() + .5, 30, .4, .6, .4, .03);
+        FbShow.at(level, ParticleTypes.CHERRY_LEAVES, at.getX() + .5, at.getY() + 3, at.getZ() + .5, 24, 1.6, .5, 1.6, 0);
         level.playSound(null, at, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 1.6f, .9f);
         level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.4f, .7f);
         var quest = SmpPurpose.quest(p);

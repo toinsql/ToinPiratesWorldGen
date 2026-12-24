@@ -78,7 +78,7 @@ public final class FbSeal extends Entity {
             case ESTRELA -> {
                 double k = Math.min(1, tickCount / (double) Math.max(1, fall));
                 setPos(from.lerp(to, k * k));
-                if (tickCount % 3 == 0) l.sendParticles(ParticleTypes.FLAME, getX(), getY() + 10, getZ(), 24, 3, 3, 3, .05);
+                if (tickCount % 3 == 0) FbShow.at(l, ParticleTypes.FLAME, getX(), getY() + 10, getZ(), 24, 3, 3, 3, .05);
                 if (k >= 1) { b.crushed(this); discard(); }
             }
             default -> {}
@@ -93,7 +93,7 @@ public final class FbSeal extends Entity {
         hit = tickCount;
         entityData.set(LIFE, life() - Math.min(n, 30) / max);
         level().playSound(null, getX(), getY() + 1, getZ(), kind() == Kind.BOLHA ? SoundEvents.BUBBLE_COLUMN_BUBBLE_POP : SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.HOSTILE, 2, .7f + .6f * (1 - life()));
-        ((ServerLevel) level()).sendParticles(ParticleTypes.END_ROD, getX(), getY() + getBbHeight() * .5, getZ(), 6, getBbWidth() * .3, getBbHeight() * .3, getBbWidth() * .3, .05);
+        FbShow.at(((ServerLevel) level()), ParticleTypes.END_ROD, getX(), getY() + getBbHeight() * .5, getZ(), 6, getBbWidth() * .3, getBbHeight() * .3, getBbWidth() * .3, .05);
         if (by instanceof ServerPlayer p) FbNet.send(p, "golpe", FbNet.tag("f", Math.min(1, n / 20), "c", true));
         if (life() > 0) return true;
         var b = boss();

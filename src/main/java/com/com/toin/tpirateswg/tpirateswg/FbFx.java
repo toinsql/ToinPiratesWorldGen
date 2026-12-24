@@ -154,8 +154,8 @@ final class FbFx {
     private static void bleed(Minecraft mc, Player p, long now) {
         if (!FbPerson.stateOf(p).equals("caido") || p.isSpectator() || p.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition()) > 64 * 64) { if (!BLED.isEmpty()) BLED.remove(p.getId()); return; }
         var r = mc.level.random;
-        if (p.isInWater()) { if (now % 6 == 0) mc.level.addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.45f, .02f, .02f), 1.6f), p.getRandomX(.7), p.getY() + .1, p.getRandomZ(.7), 0, .02, 0); return; }
-        if (now % 9 == 0) mc.level.addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.5f, .02f, .02f), .7f), p.getRandomX(.4), p.getY() + .28, p.getRandomZ(.4), 0, -.05, 0);
+        if (p.isInWater()) { if (now % 6 == 0) mc.level.addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.45f, .02f, .02f), 1.6f), true, p.getRandomX(.7), p.getY() + .1, p.getRandomZ(.7), 0, .02, 0); return; }
+        if (now % 9 == 0) mc.level.addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.5f, .02f, .02f), .7f), true, p.getRandomX(.4), p.getY() + .28, p.getRandomZ(.4), 0, -.05, 0);
         if (!p.onGround() && !p.isPassenger()) return;
         var ship = ModList.get().isLoaded("sable") ? Decks.of(p) : null;
         var at = ship == null ? p.position() : Decks.local(p);

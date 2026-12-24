@@ -437,7 +437,7 @@ final class SmpBambooNursery {
             best = Math.max(best, stalks);
             if (stalks < 8) continue;
             journal.putBoolean(key, true);
-            level.sendParticles(player, ParticleTypes.HAPPY_VILLAGER, false, panda.getX(), panda.getEyeY(), panda.getZ(), 9, .4, .2, .4, .01);
+            level.sendParticles(player, ParticleTypes.HAPPY_VILLAGER, true, panda.getX(), panda.getEyeY(), panda.getZ(), 9, .4, .2, .4, .01);
             var gift = new ItemStack(Items.BONE_MEAL, 4);
             if (!player.addItem(gift)) player.drop(gift, false);
             player.displayClientMessage(Component.translatableWithFallback("trip.tpirateswg.bamboo_nursery",

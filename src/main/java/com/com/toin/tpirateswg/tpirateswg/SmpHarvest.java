@@ -128,8 +128,8 @@ final class SmpHarvest {
         var young = state.getBlock() instanceof CropBlock crop ? copyFacing(state, crop.getStateForAge(0)) : state.setValue(age(state), 0);
         c.level.setBlock(c.pos, young, 3);
         fly(c.level, c.player, c.pos, drops);
-        c.level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), c.pos.getX() + .5, c.pos.getY() + .4, c.pos.getZ() + .5, 9, .25, .2, .25, .06);
-        c.level.sendParticles(ParticleTypes.COMPOSTER, c.pos.getX() + .5, c.pos.getY() + .25, c.pos.getZ() + .5, 4, .3, .1, .3, 0);
+        FbShow.at(c.level, new BlockParticleOption(ParticleTypes.BLOCK, state), c.pos.getX() + .5, c.pos.getY() + .4, c.pos.getZ() + .5, 9, .25, .2, .25, .06);
+        FbShow.at(c.level, ParticleTypes.COMPOSTER, c.pos.getX() + .5, c.pos.getY() + .25, c.pos.getZ() + .5, 4, .3, .1, .3, 0);
         // Cada pe colhido sobe uma nota: a onda da enxada vira uma escala.
         c.level.playSound(null, c.pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, .7f, Math.min(1.7f, .95f + .05f * c.order));
         if (c.order % 3 == 0) c.level.playSound(null, c.pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, .5f, 1.1f);
@@ -148,7 +148,7 @@ final class SmpHarvest {
             var s = level.getBlockState(p);
             drops.addAll(Block.getDrops(s, level, p, null, player, tool));
             level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
-            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, s), p.getX() + .5, p.getY() + .5, p.getZ() + .5, 6, .2, .3, .2, .05);
+            FbShow.at(level, new BlockParticleOption(ParticleTypes.BLOCK, s), p.getX() + .5, p.getY() + .5, p.getZ() + .5, 6, .2, .3, .2, .05);
         }
         fly(level, player, from, drops);
         level.playSound(null, from, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, .8f, 1.1f);

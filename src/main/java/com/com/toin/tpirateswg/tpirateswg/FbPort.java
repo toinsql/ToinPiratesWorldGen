@@ -443,6 +443,18 @@ final class FbPort {
         return FbYard.assemble(p, h, cells, sky, sea) ? null : "O estaleiro não conseguiu montar o casco.";
     }
 
+    /** Teste dirigido: o navio nasce exatamente neste ponto do mar. */
+    static String qa(ServerPlayer p, int slot, BlockPos center) {
+        var level = p.serverLevel(); var h = offer(slot);
+        if (h == null) return "sem navio " + slot;
+        var r = Rotation.NONE;
+        int lift = level.getMaxBuildHeight() - (h.max.getY() - h.min.getY()) - 6;
+        var sky = origin(h, r, center, lift + h.waterline - h.min.getY());
+        var cells = stamp(level, h, r, sky, 0);
+        extras(level, h, r, sky);
+        return h.title + " " + cells.size() + " blocos, montou " + FbYard.assemble(p, h, cells, sky, origin(h, r, center, level.getSeaLevel()));
+    }
+
     /** Solta o navio do menu de debug na agua mais perto de quem testa. */
     static String trial(ServerPlayer p, Hull h) {
         String fail = launch(p, h, p.blockPosition());

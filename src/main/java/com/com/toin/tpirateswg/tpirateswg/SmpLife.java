@@ -305,7 +305,7 @@ final class SmpLife {
             if (d < town.r) { if (rng.nextInt(3) == 0) stall(land, town, rng); return; }
             if (d < town.r + 24 && rng.nextInt(4) == 0) { sign(gen, land, island, def, town, rng); return; }
         }
-        if (def.id().equals("ilha_dos_pequeninos")) { if (rng.nextInt(100) < 46) SmpTiny.put(land, rng); else if (rng.nextInt(20) == 0) sign(gen, land, island, def, town, rng); return; }
+        if (def.id().equals("ilha_dos_pequeninos")) { if (rng.nextInt(26) == 0) sign(gen, land, island, def, town, rng); else SmpTiny.put(land, island, rng); return; }
         if (kind == 0) { if (rng.nextInt(60) == 0) sign(gen, land, island, def, town, rng); return; }
         int roll = rng.nextInt(def.repeatable() ? 420 : 200);
         // No Japao, um santuario a cada poucos passos e placas altas em toda encruzilhada.

@@ -109,7 +109,7 @@ final class SmpMapleWatch {
                     "Provisões do abrigo. Plante as bagas para a próxima subida."),false);
         } else if(player.tickCount%80==0) {
             var direction=net.minecraft.world.phys.Vec3.atCenterOf(lodge).subtract(player.position()).normalize();
-            level.sendParticles(player,ParticleTypes.FALLING_HONEY,false,player.getX()+direction.x*2,
+            level.sendParticles(player,ParticleTypes.FALLING_HONEY,true,player.getX()+direction.x*2,
                     player.getEyeY()+direction.y*2,player.getZ()+direction.z*2,3,.1,.1,.1,.01);
         }
     }
