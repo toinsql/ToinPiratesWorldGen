@@ -1,0 +1,2 @@
+$p = Get-CimInstance Win32_Process -Filter "Name='java.exe' OR Name='javaw.exe'" | Where-Object { $_.CommandLine -match 'net\.minecraft\.client\.main\.Main|cpw\.mods\.bootstraplauncher|net\.neoforged\.fml|net\.fabricmc\.loader|MinecraftLauncher|minecraft\.launcher' }
+if ($p) { $p | ForEach-Object { "{0} {1}" -f $_.ProcessId, ($_.CommandLine.Substring(0,[Math]::Min(160,$_.CommandLine.Length))) }; exit 1 } else { "livre"; exit 0 }

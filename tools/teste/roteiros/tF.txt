@@ -1,0 +1,57 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 10
+opcao part 2
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+op weather clear 100000
+hud 0
+vila ilha_dos_pequeninos 0 -44 40
+olha 0 38
+espera 400
+conta
+gente
+foto q_alto
+vila ilha_dos_pequeninos 0 -14 14
+olha 0 24
+espera 60
+foto q_meio
+vila ilha_dos_pequeninos 30 6 3
+olha 180 12
+espera 60
+foto q_rua
+vila ilha_dos_pequeninos -40 20 5
+olha 90 14
+espera 60
+foto q_rua2
+vila ilha_dos_pequeninos 90 40 12
+olha 225 30
+espera 100
+foto q_fora
+hud 1
+teste reri
+op gamemode survival Dev
+op effect give Dev resistance infinite 10 true
+baratie 0 7 -12 0 11 0
+espera 240
+garcons
+foto b_salao
+senta
+espera 260
+pedido 1
+espera 30
+foto b_fala
+espera 170
+pedido
+espera 200
+pedido
+espera 260
+pedido
+foto b_prato
+soltos
+estado
+sai

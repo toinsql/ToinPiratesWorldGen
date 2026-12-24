@@ -1,0 +1,66 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 12
+op gamemode creative Dev
+op time set 3000
+op weather clear 100000
+hud 0
+vila ilha_dos_pequeninos 0 -34 26
+olha 0 32
+espera 400
+gente
+conta
+foto p_alto
+vila ilha_dos_pequeninos 4 -14 2
+olha 0 8
+espera 80
+foto p_rua
+vila ilha_do_japao 0 -75 48
+olha 0 32
+espera 600
+conta
+foto j_alto
+vila ilha_do_japao 0 -22 4
+olha 0 4
+espera 100
+foto j_rua
+vila ilha_real_dominada 0 -75 48
+olha 0 32
+espera 500
+foto d_alto
+torre casa0
+espera 300
+foto t_casa0
+torre casa5
+espera 200
+foto t_casa5
+torre 9
+espera 60
+torre estado
+espera 200
+foto t_9
+torre estado
+op gamemode survival Dev
+op effect give Dev resistance infinite 10 true
+vila ilha_do_japao 0 -6 2
+espera 100
+missoes E A V B R D M N C
+teste reri
+baratie 0 7 -12 0 11 0
+espera 200
+gente
+senta
+espera 240
+pedido
+espera 200
+pedido 1
+espera 200
+pedido
+espera 400
+pedido
+espera 300
+pedido
+sai

@@ -1,0 +1,72 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 10
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+op weather clear 100000
+hud 0
+vila ilha_do_japao 0 -6 2
+junto
+espera 100
+evento gatuno
+espera 20
+mira 8
+espera 12
+foto g_gatuno
+evento festa
+espera 60
+mira 9
+espera 30
+foto g_festa
+evento doente
+espera 10
+mira 6
+espera 20
+foto g_doente
+evento aposta
+espera 20
+mira 24
+espera 20
+foto g_aposta
+evento meteoro
+espera 30
+mira 24
+espera 34
+foto g_meteoro
+espera 40
+foto g_meteoro2
+evento peixes
+espera 60
+foto g_peixes
+evento saque
+espera 40
+mira 8
+espera 10
+foto g_saque
+hud 1
+op kill @e[type=#minecraft:raiders,distance=..90]
+op tp Dev 0 112 0
+junto
+espera 1000
+portos
+foto rc_praca
+op tp Dev 385 90 0
+junto
+espera 500
+portos
+olha 200 10
+espera 10
+foto rc_doca
+op tp Dev 0 90 385
+junto
+espera 300
+olha 160 10
+espera 10
+foto rc_navios
+portos
+estado
+sai

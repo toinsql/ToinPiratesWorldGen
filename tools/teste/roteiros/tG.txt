@@ -1,0 +1,79 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 10
+opcao part 2
+op gamerule sendCommandFeedback false
+op gamemode survival Dev
+op time set 3000
+op weather clear 100000
+op effect give Dev resistance infinite 10 true
+op effect give Dev saturation infinite 1 true
+foto g0
+vila ilha_do_japao 0 -6 2
+espera 200
+evento gatuno
+espera 60
+foto g_gatuno
+espera 100
+evento festa
+espera 100
+foto g_festa
+evento doente
+espera 60
+foto g_doente
+evento aposta
+espera 60
+foto g_aposta
+evento meteoro
+espera 100
+foto g_meteoro
+evento saque
+espera 80
+foto g_saque
+espera 100
+op kill @e[type=#minecraft:raiders,distance=..80]
+cmd time query day
+fama 0
+op effect clear Dev resistance
+teste prender
+espera 1500
+guardas
+foto g_cela
+olha 90 0
+espera 10
+foto g_cela2
+espera 600
+guardas
+foto g_cela3
+teste levantar
+espera 40
+camera 1
+derruba
+espera 60
+foto g_sangue1
+tecla key.forward 1
+espera 100
+tecla key.forward 0
+olha 180 30
+espera 10
+foto g_sangue2
+morre
+espera 60
+foto g_morto
+espera 60
+corpos
+camera 0
+op tp Dev 0 90 0
+cmd pirates tp reino_central
+espera 900
+portos
+guardas
+op tp Dev 385 90 0
+espera 300
+portos
+foto g_doca
+estado
+sai

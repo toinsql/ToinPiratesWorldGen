@@ -1,0 +1,78 @@
+abre lag
+dentro
+espera 60
+fecha
+shader photon
+opcao dist 8
+op gamemode survival Dev
+op effect give Dev resistance infinite 10 true
+op effect give Dev saturation infinite 1 true
+slot 8
+espera 100
+teste divindade
+cena despertar
+quadro 22
+foto x01
+quadro 330
+foto x02
+semcena
+segue 2
+recua 20
+espera 4
+golpe LANCAS
+espera 14
+foto x03
+espera 6
+foto x04
+espera 6
+foto x05
+espera 6
+foto x06
+recua 26
+golpe VORTICE
+espera 60
+foto x07
+espera 40
+foto x08
+espera 40
+foto x09
+teste ato diluvio
+espera 60
+foto x10
+selos
+espera 10
+deus
+teste ato fim_do_mundo
+cena fenda
+quadro 40
+foto x11
+semcena
+espera 30
+foto x12
+teste ato correntes
+espera 20
+foto x13
+selos
+espera 20
+teste ato espaco
+cena noite
+quadro 60
+foto x14
+semcena
+espera 30
+foto x15
+golpe JULGAMENTO
+espera 30
+foto x16
+teste ato juntos
+espera 40
+fere 1
+cena fim
+quadro 100
+foto x17
+semcena
+espera 150
+foto x18
+espera 200
+estado
+sai

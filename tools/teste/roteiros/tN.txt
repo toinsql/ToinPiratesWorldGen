@@ -1,0 +1,32 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 10
+opcao part 2
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+pilares 1
+junto
+espera 60
+barco 0 0
+junto
+barco 2 3
+junto
+barco 3 4
+junto
+espera 100
+casco
+espera 200
+casco
+espera 400
+casco
+foto bn1
+op gamemode survival Dev
+op effect give Dev resistance infinite 10 true
+vila ilha_do_japao 0 -6 2
+espera 60
+missoes R
+sai

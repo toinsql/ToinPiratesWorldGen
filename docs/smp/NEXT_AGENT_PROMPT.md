@@ -1,4 +1,5 @@
 **24/12/2026 · RODADA FINAL · em `codex/principal-ceu-inferno`, sem push, pacote NÃO publicado.** Pedido literal em `docs/smp/PEDIDO_RODADA_FINAL.md`, decisões em DECISIONS.md, provas em PROGRESS.md, otimização em `docs/smp/PLANO_OTIMIZACAO.md`.
+- **Ferramentas do teste** em `tools/teste/` (roteiros prontos em `roteiros/`). Os caminhos no topo dos scripts apontam para a pasta de rascunho da sessão de 24/12: trocar `S=`.
 - **Teste:** `go.sh` copia o mundo do autor, abre o jogo com o JAR e segue um roteiro de texto. Ordens novas em `FbRemoteQa`: `missoes`, `pedido`, `garcons`, `fama`, `ouro`, `guardas`, `portos`, `barco`, `casco`, `conves`, `voo`, `mira`, `junto`. O `junto` espera o servidor alcançar o cliente: usar depois de toda obra pesada. O vigia escreve `parada de N s` com o que o servidor fazia.
 - **Efeito que informa** usa `FbShow` (vale mesmo com partículas no mínimo, que é a opção do autor).
 - **Navio subindo ao céu** (`FbJets`): `SmpTransit.translateAssembly`, sem limite de tamanho. A volta com navio também passa por `FbJets.cross`.

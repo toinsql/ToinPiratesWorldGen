@@ -1,0 +1,122 @@
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao dist 10
+opcao part 2
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+op weather clear 100000
+hud 0
+vila ilha_dos_pequeninos 0 -44 40
+olha 0 38
+espera 500
+conta
+gente
+foto q_alto
+vila ilha_dos_pequeninos 0 -14 14
+olha 0 24
+espera 60
+foto q_meio
+vila ilha_dos_pequeninos 30 6 2
+olha 180 8
+espera 60
+foto q_rua
+vila ilha_dos_pequeninos -40 20 5
+olha 90 14
+espera 60
+foto q_rua2
+hud 1
+op gamemode survival Dev
+op effect give Dev resistance infinite 10 true
+op effect give Dev night_vision infinite 0 true
+torre 1
+espera 70
+torre estado
+foto a1
+torre vence
+espera 24
+torre 2
+espera 70
+torre estado
+foto a2
+torre vence
+espera 24
+torre 3
+espera 70
+torre estado
+foto a3
+torre vence
+espera 24
+torre 4
+espera 70
+torre estado
+foto a4
+torre vence
+espera 24
+torre 5
+espera 70
+torre estado
+foto a5
+torre vence
+espera 24
+torre 6
+espera 70
+torre estado
+foto a6
+torre vence
+espera 24
+torre 7
+espera 70
+torre estado
+foto a7
+torre vence
+espera 24
+torre 8
+espera 70
+torre estado
+foto a8
+torre vence
+espera 24
+torre 9
+espera 70
+torre estado
+foto a9
+torre vence
+espera 24
+espera 60
+foto a_fim
+torre casa0
+espera 60
+olha 0 45
+foto a_casa
+torre casa7
+espera 60
+foto a_casa7
+op clear Dev
+vila ilha_do_japao 0 -6 2
+espera 60
+missoes R
+teste reri
+baratie 0 7 -12 0 11 0
+espera 160
+garcons
+espera 200
+garcons
+senta
+espera 260
+pedido 1
+espera 100
+pedido
+garcons
+espera 200
+pedido
+espera 200
+pedido
+espera 200
+pedido
+foto b_prato
+estado
+sai

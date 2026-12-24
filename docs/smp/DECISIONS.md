@@ -361,3 +361,6 @@ Decisões do agente dentro do pedido:
 - **Peças desativadas** em `desativados.json`; o remo e o motorzinho ficam.
 - **Divindade em quatro fases:** duas na arena, uma no End com o Dragão, uma no espaço. Barra própria, cenas entre fases, selos, correntes e golpe em conjunto; dom permanente por função, tela dos novos reis e relíquias (`FbDivinity`, `FbDivineStage`, `FbFilm`, `FbKings`, `FbRelics`).
 - **Efeito que informa aparece sempre:** partículas nossas ignoram o "mínimo" das opções (`FbShow`). O jogo do autor usa o mínimo, e era por isso que o vento do Sable Seas sumia (`WindAlwaysMixin`).
+- **Âncora viaja com o navio:** antes de uma travessia entre mares ela é recolhida e, na chegada, volta ao cabrestante (`FbStow`). Quem viaja é mantido no convés durante o salto (`FbJets.seats`).
+- **Etiqueta de bloco com nome inexistente** perde só esse nome, nunca a etiqueta inteira (`TagHoleMixin`). Vale para todo mod do pacote.
+- **Passar água por cima da borda** é a mecânica do Sable Seas do autor e não foi alterada.
