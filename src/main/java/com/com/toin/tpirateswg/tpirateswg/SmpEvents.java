@@ -70,6 +70,7 @@ final class SmpEvents {
         var rng = new SplittableRandom(level.getGameTime() ^ p.getUUID().getLeastSignificantBits());
         var folk = people(p, 40);
         double tier = SmpTough.tier(level, p.getBlockX(), p.getBlockZ());
+        end(s);
         switch (kind) {
             case "gatuno" -> {
                 if (folk.isEmpty()) return false;

@@ -16,6 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ArrivalWaitMixin {
     @Inject(method = "travel", at = @At("HEAD"), cancellable = true)
     private void tpirateswg$ground(Vec3 way, CallbackInfo ci) {
-        if ((Object) this instanceof ServerPlayer p && p.serverLevel().getChunkSource().getChunkNow(p.getBlockX() >> 4, p.getBlockZ() >> 4) == null) ci.cancel();
+        if (!((Object) this instanceof ServerPlayer p)) return;
+        var chunks = p.serverLevel().getChunkSource();
+        for (int x = p.getBlockX() - 2 >> 4; x <= p.getBlockX() + 2 >> 4; x++) for (int z = p.getBlockZ() - 2 >> 4; z <= p.getBlockZ() + 2 >> 4; z++)
+            if (chunks.getChunkNow(x, z) == null) { ci.cancel(); return; }
     }
 }

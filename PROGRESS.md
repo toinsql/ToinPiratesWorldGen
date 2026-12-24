@@ -2001,3 +2001,10 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Baratiê:** 40 clientes, 6 cozinheiros e 6 garçons; pedido pago, cozinha e prato na mesa em cerca de 30 s. Garçom levava até seis minutos para começar a servir; corrigido.
 - **Japão:** 60 moradores em volta, 16 altares, 65 placas, nenhum baú sem saque. **Real Dominada:** cidade inteira; a peça `dominada_memorial` agora sempre acha lugar.
 - **Partículas no mínimo** (opção do autor) apagavam vento e efeitos nossos; corrigido.
+- **Guardas e prisão:** a Cidade de Ouro prende de verdade (guarda dourado derruba, carrega e tranca); no Reino, só com cabeça a prêmio alta; preso não apanha; a cela fica na cidade, sem mato na frente. Vida do guarda que carrega e plaquinhas de outros mods não aparecem mais por cima.
+- **Reino Central:** os dois portos nascem em menos de um minuto, venha a pessoa de onde vier (armador, carpinteiro, doca e navios à venda).
+- **Céu:** nuvens abaixo das ilhas; nuvens somem também debaixo d'água.
+- **Eventos:** os sete tipos começam e terminam no Japão.
+- **Caído e morte:** rastro de sangue por onde a pessoa se arrasta, cabeça no tamanho certo, tela limpa.
+- **Defeito achado e corrigido:** `ChunkWaitMixin` respondia "não carregado" para blocos de navio desde 23/12, o que impedia furos no casco.
+- **Batalha com shader (Photon):** 18 fotos, avisos no chão, vórtice, quatro palcos e tela dos reis sem piscar.
