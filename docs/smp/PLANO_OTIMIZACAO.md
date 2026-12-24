@@ -39,6 +39,9 @@ Cada cena: 20 s parada para carregar, 10 s de medição. Guardar em `docs/smp/qa
 - Menu: 24 a 49 quadros por segundo nesta máquina quando havia um mundo aberto por trás; hoje usa fotos animadas por shader e navio de blocos em 3D.
 - Servidor: Real Dominada foi de 346 para 14,8 ms por tique (folhas caindo, seletores com NBT, aglomeração). Luta final 17 a 21 ms.
 - Primeira visita a uma ilha: pior atraso de 11,5 s (Reino), as outras 2 a 5 s. O preparo antecipado (`SmpForesight`, `SmpGround`) já existe.
+- **Medido em 24/12, 5h (roteiro tC, distância 12):** chegar por teleporte aos Pequeninos parou o servidor por 26,9 s, ao Japão por 22,8 s e à Real Dominada por 14,2 s. Prioridade 1 do servidor: um servidor pago derruba o jogo por muito menos. Suspeitos: planos de vilas e vilarejos (`SmpLife.settle`, `hamlets`), clareiras (`SmpClearings`, `SmpRouteHeights`) e leitura de altura feita na linha principal.
+- O jogo de teste ocupa 8,7 GB de memória real com `-Xmx6g`, distância 8 a 12.
+- O jogo do autor usa partículas no mínimo e gráficos rápidos. Nossos efeitos que informam ignoram o mínimo (`FbShow`), então o corte por distância e quantidade tem que ser nosso.
 - Causas de parada do servidor já achadas uma vez e que podem existir em outros pontos: leitura de bloco em chunk não gerado (`hasChunk` mente), geração pedindo chunk pronto, planejador medindo milhares de colunas.
 - Nossos desenhos que rodam em todo quadro: nuvens próprias (`nuvem.fsh`), céu e horizonte (`celeste`, `horizonte`), terra distante (`SmpLod*`), silhuetas (`SmpSkyline`), fumaça do vulcão, `FbInk` (pegadas, sinais, sangue), HUD, minimapa, trilhas de som.
 - Nossos laços de servidor: moradores (`SmpNpcs`, `SmpHomes`, `SmpLife`), guardas, clima (`SmpClimate`), eventos, recados, navios (`FbShips`, `FbTrust`, `FbJets`), encontros, estoque dos baús.
