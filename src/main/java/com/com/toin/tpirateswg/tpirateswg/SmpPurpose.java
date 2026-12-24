@@ -353,7 +353,7 @@ final class SmpPurpose {
     }
 
     @SubscribeEvent static void walk(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 7 || player.isSpectator() || !player.isAlive()) return;
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 7 || player.isSpectator() || !player.isAlive() || FbPerson.of(player).jailed()) return;
         var level = player.serverLevel();
         var here = at(level, player.blockPosition());
         var id = player.getUUID();

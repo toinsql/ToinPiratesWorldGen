@@ -107,6 +107,11 @@ final class FbRemoteQa {
                 log("estado fps " + mc.getFps() + " mspt " + (s == null ? "?" : s.getAverageTickTimeNanos() / 1_000_000f) + " chunks " + (s == null ? "?" : s.overworld().getChunkSource().getLoadedChunksCount()) + " entidades " + n
                     + " em " + (p == null ? "?" : p.blockPosition() + " chao " + l.getBlockState(p.blockPosition().below()) + " vida " + p.getHealth()) + " " + kinds.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(14).toList());
             }
+            case "soltos" -> {
+                var s = mc.getSingleplayerServer(); var kinds = new java.util.HashMap<String, Integer>();
+                if (s != null) for (var en : s.overworld().getAllEntities()) if (en instanceof net.minecraft.world.entity.item.ItemEntity it) kinds.merge(it.getItem().getItem() + " y" + (it.getBlockY() / 10 * 10), 1, Integer::sum);
+                log("soltos " + kinds.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(24).toList());
+            }
             case "caindo" -> {
                 // De onde vem o que despenca: amostra com o bloco e o que ha em volta.
                 var s = mc.getSingleplayerServer();

@@ -126,7 +126,7 @@ final class FbPatio {
             case "reri" -> { FbMoney.pay(p, 100_000, "Pátio de testes"); yield null; }
             case "cair" -> { p.setHealth(1); p.hurt(l.damageSources().magic(), 40); yield null; }
             case "levantar" -> { FbPrison.free(p); FbFall.alive(p, FbPerson.LIVES); p.setHealth(p.getMaxHealth()); yield "Inteiro de novo, com 5 vidas."; }
-            case "prender" -> { remember(p); order(p, "pirates tp ilha_dos_campos"); jail(p, 0); yield "Aguarde: a guarda está procurando um lugar para a sua cela."; }
+            case "prender" -> { remember(p); var from = p.position(); order(p, "pirates tp ilha_dos_campos"); arrive(p, from, 0); yield "Aguarde: a guarda está procurando um lugar para a sua cela."; }
             case "chefe" -> { var m = EntityType.RAVAGER.spawn(l, ahead(p), MobSpawnType.COMMAND); if (m != null) { var hp = m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH); if (hp != null) hp.setBaseValue(220); m.setHealth(220); } yield "Sobreviva. A trilha entra quando ele olhar para você."; }
             case "limpar" -> { int n = 0; for (var x : l.getEntitiesOfClass(LivingEntity.class, new AABB(p.blockPosition()).inflate(90), x -> !(x instanceof ServerPlayer))) { x.discard(); n++; } yield n + " removidos."; }
             case "fruta" -> { var s = FbPowers.loose(p, 1); if (!s.isEmpty()) FbTheft.give(p, s); yield s.isEmpty() ? "Nenhuma fruta livre neste mundo." : "Coma para ganhar o poder."; }
@@ -300,12 +300,20 @@ final class FbPatio {
     }
 
     /** Espera a ilha carregar e tenta algumas vezes achar chao plano para a cela. */
+    /** A viagem termina quando a ilha esta pronta; so entao vale procurar lugar para a cela. */
+    private static void arrive(ServerPlayer p, net.minecraft.world.phys.Vec3 from, int n) {
+        later(p.serverLevel(), 20, () -> {
+            if (p.hasDisconnected()) return;
+            if (p.position().distanceTo(from) > 200) jail(p, 0); else if (n < 180) arrive(p, from, n + 1);
+        });
+    }
+
     private static void jail(ServerPlayer p, int n) {
         later(p.serverLevel(), 60, () -> {
             if (p.hasDisconnected()) return;
             String why = FbPrison.arrest(p);
             if (why == null) return;
-            if (n < 5) jail(p, n + 1); else FbRoles.tell(p, why);
+            if (n < 12) jail(p, n + 1); else FbRoles.tell(p, why);
         });
     }
 }

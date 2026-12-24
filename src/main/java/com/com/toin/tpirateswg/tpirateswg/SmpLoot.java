@@ -39,6 +39,26 @@ final class SmpLoot extends LootModifier {
     }
 
     @Override protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
+        var out = change(loot, context);
+        if (CHEST.matcher(context.getQueriedLootTableId().getPath()).find()) coins(out);
+        return out;
+    }
+
+    /** Dinheiro achado em bau e Reri: uma barra de ouro na mao de um comerciante valeria uma fortuna. */
+    private static void coins(List<ItemStack> loot) {
+        int sum = 0;
+        for (var it = loot.iterator(); it.hasNext();) {
+            var s = it.next();
+            int each = s.is(net.minecraft.world.item.Items.GOLD_NUGGET) ? 4 : s.is(net.minecraft.world.item.Items.GOLD_INGOT) || s.is(net.minecraft.world.item.Items.RAW_GOLD) ? 36 : s.is(net.minecraft.world.item.Items.GOLD_BLOCK) ? 324
+                    : s.is(net.minecraft.world.item.Items.EMERALD) ? 30 : s.is(net.minecraft.world.item.Items.EMERALD_BLOCK) ? 270 : 0;
+            if (each == 0) continue;
+            sum += each * s.getCount();
+            it.remove();
+        }
+        if (sum > 0) loot.add(FbMoney.of(sum));
+    }
+
+    private ObjectArrayList<ItemStack> change(ObjectArrayList<ItemStack> loot, LootContext context) {
         var origin = context.getParamOrNull(LootContextParams.ORIGIN);
         if (origin != null && context.getLevel().getChunkSource().getGenerator() instanceof NaturalChunkGenerator g) lost(loot, context, g, (int) Math.floor(origin.x), (int) Math.floor(origin.z));
         if (loot.isEmpty() || origin == null || !filtered(context.getQueriedLootTableId())
