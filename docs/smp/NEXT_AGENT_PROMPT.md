@@ -1,3 +1,10 @@
+**23/12/2026 · CORREÇÃO DE BUGS E ACABAMENTO · em `codex/principal-ceu-inferno`, sem push e sem versão nova publicada.** Pedido literal em `docs/smp/PEDIDO_CORRECOES.md`, decisões e provas nas entradas de 23/12 de DECISIONS.md e PROGRESS.md.
+- **Pátio de Testes do autor:** `/teste` no jogo (`FbPatio`). `/teste voltar` devolve a pessoa.
+- **Teste do principal:** jogo final com o JAR em `tmp-principal/real`, dirigido por um roteiro de texto (`-Dtpirateswg.roteiro=arquivo`, ordens em `FbRemoteQa`). Fecha sozinho. Esperar 15 s sem nenhum Minecraft aberto antes de abrir. Heap de 6 GB: com 8 GB o computador do autor (16 GB) usa o disco como memória e as medidas de lag não valem.
+- **Chegada em ilha nova:** `ChunkWaitMixin`, `SmpGround`, `SmpForesight`. Não voltar a ler chunk que ainda não existe na linha principal.
+- **Menu:** `FbMenu.cruise` desenha o navio em 3D rumo à ilha; `horizonte.fsh` é o quadro do livro.
+- **Falta:** ver PROGRESS. Publicar só com ordem do autor. O C: do autor vive cheio.
+
 **23/12/2026 · FLOODBORN (Horizonte e progressão) · IMPLEMENTADO E PUBLICADO EM https://github.com/toinsql/FLOODBORN.** Pedido literal em `docs/smp/PEDIDO_HORIZONTE.md`, plano e respostas em `docs/smp/HORIZONTE_PLANO.md`. Todo o código novo começa por `Fb*`. O que foi testado e o que falta está no fim do PROGRESS.md.
 - **Porte do SPMovesets:** projeto separado em `F:/Minecraft/PiratesWorldGen/spmovesets-port/` (git próprio), com autorização informada pelo autor.
 - **Pacote público:** `F:/Minecraft/PiratesWorldGen/FLOODBORN/`. `python tools/fb_pacote.py montar <pasta>` lê a instância do Prism e refaz o manifesto; `publicar` envia. O atualizador fica em `pacote/atualizador/`.

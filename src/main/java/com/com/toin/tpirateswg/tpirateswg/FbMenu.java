@@ -53,7 +53,9 @@ final class FbMenu {
     private static com.mojang.blaze3d.pipeline.TextureTarget frame;
     private static com.mojang.blaze3d.pipeline.TextureTarget sheet, deck, echo;
     /** Visto de tras, em tres quartos: a proa vai para longe e para a esquerda, rumo a ilha. O destino fica sempre a frente. */
-    static float TURN = -146;
+    static float TURN = -162;
+    /** So para teste: forca a noite (0) ou a tarde (1). */
+    static int force = -1;
     private static final int SW = 1280, SH = 1080, ROW = 860;
     private static final long BORN = System.nanoTime();
     /** Quem segura Shift ao abrir o menu ve o do jogo, para mexer em mundos antigos. */
@@ -167,7 +169,7 @@ final class FbMenu {
     private static final String[] HOURS = {"menu_mar_noite", "menu_mar"};
 
     /** O mar do menu acompanha o relogio de quem joga. */
-    private static int clock() { int h = java.time.LocalTime.now().getHour(); return h >= 20 || h < 5 ? 0 : 1; }
+    private static int clock() { if (force >= 0) return force; int h = java.time.LocalTime.now().getHour(); return h >= 20 || h < 5 ? 0 : 1; }
 
     static void backdrop(GuiGraphics g, double mx, double my, float light, float dark) {
         var mc = Minecraft.getInstance();

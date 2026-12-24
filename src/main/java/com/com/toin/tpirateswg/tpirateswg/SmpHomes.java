@@ -58,10 +58,12 @@ final class SmpHomes {
         double d = m.position().distanceTo(home.getBottomCenter());
         float pace = rain && !night ? .75f : .55f;
         if (m instanceof Villager v) {
-            if (d > 2.2) v.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(home, pace, 1));
+            if (d > .9) v.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(home, pace, 0));
             else { v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET); v.getNavigation().stop(); }
-        } else if (d > 1.8) m.getNavigation().moveTo(home.getX() + .5, home.getY(), home.getZ() + .5, pace);
+        } else if (d > .9) m.getNavigation().moveTo(home.getX() + .5, home.getY(), home.getZ() + .5, pace);
         // Longe demais para o caminho do jogo, e ninguem olhando: chega de uma vez.
+        // Parado na soleira, com um movel ou degrau no caminho: da o ultimo passo para dentro.
+        if (d > .9 && d < 5 && beat % 200 == 0 && !roofed(level, m.blockPosition()) && level.getNearestPlayer(m, 9) == null) m.teleportTo(home.getX() + .5, home.getY(), home.getZ() + .5);
         if (d > 48 && beat % 400 == 0 && level.getNearestPlayer(m, 40) == null) m.teleportTo(home.getX() + .5, home.getY(), home.getZ() + .5);
     }
 

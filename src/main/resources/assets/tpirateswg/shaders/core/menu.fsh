@@ -83,13 +83,13 @@ void main() {
         // Esteira: nasce na popa e abre em V na direcao de quem olha. Contas no plano do mar, em tamanhos de navio.
         vec2 e = p - foot;
         float z = 1.3 * 0.135 / max(0.135 - e.y, 0.02);
-        vec2 at = vec2(e.x * z / 1.183, 1.3 - z), bow = vec2(-0.559, -0.829);
+        vec2 at = vec2(e.x * z / 1.183, 1.3 - z), bow = vec2(-0.309, -0.951);
         float back = -dot(at, bow) - 0.36, side = abs(at.x * bow.y - at.y * bow.x);
         if (Fade.z > 0.5 && back > 0.0) {
             float arm = 0.075 + back * 0.30, lace = noise(vec2(side * 34.0, back * 13.0 - Time * 1.5)) * 0.6 + noise(vec2(side * 80.0 + 9.0, back * 31.0 - Time * 2.6)) * 0.4;
             float edge = exp(-abs(side - arm) / (0.016 + back * 0.045)), churn = smoothstep(arm, 0.0, side) * exp(-back * 2.6);
             float wake = (edge * 0.8 * exp(-back * 1.5) + churn) * smoothstep(0.30, 0.72, lace) * smoothstep(0.0, 0.05, back);
-            c = mix(c, hour(vec3(0.42, 0.50, 0.66), vec3(0.96, 0.84, 0.76), vec3(1.0)), clamp(wake, 0.0, 1.0) * 0.62);
+            c = mix(c, hour(vec3(0.42, 0.50, 0.66), vec3(0.96, 0.84, 0.76), vec3(1.0)), clamp(wake, 0.0, 1.0) * 0.72);
         }
         // Reflexo do casco, quebrado pela onda: perto fica nitido, longe se desfaz.
         vec2 q = p - foot;
@@ -102,9 +102,9 @@ void main() {
     if (down > 0.0) {
         // Espuma so onde o casco encosta no mar: navio logo acima, reflexo logo abaixo.
         float lap = 0.5 + 0.5 * noise(vec2(p.x * 60.0, Time * 1.6));
-        float touch = ship(q + vec2(0.0, 0.004 + 0.010 * lap)).a * mirror(q - vec2(0.0, 0.004)).a * (1.0 - s.a);
+        float touch = smoothstep(0.42, 0.85, lap) * ship(q + vec2(0.0, 0.003 + 0.009 * lap)).a * mirror(q - vec2(0.0, 0.004)).a * (1.0 - s.a);
         float splash = s.a * (1.0 - ship(q - vec2(0.0, 0.007 * lap)).a) * mirror(q - vec2(0.0, 0.010)).a;
-        c = mix(c, hour(vec3(0.40, 0.46, 0.60), vec3(0.93, 0.84, 0.78), vec3(0.96, 0.99, 1.0)), clamp(touch * 0.70, 0.0, 1.0));
+        c = mix(c, hour(vec3(0.40, 0.46, 0.60), vec3(0.93, 0.84, 0.78), vec3(0.96, 0.99, 1.0)), clamp(touch * 0.55, 0.0, 1.0));
         s.a *= 1.0 - 0.6 * splash;
     }
     // Contraluz: o lado do sol acende, o resto fica na sombra azulada do fim da tarde.

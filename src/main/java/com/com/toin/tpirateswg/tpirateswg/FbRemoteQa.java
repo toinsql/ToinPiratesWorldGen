@@ -121,6 +121,13 @@ final class FbRemoteQa {
             case "moradores" -> { var s = mc.getSingleplayerServer(); var at = mc.player.position(); s.execute(() -> log(SmpHomes.census(s.overworld(), at) + " hora " + s.overworld().getDayTime() % 24000)); }
             case "musica" -> log("musica " + FbScore.playing());
             case "quebra" -> { if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult h) { log("quebra " + h.getBlockPos().toShortString() + " " + mc.level.getBlockState(h.getBlockPos()).getBlock()); var s = mc.getSingleplayerServer(); s.execute(() -> s.getPlayerList().getPlayers().getFirst().gameMode.destroyBlock(h.getBlockPos())); } }
+            case "hora_menu" -> FbMenu.force = Integer.parseInt(v);
+            case "encosta" -> { var s = mc.getSingleplayerServer(); s.execute(() -> {
+                // Leva a pessoa ate a jangada mais proxima, de frente para ela, e diz onde a jangada esta.
+                var me = s.getPlayerList().getPlayers().getFirst(); var l = s.overworld(); org.joml.Vector3dc at = null; double best = 1e9;
+                for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var q = sub.logicalPose().position(); double d = me.distanceToSqr(q.x(), q.y(), q.z()); if (d < best) { best = d; at = new org.joml.Vector3d(q); } }
+                log("jangada " + (at == null ? "nenhuma" : String.format(java.util.Locale.ROOT, "%.2f %.2f %.2f distancia %.1f", at.x(), at.y(), at.z(), Math.sqrt(best))));
+                if (at != null && v.equals("ir")) { double x = at.x() + 4.2, z = at.z(); int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z)); me.teleportTo(l, x, Math.max(y, at.y() - 1), z, 90, 25); } }); }
             case "ajuste" -> { var p = v.split(" "); for (int i = 0; i + 1 < p.length; i += 2) FbPose.T[Integer.parseInt(p[i])] = Float.parseFloat(p[i + 1]); }
             case "gesto" -> { var p = v.split(" "); FbPose.act(mc.player.getUUID(), p[0], Integer.parseInt(p[1])); }
             case "vulcao" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var c = ((NaturalChunkGenerator) s.overworld().getChunkSource().getGenerator()).naturalBiomes().chart(); var a = SmpVolcanoGate.a0(c); log("vulcao " + a + " inferno " + SmpVolcanoGate.b0(c));
