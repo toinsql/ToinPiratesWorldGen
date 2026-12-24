@@ -114,7 +114,10 @@ record SmpPorts(String id, int kind, String theme, String layout, String landmar
     }
 
     static int kind(String id){return IDS.getOrDefault(id,0);}
-    static SmpPorts get(int k){return k<=-30?INDEX.get(k):null;}
+    /** Perguntado em cada bloco do relevo: a posicao na lista e o proprio numero. */
+    private static final SmpPorts[] BY_KIND=new SmpPorts[1-INDEX.keySet().stream().mapToInt(Integer::intValue).min().orElse(0)];
+    static {INDEX.forEach((k,p)->BY_KIND[-k]=p);}
+    static SmpPorts get(int k){return k<=-30 && -(long)k<BY_KIND.length?BY_KIND[-k]:null;}
     Block counterBlock() {
         return marketBlock==null ? FLETCHING_TABLE :
                 BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(marketBlock)).orElseThrow();

@@ -55,7 +55,8 @@ final class NaturalIslands {
 
     private Island classicOwner(int x, int z) {
         var cached = lastColumn.get();
-        if (cached.owner != null && cached.x == x && cached.z == z) return cached.owner;
+        int slot = (x & 31) << 5 | z & 31;
+        if (cached.owner[slot] != null && cached.x[slot] == x && cached.z[slot] == z) return cached.owner[slot];
         int cellX = Math.floorDiv(x, IslandMath.CELL_SIZE);
         int cellZ = Math.floorDiv(z, IslandMath.CELL_SIZE);
         var neighborhood = lastNeighborhood.get();
@@ -81,19 +82,28 @@ final class NaturalIslands {
                 owner = candidate;
             }
         }
-        cached.x = x;
-        cached.z = z;
-        cached.owner = owner;
+        cached.x[slot] = x;
+        cached.z[slot] = z;
+        cached.owner[slot] = owner;
+        cached.inside[slot] = best > -120 ? best : owner.interior(x, z);
         return owner;
+    }
+
+    /** cellAt(x, z).interior(x, z), aproveitando a conta que achou o dono. */
+    double interiorAt(int x, int z) {
+        var owner = cellAt(x, z);
+        if (!classic) return owner.interior(x, z);
+        return lastColumn.get().inside[(x & 31) << 5 | z & 31];
     }
 
     private record Neighborhood(int x, int z, Island base, Island[] islands) {}
     private static final Island empty = new Island(0,0,0,0,2,false,0,0,1,1,0,0,0);
 
+    /** As ultimas colunas pedidas: o relevo passa pelas 256 do chunk em cada altura. */
     private static final class ColumnOwner {
-        int x;
-        int z;
-        Island owner;
+        final int[] x = new int[1024], z = new int[1024];
+        final double[] inside = new double[1024];
+        final Island[] owner = new Island[1024];
     }
 
     Island cell(int cellX, int cellZ) {

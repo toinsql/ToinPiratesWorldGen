@@ -130,6 +130,20 @@ public final class NaturalChunkGenerator extends NoiseBasedChunkGenerator {
         return CODEC;
     }
 
+    /** Buscas que nao acharam nada: o mundo nao muda, entao repetir perto dali daria o mesmo e pararia o servidor de novo. */
+    private final java.util.Set<String> nowhere = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    @Override
+    public com.mojang.datafixers.util.Pair<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.Structure>> findNearestMapStructure(net.minecraft.server.level.ServerLevel level,
+            net.minecraft.core.HolderSet<net.minecraft.world.level.levelgen.structure.Structure> wanted, BlockPos from, int radius, boolean fresh) {
+        if (source.chart() == null) return super.findNearestMapStructure(level, wanted, from, radius, fresh);
+        String key = wanted.stream().map(h -> h.unwrapKey().map(k -> k.location().toString()).orElse("?")).sorted().toList() + " " + (from.getX() >> 9) + " " + (from.getZ() >> 9) + " " + radius + fresh;
+        if (nowhere.contains(key)) return null;
+        var found = super.findNearestMapStructure(level, wanted, from, radius, fresh);
+        if (found == null) nowhere.add(key);
+        return found;
+    }
+
     @Override
     public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structures, RandomState random, long seed) {
         source.initialize(seed);

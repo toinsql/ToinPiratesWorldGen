@@ -311,7 +311,7 @@ public final class NaturalBiomeSource extends BiomeSource {
             var district = SmpPorts.get(island.biomeIndex());
             if (district != null && district.offshoreVessel()) return -96;
         }
-        double vanilla = island.interior(x, z);
+        double vanilla = layout.interiorAt(x, z);
         if (terrain.isEmpty()) return vanilla;
         double paint = terrainPaint(x, z);
         if (paint == 0) return vanilla;

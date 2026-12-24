@@ -114,6 +114,14 @@ final class FbRemoteQa {
             case "abre" -> { mc.options.pauseOnLostFocus = false; if (mc.getOverlay() != null || !(mc.screen instanceof FbMenuScreen)) { TODO.addFirst("abre " + v); wait = 20; pass(mc); return; } wait = 40; mc.tell(() -> mc.createWorldOpenFlows().openWorld(v, () -> log("nao abriu"))); }
             case "conecta" -> { mc.options.pauseOnLostFocus = false; if (mc.getOverlay() != null || !(mc.screen instanceof FbMenuScreen)) { TODO.addFirst("conecta " + v); wait = 20; pass(mc); return; } wait = 40; mc.tell(() -> net.minecraft.client.gui.screens.ConnectScreen.startConnecting(mc.screen, mc, net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(v), new net.minecraft.client.multiplayer.ServerData("teste", v, net.minecraft.client.multiplayer.ServerData.Type.OTHER), false, null)); }
             case "espera" -> wait = Integer.parseInt(v);
+            // Servidor dedicado: cria ou digita a senha de teste, como a pessoa faria. So existe com o roteiro ligado.
+            case "senha" -> {
+                if (!(mc.screen instanceof FbLoginScreen s)) { TODO.addFirst(op); wait = 10; pass(mc); return; }
+                for (char c : v.toCharArray()) s.charTyped(c, 0);
+                s.keyPressed(258, 0, 0);
+                for (char c : v.toCharArray()) s.charTyped(c, 0);
+                s.keyPressed(257, 0, 0); wait = 40;
+            }
             case "dentro" -> { if (mc.player == null || mc.level == null) { TODO.addFirst(op); wait = 10; } }
             case "cmd" -> mc.player.connection.sendCommand(v);
             case "op" -> { var s = mc.getSingleplayerServer(); s.execute(() -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), v)); }
@@ -125,6 +133,7 @@ final class FbRemoteQa {
             case "slot" -> mc.player.getInventory().selected = Integer.parseInt(v);
             case "tecla" -> { var p = v.split(" "); if (v.equals("key.attack 1")) mc.mouseHandler.grabMouse(); for (KeyMapping k : mc.options.keyMappings) if (k.getName().equals(p[0])) { if (p.length > 1) k.setDown(p[1].equals("1")); else KeyMapping.click(k.getKey()); } }
             case "fecha" -> { if (mc.screen != null) mc.screen.onClose(); }
+            case "opcoes" -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options));
             case "tela" -> log("tela " + mc.screen + (mc.screen == null ? "" : " " + mc.screen.getTitle().getString()));
             case "botao" -> { for (var w : java.util.List.copyOf(mc.screen.children())) if (w instanceof net.minecraft.client.gui.components.AbstractButton b && b.getMessage().getString().matches(v)) { b.onPress(); break; } }
             case "clique" -> { var p = v.split(" "); double x = Double.parseDouble(p[0]) * mc.screen.width, y = Double.parseDouble(p[1]) * mc.screen.height; mc.screen.mouseClicked(x, y, 0); mc.screen.mouseReleased(x, y, 0); }

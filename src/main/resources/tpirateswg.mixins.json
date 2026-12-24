@@ -55,7 +55,13 @@
     "ChartCostMixin",
     "ChartSightMixin",
     "SafeDiceMixin",
-    "FarRestMixin"
+    "FarRestMixin",
+    "MagnetScanMixin",
+    "OffersOnDemandMixin",
+    "SurfaceContextMixin",
+    "SurfaceBiomeMixin",
+    "SurfaceTestMixin",
+    "SurfaceSequenceMixin"
   ],
   "client": [
     "BackSlotScreenMixin",

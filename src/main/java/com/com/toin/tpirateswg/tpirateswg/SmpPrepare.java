@@ -40,34 +40,43 @@ final class SmpPrepare {
     private static final TicketType<ChunkPos> HOLD = TicketType.create("tpirateswg_preparo", Comparator.comparingLong(ChunkPos::toLong), 400);
     private static final List<String> SEAS = List.of("salmoura", "larimar", "heliotropio", "americio", "selenio", "ceu", "inferno");
     /** Folga em volta da ilha: a vista de quem chega ja nasce pronta. */
-    private static final int ROOM = 160, WIDE = 6, MOST = 96;
+    private static final int ROOM = 160, WIDE = 6, MOST = 128, BAND = 48;
     private static final long FREE_DISK = 2L << 30;
 
     /** ilha: a b centro e c raio. rota: a b ate c d. agua: canto a b ate canto c d. Tudo em chunks. */
     private record Job(char kind, String id, int a, int b, int c, int d) {
         long steps() {
-            return switch (kind) { case 'i' -> (2L * c + 1) * (2L * c + 1); case 'r' -> (Math.max(Math.abs(c - a), Math.abs(d - b)) + 1L) * (2 * WIDE + 1); default -> (c - a + 1L) * (d - b + 1L); };
+            return switch (kind) { case 'i' -> 1 + strips(2 * c + 1, 2 * c + 1); case 'r' -> (Math.max(Math.abs(c - a), Math.abs(d - b)) + 1L) * (2 * WIDE + 1); default -> strips(c - a + 1, d - b + 1); };
         }
         /** Quantos chunks de verdade ha no trabalho. */
-        long chunks() { return kind == 'i' ? Math.round(Math.PI * (c + .5) * (c + .5)) : steps(); }
+        long chunks() { return kind == 'i' ? Math.round(Math.PI * (c + .5) * (c + .5)) : kind == 'r' ? steps() : (c - a + 1L) * (d - b + 1L); }
+
+        private static long strips(int w, int h) { return (w + BAND - 1L) / BAND * BAND * h; }
+        /**
+         * Vai e volta em faixas largas. Um chunk so nasce com os vizinhos na memoria, e na faixa eles ainda estao la;
+         * em caracol cada volta relia do disco tudo o que a anterior tinha guardado.
+         */
+        private static ChunkPos strip(long n, int x0, int z0, int w, int h) {
+            long band = n / ((long) BAND * h), left = n % ((long) BAND * h);
+            int x = (int) (band * BAND + left % BAND), z = (int) (left / BAND);
+            return x >= w ? null : new ChunkPos(x0 + x, z0 + (band % 2 == 0 ? z : h - 1 - z));
+        }
         /** Nulo quando o passo cai fora do desenho. */
         ChunkPos at(long n) {
             if (kind == 'i') {
-                // Caracol do centro para fora: o plano da ilha nasce primeiro e os vizinhos ja estao prontos.
+                // O meio primeiro: o plano da ilha nasce dele.
                 if (n == 0) return new ChunkPos(a, b);
-                int ring = (int) Math.ceil((Math.sqrt(n + 1) - 1) / 2);
-                long left = n - (2L * ring - 1) * (2L * ring - 1);
-                int side = (int) (left / (2L * ring)), go = (int) (left % (2L * ring)), x, z;
-                switch (side) { case 0 -> { x = ring; z = -ring + 1 + go; } case 1 -> { x = ring - 1 - go; z = ring; } case 2 -> { x = -ring; z = ring - 1 - go; } default -> { x = -ring + 1 + go; z = -ring; } }
-                return (long) x * x + (long) z * z > (c + .5) * (c + .5) ? null : new ChunkPos(a + x, b + z);
+                var at = strip(n - 1, a - c, b - c, 2 * c + 1, 2 * c + 1);
+                if (at == null || at.x == a && at.z == b) return null;
+                long x = at.x - a, z = at.z - b;
+                return x * x + z * z > (c + .5) * (c + .5) ? null : at;
             }
             if (kind == 'r') {
                 int len = Math.max(Math.abs(c - a), Math.abs(d - b)), step = (int) (n / (2 * WIDE + 1)), off = (int) (n % (2 * WIDE + 1)) - WIDE;
                 int x = a + (len == 0 ? 0 : Math.round((c - a) * (step / (float) len))), z = b + (len == 0 ? 0 : Math.round((d - b) * (step / (float) len)));
                 return Math.abs(c - a) >= Math.abs(d - b) ? new ChunkPos(x, z + off) : new ChunkPos(x + off, z);
             }
-            int w = c - a + 1;
-            return new ChunkPos(a + (int) (n % w), b + (int) (n / w));
+            return strip(n, a, b, c - a + 1, d - b + 1);
         }
     }
     private record Flight(ChunkPos at, int job, long step, int since) {}
@@ -196,7 +205,7 @@ final class SmpPrepare {
     }
 
     private static String size(MinecraftServer server, List<Job> all) {
-        long n = all.stream().mapToLong(Job::chunks).sum(), each = disk == null || disk[1] < 200 ? 9000 : disk[0] / disk[1], room = room(server);
+        long n = all.stream().mapToLong(Job::chunks).sum(), each = disk == null || disk[1] < 2000 ? 17_000 : disk[0] / disk[1], room = room(server);
         return String.format(Locale.ROOT, "%d ilhas e %d trechos de mar, %,d chunks, cerca de %s em disco (livre: %s)%s.", all.stream().filter(j -> j.kind == 'i').count(), all.stream().filter(j -> j.kind != 'i').count(), n, bytes(n * each), bytes(room),
                 speed() > 0 ? ", " + time((long) (n / speed())) + " no ritmo atual" : "");
     }
@@ -235,7 +244,7 @@ final class SmpPrepare {
                     size += f.length();
                     var head = new byte[4096];
                     f.readFully(head);
-                    for (int i = 0; i < 4096; i += 4) if ((head[i] | head[i + 1] | head[i + 2] | head[i + 3]) != 0) n++;
+                    for (int i = 0; i < 4096; i += 4) if ((head[i + 3] & 255) >= 3) n++; // os menores sao vizinhos pela metade
                 } catch (IOException ignored) { }
             } catch (IOException e) { LogUtils.getLogger().warn("[floodborn] preparo: {}", e.toString()); }
             disk = new long[]{size, n};
@@ -291,14 +300,26 @@ final class SmpPrepare {
         }
     }
 
+    /** Parte da memoria que sobrou ocupada depois da ultima limpeza do Java. */
+    private static double live() {
+        long when = -1, used = 0;
+        for (var b : java.lang.management.ManagementFactory.getGarbageCollectorMXBeans()) if (b instanceof com.sun.management.GarbageCollectorMXBean g && g.getLastGcInfo() != null && g.getLastGcInfo().getEndTime() > when) {
+            var info = g.getLastGcInfo(); when = info.getEndTime(); used = 0;
+            for (var u : info.getMemoryUsageAfterGc().entrySet()) if (HEAP.contains(u.getKey())) used += u.getValue().getUsed();
+        }
+        return used / (double) Runtime.getRuntime().maxMemory();
+    }
+    private static final java.util.Set<String> HEAP = java.lang.management.ManagementFactory.getMemoryPoolMXBeans().stream().filter(p -> p.getType() == java.lang.management.MemoryType.HEAP).map(java.lang.management.MemoryPoolMXBean::getName).collect(java.util.stream.Collectors.toSet());
+
     /** Uma vez por segundo: acelera devagar, freia depressa. */
     private static void hold(MinecraftServer server, ServerLevel l) {
         double ms = server.getAverageTickTimeNanos() / 1e6;
-        var r = Runtime.getRuntime();
-        double used = (r.totalMemory() - r.freeMemory()) / (double) r.maxMemory();
-        brake = ms > 35 ? "esperando o servidor respirar" : used > .9 ? "esperando memória" : l.getChunkSource().getLoadedChunksCount() > 9000 ? "guardando chunks no disco" : "";
+        double used = live();
+        brake = ms > 35 ? "esperando o servidor respirar" : l.getChunkSource().getLoadedChunksCount() > 9000 ? "guardando chunks no disco" : "";
         if (clock++ % 15 == 0 && room(server) < FREE_DISK) { running = false; brake = ""; save(server); String text = "Preparo parado em " + percent() + ": menos de 2 GB livres no disco."; LogUtils.getLogger().warn("[floodborn] {}", text); for (var p : server.getPlayerList().getPlayers()) if (p.hasPermissions(2)) p.sendSystemMessage(Component.literal(text)); return; }
         int top = server.getPlayerCount() > 0 ? MOST / 2 : MOST;
+        // Falta de memoria so segura o passo: parado de vez, o Java nunca limparia o lixo e a espera nao acabaria.
+        if (used > .85) { rate = 6; return; }
         rate = !brake.isEmpty() || ms > 28 ? Math.max(6, rate * .7f) : Math.min(top, rate + (ms < 20 ? 3 : 1));
     }
 
