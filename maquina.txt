@@ -1,5 +1,5 @@
-Mem:           15983       12778         186          52        3414        3204
- 10:51:22 up 5 min,  0 users,  load average: 8.50, 4.24, 1.71
-[10:51:22] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: -680, 34, -112)
-[10:51:22] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: -674, 34, -105)
-[10:51:22] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: -681, 34, -98)
+Mem:           15983       12762         300          52        3316        3220
+ 10:51:57 up 5 min,  0 users,  load average: 9.83, 4.99, 2.05
+[10:51:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
+[10:51:52] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2009ms or 40 ticks behind
+[10:51:54] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class net.minecraft.client.renderer.SpriteCoordinateExpander does not support optimized vertex writing code paths, which may cause reduced rendering performance
