@@ -67,9 +67,8 @@ final class FbStage {
         var blocks = l.holderLookup(Registries.BLOCK); var kinds = new ArrayList<BlockState>(); int lost = 0;
         for (var p : ship.getList("palette", 10)) { var c = (CompoundTag) p; var s = NbtUtils.readBlockState(blocks, c); if (s.isAir() && !c.getString("Name").endsWith("air")) lost++; kinds.add(s); }
         if (lost > 6) { why(lost + " blocos do navio nao existem aqui"); return false; }
-        // A vela da proa fica recolhida: aberta, ela tapa quem posa la.
         var full = new HashMap<BlockPos, Put>();
-        for (var b : ship.getList("blocks", 10)) { var c = (CompoundTag) b; var p = c.getList("pos", 3); var pos = at.offset(p.getInt(0), p.getInt(1), p.getInt(2)); var s = kinds.get(c.getInt("state")); if (!s.isAir()) full.put(pos, new Put(pos, s, c.contains("nbt") && !s.getBlock().getDescriptionId().endsWith("bowsprit") ? c.getCompound("nbt") : null)); if (s.getBlock().getDescriptionId().endsWith("deck_wheel")) wheel = pos; }
+        for (var b : ship.getList("blocks", 10)) { var c = (CompoundTag) b; var p = c.getList("pos", 3); var pos = at.offset(p.getInt(0), p.getInt(1), p.getInt(2)); var s = kinds.get(c.getInt("state")); if (!s.isAir()) full.put(pos, new Put(pos, s, c.contains("nbt") ? furled(s, c.getCompound("nbt")) : null)); if (s.getBlock().getDescriptionId().endsWith("deck_wheel")) wheel = pos; }
         // Em volta fica so mar e ceu, mesmo que ali houvesse outra coisa.
         int sea = at.getY() + DRAFT;
         for (var p : BlockPos.betweenClosed(at.offset(-2, 0, -4), at.offset(sx + 1, sy, sz + 1))) {
@@ -81,6 +80,8 @@ final class FbStage {
         base = at; where = l; return true;
     }
 
+    /** A vela da proa fica enrolada no gurupes: aberta, ela tapa quem posa la. */
+    private static CompoundTag furled(BlockState s, CompoundTag t) { if (s.getBlock().getDescriptionId().endsWith("bowsprit") && t.contains("Hung")) { t = t.copy(); t.putInt("Opening", 0); t.putInt("Target", 0); } return t; }
     private static void why(String s) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final dentro do jogo: {}", s); }
 
     private static BlockPos place(ClientLevel l, BlockPos me, int sx, int sz, int far) {
@@ -173,6 +174,15 @@ final class FbStage {
     private static void stand(Player d, double x, double y, double z, float yaw) {
         d.setPos(base.getX() + x, base.getY() + y, base.getZ() + z); d.xo = d.xOld = d.getX(); d.yo = d.yOld = d.getY(); d.zo = d.zOld = d.getZ();
         d.yBodyRot = d.yBodyRotO = d.yHeadRot = d.yHeadRotO = d.yRotO = yaw; d.setYRot(yaw); d.setXRot(-3); d.xRotO = -3; d.setOnGround(true);
+    }
+
+    /** Sem shader, um calor de sol baixo por cima da cena: so soma luz, mais forte no alto. */
+    static void glow(GuiGraphics g, int w, int h, float a) {
+        if (a <= .01f || SmpLodClient.shaderpack()) return;
+        g.flush(); RenderSystem.enableBlend(); RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE); RenderSystem.disableDepthTest(); RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
+        var m = g.pose().last().pose(); var b = com.mojang.blaze3d.vertex.Tesselator.getInstance().begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_COLOR);
+        b.addVertex(m, 0, h, 0).setColor(1, .55f, .22f, .07f * a); b.addVertex(m, w, h, 0).setColor(1, .55f, .22f, .07f * a); b.addVertex(m, w, 0, 0).setColor(1, .6f, .28f, .2f * a); b.addVertex(m, 0, 0, 0).setColor(1, .6f, .28f, .2f * a);
+        com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(b.buildOrThrow()); RenderSystem.defaultBlendFunc(); RenderSystem.enableDepthTest();
     }
 
     // ---- Troca de cena ------------------------------------------------------------------------------------------------------------------
