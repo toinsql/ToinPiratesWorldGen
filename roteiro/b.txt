@@ -208,3 +208,5 @@ foto s3
 pose base=navio navio=bf112b64 de=20481030.00,206.50,20483100.50,170.00,6.00,65.00
 espera 12
 foto s4
+navios
+velas 1
