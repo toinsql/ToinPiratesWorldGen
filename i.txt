@@ -1,0 +1,19 @@
+opcao dist 14
+op time set 11500
+vai -4477 120 17740
+espera 20
+pronto 12 300
+vulcao
+chao -4477 17700 16 8
+pose k=-4477,75,17800,180,-5,60
+espera 60
+foto vul1
+pose k=-4420,95,17760,0,0,60 alvo=-4477,70,17650
+espera 60
+foto vul2
+pose k=-4477,140,17850,0,0,60 alvo=-4477,90,17626
+espera 60
+foto vul3
+pose k=-4477,72,17690,180,0,75
+espera 60
+foto vul4
