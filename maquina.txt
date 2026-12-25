@@ -1,5 +1,5 @@
-Mem:           15983        5079        3302          51        7997       10903
- 10:48:24 up 2 min,  0 users,  load average: 2.70, 0.91, 0.33
-[10:48:21] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method mirror in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[10:48:21] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method rotate in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[10:48:22] [modloading-worker-0/WARN] [de.ry.sa.Sable/]: NOTE: Sable is loaded with Flywheel. Sable contains extensive shader overrides and a full light-storage replacement. Expect this to cause compatibility issues. If issues arise, please report them to the Sable issue tracker (https://github.com/
+Mem:           15983        8599         256          51        7523        7383
+ 10:48:59 up 2 min,  0 users,  load average: 3.94, 1.43, 0.53
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[10:48:59] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: serilum_mod_translations, mod/punchy:resourcepacks/punchy, vanilla, generated/fragmentum_layer, mod_resources, mod/sodium, mod/almanac, mod/sodium_extra, mod/parcool_compat_addon, mod/openpartiesandclai
