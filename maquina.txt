@@ -1,0 +1,8 @@
+Mem:           15983       12316        1111          57        2949        3666
+Swap:           3071           0        3071
+ 16:21:00 up 17 min,  0 users,  load average: 5.54, 5.87, 4.04
+/dev/root       145G   63G   82G  44% /
+[16:20:51] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.4 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% ConsumerEventHandler.invoke | 2% LiveWater.tick | 2% LiveWater.next | 2% EventHooks.fireLevelTickPost
+[16:20:53] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:20:56] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.4 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 1% ConsumerEventHandler.invoke | 1% RegionalSea.handler$hfp000$tpirateswg$local | 1% SmpSeaBands.tick | 1% S
+[16:20:59] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.3 s | 100% IntegratedServer.tickServer | 98% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 1% SingleThreadEventExecutor.execute0 | 1% SingleThreadEventExecutor.execute | 1% Connection.sendPacket | 1% 
