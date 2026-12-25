@@ -104,11 +104,13 @@ public final class FbTake {
         var mc = Minecraft.getInstance(); dev.ryanhcode.sable.sublevel.SubLevel best = null; double far = 1e12;
         for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(mc.level).getAllSubLevels()) {
             if (!ship.isEmpty() && !sub.getUniqueId().toString().startsWith(ship)) continue;
-            var q = sub.logicalPose().position(); double d = mc.player.distanceToSqr(q.x(), q.y(), q.z()); if (d < far) { far = d; best = sub; }
+            var q = sub.logicalPose().position(); var z = sub.getPlot().getBoundingBox(); double d = ship.isEmpty() ? -(z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1) : mc.player.distanceToSqr(q.x(), q.y(), q.z()); if (d < far) { far = d; best = sub; }
         }
         return best;
     }
 
+    /** Coordenada contada do canto do navio. */
+    private static Vec3 plot(dev.ryanhcode.sable.sublevel.SubLevel sub, Vec3 v) { var b = sub.getPlot().getBoundingBox(); return v.add(b.minX(), b.minY(), b.minZ()); }
     private static Vec3 dir(double yaw, double pitch) { double y = Math.toRadians(yaw), p = Math.toRadians(pitch); return new Vec3(-Math.sin(y) * Math.cos(p), -Math.sin(p), Math.cos(y) * Math.cos(p)); }
 
     static SmpTalkClient.Shot shot(float partial) {
@@ -120,7 +122,7 @@ public final class FbTake {
         if (!aboard) return new SmpTalkClient.Shot(at, yaw, pitch);
         var sub = hull(); if (sub == null) return null;
         var pose = ((dev.ryanhcode.sable.sublevel.ClientSubLevel) sub).renderPose(partial);
-        at = pose.transformPosition(at);
+        at = pose.transformPosition(plot(sub, at));
         var q = new Quaterniond(pose.orientation());
         var f = q.transform(j(dir(c[3], c[4]))); var u = q.transform(j(dir(c[3], c[4] - 90)));
         yaw = (float) Math.toDegrees(Math.atan2(-f.x, f.z)); pitch = (float) Math.toDegrees(-Math.asin(Math.clamp(f.y, -1, 1)));
@@ -139,7 +141,7 @@ public final class FbTake {
         var f = dir(yaw, pitch); var u0 = dir(yaw, pitch - 90); var r0 = f.cross(u0); double a = Math.toRadians(roll);
         var u = u0.scale(Math.cos(a)).add(r0.scale(Math.sin(a))); var r = r0.scale(Math.cos(a)).subtract(u0.scale(Math.sin(a)));
         for (var m : marks) {
-            var p = m; if (aboard) { var sub = hull(); if (sub != null) p = ((dev.ryanhcode.sable.sublevel.ClientSubLevel) sub).renderPose(partial).transformPosition(m); }
+            var p = m; if (aboard) { var sub = hull(); if (sub != null) p = ((dev.ryanhcode.sable.sublevel.ClientSubLevel) sub).renderPose(partial).transformPosition(plot(sub, m)); }
             var d = p.subtract(at); double z = d.dot(f);
             s.append(String.format(Locale.ROOT, " %.5f,%.5f,%.5f", .5 + d.dot(r) / z / t / wide / 2, .5 - d.dot(u) / z / t / 2, 1 / z / t / 2));
         }
