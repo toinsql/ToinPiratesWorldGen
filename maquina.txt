@@ -1,5 +1,5 @@
-Mem:           15983       12009         314          52        4056        3973
- 09:58:45 up 7 min,  0 users,  load average: 10.01, 5.96, 2.62
-[09:58:37] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2310ms or 46 ticks behind
-[09:58:37] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+Mem:           15983       12275         258          52        3846        3707
+ 09:59:22 up 8 min,  0 users,  load average: 8.34, 6.03, 2.79
 [09:58:42] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[09:58:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora 0/192
+[09:59:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora 24/192
