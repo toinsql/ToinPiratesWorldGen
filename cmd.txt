@@ -1,0 +1,18 @@
+      127  2026-10-19 12:19   shaders/world1/deferred4.fsh
+      127  2026-10-19 12:19   shaders/world1/deferred4.vsh
+       95  2026-10-19 12:19   shaders/world0/deferred4_a.csh
+      133  2026-10-19 12:19   shaders/world0/deferred4.fsh
+      133  2026-10-19 12:19   shaders/world0/deferred4.vsh
+      130  2026-10-19 12:19   shaders/world-1/deferred4.fsh
+      130  2026-10-19 12:19   shaders/world-1/deferred4.vsh
+#version 430 compatibility
+#define WORLD_OVERWORLD
+#include "/program/d4a_generate_sky_sh.csh"
+shaders/program/d4a_generate_sky_sh.csh:29:shared vec3 shared_memory[32][9];
+shaders/program/d4a_generate_sky_sh.csh:31:shared vec3 shared_memory[256][9];
+1:profile.low    = INFO=0 shadowMapResolution=1024  SHADOW_PCF !SHADOW_COLOR !SHADOW_VPS !ENTITY_SHADOWS !BLOCK_ENTITY_SHADOWS !ENVIRONMENT_REFLECTIONS SHADER_AO=SHADER_AO_SSAO !VL !AIR_FOG_COLORED_LIGHT_SHAFTS !WATER_CAUSTICS !WATER_PARALLAX !COLORED_LIGHTS !SHADOW_SSRT
+2:profile.medium = INFO=1 shadowMapResolution=2048  SHADOW_PCF !SHADOW_COLOR  SHADOW_VPS !ENTITY_SHADOWS !BLOCK_ENTITY_SHADOWS !ENVIRONMENT_REFLECTIONS SHADER_AO=SHADER_AO_SSAO  VL !AIR_FOG_COLORED_LIGHT_SHAFTS !WATER_CAUSTICS !WATER_PARALLAX !COLORED_LIGHTS !SHADOW_SSRT
+3:profile.high   = INFO=2 shadowMapResolution=2048  SHADOW_PCF  SHADOW_COLOR  SHADOW_VPS  ENTITY_SHADOWS !BLOCK_ENTITY_SHADOWS  ENVIRONMENT_REFLECTIONS  SHADER_AO=SHADER_AO_GTAO  VL !AIR_FOG_COLORED_LIGHT_SHAFTS !WATER_CAUSTICS  WATER_PARALLAX !COLORED_LIGHTS  SHADOW_SSRT
+4:profile.ultra  = INFO=3 shadowMapResolution=2048  SHADOW_PCF  SHADOW_COLOR  SHADOW_VPS  ENTITY_SHADOWS  BLOCK_ENTITY_SHADOWS  ENVIRONMENT_REFLECTIONS  SHADER_AO=SHADER_AO_GTAO  VL  AIR_FOG_COLORED_LIGHT_SHAFTS  WATER_CAUSTICS  WATER_PARALLAX  COLORED_LIGHTS  SHADOW_SSRT
+8:screen              = INFO <profile> <empty> <empty> [world] [lighting] [sky] [fog] [materials] [water] [post] <empty> <empty> <empty> [misc] [mods]
+220:program.world0/deferred4_a.enabled = SH_SKYLIGHT
