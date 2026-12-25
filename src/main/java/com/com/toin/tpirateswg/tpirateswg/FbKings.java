@@ -48,6 +48,21 @@ public final class FbKings {
     static boolean king(Player p, Role r) { return king(p) && FbPerson.is(p, r); }
     static ListTag names(List<ServerPlayer> all) { var l = new ListTag(); for (var p : all) l.add(StringTag.valueOf(p.getGameProfile().getName())); return l; }
 
+    // ---- Como as telas finais aparecem ---------------------------------------------------------------------------------------------
+
+    /** Escolha de quem administra, guardada no mundo e valendo para todos: as cenas dentro do jogo (padrao) ou as gravadas, mais leves. */
+    private static final class Choice extends net.minecraft.world.level.saveddata.SavedData {
+        boolean film;
+        @Override public CompoundTag save(CompoundTag t, net.minecraft.core.HolderLookup.Provider r) { t.putBoolean("gravadas", film); return t; }
+        static Choice of(MinecraftServer s) { return s.overworld().getDataStorage().computeIfAbsent(new Factory<>(Choice::new, (t, r) -> { var c = new Choice(); c.film = t.getBoolean("gravadas"); return c; }, null), "tpirateswg_telas_finais"); }
+    }
+    static boolean ingame(MinecraftServer s) { return !Choice.of(s).film; }
+    static void ingame(MinecraftServer s, boolean on) { var c = Choice.of(s); c.film = !on; c.setDirty(); for (var p : s.getPlayerList().getPlayers()) tell(p); }
+    private static void tell(ServerPlayer p) { FbNet.send(p, "telas", FbNet.tag("jogo", ingame(p.server))); }
+    @SubscribeEvent static void joins(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) tell(p); }
+    static void init() { FbNet.onServer("telas", (p, t) -> { if (p.hasPermissions(2)) { ingame(p.server, t.getBoolean("jogo")); p.displayClientMessage(Component.literal(said(p.server)), true); } }); }
+    static String said(MinecraftServer s) { return ingame(s) ? "Telas finais: dentro do jogo, para todos." : "Telas finais: cenas gravadas, para todos."; }
+
     /** Entrega tudo e devolve o que a tela final mostra. */
     static CompoundTag crown(MinecraftServer server, List<ServerPlayer> all, boolean trial, boolean rematch) {
         var out = new ListTag();
@@ -69,7 +84,7 @@ public final class FbKings {
             p.refreshDisplayName(); p.refreshTabListName();
         }
         if (!trial && !all.isEmpty()) FbCrew.mark(all.getFirst(), "divindade", 1);
-        return FbNet.tag("q", out, "e", trial);
+        return FbNet.tag("q", out, "e", trial, "jogo", ingame(server));
     }
 
     /** Chamado junto com os outros bonus. */

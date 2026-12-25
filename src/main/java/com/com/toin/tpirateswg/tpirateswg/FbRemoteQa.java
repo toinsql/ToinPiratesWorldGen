@@ -16,12 +16,14 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
 final class FbRemoteQa {
     private static final String FILE = System.getProperty("tpirateswg.roteiro", "");
+    static final boolean ON = !FILE.isEmpty();
     private static final ArrayDeque<String> TODO = new ArrayDeque<>();
     private static int read, wait, clock;
 
     private FbRemoteQa() {}
 
     /** Fotografa a pilha do servidor 40 vezes por segundo e diz onde ele gasta o tempo. */
+    private static long counted, since;
     private static void profile(int seconds) {
         var server = Minecraft.getInstance().getSingleplayerServer();
         if (server == null) return;
@@ -122,6 +124,13 @@ final class FbRemoteQa {
                         r -> r.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(preset).value().createWorldDimensions(), mc.screen); }); }
             case "vivo" -> forever = true;
             case "comoeu" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), v); }); }
+            // Tela final com N pessoas inventadas; a primeira e quem joga.
+            case "reis" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var l = new net.minecraft.nbt.ListTag(); int n = Integer.parseInt(v);
+                String[] names = {"Capitã", "CapitaoGancho", "Maré", "Corvo_do_Mar", "Ana", "BarbaRuiva77", "Tito", "Sereia", "Papagaio", "Lua", "Bento", "Coral", "Zeca", "Perola", "Rex", "Onda", "Nico", "Duda", "Fumaça", "Sal"};
+                for (int i = 0; i < n; i++) l.add(FbNet.tag("id", i == 0 ? me.getUUID() : java.util.UUID.nameUUIDFromBytes(names[i % 20].getBytes()), "n", names[i % 20], "f0", i % 10, "f1", (i + 3) % 10, "v", i == 1 ? 2 : 1));
+                FbNet.send(me, "reis", FbNet.tag("q", l, "e", false, "jogo", FbKings.ingame(s))); }); }
+            case "peso" -> { var r = Runtime.getRuntime(); long cpu = 0; var b = java.lang.management.ManagementFactory.getThreadMXBean(); for (long id : b.getAllThreadIds()) { var i = b.getThreadInfo(id); if (i != null && i.getThreadName().startsWith("tpirateswg cena")) cpu += b.getThreadCpuTime(id); }
+                log("peso fps " + mc.getFps() + " memoria usada " + (r.totalMemory() - r.freeMemory() >> 20) + " MB, cena cpu " + cpu / 1000000 + " ms, tela " + mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight()); }
             case "eu" -> log("eu " + mc.player.position() + " olhando " + mc.player.getYRot() + " " + mc.player.getXRot() + " bioma " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName() + " hora " + mc.level.getDayTime() % 24000 + " fps " + mc.getFps());
             case "vai" -> { var p = v.split(" "); var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.teleportTo(me.serverLevel(), Double.parseDouble(p[0]), Double.parseDouble(p[1]), Double.parseDouble(p[2]), 0, 0); }); }
             case "espera" -> wait = Integer.parseInt(v);
@@ -145,6 +154,9 @@ final class FbRemoteQa {
             case "tecla" -> { var p = v.split(" "); if (v.equals("key.attack 1")) mc.mouseHandler.grabMouse(); for (KeyMapping k : mc.options.keyMappings) if (k.getName().equals(p[0])) { if (p.length > 1) k.setDown(p[1].equals("1")); else KeyMapping.click(k.getKey()); } }
             case "pegadas" -> log(FbFx.steps() + "; eu em " + mc.player.position() + " no chao " + mc.player.onGround() + " tela " + mc.screen);
             case "fecha" -> { if (mc.screen != null) mc.screen.onClose(); }
+            case "quadros" -> { long n = System.nanoTime(); log(String.format(java.util.Locale.ROOT, "quadros %s %.2f por segundo", v, (FbKingsClient.DRAWN - counted) * 1e9 / (n - since))); counted = FbKingsClient.DRAWN; since = n; }
+            case "paciencia" -> FbKingsClient.patience = Integer.parseInt(v.trim());
+            case "pausa" -> mc.setScreen(new FbPauseScreen());
             case "opcoes" -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options));
             case "tela" -> log("tela " + mc.screen + (mc.screen == null ? "" : " " + mc.screen.getTitle().getString()));
             case "botao" -> { for (var w : java.util.List.copyOf(mc.screen.children())) if (w instanceof net.minecraft.client.gui.components.AbstractButton b && b.getMessage().getString().matches(v)) { b.onPress(); break; } }

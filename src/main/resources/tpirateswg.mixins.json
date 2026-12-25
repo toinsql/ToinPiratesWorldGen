@@ -81,6 +81,7 @@
     "SurfaceSequenceMixin"
   ],
   "client": [
+    "FinaleWorldMixin",
     "BackSlotScreenMixin",
     "MainTargetAccessor",
     "WorldScaleMixin",

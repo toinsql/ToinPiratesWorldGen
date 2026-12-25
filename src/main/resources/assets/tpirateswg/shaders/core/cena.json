@@ -1,0 +1,10 @@
+{
+  "vertex": "tpirateswg:cena",
+  "fragment": "tpirateswg:cena",
+  "samplers": [ { "name": "Sampler0" }, { "name": "Sampler1" } ],
+  "uniforms": [
+    { "name": "Crop", "type": "float", "count": 2, "values": [1,1] },
+    { "name": "Sheet", "type": "float", "count": 4, "values": [1280,720,1280,720] },
+    { "name": "Fade", "type": "float", "count": 3, "values": [1,1,0] }
+  ]
+}
