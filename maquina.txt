@@ -1,5 +1,5 @@
-Mem:           15983       10193        1368          52        4826        5789
- 13:26:48 up 6 min,  0 users,  load average: 6.32, 2.77, 1.13
-   You can disable this message in NeoForge's common config by setting `logLegacyTagWarnings` to "SILENCED" or see individual tags with "DEV_VERBOSE".
-
-[13:26:48] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 16630 ms
+Mem:           15983       10384        1169          52        4834        5598
+ 13:27:26 up 7 min,  0 users,  load average: 8.18, 3.65, 1.50
+[13:27:21] [Thread-46/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[13:27:21] [Thread-46/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[13:27:21] [Thread-46/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
