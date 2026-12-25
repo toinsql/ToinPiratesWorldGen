@@ -52,3 +52,4 @@ espera 5
 navios
 grava nome=leme2 q=142 fps=24 aquece=24 base=navio curva=reta de=3.55,13.2,43.2,-79,12,57 ate=3.8,13.25,43.3,-79,12,55
 espera 5
+sai
