@@ -1,0 +1,24 @@
+"""Escreve os arranjos da foto em grupo no elenco: um por quantidade de gente, de 8 a 15, em filas centradas. python tools/filme/elenco.py"""
+import os
+P = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'src/main/resources/assets/tpirateswg/cenas/elenco.txt')
+# gente: (frente, meio, pulando atras, sentados nos canhoes, sacada)
+FILAS = {8: (3, 3, 2, 0, 0), 9: (3, 4, 2, 0, 0), 10: (3, 3, 2, 2, 0), 11: (3, 4, 2, 2, 0), 12: (4, 3, 2, 0, 3), 13: (4, 3, 2, 2, 2), 14: (4, 3, 2, 2, 3), 15: (5, 4, 2, 2, 2)}
+FRENTE = {3: ['joelho joelho', 'indio colo', 'joelho joelho'], 4: ['joelho joelho', 'indio colo', 'indio colo', 'joelho joelho'], 5: ['indio colo', 'joelho joelho', 'indio colo', 'joelho joelho', 'indio colo']}
+MEIO = {3: ['firme cruza', 'firme ergue', 'firme cintura'], 4: ['firme cruza', 'pe abracae', 'pe abracad', 'firme cintura']}
+ATRAS = ['pula alto 1.3 0', 'estrela alto 1.25 .45']
+ALTO = {2: ['pe alto', 'pe acena'], 3: ['pe punho', 'pe alto', 'pe acena']}
+def fila(n, passo): return [6.5 + (i - (n - 1) / 2) * passo for i in range(n)]
+def vira(x): return round(180 + (x - 6.5) * 6)
+out = []
+for n, (f, m, a, c, s) in FILAS.items():
+    # O primeiro da lista fica no centro do meio: e quem comecou a luta.
+    meio = [(x, 7, 31.7 + .1 * (i % 2), p) for i, (x, p) in enumerate(zip(fila(m, 1.3 if m == 3 else 1.12), MEIO[m]))]; meio.sort(key=lambda q: abs(q[0] - 6.5))
+    todos = meio + [(x, 7, 30.35 - .1 * (i % 2), p) for i, (x, p) in enumerate(zip(fila(f, {3: 1.5, 4: 1.25, 5: 1.08}[f]), FRENTE[f]))]
+    todos += [(x, 7, 33.1, p) for x, p in zip((5.85, 7.15) if m == 3 else (5.4, 7.6), ATRAS)]
+    if c: todos += [(3.25, 8.87, 30.5, 'borda punho'), (9.75, 8.87, 30.5, 'borda acena')]
+    if s: todos += [(x, 11, 36.0, p) for x, p in zip(fila(s, 1.2), ALTO[s])]
+    assert len(todos) == n, n
+    for x, y, z, p in todos: out.append(f'lugar foto{n} {x:.2f} {y} {z:.2f} {vira(x) if "borda" not in p else (200 if x < 6 else 160)} {p}')
+t = open(P).read().split('\n'); t = [l for l in t if not any(l.startswith(f'lugar foto{n} ') for n in FILAS) and not l.startswith('# De oito')]
+i = next(k for k, l in enumerate(t) if l.startswith('# Bando grande')); t[i:i] = ['# De oito a quinze, um arranjo por quantidade (tools/filme/elenco.py)'] + out
+open(P, 'w', newline='\n').write('\n'.join(t))
