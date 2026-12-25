@@ -1,5 +1,5 @@
-Mem:           15983       11208         175          52        4996        4774
- 10:59:51 up 5 min,  0 users,  load average: 8.84, 4.19, 1.71
-[10:59:44] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[10:59:45] [worldgen/WARN] [co.co.to.tp.tp.SmpModels/]: SMP missing private structure library smp-structures/salmoura.nbt
-[10:59:45] [worldgen/WARN] [co.co.to.tp.tp.SmpRepeatBiomes/]: SMP bioma_marsh occurrence 1014741422918871 fitted 0 of 3 discoveries
+Mem:           15983       11849         306          52        4224        4133
+ 11:00:24 up 6 min,  0 users,  load average: 9.75, 4.85, 2.01
+[11:00:23] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[11:00:23] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[11:00:23] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
