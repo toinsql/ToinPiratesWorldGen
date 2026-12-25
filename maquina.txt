@@ -1,5 +1,5 @@
-Mem:           15983       12591         248          53        3540        3391
- 11:04:54 up 10 min,  0 users,  load average: 5.63, 5.80, 3.21
-[11:04:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 120/216
-[11:04:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 144/216
-[11:04:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 168/216
+Mem:           15983       12630         870          53        2880        3352
+ 11:05:59 up 11 min,  0 users,  load average: 5.86, 5.89, 3.42
+[11:05:30] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[11:05:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota 24/216
+[11:05:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota 48/216
