@@ -1,5 +1,5 @@
-Mem:           15700       10892        1076          51        4118        4808
- 13:43:13 up 7 min,  0 users,  load average: 5.95, 2.51, 1.02
-[13:43:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] DinoBriks Rum now loaded!
-[13:43:12] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 6, from 0
-[13:43:12] [Render thread/WARN] [io.ne.bo.Bootstrap/]: Unknown channel option 'SO_BROADCAST' for channel '[id: 0x9bf1cf79]'
+Mem:           15700       11152         809          51        4126        4548
+ 13:43:52 up 7 min,  0 users,  load average: 9.58, 3.84, 1.53
+[13:43:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+[13:43:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok janela 1280 720
+[13:43:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1200
