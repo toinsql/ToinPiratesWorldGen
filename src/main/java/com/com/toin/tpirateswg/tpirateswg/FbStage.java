@@ -161,7 +161,7 @@ final class FbStage {
             var d = a.doll(); var s = a.spot(); float up = FbCast.hop(s, time);
             FbPose.hold(d.getUUID(), s.hop() > 0 && up < .12f ? "pe" : s.body(), a.arms());
             var item = FbCast.HOLDS.contains(a.arms()) ? HELD.get(d) : ItemStack.EMPTY; if (d.getMainHandItem() != item) d.setItemSlot(EquipmentSlot.MAINHAND, item);
-            stand(d, s.x(), s.y() + up, s.z(), s.yaw());
+            stand(d, s.x(), s.y() + up - (scene.equals("proa") ? .2 : 0), s.z(), s.yaw()); seen(d); // com a vela enrolada o gurupes e mais baixo que na cena gravada
             d.yHeadRot = d.yHeadRotO = s.yaw() + 5 * Mth.sin((time + (d.getUUID().hashCode() & 63)) * .04f);
         }
         // O timao do Sable Seas ja sabe por as maos de quem pilota nos punhos da roda.
@@ -171,6 +171,12 @@ final class FbStage {
         }
     }
     private static int helm = -1;
+    private static java.lang.reflect.Method timeout; private static boolean looked;
+    /** O EntityCulling esconde quem estava fora da tela ate conferir de novo: no corte de cena, isso some com a pessoa por um instante. */
+    private static void seen(Player d) {
+        if (!looked) { looked = true; try { timeout = d.getClass().getMethod("setTimeout"); } catch (NoSuchMethodException e) { timeout = null; } }
+        if (timeout != null) try { timeout.invoke(d); } catch (ReflectiveOperationException e) { timeout = null; }
+    }
     private static void stand(Player d, double x, double y, double z, float yaw) {
         d.setPos(base.getX() + x, base.getY() + y, base.getZ() + z); d.xo = d.xOld = d.getX(); d.yo = d.yOld = d.getY(); d.zo = d.zOld = d.getZ();
         d.yBodyRot = d.yBodyRotO = d.yHeadRot = d.yHeadRotO = d.yRotO = yaw; d.setYRot(yaw); d.setXRot(-3); d.xRotO = -3; d.setOnGround(true);
