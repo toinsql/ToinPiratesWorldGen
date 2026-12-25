@@ -1,5 +1,5 @@
-Mem:           15983       10784         185          52        5410        5198
- 14:01:01 up 12 min,  0 users,  load average: 5.46, 5.96, 3.45
-[14:00:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1920/2110
-[14:00:57] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1944/2110
-[14:01:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1968/2110
+Mem:           15983        1817       10746          49        3813       14165
+ 14:04:11 up 15 min,  0 users,  load average: 10.05, 8.84, 5.11
+
+BUILD SUCCESSFUL in 12m 31s
+11 actionable tasks: 7 executed, 1 from cache, 3 up-to-date
