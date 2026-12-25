@@ -52,3 +52,6 @@ espera 50
 navios
 grava nome=leme q=132 fps=24 aquece=24 base=navio curva=reta de=5.2,14.0,43.8,184,2,66 ate=4.9,14.3,43.1,181,3,66 pontos=4.2,11,39;3.6,11,39;9.5,11,38.5;4.2,11,40;4,11,38
 espera 5
+navios
+grava nome=mastro q=132 fps=24 aquece=24 base=navio curva=reta de=9.6,12.1,12.5,22,12,65 ate=9.3,12.0,13.0,19,11,65 pontos=6.5,7,19;8,7,19;5,7,19;6.5,7,18;4.5,7,17.5
+espera 5
