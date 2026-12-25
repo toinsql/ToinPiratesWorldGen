@@ -41,3 +41,4 @@ pose base=navio de=4.0,12.9,42.2,-68,8,55
 elenco leme leme 1
 espera 20
 foto a1
+sai
