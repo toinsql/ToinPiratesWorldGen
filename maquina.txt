@@ -1,5 +1,5 @@
-Mem:           15700       12188         202          52        3697        3512
- 10:11:51 up 8 min,  0 users,  load average: 8.41, 5.73, 2.57
-[10:11:28] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
-[10:11:28] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
-[10:11:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 24/134
+Mem:           15700       12230         293          52        3564        3469
+ 10:12:27 up 9 min,  0 users,  load average: 7.41, 5.79, 2.71
+[10:12:08] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
+[10:12:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 72/134
+[10:12:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 96/134
