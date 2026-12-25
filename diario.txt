@@ -46,3 +46,10 @@
 [12:09:31] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 4.5 s | 45% TickTask.run | 39% ServerboundFinishConfigurationPacket.handle | 39% ServerConfigurationPacketListenerImpl.handleConfigurationFinished | 36% PlayerList.placeNewPlayer | 31% EventBus.post | 21% EventHooks.firePlayerLoggedIn | 13% ModuleClassLoader.loadClass | 13% ModuleClassLoader.readerToClass | 13% ModuleClassLoader.loadFromModule | 13% ModuleClassLoader.findClass | 10% ConsumerEventHandler.invoke | 6% EventFactory.invokeMethod | 6% ServerRecipeBook.addRecipes | 6% ServerLevel.addNewPlayer | 6% EventHandlerImplCommon.event | 6% AbstractInvocationHandler.invoke | 6% SimpleCriterionTrigger.tpirateswg$unlocked | 6% Commands.sendCommands | 6% CriterionTrigger$Listener.run | 6% PlayerList.sendPlayerPermissionLevel | 6% FTBTeams.playerLoggedIn | 6% TeamManagerImpl.playerLoggedIn | 6% ServerPlayer.awardRecipes | 6% RecipeUnlockedTrigger.trigger | 6% PlayerAdvancements.award | 6% AutomaticRecipeUnlockModule.onPlayerLoggedIn
 [12:09:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok dentro 
 [12:09:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[12:09:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[12:09:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 10
+[12:09:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[12:09:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[12:09:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[12:09:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 6000
+[12:09:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
