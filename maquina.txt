@@ -1,5 +1,5 @@
-Mem:           15983       12929         352          52        3097        3053
- 10:55:56 up 7 min,  0 users,  load average: 9.61, 6.24, 2.80
-[10:55:17] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
-[10:55:17] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
-[10:55:30] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: create_structures:grotten/ent (Jigsaw block location: 841, 26, 1735)
+Mem:           15983       12962         316          52        3101        3020
+ 10:56:32 up 7 min,  0 users,  load average: 8.97, 6.46, 3.00
+[10:56:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco proa proa 1
+[10:56:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 10
+[10:56:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a2
