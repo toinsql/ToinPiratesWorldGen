@@ -1,5 +1,5 @@
-Mem:           15982       12681         224          52        3473        3300
- 09:35:06 up 7 min,  0 users,  load average: 9.73, 5.58, 2.45
-[09:34:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
-[09:34:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
-[09:35:06] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class net.minecraft.client.renderer.SpriteCoordinateExpander does not support optimized vertex writing code paths, which may cause reduced rendering performance
+Mem:           15982       12703         193          52        3482        3278
+ 09:35:41 up 7 min,  0 users,  load average: 9.95, 6.12, 2.75
+[09:35:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai -198 95 40
+[09:35:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 300
+[09:35:41] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 7236 advancements
