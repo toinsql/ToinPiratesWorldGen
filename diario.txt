@@ -138,3 +138,9 @@
 [09:22:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 80
 [09:23:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
 [09:23:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g4
+[09:24:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | estado fps 1 mspt 19.292313 chunks 3829 entidades 108 em BlockPos{x=900, y=90, z=900} chao Block{minecraft:air} vida 20.0 [seadwellers:mermorph=45, minecraft:tropical_fish=20, minecraft:pufferfish=13, minecraft:skeleton=7, artifacts:mimic=5, minecraft:cow=4, minecraft:drowned=4, minecraft:turtle=3, reel_and_ripple:fishing_hotspot=2, minecraft:player=1, minecraft:villager=1, minecraft:guardian=1, minecraft:glow_item_frame=1, minecraft:axolotl=1]
+[09:24:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok estado 
+[09:24:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:24:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[09:24:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[09:24:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g5
