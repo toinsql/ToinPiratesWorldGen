@@ -91,3 +91,4 @@ foto e1
 pose base=navio de=6.5,8.8,24.5,0,-13,68
 espera 12
 foto e2
+sai
