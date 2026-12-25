@@ -41,3 +41,19 @@ foto a4
 pose de=380,76,20,-90,-5,70
 espera 5
 foto a5
+comoeu pirates clima limpo 120
+comoeu sableseas ship spawn sableseas:galleon 60 90
+op time set 95200
+espera 60
+navios
+foto a6
+op time set 119400
+espera 30
+foto a7
+op time set 143600
+espera 30
+foto a8
+op time set 167800
+espera 30
+foto a9
+eu
