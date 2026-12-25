@@ -79,6 +79,7 @@
     "SurfaceSequenceMixin"
   ],
   "client": [
+    "FishPilotMixin",
     "TakeClockMixin",
     "FinaleWorldMixin",
     "BackSlotScreenMixin",

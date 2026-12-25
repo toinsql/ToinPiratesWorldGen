@@ -138,6 +138,8 @@ final class FbRemoteQa {
             case "em" -> FbTake.cue(v);
             case "sem_deixas" -> FbTake.forget();
             case "ator" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { FbAtor.order(s, v); } catch (Throwable x) { log("FALHA ator " + v + " " + x + " " + (x.getCause() == null ? "" : x.getCause() + " " + x.getCause().getStackTrace()[0])); } }); }
+            case "pesca" -> FbFishPilot.on = v.equals("1");
+            case "procurados" -> FbNet.up("mural");
             case "cego" -> mc.noRender = v.equals("1");
             // pronto [chunks] [limite]: espera o mundo em volta chegar e o desenho dele terminar. Enquanto falta chao, nao desenha nada.
             case "pronto" -> { var a = v.trim().split("\\s+"); int r = v.isBlank() ? mc.options.getEffectiveRenderDistance() - 1 : Integer.parseInt(a[0]); long end = System.nanoTime() + (a.length > 1 ? Long.parseLong(a[1]) : 420) * 1_000_000_000L; int[] calm = {0}; quick = true; until = () -> {
