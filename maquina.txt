@@ -1,5 +1,5 @@
-Mem:           15700       11096         641          52        4351        4603
- 15:56:25 up 5 min,  0 users,  load average: 5.10, 2.24, 0.88
-[15:56:25] [Render thread/WARN] [Moonlight/]: Found an item that was in parent tab but not in search tab. This might be a bug? 1 regions_unexplored:wisteria_chest_boat
-[15:56:25] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_witch_hazel]
-[15:56:25] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_zelkova]
+Mem:           15700       11799         232          53        4056        3900
+ 15:57:02 up 6 min,  0 users,  load average: 8.42, 3.43, 1.34
+[15:57:00] [Render thread/WARN] [Iris/]: - The block farmersdelight:rice_panicles has no property with the name half, ignoring!
+[15:57:00] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'flywheel:instancing' to 'flywheel:off'
+[15:57:00] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
