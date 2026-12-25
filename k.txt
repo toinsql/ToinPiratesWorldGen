@@ -18,70 +18,71 @@ nuvens 1
 hud 0
 comoeu pirates clima limpo 120
 fecha
-opcao dist 10
-op time set 1000
-vai 0 110 0
-espera 20
-pronto 9 300
-chao 0 0 20 8
-bichos
-acha mural
-pose k=0,160,110,0,0,70 alvo=0,75,0
-espera 40
-foto rc1
-pose k=110,95,0,0,0,65 alvo=0,75,0
-espera 40
-foto rc2
-pose k=-110,95,30,0,0,65 alvo=0,75,0
-espera 40
-foto rc3
-pose k=30,85,-60,0,0,65 alvo=0,75,0
-espera 40
-foto rc4
-acha quadro
-pose k=95,99,0,0,0,65 alvo=0,105,0
-espera 20
-pronto 8 60
-espera 60
-foto rc5
-pose k=60,125,60,0,0,65 alvo=0,110,0
-espera 20
-pronto 8 60
-espera 60
-foto rc6
-pose k=0,240,1,0,89,75
-espera 20
-pronto 11 90
-espera 60
-foto rc7
-bichos
-portos
+opcao dist 12
+op time set 6000
 vai 8 120 -41
 espera 20
-pronto 9 60
-chao 8 -41 6 8
+pronto 11 280
+espera 60
 !printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
 shader photon_v1.4
 espera 40
 nuvens 0
+comoeu pirates clima limpo 120
 op time set 2500
-grava nome=reino_castelo_aereo q=156 borrao=2 aquece=24 orb=28,150,52,46;-12,118,30,46 alvo=2,122,-45 quadro=.5,.55 curva=leve
+grava nome=reino_castelo_aereo q=156 borrao=2 aquece=20 orb=28,150,52,46;-12,118,30,46 alvo=2,122,-45 quadro=.5,.55 curva=leve
 op time set 11000
-grava nome=reino_castelo_dourado q=144 borrao=2 aquece=24 k=62,118,52,0,0,58;48,122,26,0,0,54;30,126,14,0,0,54 alvo=4,128,-40 quadro=.5,.5 curva=leve
-op setblock 8 113 -66 tpirateswg:mural_de_recompensas[facing=south]
-ator Beto nasce 8 chao -20 180 d1c93fbc
-ator Ana nasce 9 chao -21 180 d136fd15
+grava nome=reino_castelo_dourado q=144 borrao=2 aquece=20 k=62,118,52,0,0,58;48,122,26,0,0,54;30,126,14,0,0,54 alvo=4,128,-40 quadro=.5,.5 curva=leve
+op time set 4500
+ator Beto nasce 8 chao -18 180 d1c93fbc
+ator Ana nasce 9 chao -19 180 d136fd15
 ator Beto imortal 1
 espera 20
-op time set 4000
 ator Ana cai
 espera 30
 ator Beto carrega Ana
 espera 20
-ator Beto olha nada
-pose orb=25,5,1,55 alvo=Beto
+em -6 ator Beto vai 8 -34 .8
+grava nome=carregando_companheiro_frente q=132 borrao=2 aquece=20 orb=20,5.5,.4,46;-10,4,.5,46 alvo=Beto mais=0,.3,0 quadro=.5,.58 curva=leve mao=.6
+em -6 ator Beto vai 8 -52 .8
+grava nome=carregando_companheiro_costas q=132 borrao=2 aquece=20 orb=200,4.5,.3,50;165,6,1.2,50 alvo=Beto mais=0,.3,0 quadro=.5,.6 curva=leve mao=.6
+ator Beto larga
+ator Ana some
+ator Barba_Negra nasce 2 chao -24 0 3bc4ce79
+ator Barba_Negra fama 820000000
+ator Ravi nasce 4 chao -24 0 3b9031d2
+ator Ravi fama 450000000
+ator Lia nasce 6 chao -24 0 bd994672
+ator Lia fama 320000000
+ator Kai nasce 10 chao -24 0 e1a6d5aa
+ator Kai fama 180000000
+ator Yuna nasce 12 chao -24 0 d2d91fa5
+ator Yuna fama 96000000
+ator Rosa nasce 14 chao -24 0 d136fd15
+ator Rosa fama 54000000
+ator Tita nasce 16 chao -24 0 6a223e5d
+ator Tita fama 31000000
+ator Beto fama 12500000
 espera 40
-foto carrega1
+op setblock 8 113 -66 tpirateswg:mural_de_recompensas[facing=south]
 pose k=8,115,-60,0,0,50 alvo=8,114,-66
-espera 40
+espera 60
 foto mural1
+pose k=8,118,-20,0,0,50 alvo=8,116,-41
+em 4 procurados
+grava nome=procurados_tela q=144 borrao=2 aquece=20 k=2,118,-18,0,0,56;10,118,-24,0,0,56 alvo=8,118,-60 tela=1 curva=leve
+fecha
+hud 0
+ator Ana some
+op time set 17800
+ator Nix nasce 8 chao -30 0 71ff966e
+ator Nix imortal 1
+ator Nix kit materia
+espera 20
+ator Nix estilo common
+espera 130
+em 0 ator Nix estilo awakened
+grava nome=despertar_materia q=180 borrao=2 aquece=20 orb=28,4,-.5,60;-20,7,.6,54 alvo=Nix mais=0,.3,0 quadro=.5,.62 curva=leve mao=.4
+espera 40
+em 2 ator Nix golpe materia 7
+grava nome=golpe_materia q=156 borrao=2 aquece=20 orb=160,8,1.5,58;120,11,3,56 alvo=Nix quadro=.5,.65 curva=leve mao=.4

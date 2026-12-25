@@ -18,60 +18,46 @@ nuvens 1
 hud 0
 comoeu pirates clima limpo 120
 fecha
-opcao dist 12
-op time set 1000
-vai 35344 120 4365
+opcao dist 11
+op time set 6000
+vai 35342 125 4345
 espera 20
-pronto 10 300
-chao 35344 4365 24 9
-pose k=35344,170,4500,0,0,70 alvo=35344,75,4365
-espera 40
-foto esp1
-pose k=35440,95,4365,0,0,65 alvo=35344,80,4365
-espera 40
-foto esp2
-pose k=35260,95,4300,0,0,65 alvo=35344,80,4365
-espera 40
-foto esp3
-op time set 11000
-pose k=35344,150,4480,0,0,65 alvo=35344,105,4365
-espera 10
-pronto 9 90
-foto esp4
-pose k=35440,132,4300,0,0,65 alvo=35344,108,4365
-espera 10
-pronto 9 90
-foto esp5
-pose k=35344,220,4366,0,89,70
-espera 10
-pronto 10 90
-foto esp6
-acha torii
-bichos
+pronto 9 280
+espera 60
 ator Kai nasce 35342 chao 4345 180 e1a6d5aa
 ator Kai imortal 1
+espera 20
+op execute at Kai run fill ~-3 ~ ~-3 ~3 ~2 ~3 minecraft:air replace #minecraft:replaceable
+op execute at Kai run fill ~-3 ~ ~-3 ~3 ~2 ~3 minecraft:air replace #minecraft:flowers
+op execute at Kai run fill ~-2 ~ ~-2 ~2 ~1 ~2 minecraft:air replace #minecraft:leaves
 ator Kai kit kungfu
 espera 10
 ator Kai estilo common
-vai 35342 125 4345
-espera 20
-pronto 9 60
-chao 35342 4345 3 10
 !printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
 shader photon_v1.4
 espera 40
 nuvens 0
-op time set 11300
-pose orb=30,6,1.2,55 alvo=Kai
-espera 100
-foto kai1
-pose orb=200,6,1.2,55 alvo=Kai
-espera 60
-foto kai2
+comoeu pirates clima limpo 120
+op time set 7600
+espera 130
 em 0 ator Kai estilo awakened
-grava nome=despertar_kungfu q=168 borrao=2 aquece=20 orb=30,4,-.6,60;-20,6.5,.5,54 alvo=Kai quadro=.5,.62 curva=leve mais=0,.2,0
-espera 40
+grava nome=despertar_kungfu q=180 borrao=2 aquece=20 orb=30,4,-.5,60;-20,6.5,.4,54 alvo=Kai mais=0,.2,0 quadro=.5,.62 curva=leve mao=.4
+espera 60
 em 2 ator Kai golpe kungfu 1
 em 60 ator Kai golpe kungfu 2
 em 90 ator Kai golpe kungfu 3
-grava nome=golpes_kungfu q=144 borrao=2 aquece=12 orb=60,6,.2,58;110,7,1,54 alvo=Kai quadro=.5,.62 curva=leve
+grava nome=golpes_kungfu q=144 borrao=2 aquece=20 orb=60,5.5,.2,56;105,6.5,1,54 alvo=Kai quadro=.5,.62 curva=leve mao=.4
+ator Kai some
+ator Yuna nasce 35343 chao 4346 150 d2d91fa5
+ator Yuna imortal 1
+ator Yuna kit highwood
+espera 10
+ator Yuna estilo common
+op time set 5000
+espera 130
+em 0 ator Yuna estilo awakened
+grava nome=despertar_highwood q=180 borrao=2 aquece=20 orb=35,4,-.4,58;-15,6,.4,54 alvo=Yuna mais=0,.2,0 quadro=.5,.62 curva=leve mao=.4
+ator Yuna some
+op time set 9500
+grava nome=cerejeiras_aereo q=150 borrao=2 aquece=20 k=35385,122,4310,0,0,56;35360,116,4330,0,0,56 alvo=35335,104,4365 quadro=.5,.5 curva=leve
+grava nome=cerejeiras_caminho q=144 borrao=2 aquece=20 k=35350,96.6,4352,150,2,60;35345,96.8,4340,160,2,60 curva=leve mao=.8

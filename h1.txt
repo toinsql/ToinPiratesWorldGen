@@ -1,0 +1,56 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 10
+op time set 6000
+vai 17590 90 16
+espera 20
+pronto 8 280
+espera 60
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+comoeu pirates clima limpo 120
+op time set 9000
+ator Lia nasce 17590 chao 12 0 bd994672
+ator Lia imortal 1
+ator Lia kit santoryu
+espera 20
+ator Lia estilo common
+espera 130
+em 0 ator Lia estilo awakened
+grava nome=despertar_santoryu q=180 borrao=2 aquece=20 orb=28,3.6,-.7,62;-18,6.5,.3,54 alvo=Lia mais=0,.2,0 quadro=.5,.62 curva=leve mao=.4
+espera 60
+em 2 ator Lia golpe santoryu 7
+grava nome=golpe_dragao_santoryu q=156 borrao=2 aquece=20 orb=205,5,-.6,62;165,9,.6,60 alvo=Lia mais=0,.4,0 quadro=.5,.72 curva=leve mao=.4
+ator Lia some
+op time set 13000
+ator Ravi nasce 17590 chao 12 0 3b9031d2
+ator Ravi imortal 1
+ator Ravi kit enxada
+espera 20
+ator Ravi estilo common
+espera 130
+em 0 ator Ravi estilo awakened
+grava nome=despertar_akker q=180 borrao=2 aquece=20 orb=-30,3.6,-.6,62;20,6.5,.4,54 alvo=Ravi mais=0,.2,0 quadro=.5,.62 curva=leve mao=.4
+espera 60
+em 2 ator Ravi golpe enxada 5
+grava nome=golpe_raizes_akker q=132 borrao=2 aquece=20 orb=150,7,2,56;110,9,3,54 alvo=Ravi quadro=.5,.6 curva=leve

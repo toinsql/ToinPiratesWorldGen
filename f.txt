@@ -12,57 +12,40 @@ op gamerule doMobSpawning false
 op gamerule doWeatherCycle false
 op gamerule announceAdvancements false
 op gamerule mobGriefing false
+op gamemode survival Toin
 opcao part 0
 nuvens 1
 hud 0
 comoeu pirates clima limpo 120
 fecha
-eu
-op gamemode survival Toin
 opcao dist 12
-op time set 0
 espera 20
 pronto 10 200
-eu
-pose orb=30,5,2.5,55 alvo=eu
-espera 40
-foto praia1
-pose orb=160,22,9,55 alvo=eu
-espera 40
-foto praia2
-pose orb=250,40,20,60 alvo=eu
-espera 40
-foto praia3
-solta
-hud 0
+espera 60
 !printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
 shader photon_v1.4
 espera 40
 nuvens 0
-op time set 23400
-eu
-chao -650 0 2 13
+comoeu pirates clima limpo 120
+op time set 23450
+ator eu pele f0dc22d8
+espera 40
 em 0 chegada
-grava nome=intro_praia_original q=516 borrao=2 aquece=30 tela=1 de=0,0,0,0,0,60
-chao 650 0 2 15
-solta
-hud 0
+grava nome=intro_praia_original q=516 borrao=2 aquece=6 tela=1 de=0,0,0,0,0,60
+espera 40
 op gamemode spectator Toin
 vai 650 90 40
 espera 40
 ator Joao nasce 661 chao 15 -100 079b519e
 ator Joao imortal 1
-op time set 23500
+op time set 23550
 espera 20
-ator Joao gesto deitado 4000
+ator Joao gesto deitado 6000
 espera 60
-pose orb=70,3,.2,45 alvo=Joao mais=0,-.9,0
-espera 40
-foto corpo1
-grava nome=praia_nauf_rasante q=132 borrao=2 aquece=20 orb=75,3.2,.15,42;35,2.3,.35,38 alvo=Joao mais=0,-.85,0 quadro=.5,.58 curva=leve
-grava nome=praia_nauf_subindo q=144 borrao=2 aquece=20 orb=20,2,2.4,50;95,15,20,50 alvo=Joao mais=0,-.8,0 quadro=.5,.55 curva=entra
+grava nome=praia_naufrago_rasante q=132 borrao=2 aquece=20 orb=75,3.2,.15,42;35,2.3,.35,38 alvo=Joao mais=0,-.85,0 quadro=.5,.58 curva=leve
+grava nome=praia_naufrago_subindo q=144 borrao=2 aquece=20 orb=20,2,2.4,50;95,15,20,50 alvo=Joao mais=0,-.8,0 quadro=.5,.55 curva=entra
 em 24 ator Joao gesto nada
 em 50 ator Joao vai 665 14 .6
-grava nome=praia_nauf_levanta q=156 borrao=2 aquece=20 orb=205,3.4,-.5,48;170,5.5,.8,46 alvo=Joao mais=0,-.2,0 quadro=.45,.55 curva=leve
-op time set 500
+grava nome=praia_naufrago_levanta q=156 borrao=2 aquece=20 orb=205,3.4,-.5,48;170,5.5,.8,46 alvo=Joao mais=0,-.2,0 quadro=.45,.55 curva=leve
+op time set 600
 grava nome=praia_ilha_aerea q=144 borrao=2 aquece=20 orb=250,85,34,42;205,60,16,42 alvo=650,66,0 quadro=.5,.55 curva=leve
