@@ -59,3 +59,14 @@ espera 5
 grava nome=frota q=216 fps=24 aquece=24 base=navio curva=reta de=6.5,10.3,25.0,0,8,58
 espera 5
 navios
+!C=$(curl -s https://api.github.com/repos/toinsql/ToinPiratesWorldGen/commits/telas-controle | grep -m1 sha | cut -d'"' -f4); curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/$C/elenco.txt -o elenco.txt; wc -l elenco.txt
+pose base=navio de=6.5,10.3,25.0,0,8,58
+elenco frota foto8 8
+espera 30
+foto b8
+elenco frota foto12 12
+espera 30
+foto b12
+elenco frota foto15 15
+espera 30
+foto b15
