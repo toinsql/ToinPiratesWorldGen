@@ -97,3 +97,4 @@
 [10:00:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora 120/192
 [10:00:12] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.8 s | 100% IntegratedServer.tickServer | 96% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% SubLevelPhysicsSystem.tick | 3% SubLevelContainer.tick | 3% ReferenceArrayList.forEach | 3% RapierPhysicsPipeline.physicsTick | 3% Rapier3D.step | 3% ServerLevel.handler$hol000$sable$tickPlotContainer | 3% ServerSubLevelContainer.tick | 3% ServerLevel.tick | 3% SubLevelPhysicsSystem.tickPipelinePhysics
 [10:00:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora 144/192
+[10:00:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora 168/192
