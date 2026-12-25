@@ -1,5 +1,5 @@
-Mem:           15983        5827        2542          51        8008       10155
- 11:33:18 up 2 min,  0 users,  load average: 2.77, 0.98, 0.35
-[11:33:15] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method mirror in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[11:33:15] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method rotate in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[11:33:16] [modloading-worker-0/WARN] [de.ry.sa.Sable/]: NOTE: Sable is loaded with Flywheel. Sable contains extensive shader overrides and a full light-storage replacement. Expect this to cause compatibility issues. If issues arise, please report them to the Sable issue tracker (https://github.com/
+Mem:           15983        8333         217          51        7828        7649
+ 11:33:53 up 2 min,  0 users,  load average: 3.48, 1.37, 0.52
+[ALSOFT] (EE) Could not query RTKit: No such file or directory (2)
+[11:33:53] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device No Output
+[11:33:53] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
