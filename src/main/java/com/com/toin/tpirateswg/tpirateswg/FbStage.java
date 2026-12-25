@@ -119,7 +119,7 @@ final class FbStage {
         if (base != null && where == Minecraft.getInstance().level) { TODO.clear(); BEFORE.values().stream().sorted(java.util.Comparator.comparingInt((Put p) -> p.pos.getY()).reversed()).forEach(p -> set(p, false)); calm(); }
         drop();
     }
-    private static void drop() { for (var d : HELD.keySet()) if (d.level() == Minecraft.getInstance().level && Minecraft.getInstance().level != null) Minecraft.getInstance().level.removeEntity(d.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED); HELD.clear(); TODO.clear(); BEFORE.clear(); base = null; where = null; wheel = null; clock = -1; }
+    private static void drop() { HELD.forEach((d, i) -> d.setItemSlot(EquipmentSlot.MAINHAND, i)); for (var d : HELD.keySet()) if (d.level() == Minecraft.getInstance().level && Minecraft.getInstance().level != null) Minecraft.getInstance().level.removeEntity(d.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED); HELD.clear(); TODO.clear(); BEFORE.clear(); base = null; where = null; wheel = null; clock = -1; }
     static void close() { clear(); if (still != null) { still.destroyBuffers(); still = null; } kept = false; }
 
     /** Se o pedaco do navio em volta das pessoas desta cena ja foi montado para desenhar. */
