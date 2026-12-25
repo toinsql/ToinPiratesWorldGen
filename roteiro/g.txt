@@ -66,3 +66,21 @@ op execute at Dev run kill @e[type=!player,distance=..150]
 espera 30
 op execute at Dev run kill @e[type=item,distance=..150]
 navios
+pose base=navio de=9.4,11.9,9.3,160,3,68
+espera 12
+foto d1
+pose base=navio de=3.6,11.9,9.3,200,3,68
+espera 12
+foto d2
+pose base=navio de=9.5,12,12.3,20,12,65
+espera 12
+foto d3
+pose base=navio de=11,12.8,34.5,150,8,62
+espera 12
+foto d4
+pose base=navio de=6.5,8.8,24.5,0,-13,68
+espera 12
+foto d5
+pose base=navio de=2.6,9.3,35.2,-150,2,65
+espera 12
+foto d6
