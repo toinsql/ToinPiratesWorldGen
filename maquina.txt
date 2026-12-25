@@ -1,5 +1,5 @@
-Mem:           15983        4662        3775          48        7937       11320
- 13:51:51 up 3 min,  0 users,  load average: 2.42, 1.09, 0.42
-[13:51:48] [pool-6-thread-1/WARN] [mixin/]: Method overwrite conflict for getUpdateTag in irons_spellbooks.mixins.json:LecternBlockEntityMixin from mod irons_spellbooks, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityUpdateMixin. Skipping method.
-[13:51:50] [pool-6-thread-1/WARN] [mixin/]: Mixin alexscaves.mixins.json:SwampHutPieceMixin from mod alexscaves has multiple constructors, <init>(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePieceType;IIIIIILnet/minecraft/core/Direction;)V was selected
-
+Mem:           15983        5523        2880          51        7976       10459
+ 13:52:23 up 4 min,  0 users,  load average: 2.92, 1.35, 0.53
+[13:52:21] [modloading-sync-worker/WARN] [minecraft/SynchedEntityData]: defineId called for: class net.mrwilfis.treasures_of_the_dead.entity.custom.chestVariants.TreasureChestEntity from class net.mrwilfis.treasures_of_the_dead.entity.custom.AbstractChestEntity
+[13:52:21] [modloading-sync-worker/WARN] [minecraft/SynchedEntityData]: defineId called for: class net.mrwilfis.treasures_of_the_dead.entity.custom.chestVariants.TreasureChestEntity from class net.mrwilfis.treasures_of_the_dead.entity.custom.AbstractChestEntity
+[13:52:23] [modloading-sync-worker/WARN] [ne.ne.fm.co.ConfigTracker/CONFIG]: Configuration file /home/runner/work/ToinPiratesWorldGen/ToinPiratesWorldGen/palco-agora/modpack/config/create_submarine-client.toml is not correct. Correcting
