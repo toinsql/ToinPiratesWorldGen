@@ -16,5 +16,9 @@ jobs:
         run: bash tools/nuvem/preparar.sh && bash tools/nuvem/modelos.sh
       - name: Compilar
         run: bash gradlew build --console=plain
+      - name: Nada do JAR publicado ficou de fora
+        run: |
+          unzip -Z1 /tmp/tpirateswg-publicado.jar | sort > /tmp/a; unzip -Z1 build/libs/tpirateswg-2.0.0.jar | sort > /tmp/b
+          comm -23 /tmp/a /tmp/b | tee /tmp/falta; ls -l build/libs; test $(wc -l < /tmp/falta) -lt 12
       - uses: actions/upload-artifact@v4
         with: { name: tpirateswg, path: build/libs/*.jar, retention-days: 5 }
