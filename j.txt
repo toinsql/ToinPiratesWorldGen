@@ -33,3 +33,18 @@ foto esp2
 pose k=35260,95,4300,0,0,65 alvo=35344,80,4365
 espera 40
 foto esp3
+op time set 11000
+pose k=35344,150,4480,0,0,65 alvo=35344,105,4365
+espera 10
+pronto 9 90
+foto esp4
+pose k=35440,132,4300,0,0,65 alvo=35344,108,4365
+espera 10
+pronto 9 90
+foto esp5
+pose k=35344,220,4366,0,89,70
+espera 10
+pronto 10 90
+foto esp6
+acha torii
+bichos
