@@ -1,5 +1,5 @@
-Mem:           15982       11645         904          51        3828        4336
- 09:34:11 up 7 min,  0 users,  load average: 6.13, 2.55, 0.99
-[09:34:09] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[09:34:10] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[09:34:10] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+Mem:           15982       12198         321          51        3858        3783
+ 09:34:47 up 7 min,  0 users,  load average: 9.23, 3.71, 1.44
+0:915(5): warning: `rainbow_amount' used uninitialized
+0:923(22): warning: `rainbow_amount' used uninitialized
+
