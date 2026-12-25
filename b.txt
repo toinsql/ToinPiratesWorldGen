@@ -18,3 +18,44 @@ nuvens 1
 hud 0
 comoeu pirates clima limpo 600
 fecha
+opcao dist 8
+op time set 6000
+vai 1302 104 1300
+espera 20
+pronto 7 200
+op fill 1280 98 1290 1325 98 1335 minecraft:oak_planks
+ator Dev nasce 1300.5 99 1310 180 d2d91fa5
+ator Ana nasce 1303.5 99 1310 180 d136fd15
+espera 100
+pose k=1302,101,1305,0,8,60
+espera 60
+foto dev
+ator Dev some
+ator Ana lugar 1300.5 99 1310 -90
+ator Beto nasce 1304.5 99 1310 90 d1c93fbc
+ator Ana kit santoryu
+ator Beto kit enxada
+espera 20
+ator Ana estilo simple
+ator Beto estilo simple
+espera 60
+pose k=1302.5,100.6,1306,0,5,60
+espera 5
+foto luta1
+ator Ana estilo common
+ator Beto estilo common
+espera 40
+foto luta2
+espera 60
+foto luta3
+ator Ana estilo awakened
+espera 40
+foto luta4
+espera 40
+foto luta5
+espera 60
+foto luta6
+ator Ana golpe santoryu 7
+espera 40
+foto luta7
+bichos
