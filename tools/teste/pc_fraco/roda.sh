@@ -5,5 +5,5 @@ bash fila.sh > go_$n.txt || exit 1
 rm -rf $R/saves/lag; [ -e $R/saves/lag ] && exit 1; cp -r $N/base $R/saves/lag; rm -f $R/medidas/*; mkdir -p med_$n
 cp ${JAR:-F:/Minecraft/PiratesWorldGen/otimizacao-60/build/libs/tpirateswg-2.0.0.jar} $R/mods/tpirateswg-2.0.0.jar && unzip -tqq $R/mods/tpirateswg-2.0.0.jar || exit 1
 export CC="-XX:ActiveProcessorCount=${PROC:-4} -XX:+UnlockExperimentalVMOptions -XX:ReservedCodeCacheSize=512m -XX:G1HeapRegionSize=4M -XX:G1NewSizePercent=20 -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=40 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=20 -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem"
-HEAP=3500m GC=-XX:+UseG1GC python prod.py $R ${LIM:-600} -Dtpirateswg.roteiro=$S/$n.txt "$@" > prod_run.log 2>&1
+HEAP=3500m GC=${COLETOR:--XX:+UseG1GC} python prod.py $R ${LIM:-600} -Dtpirateswg.roteiro=$S/$n.txt "$@" > prod_run.log 2>&1
 cp $R/medidas/* med_$n/ 2>/dev/null; cp $R/logs/latest.log med_$n/log.txt; echo fim >> go_$n.txt

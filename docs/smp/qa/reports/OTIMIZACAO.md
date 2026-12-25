@@ -72,28 +72,31 @@ Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda 
 | Convés junto dos Pilares (b2) | 28,5 (duas medidas) / 9,7 e 17,0 | 33,1 / 9,8 | +16 % |
 | Três navios junto dos Pilares (b2) | 19,4 / 11,3 | 25,1 / 12,0 | +29 % |
 | Praia com mar à vista (b3, quatro medidas de cada) | 65,9 / 14 a 26 | 78,1 / 14 a 21 | +18 % |
+| Praia com mar à vista (c1, quatro medidas de cada) | 57,2 / 13 a 19 | 69,3 / 11 a 21 | +21 % |
 
 | Entrada no mundo, primeiros 10 s | Quadros | 1 % piores | Pior quadro |
 |---|---|---|---|
 | Sem abrir as classes antes (b1) | 11,1 | 1,2 | 817 ms |
 | Com as classes abertas no menu (b2) | 39,5 | 4,5 | 416 ms |
 | Com as classes abertas no menu (b3) | 27,1 | 3,0 | 436 ms |
+| Com as classes abertas no menu, sem mexer em prioridade (c1) | 28,6 | 1,9 | 551 ms |
 
-- **Ressalva da entrada:** b2 e b3 também tinham a linha do desenho em prioridade máxima (recusada abaixo), e b2 tinha o compilador do Java em prioridade normal. O ganho só fica atribuído à abertura das classes quando se repetir sem os dois.
+- **Entrada:** b2 e b3 também tinham a linha do desenho em prioridade máxima; c1 não, e o ganho ficou. O c1 usou limpezas menores do Java. É uma abertura de cada, com variação grande entre elas.
 - **O 1 % pior quase não se mexeu.** Em 7 s há 2 a 8 limpezas do Java de 25 a 50 ms cada, e são elas que ocupam a lista dos piores quadros. Próximo alvo.
 - **A média sobe entre uma medida e a seguinte** porque o Java ainda está compilando; por isso as medidas foram alternadas.
-- **Cenas que não valem:** "chegada" e "japao" de b1 e b2 (a ordem de viagem falhou), e em b3 (só mar à distância). Em b3 as medidas chamadas `navio` e `navios` foram feitas na praia do nascimento, não no convés; entram acima só como praia.
+- **Cenas que não valem:** "chegada" e "japao" de todas as rodadas (a ordem de viagem falhou ou só havia mar à distância). Em b3 e c1 as medidas chamadas `navio` e `navios` foram feitas na praia do nascimento, não no convés; entram acima só como praia.
 
 ### Testado e recusado nesta rodada
 
-- **Pôr a linha do desenho em prioridade máxima:** o Minecraft não faz isso em PC de até 4 núcleos, e parecia um achado. Alternado na praia, uma vez piorou (87 → 78 quadros, tique do servidor 16 → 53 ms) e outra melhorou (79 → 95). E pôr o navio no mundo, que gera terreno, levou 64 e 71 s contra 27 s. Ficou fora.
+- **Pôr a linha do desenho em prioridade máxima:** o Minecraft não faz isso em PC de até 4 núcleos, e parecia um achado. Alternado na praia, uma vez piorou (87 → 78 quadros, tique do servidor 16 → 53 ms) e outra melhorou (79 → 95). E pôr o navio no mundo, que gera terreno, levou 64 e 71 s com a prioridade e 24 e 27 s sem ela. Ficou fora.
+- **Limpezas menores do Java** (`-XX:G1NewSizePercent=8 -XX:MaxGCPauseMillis=12`, c1): a pausa média caiu de 31 a 35 ms para 20 ms, mas o 1 % pior não melhorou. Não entrou nos argumentos do pacote.
 - **Compilador do Java em prioridade normal** (`-XX:CompilerThreadPriority=0`): só foi medido junto do item acima, sem ganho separado. Ficou fora.
 
 ### Falta
 
-1. Medir as limpezas do Java com lotes menores (`-XX:G1NewSizePercent=8 -XX:MaxGCPauseMillis=12`), rodada `c1`.
+1. Achar quem cria tanto lixo de memória no convés (as limpezas vêm várias vezes em 7 s) e o que forma o resto dos piores quadros.
 2. Medir com navio grande, tempestade, chegada em ilha nova e batalha, e repetir em 1920×1080.
-3. Provar `FbDisk` com o disco ocupado e conferir que mundo e jogador voltam iguais depois de sair e entrar.
+3. Provar `FbDisk` com o disco ocupado e conferir que mundo e jogador voltam iguais depois de sair e entrar. Atenção: a ordem de teste `sai` fecha a janela com o servidor ligado e pode cortar a gravação do mundo; usar `volta_ao_menu` antes.
 4. Conferir em foto: borda do mar ao girar a câmera com a malha repetida, porão com água entrando (`DryHoldMixin`), vidro quebrado no casco.
 5. `FbScale` nunca entrou sozinho aqui, porque o vídeo tem folga: falta testar em vídeo fraco de verdade.
 
