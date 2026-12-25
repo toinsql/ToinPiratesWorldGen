@@ -1,5 +1,5 @@
-Mem:           15700       12242         388          53        3458        3457
- 16:00:25 up 9 min,  0 users,  load average: 4.63, 4.17, 2.07
-[15:59:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto c1
-[15:59:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 104
-[15:59:46] [Render thread/WARN] [co.co.to.tp.tp.FbKingsClient/]: [floodborn] tela final: cena canhao a 1.7396337 quadros por segundo
+Mem:           15700       12261         367          53        3460        3439
+ 16:01:01 up 9 min,  0 users,  load average: 4.64, 4.23, 2.17
+[16:00:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto c2
+[16:00:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 104
+[16:00:37] [Render thread/WARN] [co.co.to.tp.tp.FbKingsClient/]: [floodborn] tela final: cena mastro a 2.577306 quadros por segundo
