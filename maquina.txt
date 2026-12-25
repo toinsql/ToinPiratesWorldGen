@@ -1,5 +1,5 @@
-Mem:           15983       12594         255          53        3531        3388
- 11:02:31 up 8 min,  0 users,  load average: 9.19, 6.28, 2.91
-[11:01:07] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:movement_speed'
-[11:01:07] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
-[11:01:25] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: create_structures:grotten/ent (Jigsaw block location: 841, 26, 1735)
+Mem:           15983       12620         228          53        3532        3362
+ 11:03:06 up 8 min,  0 users,  load average: 6.82, 6.01, 2.94
+[11:03:02] [Server thread/INFO] [minecraft/MinecraftServer]: Você matou Pés de Pato
+[11:03:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=reis q=216 fps=24 aquece=24 base=navio curva=reta de=6.5,9.1,26.9,0,4,50
+[11:03:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
