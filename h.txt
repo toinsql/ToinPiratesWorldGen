@@ -1,0 +1,18 @@
+opcao dist 10
+op time set 1000
+vai 17590 110 16
+espera 20
+pronto 9 300
+chao 17590 16 12 9
+pose k=17590,140,100,0,0,70 alvo=17590,70,16
+espera 40
+foto col1
+pose k=17590,85,60,0,0,70 alvo=17590,70,16
+espera 40
+foto col2
+pose k=17540,95,16,0,0,70 alvo=17590,70,16
+espera 40
+foto col3
+pose k=17590,190,17,0,89,70
+espera 40
+foto col4
