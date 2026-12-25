@@ -79,3 +79,54 @@ em 100 velas 1
 grava nome=guerra_do_conves q=144 borrao=2 aquece=20 base=navio navio=1 k=9.5,13.4,43,0,0,62;9.5,13,38,0,0,58 alvo=navio:2 mais=0,5,0 curva=leve mao=1
 navios
 bichos
+cola 0
+vai 3200 90 1200
+espera 20
+pronto 8 150
+op time set 2600
+comoeu sableseas ship spawn sableseas:galleon 45 90
+espera 10
+comoeu sableseas ship spawn sableseas:corsair 95 90
+espera 10
+comoeu sableseas ship spawn sableseas:gunboat 105 -90
+cola 1
+espera 160
+navios
+em 0 velas 1
+em 25 velas 1
+em 50 velas 1
+em 75 velas 1
+em 100 velas 1
+em 125 velas 1
+em 150 velas 1
+em 175 velas 1
+grava nome=guerra_canhoes_lado q=216 borrao=2 aquece=20 orb=160,70,6,52;120,58,9,52 alvo=navio:1 mais=0,6,0 quadro=.42,.56 curva=leve mao=.6
+em 0 velas 1
+em 25 velas 1
+em 50 velas 1
+em 75 velas 1
+em 100 velas 1
+em 125 velas 1
+em 150 velas 1
+em 175 velas 1
+grava nome=guerra_canhoes_alto q=216 borrao=2 aquece=20 orb=20,95,34,54;-30,75,20,54 alvo=navio:1 mais=0,4,0 quadro=.5,.55 curva=leve mao=.4
+op time set 12250
+espera 130
+em 0 velas 1
+em 25 velas 1
+em 50 velas 1
+em 75 velas 1
+em 100 velas 1
+em 125 velas 1
+em 150 velas 1
+em 175 velas 1
+grava nome=guerra_canhoes_por_do_sol q=216 borrao=2 aquece=20 orb=110,80,4,46;70,64,6,46 alvo=navio:1 mais=0,7,0 quadro=.45,.56 curva=leve mao=.5
+em 0 velas 1
+em 25 velas 1
+em 50 velas 1
+em 75 velas 1
+em 100 velas 1
+em 125 velas 1
+em 150 velas 1
+em 175 velas 1
+grava nome=guerra_canhoes_conves q=192 borrao=2 aquece=20 base=navio navio=1 k=9.5,13.4,43,0,0,64;8.5,13.2,38,0,0,60 alvo=navio:2 mais=0,4,0 curva=leve mao=1
