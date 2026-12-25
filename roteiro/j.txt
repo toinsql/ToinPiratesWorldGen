@@ -95,3 +95,20 @@ foto z2
 grava nome=reis4 q=216 fps=24 aquece=24 base=navio curva=reta de=6.5,8.8,24.5,0,-13,68 pontos=8.9,7,30.5;4.1,7,30.5;9.3,11,36.3;3.7,11,36.3;8.9,7,32.5;4.1,7,32.5
 espera 5
 navios
+cola 0
+vai 1300 90 1300
+espera 500
+comoeu sableseas ship spawn sableseas:galleon 60 -62
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0.35
+espera 30
+cola 1
+espera 30
+navios
+foto z3
+grava nome=reis5 q=216 fps=24 aquece=24 base=navio curva=reta de=6.4,13.5,44.0,180,4,70 pontos=2.6,11,40;10.4,11,40;2.8,11,38;10.2,11,38;6.5,11,41
+espera 5
+navios
