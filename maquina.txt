@@ -1,5 +1,5 @@
-Mem:           15983        8391         240          51        7747        7591
- 11:24:33 up 3 min,  0 users,  load average: 4.28, 1.91, 0.75
-[11:24:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[11:24:32] [Worker-ResourceReload-2/WARN] [GeckoLib/]: Unsupported geometry json version: 1.21.0 for model treasures_of_the_dead:geo/dagger.geo.json. Supported versions: 1.12.0. Remove any rotated face UVs and re-export the model to fix
-[11:24:32] [Worker-ResourceReload-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.1.05.hex, loading
+Mem:           15983       10889         258          51        5231        5093
+ 11:25:11 up 4 min,  0 users,  load average: 4.61, 2.30, 0.93
+[11:25:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:25:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:25:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
