@@ -1,5 +1,5 @@
-Mem:           15983        5117        3280          48        7978       10865
- 10:56:52 up 2 min,  0 users,  load average: 3.03, 1.21, 0.46
-[10:56:51] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[10:56:51] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
-[10:56:52] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.3+5
+Mem:           15983        7276        1072          51        8030        8706
+ 10:57:24 up 3 min,  0 users,  load average: 3.60, 1.53, 0.59
+[10:57:23] [Worker-ResourceReload-0/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite corgilib:alert frame 2: 2
+[10:57:24] [Worker-ResourceReload-1/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite simplymore:item/uniques/stasis frame 236: 31
+[10:57:24] [Worker-ResourceReload-1/WARN] [minecraft/SpriteContents]: Unused frames in sprite relics:item/springy_boot_flawless: [21, 22, 23, 24, 25]
