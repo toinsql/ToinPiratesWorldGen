@@ -1,5 +1,5 @@
-Mem:           15983       11652         638          51        4088        4330
- 10:07:24 up 4 min,  0 users,  load average: 8.18, 3.15, 1.19
-[10:07:24] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: exposed_copper_bulb:lit=true
-[10:07:24] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_copper_bulb:lit=true
-[10:07:24] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_exposed_copper_bulb:lit=true
+Mem:           15983       12793         480          52        3105        3189
+ 10:07:58 up 4 min,  0 users,  load average: 8.79, 3.77, 1.46
+[10:07:55] [Thread-50/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[10:07:55] [Thread-50/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[10:07:57] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 7234 advancements
