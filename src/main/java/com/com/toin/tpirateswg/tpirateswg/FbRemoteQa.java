@@ -136,7 +136,7 @@ final class FbRemoteQa {
                 FbNet.send(me, "reis", FbNet.tag("q", l, "e", false)); }); }
             case "peso" -> { var r = Runtime.getRuntime(); long cpu = 0; var b = java.lang.management.ManagementFactory.getThreadMXBean(); for (long id : b.getAllThreadIds()) { var i = b.getThreadInfo(id); if (i != null && i.getThreadName().startsWith("tpirateswg cena")) cpu += b.getThreadCpuTime(id); }
                 log("peso fps " + mc.getFps() + " memoria usada " + (r.totalMemory() - r.freeMemory() >> 20) + " MB, cena cpu " + cpu / 1000000 + " ms, tela " + mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight()); }
-            case "firme" -> { FbTake.hold = Double.NaN; FbTake.firm = v.equals("1"); }
+            case "firme" -> { FbTake.hold = v.equals("0") || v.equals("1") ? Double.NaN : -Math.toRadians(Double.parseDouble(v)); FbTake.firm = !v.equals("0"); }
             case "elenco" -> FbTake.rehearse(v);
             case "sol" -> FbTake.tilt = Float.parseFloat(v);
             case "cola" -> FbTake.glued = v.equals("1");
