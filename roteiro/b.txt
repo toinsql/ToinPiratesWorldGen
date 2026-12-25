@@ -95,3 +95,9 @@ comoeu sableseas ship spawn sableseas:galleon 60 90
 espera 5
 foto g6
 hud 0
+hud 1
+navios
+comoeu sableseas ship info
+espera 5
+foto h1
+hud 0
