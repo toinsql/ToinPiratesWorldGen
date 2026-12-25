@@ -1,0 +1,15 @@
+opcao dist 12
+op time set 1000
+vai 35344 120 4365
+espera 20
+pronto 10 300
+chao 35344 4365 24 9
+pose k=35344,170,4500,0,0,70 alvo=35344,75,4365
+espera 40
+foto esp1
+pose k=35440,95,4365,0,0,65 alvo=35344,80,4365
+espera 40
+foto esp2
+pose k=35260,95,4300,0,0,65 alvo=35344,80,4365
+espera 40
+foto esp3
