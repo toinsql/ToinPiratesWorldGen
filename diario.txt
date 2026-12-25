@@ -82,3 +82,11 @@
 [09:40:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok velas 1
 [09:40:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
 [09:40:32] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | velas 1.0
+[09:40:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 6d3695b9 em 1267.0 62.9 1366.7 norte dele aponta -120 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20483057, maxX=20481038, maxY=222, maxZ=20483103} dista 79
+[09:40:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 2234c059 em 1289.8 62.7 1341.4 norte dele aponta -106 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20485115, maxX=20481037, maxY=217, maxZ=20485140} dista 51
+[09:40:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio db316cf6 em 1269.0 34.5 1358.9 norte dele aponta -180 caixa BoundingBox3i{minX=20481032, minY=208, minZ=20489224, maxX=20481032, maxY=208, maxZ=20489224} dista 87
+[09:40:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[09:40:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vivo 
+[09:40:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=t1 q=24 fps=24 aquece=12 base=navio de=30,14,-20,28,2,50 ate=28,13,-19,28,2,50 pontos=5,11,42;5,10,9
+[09:40:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 10
+[09:41:01] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% ConsumerEventHandler.invoke | 4% Mth.lerp2 | 4% SmpSeaBands.tick | 4% SableSeasMod.onLevelTick | 4% RegionalSea.tick | 4% EventHooks.fireLevelTickPost | 4% RegionalSea.handler$hdj000$tpirateswg$local
