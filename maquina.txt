@@ -1,5 +1,5 @@
-Mem:           15983       11528         675          52        4176        4454
- 10:58:25 up 4 min,  0 users,  load average: 7.11, 2.79, 1.06
-[10:58:21] [Render thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Got state for Dev: {disabled=true, disconnected=false, uuid=380df991-f603-344c-a090-369bad2a924a, name=Dev, group=null}
-[10:58:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok dentro 
-[10:58:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+Mem:           15983       12329         174          52        3887        3653
+ 10:59:01 up 4 min,  0 users,  load average: 7.09, 3.31, 1.30
+0:915(5): warning: `rainbow_amount' used uninitialized
+0:923(22): warning: `rainbow_amount' used uninitialized
+
