@@ -19,6 +19,8 @@ import net.minecraft.nbt.NbtIo;
 public final class FbDisk {
     private static final ExecutorService LINE = Executors.newSingleThreadExecutor(r -> { var t = new Thread(r, "FLOODBORN gravacao"); t.setDaemon(true); return t; });
     private static volatile Future<?> last;
+    /** -Dtpirateswg.gravaNaHora=true volta ao jeito antigo, para comparar. */
+    private static final boolean NOW = Boolean.getBoolean("tpirateswg.gravaNaHora");
 
     // Fechar o jogo, mesmo por erro, espera a gravacao que ainda esta a caminho do disco.
     static { Runtime.getRuntime().addShutdownHook(new Thread(FbDisk::drain, "FLOODBORN fim da gravacao")); }
@@ -28,7 +30,7 @@ public final class FbDisk {
     /** Falso quando nao deu para adiar: quem chamou grava do jeito normal. */
     public static boolean later(CompoundTag tag, Path folder, String prefix, Path file, Path old) {
         var server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
-        if (server == null || !server.isRunning() || !server.isSameThread()) { drain(); return false; }
+        if (NOW || server == null || !server.isRunning() || !server.isSameThread()) { drain(); return false; }
         byte[] whole;
         try (var out = new ByteArrayOutputStream(1 << 18)) { NbtIo.writeCompressed(tag, out); whole = out.toByteArray(); }
         catch (Exception e) { return false; }

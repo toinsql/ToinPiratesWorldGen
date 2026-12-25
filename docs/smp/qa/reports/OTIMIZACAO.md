@@ -39,7 +39,7 @@ No Médio, os 1 % piores ficaram entre 31 e 59 quadros nas cenas aquecidas, e o 
 | 19:18:46 | 2,0 s | entrada no mundo: mods sincronizando e EMI recarregando juntos | visto no registro |
 | 19:19:33 | 2,0 s | terreno novo e conquistas 40 s depois de entrar | provável |
 | 19:41:54 | 3,2 s | volta da Divindade ao Overworld: gravação e recarga do mundo | visto no registro |
-| 20:05:44 | 7,1 s | pausa: os pedaços do mapa saíram em 0,2 s e o servidor ficou parado logo depois, na hora de gravar o `level.dat` | provável, falta repetir no jogo |
+| 20:05:44 | 7,1 s | pausa: os pedaços do mapa saíram em 0,2 s e o servidor ficou parado logo depois, na hora de gravar o `level.dat` | provável; a espera do disco foi vista no teste (até 1,9 s), a de 7 s não foi repetida |
 
 ### O que se achou
 
@@ -89,6 +89,14 @@ Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda 
 - **Desconto do aquecimento:** a média sobe sozinha de uma medida para a outra, porque o Java ainda está compilando, e o "ligado" veio sempre depois do "desligado". Comparando cada medida com a média das duas vizinhas, o ganho na praia cai de cerca de 20 % para **cerca de 12 %**. O convés já está descontado (desligado antes e depois). Os três navios não têm a medida de controle depois, então os 29 % são teto.
 - **Cenas que não valem:** "chegada" e "japao" de todas as rodadas (a ordem de viagem falhou ou só havia mar à distância). Em b3 e c1 as medidas chamadas `navio` e `navios` foram feitas na praia do nascimento, não no convés; entram acima só como praia.
 
+### Gravação adiada: conferida (s1, com controle s2)
+
+- **Pausar:** o `level.dat` levou 1,9 s e o arquivo do jogador 0,7 s para o disco confirmar, com o servidor livre.
+- **Pausar, sair, reabrir e sair de novo:** os quatro arquivos (`level.dat`, `level.dat_old` e os dois do jogador) abriram inteiros, com a posição, o modo e a hora certos.
+- **Queda do jogo no meio da gravação (e1):** o arquivo antigo ficou inteiro e o novo se perdeu. Por isso o fechamento agora espera a gravação terminar. Esse conserto não foi testado com outra queda.
+- **Jogador na praia ao reabrir:** é regra de `SmpArrival` para quem ainda não recebeu a jangada. Aconteceu igual no controle com a gravação antiga.
+- **Ordem de teste `sai`:** fecha a janela com o servidor ligado e pode cortar a gravação do mundo. Usar `volta_ao_menu` antes.
+
 ### Testado e recusado nesta rodada
 
 - **Pôr a linha do desenho em prioridade máxima:** o Minecraft não faz isso em PC de até 4 núcleos, e parecia um achado. Alternado na praia, uma vez piorou (87 → 78 quadros, tique do servidor 16 → 53 ms) e outra melhorou (79 → 95). E pôr o navio no mundo, que gera terreno, levou 64 e 71 s com a prioridade e 24 e 27 s sem ela. Ficou fora.
@@ -99,7 +107,7 @@ Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda 
 
 1. Achar quem cria tanto lixo de memória no convés (as limpezas vêm várias vezes em 7 s) e o que forma o resto dos piores quadros.
 2. Medir com navio grande, tempestade, chegada em ilha nova e batalha, e repetir em 1920×1080.
-3. Provar `FbDisk` com o disco ocupado e conferir que mundo e jogador voltam iguais depois de sair e entrar. Atenção: a ordem de teste `sai` fecha a janela com o servidor ligado e pode cortar a gravação do mundo; usar `volta_ao_menu` antes.
+3. Repetir a parada de 7 s com o disco realmente ocupado, com e sem `-Dtpirateswg.gravaNaHora=true`.
 4. Conferir em foto: borda do mar ao girar a câmera com a malha repetida, porão com água entrando (`DryHoldMixin`), vidro quebrado no casco.
 5. `FbScale` nunca entrou sozinho aqui, porque o vídeo tem folga: falta testar em vídeo fraco de verdade.
 

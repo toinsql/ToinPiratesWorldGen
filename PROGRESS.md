@@ -2055,5 +2055,5 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 
 ### 2026-12-24, noite · Otimização para PC fraco (segunda rodada, `codex/otimizacao-60`)
 - **EM ANDAMENTO.** Alvo imitado: 4 núcleos lógicos, 3.500 MB, Leve, 1280×720. Com a guarda dos 60, na mesma cena: convés +16 %, três navios até +29 %, praia cerca de +12 % na média de quadros, já descontado o aquecimento. O 1 % pior quase não mudou e segue bem abaixo de 60.
-- **Paradas do registro do autor** explicadas em OTIMIZACAO.md. A de 7,1 s bate com a gravação do `level.dat` ao pausar; o conserto entrou, falta provar no jogo.
+- **Paradas do registro do autor** explicadas em OTIMIZACAO.md. A de 7,1 s bate com a gravação do `level.dat` ao pausar; o conserto entrou e passou em pausar, sair e reabrir; a parada de 7 s não foi repetida.
 - **Recusado:** prioridade máxima para a linha do desenho. **Próximo:** limpezas do Java, navio grande, tempestade, chegada, batalha e 1920×1080.
