@@ -1,5 +1,5 @@
-Mem:           15983        4606        3829          48        7940       11376
- 12:43:25 up 3 min,  0 users,  load average: 2.73, 1.18, 0.47
-[12:43:22] [pool-6-thread-1/WARN] [mixin/]: Method overwrite conflict for setChanged in irons_spellbooks.mixins.json:LecternBlockEntityMixin from mod irons_spellbooks, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityMixin. Skipping method.
-[12:43:22] [pool-6-thread-1/WARN] [mixin/]: Method overwrite conflict for getUpdatePacket in irons_spellbooks.mixins.json:LecternBlockEntityMixin from mod irons_spellbooks, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityUpdateMixin. Skipping method.
-[12:43:22] [pool-6-thread-1/WARN] [mixin/]: Method overwrite conflict for getUpdateTag in irons_spellbooks.mixins.json:LecternBlockEntityMixin from mod irons_spellbooks, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityUpdateMixin. Skipping method.
+Mem:           15983        5562        2837          52        7979       10420
+ 12:43:59 up 4 min,  0 users,  load average: 3.27, 1.51, 0.61
+[12:43:56] [modloading-sync-worker/WARN] [ne.ne.fm.co.ConfigTracker/CONFIG]: Configuration file /home/runner/work/ToinPiratesWorldGen/ToinPiratesWorldGen/palco-agora/modpack/config/create_submarine-client.toml is not correct. Correcting
+[12:43:57] [Render thread/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
+[12:43:58] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Registering Visual Health reload listener
