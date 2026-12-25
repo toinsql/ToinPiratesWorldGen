@@ -1,5 +1,5 @@
-Mem:           15983       10729        1030          52        4619        5253
- 13:54:07 up 5 min,  0 users,  load average: 5.62, 3.03, 1.27
-[13:54:07] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[13:54:07] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[13:54:07] [Render thread/WARN] [minecraft/ShaderInstance]: Shader moonlight:text_alpha_color could not find uniform named FogShape in the specified shader program.
+Mem:           15983       10905         850          52        4624        5077
+ 13:54:40 up 6 min,  0 users,  load average: 6.67, 3.53, 1.50
+[13:54:40] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=62, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='10:1(27): warning: `flw_vertexPos' used uninitialized'
+[13:54:40] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=63, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='10:2(56): warning: `flw_vertexNormal' used uninitialized'
+[13:54:40] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=64, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='10:6(47): warning: `flw_vertexLight' used uninitialized'
