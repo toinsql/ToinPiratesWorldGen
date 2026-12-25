@@ -1,5 +1,5 @@
-Mem:           15983       10158         212          52        6008        5824
- 10:58:10 up 3 min,  0 users,  load average: 4.57, 2.13, 0.86
-[10:58:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[10:58:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[10:58:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15983       11184         667          52        4527        4798
+ 10:58:48 up 4 min,  0 users,  load average: 4.70, 2.44, 1.01
+[10:58:48] [Render thread/ERROR] [minecraft/AdvancementTree]: Couldn't load advancements: [minecraft:wander_add_map, dungeons_arise:find_thornborn_towers, dungeons_arise:find_fishing_hut, minecraft:give_quest_trader_trade]
+[10:58:48] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 8512 advancements
+[10:58:48] [Render thread/WARN] [ne.ne.ne.co.lo.LootModifierManager/]: Could not decode GlobalLootModifier with json id cataclysm_spellbooks:archaeology/cursed_pyramid_prison_modifier - error: Not a JSON object: null
