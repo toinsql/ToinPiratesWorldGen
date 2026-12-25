@@ -170,7 +170,34 @@ public final class FbTake {
             var d = p.subtract(at); double z = d.dot(f);
             s.append(String.format(Locale.ROOT, " %.5f,%.5f,%.5f", .5 + d.dot(r) / z / t / wide / 2, .5 - d.dot(u) / z / t / 2, 1 / z / t / 2));
         }
+        var v = view(partial); if (v != null) for (int i = 0; i < 15; i += 3) s.append(String.format(Locale.ROOT, " %.5f,%.5f,%.5f", v[i], v[i + 1], v[i + 2]));
         return s.toString();
+    }
+    /** A camera em blocos do navio, no formato de FbReel.view. O sol segue a inclinacao que o Photon usa. */
+    static float tilt = -35;
+    static float[] view(float partial) {
+        var sub = aboard ? hull() : null; if (sub == null) return null; var mc = Minecraft.getInstance();
+        double k = frames <= 1 ? 0 : Math.clamp(frame / (double) (frames - 1), 0, 1); if (soft) k = k * k * (3 - 2 * k);
+        var q = new Quaterniond(((dev.ryanhcode.sable.sublevel.ClientSubLevel) sub).renderPose(partial).orientation()).conjugate();
+        var f = q.transform(j(dir(yaw, pitch))); var u = q.transform(j(dir(yaw, pitch - 90)));
+        var sun = new org.joml.Matrix4f().rotateY((float) -Math.PI / 2).rotateZ((float) Math.toRadians(tilt)).rotateX(mc.level.getTimeOfDay(partial) * (float) Math.PI * 2).transformDirection(new org.joml.Vector3f(0, 1, 0));
+        var l = q.transform(new Vector3d(sun)); var o = new float[15];
+        for (int i = 0; i < 3; i++) o[i] = (float) (from[i] + (to[i] - from[i]) * k);
+        o[3] = (float) f.x; o[4] = (float) f.y; o[5] = (float) f.z; o[6] = (float) u.x; o[7] = (float) u.y; o[8] = (float) u.z; o[9] = (float) fov; o[12] = (float) l.x; o[13] = (float) l.y; o[14] = (float) l.z;
+        return o;
+    }
+
+    /** Ensaio ao vivo: o elenco de uma lista por cima do mundo, com a camera parada. */
+    static String stage = "", list = ""; static int people;
+    private static final List<net.minecraft.client.player.AbstractClientPlayer> CAST = new ArrayList<>();
+    static void rehearse(String v) { var p = v.trim().split("\\s+"); if (p.length < 3) { stage = ""; return; } stage = p[0]; list = p[1]; people = Integer.parseInt(p[2]); FbCast.load(); CAST.clear(); for (int i = 0; i < people; i++) CAST.add(FbKingsClient.extra(i)); Minecraft.getInstance().options.hideGui = false; }
+    @SubscribeEvent static void quiet(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre e) { if (!stage.isEmpty()) e.setCanceled(true); }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void overlay(net.neoforged.neoforge.client.event.RenderGuiEvent.Post e) {
+        if (stage.isEmpty() || rolling || !posed) return;
+        float part = e.getPartialTick().getGameTimeDeltaPartialTick(true); var v = view(part); if (v == null) return;
+        var spots = FbCast.spots(list); if (spots.isEmpty()) return; var l = new ArrayList<FbCast.Actor>();
+        for (int i = 0; i < people; i++) { var s = spots.get(i % spots.size()); l.add(new FbCast.Actor(CAST.get(i), s, FbKingsClient.arms(FbPerson.Role.values()[i % 10], s.arms()))); }
+        FbCast.draw(e.getGuiGraphics(), stage, v, new float[]{1, 1}, l, Minecraft.getInstance().level.getGameTime() + part, part, 1);
     }
 
     // ---- Quadros ------------------------------------------------------------------------------------------------------------------

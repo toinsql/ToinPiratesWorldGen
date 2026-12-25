@@ -21,13 +21,17 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -74,6 +78,7 @@ final class FbDeluge {
     static void init(IEventBus bus) {
         bus.addListener(FbDeluge::moment);
         bus.addListener(FbDeluge::tick);
+        bus.addListener(FbDeluge::struck);
         bus.addListener((ServerStoppedEvent e) -> reset());
     }
     private static void reset() { boss = null; empty = lost = scene = 0; dark = crown = -1; ending = false; }
@@ -141,6 +146,17 @@ final class FbDeluge {
     }
     private static void cast(ServerLevel l, String id, CompoundTag t) { for (var p : crowd(l)) FbNet.send(p, id, t); }
     private static boolean stands(ServerPlayer p) { return p.isAlive() && !(p.isCreative() && !FbArrival.QA) && !FbFall.helpless(p); }
+
+    /** Monstros da ilha, parede e raio perdido nao gastam a vida dela (os vindicadores da prisao levavam metade em segundos), e nada a fere durante uma cena. */
+    private static void struck(LivingIncomingDamageEvent e) {
+        if (!goddess(e.getEntity()) || e.getEntity().level().isClientSide) return;
+        var by = e.getSource();
+        if (by.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        var who = by.getEntity();
+        boolean stray = who instanceof Enemy ? !FbZenith.ours(who) && who.getTags().stream().noneMatch(x -> x.startsWith("zenith_"))
+                : who == null && (by.is(DamageTypes.IN_WALL) || by.is(DamageTypes.CRAMMING) || by.is(DamageTypes.LIGHTNING_BOLT) || by.is(DamageTypes.FALLING_BLOCK));
+        if (stray || scene > 0 && War.get(e.getEntity().getServer()).on) e.setCanceled(true);
+    }
 
     // ---- A cada tique ----------------------------------------------------------------------------------------------------------------
 

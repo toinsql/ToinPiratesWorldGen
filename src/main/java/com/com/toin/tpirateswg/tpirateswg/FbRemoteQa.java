@@ -16,6 +16,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
 final class FbRemoteQa {
     private static final String FILE = System.getProperty("tpirateswg.roteiro", "");
+    static final boolean ON = !FILE.isEmpty();
     private static final ArrayDeque<String> TODO = new ArrayDeque<>();
     private static int read, wait, clock;
 
@@ -136,6 +137,8 @@ final class FbRemoteQa {
             case "peso" -> { var r = Runtime.getRuntime(); long cpu = 0; var b = java.lang.management.ManagementFactory.getThreadMXBean(); for (long id : b.getAllThreadIds()) { var i = b.getThreadInfo(id); if (i != null && i.getThreadName().startsWith("tpirateswg cena")) cpu += b.getThreadCpuTime(id); }
                 log("peso fps " + mc.getFps() + " memoria usada " + (r.totalMemory() - r.freeMemory() >> 20) + " MB, cena cpu " + cpu / 1000000 + " ms, tela " + mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight()); }
             case "firme" -> { FbTake.hold = Double.NaN; FbTake.firm = v.equals("1"); }
+            case "elenco" -> FbTake.rehearse(v);
+            case "sol" -> FbTake.tilt = Float.parseFloat(v);
             case "cola" -> FbTake.glued = v.equals("1");
             case "velas" -> FbTake.sails(Double.parseDouble(v));
             case "eu" -> log("eu " + mc.player.position() + " olhando " + mc.player.getYRot() + " " + mc.player.getXRot() + " bioma " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName() + " hora " + mc.level.getDayTime() % 24000 + " fps " + mc.getFps());

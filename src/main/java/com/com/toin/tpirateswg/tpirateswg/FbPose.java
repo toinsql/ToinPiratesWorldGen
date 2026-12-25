@@ -33,6 +33,13 @@ public final class FbPose {
 
     static void clear() { ACTS.clear(); }
 
+    /** Pose fixa de quem esta numa cena gravada: "foto:corpo:bracos". Vale enquanto for renovada a cada quadro. */
+    static void hold(UUID who, String body, String arms) {
+        var level = Minecraft.getInstance().level;
+        if (level != null) ACTS.put(who, new Act("foto:" + body + ":" + arms, level.getGameTime() - 100, level.getGameTime() + 5));
+    }
+    private static boolean strums(String what) { return what.equals("violao") || what.startsWith("foto:") && what.endsWith(":violao"); }
+
     /** O violao na mao principal, tocando ou so no colo. */
     private static net.minecraft.world.item.ItemStack guitar(LivingEntity e) { var s = e.isUsingItem() ? e.getUseItem() : e.getMainHandItem(); return s.is(FbItems.GUITAR.get()) ? s : net.minecraft.world.item.ItemStack.EMPTY; }
     /** 0 parado com ele no colo, 1 tocando. */
@@ -40,6 +47,8 @@ public final class FbPose {
 
     /** O gesto agora, ou "". */
     static String doing(LivingEntity e) {
+        var posed = ACTS.get(e.getUUID());
+        if (posed != null && posed.what.startsWith("foto:") && e.level().getGameTime() <= posed.to) return posed.what;
         var p = e.getFirstPassenger();
         if (e instanceof Player && !(p instanceof Player || p instanceof FbBody) && !guitar(e).isEmpty() && !e.isSleeping() && !e.isSwimming() && !e.isFallFlying()) return "violao";
         if (e instanceof Player && (p instanceof Player || p instanceof FbBody)) return "carregando";
@@ -66,7 +75,8 @@ public final class FbPose {
         String what = doing(e);
         if (what.isEmpty() && !(e.getVehicle() instanceof Player)) return;
         float partial = age - e.tickCount, k = weight(e, what, partial), t = age;
-        switch (what) {
+        if (what.startsWith("foto:")) { var w = what.split(":"); body(m, w[1], t); arms(m, w[2], t); }
+        else switch (what) {
             // Os novos reis, cada funcao com a sua pose.
             case "rei0" -> { turn(m.rightArm, 1, -2.7f, 0, .25f); hip(m); }
             case "rei1" -> { turn(m.rightArm, 1, -1.05f, -.75f, 0); turn(m.leftArm, 1, -1.15f, .75f, 0); m.head.zRot = .12f; }
@@ -121,9 +131,63 @@ public final class FbPose {
         if (m instanceof PlayerModel<?> p) { p.leftSleeve.copyFrom(p.leftArm); p.rightSleeve.copyFrom(p.rightArm); p.leftPants.copyFrom(p.leftLeg); p.rightPants.copyFrom(p.rightLeg); p.jacket.copyFrom(p.body); }
     }
 
+    // ---- Poses das cenas finais -----------------------------------------------------------------------
+
+    /** Pernas e tronco. O quanto o corpo desce ou deita fica em whole(). */
+    private static void body(HumanoidModel<?> m, String what, float t) {
+        float air = .5f + .5f * Mth.sin(t * .1f);
+        switch (what) {
+            case "senta" -> { turn(m.rightLeg, 1, -1.45f, .2f, 0); turn(m.leftLeg, 1, -1.45f, -.2f, 0); }
+            case "borda" -> { turn(m.rightLeg, 1, -1.05f + .12f * Mth.sin(t * .08f), .12f, 0); turn(m.leftLeg, 1, -.8f - .12f * Mth.sin(t * .08f), -.12f, 0); }
+            case "indio" -> { turn(m.rightLeg, 1, -1.42f, -.42f, 0); turn(m.leftLeg, 1, -1.5f, .42f, 0); }
+            case "joelho" -> { turn(m.rightLeg, 1, -1.05f, .1f, 0); turn(m.leftLeg, 1, 1.05f, -.05f, 0); }
+            case "pula" -> { turn(m.rightLeg, 1, -.75f, .1f, .1f); turn(m.leftLeg, 1, .85f, -.1f, -.1f); }
+            case "estrela" -> { turn(m.rightLeg, 1, .1f, 0, .5f); turn(m.leftLeg, 1, .1f, 0, -.5f); }
+            case "encosta" -> { turn(m.rightLeg, 1, -.32f, .05f, .03f); turn(m.leftLeg, 1, -.22f, -.05f, -.1f); }
+            case "deita" -> { turn(m.rightLeg, 1, 0, 0, .06f); turn(m.leftLeg, 1, -.3f, 0, -.05f); m.head.zRot = -.55f; }
+            case "firme" -> { turn(m.rightLeg, 1, 0, .1f, .12f); turn(m.leftLeg, 1, 0, -.1f, -.12f); }
+            default -> { turn(m.rightLeg, 1, 0, .06f, .04f); turn(m.leftLeg, 1, 0, -.06f, -.04f); }
+        }
+    }
+    private static void arms(HumanoidModel<?> m, String what, float t) {
+        float s = .05f * Mth.sin(t * .09f);
+        switch (what) {
+            case "leme" -> { turn(m.rightArm, 1, -1.35f + s, -.12f, 0); turn(m.leftArm, 1, -1.05f - s, .12f, 0); }
+            case "ergue" -> { turn(m.rightArm, 1, -2.85f + s, 0, .22f); hip(m); }
+            case "alto" -> { turn(m.rightArm, 1, -2.9f + s, 0, .35f); turn(m.leftArm, 1, -2.9f - s, 0, -.35f); }
+            case "punho" -> { turn(m.leftArm, 1, -2.9f + 2 * s, 0, -.2f); turn(m.rightArm, 1, -.25f, 0, .15f); }
+            case "cruza" -> { turn(m.rightArm, 1, -.95f, -.72f, 0); turn(m.leftArm, 1, -1.08f, .72f, 0); }
+            case "cintura" -> { turn(m.rightArm, 1, .35f, -.55f, .85f); hip(m); }
+            case "acena" -> { turn(m.leftArm, 1, -2.75f, 0, -.35f + .3f * Mth.sin(t * .35f)); turn(m.rightArm, 1, -.1f, 0, .12f); }
+            case "abracad" -> { turn(m.rightArm, 1, -.1f, 0, 1.42f); turn(m.leftArm, 1, -.05f, 0, -.1f); }
+            case "abracae" -> { turn(m.leftArm, 1, -.1f, 0, -1.42f); turn(m.rightArm, 1, -.05f, 0, .1f); }
+            case "aponta" -> { turn(m.rightArm, 1, -1.6f + s, .1f, 0); hip(m); }
+            case "luneta" -> { turn(m.rightArm, 1, -1.75f, -.3f, 0); hip(m); }
+            case "baixo" -> { turn(m.rightArm, 1, -.6f + s, 0, .15f); hip(m); }
+            case "colo" -> { turn(m.rightArm, 1, -.85f + s, -.15f, 0); turn(m.leftArm, 1, -.55f, .1f, -.05f); }
+            case "apoia" -> { turn(m.rightArm, 1, .45f, 0, .3f); turn(m.leftArm, 1, .45f, 0, -.3f); }
+            case "joelho" -> { turn(m.rightArm, 1, -.95f, .05f, 0); turn(m.leftArm, 1, -.15f, 0, -.25f); }
+            case "asas" -> { turn(m.rightArm, 1, -.1f, 0, 1.75f + s); turn(m.leftArm, 1, -.1f, 0, -1.75f - s); }
+            case "cabeca" -> { turn(m.leftArm, 1, -.2f, 0, -2.5f); turn(m.rightArm, 1, -.35f, 0, .1f); }
+            case "violao" -> { turn(m.rightArm, 1, -.80f + .09f * Mth.sin(t * .75f), -.44f, 0); turn(m.leftArm, 1, -1.30f, -.42f, 0); }
+            default -> { turn(m.rightArm, 1, s, 0, .08f); turn(m.leftArm, 1, -s, 0, -.08f); }
+        }
+    }
+    /** Quanto o corpo desce para a pessoa apoiar de verdade no chao, em blocos. */
+    private static float drop(String body) { return switch (body) { case "senta", "borda", "indio" -> .62f; case "joelho" -> .37f; case "encosta" -> .03f; default -> 0; }; }
+
     /** Giros do corpo inteiro, depois que o jogo ja virou a pessoa para a frente. */
     public static void whole(LivingEntity e, PoseStack pose, float partial) {
-        if (!doing(e).equals("deitado")) return;
+        String what = doing(e);
+        if (what.startsWith("foto:")) {
+            String b = what.split(":")[1];
+            pose.translate(0, -drop(b), 0);
+            // De costas no mastro: o pe fica a frente e as costas encostam.
+            if (b.equals("encosta")) { pose.translate(0, 0, -.12); pose.mulPose(Axis.XP.rotationDegrees(9)); }
+            if (b.equals("deita")) { pose.translate(-.9, .27, 0); pose.mulPose(Axis.ZP.rotationDegrees(-82)); }
+            return;
+        }
+        if (!what.equals("deitado")) return;
         float k = weight(e, "deitado", partial);
         pose.translate(0, .16 * k, .85 * k);
         pose.mulPose(Axis.XP.rotationDegrees(-90 * k));
@@ -146,7 +210,7 @@ public final class FbPose {
     static final class Guitar extends net.minecraft.client.renderer.entity.layers.RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
         Guitar(net.minecraft.client.renderer.entity.RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> r) { super(r); }
         @Override public void render(PoseStack pose, MultiBufferSource buf, int light, AbstractClientPlayer p, float limb, float amount, float partial, float age, float yaw, float pitch) {
-            if (p.isInvisible() || !doing(p).equals("violao")) return;
+            if (p.isInvisible() || !strums(doing(p))) return;
             pose.pushPose();
             getParentModel().body.translateAndRotate(pose);
             pose.translate((-3f + T[22]) / 16, (9.6f + T[23]) / 16f, (-5f + T[24]) / 16);
