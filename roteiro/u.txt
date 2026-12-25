@@ -40,3 +40,8 @@ pose base=navio de=3.6,12.1,7.6,-157,3,58
 elenco proa proa 1
 espera 20
 foto a1
+!curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/telas-controle/elenco.txt -o elenco.txt; head -3 elenco.txt
+espera 60
+elenco proa proa 1
+espera 10
+foto a2
