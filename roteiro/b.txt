@@ -26,3 +26,6 @@ foto a2
 op time set 0
 espera 20
 foto a3
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 120
+navios
