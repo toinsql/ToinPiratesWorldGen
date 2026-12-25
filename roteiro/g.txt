@@ -85,3 +85,9 @@ pose base=navio de=2.6,9.3,35.2,-150,2,65
 espera 12
 foto d6
 navios
+pose base=navio de=7,14.2,43.8,182,3,66
+espera 12
+foto e1
+pose base=navio de=6.5,8.8,24.5,0,-13,68
+espera 12
+foto e2
