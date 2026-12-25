@@ -1,5 +1,5 @@
-Mem:           15700       10194        1117          51        4775        5506
- 14:28:28 up 7 min,  0 users,  load average: 5.50, 2.47, 0.99
-[14:28:27] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 15896 ms
-[2026-12-25T14:28:28.344659161Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
-[14:28:28] [Server thread/ERROR] [de.ry.sa.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_step
+Mem:           15700       10435         869          51        4783        5265
+ 14:29:06 up 7 min,  0 users,  load average: 9.17, 3.75, 1.48
+[14:29:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+[14:29:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok janela 1280 720
+[14:29:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1200
