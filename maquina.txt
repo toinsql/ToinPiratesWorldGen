@@ -1,5 +1,5 @@
-Mem:           15982       11289         747          52        4341        4692
- 09:33:22 up 5 min,  0 users,  load average: 8.51, 3.96, 1.62
-[09:33:22] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: exposed_copper_bulb:lit=true
-[09:33:22] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_copper_bulb:lit=true
-[09:33:22] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_exposed_copper_bulb:lit=true
+Mem:           15982       12391         231          52        3756        3590
+ 09:33:57 up 6 min,  0 users,  load average: 7.70, 4.27, 1.81
+0:915(5): warning: `rainbow_amount' used uninitialized
+0:923(22): warning: `rainbow_amount' used uninitialized
+
