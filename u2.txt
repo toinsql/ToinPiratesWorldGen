@@ -37,7 +37,19 @@ comoeu sableseas ship spawn sableseas:corsair 78 90
 cola 1
 velas 1
 espera 30
+em 0 velas 1
+em 20 velas 1
+em 40 velas 1
+em 60 velas 1
+em 80 velas 1
+em 100 velas 1
 grava nome=guerra_aereo q=156 borrao=2 aquece=20 orb=150,85,30,46;115,66,16,46 alvo=navio:1|navio:2 mais=0,5,0 curva=leve
+em 0 velas 1
+em 20 velas 1
+em 40 velas 1
+em 60 velas 1
+em 80 velas 1
+em 100 velas 1
 grava nome=guerra_rasante q=156 borrao=2 aquece=20 orb=175,46,3,50;155,36,5,50 alvo=navio:2 mais=0,7,0 quadro=.6,.55,.45,.55 curva=leve mao=.5
 navios
 cola 0
@@ -51,7 +63,19 @@ comoeu sableseas ship spawn sableseas:corsair 78 90
 cola 1
 velas 1
 espera 60
+em 0 velas 1
+em 20 velas 1
+em 40 velas 1
+em 60 velas 1
+em 80 velas 1
+em 100 velas 1
 grava nome=guerra_por_do_sol q=156 borrao=2 aquece=20 orb=60,80,5,40;38,64,7,40 alvo=navio:1|navio:2 mais=0,8,0 quadro=.5,.6 curva=leve mao=.4
-grava nome=guerra_do_conves q=144 borrao=2 aquece=20 base=navio navio=1 k=2.5,12.2,42,0,0,60;4,11.8,37,0,0,56 alvo=navio:2 mais=0,5,0 curva=leve mao=1
+em 0 velas 1
+em 20 velas 1
+em 40 velas 1
+em 60 velas 1
+em 80 velas 1
+em 100 velas 1
+grava nome=guerra_do_conves q=144 borrao=2 aquece=20 base=navio navio=1 k=9.5,13.4,43,0,0,62;9.5,13,38,0,0,58 alvo=navio:2 mais=0,5,0 curva=leve mao=1
 navios
 bichos
