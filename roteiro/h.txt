@@ -51,3 +51,10 @@ op execute at Dev run kill @e[type=item,distance=..150]
 navios
 velas 0.4
 espera 60
+pose base=mundo de=1660,67.5,1512,-72,-9,55
+espera 12
+foto b1
+pose base=mundo de=1655,68.5,1558,-108,-9,55
+espera 12
+foto b2
+navios
