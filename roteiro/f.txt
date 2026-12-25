@@ -22,3 +22,9 @@ espera 400
 comoeu sableseas ship spawn sableseas:galleon 60 90
 espera 200
 navios
+op time set 119600
+op execute at Dev run kill @e[type=!player,distance=..150]
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 1
+espera 200
+navios
