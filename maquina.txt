@@ -1,5 +1,5 @@
-Mem:           15983        5168        3344          52        7866       10814
- 09:35:05 up 2 min,  0 users,  load average: 3.15, 1.06, 0.38
-[09:35:02] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method onLoad in copycats-neoforge.mixins.json:foundation.copycat.CopycatBlockEntityMixin from mod copycats because it already exists in com.copycatsplus.copycats.content.copycat.sliding_door.CopycatSlidingDoorBlockEntity
-[09:35:03] [modloading-worker-0/WARN] [de.ex.cr.CreateFurnitureSeatsCompat/]: [CreateFurnitureSeatsCompat] Mod constructed
-[09:35:03] [modloading-worker-0/WARN] [co.yy.gr.GrappleMod/]: Tried to broadcast packet while no server was running.
+Mem:           15983        9857         403          52        6118        6125
+ 09:35:42 up 2 min,  0 users,  load average: 3.80, 1.44, 0.53
+[09:35:40] [Worker-ResourceReload-2/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:flag' referenced from: heralds_luna:block/flag_white: java.io.FileNotFoundException: minecraft:models/flag.json
+[09:35:41] [Render thread/WARN] [minecraft/ShaderInstance]: Shader moonlight:text_alpha_color could not find uniform named FogShape in the specified shader program.
+[09:35:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
