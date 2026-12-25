@@ -159,3 +159,12 @@ espera 40
 foto m2
 !echo ==N; cd /tmp/ph/shaders; grep -rnE "AUTO_EXPOSURE|MANUAL_EXPOSURE" settings.glsl | cut -c1-200; f=$(grep -rlE "imageStore\(.*exposure|histogram" program | head -4); echo $f; grep -rn "exposure" program/c0* program/c1* program/c2* include/post* 2>/dev/null | cut -c1-220 | head -50
 !echo ==T; cd /tmp/ph/shaders; grep -rnE "isnan|max0\(history|frameTime\b" program include | cut -c1-200 | head -60
+shader photon_v1.4
+espera 30
+foto n1
+grava nome=t2 q=2 fps=24 aquece=0 base=navio navio=bf112b64 de=20481034.50,204.60,20483060.50,0.00,4.00,65.00 pontos=20481030.50,203.00,20483065.00;20481034.50,203.00,20483067.00
+espera 5
+foto n2
+espera 30
+foto n3
+estado
