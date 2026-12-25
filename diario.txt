@@ -80,3 +80,4 @@
 [10:11:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
 [10:11:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=conves q=134 fps=24 aquece=24 base=navio curva=reta de=11,12.9,34.8,151,8,62 ate=10.7,12.7,34.0,148,7.5,62 pontos=6.5,7,28;8,7,28;5,7,27;8,7,26;6.5,7,30
 [10:11:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:11:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 0/134
