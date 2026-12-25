@@ -30,7 +30,7 @@ public final class FbProfile {
 
     private static boolean fresh;
     private static Kind mine;
-    /** Versao dos conjuntos que ja valeu nesta pasta. Na 1 o mar do Leve ficava mais pesado que o Fraco do proprio Sable Seas. */
+    /** Versao dos conjuntos que ja valeu nesta pasta. Na 1 o nivel antigo do mar passava por cima dos perfis do Sable Seas. */
     private static final int EDITION = 2;
     private static boolean stale;
 

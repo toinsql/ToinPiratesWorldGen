@@ -104,7 +104,8 @@ public final class FbSea {
             if (s != null) {
                 put(s, "perfil", k.sea);
                 for (var key : List.of("mar_ticks", "praia", "corda_balanca", "corda_volume", "vela", "borrifo", "texturas", "janelas", "pecas")) put(s, "ajustes." + key, -1);
-                put(s, "ajustes.mar", "CUSTOM");
+                // No Leve a onda perto do barco continua com forma: a malha LOW a achata, e so o Batata precisa dela.
+                put(s, "ajustes.mar", k == FbProfile.Kind.LEVE ? "MEDIUM" : "CUSTOM");
                 if (k == FbProfile.Kind.BATATA) for (var o : List.of(Opt.PRAIA, Opt.BORRIFO, Opt.CORDAS, Opt.VELAS, Opt.PECAS)) put(s, "ajustes." + o.key, o.each[0]);
                 if (k == FbProfile.Kind.BATATA) put(s, "ajustes.corda_volume", 0);
                 s.save();
