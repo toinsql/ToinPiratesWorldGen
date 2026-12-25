@@ -1,5 +1,5 @@
-Mem:           15983       12460         220          52        3699        3522
- 10:59:35 up 5 min,  0 users,  load average: 8.02, 3.97, 1.60
-[10:59:18] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: 1545, 33, 1472)
-[10:59:18] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 1545, 33, 1458)
-[10:59:18] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 1538, 33, 1463)
+Mem:           15983       12416         255          52        3708        3566
+ 11:00:10 up 5 min,  0 users,  load average: 8.40, 4.50, 1.87
+[11:00:07] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Pedreiro'/2269, l='ClientLevel', x=1319.66, y=67.93, z=1349.25] died, message: 'Pedreiro morreu'
+[11:00:07] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Pedreiro'/2266, l='ClientLevel', x=1316.29, y=67.48, z=1351.41] died, message: 'Pedreiro morreu'
+[11:00:07] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Ferreiro de armas'/2263, l='ClientLevel', x=1314.42, y=64.51, z=1351.39] died, message: 'Ferreiro de armas morreu'
