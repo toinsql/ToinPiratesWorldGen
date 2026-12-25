@@ -32,7 +32,7 @@ final class FbDivineHud {
         if (mc.level == null) { show = 0; live = false; return; }
         if (mc.isPaused()) return;
         FbDivinity boss = null;
-        for (var x : mc.level.entitiesForRendering()) if (x instanceof FbDivinity d) boss = d;
+        for (var x : mc.level.entitiesForRendering()) if (x instanceof FbDivinity d && !d.stageOnly()) boss = d;
         boolean want = boss != null && boss.phase() != FbDivinity.Act.FIM && !FbFilm.on() && !FbKingsClient.on();
         show = Mth.approach(show, want ? 1 : 0, .06f);
         eventK = Mth.approach(eventK, live && want ? 1 : 0, .1f);

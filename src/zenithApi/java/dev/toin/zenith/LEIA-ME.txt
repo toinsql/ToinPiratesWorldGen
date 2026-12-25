@@ -1,0 +1,2 @@
+Só as assinaturas do Zenith que o FbDeluge e o FbDelugeClient usam, para compilar sem o jar dele. Nada daqui entra no nosso jar:
+no jogo quem responde é o Zenith de verdade. Se uma versão nova do Zenith mudar uma destas assinaturas, mudar aqui também.

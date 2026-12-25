@@ -144,8 +144,16 @@ final class FbKingsClient {
 
     /** Sombra que so escurece o lado do texto, sem caixa. */
     private static void shade(GuiGraphics g, float x0, float x1, int h, float a) {
-        g.drawManaged(() -> { int n = 48; float s = (x1 - x0) / n; for (int i = 0; i < n; i++) { float k = 1 - i / (float) n; k = k * k * (3 - 2 * k); int c = SmpQuestHud.alpha(0x060A12, k * a); if ((c >>> 24) > 0) FbDraw.rect(g, Math.min(x0 + s * i, x0 + s * (i + 1)), 0, Math.max(x0 + s * i, x0 + s * (i + 1)), h, c); } });
+        // Degrade continuo, em poucas faixas emendadas, para nao aparecer risco.
+        var m = g.pose().last().pose(); var b = g.bufferSource().getBuffer(net.minecraft.client.renderer.RenderType.gui()); int n = 12;
+        for (int i = 0; i < n; i++) {
+            float u = i / (float) n, v = (i + 1) / (float) n, xa = x0 + (x1 - x0) * u, xb = x0 + (x1 - x0) * v; int ca = SmpQuestHud.alpha(0x060A12, soft(1 - u) * a), cb = SmpQuestHud.alpha(0x060A12, soft(1 - v) * a);
+            if (xa > xb) { float x = xa; xa = xb; xb = x; int c = ca; ca = cb; cb = c; }
+            b.addVertex(m, xa, 0, 0).setColor(ca); b.addVertex(m, xa, h, 0).setColor(ca); b.addVertex(m, xb, h, 0).setColor(cb); b.addVertex(m, xb, 0, 0).setColor(cb);
+        }
+        g.flush();
     }
+    private static float soft(float k) { return k * k * (3 - 2 * k); }
     private static void fall(GuiGraphics g, int w, int h, float part, float a) { int y = (int) (h * part); g.fillGradient(0, 0, w, y, SmpQuestHud.alpha(0x060A12, a), 0); }
 
     @SubscribeEvent(priority = EventPriority.LOWEST) static void draw(RenderGuiEvent.Post e) {
@@ -198,20 +206,20 @@ final class FbKingsClient {
         boolean left = spot[0] < w / 2f;
         // A pessoa entra e sai com a cena, ja no lugar dela no conves.
         if (v > .25f) { feet(g, spot[0], spot[1], spot[2], v); model(g, k, spot[0], spot[1], spot[2], (left ? -26 : 26) + 3 * Mth.sin(t * .03f), set(i + 1).light); }
-        float x = left ? w * .52f : w * .07f, max = w * .41f, y = h * .15f, slide = (1 - in) * (left ? 18 : -18);
+        float x = left ? w * .52f : w * .07f, max = w * .41f, y = h * .13f, slide = (1 - in) * (left ? 18 : -18);
         shade(g, left ? w : 0, left ? w * .3f : w * .7f, h, .74f * v);
         FbDraw.text(g, k.times > 1 ? "Rei dos Mares outra vez" : "Novo Rei dos Mares", FbDraw.SLANT, x + slide, y, 1.4f, 0xFFD76A, v, true);
         float s = Math.min(3.4f, max / Math.max(1, FbDraw.width(k.name, FbDraw.PIRATE)));
-        FbDraw.text(g, k.name, FbDraw.PIRATE, x + slide, y + 17, s, 0xFFFFFF, v, true);
-        y += 17 + s * 11 + 9;
+        FbDraw.text(g, k.name, FbDraw.PIRATE, x + slide, y + 24, s, 0xFFFFFF, v, true);
+        y += 24 + s * 11 + 9;
         int n = 0;
         for (var r : new Role[]{k.a, k.b}) {
             if (r == null) continue;
             float q = v * FbDraw.ease((now - 18 - n * 10) / 12);
-            FbDraw.image(g, "anel", x, y, 26, 26, 0xFFFFFF, q); FbDraw.image(g, "f_" + r.key(), x + 5, y + 5, 16, 16, 0xFFFFFF, q);
-            FbDraw.text(g, r.label, FbDraw.SLANT, x + 33, y - 1, 1, 0xD8CDB4, q, true);
-            FbDraw.text(g, FbKings.GIFT[r.ordinal()][0], FbDraw.PIRATE, x + 33, y + 10, Math.min(1.4f, (max - 34) / FbDraw.width(FbKings.GIFT[r.ordinal()][0], FbDraw.PIRATE)), 0xFFE9B0, q, true);
-            y = words(g, FbKings.GIFT[r.ordinal()][1], x + 33, y + 27, max - 34, 1, q) + 11; n++;
+            FbDraw.image(g, "anel", x, y + 3, 26, 26, 0xFFFFFF, q); FbDraw.image(g, "f_" + r.key(), x + 5, y + 8, 16, 16, 0xFFFFFF, q);
+            FbDraw.text(g, r.label, FbDraw.SLANT, x + 33, y - 2, 1, 0xD8CDB4, q, true);
+            FbDraw.text(g, FbKings.GIFT[r.ordinal()][0], FbDraw.PIRATE, x + 33, y + 14, Math.min(1.4f, (max - 34) / FbDraw.width(FbKings.GIFT[r.ordinal()][0], FbDraw.PIRATE)), 0xFFE9B0, q, true);
+            y = words(g, FbKings.GIFT[r.ordinal()][1], x + 33, y + 31, max - 34, 1, q) + 11; n++;
         }
         float q = v * FbDraw.ease((now - 40) / 12);
         FbDraw.text(g, "+10 corações, habilidades que voltam três vezes mais rápido", FbDraw.SLANT, x, y, Math.min(1, max / FbDraw.width("+10 corações, habilidades que voltam três vezes mais rápido", FbDraw.SLANT)), 0xFFF4DC, q, true);

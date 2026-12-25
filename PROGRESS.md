@@ -2058,3 +2058,10 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Gráficos do mod** (`FbGraphics`): botão na tela de Opções, 14 opções mais o interruptor das nuvens com shader. Provado no jogo: a tela, aurora em três níveis, pegadas desligadas. As outras opções compilam e não foram vistas uma a uma.
 - **Otimização para PC fraco** em `codex/otimizacao-60`, medida com 4 núcleos e 3.500 MB. Números no relatório daquela branch. Ainda não juntada.
 - **Nada publicado aos jogadores nem instalado na instância do autor.**
+
+**25/12/2026 · Batalha final do Zenith (branch `boss-zenith`).**
+- **Pedido do autor:** a luta final passa a ser a do Zenith; daqui ficam as cenas e as animações. Como ficou montado: `docs/smp/BATALHA_ZENITH.md`.
+- **Prova no pacote inteiro (225 mods, JARs reais, nuvem), pelo ensaio do pátio:** da esfera à coroa, com as seis cenas, as quatro fases, a volta para a arena e a tela dos reis. Derrota na arena: um minuto com todos caídos e ela dorme, sem sobrar ninguém dela no mundo.
+- **Corrigido na conferência:** quem voltava dos céus caía no mar debaixo do piso da arena (`FbDivineStage.home`); as nuvens tapavam a fenda; o ensaio entregava os prêmios do Zenith.
+- **Mods novos conferidos com o código daqui:** Sable Seas 0.14.0 (todos os encaixes existem; `HullBoxesMixin` não encontra mais o que trocava, porque o mod agora tem a própria grade) e Fighting Arts repaginado.
+- **Nada publicado.** A `main` do FLOODBORN espera a ordem do autor.

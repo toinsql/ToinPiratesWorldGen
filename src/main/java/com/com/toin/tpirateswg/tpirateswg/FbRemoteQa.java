@@ -213,6 +213,22 @@ final class FbRemoteQa {
                 if (op.equals("fere")) for (int i = 0; i < Integer.parseInt(v); i++) { b.invulnerableTime = 0; b.hurt(b.damageSources().playerAttack(me), 60); }
                 log("deus fase " + b.stage() + " " + b.phase() + " golpe " + b.doing() + " forma " + b.form() + " escudo " + b.shielded() + " vida " + (int) b.getHealth() + "/" + (int) b.getMaxHealth() + " selos " + seals + " eu " + me.serverLevel().dimension().location() + " " + me.blockPosition().toShortString() + " vida " + (int) me.getHealth() + " ela " + b.blockPosition().toShortString());
             }); }
+            case "z", "zfere", "zgesto", "zquebra", "zvida", "zcai" -> { if (!FbZenith.ON) { log("sem zenith"); return; } var s = mc.getSingleplayerServer(); s.execute(() -> {
+                var me = s.getPlayerList().getPlayers().getFirst();
+                switch (op) { case "zfere" -> { var p = v.split(" "); FbDeluge.hit(me, Integer.parseInt(p[0]), Float.parseFloat(p[1])); } case "zgesto" -> FbDeluge.act(v); case "zquebra" -> log("quebrou " + FbDeluge.shatter(me)); case "zvida" -> FbDeluge.set(Float.parseFloat(v)); case "zcai" -> FbDeluge.drop(); default -> {} }
+                log(FbDeluge.state(s) + " | eu " + me.serverLevel().dimension().location() + " " + me.blockPosition().toShortString() + " vida " + (int) me.getHealth() + " estado " + FbPerson.of(me).state());
+            }); }
+            // A luta de verdade, na prisao dela: leva ate la ("prisao") e acorda ("acorda"), sem o ritual das asas.
+            case "prisao", "acorda" -> { var s = mc.getSingleplayerServer(); s.execute(() -> {
+                var me = s.getPlayerList().getPlayers().getFirst(); var l = s.overworld(); var i = ((NaturalChunkGenerator) l.getChunkSource().getGenerator()).naturalBiomes().chart().findSite("prisao_da_divindade").island();
+                if (op.equals("prisao")) { me.teleportTo(l, i.x() + .5, 260, i.z() + .5, 0, 0); return; }
+                net.minecraft.core.BlockPos ped = null;
+                for (int y = 60; y < 260 && ped == null; y++) if (l.getBlockState(new net.minecraft.core.BlockPos(i.x() - 16, y, i.z() - 16)).is(net.minecraft.world.level.block.Blocks.BLUE_ICE)) ped = new net.minecraft.core.BlockPos(i.x() - 16, y, i.z() - 16);
+                if (ped == null) { log("sem pedestal em " + i.x() + " " + i.z()); return; }
+                me.teleportTo(l, i.x() + .5, ped.getY() - 1.9, i.z() - 19.5, 0, -12);
+                log("acorda em " + ped.toShortString() + " " + FbDivinity.wake(l, ped, i.x(), i.z()));
+            }); }
+            case "zolha" -> { var at = FbZenith.ON ? FbDelugeClient.face() : null; if (at != null) { var d = at.subtract(mc.player.getEyePosition()); look = new float[]{(float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90, (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance()))}; } }
             case "teste" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), "teste " + v); }); }
             case "cena" -> { quick = true; until = () -> FbFilm.now().equals(v); }
             case "semcena" -> until = () -> !FbFilm.on();
@@ -381,6 +397,8 @@ final class FbRemoteQa {
                 n.put("aldeoes", level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, me.getBoundingBox().inflate(150)).size()); n.put("sem_saque", empty); n.put("com_saque", full); log("conta " + n + " pequenos " + SmpTiny.DONE);
             }); }
             case "trava" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { Thread.sleep(Integer.parseInt(v)); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }); }
+            // Salva e volta ao menu, como quem fecha o mundo.
+            case "fora" -> { wait = 60; mc.tell(() -> { if (mc.level != null) mc.level.disconnect(); mc.disconnect(new FbMenuScreen()); }); }
             case "sai" -> mc.stop();
             default -> log("ordem desconhecida " + op);
         }
