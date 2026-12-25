@@ -1,5 +1,5 @@
-Mem:           15983       11176         856          51        4347        4806
- 14:16:06 up 8 min,  0 users,  load average: 5.32, 2.35, 0.95
-[14:16:05] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[14:16:05] [Render thread/WARN] [minecraft/ShaderInstance]: Shader moonlight:text_alpha_color could not find uniform named FogShape in the specified shader program.
-[14:16:06] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+Mem:           15983       11111         909          51        4358        4871
+ 14:16:44 up 9 min,  0 users,  load average: 8.33, 3.38, 1.34
+[14:16:42] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 12, from 10
+[14:16:42] [Server thread/INFO] [minecraft/MinecraftServer]: Você definiu o tempo para 6000 tiques
+[14:16:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Você definiu o tempo para 6000 tiques]
