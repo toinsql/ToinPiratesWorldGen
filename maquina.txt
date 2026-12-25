@@ -1,5 +1,5 @@
-Mem:           15700       12647         201          52        3238        3052
- 09:59:54 up 12 min,  0 users,  load average: 6.67, 5.22, 2.48
-[09:59:35] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_fish_pool (Jigsaw block location: 906, 42, 1045)
-[09:59:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 96/216
-[09:59:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 120/216
+Mem:           15700       12631         279          52        3175        3069
+ 10:00:33 up 13 min,  0 users,  load average: 6.51, 5.31, 2.63
+[10:00:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 144/216
+[10:00:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 168/216
+[10:00:25] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 192/216
