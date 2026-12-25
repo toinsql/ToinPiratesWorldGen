@@ -1,5 +1,5 @@
-Mem:           15983       12288        1218          53        2873        3694
- 10:03:11 up 11 min,  0 users,  load average: 9.86, 7.77, 4.15
-[10:02:45] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 1975, 33, 1294)
-[10:02:45] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 1970, 33, 1287)
-[10:02:45] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_2_pool (Jigsaw block location: 1978, 33, 1280)
+Mem:           15983       12321        1153          53        2906        3661
+ 10:03:51 up 12 min,  0 users,  load average: 8.98, 7.85, 4.33
+[10:03:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:03:31] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2368ms or 47 ticks behind
+[10:03:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 0/204
