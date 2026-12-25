@@ -1,5 +1,5 @@
-Mem:           15700       12719         715          52        2643        2981
- 11:20:09 up 15 min,  0 users,  load average: 5.90, 5.76, 3.43
-[11:19:46] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% EventBridge.serverPre
-[11:20:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota 192/216
-[11:20:05] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+Mem:           15700       12808        1123          52        2144        2892
+ 11:21:14 up 16 min,  0 users,  load average: 6.99, 6.22, 3.76
+[11:20:40] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.8 s | 100% IntegratedServer.tickServer | 97% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% AbstractChannelHandlerContext.safeExecute | 2% SingleThreadEventExecutor.execute0 | 2% SingleThreadEventEx
+[11:20:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota2 0/216
+[11:21:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota2 24/216
