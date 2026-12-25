@@ -1,5 +1,5 @@
-Mem:           15983       11954         276          52        4149        4028
- 09:57:33 up 6 min,  0 users,  load average: 8.73, 4.71, 1.98
-[09:57:28] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: 1545, 33, 1472)
-[09:57:28] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 1545, 33, 1458)
+Mem:           15983       12027         198          52        4154        3955
+ 09:58:07 up 6 min,  0 users,  load average: 10.10, 5.46, 2.34
 [09:57:28] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 1538, 33, 1463)
+[09:58:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:58:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
