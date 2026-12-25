@@ -1,5 +1,5 @@
-Mem:           15983       11665         298          51        4414        4317
- 10:34:05 up 11 min,  0 users,  load average: 5.54, 5.84, 3.21
+Mem:           15983       11711         252          51        4414        4271
+ 10:34:40 up 11 min,  0 users,  load average: 5.46, 5.82, 3.30
 [10:33:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto e1
 [10:33:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 49 memoria usada 5783 MB, cena cpu 1840 ms, tela 854x480
 [10:33:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
