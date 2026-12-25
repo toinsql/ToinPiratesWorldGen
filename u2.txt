@@ -130,3 +130,5 @@ em 125 velas 1
 em 150 velas 1
 em 175 velas 1
 grava nome=guerra_canhoes_conves q=192 borrao=2 aquece=20 base=navio navio=1 k=9.5,13.4,43,0,0,64;8.5,13.2,38,0,0,60 alvo=navio:2 mais=0,4,0 curva=leve mao=1
+corta
+sai

@@ -1,0 +1,191 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 6000
+vai 2700 90 100
+espera 20
+pronto 9 280
+espera 60
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+comoeu pirates clima limpo 120
+op time set 2400
+espera 40
+cola 0
+vai 2700 90 700
+espera 20
+pronto 8 150
+op time set 2400
+espera 100
+comoeu sableseas ship spawn sableseas:galleon 34 90
+espera 4
+comoeu sableseas ship spawn sableseas:corsair 80 90
+cola 1
+espera 50
+navios
+em 6 salva 1
+em 12 salva 1
+em 18 salva 1
+em 24 salva 1
+em 30 salva 1
+em 36 salva 1
+em 42 salva 1
+em 48 salva 1
+em 54 salva 1
+em 60 salva 1
+em 66 salva 1
+em 72 salva 1
+em 78 salva 1
+em 84 salva 1
+em 90 salva 1
+em 96 salva 1
+em 102 salva 1
+em 108 salva 1
+em 114 salva 1
+em 120 salva 1
+em 126 salva 1
+grava nome=guerra_canhoes_costado q=156 borrao=2 aquece=20 orb=90,66,7,54;66,54,8,54 alvo=navio:1|navio:2 mais=0,6,0 quadro=.5,.56 curva=leve mao=.8
+em 4 salva 1
+em 9 salva 1
+em 14 salva 1
+em 19 salva 1
+em 24 salva 1
+em 29 salva 1
+em 34 salva 1
+em 39 salva 1
+em 44 salva 1
+em 49 salva 1
+em 54 salva 1
+em 59 salva 1
+em 64 salva 1
+em 69 salva 1
+em 74 salva 1
+em 79 salva 1
+em 84 salva 1
+em 89 salva 1
+em 94 salva 1
+em 99 salva 1
+em 104 salva 1
+em 109 salva 1
+em 114 salva 1
+em 119 salva 1
+em 124 salva 1
+em 129 salva 1
+grava nome=guerra_canhoes_por_cima_do_galeao q=156 borrao=2 aquece=20 orb=10,72,16,50;-14,58,12,50 alvo=navio:2 mais=0,5,0 quadro=.5,.5 curva=leve mao=.7
+cola 0
+vai 2700 90 1800
+espera 20
+pronto 8 150
+op time set 12200
+espera 100
+comoeu sableseas ship spawn sableseas:galleon 34 90
+espera 4
+comoeu sableseas ship spawn sableseas:corsair 80 90
+cola 1
+espera 50
+navios
+em 6 salva 1
+em 12 salva 1
+em 18 salva 1
+em 24 salva 1
+em 30 salva 1
+em 36 salva 1
+em 42 salva 1
+em 48 salva 1
+em 54 salva 1
+em 60 salva 1
+em 66 salva 1
+em 72 salva 1
+em 78 salva 1
+em 84 salva 1
+em 90 salva 1
+em 96 salva 1
+em 102 salva 1
+em 108 salva 1
+em 114 salva 1
+em 120 salva 1
+em 126 salva 1
+grava nome=guerra_canhoes_poente q=156 borrao=2 aquece=20 orb=270,66,5,52;246,54,6,52 alvo=navio:1|navio:2 mais=0,7,0 quadro=.5,.56 curva=leve mao=.8
+em 4 salva 2
+em 9 salva 2
+em 14 salva 2
+em 19 salva 2
+em 24 salva 2
+em 29 salva 2
+em 34 salva 2
+em 39 salva 2
+em 44 salva 2
+em 49 salva 2
+em 54 salva 2
+em 59 salva 2
+em 64 salva 2
+em 69 salva 2
+em 74 salva 2
+em 79 salva 2
+em 84 salva 2
+em 89 salva 2
+em 94 salva 2
+em 99 salva 2
+em 104 salva 2
+em 109 salva 2
+em 114 salva 2
+em 119 salva 2
+em 124 salva 2
+em 129 salva 2
+grava nome=guerra_canhoes_poente_aereo q=156 borrao=2 aquece=20 orb=140,95,36,50;110,74,22,50 alvo=navio:1|navio:2 mais=0,3,0 quadro=.5,.52 curva=leve mao=.5
+cola 0
+vai 3200 90 1300
+espera 20
+pronto 8 150
+op time set 13000
+espera 100
+comoeu sableseas ship spawn sableseas:galleon 34 90
+espera 4
+comoeu sableseas ship spawn sableseas:schooner 80 90
+cola 1
+espera 50
+navios
+em 6 salva 1
+em 12 salva 1
+em 18 salva 1
+em 24 salva 1
+em 30 salva 1
+em 36 salva 1
+em 42 salva 1
+em 48 salva 1
+em 54 salva 1
+em 60 salva 1
+em 66 salva 1
+em 72 salva 1
+em 78 salva 1
+em 84 salva 1
+em 90 salva 1
+em 96 salva 1
+em 102 salva 1
+em 108 salva 1
+em 114 salva 1
+em 120 salva 1
+em 126 salva 1
+grava nome=guerra_canhoes_anoitecer q=156 borrao=2 aquece=20 orb=90,64,6,52;112,54,7,52 alvo=navio:1|navio:2 mais=0,7,0 quadro=.5,.56 curva=leve mao=.8
+navios
+sai
