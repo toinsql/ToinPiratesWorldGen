@@ -1,5 +1,5 @@
-Mem:           15982       12187         216          52        3974        3794
- 14:20:29 up 8 min,  0 users,  load average: 6.53, 5.18, 2.46
-[14:20:26] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 24686ms or 493 ticks behind
+Mem:           15982       12213        1280          52        2885        3768
+ 14:21:46 up 9 min,  0 users,  load average: 7.47, 6.00, 2.98
 [14:20:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1128/1160
 [14:20:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1152/1160
+[14:21:07] [Render thread/WARN] [Punchy/]: Punchy API: the hideArms callback of punchy/invisibility is slow: 3456 microseconds a call on average, over four times its budget of 50
