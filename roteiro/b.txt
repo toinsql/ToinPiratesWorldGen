@@ -196,3 +196,15 @@ pose base=navio navio=bf112b64 de=20481034.60,204.80,20483062.00,8.00,3.00,62.00
 espera 12
 foto p4
 navios
+pose base=navio navio=bf112b64 de=20481032.50,201.40,20483082.50,0.00,-10.00,70.00
+espera 12
+foto s1
+pose base=navio navio=bf112b64 de=20481030.50,205.40,20483095.50,-12.00,0.00,65.00
+espera 12
+foto s2
+pose base=navio navio=bf112b64 de=20481034.60,204.80,20483062.00,8.00,3.00,62.00
+espera 12
+foto s3
+pose base=navio navio=bf112b64 de=20481030.00,206.50,20483100.50,170.00,6.00,65.00
+espera 12
+foto s4
