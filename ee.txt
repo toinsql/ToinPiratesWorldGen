@@ -127,3 +127,4 @@ pronto 9 60
 espera 60
 foto porto_celeste_lado2
 bichos
+sai
