@@ -1,5 +1,5 @@
-Mem:           15983       11210         798          52        4371        4772
- 09:37:49 up 4 min,  0 users,  load average: 4.08, 2.24, 0.93
-[09:37:49] [Server thread/ERROR] [incontrol/]: Error writing areas.json!
-[2026-12-25T09:37:49.807680279Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
-[09:37:49] [Server thread/ERROR] [de.ry.sa.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_step
+Mem:           15983       11356         637          52        4387        4626
+ 09:38:24 up 5 min,  0 users,  load average: 5.45, 2.81, 1.17
+	at TRANSFORMER/voicechat@1.21.1-2.6.28/de.maxhenkel.voicechat.voice.client.microphone.JavaxMicrophone.getDefaultDevice(JavaxMicrophone.java:131) ~[voicechat-neoforge-1.21.1-2.6.28.jar%23628!/:?] {re:classloading}
+	... 6 more
+[09:38:24] [MicrophoneThread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Simple Voice Chat] Microfone indisponível
