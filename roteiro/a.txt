@@ -53,3 +53,24 @@ navios
 shader photon_v1.4
 espera 60
 foto d02
+pose base=navio navio=52ba de=20481032.5,207.0,20483081.0,180.0,5.0,70.0
+espera 8
+foto e1
+pose base=navio navio=52ba de=20481032.5,207.0,20483077.0,0.0,5.0,70.0
+espera 8
+foto e2
+pose base=navio navio=52ba de=20481036.0,209.0,20483097.0,150.0,12.0,70.0
+espera 8
+foto e3
+pose base=navio navio=52ba de=20481012.0,207.0,20483043.0,-40.0,2.0,60.0
+espera 8
+foto e4
+shader superDuper
+espera 50
+foto e5
+shader Bloop
+espera 50
+foto e6
+shader Mellow v3
+espera 50
+foto e7
