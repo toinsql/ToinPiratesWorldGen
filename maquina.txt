@@ -1,5 +1,5 @@
-Mem:           15983       12198        1042          52        3139        3784
- 11:06:10 up 11 min,  0 users,  load average: 6.93, 6.80, 3.88
-[11:05:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 20
-[11:05:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a3
-[11:05:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco x
+Mem:           15983       12211         991          52        3178        3771
+ 11:06:45 up 12 min,  0 users,  load average: 5.86, 6.53, 3.90
+[11:06:20] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2224ms or 44 ticks behind
+[11:06:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme canhao 0/142
+[11:06:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme canhao 24/142
