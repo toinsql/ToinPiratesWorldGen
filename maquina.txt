@@ -1,5 +1,5 @@
-Mem:           15983       11030         717          52        4632        4952
- 13:55:52 up 7 min,  0 users,  load average: 9.08, 5.07, 2.20
-[13:55:45] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_2_pool (Jigsaw block location: 391, 33, -208)
-[13:55:45] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 391, 33, -222)
-[13:55:45] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 398, 33, -215)
+Mem:           15983       11079         565          52        4735        4903
+ 13:56:28 up 8 min,  0 users,  load average: 10.52, 5.87, 2.57
+[13:56:22] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.7 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% ServerPlayer.doTick | 3% EventHooks.firePlayerTickPost | 3% NetworkHandler.sendChallengeHud | 3% RehaulRu
+[13:56:22] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[13:56:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 96/1160

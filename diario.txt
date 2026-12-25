@@ -82,3 +82,5 @@
 [13:56:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 24/1160
 [13:56:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 48/1160
 [13:56:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 72/1160
+[13:56:22] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.7 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% ServerPlayer.doTick | 3% EventHooks.firePlayerTickPost | 3% NetworkHandler.sendChallengeHud | 3% RehaulRuntime.onTick | 3% ServerConnectionListener.tick | 3% ServerGamePacketListenerImpl.tick | 3% Player.tick | 3% RehaulRuntime.evaluate | 3% Connection.tick
+[13:56:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 96/1160
