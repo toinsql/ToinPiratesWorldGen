@@ -124,7 +124,7 @@ final class FbCast {
     }
 
     /** Altura do pulo agora: sobe rapido, para um tico no alto e cai. */
-    private static float hop(Spot s, float time) { if (s.hop <= 0) return 0; float k = Mth.frac(time / 26f + s.beat); return k > .62f ? 0 : s.hop * (1 - (float) Math.pow(Math.abs(k / .31f - 1), 2.4)); }
+    static float hop(Spot s, float time) { if (s.hop <= 0) return 0; float k = Mth.frac(time / 26f + s.beat); return k > .62f ? 0 : s.hop * (1 - (float) Math.pow(Math.abs(k / .31f - 1), 2.4)); }
 
     private static void body(net.minecraft.client.renderer.entity.EntityRenderDispatcher who, PoseStack pose, Actor o, float time, float partial) {
         var d = o.doll; var s = o.spot; float up = hop(s, time);
@@ -140,7 +140,7 @@ final class FbCast {
         buffers.endBatch();
         if (!free) d.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, item);
     }
-    private static final java.util.Set<String> HOLDS = java.util.Set.of("ergue", "alto", "luneta", "baixo", "colo", "violao");
+    static final java.util.Set<String> HOLDS = java.util.Set.of("ergue", "alto", "luneta", "baixo", "colo", "violao");
 
     /** So marca a profundidade das caixas: quem estiver atras delas some, e a imagem gravada aparece. */
     private static void hide(List<Box> boxes) {

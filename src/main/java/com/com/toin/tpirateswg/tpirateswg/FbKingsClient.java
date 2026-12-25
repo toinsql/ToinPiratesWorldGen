@@ -31,6 +31,10 @@ final class FbKingsClient {
     private static List<King> kings = List.of();
     private static int t = -1, wait;
     private static boolean trial;
+    /** As cenas das pessoas acontecem no jogo, e nao no clipe gravado. Quem administra escolhe; sem onde por o navio, vale o clipe. */
+    private static boolean live;
+    /** O que esta escolhido no servidor agora, para o menu de pausa de quem administra. */
+    static boolean ingame = true;
     private static final int OPEN = 150, GROUP = 330, FADE = 50;
     /** Que pose cada funcao faz. */
     private static final class Doll extends RemotePlayer {
@@ -39,6 +43,10 @@ final class FbKingsClient {
         @Override public PlayerSkin getSkin() { return skin; }
         @Override public boolean isModelPartShown(net.minecraft.world.entity.player.PlayerModelPart part) { return true; }
         @Override public boolean shouldShowName() { return false; }
+        // No mundo de verdade ela so posa: nada de andar, cair ou empurrar.
+        @Override public void tick() { tickCount++; }
+        @Override public boolean isPushable() { return false; }
+        @Override public boolean isPickable() { return false; }
         @Override public boolean isSpectator() { return false; }
         @Override public boolean isCreative() { return false; }
     }
@@ -48,6 +56,7 @@ final class FbKingsClient {
     static boolean on() { return t >= 0; }
 
     static void init() {
+        FbNet.onClient("telas", m -> ingame = m.getBoolean("jogo"));
         FbNet.onClient("reis", m -> {
             var mc = Minecraft.getInstance();
             if (mc.level == null) return;
@@ -60,7 +69,7 @@ final class FbKingsClient {
                 try { d = doll(mc, id, c.getString("n"), info == null ? FbDraw.skin(id) : info.getSkin(), a); } catch (RuntimeException e) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] sem modelo de {} na tela final: {}", c.getString("n"), e.toString()); }
                 l.add(new King(id, c.getString("n"), a, b, c.getInt("v"), d));
             }
-            shut(); FbCast.load(); kings = l; cast = choose(l); trial = m.getBoolean("e"); t = 0; wait = 0;
+            shut(); FbCast.load(); kings = l; cast = choose(l); trial = m.getBoolean("e"); live = m.getBoolean("jogo"); t = 0; wait = 0;
             mc.setScreen(null);
             FbScore.kings(length());
         });
@@ -68,7 +77,7 @@ final class FbKingsClient {
 
     static net.minecraft.client.player.AbstractClientPlayer extra(int i) { var id = UUID.nameUUIDFromBytes(("extra" + i).getBytes()); return doll(Minecraft.getInstance(), id, "extra" + i, net.minecraft.client.resources.DefaultPlayerSkin.get(id), Role.values()[i % 10]); }
     private static Doll doll(Minecraft mc, UUID id, String name, PlayerSkin skin, Role a) {
-        var d = new Doll(mc.level, new GameProfile(id, name), skin);
+        var d = new Doll(mc.level, new GameProfile(UUID.nameUUIDFromBytes(("rei:" + id).getBytes()), name), skin);
         var real = mc.level.getPlayerByUUID(id);
         if (real != null) for (var s : EquipmentSlot.values()) if (s.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) d.setItemSlot(s, real.getItemBySlot(s).copy());
         d.setItemSlot(EquipmentSlot.HEAD, new ItemStack(FbRelics.CROWN.get()));
@@ -89,6 +98,7 @@ final class FbKingsClient {
         if (t < 0 || mc.level == null || mc.isPaused()) return;
         if (t == 0 && mc.level.dimension() != Level.OVERWORLD && ++wait < 100) return;
         t++;
+        if (live) stage();
         if (t == 2) FbDraw.sound(SoundEvents.TOTEM_USE, .5f, .8f);
         int k = t - OPEN;
         if (k >= 0 && k < kings.size() * each() && k % each() == 4) { FbDraw.sound(SoundEvents.BELL_RESONATE, .6f, .9f); FbDraw.sound(SoundEvents.PLAYER_LEVELUP, .7f, .6f); }
@@ -133,28 +143,83 @@ final class FbKingsClient {
     /** Uma vez por corte: a mesma cena pode voltar com outra pessoa. */
     private static final java.util.Map<Integer, FbReel> REELS = new java.util.HashMap<>();
 
-    private static void shut() { REELS.values().forEach(FbReel::close); REELS.clear(); FbCast.close(); }
+    private static void shut() { REELS.values().forEach(FbReel::close); REELS.clear(); FbCast.close(); FbStage.close(); }
     private static int cuts() { return kings.size() + 2; }
     private static Set set(int cut) { return cut == 0 ? Set.AURORA : cut > kings.size() ? kings.size() > 11 ? Set.FROTA : Set.REIS : cast[cut - 1]; }
     private static int begins(int cut) { return cut == 0 ? 0 : OPEN + (cut - 1) * each(); }
     private static FbReel reel(int cut) { return REELS.computeIfAbsent(cut, c -> new FbReel(set(c).file, set(c).loop)); }
 
     /** A cena tapa a tela inteira: o mundo por tras nao precisa ser desenhado. Volta um pouco antes do fim, para estar pronto. */
-    static boolean covers() { return t > 2 && t < length() - FADE - 20 && REELS.values().stream().anyMatch(FbReel::live); }
+    static boolean covers() { return t > 2 && (!live || t < OPEN - EARLY) && t < length() - FADE - 20 && REELS.values().stream().anyMatch(FbReel::live); }
 
     private static void film(GuiGraphics g, int w, int h, float now, float a) {
         int cut = 0; while (cut + 1 < cuts() && now >= begins(cut + 1)) cut++;
         int last = cut; REELS.entrySet().removeIf(e -> { if (e.getKey() >= last - (now < begins(last) + BLEND ? 1 : 0)) return false; e.getValue().close(); return true; });
-        if (cut + 1 < cuts() && now > begins(cut + 1) - READY) reel(cut + 1).warm();
+        if (!live && cut + 1 < cuts() && now > begins(cut + 1) - READY) reel(cut + 1).warm();
         float in = cut == 0 ? 1 : FbDraw.ease((now - begins(cut)) / BLEND);
-        if (cut > 0 && in < 1) roll(g, w, h, cut - 1, now, a);
+        if (live && cut > 0) {
+            // O mundo ja esta desenhado por baixo; a cena que sai vem por cima e some.
+            if (now >= length() - FADE) { FbStage.last(g, w, h, a); return; }
+            if (now > ends(cut) - 12) FbStage.keep();
+            if (in < 1) { if (cut == 1) roll(g, w, h, 0, now, 1 - in); else FbStage.last(g, w, h, 1 - in); }
+            FbDraw.image(g, "vinheta", 0, 0, w, h, 0, .3f * a); return;
+        }
+        // Cada cena leva junto as pessoas dela: a que sai continua inteira por baixo enquanto a outra entra por cima.
+        if (cut > 0 && in < 1) { roll(g, w, h, cut - 1, now, a); people(g, cut - 1, now, a); }
         if (!roll(g, w, h, cut, now, a * in) && in >= 1) FbDraw.image(g, "menu_mar", 0, 0, w, h, 0xFFFFFF, a);
+        people(g, cut, now, a * in);
         FbDraw.image(g, "vinheta", 0, 0, w, h, 0, .3f * a);
     }
     private static boolean roll(GuiGraphics g, int w, int h, int cut, float now, float a) {
         var r = reel(cut); float age = Math.max(0, now - begins(cut));
         r.draw(g, age / 20, set(cut).loop ? near() + .05f * FbDraw.ease(age / GROUP) : 1, 1, a);
         return r.live() && !r.failed();
+    }
+
+    private static int ends(int cut) { return cut + 1 < cuts() ? begins(cut + 1) : length() - FADE; }
+    private static int cut(float now) { int c = 0; while (c + 1 < cuts() && now >= begins(c + 1)) c++; return c; }
+
+    // ---- Dentro do jogo ----------------------------------------------------------------------------------------------------------------
+
+    /** O mundo volta a ser desenhado um pouco antes da primeira cena, para o navio ja estar montado quando a abertura acabar. */
+    private static final int EARLY = 70;
+    private static void stage() {
+        if (t == 3 && !FbStage.raise()) { live = false; com.mojang.logging.LogUtils.getLogger().info("[floodborn] tela final: sem mar livre por perto, vao as cenas gravadas"); return; }
+        FbStage.tick();
+        if (t == length() - FADE + 1) FbStage.clear();
+    }
+    private static float[] lens(float now) { int c = Math.max(1, cut(now)); return FbStage.path(set(c).file, Math.max(0, now - begins(c)) / 20, set(c).loop); }
+    private static boolean onStage(float now) { return live && FbStage.up() && now > OPEN - EARLY && now < length() - FADE; }
+    /** Chamado pela camera do jogo, antes de o quadro ser desenhado. */
+    static SmpTalkClient.Shot shot(float partial) {
+        float now = t + partial; if (t < 0 || !onStage(now)) return null;
+        var c = lens(now); if (c == null) return null; return FbStage.shot(c);
+    }
+    @SubscribeEvent static void before(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre e) {
+        float now = t + e.getPartialTick().getGameTimeDeltaPartialTick(true); if (t < 0 || !onStage(now)) return;
+        int c = Math.max(1, cut(now)); FbStage.light(set(c).file); FbStage.people(actors(c), kings.stream().map(King::doll).toList(), set(c).file, now);
+    }
+    @SubscribeEvent(priority = EventPriority.LOW) static void fov(net.neoforged.neoforge.client.event.ViewportEvent.ComputeFov e) {
+        float now = t + (float) e.getPartialTick(); if (t < 0 || !onStage(now)) return;
+        // A mesma altura de cena das gravadas; em janela estreita, abre para caber a largura.
+        var c = lens(now); if (c == null) return; var win = Minecraft.getInstance().getWindow(); double wide = win.getWidth() / (double) Math.max(1, win.getHeight()), v = Math.tan(Math.toRadians(c[9] / 2));
+        e.setFOV(2 * Math.toDegrees(Math.atan(wide < 16 / 9d ? v * 16 / 9 / wide : v)));
+    }
+
+    private static List<FbCast.Actor> actors(int cut) {
+        var l = new ArrayList<FbCast.Actor>(); int n = kings.size();
+        if (cut <= n) { var k = kings.get(cut - 1); var spots = FbCast.spots(set(cut).file); if (k.doll != null && !spots.isEmpty()) l.add(new FbCast.Actor(k.doll, spots.getFirst(), arms(k.a, spots.getFirst().arms()))); }
+        else {
+            var spots = FbCast.spots(n <= 15 ? "foto" + n : "fotao");
+            for (int i = 0; i < n && !spots.isEmpty(); i++) { var k = kings.get(i); var s = spots.get(i % spots.size()); if (k.doll != null) l.add(new FbCast.Actor(k.doll, s, arms(k.a, s.arms()))); }
+        }
+        return l;
+    }
+    /** Quem aparece nesta cena, no lugar e na pose de cada um. */
+    private static void people(GuiGraphics g, int cut, float now, float a) {
+        if (cut == 0) return;
+        var film = reel(cut); var cam = film.view((now - begins(cut)) / 20); if (cam == null) return;
+        FbCast.draw(g, set(cut).file, cam, film.crop(), actors(cut), now, now - (float) Math.floor(now), a);
     }
 
     /** Pouca gente: a foto chega mais perto. */
@@ -202,11 +267,10 @@ final class FbKingsClient {
 
     private static void one(GuiGraphics g, int w, int h, King k, float now, int i, float t, float a) {
         float in = FbDraw.ease((now - 4) / 12), go = 1 - FbDraw.ease((now - each() + 10) / 10), v = in * go * a;
-        var film = reel(i + 1); var cam = film.view(now / 20); var scene = set(i + 1).file; var spots = FbCast.spots(scene);
+        var film = live ? null : reel(i + 1); var cam = live ? FbStage.path(set(i + 1).file, now / 20, false) : film.view(now / 20); var scene = set(i + 1).file; var spots = FbCast.spots(scene);
         boolean left = i % 2 == 1;
         if (cam != null && !spots.isEmpty() && k.doll != null) {
-            var s = spots.getFirst(); left = FbCast.where(cam, film.crop(), s.x(), s.y() + 1, s.z())[0] < .5f;
-            FbCast.draw(g, scene, cam, film.crop(), List.of(new FbCast.Actor(k.doll, s, arms(k.a, s.arms()))), t, t - (float) Math.floor(t), Math.min(1, FbDraw.ease(now / BLEND)) * a * (1 - FbDraw.ease((now - each()) / BLEND)));
+            var s = spots.getFirst(); left = FbCast.where(cam, live ? new float[]{1, 1} : film.crop(), s.x(), s.y() + 1, s.z())[0] < .5f;
         } else FbDraw.bust(g, FbDraw.skin(k.id), w * (left ? .16f : .68f), h * .4f, h * .3f);
         // Janela pequena: o bloco de texto encolhe inteiro para caber.
         float fit = Math.min(1, h / 310f); shade(g, left ? w : 0, left ? w * .3f : w * .7f, h, .74f * v);
@@ -232,14 +296,8 @@ final class FbKingsClient {
 
     /** Foto em grupo. De uma a quinze pessoas, um arranjo para cada quantidade; ate onze, com a camera mais perto. Acima disso, as filas do elenco se completam em ordem. */
     private static void all(GuiGraphics g, int w, int h, float now, float t, float a) {
-        float in = FbDraw.ease(now / 26) * a, seconds = now / 20;
-        int n = kings.size(); var film = reel(cuts() - 1); var cam = film.view(seconds);
-        var spots = FbCast.spots(n <= 15 ? "foto" + n : "fotao");
-        if (cam != null) {
-            var l = new ArrayList<FbCast.Actor>();
-            for (int i = 0; i < n && !spots.isEmpty(); i++) { var k = kings.get(i); var s = spots.get(i % spots.size()); if (k.doll != null) l.add(new FbCast.Actor(k.doll, s, arms(k.a, s.arms()))); }
-            FbCast.draw(g, set(cuts() - 1).file, cam, film.crop(), l, t, t - (float) Math.floor(t), Math.min(1, FbDraw.ease(now / BLEND)) * a);
-        }
+        float in = FbDraw.ease(now / 26) * a;
+        int n = kings.size();
         fall(g, w, h, n > 7 ? .3f : .42f, .5f * in);
         float fit = Math.min(1, h / 330f); // janela pequena: letras menores, para nao tapar ninguem
         float s = Math.min((n > 7 ? 2.6f : 3.2f) * fit, w * .9f / FbDraw.width("Os Novos Reis dos Mares", FbDraw.PIRATE)); float top = h * (n > 7 ? .035f : .05f);

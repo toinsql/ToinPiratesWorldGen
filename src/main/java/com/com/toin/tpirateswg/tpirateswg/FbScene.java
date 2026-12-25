@@ -62,7 +62,7 @@ public final class FbScene {
         var take = FbTake.shot(partial); if (take != null) return take;
         var p = Minecraft.getInstance().player;
         if (p == null) return null;
-        if (t < 0) return FbDivine.shot(partial);
+        if (t < 0) { var fim = FbKingsClient.shot(partial); return fim != null ? fim : FbDivine.shot(partial); }
         float now = t + partial;
         var feet = p.getPosition(partial);
         if (now < DARK) {
