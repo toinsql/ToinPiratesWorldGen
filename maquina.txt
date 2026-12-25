@@ -1,5 +1,5 @@
-Mem:           15983       10711         266          52        5402        5271
- 13:57:51 up 9 min,  0 users,  load average: 7.80, 6.18, 2.91
-[13:57:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 528/2110
-[13:57:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 552/2110
-[13:57:50] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 576/2110
+Mem:           15983       10767         241          52        5371        5215
+ 13:58:29 up 10 min,  0 users,  load average: 7.06, 6.18, 3.03
+[13:58:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 768/2110
+[13:58:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 792/2110
+[13:58:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 816/2110
