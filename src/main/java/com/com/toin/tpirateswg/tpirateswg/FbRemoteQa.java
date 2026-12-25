@@ -124,6 +124,7 @@ final class FbRemoteQa {
                         r -> r.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(preset).value().createWorldDimensions(), mc.screen); }); }
             case "vivo" -> forever = true;
             case "comoeu" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), v); }); }
+            case "poses" -> { if (v.equals("fim")) FbPoseShow.stop(); else FbPoseShow.start(v); }
             case "pose" -> FbTake.aim(v, false);
             case "solta" -> FbTake.free();
             case "grava" -> { FbTake.aim(v, true); }
