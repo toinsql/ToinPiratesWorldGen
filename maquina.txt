@@ -1,5 +1,5 @@
-Mem:           15983       11300        1733          52        3354        4682
- 19:50:59 up  5:27,  0 users,  load average: 0.21, 0.28, 0.27
+Mem:           15983       11296        1737          52        3354        4686
+ 19:51:32 up  5:27,  0 users,  load average: 0.37, 0.31, 0.28
 [14:32:22] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
 [14:32:22] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
 [14:32:22] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
