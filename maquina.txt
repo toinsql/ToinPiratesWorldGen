@@ -1,5 +1,5 @@
-Mem:           15982       11323        1204          51        3866        4658
- 09:06:52 up 4 min,  0 users,  load average: 5.79, 2.77, 1.12
-[09:06:49] [Render thread/WARN] [io.ne.bo.Bootstrap/]: Unknown channel option 'SO_BROADCAST' for channel '[id: 0x05eaf477]'
-[09:06:51] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
-[09:06:51] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
+Mem:           15982       11451        1053          52        3890        4530
+ 09:07:32 up 5 min,  0 users,  load average: 9.17, 4.00, 1.61
+[09:07:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | eu (650.5, 67.0, 0.5) olhando 90.0 0.0 bioma biomeswevegone:rainbow_beach hora 0 fps 3
+[09:07:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok eu 
+[09:07:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a02
