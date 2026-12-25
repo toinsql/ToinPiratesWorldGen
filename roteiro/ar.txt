@@ -1,0 +1,33 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op time set 6000
+opcao dist 12
+espera 100
+fecha
+!mkdir -p cenas
+peso
+!C=$(curl -s https://api.github.com/repos/toinsql/ToinPiratesWorldGen/commits/telas-controle | grep -m1 sha | cut -d'"' -f4); curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/$C/poses.txt -o poses.txt; wc -l poses.txt
+janela 1280 720
+espera 1200
+reis 4
+espera 256
+foto c1
+espera 104
+foto c2
+espera 104
+foto c3
+espera 104
+foto c4
+espera 60
+foto c5
+espera 400
+reis 12
+espera 1350
+foto d1
