@@ -59,3 +59,16 @@ ator Ana golpe santoryu 7
 espera 40
 foto luta7
 bichos
+foto luz1
+shader kappa
+espera 30
+op time set 11800
+pose orb=60,6,1.4,45 alvo=Ana quadro=.4,.5
+espera 60
+foto kappa1
+shader bsl
+espera 60
+foto bsl1
+shader complementary-unbound
+espera 60
+foto compu1
