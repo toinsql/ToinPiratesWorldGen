@@ -1,0 +1,36 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op time set 6000
+op gamemode creative Dev
+espera 100
+fecha
+!mkdir -p cenas
+peso
+janela 1280 720
+espera 60
+peso
+reis 4
+espera 100
+peso
+espera 140
+foto a1
+peso
+espera 104
+foto a2
+espera 104
+foto a3
+espera 104
+foto a4
+espera 170
+foto a5
+peso
+espera 230
+foto a6
+peso
