@@ -1,5 +1,5 @@
-Mem:           15983        4622        3811          47        7941       11360
- 11:23:20 up 2 min,  0 users,  load average: 2.75, 1.11, 0.42
-[11:23:19] [pool-6-thread-1/WARN] [mixin/]: Method overwrite conflict for setChanged in irons_spellbooks.mixins.json:LecternBlockEntityMixin from mod irons_spellbooks, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityMixin. Skipping method.
-[11:23:19] [pool-6-thread-1/WARN] [mixin/]: Method overwrite conflict for getUpdatePacket in irons_spellbooks.mixins.json:LecternBlockEntityMixin from mod irons_spellbooks, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityUpdateMixin. Skipping method.
-[11:23:19] [pool-6-thread-1/WARN] [mixin/]: Method overwrite conflict for getUpdateTag in irons_spellbooks.mixins.json:LecternBlockEntityMixin from mod irons_spellbooks, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityUpdateMixin. Skipping method.
+Mem:           15983        5561        2837          51        7980       10421
+ 11:23:52 up 2 min,  0 users,  load average: 2.84, 1.33, 0.52
+[11:23:50] [modloading-sync-worker/WARN] [minecraft/SynchedEntityData]: defineId called for: class net.mrwilfis.treasures_of_the_dead.entity.custom.chestVariants.TreasureChestEntity from class net.mrwilfis.treasures_of_the_dead.entity.custom.AbstractChestEntity
+[11:23:50] [modloading-sync-worker/WARN] [minecraft/SynchedEntityData]: defineId called for: class net.mrwilfis.treasures_of_the_dead.entity.custom.chestVariants.TreasureChestEntity from class net.mrwilfis.treasures_of_the_dead.entity.custom.AbstractChestEntity
+[11:23:52] [modloading-sync-worker/WARN] [ne.ne.fm.co.ConfigTracker/CONFIG]: Configuration file /home/runner/work/ToinPiratesWorldGen/ToinPiratesWorldGen/palco-agora/modpack/config/create_submarine-client.toml is not correct. Correcting
