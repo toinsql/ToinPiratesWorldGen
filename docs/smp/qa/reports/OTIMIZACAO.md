@@ -71,6 +71,8 @@ Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda 
 |---|---|---|---|
 | Convés junto dos Pilares (b2) | 28,5 (duas medidas) / 9,7 e 17,0 | 33,1 / 9,8 | +16 % |
 | Três navios junto dos Pilares (b2) | 19,4 / 11,3 | 25,1 / 12,0 | +29 % |
+| Convés junto dos Pilares, versão final (e1, só ligado, duas medidas) | – | 21,2 e 30,7 / 3,7 e 9,1 | não comparável |
+| Três navios, versão final (e1, só ligado, duas medidas) | – | 30,6 e 29,5 / 13,3 e 9,6 | não comparável |
 | Praia com mar à vista (b3, quatro medidas de cada) | 65,9 / 14 a 26 | 78,1 / 14 a 21 | +18 % |
 | Praia com mar à vista (c1, quatro medidas de cada) | 57,2 / 13 a 19 | 69,3 / 11 a 21 | +21 % |
 
@@ -80,8 +82,9 @@ Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda 
 | Com as classes abertas no menu (b2) | 39,5 | 4,5 | 416 ms |
 | Com as classes abertas no menu (b3) | 27,1 | 3,0 | 436 ms |
 | Com as classes abertas no menu, sem mexer em prioridade (c1) | 28,6 | 1,9 | 551 ms |
+| O mesmo, com os argumentos atuais do pacote (e1) | 16,0 | 2,0 | 510 ms |
 
-- **Entrada:** b2 e b3 também tinham a linha do desenho em prioridade máxima; c1 não, e o ganho ficou. O c1 usou limpezas menores do Java. É uma abertura de cada, com variação grande entre elas.
+- **Entrada:** melhor em todas as quatro aberturas (16 a 40 quadros contra 11; pior quadro 416 a 551 ms contra 817), mas a única comparação sem ajustes extras é e1 contra b1, de 11 para 16. b2 e b3 tinham a linha do desenho em prioridade máxima e c1 tinha limpezas menores do Java. Só há uma abertura de base.
 - **O 1 % pior quase não se mexeu.** Em 7 s há 2 a 8 limpezas do Java, de 20 a 50 ms cada. Elas explicam parte dos piores quadros, mas não todos: com limpezas mais curtas (c1) o número não melhorou.
 - **Desconto do aquecimento:** a média sobe sozinha de uma medida para a outra, porque o Java ainda está compilando, e o "ligado" veio sempre depois do "desligado". Comparando cada medida com a média das duas vizinhas, o ganho na praia cai de cerca de 20 % para **cerca de 12 %**. O convés já está descontado (desligado antes e depois). Os três navios não têm a medida de controle depois, então os 29 % são teto.
 - **Cenas que não valem:** "chegada" e "japao" de todas as rodadas (a ordem de viagem falhou ou só havia mar à distância). Em b3 e c1 as medidas chamadas `navio` e `navios` foram feitas na praia do nascimento, não no convés; entram acima só como praia.

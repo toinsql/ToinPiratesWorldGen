@@ -20,6 +20,9 @@ public final class FbDisk {
     private static final ExecutorService LINE = Executors.newSingleThreadExecutor(r -> { var t = new Thread(r, "FLOODBORN gravacao"); t.setDaemon(true); return t; });
     private static volatile Future<?> last;
 
+    // Fechar o jogo, mesmo por erro, espera a gravacao que ainda esta a caminho do disco.
+    static { Runtime.getRuntime().addShutdownHook(new Thread(FbDisk::drain, "FLOODBORN fim da gravacao")); }
+
     private FbDisk() {}
 
     /** Falso quando nao deu para adiar: quem chamou grava do jeito normal. */
