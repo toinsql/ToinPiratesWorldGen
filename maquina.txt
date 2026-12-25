@@ -1,5 +1,5 @@
-Mem:           15982       11201         269          52        4908        4780
- 09:47:01 up 6 min,  0 users,  load average: 9.65, 4.41, 1.81
-[09:46:59] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: exposed_copper_bulb:lit=true
-[09:46:59] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_copper_bulb:lit=true
-[09:46:59] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_exposed_copper_bulb:lit=true
+Mem:           15982       11269         320          52        4789        4712
+ 09:47:36 up 7 min,  0 users,  load average: 9.94, 5.08, 2.13
+[09:47:34] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[09:47:34] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[09:47:35] [worldgen/WARN] [co.co.to.tp.tp.SmpChunkWait/]: [floodborn] com.google.common.collect.ImmutableList.forEach pediu um chunk pronto durante a geracao; respondi vazio para nao travar
