@@ -1,0 +1,5 @@
+Mem:           15700        5386        2800          51        7900       10313
+ 10:07:26 up 4 min,  0 users,  load average: 2.22, 0.87, 0.34
+[10:07:25] [modloading-worker-0/WARN] [dynamic_fps/]: Dynamic FPS config missing or corrupted! Using defaults.
+[10:07:26] [modloading-worker-0/WARN] [Supplementaries/]: Dye color white produced diffuse color -1 (white), this should never happen
+[10:07:26] [modloading-worker-0/WARN] [mixin/]: Method overwrite conflict for getChildren in accessories-common.mixins.json:client.ModelPartAccessor from mod accessories, previously written by io.github.kosmx.bendylib.mixin.IModelPartMixin. Skipping method.
