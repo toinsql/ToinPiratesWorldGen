@@ -38,3 +38,21 @@ foto rc3
 pose k=30,85,-60,0,0,65 alvo=0,75,0
 espera 40
 foto rc4
+acha quadro
+pose k=95,99,0,0,0,65 alvo=0,105,0
+espera 20
+pronto 8 60
+espera 60
+foto rc5
+pose k=60,125,60,0,0,65 alvo=0,110,0
+espera 20
+pronto 8 60
+espera 60
+foto rc6
+pose k=0,240,1,0,89,75
+espera 20
+pronto 11 90
+espera 60
+foto rc7
+bichos
+portos
