@@ -135,7 +135,7 @@ final class FbKingsClient {
 
     private static void shut() { REELS.values().forEach(FbReel::close); REELS.clear(); FbCast.close(); }
     private static int cuts() { return kings.size() + 2; }
-    private static Set set(int cut) { return cut == 0 ? Set.AURORA : cut > kings.size() ? kings.size() > 7 ? Set.FROTA : Set.REIS : cast[cut - 1]; }
+    private static Set set(int cut) { return cut == 0 ? Set.AURORA : cut > kings.size() ? kings.size() > 11 ? Set.FROTA : Set.REIS : cast[cut - 1]; }
     private static int begins(int cut) { return cut == 0 ? 0 : OPEN + (cut - 1) * each(); }
     private static FbReel reel(int cut) { return REELS.computeIfAbsent(cut, c -> new FbReel(set(c).file, set(c).loop)); }
 
@@ -230,7 +230,7 @@ final class FbKingsClient {
         g.pose().popPose();
     }
 
-    /** Foto em grupo. De uma a quinze pessoas, um arranjo para cada quantidade; ate sete, com a camera mais perto. Acima disso, as filas do elenco se completam em ordem. */
+    /** Foto em grupo. De uma a quinze pessoas, um arranjo para cada quantidade; ate onze, com a camera mais perto. Acima disso, as filas do elenco se completam em ordem. */
     private static void all(GuiGraphics g, int w, int h, float now, float t, float a) {
         float in = FbDraw.ease(now / 26) * a, seconds = now / 20;
         int n = kings.size(); var film = reel(cuts() - 1); var cam = film.view(seconds);

@@ -11,10 +11,11 @@ def fila(n, passo): return [6.5 + (i - (n - 1) / 2) * passo for i in range(n)]
 def vira(x): return round(180 + (x - 6.5) * 6)
 out = []
 for n, (f, m, a, s) in FILAS.items():
+    d = .85 if n <= 11 else 0  # ate onze, no fundo de perto (reis); dai em diante, no de longe (frota)
     # O primeiro da lista fica no centro do meio: e quem comecou a luta.
-    meio = [(x, 7, 32.0 + .1 * (i % 2), p) for i, (x, p) in enumerate(zip(fila(m, {3: 1.3, 4: 1.12, 5: .98}[m]), MEIO[m]))]; meio.sort(key=lambda q: abs(q[0] - 6.5))
-    todos = meio + [(x, 7, 30.8 - .1 * (i % 2), p) for i, (x, p) in enumerate(zip(fila(f, {3: 1.5, 4: 1.25, 5: .93}[f]), FRENTE[f]))]
-    todos += [(x, 7, 33.5, p) for x, p in zip({3: (5.85, 7.15), 4: (5.4, 7.6), 5: (5.02, 7.98)}[m], ATRAS)]
+    meio = [(x, 7, 32.0 + d + .1 * (i % 2), p) for i, (x, p) in enumerate(zip(fila(m, {3: 1.3, 4: 1.12, 5: .98}[m]), MEIO[m]))]; meio.sort(key=lambda q: abs(q[0] - 6.5))
+    todos = meio + [(x, 7, 30.8 + d - .1 * (i % 2), p) for i, (x, p) in enumerate(zip(fila(f, {3: 1.5, 4: 1.25, 5: .93}[f]), FRENTE[f]))]
+    todos += [(x, 7, 33.5 + d * .7, p) for x, p in zip({3: (5.85, 7.15), 4: (5.4, 7.6), 5: (5.02, 7.98)}[m], ATRAS)]
     if s: todos += [(x, 11, 36.0, p) for x, p in zip(fila(s, 1.2), ALTO[s])]
     assert len(todos) == n, n
     for x, y, z, p in todos: out.append(f'lugar foto{n} {x:.2f} {y} {z:.2f} {vira(x)} {p}')
