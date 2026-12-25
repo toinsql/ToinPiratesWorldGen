@@ -211,3 +211,4 @@
 [09:29:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio navio=bf112b64 de=20481034.50,204.60,20483060.50,0.00,4.00,65.00
 [09:29:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 12
 [09:29:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto l2
+[09:30:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=teste q=30 fps=24 aquece=12 base=navio navio=bf112b64 de=20481034.50,204.60,20483060.50,0.00,4.00,65.00 ate=20481035.20,204.90,20483060.00,0.00,4.00,65.00 pontos=20481030.50,203.00,20483065.00;20481034.50,203.00,20483067.00

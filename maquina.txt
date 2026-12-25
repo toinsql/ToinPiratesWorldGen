@@ -1,5 +1,5 @@
-Mem:           15700       12572         236          53        3280        3128
- 09:29:49 up 17 min,  0 users,  load average: 9.15, 7.37, 4.56
-[09:29:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio navio=bf112b64 de=20481034.50,204.60,20483060.50,0.00,4.00,65.00
-[09:29:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 12
+Mem:           15700       12504         304          53        3280        3195
+ 09:30:23 up 18 min,  0 users,  load average: 7.92, 7.24, 4.60
 [09:29:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto l2
+[09:30:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=teste q=30 fps=24 aquece=12 base=navio navio=bf112b64 de=20481034.50,204.60,20483060.50,0.00,4.00,65.00 ate=20481035.20,204.90,20483060.00,0.00,4.00,65.00 pontos=20481030.50,203.00,20483065.00;20481034.50,203.00,20
+[09:30:19] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2248ms or 44 ticks behind
