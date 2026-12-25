@@ -8,8 +8,8 @@ luz reis 1 .9 .78 .45 .5
 luz frota 1 .9 .78 .45 .5
 # lugar: cena x y z rumo corpo bracos [altura do pulo, atraso]
 lugar leme 6.5 11 44.62 180 firme leme
-lugar proa 6.5 10.75 4.3 -160 firme item
-lugar canhao 9.6 8.95 26.5 100 borda item
+lugar proa 6.5 11.2 4.3 80 firme item
+lugar canhao 9.75 8.87 30.5 110 borda item
 lugar mastro 6.5 7 22.7 180 encosta encosto
 # Foto de ate sete pessoas
 lugar foto1 6.5 7 31.4 180 firme ergue
@@ -33,13 +33,13 @@ lugar foto6 4.7 7 31.3 168 joelho joelho
 lugar foto6 8.3 7 31.3 192 joelho joelho
 lugar foto6 6.5 7 31.1 180 indio colo
 lugar foto6 6.5 7 33.4 180 pula alto 1.1 0
-lugar foto7 5.6 7 32.3 174 firme cruza
-lugar foto7 7.4 7 32.3 186 firme cintura
-lugar foto7 4.8 7 31.3 168 joelho joelho
-lugar foto7 8.2 7 31.3 192 joelho joelho
+lugar foto7 5.75 7 32.4 174 firme cruza
+lugar foto7 7.25 7 32.4 186 firme cintura
+lugar foto7 5.2 7 31.3 168 joelho joelho
+lugar foto7 7.8 7 31.3 192 joelho joelho
 lugar foto7 6.5 7 31.1 180 indio colo
-lugar foto7 4.5 7 33.3 170 estrela alto 1.05 .35
-lugar foto7 8.5 7 33.3 190 pula punho 1.05 0
+lugar foto7 4.3 7 32.9 170 estrela alto 1.05 .35
+lugar foto7 8.7 7 32.9 190 pula punho 1.05 0
 # Bando grande: preenche nesta ordem
 lugar fotao 6.0 7 31.7 178 firme cruza
 lugar fotao 7.0 7 31.7 182 firme ergue
@@ -55,8 +55,8 @@ lugar fotao 5.3 7 33.0 174 estrela alto 1.1 .35
 lugar fotao 7.7 7 33.0 186 pula punho 1.1 .68
 lugar fotao 5.5 11 36.0 178 pe alto
 lugar fotao 7.5 11 36.0 182 pe acena
-lugar fotao 3.3 8.95 30.5 200 borda punho
-lugar fotao 9.7 8.95 30.5 160 borda acena
+lugar fotao 3.25 8.87 30.5 200 borda punho
+lugar fotao 9.75 8.87 30.5 160 borda acena
 lugar fotao 6.5 11 36.1 180 pe alto
 lugar fotao 4.5 11 36.0 176 pe punho
 lugar fotao 8.5 11 36.0 184 pe cintura

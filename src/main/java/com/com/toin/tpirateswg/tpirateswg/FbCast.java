@@ -89,8 +89,9 @@ final class FbCast {
         var stack = RenderSystem.getModelViewStack(); stack.pushMatrix(); stack.set(eye(c)); RenderSystem.applyModelViewMatrix();
         var who = mc.getEntityRenderDispatcher(); who.setRenderShadow(false);
         try {
+            // A limpeza da profundidade so vale com a mascara ligada, e a interface costuma deixar desligada.
             // Sombras: cada pessoa achatada no chao, uma vez na direcao do sol e outra reta para baixo.
-            sheet.clear(Minecraft.ON_OSX); sheet.bindWrite(true);
+            RenderSystem.depthMask(true); RenderSystem.colorMask(true, true, true, true); sheet.clear(Minecraft.ON_OSX); sheet.bindWrite(true);
             RenderSystem.enableDepthTest(); RenderSystem.depthMask(true);
             RenderSystem.setShaderColor(0, 0, 0, 1);
             for (var o : all) for (int k = 0; k < 2; k++) {
@@ -103,7 +104,7 @@ final class FbCast {
             RenderSystem.setShaderColor(1, 1, 1, 1);
             paint(main, tone[4] * a, true);
 
-            sheet.clear(Minecraft.ON_OSX); sheet.bindWrite(true);
+            RenderSystem.depthMask(true); RenderSystem.colorMask(true, true, true, true); sheet.clear(Minecraft.ON_OSX); sheet.bindWrite(true);
             RenderSystem.enableDepthTest(); RenderSystem.depthMask(true);
             hide(BOXES.getOrDefault(scene, List.of()));
             // Sol de um lado e um resto de ceu do lado da camera.
