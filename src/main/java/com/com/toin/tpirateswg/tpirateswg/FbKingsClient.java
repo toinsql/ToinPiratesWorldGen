@@ -184,14 +184,17 @@ final class FbKingsClient {
     /** O mundo volta a ser desenhado um pouco antes da primeira cena, para o navio ja estar montado quando a abertura acabar. */
     private static final int EARLY = 110, SURE = 28;
     /** Enquanto a abertura toca, a camera passa por tras em cada cena que vai aparecer, para o jogo montar o navio antes. */
-    private static final List<Integer> TOUR = new java.util.ArrayList<>(); private static int stop, stayed, frames;
+    private static final List<Integer> TOUR = new java.util.ArrayList<>(); private static int stop, stayed, frames, held;
+    /** So nos testes, em maquina sem placa de video: quantos tiques a abertura pode esperar o navio montar. */
+    static int patience;
     private static void tour() {
-        if (t == OPEN - EARLY) { TOUR.clear(); stop = stayed = frames = 0; var seen = new java.util.HashSet<String>(); for (int c = 1; c < cuts(); c++) if (seen.add(set(c).file)) TOUR.add(c); }
+        if (t == OPEN - EARLY) { TOUR.clear(); stop = stayed = frames = held = 0; var seen = new java.util.HashSet<String>(); for (int c = 1; c < cuts(); c++) if (seen.add(set(c).file)) TOUR.add(c); }
         if (t < OPEN - EARLY || t > OPEN - SURE || !FbStage.ready()) return;
         if (stop < TOUR.size()) { stayed++; if (FbStage.built(actors(TOUR.get(stop)), stayed >= 12 && frames >= 12) && frames >= 4) { stop++; stayed = frames = 0; } }
+        if (t == OPEN - SURE && stop < TOUR.size() && held < patience) { held++; t--; return; }
         // O computador nao deu conta de montar tudo a tempo: melhor a cena gravada que um navio pela metade.
-        if (t == OPEN - SURE && stop < TOUR.size()) { live = false; FbStage.close(); com.mojang.logging.LogUtils.getLogger().info("[floodborn] tela final: o navio montou {} de {} cenas a tempo; seguem as gravadas", stop, TOUR.size()); }
-        else if (t == OPEN - SURE) com.mojang.logging.LogUtils.getLogger().info("[floodborn] tela final: navio pronto em {} cenas", stop);
+        if (t == OPEN - SURE && stop < TOUR.size()) { live = false; FbStage.close(); com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final: o navio montou {} de {} cenas a tempo; seguem as gravadas", stop, TOUR.size()); }
+        else if (t == OPEN - SURE) com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final: navio pronto em {} cenas", stop);
     }
     /** A cena que a camera ve: antes da hora, a que esta sendo montada. */
     private static int view(float now) { return now < OPEN && stop < TOUR.size() ? TOUR.get(stop) : Math.max(1, cut(now)); }

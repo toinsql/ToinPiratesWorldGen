@@ -153,6 +153,7 @@ final class FbRemoteQa {
             case "tecla" -> { var p = v.split(" "); if (v.equals("key.attack 1")) mc.mouseHandler.grabMouse(); for (KeyMapping k : mc.options.keyMappings) if (k.getName().equals(p[0])) { if (p.length > 1) k.setDown(p[1].equals("1")); else KeyMapping.click(k.getKey()); } }
             case "pegadas" -> log(FbFx.steps() + "; eu em " + mc.player.position() + " no chao " + mc.player.onGround() + " tela " + mc.screen);
             case "fecha" -> { if (mc.screen != null) mc.screen.onClose(); }
+            case "paciencia" -> FbKingsClient.patience = Integer.parseInt(v.trim());
             case "pausa" -> mc.setScreen(new FbPauseScreen());
             case "opcoes" -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options));
             case "tela" -> log("tela " + mc.screen + (mc.screen == null ? "" : " " + mc.screen.getTitle().getString()));
