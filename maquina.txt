@@ -1,5 +1,5 @@
-Mem:           15983       12647         175          52        3557        3335
- 11:02:19 up 8 min,  0 users,  load average: 10.29, 6.25, 2.82
-[11:02:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 20
-[11:02:08] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.VertexMultiConsumer$Double does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[11:02:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a1
+Mem:           15983       12652         167          52        3560        3330
+ 11:02:53 up 8 min,  0 users,  load average: 10.98, 6.87, 3.16
+[11:02:50] [worldgen/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-330, y=91, z=30}
+[11:02:50] [worldgen/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-328, y=86, z=25}
+[11:02:50] [worldgen/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-332, y=86, z=25}
