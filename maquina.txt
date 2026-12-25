@@ -1,5 +1,5 @@
-Mem:           15982        5838        2478          51        8061       10143
- 09:04:59 up 2 min,  0 users,  load average: 3.45, 1.36, 0.51
-[09:04:59] [Worker-ResourceReload-2/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite simplymore:item/uniques/glimmerstep/shimmer frame 55: 16
-[09:04:59] [Worker-ResourceReload-2/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite simplymore:item/uniques/glimmerstep/shimmer frame 56: 17
-[09:04:59] [Worker-ResourceReload-2/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite simplymore:item/uniques/glimmerstep/shimmer frame 57: 18
+Mem:           15982       10706         244          51        5428        5275
+ 09:05:38 up 3 min,  0 users,  load average: 4.50, 1.90, 0.73
+[09:05:36] [Worker-ResourceReload-1/WARN] [minecraft/BlockModel]: Found 'parent' loop while loading model 'aces_spell_utils:item/example_gun' in chain: aces_spell_utils:item/example_gun -> aces_spell_utils:item/example_gun
+[09:05:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[09:05:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
