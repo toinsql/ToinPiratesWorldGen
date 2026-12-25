@@ -1,0 +1,8 @@
+Mem:           15983       13309        1300          59        1759        2674
+Swap:           3071           0        3071
+ 19:23:26 up  2:05,  0 users,  load average: 8.68, 8.78, 8.70
+/dev/root       145G   63G   82G  44% /
+[19:21:57] [Server thread/INFO] [de.ry.sa.Sable/]: Saving sub-levels for level 'ServerLevel[filme]'/sableseas:belly
+[19:21:57] [Server thread/INFO] [de.ry.sa.Sable/]: Saving sub-levels for level 'ServerLevel[filme]'/zenith:veil
+[19:21:57] [Server thread/INFO] [de.ry.sa.Sable/]: Saving sub-levels for level 'ServerLevel[filme]'/minecraft:the_nether
+[19:21:57] [Server thread/INFO] [de.ry.sa.Sable/]: Saving sub-levels for level 'ServerLevel[filme]'/spmovesets:empireo
