@@ -170,3 +170,15 @@ foto n3
 estado
 shader photon_v1.4
 espera 30
+pose base=navio navio=bf112b64 de=20481032.50,201.40,20483082.50,0.00,-10.00,70.00
+espera 12
+foto o1
+pose base=navio navio=bf112b64 de=20481030.50,205.40,20483095.50,-12.00,0.00,65.00
+espera 12
+foto o2
+pose base=navio navio=bf112b64 de=20481033.00,205.40,20483063.00,0.00,3.00,65.00
+espera 12
+foto o3
+pose base=navio navio=bf112b64 de=20481042.00,209.00,20483067.00,20.00,8.00,60.00
+espera 12
+foto o4
