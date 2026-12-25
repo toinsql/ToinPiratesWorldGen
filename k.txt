@@ -176,3 +176,94 @@ espera 10
 em 2 ator Nix golpe materia 7
 grava nome=golpe_materia q=156 borrao=2 aquece=20 orb=160,9,1.5,58;120,12,3,56 alvo=Nix quadro=.5,.65 curva=leve mao=.4
 sai
+corta
+fecha
+hud 0
+ator Tita some
+ator Beto some
+ator Barba_Negra some
+ator Ravi some
+ator Lia some
+ator Kai some
+ator Yuna some
+ator Rosa some
+vai 650 90 40
+espera 20
+comoeu pirates clima limpo 120
+pronto 10 200
+op time set 23550
+ator Beto nasce 654 chao 13 -90 d1c93fbc
+ator Ana nasce 655 chao 14 -90 d136fd15
+ator Beto imortal 1
+espera 130
+ator Ana cai
+espera 30
+ator Beto carrega Ana
+espera 20
+em -6 ator Beto vai 664 14 .7
+grava nome=carregando_companheiro_costas q=144 borrao=2 aquece=20 orb=205,5,.1,46;175,4,.5,46 alvo=Beto mais=0,.3,0 quadro=.5,.6 curva=leve mao=.6
+ator Beto lugar 654 chao 13 -90
+espera 20
+op time set 11600
+espera 130
+em -6 ator Beto vai 664 14 .7
+grava nome=carregando_companheiro_frente q=144 borrao=2 aquece=20 orb=25,6,.2,44;-5,4.5,.4,44 alvo=Beto mais=0,.3,0 quadro=.5,.6 curva=leve mao=.6
+ator Beto larga
+ator Ana some
+ator Beto some
+op time set 23600
+ator Barba_Negra nasce 652 chao 8 -90 3bc4ce79
+ator Barba_Negra imortal 1
+ator Ravi nasce 650.5 chao 9.3 -90 3b9031d2
+ator Ravi imortal 1
+ator Lia nasce 650.4 chao 6.6 -90 bd994672
+ator Lia imortal 1
+ator Kai nasce 649 chao 10.6 -90 e1a6d5aa
+ator Kai imortal 1
+ator Yuna nasce 648.9 chao 5.3 -90 d2d91fa5
+ator Yuna imortal 1
+ator Rosa nasce 648 chao 8.4 -90 d136fd15
+ator Rosa imortal 1
+espera 130
+em -10 ator Barba_Negra vai 664 8 .6
+em -10 ator Ravi vai 662.5 9.3 .6
+em -10 ator Lia vai 662.4 6.6 .6
+em -10 ator Kai vai 661 10.6 .6
+em -10 ator Yuna vai 660.9 5.3 .6
+em -10 ator Rosa vai 660 8.4 .6
+grava nome=tripulacao_caminhando_de_frente q=144 borrao=2 aquece=20 orb=-14,8,-.2,40;10,6,.1,42 alvo=Barba_Negra mais=-1.5,.1,0 quadro=.5,.58 curva=leve mao=.6
+ator Barba_Negra lugar 652 chao 8 -90
+ator Ravi lugar 650.5 chao 9.3 -90
+ator Lia lugar 650.4 chao 6.6 -90
+ator Kai lugar 649 chao 10.6 -90
+ator Yuna lugar 648.9 chao 5.3 -90
+ator Rosa lugar 648 chao 8.4 -90
+espera 40
+em -10 ator Barba_Negra vai 664 8 .6
+em -10 ator Ravi vai 662.5 9.3 .6
+em -10 ator Lia vai 662.4 6.6 .6
+em -10 ator Kai vai 661 10.6 .6
+em -10 ator Yuna vai 660.9 5.3 .6
+em -10 ator Rosa vai 660 8.4 .6
+grava nome=tripulacao_caminhando_de_costas q=144 borrao=2 aquece=20 orb=195,9,.2,44;172,7,.7,44 alvo=Barba_Negra mais=-1.5,.2,0 quadro=.5,.6 curva=leve mao=.6
+ator Barba_Negra some
+ator Ravi some
+ator Lia some
+ator Kai some
+ator Yuna some
+ator Rosa some
+op time set 13200
+ator Nix nasce 655 chao 8 -60 71ff966e
+ator Nix imortal 1
+ator Nix kit materia
+espera 20
+ator Nix estilo common
+espera 130
+em 0 ator Nix estilo awakened
+grava nome=despertar_materia q=180 borrao=2 aquece=20 orb=28,4.5,.1,60;-20,7,.8,54 alvo=Nix mais=0,.3,0 quadro=.5,.62 curva=leve mao=.4
+espera 160
+op execute as Nix run fightingarts debug reset
+espera 10
+em 2 ator Nix golpe materia 7
+grava nome=golpe_materia q=156 borrao=2 aquece=20 orb=160,9,1.5,58;120,12,3,56 alvo=Nix quadro=.5,.65 curva=leve mao=.4
+sai
