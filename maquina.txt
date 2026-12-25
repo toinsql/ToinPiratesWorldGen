@@ -1,5 +1,5 @@
-Mem:           15700       12268         516          54        3305        3432
- 15:31:59 up  1:22,  0 users,  load average: 0.06, 0.12, 0.10
+Mem:           15700       12271         512          54        3306        3428
+ 15:32:32 up  1:23,  0 users,  load average: 0.16, 0.13, 0.10
+	at java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
 
 
-[15:31:58] [ModernFix integrated server watchdog/ERROR] [or.em.mo.wo.IntegratedWatchdog/]: A single server tick has taken 4383897, more than 40000 milliseconds
