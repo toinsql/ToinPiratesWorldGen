@@ -1,5 +1,5 @@
-Mem:           15983       12851         744          53        2781        3131
- 11:06:48 up 12 min,  0 users,  load average: 6.10, 6.99, 4.08
-[11:06:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme2 96/142
-[11:06:34] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% EventHooks.fireServerTickPost | 4% LuminousworldMod.tick
-[11:06:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme2 120/142
+Mem:           15983       12858         962          53        2556        3124
+ 11:07:45 up 13 min,  0 users,  load average: 7.81, 7.42, 4.40
+[11:06:53] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_2_pool (Jigsaw block location: 880, 33, 439)
+[11:06:53] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 887, 33, 446)
+[11:07:01] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 73029ms or 1460 ticks behind
