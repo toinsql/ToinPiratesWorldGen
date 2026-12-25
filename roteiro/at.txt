@@ -18,3 +18,7 @@ janela 1280 720
 espera 1200
 poses 56
 grava nome=poses2 tela=1 q=400 fps=24 aquece=2 base=mundo de=0,200,0,0,0,60
+!C=$(curl -s https://api.github.com/repos/toinsql/ToinPiratesWorldGen/commits/telas-controle | grep -m1 sha | cut -d'"' -f4); curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/$C/poses.txt -o poses.txt; wc -l poses.txt
+espera 60
+poses 56
+grava nome=poses2 tela=1 q=400 fps=24 aquece=2 base=mundo de=0,200,0,0,0,60
