@@ -1,5 +1,5 @@
-Mem:           15982       11269         320          52        4789        4712
- 09:47:36 up 7 min,  0 users,  load average: 9.94, 5.08, 2.13
-[09:47:34] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[09:47:34] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[09:47:35] [worldgen/WARN] [co.co.to.tp.tp.SmpChunkWait/]: [floodborn] com.google.common.collect.ImmutableList.forEach pediu um chunk pronto durante a geracao; respondi vazio para nao travar
+Mem:           15982       11564         263          52        4550        4417
+ 09:48:12 up 7 min,  0 users,  load average: 9.42, 5.51, 2.38
+[09:48:06] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Ferreiro de armas'/1969, l='ServerLevel[filme]', x=1792.95, y=63.25, z=1527.96] died, message: 'Ferreiro de armas morreu'
+[09:48:06] [Server thread/INFO] [minecraft/MinecraftServer]: Você matou 42 entidade(s)
+[09:48:06] [Server thread/INFO] [minecraft/MinecraftServer]: Você matou 13 entidade(s)
