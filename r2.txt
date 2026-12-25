@@ -173,3 +173,18 @@ ator Musico mao tpirateswg:violao
 ator Musico gesto violao 4000
 espera 20
 grava nome=violao_no_conves_anoitecer q=144 borrao=2 aquece=20 orb=35,4.2,.5,48;5,3.3,.4,46 alvo=Musico mais=0,.1,0 quadro=.45,.56 curva=leve mao=.6
+ator Capitao some
+ator Musico some
+op time set 12250
+espera 130
+em -15 velas 1
+em 0 velas 1
+em 15 velas 1
+em 30 velas 1
+em 45 velas 1
+em 60 velas 1
+em 75 velas 1
+em 90 velas 1
+em 105 velas 1
+grava nome=galeao_velas_poente_popa q=144 borrao=2 aquece=20 orb=165,64,4,46;138,54,6,46 alvo=navio:1 mais=0,11,0 quadro=.5,.54 curva=leve
+sai
