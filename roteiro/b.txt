@@ -182,3 +182,4 @@ foto o3
 pose base=navio navio=bf112b64 de=20481042.00,209.00,20483067.00,20.00,8.00,60.00
 espera 12
 foto o4
+op time set 119600
