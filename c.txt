@@ -1,0 +1,201 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 600
+fecha
+opcao dist 20
+op time set 3000
+vai -17472 190 -303
+espera 10
+pronto 17 200
+pose k=-17472,190,-303,0,0,70 alvo=-17561,79,-58
+pronto 17 60
+espera 6
+foto ilha_do_japao_1
+vai -17813 102 9
+espera 10
+pronto 17 200
+pose k=-17813,102,9,0,0,65 alvo=-17561,84,-58
+pronto 17 60
+espera 6
+foto ilha_do_japao_2
+op time set 3000
+vai -4280 190 13026
+espera 10
+pronto 17 200
+pose k=-4280,190,13026,0,0,70 alvo=-4369,79,13271
+pronto 17 60
+espera 6
+foto ilha_das_flores_gigantes_1
+vai -4621 102 13338
+espera 10
+pronto 17 200
+pose k=-4621,102,13338,0,0,65 alvo=-4369,84,13271
+pronto 17 60
+espera 6
+foto ilha_das_flores_gigantes_2
+op time set 3000
+vai -4234 190 -9069
+espera 10
+pronto 17 200
+pose k=-4234,190,-9069,0,0,70 alvo=-4323,79,-8824
+pronto 17 60
+espera 6
+foto ilha_iceberg_1
+vai -4575 102 -8757
+espera 10
+pronto 17 200
+pose k=-4575,102,-8757,0,0,65 alvo=-4323,84,-8824
+pronto 17 60
+espera 6
+foto ilha_iceberg_2
+op time set 3000
+vai -4388 190 17381
+espera 10
+pronto 17 200
+pose k=-4388,190,17381,0,0,70 alvo=-4477,79,17626
+pronto 17 60
+espera 6
+foto ilha_do_vulcao_1
+vai -4729 102 17693
+espera 10
+pronto 17 200
+pose k=-4729,102,17693,0,0,65 alvo=-4477,84,17626
+pronto 17 60
+espera 6
+foto ilha_do_vulcao_2
+op time set 3000
+vai 8877 190 30020
+espera 10
+pronto 17 200
+pose k=8877,190,30020,0,0,70 alvo=8788,79,30265
+pronto 17 60
+espera 6
+foto castelo_negro_1
+vai 8536 102 30332
+espera 10
+pronto 17 200
+pose k=8536,102,30332,0,0,65 alvo=8788,84,30265
+pronto 17 60
+espera 6
+foto castelo_negro_2
+op time set 3000
+vai 93056 220 5159
+espera 10
+pronto 17 200
+pose k=93056,220,5159,0,0,70 alvo=93028,165,5236
+pronto 17 60
+espera 6
+foto cidade_dourada_celeste_1
+vai 92949 172 5257
+espera 10
+pronto 17 200
+pose k=92949,172,5257,0,0,65 alvo=93028,170,5236
+pronto 17 60
+espera 6
+foto cidade_dourada_celeste_2
+op time set 3000
+vai 31044 190 -4658
+espera 10
+pronto 17 200
+pose k=31044,190,-4658,0,0,70 alvo=30955,79,-4413
+pronto 17 60
+espera 6
+foto ilha_dos_moinhos_1
+vai 30703 102 -4346
+espera 10
+pronto 17 200
+pose k=30703,102,-4346,0,0,65 alvo=30955,84,-4413
+pronto 17 60
+espera 6
+foto ilha_dos_moinhos_2
+op time set 3000
+vai 9003 190 13049
+espera 10
+pronto 17 200
+pose k=9003,190,13049,0,0,70 alvo=8914,79,13294
+pronto 17 60
+espera 6
+foto massive_garden_1
+vai 8662 102 13361
+espera 10
+pronto 17 200
+pose k=8662,102,13361,0,0,65 alvo=8914,84,13294
+pronto 17 60
+espera 6
+foto massive_garden_2
+op time set 3000
+vai 92987 220 -9840
+espera 10
+pronto 17 200
+pose k=92987,220,-9840,0,0,70 alvo=92964,165,-9778
+pronto 17 60
+espera 6
+foto ilha_dos_anjos_biblicos_1
+vai 92900 172 -9761
+espera 10
+pronto 17 200
+pose k=92900,172,-9761,0,0,65 alvo=92964,170,-9778
+pronto 17 60
+espera 6
+foto ilha_dos_anjos_biblicos_2
+op time set 3000
+vai 35334 190 -166
+espera 10
+pronto 17 200
+pose k=35334,190,-166,0,0,70 alvo=35245,79,79
+pronto 17 60
+espera 6
+foto baratie_1
+vai 34993 102 146
+espera 10
+pronto 17 200
+pose k=34993,102,146,0,0,65 alvo=35245,84,79
+pronto 17 60
+espera 6
+foto baratie_2
+op time set 3000
+vai 13289 190 -30457
+espera 10
+pronto 17 200
+pose k=13289,190,-30457,0,0,70 alvo=13200,79,-30212
+pronto 17 60
+espera 6
+foto ilha_dos_navios_congelados_1
+vai 12948 102 -30145
+espera 10
+pronto 17 200
+pose k=12948,102,-30145,0,0,65 alvo=13200,84,-30212
+pronto 17 60
+espera 6
+foto ilha_dos_navios_congelados_2
+op time set 3000
+vai 8959 190 17348
+espera 10
+pronto 17 200
+pose k=8959,190,17348,0,0,70 alvo=8870,79,17593
+pronto 17 60
+espera 6
+foto ilha_doce_1
+vai 8618 102 17660
+espera 10
+pronto 17 200
+pose k=8618,102,17660,0,0,65 alvo=8870,84,17593
+pronto 17 60
+espera 6
+foto ilha_doce_2

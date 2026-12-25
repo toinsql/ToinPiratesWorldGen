@@ -1,0 +1,201 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 600
+fecha
+opcao dist 20
+op time set 3000
+vai -13191 190 21763
+espera 10
+pronto 17 200
+pose k=-13191,190,21763,0,0,70 alvo=-13280,79,22008
+pronto 17 60
+espera 6
+foto cidade_de_ouro_1
+vai -13532 102 22075
+espera 10
+pronto 17 200
+pose k=-13532,102,22075,0,0,65 alvo=-13280,84,22008
+pronto 17 60
+espera 6
+foto cidade_de_ouro_2
+op time set 3000
+vai 13245 190 8586
+espera 10
+pronto 17 200
+pose k=13245,190,8586,0,0,70 alvo=13156,79,8831
+pronto 17 60
+espera 6
+foto ilha_da_arvore_da_vida_1
+vai 12904 102 8898
+espera 10
+pronto 17 200
+pose k=12904,102,8898,0,0,65 alvo=13156,84,8831
+pronto 17 60
+espera 6
+foto ilha_da_arvore_da_vida_2
+op time set 3000
+vai 17822 190 -9061
+espera 10
+pronto 17 200
+pose k=17822,190,-9061,0,0,70 alvo=17733,79,-8816
+pronto 17 60
+espera 6
+foto ilha_da_cachoeira_1
+vai 17481 102 -8749
+espera 10
+pronto 17 200
+pose k=17481,102,-8749,0,0,65 alvo=17733,84,-8816
+pronto 17 60
+espera 6
+foto ilha_da_cachoeira_2
+op time set 3000
+vai -13096 190 -9160
+espera 10
+pronto 17 200
+pose k=-13096,190,-9160,0,0,70 alvo=-13185,79,-8915
+pronto 17 60
+espera 6
+foto ilha_opalina_1
+vai -13437 102 -8848
+espera 10
+pronto 17 200
+pose k=-13437,102,-8848,0,0,65 alvo=-13185,84,-8915
+pronto 17 60
+espera 6
+foto ilha_opalina_2
+op time set 3000
+vai 99054 220 -2342
+espera 10
+pronto 17 200
+pose k=99054,220,-2342,0,0,70 alvo=99031,165,-2278
+pronto 17 60
+espera 6
+foto ilha_da_lua_1
+vai 98965 172 -2260
+espera 10
+pronto 17 200
+pose k=98965,172,-2260,0,0,65 alvo=99031,170,-2278
+pronto 17 60
+espera 6
+foto ilha_da_lua_2
+op time set 3000
+vai 102056 220 -2334
+espera 10
+pronto 17 200
+pose k=102056,220,-2334,0,0,70 alvo=102032,165,-2269
+pronto 17 60
+espera 6
+foto ilha_das_baleias_voadoras_1
+vai 101965 172 -2251
+espera 10
+pronto 17 200
+pose k=101965,172,-2251,0,0,65 alvo=102032,170,-2269
+pronto 17 60
+espera 6
+foto ilha_das_baleias_voadoras_2
+op time set 3000
+vai 22233 190 -210
+espera 10
+pronto 17 200
+pose k=22233,190,-210,0,0,70 alvo=22144,79,35
+pronto 17 60
+espera 6
+foto ilha_do_farol_1
+vai 21892 102 102
+espera 10
+pronto 17 200
+pose k=21892,102,102,0,0,65 alvo=22144,84,35
+pronto 17 60
+espera 6
+foto ilha_do_farol_2
+op time set 3000
+vai -3 190 -34944
+espera 10
+pronto 17 200
+pose k=-3,190,-34944,0,0,70 alvo=-92,79,-34699
+pronto 17 60
+espera 6
+foto ilha_do_eclipse_1
+vai -344 102 -34632
+espera 10
+pronto 17 200
+pose k=-344,102,-34632,0,0,65 alvo=-92,84,-34699
+pronto 17 60
+espera 6
+foto ilha_do_eclipse_2
+op time set 3000
+vai -35205 190 -34894
+espera 10
+pronto 17 200
+pose k=-35205,190,-34894,0,0,70 alvo=-35294,79,-34649
+pronto 17 60
+espera 6
+foto santuario_da_asa_norte_1
+vai -35546 102 -34582
+espera 10
+pronto 17 200
+pose k=-35546,102,-34582,0,0,65 alvo=-35294,84,-34649
+pronto 17 60
+espera 6
+foto santuario_da_asa_norte_2
+op time set 3000
+vai 125 190 -9025
+espera 10
+pronto 17 200
+pose k=125,190,-9025,0,0,70 alvo=36,79,-8780
+pronto 17 60
+espera 6
+foto ilha_real_larimar_1
+vai -216 102 -8713
+espera 10
+pronto 17 200
+pose k=-216,102,-8713,0,0,65 alvo=36,84,-8780
+pronto 17 60
+espera 6
+foto ilha_real_larimar_2
+op time set 3000
+vai -8737 190 12964
+espera 10
+pronto 17 200
+pose k=-8737,190,12964,0,0,70 alvo=-8826,79,13209
+pronto 17 60
+espera 6
+foto ilha_da_arvore_gigante_1
+vai -9078 102 13276
+espera 10
+pronto 17 200
+pose k=-9078,102,13276,0,0,65 alvo=-8826,84,13209
+pronto 17 60
+espera 6
+foto ilha_da_arvore_gigante_2
+op time set 3000
+vai -8744 190 -17933
+espera 10
+pronto 17 200
+pose k=-8744,190,-17933,0,0,70 alvo=-8833,79,-17688
+pronto 17 60
+espera 6
+foto ilha_de_poseidon_1
+vai -9085 102 -17621
+espera 10
+pronto 17 200
+pose k=-9085,102,-17621,0,0,65 alvo=-8833,84,-17688
+pronto 17 60
+espera 6
+foto ilha_de_poseidon_2
