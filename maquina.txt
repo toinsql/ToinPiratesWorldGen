@@ -1,5 +1,5 @@
-Mem:           15983       12922         338          52        3119        3060
- 10:08:33 up 5 min,  0 users,  load average: 8.10, 4.16, 1.67
-[10:08:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 -75
-[10:08:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
-[10:08:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
+Mem:           15983       13036         186          52        3157        2946
+ 10:09:09 up 5 min,  0 users,  load average: 7.77, 4.54, 1.90
+[10:08:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:08:55] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2456ms or 49 ticks behind
+[10:09:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 0/134
