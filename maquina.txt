@@ -1,5 +1,5 @@
-Mem:           15983       12912         323          53        3144        3070
- 09:44:04 up 11 min,  0 users,  load average: 7.38, 7.06, 3.70
-[09:43:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme 24/132
-[09:43:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme 48/132
-[09:44:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme 72/132
+Mem:           15983       12863         888          24        2598        3119
+ 09:45:00 up 12 min,  0 users,  load average: 8.31, 7.28, 3.97
+[09:44:47] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 98% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 1% SubLevelPhysicsSystem.tick | 1% SubLevelContainer.tick | 1% ReferenceArrayList.forEach | 1% RapierPhysicsP
+[09:44:48] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[09:44:55] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.8 s | 100% IntegratedServer.tickServer | 97% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% SubLevelPhysicsSystem.tick | 2% SubLevelContainer.tick | 2% ReferenceArrayList.forEach | 2% Rapier3D.tick 
