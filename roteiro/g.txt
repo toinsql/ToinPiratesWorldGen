@@ -1,0 +1,21 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 5
+fecha
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamemode spectator Dev
+op time set 119600
+opcao dist 16
+opcao part 0
+nuvens 1
+hud 0
+vai 1300 90 1300
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+comoeu pirates clima limpo 120
