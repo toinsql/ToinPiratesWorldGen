@@ -1,0 +1,8 @@
+Mem:           15983       11756        1541          58        3083        4226
+Swap:           3071           0        3071
+ 16:21:01 up 17 min,  0 users,  load average: 8.79, 6.14, 3.89
+/dev/root       145G   63G   82G  44% /
+[16:20:53] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.5 s | 97% IntegratedServer.tickServer | 97% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 2% ServerPlayer.doTick | 2% EventHooks.firePlayerTickPost | 2% PoiManager.checkConsistencyWithBlocks | 2% Comp
+[16:20:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | deixa comoeu sableseas giant act 5
+[16:20:55] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Baleia-Catedral agora faz o ato 5
+[16:20:55] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 95% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% ServerLevel.handler$ibc000$sable$tickPlotContainer | 4% SubLevelPhysicsSystem.tick | 4% SubLevelContainer.
