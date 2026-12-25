@@ -29,3 +29,5 @@ espera 100
 navios
 eu
 foto t0
+!unzip -l mods/reel.and.ripple*.jar mods/reel_and_ripple*.jar 2>/dev/null | awk '{print $4}' | grep -v '/$' | head -300; ls mods | grep -i reel
+!mkdir -p /tmp/s; for j in mods/*.jar; do rm -rf /tmp/s/*; unzip -qqo "$j" '*.class' -d /tmp/s 2>/dev/null; r=$(grep -rlaP '\x01\x00\x03(Dev|dev)' /tmp/s 2>/dev/null | head -5 | tr '\n' ' '); [ -n "$r" ] && echo "DEV $j $r"; done
