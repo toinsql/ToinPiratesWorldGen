@@ -24,3 +24,14 @@ comoeu pirates clima limpo 120
 espera 100
 fecha
 espera 500
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0.7
+espera 60
+navios
+grava nome=aurora q=192 fps=24 aquece=24 base=junto segue=0.8 curva=reta de=-46,67.2,-20,-72,-9,52 ate=-42,68.4,-18,-70,-8,50 pontos=0,0,0
+espera 5
+navios
