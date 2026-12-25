@@ -1,5 +1,5 @@
-Mem:           15983       11832        1313          52        3241        4150
- 14:32:00 up 8 min,  0 users,  load average: 8.56, 5.60, 2.61
-[14:31:10] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 19474ms or 389 ticks behind
-[14:31:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1128/1160
-[14:31:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1152/1160
+Mem:           15983       11261        1878          48        3243        4721
+ 14:32:34 up 8 min,  0 users,  load average: 6.01, 5.33, 2.63
+[14:32:22] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
+[14:32:22] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
+[14:32:22] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
