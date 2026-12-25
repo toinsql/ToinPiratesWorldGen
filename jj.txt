@@ -54,3 +54,4 @@ grava nome=ilha_da_lua_anoitecer q=156 borrao=2 aquece=20 orb=140,150,10,50;108,
 op time set 2000
 espera 130
 grava nome=ilha_da_lua_dia q=150 borrao=2 aquece=20 orb=60,140,40,50;25,110,20,50 alvo=99031,182,-2285 quadro=.5,.5 curva=leve
+sai
