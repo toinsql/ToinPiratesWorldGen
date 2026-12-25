@@ -23,9 +23,9 @@ public final class FbSea {
         CORDAS("Cordas dos navios", "Até onde as cordas balançam.", "corda_balanca", "ropeMotion", new Object[]{0, 10, 20, 40, 64}, "Paradas", "Só perto", "Médias", "Longe", "Bem longe"),
         VELAS("Pano das velas", "Quantas dobras a vela tem de perto.", "vela", "cloth", new Object[]{8, 12, 16, 24}, "Simples", "Médio", "Bom", "Completo"),
         PECAS("Peças do convés", "Até onde aparecem canhão, leme, sino e bomba dos navios.", "pecas", "small", new Object[]{24, 48, 96, 256}, "Bem perto", "Perto", "Médias", "Longe"),
-        JANELAS("Janelas debaixo da água", "Vista limpa pelas janelas do navio quando ele está submerso.", "janelas", "windows", new Object[]{0, 1}, "Simples", "Limpas"),
-        TEXTURAS("Texturas dos navios", "Tamanho das figuras do Sable Seas. O jogo recarrega ao sair desta tela.", "texturas", "looks", new Object[]{4, 2, 1}, "Um quarto", "Metade", "Inteiras"),
-        CASCO("Luz e sombra dos navios", "Simples tira a luz que muda no casco quando o navio vira e a sombra dele no chão.", null, null, new Object[]{0, 1}, "Simples", "Completa");
+        JANELAS("Janelas submersas", "Vista limpa pelas janelas do navio quando ele está submerso.", "janelas", "windows", new Object[]{0, 1}, "Simples", "Limpas"),
+        TEXTURAS("Texturas do mar", "Tamanho das figuras do Sable Seas. O jogo recarrega ao sair desta tela.", "texturas", "looks", new Object[]{4, 2, 1}, "Um quarto", "Metade", "Inteiras"),
+        CASCO("Luz dos navios", "Simples tira a luz que muda no casco quando o navio vira e a sombra dele no chão.", null, null, new Object[]{0, 1}, "Simples", "Completa");
 
         final String title, tip, key, part;
         final Object[] each;

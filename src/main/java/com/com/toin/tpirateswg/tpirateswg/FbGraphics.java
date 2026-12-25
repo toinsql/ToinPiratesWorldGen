@@ -128,7 +128,7 @@ public final class FbGraphics {
 
         @Override protected void addOptions() {
             var sky = rows(Opt.NUVENS, Opt.VOLUME, Opt.VISTA, Opt.AURORA, Opt.CADENTES, Opt.ARCO, Opt.CHUVA, Opt.NEVOA);
-            sky.add(OptionInstance.createBoolean("Nuvens do mod com shader", v -> Tooltip.create(Component.literal("Troca as nuvens do pacote de shader pelas do mod.")),
+            sky.add(OptionInstance.createBoolean("Nuvens com shader", v -> Tooltip.create(Component.literal("Troca as nuvens do pacote de shader pelas do mod.")),
                 (name, v) -> Component.literal(v ? "Ligadas" : "Desligadas"), FbPackClouds.on(), v -> { if (v != FbPackClouds.on()) FbPackClouds.toggle(); }));
             part("Céu e nuvens", sky);
             var sea = rows(Opt.MAR);

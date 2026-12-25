@@ -130,7 +130,7 @@ final class FbRemoteQa {
                 for (int i = 0; i < n; i++) l.add(FbNet.tag("id", i == 0 ? me.getUUID() : java.util.UUID.nameUUIDFromBytes(names[i % 20].getBytes()), "n", names[i % 20], "f0", i % 10, "f1", (i + 3) % 10, "v", i == 1 ? 2 : 1));
                 FbNet.send(me, "reis", FbNet.tag("q", l, "e", false, "jogo", FbKings.ingame(s))); }); }
             case "peso" -> { var r = Runtime.getRuntime(); long cpu = 0; var b = java.lang.management.ManagementFactory.getThreadMXBean(); for (long id : b.getAllThreadIds()) { var i = b.getThreadInfo(id); if (i != null && i.getThreadName().startsWith("tpirateswg cena")) cpu += b.getThreadCpuTime(id); }
-                log("peso fps " + mc.getFps() + " memoria usada " + (r.totalMemory() - r.freeMemory() >> 20) + " MB, cena cpu " + cpu / 1000000 + " ms, tela " + mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight()); }
+                log(FbPixels.state() + "; " + FbConverted.state() + "; passos de fisica guardados " + FbStep.guarded); log("peso fps " + mc.getFps() + " memoria usada " + (r.totalMemory() - r.freeMemory() >> 20) + " MB, cena cpu " + cpu / 1000000 + " ms, tela " + mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight()); }
             case "eu" -> log("eu " + mc.player.position() + " olhando " + mc.player.getYRot() + " " + mc.player.getXRot() + " bioma " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName() + " hora " + mc.level.getDayTime() % 24000 + " fps " + mc.getFps());
             case "vai" -> { var p = v.split(" "); var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.teleportTo(me.serverLevel(), Double.parseDouble(p[0]), Double.parseDouble(p[1]), Double.parseDouble(p[2]), 0, 0); }); }
             case "espera" -> wait = Integer.parseInt(v);
@@ -338,11 +338,14 @@ final class FbRemoteQa {
             case "funcoes" -> { var a = v.split(" "); FbNet.up("funcoes", FbNet.tag("a", a[0], "b", a.length > 1 ? a[1] : "")); mc.setScreen(null); }
             case "grafico" -> { var p = v.split(" "); log(FbGraphics.set(p[0], Integer.parseInt(p[1]))); }
             case "graficos" -> mc.setScreen(new FbGraphics.Page(null));
+            case "passadas" -> FbPace.passes = v.equals("1");
+            case "conta_nuvens" -> log("nuvens: " + FbClouds.drawn + " pedacos, " + FbClouds.quads + " desenhos, " + FbClouds.faces + " faces");
             case "mar_opcao" -> { var p = v.split(" "); log(FbSea.set(p[0], Integer.parseInt(p[1]))); }
             case "ondas" -> { try { FbSea.old(v); } catch (ReflectiveOperationException x) { log(x.toString()); } } // LOW MEDIUM HIGH ULTRA
             case "perfil_video" -> FbProfile.apply(FbProfile.Kind.valueOf(v));
             case "animacoes" -> log(FbAnimations.state());
             case "troca" -> { var a = v.split(" "); log(FbTune.set(a[0], a[1].equals("1"))); }
+            case "converte_estruturas" -> { log("convertidas: " + FbConverted.make(mc.getSingleplayerServer())); log("conferidas: " + FbConverted.check(mc.getSingleplayerServer(), v.isEmpty() ? 1 : Integer.parseInt(v))); }
             case "pausa" -> mc.setScreen(v.equals("0") ? null : v.isEmpty() ? new FbPauseScreen() : new net.minecraft.client.gui.screens.PauseScreen(true));
             case "volta_ao_menu" -> { wait = 40; mc.tell(() -> { mc.level.disconnect(); mc.disconnect(new net.minecraft.client.gui.screens.TitleScreen()); }); }
             case "prio" -> { Thread.currentThread().setPriority(Integer.parseInt(v)); log("desenho em prioridade " + Thread.currentThread().getPriority() + " na linha " + Thread.currentThread().getName()); }
