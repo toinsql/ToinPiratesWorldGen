@@ -1,5 +1,5 @@
-Mem:           15983       11528        1819          53        3033        4454
- 12:15:12 up 9 min,  0 users,  load average: 12.17, 9.14, 4.38
+Mem:           15983       11531        1815          53        3033        4451
+ 12:15:45 up 10 min,  0 users,  load average: 8.77, 8.65, 4.39
 [12:14:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme final15 408/480
 [12:14:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme final15 432/480
 [12:14:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme final15 456/480
