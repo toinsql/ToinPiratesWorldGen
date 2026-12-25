@@ -1,5 +1,5 @@
-Mem:           15983       12587         207          52        3585        3395
- 10:56:18 up 7 min,  0 users,  load average: 10.12, 6.15, 2.72
+Mem:           15983       12641         250          52        3488        3341
+ 10:56:55 up 8 min,  0 users,  load average: 9.80, 6.57, 3.01
 [10:56:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco mastro mastro 1
 [10:56:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 20
 [10:56:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a2

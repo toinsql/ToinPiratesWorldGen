@@ -1,0 +1,2 @@
+luz canhao 1 .9 .78 .45 .5
+lugar canhao 9.3 8.95 30.5 110 borda item
