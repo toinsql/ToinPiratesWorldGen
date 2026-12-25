@@ -38,7 +38,7 @@ public final class FbTake {
     private static double[][] path; private static boolean orbit, still, bodyTurn; private static String aimAt = "", ease = "suave"; private static Vec3 plus = Vec3.ZERO, soften, first;
     private static double tx = .5, ty = .5, tx2 = .5, ty2 = .5, shake, tilt0, tilt1, glide = 1, turn0 = Double.NaN; private static int stamp = -1;
     /** Obturador: quantos retratos do jogo entram em cada quadro do video. */
-    private static int blur = 1, sub; private static float whole = 1; private static int[] sum; private static int clock, ahead;
+    private static int blur = 1, sub; private static float whole = 1; private static int[] sum; private static int tock, ahead;
     private static final java.util.TreeMap<Integer, List<String>> CUES = new java.util.TreeMap<>();
     private static boolean aboard, beside, soft, save;
     private static double chase; private static Vec3 origin;
@@ -76,7 +76,7 @@ public final class FbTake {
         Minecraft.getInstance().options.hideGui = !m.containsKey("tela"); // tela=1 filma tambem a interface
         posed = !m.containsKey("tela"); frame = 0; frames = 1; warm = 0;
         if (!film) return;
-        name = m.get("nome"); frames = Integer.parseInt(m.get("q")); warm = Integer.parseInt(m.getOrDefault("aquece", "24")); whole = step = 20f / Float.parseFloat(m.getOrDefault("fps", "24")); blur = Math.max(1, Integer.parseInt(m.getOrDefault("borrao", "1"))); sub = 0; sum = null; ahead = Math.round(warm * whole); clock = -ahead; seconds = 0;
+        name = m.get("nome"); frames = Integer.parseInt(m.get("q")); warm = Integer.parseInt(m.getOrDefault("aquece", "24")); whole = step = 20f / Float.parseFloat(m.getOrDefault("fps", "24")); blur = Math.max(1, Integer.parseInt(m.getOrDefault("borrao", "1"))); sub = 0; sum = null; ahead = Math.round(warm * whole); tock = -ahead; seconds = 0;
         save = true; frame = -warm; NOTES.setLength(0);
         TURN.drainPermits(); granted = done = 0; rolling = true;
     }
@@ -87,7 +87,7 @@ public final class FbTake {
     public static float step() { if (!rolling) return -1; if (blur > 1 && frame >= 0) step = sub == 0 ? whole / 2 + whole / (2 * blur) : whole / (2 * blur); else step = whole; return step; }
     /** Ordem marcada para um tique do filme: 0 e o primeiro quadro gravado, negativo e no aquecimento. */
     static void cue(String v) { var p = v.trim().split("\\s+", 2); CUES.computeIfAbsent(Integer.parseInt(p[0]), x -> new ArrayList<>()).add(p[1]); }
-    static List<String> due() { if (!rolling) return List.of(); clock++; var out = new ArrayList<String>(); while (!CUES.isEmpty() && CUES.firstKey() <= clock) out.addAll(CUES.pollFirstEntry().getValue()); return out; }
+    static List<String> due() { if (!rolling) return List.of(); tock++; var out = new ArrayList<String>(); while (!CUES.isEmpty() && CUES.firstKey() <= tock) out.addAll(CUES.pollFirstEntry().getValue()); return out; }
     static void forget() { CUES.clear(); }
     static boolean posed() { return posed; } static Vec3 eye() { return at; }
     /** Um tique do servidor para cada tique do cliente. */
