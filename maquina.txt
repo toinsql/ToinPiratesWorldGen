@@ -1,0 +1,8 @@
+Mem:           15983       11640         278          55        4464        4342
+Swap:           3071           0        3071
+ 15:52:15 up 19 min,  0 users,  load average: 4.88, 6.02, 4.74
+/dev/root       145G   63G   82G  44% /
+[15:52:14] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 462 blocos ignorado
+[15:52:14] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 462 blocos ignorado
+[15:52:14] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 462 blocos ignorado
+[15:52:14] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 462 blocos ignorado
