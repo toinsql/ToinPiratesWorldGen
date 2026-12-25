@@ -1,5 +1,5 @@
-Mem:           15983       12489         217          52        3673        3493
- 10:55:36 up 7 min,  0 users,  load average: 9.55, 5.51, 2.37
-[10:55:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
-[10:55:28] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/mowziesmobs is slow: 306 microseconds a call on average, over four times its budget of 50
-[10:55:34] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class net.minecraft.client.renderer.SpriteCoordinateExpander does not support optimized vertex writing code paths, which may cause reduced rendering performance
+Mem:           15983       12587         207          52        3585        3395
+ 10:56:18 up 7 min,  0 users,  load average: 10.12, 6.15, 2.72
+[10:56:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco mastro mastro 1
+[10:56:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 20
+[10:56:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a2
