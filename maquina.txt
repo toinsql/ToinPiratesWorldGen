@@ -1,5 +1,5 @@
-Mem:           15983        6137        2215          52        8026        9845
- 10:57:33 up 3 min,  0 users,  load average: 3.06, 1.55, 0.62
-[10:57:32] [Worker-ResourceReload-1/WARN] [co.co.to.tp.tp.BiomeDimensionSyncHelper/]: [PiratesWG] Biome directory not found for legacy preset sync
-[10:57:32] [Worker-ResourceReload-2/WARN] [de.ex.cr.CreateFurnitureSeatsCompat/]: [CreateFurnitureSeatsCompat] Common setup start
-[10:57:33] [Worker-ResourceReload-0/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.1.05.hex, loading
+Mem:           15983       10158         212          52        6008        5824
+ 10:58:10 up 3 min,  0 users,  load average: 4.57, 2.13, 0.86
+[10:58:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[10:58:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[10:58:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
