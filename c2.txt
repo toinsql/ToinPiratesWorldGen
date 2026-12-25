@@ -144,3 +144,21 @@ espera 40
 comoeu sableseas event onda_gigante
 espera 125
 grava nome=evento_onda_gigante_2 q=168 borrao=2 aquece=20 orb=200,95,30,58;165,75,14,58 alvo=navio:1 mais=0,6,0 curva=leve mao=.5
+cola 0
+vai 2700 90 1800
+espera 20
+pronto 8 150
+op time set 11900
+comoeu sableseas ship spawn sableseas:galleon 45 0
+espera 10
+comoeu sableseas ship spawn sableseas:corsair 92 0
+espera 10
+comoeu sableseas ship spawn sableseas:schooner 120 180
+cola 1
+espera 260
+navios
+grava nome=guerra_livre_lado q=240 borrao=2 aquece=20 orb=100,75,7,54;70,62,9,54 alvo=navio:1 mais=0,6,0 quadro=.5,.56 curva=leve mao=.6
+navios
+grava nome=guerra_livre_outro_lado q=240 borrao=2 aquece=20 orb=280,75,7,54;250,62,9,54 alvo=navio:1 mais=0,6,0 quadro=.5,.56 curva=leve mao=.6
+navios
+sai
