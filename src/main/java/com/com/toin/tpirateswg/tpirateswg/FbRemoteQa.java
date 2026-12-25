@@ -126,6 +126,8 @@ final class FbRemoteQa {
             case "comoeu" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), v); }); }
             case "poses" -> { if (v.equals("fim")) FbPoseShow.stop(); else FbPoseShow.start(v); }
             case "pose" -> FbTake.aim(v, false);
+            case "trilho", "casco" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { var l = s.getPlayerList().getPlayers().getFirst().serverLevel(); if (op.equals("trilho")) FbTake.rail(l, v); else FbTake.plate(l, v); } catch (Throwable x) { log("FALHA " + op + " " + v + " " + x); } }); }
+            // solta_tripulacao: tira quem esta a bordo dos navios em volta, sem mexer nos atores.
             case "em" -> FbTake.cue(v);
             case "sem_deixas" -> FbTake.forget();
             case "ator" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { FbAtor.order(s, v); } catch (Throwable x) { log("FALHA ator " + v + " " + x + " " + (x.getCause() == null ? "" : x.getCause() + " " + x.getCause().getStackTrace()[0])); } }); }

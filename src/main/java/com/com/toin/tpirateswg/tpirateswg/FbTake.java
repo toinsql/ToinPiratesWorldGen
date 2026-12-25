@@ -118,6 +118,54 @@ public final class FbTake {
         for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var z = sub.getPlot().getBoundingBox(); double v = (z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1); if (v > big) { big = v; best = sub; } }
         if (best != null) { var q = best.logicalPose().position(); l.players().getFirst().teleportTo(l, q.x(), 100, q.z(), 0, 0); }
     }
+    // ---- Trilho: leva um navio por um caminho marcado, com um balanco leve ---------------------------------------------------------
+    private static final class Rail { java.util.UUID id; double[][] pts; double speed, s, y; int at; boolean over; }
+    private static final Map<java.util.UUID, Rail> RAILS = new java.util.concurrent.ConcurrentHashMap<>();
+    static dev.ryanhcode.sable.sublevel.SubLevel served(net.minecraft.server.level.ServerLevel l, String id) {
+        dev.ryanhcode.sable.sublevel.SubLevel best = null; double big = 0;
+        for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var z = sub.getPlot().getBoundingBox(); double v = (z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1); if (id.equals("maior") ? v > big : sub.getUniqueId().toString().startsWith(id)) { big = v; best = sub; } }
+        return best;
+    }
+    /** trilho <navio|maior> <velocidade> <altura do centro ou 0> x,z;x,z;... | trilho <navio> para */
+    static void rail(net.minecraft.server.level.ServerLevel l, String v) {
+        var a = v.trim().split("\\s+"); var ship = served(l, a[0]); if (ship == null) { FbRemoteQa.log("trilho sem navio " + a[0]); return; }
+        if (a[1].equals("para")) { RAILS.remove(ship.getUniqueId()); return; }
+        var r = new Rail(); r.id = ship.getUniqueId(); r.speed = Double.parseDouble(a[1]); r.y = Double.parseDouble(a[2]); if (r.y == 0) r.y = ship.logicalPose().position().y();
+        var l0 = new ArrayList<double[]>(); for (var q : a[3].split(";")) l0.add(nums(q)); r.pts = l0.toArray(new double[0][]); RAILS.put(r.id, r); FbRemoteQa.log("trilho " + r.id.toString().substring(0, 8) + " altura " + r.y);
+    }
+    @SubscribeEvent static void rails(net.neoforged.neoforge.event.tick.LevelTickEvent.Pre e) {
+        if (RAILS.isEmpty() || !(e.getLevel() instanceof net.minecraft.server.level.ServerLevel l)) return;
+        for (var r : RAILS.values()) {
+            if (!(served(l, r.id.toString()) instanceof dev.ryanhcode.sable.sublevel.ServerSubLevel ship)) continue;
+            r.s += r.speed / 20; double left = r.s; int i = 0; for (; i < r.pts.length - 2; i++) { double d = Math.hypot(r.pts[i + 1][0] - r.pts[i][0], r.pts[i + 1][1] - r.pts[i][1]); if (left < d) break; left -= d; }
+            var p = r.pts[i]; var q = r.pts[i + 1]; double d = Math.max(.01, Math.hypot(q[0] - p[0], q[1] - p[1])), k = Math.min(1, left / d), t = l.getGameTime() / 20.0;
+            double x = p[0] + (q[0] - p[0]) * k, z = p[1] + (q[1] - p[1]) * k, y = r.y + .22 * Math.sin(t * .9), way = Math.atan2(-(q[0] - p[0]), -(q[1] - p[1]));
+            var o = new Quaterniond().rotateY(way).rotateX(Math.toRadians(1.1 * Math.sin(t * .8 + 1))).rotateZ(Math.toRadians(1.6 * Math.sin(t * .6)));
+            var body = dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle.of(ship); if (!body.isValid()) continue;
+            var from = ship.logicalPose().position(); double dx = x - from.x(), dy = y - from.y(), dz = z - from.z(); if (r.at++ > 0) { var turned = new Quaterniond(ship.logicalPose().orientation()).slerp(o, .1); o = turned; }
+            for (var part : dev.ryanhcode.sable.api.SubLevelHelper.getConnectedChain(ship)) if (part instanceof dev.ryanhcode.sable.sublevel.ServerSubLevel s) {
+                var b = dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle.of(s); if (!b.isValid()) continue; var c = s.logicalPose().position();
+                b.teleport(new Vector3d(c.x() + dx, c.y() + dy, c.z() + dz), s == ship ? o : new Quaterniond(s.logicalPose().orientation()));
+                double vx = (q[0] - p[0]) / d * r.speed, vz = (q[1] - p[1]) / d * r.speed; if (k >= 1) vx = vz = 0;
+                b.addLinearAndAngularVelocity(new Vector3d(vx, 0, vz).sub(b.getLinearVelocity(new Vector3d())), b.getAngularVelocity(new Vector3d()).negate(new Vector3d()));
+            }
+        }
+    }
+    /** Troca a parte de fora do casco, ate a altura pedida, por outro bloco. */
+    static void plate(net.minecraft.server.level.ServerLevel l, String v) {
+        var a = v.trim().split("\\s+"); var ship = served(l, a[0]); if (ship == null) return; int top = Integer.parseInt(a[1]); var b = ship.getPlot().getBoundingBox(); var out = new ArrayList<net.minecraft.core.BlockPos>(); var p = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int y = b.minY(); y <= Math.min(b.maxY(), b.minY() + top); y++) for (int z = b.minZ(); z <= b.maxZ(); z++) for (int x = b.minX(); x <= b.maxX(); x++) {
+            var st = l.getBlockState(p.set(x, y, z)); if (!st.isCollisionShapeFullBlock(l, p) || !(st.is(net.minecraft.tags.BlockTags.PLANKS) || st.is(net.minecraft.tags.BlockTags.LOGS)) && a.length < 4) continue;
+            // De fora: em linha reta para algum lado (ou para baixo) nao ha mais nada.
+            boolean seen = true; for (int q = x + 1; q <= b.maxX() && seen; q++) seen = l.getBlockState(p.set(q, y, z)).isAir(); if (!seen) { seen = true; for (int q = x - 1; q >= b.minX() && seen; q--) seen = l.getBlockState(p.set(q, y, z)).isAir(); }
+            if (!seen) { seen = true; for (int q = y - 1; q >= b.minY() && seen; q--) seen = l.getBlockState(p.set(x, q, z)).isAir(); }
+            if (!seen) { seen = true; for (int q = z - 1; q >= b.minZ() && seen; q--) seen = l.getBlockState(p.set(x, y, q)).isAir(); } if (!seen) { seen = true; for (int q = z + 1; q <= b.maxZ() && seen; q++) seen = l.getBlockState(p.set(x, y, q)).isAir(); }
+            if (seen) out.add(new net.minecraft.core.BlockPos(x, y, z));
+        }
+        var to = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(a[2])).defaultBlockState(); int n = 0; for (var q : out) if (l.setBlock(q, to, 2 | 16)) n++;
+        FbRemoteQa.log("casco " + n + " de " + a[2]);
+    }
+
     /** Quem filma e fantasma e vai junto com a camera, para o mundo carregar em volta dela. */
     @SubscribeEvent static void along(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) { var p = Minecraft.getInstance().player; if (posed && path != null && p != null && p.isSpectator() && !glued && at.lengthSqr() > 1) { p.setDeltaMovement(Vec3.ZERO); p.setPos(at.x, at.y - 1.6, at.z); } }
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void serve(ServerTickEvent.Pre e) {
