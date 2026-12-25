@@ -111,3 +111,4 @@
 [11:04:25] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
 [11:05:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=leme2 q=142 fps=24 aquece=24 base=navio curva=reta de=3.55,13.2,43.2,-79,12,57 ate=3.8,13.25,43.3,-79,12,55
 [11:05:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[11:05:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme2 0/142
