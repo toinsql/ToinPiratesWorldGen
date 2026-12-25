@@ -34,6 +34,12 @@ public final class FbTake {
     private static float step = 1;
     private static int frame, frames, warm;
     private static double[] from, to;
+    /** Caminho por varios pontos (k=) ou orbita em volta do alvo (orb=: angulo, distancia, altura, fov). */
+    private static double[][] path; private static boolean orbit, still, bodyTurn; private static String aimAt = "", ease = "suave"; private static Vec3 plus = Vec3.ZERO, soften, first;
+    private static double tx = .5, ty = .5, tx2 = .5, ty2 = .5, shake, tilt0, tilt1, glide = 1, turn0 = Double.NaN; private static int stamp = -1;
+    /** Obturador: quantos retratos do jogo entram em cada quadro do video. */
+    private static int blur = 1, sub; private static float whole = 1; private static int[] sum; private static int clock, ahead;
+    private static final java.util.TreeMap<Integer, List<String>> CUES = new java.util.TreeMap<>();
     private static boolean aboard, beside, soft, save;
     private static double chase; private static Vec3 origin;
     private static String name = "", ship = "";
@@ -49,7 +55,7 @@ public final class FbTake {
     private FbTake() {}
 
     static boolean on() { return rolling; }
-    static void free() { posed = false; Minecraft.getInstance().options.hideGui = false; }
+    static void free() { posed = false; path = null; Minecraft.getInstance().options.hideGui = false; }
 
     private static double[] nums(String s) { var p = s.split(","); var o = new double[p.length]; for (int i = 0; i < o.length; i++) o[i] = Double.parseDouble(p[i]); return o; }
 
@@ -57,7 +63,12 @@ public final class FbTake {
         Map<String, String> m = new HashMap<>();
         for (var x : v.trim().split("\\s+")) { int i = x.indexOf('='); if (i > 0) m.put(x.substring(0, i), x.substring(i + 1)); }
         aboard = "navio".equals(m.get("base")); beside = "junto".equals(m.get("base")); chase = Double.parseDouble(m.getOrDefault("segue", "0")); origin = null; ship = m.getOrDefault("navio", "");
-        from = nums(m.get("de")); to = m.containsKey("ate") ? nums(m.get("ate")) : from;
+        path = null; orbit = false; aimAt = m.getOrDefault("alvo", ""); soften = first = null; turn0 = Double.NaN; stamp = -1; ease = m.getOrDefault("curva", "suave"); still = "0".equals(m.get("acompanha")); bodyTurn = "1".equals(m.get("gira"));
+        plus = Vec3.ZERO; if (m.containsKey("mais")) { var n = nums(m.get("mais")); plus = new Vec3(n[0], n[1], n[2]); }
+        tx = ty = tx2 = ty2 = .5; if (m.containsKey("quadro")) { var n = nums(m.get("quadro")); tx = tx2 = n[0]; ty = ty2 = n[1]; if (n.length > 3) { tx2 = n[2]; ty2 = n[3]; } }
+        shake = Double.parseDouble(m.getOrDefault("mao", "0")); glide = Double.parseDouble(m.getOrDefault("macio", ".12")); tilt0 = tilt1 = 0; if (m.containsKey("rola")) { var n = nums(m.get("rola")); tilt0 = n[0]; tilt1 = n.length > 1 ? n[1] : n[0]; }
+        if (m.containsKey("orb") || m.containsKey("k")) { orbit = m.containsKey("orb"); var l0 = new ArrayList<double[]>(); for (var q : m.get(orbit ? "orb" : "k").split(";")) l0.add(nums(q)); path = l0.toArray(new double[0][]); from = to = new double[]{0, 0, 0, 0, 0, 60}; }
+        else { from = nums(m.get("de")); to = m.containsKey("ate") ? nums(m.get("ate")) : from; }
         soft = !"reta".equals(m.get("curva"));
         var l = new ArrayList<Vec3>();
         if (m.containsKey("pontos")) for (var p : m.get("pontos").split(";")) { var n = nums(p); l.add(new Vec3(n[0], n[1], n[2])); }
@@ -65,7 +76,7 @@ public final class FbTake {
         Minecraft.getInstance().options.hideGui = !m.containsKey("tela"); // tela=1 filma tambem a interface
         posed = !m.containsKey("tela"); frame = 0; frames = 1; warm = 0;
         if (!film) return;
-        name = m.get("nome"); frames = Integer.parseInt(m.get("q")); warm = Integer.parseInt(m.getOrDefault("aquece", "24")); step = 20f / Float.parseFloat(m.getOrDefault("fps", "24"));
+        name = m.get("nome"); frames = Integer.parseInt(m.get("q")); warm = Integer.parseInt(m.getOrDefault("aquece", "24")); whole = step = 20f / Float.parseFloat(m.getOrDefault("fps", "24")); blur = Math.max(1, Integer.parseInt(m.getOrDefault("borrao", "1"))); sub = 0; sum = null; ahead = Math.round(warm * whole); clock = -ahead; seconds = 0;
         save = true; frame = -warm; NOTES.setLength(0);
         TURN.drainPermits(); granted = done = 0; rolling = true;
     }
@@ -73,7 +84,12 @@ public final class FbTake {
     // ---- Tempo ---------------------------------------------------------------------------------------------------------------
 
     /** O cliente anda sempre a mesma fracao de tique por quadro. */
-    public static float step() { return rolling ? step : -1; }
+    public static float step() { if (!rolling) return -1; if (blur > 1 && frame >= 0) step = sub == 0 ? whole / 2 + whole / (2 * blur) : whole / (2 * blur); else step = whole; return step; }
+    /** Ordem marcada para um tique do filme: 0 e o primeiro quadro gravado, negativo e no aquecimento. */
+    static void cue(String v) { var p = v.trim().split("\\s+", 2); CUES.computeIfAbsent(Integer.parseInt(p[0]), x -> new ArrayList<>()).add(p[1]); }
+    static List<String> due() { if (!rolling) return List.of(); clock++; var out = new ArrayList<String>(); while (!CUES.isEmpty() && CUES.firstKey() <= clock) out.addAll(CUES.pollFirstEntry().getValue()); return out; }
+    static void forget() { CUES.clear(); }
+    static boolean posed() { return posed; } static Vec3 eye() { return at; }
     /** Um tique do servidor para cada tique do cliente. */
     public static void ticking(int n) {
         long end = System.nanoTime() + 60_000_000_000L;
@@ -102,6 +118,8 @@ public final class FbTake {
         for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var z = sub.getPlot().getBoundingBox(); double v = (z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1); if (v > big) { big = v; best = sub; } }
         if (best != null) { var q = best.logicalPose().position(); l.players().getFirst().teleportTo(l, q.x(), 100, q.z(), 0, 0); }
     }
+    /** Quem filma e fantasma e vai junto com a camera, para o mundo carregar em volta dela. */
+    @SubscribeEvent static void along(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) { var p = Minecraft.getInstance().player; if (posed && path != null && p != null && p.isSpectator() && !glued && at.lengthSqr() > 1) { p.setDeltaMovement(Vec3.ZERO); p.setPos(at.x, at.y - 1.6, at.z); } }
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void serve(ServerTickEvent.Pre e) {
         while (rolling) try { if (TURN.tryAcquire(200, TimeUnit.MILLISECONDS)) return; } catch (InterruptedException x) { return; }
     }
@@ -138,6 +156,7 @@ public final class FbTake {
 
     static SmpTalkClient.Shot shot(float partial) {
         if (!posed) return null;
+        if (path != null) return travel(partial);
         double k = frames <= 1 ? 0 : Math.clamp(frame / (double) (frames - 1), 0, 1); if (soft) k = k * k * (3 - 2 * k);
         var c = new double[6]; for (int i = 0; i < 6; i++) c[i] = from[i] + (to[i] - from[i]) * k;
         fov = c[5]; roll = 0;
@@ -157,6 +176,65 @@ public final class FbTake {
         var f = q.transform(j(dir(c[3], c[4])));
         yaw = (float) Math.toDegrees(Math.atan2(-f.x, f.z)); pitch = (float) Math.toDegrees(-Math.asin(Math.clamp(f.y, -1, 1)));
         roll = 0; // O jogo ignora a inclinacao da camera aqui: o horizonte fica reto e o navio balanca.
+        return new SmpTalkClient.Shot(at, yaw, pitch);
+    }
+    /** Catmull-Rom pelos pontos, com entrada e saida macias. */
+    private static double[] along(double k) {
+        int n = path.length; if (n == 1) return path[0].clone();
+        double s = k * (n - 1); int i = Math.min(n - 2, (int) s); double u = s - i; var a = path[Math.max(0, i - 1)]; var b = path[i]; var c = path[i + 1]; var d = path[Math.min(n - 1, i + 2)]; var o = new double[b.length];
+        for (int q = 0; q < o.length; q++) o[q] = n == 2 ? b[q] + (c[q] - b[q]) * u : .5 * (2 * b[q] + (c[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * u * u + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * u * u * u);
+        return o;
+    }
+    private static double eased(double k) { return switch (ease) { case "reta" -> k; case "entra" -> k * k * (2 - k); case "sai" -> 1 - (1 - k) * (1 - k) * (1 + k); case "leve" -> k + (k * k * (3 - 2 * k) - k) * .5; default -> k * k * (3 - 2 * k); }; }
+
+    /** Quem a camera olha: x,y,z | eu | nome de ator | navio | navio:id | tipo de bicho | a|b para o meio dos dois. */
+    private static float facing;
+    static Vec3 subject(String who, float partial) {
+        var mc = Minecraft.getInstance();
+        if (who.contains("|")) { Vec3 all = Vec3.ZERO; var p = who.split("\\|"); for (var w : p) { var v = subject(w, partial); if (v == null) return null; all = all.add(v); } return all.scale(1.0 / p.length); }
+        if (who.matches("[-0-9.,]+")) { var n = nums(who); facing = 0; return new Vec3(n[0], n[1], n[2]); }
+        if (who.startsWith("navio")) {
+            var keep = ship; ship = who.contains(":") ? who.substring(6) : ""; var h = hull(); ship = keep; if (h == null) return null;
+            var pose = ((dev.ryanhcode.sable.sublevel.ClientSubLevel) h).renderPose(partial); var n = new Quaterniond(pose.orientation()).transform(new Vector3d(0, 0, -1)); facing = (float) Math.toDegrees(Math.atan2(-n.x, n.z));
+            var b = h.getPlot().getBoundingBox(); var c = pose.transformPosition(new Vec3((b.minX() + b.maxX() + 1) / 2.0, b.minY() + (b.maxY() - b.minY()) * .3, (b.minZ() + b.maxZ() + 1) / 2.0)); return c;
+        }
+        net.minecraft.world.entity.Entity best = null; double far = 1e12;
+        for (var e : mc.level.entitiesForRendering()) {
+            boolean ok = who.equals("eu") ? e == mc.player : e instanceof net.minecraft.world.entity.player.Player p && p.getGameProfile().getName().equals(who) || !(e instanceof net.minecraft.world.entity.player.Player) && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().contains(who);
+            if (ok && e.distanceToSqr(mc.player) < far) { far = e.distanceToSqr(mc.player); best = e; }
+        }
+        if (best == null) return null;
+        facing = best instanceof net.minecraft.world.entity.LivingEntity l ? net.minecraft.util.Mth.rotLerp(partial, l.yBodyRotO, l.yBodyRot) : best.getViewYRot(partial);
+        return best.getPosition(partial).add(0, best.getBbHeight() * .62, 0);
+    }
+
+    private static SmpTalkClient.Shot travel(float partial) {
+        int now = frames <= 1 ? (int) (System.nanoTime() / 50_000_000L) : frame * blur + sub;
+        if (now == stamp && at != null) return new SmpTalkClient.Shot(at, yaw, pitch);
+        stamp = now;
+        double raw = frames <= 1 ? 0 : Math.clamp((frame + (blur > 1 ? (sub + .5) / blur / 2 : 0)) / (double) (frames - 1), 0, 1), k = eased(raw); var c = along(k);
+        Vec3 t = null;
+        if (!aimAt.isEmpty()) {
+            t = subject(aimAt, partial); if (t == null) t = soften == null ? Vec3.ZERO : soften; else t = t.add(plus);
+            if (first == null) first = t; if (still) t = first;
+            // O alvo treme a cada tique; o olhar vai atras dele devagar.
+            if (soften == null || frames <= 1) soften = t; else soften = soften.lerp(t, Math.min(1, glide * 24 * step / 20 / Math.max(.2, 1)));
+            t = soften;
+        }
+        if (Double.isNaN(turn0) || bodyTurn) turn0 = facing;
+        double lens = orbit ? c[3] : c[5];
+        if (orbit) { double a = Math.toRadians(turn0 + c[0]); at = t.add(-Math.sin(a) * c[1], c[2], Math.cos(a) * c[1]); }
+        else if (aboard || beside) { var h = hull(); if (h == null) return null; var pose = ((dev.ryanhcode.sable.sublevel.ClientSubLevel) h).renderPose(partial);
+            if (aboard) at = pose.transformPosition(plot(h, new Vec3(c[0], c[1], c[2]))); else { var o = pose.position(); if (origin == null) origin = new Vec3(o.x(), 0, o.z()); at = new Vec3(origin.x + (o.x() - origin.x) * chase + c[0], c[1], origin.z + (o.z() - origin.z) * chase + c[2]); } }
+        else at = new Vec3(c[0], c[1], c[2]);
+        fov = lens; double tall = Math.tan(Math.toRadians(fov / 2)), wide = tall * 16 / 9;
+        if (t != null) {
+            var d = t.subtract(at); double y = Math.toDegrees(Math.atan2(d.z, d.x)) - 90, p = -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance()));
+            double x0 = tx + (tx2 - tx) * k, y0 = ty + (ty2 - ty) * k;
+            yaw = (float) (y - Math.toDegrees(Math.atan((x0 - .5) * 2 * wide)) / Math.max(.3, Math.cos(Math.toRadians(p)))); pitch = (float) (p - Math.toDegrees(Math.atan((y0 - .5) * 2 * tall)));
+        } else { yaw = (float) c[3]; pitch = (float) c[4]; if (aboard) { var h = hull(); var f = new Quaterniond(((dev.ryanhcode.sable.sublevel.ClientSubLevel) h).renderPose(partial).orientation()).transform(j(dir(c[3], c[4]))); yaw = (float) Math.toDegrees(Math.atan2(-f.x, f.z)); pitch = (float) Math.toDegrees(-Math.asin(Math.clamp(f.y, -1, 1))); } }
+        if (shake > 0) { double s = raw * frames / 24.0; yaw += (float) (shake * (Math.sin(s * 2.1) * .5 + Math.sin(s * 4.7 + 1) * .22 + Math.sin(s * 9.3 + 2) * .08)); pitch += (float) (shake * (Math.sin(s * 1.7 + 3) * .42 + Math.sin(s * 5.3 + 4) * .2 + Math.sin(s * 10.1) * .08)); }
+        roll = (float) (tilt0 + (tilt1 - tilt0) * k);
         return new SmpTalkClient.Shot(at, yaw, pitch);
     }
     private static Vector3d j(Vec3 v) { return new Vector3d(v.x, v.y, v.z); }
@@ -215,8 +293,15 @@ public final class FbTake {
         if (frame >= 0) {
             var folder = mc.gameDirectory.toPath().resolve("filme/" + name);
             try { Files.createDirectories(folder); } catch (java.io.IOException x) { FbRemoteQa.log("filme " + x); }
-            NOTES.append(frame).append(project(partial)).append('\n');
+            if (sub == 0) NOTES.append(frame).append(project(partial)).append('\n');
             var img = Screenshot.takeScreenshot(mc.getMainRenderTarget()); var file = folder.resolve(String.format("q%04d.png", frame));
+            if (blur > 1) {
+                int w = img.getWidth(), h = img.getHeight(); if (sum == null) sum = new int[w * h * 3]; var px = img.getPixelsRGBA();
+                for (int i = 0; i < px.length; i++) { int v = px[i]; sum[i * 3] += v & 255; sum[i * 3 + 1] += v >> 8 & 255; sum[i * 3 + 2] += v >> 16 & 255; }
+                if (++sub < blur) { img.close(); return; }
+                for (int i = 0; i < px.length; i++) { img.setPixelRGBA(i % w, i / w, 0xFF000000 | sum[i * 3 + 2] / blur << 16 | sum[i * 3 + 1] / blur << 8 | sum[i * 3] / blur); }
+                java.util.Arrays.fill(sum, 0); sub = 0;
+            }
             DISK.submit(() -> { try (img) { img.writeToFile(file); } catch (Exception x) { FbRemoteQa.log("quadro " + x); } });
             if (frame % 24 == 0) FbRemoteQa.log("filme " + name + " " + frame + "/" + frames);
         }

@@ -94,7 +94,7 @@ final class FbRemoteQa {
             Path p = Path.of(FILE);
             if (Files.exists(p)) { var all = Files.readAllLines(p); for (; read < all.size(); read++) if (!all.get(read).isBlank()) TODO.add(all.get(read).strip()); }
         } catch (Exception x) { log(x.toString()); }
-        if (FbTake.on()) return;
+        if (FbTake.on()) { for (var o : FbTake.due()) { var a = o.split(" ", 2); try { run(mc, a[0], a.length > 1 ? a[1] : ""); log("deixa " + o); } catch (Throwable x) { log("FALHA " + o + " " + x); } } return; }
         if (wait > 0) { wait--; idle = 0; return; }
         if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < (SmpErrandsQa.busy ? 16000 : 2400)) return; log("chegou em " + held + " ticks"); until = null; held = 0; wait = quick ? 0 : 20; quick = false; return; }
         // Sem mais nada para fazer, devolve a vez a quem esta na fila.
@@ -126,6 +126,24 @@ final class FbRemoteQa {
             case "comoeu" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), v); }); }
             case "poses" -> { if (v.equals("fim")) FbPoseShow.stop(); else FbPoseShow.start(v); }
             case "pose" -> FbTake.aim(v, false);
+            case "em" -> FbTake.cue(v);
+            case "sem_deixas" -> FbTake.forget();
+            case "ator" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { FbAtor.order(s, v); } catch (Throwable x) { log("FALHA ator " + v + " " + x + " " + (x.getCause() == null ? "" : x.getCause() + " " + x.getCause().getStackTrace()[0])); } }); }
+            case "cego" -> mc.noRender = v.equals("1");
+            // pronto [chunks] [limite]: espera o mundo em volta chegar e o desenho dele terminar. Enquanto falta chao, nao desenha nada.
+            case "pronto" -> { var a = v.trim().split("\\s+"); int r = v.isBlank() ? mc.options.getEffectiveRenderDistance() - 1 : Integer.parseInt(a[0]); long end = System.nanoTime() + (a.length > 1 ? Long.parseLong(a[1]) : 420) * 1_000_000_000L; int[] calm = {0}; quick = true; until = () -> {
+                int cx = mc.player.getBlockX() >> 4, cz = mc.player.getBlockZ() >> 4, miss = 0; for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) if (x * x + z * z <= r * r && !mc.level.hasChunk(cx + x, cz + z)) miss++;
+                held = 0; boolean late = System.nanoTime() > end; mc.noRender = miss > 0 && !late; if (late) { log("pronto desistiu, faltam " + miss); return true; } if (miss > 0) { calm[0] = 0; return false; }
+                boolean drawn; try { var w = Class.forName("net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer"); drawn = (Boolean) w.getMethod("isTerrainRenderComplete").invoke(w.getMethod("instance").invoke(null)); } catch (ReflectiveOperationException x) { drawn = true; }
+                calm[0] = drawn ? calm[0] + 1 : 0; return calm[0] > 12; }; }
+            case "ilhas" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var chart = ((NaturalChunkGenerator) s.overworld().getChunkSource().getGenerator()).naturalBiomes().chart(); var b = new StringBuilder(); chart.sites().forEach(q -> b.append(q.definition().id()).append(' ').append(q.definition().sea()).append(' ').append(q.island().x()).append(' ').append(q.island().z()).append(' ').append((int) q.island().radius()).append('\n'));
+                b.append("pilares ").append(FbJets.spot(s.overworld())).append("\nvulcao ").append(SmpVolcanoGate.a0(chart)).append(' ').append(SmpVolcanoGate.a2(chart)).append(" cratera ").append(chart.volcanoX).append(' ').append(chart.volcanoZ).append(" inferno ").append(chart.hellEntryX).append(' ').append(chart.hellEntryZ).append(" nucleo ").append(chart.hellCoreX).append(' ').append(chart.hellCoreZ).append('\n');
+                try { Files.writeString(mc.gameDirectory.toPath().resolve("medidas_ilhas.txt"), b); } catch (java.io.IOException x) { log("ilhas " + x); } }); }
+            // chao x z passo n: alturas em volta, para nao enterrar a camera.
+            case "chao" -> { var a = v.trim().split("\\s+"); int x0 = Integer.parseInt(a[0]), z0 = Integer.parseInt(a[1]), d = a.length > 2 ? Integer.parseInt(a[2]) : 8, k = a.length > 3 ? Integer.parseInt(a[3]) : 6; var b = new StringBuilder("chao " + x0 + " " + z0 + " passo " + d);
+                for (int z = -k; z <= k; z++) { b.append("\n").append(String.format("%6d ", z0 + z * d)); for (int x = -k; x <= k; x++) b.append(String.format("%4d", mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x0 + x * d, z0 + z * d))); }
+                try { Files.writeString(mc.gameDirectory.toPath().resolve("chao.txt"), b + "\n", java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND); } catch (java.io.IOException x) { log("chao " + x); } }
+            case "bichos" -> { var n = new java.util.TreeMap<String, String>(); for (var x : mc.level.entitiesForRendering()) n.merge(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(x.getType()).toString(), "1@" + x.blockPosition().toShortString().replace(" ", ""), (p, q) -> (Integer.parseInt(p.split("@")[0]) + 1) + "@" + p.split("@")[1]); log("bichos " + n); }
             case "solta" -> FbTake.free();
             case "grava" -> { FbTake.aim(v, true); }
             case "navios" -> FbTake.chart();

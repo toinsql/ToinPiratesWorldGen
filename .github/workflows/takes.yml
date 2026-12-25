@@ -1,0 +1,65 @@
+# Takes do trailer. So existe na branch takes-trailer; nada daqui vai para os jogadores.
+# [jars] na mensagem do commit compila os nossos mods; [sets:a b] abre um jogo por letra. Ordens em takes-ordens/<set>.txt, videos em takes-saida-<set>.
+name: takes
+on:
+  push:
+    branches: [takes-trailer]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plano:
+    runs-on: ubuntu-latest
+    outputs: { sets: "${{ steps.s.outputs.sets }}" }
+    steps:
+      - id: s
+        env: { MSG: "${{ github.event.head_commit.message }}" }
+        run: |
+          l=$(printf '%s' "$MSG" | tr '\n' ' ' | sed -n 's/.*\[sets:\([a-z0-9 ]*\)\].*/\1/p' | tr -s ' ' '\n' | jq -R . | jq -sc 'map(select(. != ""))')
+          echo "sets=$l" >> "$GITHUB_OUTPUT"
+  jars:
+    if: contains(github.event.head_commit.message, '[jars]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - uses: actions/cache@v4
+        with: { path: outros, key: outros-8758127d-ddcf5f4 }
+      - name: Sable Seas e Fighting Arts, dos repos publicos deles
+        run: |
+          mkdir -p outros
+          [ -s outros/sableseas.jar ] || { git clone -q --depth 1 -b navios-tripulados https://github.com/toinsql/Toin-Pirate-Sable-Seas.git /tmp/ss; (cd /tmp/ss && chmod +x gradlew && ./gradlew --console=plain jar > /tmp/ss.log 2>&1) || tail -40 /tmp/ss.log; cp $(ls -S /tmp/ss/build/libs/*.jar | grep -v sources | head -1) outros/sableseas.jar; }
+          [ -s outros/fightingarts.jar ] || { git clone -q --depth 1 https://github.com/toinsql/fighting-arts-mod.git /tmp/fa; (cd /tmp/fa && chmod +x gradlew && ./gradlew --console=plain :build > /tmp/fa.log 2>&1) || tail -40 /tmp/fa.log; cp $(ls -S /tmp/fa/build/libs/*.jar | grep -v sources | head -1) outros/fightingarts.jar; }
+          ls -l outros
+      - run: bash tools/nuvem/preparar.sh && bash tools/nuvem/modelos.sh
+      - run: bash gradlew assemble --console=plain
+      - run: |
+          mkdir jars; cp $(ls -S build/libs/*.jar | grep -v sources | head -1) jars/tpirateswg-filme.jar
+          cp outros/sableseas.jar jars/Toin-Pirate-Sable-Seas-0.14.0.jar; cp outros/fightingarts.jar jars/fighting-arts-0.1.0.jar; ls -l jars
+      - uses: actions/upload-artifact@v4
+        with: { name: jars, path: jars, retention-days: 14 }
+  set:
+    needs: [plano, jars]
+    if: "!cancelled() && needs.jars.result != 'failure' && needs.plano.outputs.sets != '[]'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: { set: "${{ fromJson(needs.plano.outputs.sets) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/cache@v4
+        with: { path: "lar\npacote\nshaders", key: palco-takes-v1 }
+      - name: Os nossos JARs mais novos
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=jars&per_page=10" --jq '.artifacts[]|select(.expired|not)|.workflow_run.id'); do gh run download $id -n jars -D jars && break; done; ls -l jars
+      - name: Filma
+        env: { SALA: "${{ matrix.set }}", TOKEN: "${{ github.token }}" }
+        run: bash tools/filme/sala.sh
