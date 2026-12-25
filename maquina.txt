@@ -1,5 +1,5 @@
-Mem:           15983       12348         999          53        3032        3634
- 10:04:28 up 13 min,  0 users,  load average: 7.61, 7.63, 4.41
-[10:03:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 24/204
-[10:04:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 48/204
-[10:04:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 72/204
+Mem:           15983       12352         872          53        3156        3630
+ 10:05:06 up 13 min,  0 users,  load average: 7.06, 7.49, 4.48
+[10:04:43] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% ConsumerEventHandler.invoke | 4% SeaField.solve | 4% GerstnerOcean.sampleWave | 4% SableSeasMod.onLevelTi
+[10:04:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 120/204
+[10:05:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 144/204
