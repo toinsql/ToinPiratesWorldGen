@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo @Mixin(targets = "dev.ryanhcode.sable.physics.impl.rapier.RapierPhysicsPipeline", remap = false)
 abstract class PhysicsStepMixin {
     @Inject(method = "physicsTick", require = 0, at = @At(value = "INVOKE", target = "Ldev/ryanhcode/sable/physics/impl/rapier/Rapier3D;step(JD)V"))
-    private void tpirateswg$enter(CallbackInfo ci) { FbStep.inside = true; }
+    private void tpirateswg$enter(CallbackInfo ci) { FbStep.enter(); }
 
     @Inject(method = "physicsTick", require = 0, at = @At(value = "INVOKE", target = "Ldev/ryanhcode/sable/physics/impl/rapier/Rapier3D;step(JD)V", shift = At.Shift.AFTER))
     private void tpirateswg$leave(CallbackInfo ci) { FbStep.inside = false; }
