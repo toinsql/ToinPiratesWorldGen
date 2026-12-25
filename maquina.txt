@@ -1,5 +1,5 @@
-Mem:           15700       11648         776          51        3662        4051
- 11:12:07 up 7 min,  0 users,  load average: 5.22, 2.47, 0.98
-[11:12:06] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[11:12:06] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[11:12:07] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+Mem:           15700       11584         808          51        3694        4116
+ 11:12:42 up 8 min,  0 users,  load average: 7.17, 3.23, 1.29
+[11:12:40] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: exposed_copper_bulb:lit=true
+[11:12:40] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_copper_bulb:lit=true
+[11:12:40] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_exposed_copper_bulb:lit=true
