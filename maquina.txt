@@ -1,5 +1,5 @@
-Mem:           15983       13082         595          53        2698        2900
- 10:36:46 up 14 min,  0 users,  load average: 5.96, 6.84, 4.26
-[10:36:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis8 168/222
-[10:36:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis8 192/222
-[10:36:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis8 216/222
+Mem:           15983       13231        1130          54        2009        2751
+ 10:38:05 up 15 min,  0 users,  load average: 11.03, 8.43, 5.04
+[10:37:40] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
+[10:37:40] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
+[10:37:40] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
