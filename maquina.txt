@@ -1,5 +1,5 @@
-Mem:           15983       10868         870          51        4640        5114
- 11:25:46 up 4 min,  0 users,  load average: 5.15, 2.69, 1.12
-[11:25:44] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[11:25:45] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[11:25:45] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+Mem:           15983       11099         625          51        4654        4883
+ 11:26:21 up 5 min,  0 users,  load average: 6.80, 3.35, 1.40
+[11:26:18] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=63, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='10:2(56): warning: `flw_vertexNormal' used uninitialized'
+[11:26:18] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=64, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='10:6(47): warning: `flw_vertexLight' used uninitialized'
+[11:26:18] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/camera is slow: 340 microseconds a call on average, over four times its budget of 50
