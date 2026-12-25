@@ -1,5 +1,5 @@
-Mem:           15983        8850         182          51        7346        7132
- 11:36:08 up 2 min,  0 users,  load average: 3.20, 1.28, 0.48
-[11:36:07] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_lib:animations/wizard_armor_animation.json'
-[11:36:07] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/wizard_armor_animation.json'
-[11:36:08] [Worker-ResourceReload-2/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-15.1.05.hex, loading
+Mem:           15983       11590         794          51        3995        4392
+ 11:36:47 up 3 min,  0 users,  load average: 3.89, 1.72, 0.67
+[11:36:47] [Render thread/WARN] [EMI/]: [EMI] dev.emi.emi.screen.RecipeScreen is tainted by
+	 * moe.prwk.emiffect.mixin.RecipeScreenAccessor
+[11:36:47] [Render thread/WARN] [ModernFix/]: Initial datapack load took 5.733 s
