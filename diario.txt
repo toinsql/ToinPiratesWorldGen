@@ -1,5 +1,3 @@
-[09:04:07] [main/WARN] [mixin/]: Error loading class: strm/touchnmotion/TouchNMotionHook$Drawn (java.lang.ClassNotFoundException: strm.touchnmotion.TouchNMotionHook$Drawn)
-[09:04:07] [main/WARN] [mixin/]: Error loading class: strm/touchnmotion/TouchNMotionHook (java.lang.ClassNotFoundException: strm.touchnmotion.TouchNMotionHook)
 [09:04:07] [main/WARN] [mixin/]: Error loading class: com/blackgear/vanillabackport/common/level/items/spear/SpearAnimations (java.lang.ClassNotFoundException: com.blackgear.vanillabackport.common.level.items.spear.SpearAnimations)
 [09:04:07] [main/WARN] [mixin/]: Error loading class: org/tastytrash/spatialGUI/util/CameraUtil (java.lang.ClassNotFoundException: org.tastytrash.spatialGUI.util.CameraUtil)
 [09:04:07] [main/WARN] [mixin/]: Error loading class: org/tastytrash/spatialGUI/util/RenderUtil (java.lang.ClassNotFoundException: org.tastytrash.spatialGUI.util.RenderUtil)
@@ -398,3 +396,5 @@ net.irisshaders.iris.gl.shader.ShaderCompileException: deferred4_a: deferred4_a:
 [09:10:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader superDuper
 [09:10:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 50
 [09:11:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto e5
+[09:11:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader Bloop
+[09:11:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 50
