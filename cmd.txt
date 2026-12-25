@@ -240,3 +240,9 @@ sableseas-surf-client.toml
 sableseas-surf.toml
 sableseas-water-client.toml
 sableseas-water.toml
+[09:22:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
+[09:24:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
+[09:24:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
+[09:25:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Nenhum navio com tripulação carregado
+[09:27:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Galeão do tesouro com 20 tripulantes a 60 blocos
+[09:28:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Você matou 22 entidade(s)]
