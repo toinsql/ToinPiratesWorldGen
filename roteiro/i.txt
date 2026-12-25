@@ -24,3 +24,31 @@ comoeu pirates clima limpo 120
 espera 100
 fecha
 espera 500
+comoeu sableseas ship spawn sableseas:galleon 60 135
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0.35
+espera 50
+navios
+grava nome=reis q=216 fps=24 aquece=24 base=navio curva=reta de=6.5,8.8,24.5,0,-13,68 pontos=8.9,7,30.5;4.1,7,30.5;9.3,11,36.3;3.7,11,36.3;8.9,7,32.5;4.1,7,32.5
+espera 5
+navios
+grava nome=conves q=132 fps=24 aquece=24 base=navio curva=reta de=11,12.9,34.8,151,8,62 ate=10.7,12.7,34.0,148,7.5,62 pontos=6.5,7,28;8,7,28;5,7,27;8,7,26;6.5,7,30
+espera 5
+grava nome=proa q=132 fps=24 aquece=24 base=navio curva=reta de=9.5,12.0,9.6,161,3,68 ate=9.3,11.9,9.0,157,2.5,68 pontos=7,10,5.5;6.2,10,6;7.5,10,6;5.5,10,5
+espera 5
+navios
+vai 1300 90 1700
+espera 500
+comoeu sableseas ship spawn sableseas:galleon 60 -125
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0.6
+espera 50
+navios
+grava nome=leme q=132 fps=24 aquece=24 base=navio curva=reta de=5.2,14.0,43.8,184,2,66 ate=4.9,14.3,43.1,181,3,66 pontos=4.2,11,39;3.6,11,39;9.5,11,38.5;4.2,11,40;4,11,38
+espera 5
