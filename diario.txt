@@ -142,3 +142,5 @@
 [11:07:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme canhao 120/142
 [11:07:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok firme -142
 [11:07:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 300
+[11:08:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=mastro2 q=142 fps=24 aquece=24 base=navio curva=reta de=7.7,8.5,18.8,4,2,55 ate=7.6,8.45,19.2,4.5,2,54
+[11:08:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
