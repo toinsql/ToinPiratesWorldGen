@@ -1,5 +1,5 @@
-Mem:           15700       12879        1168          52        2027        2821
- 11:24:14 up 19 min,  0 users,  load average: 8.67, 6.98, 4.45
-[11:23:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco frota foto8 8
-[11:23:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 30
-[11:23:25] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g8
+Mem:           15700       12895        1145          52        2035        2805
+ 11:24:51 up 20 min,  0 users,  load average: 6.36, 6.62, 4.44
+[11:24:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco frota foto11 11
+[11:24:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[11:24:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto h11
