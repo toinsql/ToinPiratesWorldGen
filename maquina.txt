@@ -1,5 +1,5 @@
-Mem:           15700       10576        1214          51        4297        5123
- 09:56:14 up 9 min,  0 users,  load average: 5.86, 2.50, 1.01
-   You can disable this message in NeoForge's common config by setting `logLegacyTagWarnings` to "SILENCED" or see individual tags with "DEV_VERBOSE".
+Mem:           15700       11229         550          51        4308        4471
+ 09:56:52 up 9 min,  0 users,  load average: 7.89, 3.43, 1.39
+0:915(5): warning: `rainbow_amount' used uninitialized
+0:923(22): warning: `rainbow_amount' used uninitialized
 
-[09:56:13] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 15031 ms
