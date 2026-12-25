@@ -21,7 +21,7 @@ public final class FbFishPilot {
         try {
             if (state == null) { state = Class.forName("br.com.toin.reelandripple.client.ClientFishingState"); hand = Class.forName("br.com.toin.reelandripple.client.input.FishingInputHandler"); }
             Object me = state.getField("INSTANCE").get(null);
-            if (!(boolean) get(me, "isActive")) { tell("sem peixe"); return; }
+            if (!(boolean) get(me, "isActive")) { tell("sem peixe"); float_(); return; }
             Object g = get(me, "engine"); if (g == null) return;
             String phase = get(g, "phase").toString();
             if (!phase.equals("CHALLENGE")) { tell(phase + " " + num(g, "progress")); return; }
@@ -42,6 +42,16 @@ public final class FbFishPilot {
             };
             if (hit) { hand.getMethod("triggerFishingAction").invoke(null); rest = kind.equals("RAPID_CLICK") ? 2 : 6; }
         } catch (Throwable x) { FbRemoteQa.log("FALHA pesca " + x + " " + x.getCause()); on = false; }
+    }
+
+    private static java.lang.reflect.Field bite; private static int dry;
+    /** Joga a linha de novo quando ela volta e fisga na hora da puxada. */
+    private static void float_() throws Exception {
+        var mc = net.minecraft.client.Minecraft.getInstance(); if (mc.player == null) return; var hook = mc.player.fishing;
+        if (rest > 0) { rest--; return; }
+        if (hook == null) { if (++dry > 60 && mc.player.getMainHandItem().getItem() instanceof net.minecraft.world.item.FishingRodItem) { dry = 0; rest = 20; net.minecraft.client.KeyMapping.click(mc.options.keyUse.getKey()); } return; }
+        dry = 0; if (bite == null) { bite = net.minecraft.world.entity.projectile.FishingHook.class.getDeclaredField("biting"); bite.setAccessible(true); }
+        if (bite.getBoolean(hook)) { rest = 30; FbRemoteQa.log("pesca fisgou"); net.minecraft.client.KeyMapping.click(mc.options.keyUse.getKey()); }
     }
 
     private static void tell(String s) { String k = s.split(" ")[0]; if (!k.equals(said)) { said = k; FbRemoteQa.log("pesca " + s); } }

@@ -140,6 +140,7 @@ final class FbRemoteQa {
             case "ator" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { FbAtor.order(s, v); } catch (Throwable x) { log("FALHA ator " + v + " " + x + " " + (x.getCause() == null ? "" : x.getCause() + " " + x.getCause().getStackTrace()[0])); } }); }
             case "chegada" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); FbPerson.of(me).d.remove("acordou"); me.setOnGround(true); FbArrival.wake(me); }); }
             case "pesca" -> FbFishPilot.on = v.equals("1");
+            case "fisga" -> { quick = true; long end = System.nanoTime() + 240_000_000_000L; until = () -> { held = 0; return FbFishPilot.said.startsWith(v.isEmpty() ? "REEL" : v) || System.nanoTime() > end; }; }
             case "procurados" -> FbNet.up("mural");
             case "cego" -> mc.noRender = v.equals("1");
             // pronto [chunks] [limite]: espera o mundo em volta chegar e o desenho dele terminar. Enquanto falta chao, nao desenha nada.
