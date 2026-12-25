@@ -80,3 +80,5 @@
 [11:38:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 980
 [11:38:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto c1
 [11:38:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 360
+[11:39:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok reis 11
+[11:39:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1220
