@@ -1,0 +1,55 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 6000
+vai 1300 90 1300
+espera 20
+pronto 9 280
+espera 60
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 60
+comoeu sableseas ship spawn sableseas:corsair 110 90
+espera 60
+comoeu sableseas giant spawn baleia 90
+espera 60
+navios
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+comoeu pirates clima limpo 120
+op time set 2200
+espera 40
+em 2 comoeu sableseas giant act 5
+grava nome=baleia_tapa_aereo q=150 borrao=3 aquece=20 orb=140,88,20,46;112,66,10,46 alvo=baleia mais=0,7,0 quadro=.5,.6 curva=leve mao=.3
+espera 60
+em 2 comoeu sableseas giant act 5
+grava nome=baleia_tapa_rasante q=150 borrao=3 aquece=20 orb=205,62,2.2,52;188,48,4,52 alvo=baleia mais=0,9,0 quadro=.5,.6 curva=leve mao=.6
+espera 60
+em 2 comoeu sableseas giant act 2
+grava nome=baleia_salto q=168 borrao=3 aquece=20 orb=80,90,6,48;55,72,9,48 alvo=baleia mais=0,4,0 quadro=.5,.55 curva=leve mao=.3
+op time set 12300
+espera 40
+em 2 comoeu sableseas giant act 5
+grava nome=baleia_tapa_por_do_sol q=150 borrao=3 aquece=20 orb=120,95,4,42;95,80,6,42 alvo=baleia mais=0,8,0 quadro=.5,.6 curva=leve
+navios
+em 2 comoeu sableseas giant act 5
+grava nome=baleia_vista_do_navio q=150 borrao=3 aquece=20 base=navio k=6.5,16,40,0,0,58;6.5,14.5,33,0,0,54 alvo=baleia mais=0,6,0 quadro=.5,.5 curva=leve mao=.8

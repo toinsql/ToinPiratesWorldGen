@@ -1,0 +1,89 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 6000
+vai 1300 90 1300
+espera 20
+pronto 9 280
+espera 60
+comoeu sableseas ship spawn sableseas:schooner 50 90
+espera 60
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+comoeu pirates clima limpo 120
+op time set 15500
+comoeu sableseas event navio_fantasma
+espera 100
+comoeu sableseas event list
+bichos
+pose orb=60,70,12,58 alvo=navio mais=0,8,0
+espera 40
+foto ev_navio_fantasma_a
+pose orb=240,70,14,60 alvo=navio mais=0,8,0
+espera 60
+foto ev_navio_fantasma_b
+grava nome=evento_navio_fantasma q=144 borrao=2 aquece=20 orb=60,70,12,58;35,58,9,56 alvo=navio mais=0,8,0 curva=leve
+comoeu sableseas event stop
+espera 60
+op time set 16500
+comoeu sableseas event fogo_de_santelmo
+espera 100
+comoeu sableseas event list
+bichos
+pose orb=60,70,12,58 alvo=navio mais=0,8,0
+espera 40
+foto ev_fogo_de_santelmo_a
+pose orb=240,70,14,60 alvo=navio mais=0,8,0
+espera 60
+foto ev_fogo_de_santelmo_b
+grava nome=evento_fogo_de_santelmo q=144 borrao=2 aquece=20 orb=60,70,12,58;35,58,9,56 alvo=navio mais=0,8,0 curva=leve
+comoeu sableseas event stop
+espera 60
+op time set 17500
+comoeu sableseas event mar_de_leite
+espera 100
+comoeu sableseas event list
+bichos
+pose orb=60,70,12,58 alvo=navio mais=0,8,0
+espera 40
+foto ev_mar_de_leite_a
+pose orb=240,70,14,60 alvo=navio mais=0,8,0
+espera 60
+foto ev_mar_de_leite_b
+grava nome=evento_mar_de_leite q=144 borrao=2 aquece=20 orb=60,70,12,58;35,58,9,56 alvo=navio mais=0,8,0 curva=leve
+comoeu sableseas event stop
+espera 60
+op time set 14200
+comoeu sableseas event lanternas
+espera 100
+comoeu sableseas event list
+bichos
+pose orb=60,70,12,58 alvo=navio mais=0,8,0
+espera 40
+foto ev_lanternas_a
+pose orb=240,70,14,60 alvo=navio mais=0,8,0
+espera 60
+foto ev_lanternas_b
+grava nome=evento_lanternas q=144 borrao=2 aquece=20 orb=60,70,12,58;35,58,9,56 alvo=navio mais=0,8,0 curva=leve
+comoeu sableseas event stop
+espera 60

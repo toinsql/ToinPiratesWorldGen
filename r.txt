@@ -1,0 +1,53 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 6000
+vai 1300 90 1300
+espera 20
+pronto 9 280
+espera 60
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 60
+navios
+mapa 
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+comoeu pirates clima limpo 120
+op time set 23350
+espera 100
+grava nome=galeao_proa_amanhecer q=132 borrao=2 aquece=20 orb=34,42,1.4,40;8,33,2.6,40 alvo=navio mais=0,7,0 quadro=.5,.56 curva=leve
+op time set 12250
+grava nome=galeao_perfil_por_do_sol q=132 borrao=2 aquece=20 orb=104,50,3.5,38;76,45,5,38 alvo=navio mais=0,7,0 quadro=.55,.56,.46,.56 curva=leve
+op time set 2500
+grava nome=galeao_aereo_dia q=144 borrao=2 aquece=20 orb=165,88,50,42;205,52,20,46 alvo=navio mais=0,4,0 curva=leve
+grava nome=galeao_popa_rasante q=132 borrao=2 aquece=20 orb=176,44,1.6,46;142,30,5,46 alvo=navio mais=0,6,0 quadro=.5,.55 curva=leve
+op time set 11600
+pose base=navio k=6.5,17,45,180,8,64
+espera 40
+foto conves1
+pose base=navio k=6.5,13,34,180,2,64
+espera 40
+foto conves2
+pose base=navio k=6.5,26,24,180,35,70
+espera 40
+foto conves3

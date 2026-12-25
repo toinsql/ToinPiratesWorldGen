@@ -1,0 +1,75 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 6000
+vai 1300 90 1300
+espera 20
+pronto 9 280
+espera 60
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 60
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+comoeu pirates clima limpo 120
+comoeu sableseas giant spawn krakhul 75
+espera 60
+bichos
+op time set 12100
+espera 30
+em 4 comoeu sableseas giant act 1
+grava nome=rei_krakhul_1 q=156 borrao=2 aquece=20 orb=40,70,8,52;15,52,12,52 alvo=krakhul mais=0,8,0 quadro=.5,.6 curva=leve mao=.4
+espera 40
+em 4 comoeu sableseas giant act 2
+grava nome=rei_krakhul_2 q=156 borrao=2 aquece=20 orb=70,60,5,54;50,46,8,54 alvo=krakhul mais=0,8,0 quadro=.5,.6 curva=leve mao=.4
+espera 40
+em 4 comoeu sableseas giant act 4
+grava nome=rei_krakhul_3 q=156 borrao=2 aquece=20 orb=-40,80,22,50;-65,60,14,50 alvo=krakhul mais=0,8,0 quadro=.5,.6 curva=leve mao=.4
+espera 40
+comoeu sableseas giant remove
+espera 20
+comoeu sableseas giant spawn boiuna 75
+espera 60
+bichos
+op time set 1500
+espera 30
+em 4 comoeu sableseas giant act 1
+grava nome=rei_boiuna_1 q=156 borrao=2 aquece=20 orb=40,70,6,52;15,52,9,52 alvo=boiuna mais=0,8,0 quadro=.5,.6 curva=leve mao=.4
+espera 40
+em 4 comoeu sableseas giant act 2
+grava nome=rei_boiuna_2 q=156 borrao=2 aquece=20 orb=65,60,4,54;45,46,7,54 alvo=boiuna mais=0,8,0 quadro=.5,.6 curva=leve mao=.4
+espera 40
+comoeu sableseas giant remove
+espera 20
+comoeu sableseas giant spawn comelua 80
+espera 60
+bichos
+op time set 14500
+espera 30
+em 4 comoeu sableseas giant act 1
+grava nome=rei_comelua_1 q=156 borrao=2 aquece=20 orb=40,75,6,54;15,60,10,54 alvo=comelua mais=0,8,0 quadro=.5,.6 curva=leve mao=.4
+espera 40
+em 4 comoeu sableseas giant act 2
+grava nome=rei_comelua_2 q=156 borrao=2 aquece=20 orb=60,70,5,56;40,55,8,56 alvo=comelua mais=0,8,0 quadro=.5,.6 curva=leve mao=.4
+espera 40
+comoeu sableseas giant remove
+espera 20
