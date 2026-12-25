@@ -135,6 +135,7 @@ final class FbRemoteQa {
                 FbNet.send(me, "reis", FbNet.tag("q", l, "e", false)); }); }
             case "peso" -> { var r = Runtime.getRuntime(); long cpu = 0; var b = java.lang.management.ManagementFactory.getThreadMXBean(); for (long id : b.getAllThreadIds()) { var i = b.getThreadInfo(id); if (i != null && i.getThreadName().startsWith("tpirateswg cena")) cpu += b.getThreadCpuTime(id); }
                 log("peso fps " + mc.getFps() + " memoria usada " + (r.totalMemory() - r.freeMemory() >> 20) + " MB, cena cpu " + cpu / 1000000 + " ms, tela " + mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight()); }
+            case "cola" -> FbTake.glued = v.equals("1");
             case "velas" -> FbTake.sails(Double.parseDouble(v));
             case "eu" -> log("eu " + mc.player.position() + " olhando " + mc.player.getYRot() + " " + mc.player.getXRot() + " bioma " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName() + " hora " + mc.level.getDayTime() % 24000 + " fps " + mc.getFps());
             case "vai" -> { var p = v.split(" "); var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.teleportTo(me.serverLevel(), Double.parseDouble(p[0]), Double.parseDouble(p[1]), Double.parseDouble(p[2]), 0, 0); }); }

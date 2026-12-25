@@ -80,6 +80,14 @@ public final class FbTake {
         while (done < granted && System.nanoTime() < end) try { Thread.sleep(1); } catch (InterruptedException e) { return; }
         granted += n; TURN.release(n);
     }
+    /** Leva quem filma junto com o navio, para ele nunca sair do alcance. */
+    static volatile boolean glued; private static int beat;
+    @SubscribeEvent static void follow(net.neoforged.neoforge.event.tick.LevelTickEvent.Post e) {
+        if (!glued || !(e.getLevel() instanceof net.minecraft.server.level.ServerLevel l) || l.players().isEmpty() || ++beat % 20 != 0) return;
+        dev.ryanhcode.sable.sublevel.SubLevel best = null; double big = 0;
+        for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var z = sub.getPlot().getBoundingBox(); double v = (z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1); if (v > big) { big = v; best = sub; } }
+        if (best != null) { var q = best.logicalPose().position(); l.players().getFirst().teleportTo(l, q.x(), 100, q.z(), 0, 0); }
+    }
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void serve(ServerTickEvent.Pre e) {
         while (rolling) try { if (TURN.tryAcquire(200, TimeUnit.MILLISECONDS)) return; } catch (InterruptedException x) { return; }
     }
