@@ -48,3 +48,17 @@ foto baleia2
 espera 25
 foto baleia3
 navios
+!printf 'refractionEnabled=false\n' > "shaderpacks/kappa-shader.zip.txt"
+shader kappa
+espera 40
+op time set 12300
+pose orb=70,60,5,45 alvo=navio
+espera 60
+foto kap_t1
+op time set 3000
+pose orb=30,45,5,45 alvo=navio
+espera 60
+foto kap_t2
+pose alvo=baleia orb=60,45,10,55
+espera 40
+foto kap_t3
