@@ -17,6 +17,8 @@ if [ ! -f sable-seas/mod.jar ]; then
 fi
 rm -rf palco-agora; mkdir palco-agora; cp -r palco/modpack palco-agora/modpack; P=palco-agora/modpack
 [ -f sable-seas/mod.jar ] && rm -f $P/mods/Toin-Pirate-Sable-Seas-*.jar && cp sable-seas/mod.jar $P/mods/Toin-Pirate-Sable-Seas-0.14.0.jar
+# O Fighting Arts so abre fora do ambiente de desenvolvimento e nao aparece em nenhuma cena.
+rm -f $P/mods/fighting-arts-*.jar
 rm -f $P/mods/tpirateswg-*.jar; mkdir -p $P/tmp
 diz compilando; manda
 ./gradlew --console=plain --no-configuration-cache classes > compila.log 2>&1 || { grep -A4 -E 'error:|erro:|What went wrong' compila.log | head -80 | tee $SAIDA/erro.txt; manda; exit 1; }
@@ -41,4 +43,4 @@ while kill -0 $JOGO 2>/dev/null; do
   [ $((n % 5)) = 0 ] && { free -m | sed -n 2p; uptime; tail -3 jogo.log | cut -c1-300; } > $SAIDA/maquina.txt
   manda
 done
-diz "jogo fechou"; tail -150 jogo.log | cut -c1-600 > $SAIDA/fim.txt; cp $P/crash-reports/*.txt $SAIDA/ 2>/dev/null; manda
+diz "jogo fechou"; grep -aE 'ERROR|FATAL|Caused by|ModLoading' jogo.log | head -120 | cut -c1-700 > $SAIDA/fim.txt; cp $P/crash-reports/*.txt $SAIDA/ 2>/dev/null; manda
