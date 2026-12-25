@@ -1,5 +1,5 @@
-Mem:           15700       12193         184          52        3710        3507
- 09:20:42 up 8 min,  0 users,  load average: 5.94, 4.30, 2.03
+Mem:           15700       12148         229          52        3710        3552
+ 09:21:16 up 8 min,  0 users,  load average: 5.93, 4.47, 2.17
 [09:20:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a9
 [09:20:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | eu (420.0, 90.0, 0.0) olhando 0.0 0.0 bioma tpirateswg:mar_salmoura hora 23800 fps 2
 [09:20:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok eu 
