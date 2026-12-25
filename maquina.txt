@@ -1,0 +1,5 @@
+Mem:           15983        5272        3090          51        8016       10710
+ 10:51:18 up 2 min,  0 users,  load average: 2.19, 1.04, 0.41
+[10:51:17] [Render thread/INFO] [mojang/Window]: OpenGL Version: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[10:51:17] [modloading-worker-0/INFO] [wi.de.vi.VisualHealth/]: Visual Health (NEOFORGE) starting!
+[10:51:17] [modloading-worker-0/INFO] [wi.de.vi.VisualHealth/]: Visual Health (NEOFORGE) initialization complete!
