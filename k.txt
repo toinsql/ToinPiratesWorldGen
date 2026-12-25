@@ -31,6 +31,7 @@ nuvens 0
 comoeu pirates clima limpo 120
 op time set 2500
 op time set 11000
+espera 130
 grava nome=reino_castelo_dourado q=144 borrao=2 aquece=20 k=62,118,52,0,0,58;48,122,26,0,0,54;30,126,14,0,0,54 alvo=4,128,-40 quadro=.5,.5 curva=leve
 op time set 4500
 ator Beto nasce 8 chao -18 180 d1c93fbc

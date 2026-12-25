@@ -64,3 +64,18 @@ op time set 2500
 espera 60
 grava nome=ilha_flores_gigantes_voo q=156 borrao=2 aquece=20 k=-4300,128,13200,0,0,62;-4335,121,13235,0,0,62;-4362,117,13268,0,0,62 alvo=-4400,112,13330 quadro=.5,.5 curva=leve
 grava nome=ilha_flores_gigantes_por_baixo q=144 borrao=2 aquece=20 k=-4380,104.6,13250,-30,-28,66;-4366,105,13266,-20,-22,66 curva=leve mao=.5
+shader 0
+vai 102032 230 -2269
+espera 20
+comoeu pirates clima limpo 120
+pronto 12 280
+espera 80
+shader photon_v1.4
+nuvens 0
+op time set 2200
+espera 130
+grava nome=ilha_baleias_voadoras_aereo q=156 borrao=2 aquece=20 orb=132,150,26,60;95,125,8,60 alvo=102032,200,-2269 quadro=.5,.5 curva=leve
+grava nome=ilha_baleias_voadoras_por_baixo q=150 borrao=2 aquece=20 k=101990,172,-2330,0,0,68;102006,170,-2312,0,0,68 alvo=102040,214,-2262 quadro=.5,.5 curva=leve
+op time set 12300
+espera 130
+grava nome=ilha_baleias_voadoras_entardecer q=150 borrao=2 aquece=20 orb=310,150,4,56;275,130,14,56 alvo=102032,198,-2269 quadro=.5,.5 curva=leve
