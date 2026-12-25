@@ -157,7 +157,7 @@ final class FbKingsClient {
     }
 
     /** Pouca gente: a foto chega mais perto. */
-    private static float near() { int n = kings.size(); return n <= 3 ? 1.12f : n > 7 && n <= 11 ? 1.1f : 1; }
+    private static float near() { int n = kings.size(); return n <= 3 ? 1.12f : 1; }
 
     /** Sombra que so escurece o lado do texto, sem caixa. */
     private static void shade(GuiGraphics g, float x0, float x1, int h, float a) {
@@ -240,13 +240,13 @@ final class FbKingsClient {
             FbCast.draw(g, set(cuts() - 1).file, cam, film.crop(), l, t, t - (float) Math.floor(t), Math.min(1, FbDraw.ease(now / BLEND)) * a);
         }
         fall(g, w, h, n > 7 ? .3f : .42f, .5f * in);
-        float s = Math.min(n > 7 ? 2.8f : 4.2f, w * .9f / FbDraw.width("Os Novos Reis dos Mares", FbDraw.PIRATE)); float top = h * (n > 7 ? .035f : .07f);
+        float s = Math.min(n > 7 ? 2.6f : 3.2f, w * .9f / FbDraw.width("Os Novos Reis dos Mares", FbDraw.PIRATE)); float top = h * (n > 7 ? .035f : .05f);
         FbDraw.center(g, n > 1 ? "Os Novos Reis dos Mares" : "O Novo Rei dos Mares", FbDraw.PIRATE, w / 2f, top - (1 - in) * 8, s, 0xFFF4DC, in, true);
         FbDraw.center(g, trial ? "Ensaio: na luta de verdade, tudo isto fica para sempre." : "O mundo afundou. Vocês o fizeram flutuar.", FbDraw.SLANT, w / 2f, top + s * 11 + 2, n > 7 ? 1.1f : 1.3f, 0xFFF4DC, in * FbDraw.ease((now - 40) / 24), true);
         rise(g, w, h, .3f, .55f * in);
         // Legenda da foto: todos os nomes, em quantas linhas precisar.
-        var font = Minecraft.getInstance().font; float size = n > 12 ? .85f : 1; var line = String.join("  ·  ", kings.stream().map(King::name).toList());
-        var rows = font.split(FbDraw.say(line, FbDraw.BOOK), (int) (w * .82f / size)); float y = h - 18 - rows.size() * 11 * size;
+        var font = Minecraft.getInstance().font; float size = n > 7 ? .8f : 1; var line = String.join("  ·  ", kings.stream().map(King::name).toList());
+        var rows = font.split(FbDraw.say(line, FbDraw.BOOK), (int) (w * (n > 7 ? .94f : .82f) / size)); float y = h - (n > 7 ? 15 : 18) - rows.size() * 11 * size;
         if (in > .03f) for (var r : rows) { g.pose().pushPose(); g.pose().translate(w / 2f - font.width(r) * size / 2, y, 0); g.pose().scale(size, size, 1); g.drawString(font, r, 0, 0, SmpQuestHud.alpha(0xFFF0D0, in * FbDraw.ease((now - 24) / 20)), true); g.pose().popPose(); y += 11 * size; }
         if (now > 90) FbDraw.text(g, "Agachar: voltar ao mar", FbDraw.SLANT, w - 8 - .9f * FbDraw.width("Agachar: voltar ao mar", FbDraw.SLANT), h - 12, .9f, 0xE0D8C0, .6f * in, true);
     }
