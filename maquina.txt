@@ -1,0 +1,8 @@
+Mem:           15983       11894         857          55        3629        4088
+Swap:           3071           0        3071
+ 16:20:57 up 17 min,  0 users,  load average: 5.31, 5.39, 3.76
+/dev/root       145G   64G   82G  44% /
+[16:20:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vulcao_obsidiana_frente 144/150
+[16:20:51] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 96% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% ServerLevel.handler$ibc000$sable$tickPlotContainer | 3% SubLevelPhysicsSystem.tick | 3% SubLevelContainer.
+[16:20:53] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% EventHooks.fireLevelTickPost | 3% NeoForgeServerLifecyclePlatform.onLevelTickPost
+[16:20:56] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
