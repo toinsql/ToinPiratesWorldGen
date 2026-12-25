@@ -1,5 +1,5 @@
-Mem:           15983       11874         340          51        4164        4108
- 10:49:45 up 3 min,  0 users,  load average: 4.16, 1.81, 0.70
-[10:49:44] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Cleaning up wound texture identifiers and asset cache
-[10:49:44] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loading wound texture identifiers for Visual Health
-[10:49:44] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loaded 18 wound texture identifiers across 5 damage types
+Mem:           15983       11977         957          52        3445        4005
+ 10:50:19 up 4 min,  0 users,  load average: 5.70, 2.43, 0.95
+[10:50:18] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
+[10:50:18] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
+[10:50:19] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:8339bb64] logged in with entity id 1813 at (652.5, 67.0, 2.5)
