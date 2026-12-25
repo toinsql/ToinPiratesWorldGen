@@ -83,3 +83,8 @@
 [09:48:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op execute at Dev run kill @e[type=!player,distance=..150]
 [09:48:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op execute at Dev run kill @e[type=item,distance=..150]
 [09:48:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[09:48:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[09:48:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[09:48:46] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 81.8 s | 2% ServerChunkCache.pollTask | 2% ServerChunkCache$MainThreadExecutor.pollTask | 2% ServerChunkCache$MainThreadExecutor.doRunTask | 2% LevelChunk.postProcessGeneration | 2% ChunkResult$Success.ifSuccess | 1% LevelChunk.tpirateswg$closed | 1% LevelChunk.wrapOperation$hfn000$tpirateswg$still | 1% TickTask.run | 1% Commands.performCommand | 1% Commands.performPrefixedCommand | 1% ContextChain.runExecutable | 1% Commands.executeCommandInContext | 1% CommandQueueEntry.execute | 1% ExecuteCommand.redirect$gbd000$progressivestages$checkExecution | 1% ExecutionContext.runCommandQueue | 1% ExecuteCommand.execute | 1% LevelReader.getChunk | 1% Level.getChunk | 1% Level.getBlockState | 0% ShipCommand.spawn | 0% ShipLauncher.convoy | 0% ShipLauncher.launch | 0% StructureTemplate.placeInWorld | 0% LevelChunk.setBlockState | 0% Level.setBlock | 0% EventBus.post
+[09:48:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[09:48:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 400
