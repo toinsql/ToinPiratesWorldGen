@@ -1,5 +1,5 @@
-Mem:           15700       11990         163          52        3935        3710
- 10:10:37 up 7 min,  0 users,  load average: 9.56, 4.89, 2.04
-[10:10:04] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: 1545, 33, 1472)
-[10:10:04] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 1545, 33, 1458)
-[10:10:04] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 1538, 33, 1463)
+Mem:           15700       12131         231          52        3725        3569
+ 10:11:14 up 7 min,  0 users,  load average: 10.56, 5.66, 2.40
+[10:11:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=conves q=134 fps=24 aquece=24 base=navio curva=reta de=11,12.9,34.8,151,8,62 ate=10.7,12.7,34.0,148,7.5,62 pontos=6.5,7,28;8,7,28;5,7,27;8,7,26;6.5,7,30
+[10:11:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:11:11] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2293ms or 45 ticks behind
