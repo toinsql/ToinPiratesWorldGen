@@ -1,0 +1,5 @@
+Mem:           15983        5117        3280          48        7978       10865
+ 10:56:52 up 2 min,  0 users,  load average: 3.03, 1.21, 0.46
+[10:56:51] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[10:56:51] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[10:56:52] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.3+5
