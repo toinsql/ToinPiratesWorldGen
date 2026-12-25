@@ -1,5 +1,5 @@
-Mem:           15700        8149         180          51        7758        7551
- 14:27:16 up 5 min,  0 users,  load average: 4.27, 1.56, 0.60
-[14:27:14] [Worker-ResourceReload-0/WARN] [minecraft/ModelManager]: Missing textures in model arsenal:iron_pitchfork#inventory:
-    minecraft:textures/atlas/blocks.png:arsenal:model/pitchfork/diamond_pitchfork
-[14:27:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15700       10497         241          51        5348        5202
+ 14:27:54 up 6 min,  0 users,  load average: 4.70, 2.02, 0.80
+[14:27:53] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: sablefunnyimpact:lang/en_us.json (com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Expected name at line 5 column 2 path $.sabledramaticimpact.configuration.section.sabledramaticimpa
+[14:27:54] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: better_lib:lang/en_us.json (java.lang.NullPointerException: Cannot invoke "com.google.gson.JsonObject.entrySet()" because "jsonobject" is null)
+[14:27:54] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: mowziesmobs:lang/pt_br.json (com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Unterminated object at line 239 column 5 path $.config.mowziesmobs.allowed_block_tags)
