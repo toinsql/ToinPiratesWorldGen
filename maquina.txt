@@ -1,5 +1,5 @@
-Mem:           15700       12324         309          55        3457        3375
- 18:25:49 up  4:16,  0 users,  load average: 0.20, 0.17, 0.11
+Mem:           15700       12333         300          55        3457        3367
+ 18:26:22 up  4:17,  0 users,  load average: 0.17, 0.17, 0.11
 	at java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
 
 
