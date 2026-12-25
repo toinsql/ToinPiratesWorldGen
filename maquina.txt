@@ -1,5 +1,5 @@
-Mem:           15982       12678         234          52        3466        3303
- 09:48:01 up 7 min,  0 users,  load average: 7.62, 4.76, 2.06
-[09:47:45] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[09:47:45] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[09:47:45] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+Mem:           15982       12707         200          52        3471        3274
+ 09:48:41 up 8 min,  0 users,  load average: 6.41, 4.83, 2.20
+[09:48:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio de=11,12.8,34.5,150,8,62
+[09:48:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 12
+[09:48:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a4
