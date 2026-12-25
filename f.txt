@@ -1,0 +1,18 @@
+eu
+op gamemode survival Toin
+opcao dist 12
+op time set 0
+espera 20
+pronto 10 200
+eu
+pose orb=30,5,2.5,55 alvo=eu
+espera 40
+foto praia1
+pose orb=160,22,9,55 alvo=eu
+espera 40
+foto praia2
+pose orb=250,40,20,60 alvo=eu
+espera 40
+foto praia3
+solta
+hud 0
