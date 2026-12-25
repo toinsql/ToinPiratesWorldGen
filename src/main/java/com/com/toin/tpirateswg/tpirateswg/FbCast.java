@@ -95,9 +95,10 @@ final class FbCast {
             RenderSystem.setShaderColor(0, 0, 0, 1);
             for (var o : all) for (int k = 0; k < 2; k++) {
                 if (o.spot.body.equals("borda")) continue; // sentada na beira: o chao dela esta longe
-                var s = o.spot; var pose = new PoseStack(); float sx = k == 0 ? -sun.x / rise : 0, sz = k == 0 ? -sun.z / rise : 0;
-                pose.last().pose().set(new Matrix4f(1, 0, 0, 0, sx, .002f, sz, 0, 0, 0, 1, 0, -sx * s.y, s.y + .012f - .002f * s.y, -sz * s.y, 1));
-                body(who, pose, o, time, partial);
+                var s = o.spot; float sx = k == 0 ? -sun.x / rise : 0, sz = k == 0 ? -sun.z / rise : 0;
+                stack.pushMatrix(); stack.mul(new Matrix4f(1, 0, 0, 0, sx, .002f, sz, 0, 0, 0, 1, 0, -sx * s.y, s.y + .012f - .002f * s.y, -sz * s.y, 1)); RenderSystem.applyModelViewMatrix();
+                body(who, new PoseStack(), o, time, partial);
+                stack.popMatrix(); RenderSystem.applyModelViewMatrix();
             }
             RenderSystem.setShaderColor(1, 1, 1, 1);
             paint(main, tone[4] * a, true);
