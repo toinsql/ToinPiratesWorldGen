@@ -1,5 +1,5 @@
-Mem:           15983       10645         530          52        5203        5337
- 10:31:16 up 9 min,  0 users,  load average: 6.72, 3.37, 1.46
-[10:31:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=63, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='10:2(56): warning: `flw_vertexNormal' used uninitialized'
-[10:31:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=64, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='10:6(47): warning: `flw_vertexLight' used uninitialized'
-[10:31:16] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/carryon is slow: 309 microseconds a call on average, over four times its budget of 50
+Mem:           15983       10734         434          52        5211        5248
+ 10:31:59 up 10 min,  0 users,  load average: 10.09, 4.71, 2.00
+[10:31:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 3 memoria usada 2920 MB, cena cpu 0 ms, tela 1280x720
+[10:31:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+[10:31:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
