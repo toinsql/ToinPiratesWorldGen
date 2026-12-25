@@ -110,7 +110,8 @@ final class FbDeluge {
             case LEAVE -> { film(w, e.boss.phase() == 2 ? 3 : 5, e.boss.phase() == 2 ? "rasgo" : "subida", LEAVE + 8, -1); scene = Math.max(scene, LEAVE); dark = DARK; }
             // Quem esta caido levanta para o ultimo toque: ela so para quando todos tocam.
             case LAST_TOUCH -> { for (var p : crowd(l)) if (FbPerson.of(p).downed()) { FbFall.rise(p, Math.max(8, p.getMaxHealth() * .3f), false); FbNet.send(p, "levantou", new CompoundTag()); } }
-            case DEFEATED -> { if (e.boss instanceof Titan) crown = 1; }
+            // O ensaio do patio nao da premio: sem os itens e a experiencia que o Zenith entrega a quem venceu.
+            case DEFEATED -> { if (e.boss instanceof Titan t) { crown = 1; if (w.trial) { t.lootTable = net.minecraft.world.level.storage.loot.BuiltInLootTables.EMPTY; t.xpReward = 0; } } }
             default -> {}
         }
     }
