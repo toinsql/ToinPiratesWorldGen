@@ -60,3 +60,42 @@ foto duelo1
 em -6 ator Ana estilo awakened
 grava nome=despertar_santoryu q=168 borrao=2 aquece=20 orb=25,4.2,-.9,58;-20,6.5,.2,50 alvo=Ana quadro=.5,.55,.5,.6 curva=leve mais=0,.2,0
 espera 5
+op time set 11000
+ator Ana lugar 17590 chao -6 0
+ator Beto lugar 17590 chao 8 180
+ator Beto kit enxada
+espera 5
+ator Beto estilo common
+ator Ana olha Beto
+ator Beto olha Ana
+espera 110
+pose orb=80,8,.6,50 alvo=Ana|Beto
+espera 20
+foto duelo2
+em -8 ator Ana corre 17590 0.2
+em -8 ator Beto corre 17590 2.4
+em 9 ator Ana olha Beto
+em 9 ator Beto olha Ana
+em 12 ator Ana basico
+em 14 ator Beto basico
+em 24 ator Beto basico
+em 26 ator Ana basico
+em 38 ator Ana basico
+em 40 ator Beto basico
+em 54 ator Ana golpe santoryu 2
+em 60 ator Beto basico
+em 72 ator Beto golpe enxada 2
+grava nome=duelo_coliseu_choque q=120 borrao=2 aquece=12 orb=95,9,.4,48;60,5.5,.9,44 alvo=Ana|Beto quadro=.5,.6 curva=leve mao=.6
+espera 60
+ator Ana lugar 17590 chao -4 0
+ator Beto lugar 17590 chao 6 180
+ator Ana olha Beto
+ator Beto olha Ana
+espera 20
+em 4 ator Ana golpe santoryu 3
+em 40 ator Beto guarda 1
+em 70 ator Beto guarda 0
+grava nome=duelo_vendaval q=132 borrao=2 aquece=16 orb=200,4.6,1.1,52;150,6,2,48 alvo=Ana quadro=.4,.6,.5,.6 curva=leve mao=.5
+espera 60
+em 2 ator Ana golpe santoryu 7
+grava nome=duelo_dragao q=156 borrao=2 aquece=16 orb=205,5,-.6,62;165,8,.4,58 alvo=Ana quadro=.5,.72 curva=leve mais=0,.4,0
