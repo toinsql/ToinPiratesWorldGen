@@ -565,7 +565,11 @@ final class SmpLodClient {
                 RenderSystem.depthMask(true);
             }
             boolean soft = pack || clear < .996f;
-            giants(eye, cut, start, soft);
+            // O jogo corta a vista em quatro vezes a distancia de blocos; os marcos vao alem.
+            float f0 = .05f, f1 = 7000;
+            var wide = new net.minecraft.client.renderer.culling.Frustum(event.getModelViewMatrix(), new Matrix4f(event.getProjectionMatrix()).m22(-(f1 + f0) / (f1 - f0)).m32(-2 * f1 * f0 / (f1 - f0)));
+            wide.prepare(eye.x, eye.y, eye.z);
+            giants(eye, cut, start, soft, wide);
             select(eye, cut, event);
             band(cut, start, end, range(), 1, FADE);
             for (var p : SHOWN) if (!soft && !p.fading) patch(p, eye, cut, start, end);
@@ -611,16 +615,16 @@ final class SmpLodClient {
         try { return (boolean) iris.invoke(); } catch (Throwable e) { return false; }
     }
 
-    private static void giants(Vec3 eye, int cut, float start, boolean soft) {
+    private static void giants(Vec3 eye, int cut, float start, boolean soft, net.minecraft.client.renderer.culling.Frustum view) {
         var town = SmpSkylineClient.mesh(Math.hypot(eye.x, eye.z));
-        if (town != null && Math.hypot(eye.x, eye.z) < SmpSkyline.RANGE + 340) {
+        if (town != null && Math.hypot(eye.x, eye.z) < SmpSkyline.RANGE + 340 && view.isVisible(new AABB(-SmpSkyline.HALF, SmpLod.BASE - 8, -SmpSkyline.HALF, SmpSkyline.HALF, 640, SmpSkyline.HALF))) {
             band(cut, start, SmpSkyline.RANGE * 1.25f, SmpSkyline.RANGE, .85f, 260);
             send("Offset", (float) -eye.x, (float) -eye.y, (float) -eye.z);
             once(town, soft || Math.hypot(eye.x, eye.z) > SmpSkyline.RANGE - 260 - SmpSkyline.HALF * 1.42);
         }
         for (var m : MARKS.values()) {
             double d = Math.hypot(m.midX - eye.x, m.midZ - eye.z);
-            if (d > m.range + 700) continue;
+            if (d > m.range + 700 || !view.isVisible(new AABB(m.x, SmpLod.BASE - 8, m.z, 2 * m.midX - m.x, 640, 2 * m.midZ - m.z))) continue;
             for (int part = 0; part < 2; part++) {
                 if (m.mesh[part] == null) continue;
                 band(part == 0 ? cut : Math.max(cut, range() - 70), start, m.range * 1.2f, m.range, .84f, m.range * .3f);
