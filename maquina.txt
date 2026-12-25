@@ -1,5 +1,5 @@
-Mem:           15983       12172         262          52        3945        3810
- 11:04:36 up 10 min,  0 users,  load average: 6.40, 6.63, 3.53
-[11:04:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 72/142
-[11:04:23] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
-[11:04:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 96/142
+Mem:           15983       12183        1060          52        3136        3799
+ 11:05:34 up 11 min,  0 users,  load average: 8.16, 7.04, 3.85
+[11:05:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok firme -121
+[11:05:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 300
+[11:05:07] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 107971ms or 2159 ticks behind
