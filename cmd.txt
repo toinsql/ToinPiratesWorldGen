@@ -1,0 +1,2 @@
+2 poses.txt
+grep: elenco.txt: No such file or directory
