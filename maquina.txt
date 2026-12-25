@@ -1,5 +1,5 @@
-Mem:           15982       12771         247          52        3360        3210
- 09:49:50 up 9 min,  0 users,  load average: 10.00, 6.27, 2.89
-[09:49:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
-[09:49:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 120
-[09:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
+Mem:           15982       12826         184          52        3368        3155
+ 09:50:27 up 9 min,  0 users,  load average: 11.30, 7.04, 3.29
+[09:50:22] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio f8408dad em 1655.5 63.9 1563.1 norte dele aponta -25 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20489201, maxX=20481038, maxY=222, maxZ=20489247} dista 117
+[09:50:22] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio fab05c7e em 1689.7 62.7 1560.8 norte dele aponta -27 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20491259, maxX=20481037, maxY=217, maxZ=20491284} dista 90
+[09:50:22] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
