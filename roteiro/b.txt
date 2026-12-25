@@ -146,3 +146,9 @@ op execute at Dev run kill @e[type=!player,distance=..150]
 espera 20
 estado
 !grep -a CHAT ../../jogo.log | tail -6
+pose base=navio navio=bf112b64 de=20481056.00,207.00,20483037.00,28.00,2.00,50.00
+espera 12
+foto l1
+pose base=navio navio=bf112b64 de=20481034.50,204.60,20483060.50,0.00,4.00,65.00
+espera 12
+foto l2
