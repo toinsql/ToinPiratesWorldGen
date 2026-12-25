@@ -159,6 +159,7 @@ final class FbKingsClient {
         if (live && cut > 0) {
             // O mundo ja esta desenhado por baixo; a cena que sai vem por cima e some.
             if (now >= length() - FADE) { FbStage.last(g, w, h, a); return; }
+            FbStage.glow(g, w, h, 1);
             if (now > ends(cut) - 12) FbStage.keep();
             if (in < 1) { if (cut == 1) roll(g, w, h, 0, now, 1 - in); else FbStage.last(g, w, h, 1 - in); }
             FbDraw.image(g, "vinheta", 0, 0, w, h, 0, .3f * a); return;
