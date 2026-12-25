@@ -1,0 +1,5 @@
+Mem:           15982        4980        3582          47        7811       11001
+ 09:30:18 up 2 min,  0 users,  load average: 2.95, 1.18, 0.44
+[09:30:17] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[09:30:17] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.3+5
+[09:30:18] [ForkJoinPool.commonPool-worker-2/WARN] [Iris/]: [Iris Update Check] This version doesn't have an update index, skipping.
