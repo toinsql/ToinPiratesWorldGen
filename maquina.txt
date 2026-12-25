@@ -1,5 +1,5 @@
-Mem:           15983       11510         912          51        3956        4472
- 11:35:45 up 4 min,  0 users,  load average: 9.68, 3.69, 1.42
-[11:35:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok reis 15
-[11:35:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1515
-[11:35:45] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.VertexMultiConsumer$Double does not support optimized vertex writing code paths, which may cause reduced rendering performance
+Mem:           15983       11692         706          52        3981        4290
+ 11:36:19 up 5 min,  0 users,  load average: 10.11, 4.45, 1.76
+[11:36:07] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_2_pool (Jigsaw block location: 391, 33, -208)
+[11:36:07] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 391, 33, -222)
+[11:36:07] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 398, 33, -215)
