@@ -122,3 +122,4 @@ pose base=navio navio=bf112b64 de=20481008.00,194.50,20483127.00,-160.00,-12.00,
 foto j5
 pose base=navio navio=bf112b64 de=20481056.00,207.00,20483037.00,28.00,2.00,50.00
 foto j6
+op kill @e[type=!player,distance=..200]
