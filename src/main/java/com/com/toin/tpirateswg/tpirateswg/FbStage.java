@@ -38,7 +38,7 @@ import org.lwjgl.opengl.GL30;
 final class FbStage {
     private record Put(BlockPos pos, BlockState state, CompoundTag data) {}
     /** Quanto do casco fica dentro da agua. */
-    private static final int DRAFT = 4, PER_TICK = 500;
+    private static final int DRAFT = 2, PER_TICK = 500;
     private static final ArrayDeque<Put> TODO = new ArrayDeque<>();
     private static final Map<BlockPos, Put> BEFORE = new HashMap<>();
     private static final Map<String, float[][]> PATHS = new HashMap<>();
@@ -67,8 +67,9 @@ final class FbStage {
         var blocks = l.holderLookup(Registries.BLOCK); var kinds = new ArrayList<BlockState>(); int lost = 0;
         for (var p : ship.getList("palette", 10)) { var c = (CompoundTag) p; var s = NbtUtils.readBlockState(blocks, c); if (s.isAir() && !c.getString("Name").endsWith("air")) lost++; kinds.add(s); }
         if (lost > 6) { why(lost + " blocos do navio nao existem aqui"); return false; }
+        // A vela da proa fica recolhida: aberta, ela tapa quem posa la.
         var full = new HashMap<BlockPos, Put>();
-        for (var b : ship.getList("blocks", 10)) { var c = (CompoundTag) b; var p = c.getList("pos", 3); var pos = at.offset(p.getInt(0), p.getInt(1), p.getInt(2)); var s = kinds.get(c.getInt("state")); if (!s.isAir()) full.put(pos, new Put(pos, s, c.contains("nbt") ? c.getCompound("nbt") : null)); if (s.getBlock().getDescriptionId().endsWith("deck_wheel")) wheel = pos; }
+        for (var b : ship.getList("blocks", 10)) { var c = (CompoundTag) b; var p = c.getList("pos", 3); var pos = at.offset(p.getInt(0), p.getInt(1), p.getInt(2)); var s = kinds.get(c.getInt("state")); if (!s.isAir()) full.put(pos, new Put(pos, s, c.contains("nbt") && !s.getBlock().getDescriptionId().endsWith("bowsprit") ? c.getCompound("nbt") : null)); if (s.getBlock().getDescriptionId().endsWith("deck_wheel")) wheel = pos; }
         // Em volta fica so mar e ceu, mesmo que ali houvesse outra coisa.
         int sea = at.getY() + DRAFT;
         for (var p : BlockPos.betweenClosed(at.offset(-2, 0, -4), at.offset(sx + 1, sy, sz + 1))) {
@@ -123,7 +124,7 @@ final class FbStage {
     // ---- Luz -------------------------------------------------------------------------------------------------------------------------
 
     /** Hora de cada cena, em tiques do dia. */
-    static final Map<String, Long> HOURS = new HashMap<>(Map.of("proa", 23700L, "leme", 23700L, "canhao", 12300L, "mastro", 12300L, "reis", 12300L, "frota", 12300L));
+    static final Map<String, Long> HOURS = new HashMap<>(Map.of("proa", 23900L, "leme", 23850L, "canhao", 12000L, "mastro", 12000L, "reis", 11950L, "frota", 11950L));
     static void light(String scene) {
         if (where == null) return;
         if (clock < 0) { clock = where.getDayTime(); rain = where.getRainLevel(1); thunder = where.getThunderLevel(1); }
