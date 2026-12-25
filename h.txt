@@ -82,3 +82,47 @@ espera 60
 em 2 ator Lia golpe santoryu 7
 em 10 ator Ravi golpe enxada 5
 grava nome=duelo_golpes_finais_por_do_sol q=156 borrao=3 aquece=16 k=17577,67,14,0,0,60;17580,67.6,5,0,0,60 alvo=Ravi|Lia mais=0,1.5,0 quadro=.5,.62 curva=leve mao=.8
+ator Ravi some
+ator Lia some
+op time set 8300
+ator Kai nasce 17590 chao 4 0 e1a6d5aa
+ator Nix nasce 17590 chao 13 180 71ff966e
+ator Kai imortal 1
+ator Nix imortal 1
+ator Kai kit kungfu
+ator Nix kit materia
+espera 20
+ator Kai estilo common
+ator Nix estilo common
+espera 130
+ator Kai estilo awakened
+ator Nix estilo awakened
+espera 220
+op execute as Kai run fightingarts debug reset
+op execute as Nix run fightingarts debug reset
+ator Kai olha Nix
+ator Nix olha Kai
+espera 20
+em 2 ator Nix golpe materia 2
+em 12 ator Kai golpe kungfu 2
+em 34 ator Nix golpe materia 3
+em 46 ator Kai golpe kungfu 3
+em 70 ator Kai basico
+em 78 ator Nix basico
+em 86 ator Kai basico
+em 96 ator Nix golpe materia 5
+grava nome=duelo_kungfu_contra_materia q=156 borrao=3 aquece=16 orb=100,12,1,54;40,9,.7,52 alvo=Kai|Nix mais=0,.6,0 quadro=.5,.6 curva=leve mao=.8
+op execute as Kai run fightingarts debug reset
+op execute as Nix run fightingarts debug reset
+ator Kai lugar 17590 chao 5 0
+ator Nix lugar 17590 chao 12 180
+ator Kai olha Nix
+ator Nix olha Kai
+espera 60
+em -4 ator Kai corre 17590 9
+em 4 ator Kai golpe kungfu 1
+em 34 ator Kai golpe kungfu -1
+em 44 ator Nix golpe materia 4
+em 70 ator Kai golpe kungfu 5
+grava nome=duelo_kungfu_contra_materia_ombro q=144 borrao=3 aquece=16 k=17588,67.6,1,0,0,56;17587,67.3,4,0,0,52 alvo=Nix|Kai mais=0,.3,0 quadro=.5,.58 curva=leve mao=.8
+sai
