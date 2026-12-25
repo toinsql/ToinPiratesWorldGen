@@ -1,0 +1,8 @@
+Mem:           15700       11335         282          57        4475        4365
+Swap:           3071           0        3071
+ 16:21:05 up 17 min,  0 users,  load average: 4.17, 4.05, 2.82
+/dev/mapper/cow-root  145G   59G   86G  41% /
+[16:20:56] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 18626 blocos ignorado
+[16:20:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto ilha_do_japao_cima
+[16:20:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose k=-17471,130,32,0,0,65 alvo=-17561,80,-58
+[16:20:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pronto 9 60
