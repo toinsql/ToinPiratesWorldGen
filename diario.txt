@@ -164,3 +164,7 @@
 [09:27:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio a50e53e1 em 1272.9 34.5 1359.6 norte dele aponta 180 caixa BoundingBox3i{minX=20481032, minY=208, minZ=20487176, maxX=20481032, maxY=208, maxZ=20487176} dista 86
 [09:27:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
 [09:27:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto i1
+[09:27:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio bf112b64 em 1282.4 63.5 1351.3 norte dele aponta 71 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20483057, maxX=20481038, maxY=222, maxZ=20483103} dista 60
+[09:27:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 1559a94b em 1307.2 63.7 1307.1 norte dele aponta 75 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20485115, maxX=20481037, maxY=217, maxZ=20485140} dista 28
+[09:27:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio a50e53e1 em 1272.9 34.5 1359.6 norte dele aponta 180 caixa BoundingBox3i{minX=20481032, minY=208, minZ=20487176, maxX=20481032, maxY=208, maxZ=20487176} dista 86
+[09:27:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
