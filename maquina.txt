@@ -1,5 +1,5 @@
-Mem:           15700       10715         498          51        4874        4985
- 14:30:15 up 8 min,  0 users,  load average: 7.61, 4.38, 1.86
-[14:30:09] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.VertexMultiConsumer$Double does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[14:30:10] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[14:30:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses2 72/400
+Mem:           15700       10812         246          51        5028        4887
+ 14:30:53 up 9 min,  0 users,  load average: 7.68, 4.83, 2.12
+[14:30:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses2 360/400
+[14:30:51] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 32096ms or 641 ticks behind
+[14:30:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses2 384/400
