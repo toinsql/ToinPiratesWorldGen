@@ -78,3 +78,13 @@ espera 60
 op execute as Lia run fightingarts debug reset
 em 2 ator Lia golpe santoryu 7
 grava nome=golpe_dragao_de_frente q=156 borrao=2 aquece=20 k=17597,67,0,0,0,60;17600,69,4,0,0,60 alvo=Lia mais=0,2,0 quadro=.5,.6 curva=leve mao=.8
+op time set 11300
+ator Lia some
+ator Ravi nasce 17590 chao 12 0 3b9031d2
+ator Ravi imortal 1
+ator Ravi kit enxada
+espera 20
+ator Ravi estilo common
+espera 130
+em 0 ator Ravi estilo awakened
+grava nome=despertar_akker_b q=180 borrao=2 aquece=20 k=17586,66.6,18.5,0,0,62;17592,66.8,20,0,0,60 alvo=Ravi mais=0,.8,0 quadro=.5,.6 curva=leve mao=.4
