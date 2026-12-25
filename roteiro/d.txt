@@ -19,3 +19,6 @@ vai 1300 90 1300
 shader photon_v1.4
 comoeu pirates clima limpo 120
 espera 400
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 200
+navios
