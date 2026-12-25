@@ -70,3 +70,10 @@ foto g11
 elenco frota foto8 8
 espera 30
 foto g8
+!C=$(curl -s https://api.github.com/repos/toinsql/ToinPiratesWorldGen/commits/telas-controle | grep -m1 sha | cut -d'"' -f4); curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/$C/elenco.txt -o elenco.txt; wc -l elenco.txt
+elenco frota foto15 15
+espera 40
+foto h15
+elenco frota foto11 11
+espera 40
+foto h11
