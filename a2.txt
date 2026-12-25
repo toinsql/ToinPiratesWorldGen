@@ -96,3 +96,105 @@ navios
 comoeu sableseas giant remove
 espera 10
 corta
+cola 0
+vai 2700 90 700
+espera 20
+pronto 8 150
+op time set 13000
+comoeu sableseas ship spawn sableseas:galleon 45 90
+espera 20
+cola 1
+velas 1
+ator Vigia nasce 2700 100 700 0 3bc4ce79
+ator Vigia imortal 1
+ator Vigia conves 1 6.5 8 22 180
+espera 20
+comoeu sableseas giant spawn raijura 52
+espera 60
+bichos
+em 3 comoeu sableseas giant act 2
+grava nome=rei_raijura_a q=150 borrao=2 aquece=20 orb=62,78,6,52;38,62,9,52 alvo=navio:1|raijura mais=0,10,0 quadro=.5,0.56 curva=leve mao=.5
+em 3 comoeu sableseas giant act 3
+grava nome=rei_raijura_b q=150 borrao=2 aquece=20 orb=200,58,3,56;168,46,5,56 alvo=navio:1|raijura mais=0,10,0 quadro=.5,0.58 curva=leve mao=.5
+em 3 comoeu sableseas giant act 4
+grava nome=rei_raijura_c q=150 borrao=2 aquece=20 orb=110,92,30,46;80,72,18,46 alvo=navio:1|raijura mais=0,8,0 quadro=.5,0.54 curva=leve mao=.5
+bichos
+navios
+comoeu sableseas giant remove
+ator Vigia some
+espera 10
+cola 0
+vai 3200 90 700
+espera 20
+pronto 8 150
+op time set 1600
+comoeu sableseas ship spawn sableseas:schooner 45 90
+espera 20
+cola 1
+velas 1
+ator Vigia nasce 3200 100 700 0 3bc4ce79
+ator Vigia imortal 1
+ator Vigia conves 1 4.5 8 14 180
+espera 20
+comoeu sableseas giant spawn cipactra 52
+espera 60
+bichos
+em 3 comoeu sableseas giant act 4
+grava nome=rei_cipactra_a q=150 borrao=2 aquece=20 orb=62,78,6,52;38,62,9,52 alvo=navio:1|cipactra mais=0,6,0 quadro=.5,0.56 curva=leve mao=.5
+em 3 comoeu sableseas giant act 1
+grava nome=rei_cipactra_b q=150 borrao=2 aquece=20 orb=200,58,3,56;168,46,5,56 alvo=navio:1|cipactra mais=0,6,0 quadro=.5,0.58 curva=leve mao=.5
+bichos
+navios
+comoeu sableseas giant remove
+ator Vigia some
+espera 10
+cola 0
+vai 3200 90 100
+espera 20
+pronto 8 150
+op time set 13200
+comoeu sableseas ship spawn sableseas:galleon 45 90
+espera 20
+cola 1
+velas 1
+ator Vigia nasce 3200 100 100 0 3bc4ce79
+ator Vigia imortal 1
+ator Vigia conves 1 6.5 8 22 180
+espera 20
+comoeu sableseas giant spawn breu 52
+espera 60
+bichos
+em 3 comoeu sableseas giant act 1
+grava nome=rei_breu_a q=150 borrao=2 aquece=20 orb=62,78,6,52;38,62,9,52 alvo=navio:1|breu mais=0,12,0 quadro=.5,0.56 curva=leve mao=.5
+em 3 comoeu sableseas giant act 3
+grava nome=rei_breu_b q=150 borrao=2 aquece=20 orb=200,58,3,56;168,46,5,56 alvo=navio:1|breu mais=0,12,0 quadro=.5,0.58 curva=leve mao=.5
+bichos
+navios
+comoeu sableseas giant remove
+ator Vigia some
+espera 10
+cola 0
+vai 2700 90 100
+espera 20
+pronto 8 150
+op time set 13600
+comoeu sableseas ship spawn sableseas:schooner 45 90
+espera 20
+cola 1
+velas 1
+ator Vigia nasce 2700 100 100 0 3bc4ce79
+ator Vigia imortal 1
+ator Vigia conves 1 4.5 8 14 180
+espera 20
+comoeu sableseas giant spawn comelua 52
+espera 60
+bichos
+em 3 comoeu sableseas giant act 2
+grava nome=rei_comelua_a q=150 borrao=2 aquece=20 orb=62,78,6,52;38,62,9,52 alvo=navio:1|comelua mais=0,10,0 quadro=.5,0.56 curva=leve mao=.5
+em 3 comoeu sableseas giant act 7
+grava nome=rei_comelua_b q=150 borrao=2 aquece=20 orb=200,58,3,56;168,46,5,56 alvo=navio:1|comelua mais=0,10,0 quadro=.5,0.58 curva=leve mao=.5
+bichos
+navios
+comoeu sableseas giant remove
+ator Vigia some
+espera 10

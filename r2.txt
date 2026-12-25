@@ -55,3 +55,31 @@ ator Musico mao tpirateswg:violao
 ator Musico gesto violao 4000
 espera 20
 grava nome=violao_no_conves_anoitecer q=144 borrao=2 aquece=20 orb=35,4.2,.5,48;5,3.3,.4,46 alvo=Musico mais=0,.1,0 quadro=.45,.56 curva=leve mao=.6
+corta
+cola 1
+velas 1
+bichos
+espera 100
+op time set 23450
+espera 40
+grava nome=galeao_proa_amanhecer q=132 borrao=2 aquece=20 orb=34,42,1.6,42;8,33,2.6,42 alvo=navio:1 mais=0,7,0 quadro=.5,.56 curva=leve
+op time set 12250
+grava nome=galeao_perfil_por_do_sol q=132 borrao=2 aquece=20 orb=104,50,3.5,40;76,45,5,40 alvo=navio:1 mais=0,7,0 quadro=.55,.56,.46,.56 curva=leve
+op time set 2500
+grava nome=galeao_aereo_dia q=144 borrao=2 aquece=20 orb=165,80,46,44;205,50,20,48 alvo=navio:1 mais=0,4,0 curva=leve
+ator Capitao nasce 2700 100 100 0 3bc4ce79
+ator Capitao imortal 1
+ator Capitao conves 1 6.5 11 40.5 180
+op time set 11700
+grava nome=capitao_no_castelo_de_popa q=144 borrao=2 aquece=20 orb=30,5,.6,46;-15,3.6,.4,44 alvo=Capitao mais=0,.3,0 quadro=.45,.56 curva=leve mao=.6
+ator Capitao conves 1 6.5 10 11.5 180
+grava nome=capitao_na_proa q=144 borrao=2 aquece=20 orb=205,5,.9,50;160,3.8,.7,48 alvo=Capitao mais=0,.4,0 quadro=.5,.6 curva=leve mao=.6
+ator Musico nasce 2700 100 100 0 6a223e5d
+ator Musico imortal 1
+ator Musico conves 1 4.5 7 18.5 90
+ator Capitao conves 1 6.5 7 20 60
+op time set 13000
+ator Musico mao tpirateswg:violao
+ator Musico gesto violao 4000
+espera 20
+grava nome=violao_no_conves_anoitecer q=144 borrao=2 aquece=20 orb=35,4.2,.5,48;5,3.3,.4,46 alvo=Musico mais=0,.1,0 quadro=.45,.56 curva=leve mao=.6
