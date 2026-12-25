@@ -1,5 +1,5 @@
-Mem:           15983        7626         706          51        8045        8356
- 13:32:09 up 3 min,  0 users,  load average: 4.07, 1.58, 0.60
-[13:32:08] [Worker-ResourceReload-0/INFO] [voicechat/]: [voicechat/NativeValidator] Initializing LAME
-[13:32:08] [Worker-ResourceReload-0/INFO] [voicechat/]: [voicechat/NativeValidator] Successfully initialized LAME
-[13:32:08] [Worker-ResourceReload-0/INFO] [voicechat/]: [voicechat/ClothConfig] Using Cloth Config GUI
+Mem:           15983       10375         258          51        5745        5607
+ 13:32:46 up 3 min,  0 users,  load average: 4.83, 2.03, 0.78
+[13:32:45] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 parcool:textures/atlas/gui.png-atlas
+[13:32:45] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 parcool:textures/atlas/parcool_guide_img.png-atlas
+[13:32:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
