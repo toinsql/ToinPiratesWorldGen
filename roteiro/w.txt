@@ -70,3 +70,4 @@ foto b12
 elenco frota foto15 15
 espera 30
 foto b15
+sai
