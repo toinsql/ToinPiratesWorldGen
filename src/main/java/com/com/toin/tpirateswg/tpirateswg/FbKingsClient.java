@@ -206,8 +206,10 @@ final class FbKingsClient {
         boolean left = spot[0] < w / 2f;
         // A pessoa entra e sai com a cena, ja no lugar dela no conves.
         if (v > .25f) { feet(g, spot[0], spot[1], spot[2], v); model(g, k, spot[0], spot[1], spot[2], (left ? -26 : 26) + 3 * Mth.sin(t * .03f), set(i + 1).light); }
+        // Janela pequena: o bloco de texto encolhe inteiro para caber.
+        float fit = Math.min(1, h / 310f); shade(g, left ? w : 0, left ? w * .3f : w * .7f, h, .74f * v);
+        g.pose().pushPose(); g.pose().scale(fit, fit, 1); w = Math.round(w / fit); h = Math.round(h / fit);
         float x = left ? w * .52f : w * .07f, max = w * .41f, y = h * .13f, slide = (1 - in) * (left ? 18 : -18);
-        shade(g, left ? w : 0, left ? w * .3f : w * .7f, h, .74f * v);
         FbDraw.text(g, k.times > 1 ? "Rei dos Mares outra vez" : "Novo Rei dos Mares", FbDraw.SLANT, x + slide, y, 1.4f, 0xFFD76A, v, true);
         float s = Math.min(3.4f, max / Math.max(1, FbDraw.width(k.name, FbDraw.PIRATE)));
         FbDraw.text(g, k.name, FbDraw.PIRATE, x + slide, y + 24, s, 0xFFFFFF, v, true);
@@ -223,6 +225,7 @@ final class FbKingsClient {
         }
         float q = v * FbDraw.ease((now - 40) / 12);
         FbDraw.text(g, "+10 corações, habilidades que voltam três vezes mais rápido", FbDraw.SLANT, x, y, Math.min(1, max / FbDraw.width("+10 corações, habilidades que voltam três vezes mais rápido", FbDraw.SLANT)), 0xFFF4DC, q, true);
+        g.pose().popPose();
     }
 
     /** Lugar de cada um: a cena traz as pontas da fila da frente e da de tras. */
