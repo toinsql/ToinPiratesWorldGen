@@ -1,5 +1,5 @@
-Mem:           15983        4861        3583          48        7931       11121
- 10:25:56 up 3 min,  0 users,  load average: 2.37, 0.97, 0.37
-[10:25:51] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal)
-[10:25:53] [main/WARN] [mixin/]: @Inject(@At("INVOKE")) Shift.BY=1 on crittersandcompanions.mixins.json:LivingEntityMixin from mod crittersandcompanions::handler$gaa000$crittersandcompanions$onDie exceeds the maximum allowed value: 0. Increase the value of maxShiftBy to suppress this warning.
-[10:25:55] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 229 Datafixer optimizations took 384 milliseconds
+Mem:           15983        5770        2640          52        7968       10212
+ 10:26:30 up 3 min,  0 users,  load average: 3.17, 1.33, 0.51
+[10:26:17] [modloading-worker-0/WARN] [de.ex.cr.CreateFurnitureSeatsCompat/]: [CreateFurnitureSeatsCompat] Mod constructed
+[10:26:17] [modloading-worker-0/WARN] [co.yy.gr.GrappleMod/]: Tried to broadcast packet while no server was running.
+[10:26:29] [modloading-sync-worker/WARN] [Moonlight/]: Failed to find child for WoodType: luminous_nether:mushroom - stripped_log. Ignored! ERROR: No value present
