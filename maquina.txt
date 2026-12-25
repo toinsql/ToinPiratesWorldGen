@@ -1,5 +1,5 @@
-Mem:           15983       12280         238          53        3861        3702
- 13:09:16 up  1:38,  0 users,  load average: 5.58, 4.79, 4.63
+Mem:           15983       12277         242          53        3861        3705
+ 13:09:49 up  1:38,  0 users,  load average: 4.60, 4.63, 4.58
 [11:55:13] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.EntityMeshBoundsCache$BoundsCollector does not support optimized vertex writing code paths, which may cause reduced rendering performance
 [11:55:13] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.PhysicalFishRenderer$SolidShadowVertexConsumer does not support optimized vertex writing code paths, which may cause reduced rendering performance
 [12:15:43] [iron431-patreon-service/ERROR] [io.re.ir.IronsLib/]: Failed to handle Data response: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
