@@ -1,5 +1,5 @@
-Mem:           15700       12392         250          53        3446        3308
- 15:58:42 up 7 min,  0 users,  load average: 6.37, 4.18, 1.83
-[15:57:59] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.EntityMeshBoundsCache$BoundsCollector does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[15:57:59] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.PhysicalFishRenderer$SolidShadowVertexConsumer does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[15:58:00] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class net.minecraft.client.renderer.SpriteCoordinateExpander does not support optimized vertex writing code paths, which may cause reduced rendering performance
+Mem:           15700       12212         421          53        3454        3487
+ 15:59:18 up 8 min,  0 users,  load average: 5.63, 4.24, 1.93
+[15:58:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto c0
+[15:58:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 110
+[15:58:56] [Render thread/WARN] [co.co.to.tp.tp.FbKingsClient/]: [floodborn] tela final: navio montado em 5 de 5 cenas, espera 0
