@@ -1,8 +1,15 @@
+
 **24/12/2026, noite · OTIMIZAÇÃO PARA PC FRACO · EM ANDAMENTO em `codex/otimizacao-60`, enviada ao GitHub, sem juntar e sem publicar.** Meta do autor: 60 quadros estáveis o tempo todo. Ainda não alcançada.
 - **Ler primeiro:** "Segunda rodada" em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md): causas das paradas, o que entrou, números, recusas e a lista "Falta".
-- **Compilar:** a pasta precisa de `run/mods`, `run/config` e `run/compile-libs`, que não vão para o Git. No PC do autor são atalhos para `principal-ceu-inferno/run`. Na nuvem eles não existem: sem os JARs dos mods dá para revisar o código, não compilar nem medir.
+- **Compilar:** a pasta precisa de `run/mods`, `run/config` e `run/compile-libs`, que não vão para o Git. No PC do autor são atalhos para `principal-ceu-inferno/run`. Na nuvem, `bash tools/nuvem/preparar.sh` baixa e confere esses JARs (ver [NUVEM.md](NUVEM.md)).
 - **Medir:** `tools/teste/pc_fraco/roda.sh <nome> <roteiro> 1280 720` (trocar o `S=`). Comparar só liga e desliga na mesma abertura (`folga 0` e `folga auto`), alternados, e abrir a foto antes de aceitar o nome da cena.
 - **Maior suspeito que resta:** limpezas do Java de 25 a 50 ms, várias por minuto de jogo em convés.
+
+**24/12/2026, 21:15 · SEGUNDA RODADA DE OTIMIZAÇÃO.** Pedido do autor: 60 quadros estáveis o tempo todo em PC mais fraco que o dele, sem quebrar nada, tudo no GitHub, com continuação na nuvem se não terminasse até 21:30.
+- `codex/principal-ceu-inferno`: pegadas presas ao mundo e tela Gráficos do mod, provadas (ver PROGRESS.md).
+- `codex/otimizacao-60`: otimização em andamento. Ler [NUVEM.md](NUVEM.md) e o relatório de lá antes de continuar.
+- **Falta:** terminar a meta, levar `codex/otimizacao-60` para `codex/principal-ceu-inferno` quando estiver provada (esta já contém a outra), prova final no computador do autor e, só com ordem dele, instalar e publicar.
+
 
 **24/12/2026 · FECHAMENTO · JAR `2134f9e` instalado na instância do autor às 15:14, pacote `2026.12.24-1814` PUBLICADO às 17:19 por ordem do autor.** Arquivos anteriores da instância em `F:/Minecraft/PiratesWorldGen/release/instancia-antes-2412/`.
 - **Antes de instalar ou publicar:** testar com a pasta `config` e o `options.txt` da instância do autor. `tmp-principal/real/config` já é essa cópia; os ajustes de teste ficaram em `config_teste` e `options_teste.txt`. Dois defeitos só apareceram assim (ModernFix `dynamic_resources` e ServerCore `prevent-moving-into-unloaded-chunks`).

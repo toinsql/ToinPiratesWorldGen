@@ -40,6 +40,7 @@ public final class FbProfile {
             if (Files.exists(file())) mine = Kind.valueOf(Files.readString(file()).strip().toUpperCase(Locale.ROOT));
             else { var o = FMLPaths.GAMEDIR.get().resolve("options.txt"); fresh = !Files.exists(o) || Files.readAllLines(o).size() < 20; }
         } catch (Exception e) { com.mojang.logging.LogUtils.getLogger().warn("Perfil de video: {}", e.toString()); }
+        FbGraphics.load(mine == null ? -1 : mine.ordinal());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(FbProfile.class);
     }
 
@@ -72,6 +73,7 @@ public final class FbProfile {
         o.mipmapLevels().set(k.mip);
         if (atlas) { mc.updateMaxMipLevel(k.mip); mc.delayTextureReload(); }
         o.save();
+        FbGraphics.preset(k.ordinal());
         sea(k.sea);
         try { Files.createDirectories(file().getParent()); Files.writeString(file(), k.name().toLowerCase(Locale.ROOT)); } catch (java.io.IOException e) { com.mojang.logging.LogUtils.getLogger().warn("Perfil de video nao gravou: {}", e.toString()); }
         com.mojang.logging.LogUtils.getLogger().info("Perfil de video: {}", k.title);

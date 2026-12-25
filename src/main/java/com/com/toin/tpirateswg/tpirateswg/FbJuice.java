@@ -88,6 +88,7 @@ public final class FbJuice {
     static void flash(int color, float f) { if (f >= light) { light = f; tint = color; } }
 
     private static float comfort() { return Minecraft.getInstance().options.screenEffectScale().get().floatValue(); }
+    private static float tremor() { return FbGraphics.of(FbGraphics.Opt.TREMOR, 0, .35f, .65f, 1); }
 
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
         if (!Minecraft.getInstance().isPaused()) sky(Minecraft.getInstance());
@@ -100,7 +101,7 @@ public final class FbJuice {
     @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { shake = light = kick = mood = rain = thunder = blood = 0; }
 
     @SubscribeEvent(priority = EventPriority.LOW) static void camera(ViewportEvent.ComputeCameraAngles e) {
-        float p = (float) e.getPartialTick(), f = Mth.lerp(p, before, shake) * comfort();
+        float p = (float) e.getPartialTick(), f = Mth.lerp(p, before, shake) * comfort() * tremor();
         if (f <= .01f) return;
         double t = (System.nanoTime() / 1e9) % 1000;
         e.setYaw(e.getYaw() + f * .8f * (float) (Math.sin(t * 41) + .5 * Math.sin(t * 67 + 1)));
@@ -114,7 +115,7 @@ public final class FbJuice {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH) static void veil(RenderGuiEvent.Pre e) {
-        float f = Mth.lerp(e.getPartialTick().getGameTimeDeltaPartialTick(true), lightBefore, light) * (.35f + .65f * comfort());
+        float f = Mth.lerp(e.getPartialTick().getGameTimeDeltaPartialTick(true), lightBefore, light) * (.35f + .65f * comfort()) * FbGraphics.of(FbGraphics.Opt.CLAROES, .15f, .5f, 1);
         if (f > .01f) e.getGuiGraphics().fill(0, 0, e.getGuiGraphics().guiWidth(), e.getGuiGraphics().guiHeight(), SmpQuestHud.alpha(tint, Math.min(.85f, f)));
     }
 }

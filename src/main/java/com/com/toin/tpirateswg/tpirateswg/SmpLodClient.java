@@ -89,7 +89,9 @@ final class SmpLodClient {
 
     static void hello(SmpLod.Hello p) { on = p.on(); }
 
-    static boolean active() { return on && !muted && shader != null && clear > .004f; }
+    static boolean active() { return on && !muted && FbGraphics.on(FbGraphics.Opt.VISTA) && shader != null && clear > .004f; }
+
+    private static int range() { return FbGraphics.get(FbGraphics.Opt.VISTA) > 1 ? SmpLod.RANGE : Math.min(SmpLod.RANGE, Math.max((int) (SmpLod.RANGE * .55f), Minecraft.getInstance().options.getEffectiveRenderDistance() * 16 + 64)); }
 
     static float clarity() { return clear; }
 
@@ -542,7 +544,7 @@ final class SmpLodClient {
                 RenderSystem.depthMask(false);
                 RenderSystem.disableCull();
                 if (real != null) send("ColorModulator", real[0], real[1], real[2], clear * wet);
-                else send("ColorModulator", water[0] * .74f * lr, water[1] * .74f * lg + .07f * SmpClimateClient.glow + .05f * SmpClimateClient.aurora, water[2] * .80f * lb + .10f * SmpClimateClient.glow + .03f * SmpClimateClient.aurora, clear * wet);
+                else send("ColorModulator", water[0] * .74f * lr, water[1] * .74f * lg + .07f * SmpClimateClient.glow + .05f * SmpClimateClient.aurora * SmpClimateClient.north(), water[2] * .80f * lb + .10f * SmpClimateClient.glow + .03f * SmpClimateClient.aurora * SmpClimateClient.north(), clear * wet);
                 send("Reach", pack ? cut : 0, start, end, 1e6f);
                 haze(1, 1);
                 send("Sea", (mc.level.getGameTime() % 24000 + partial) / 20f + .01f, (float) (eye.x % 4096), (float) (eye.z % 4096));
@@ -565,7 +567,7 @@ final class SmpLodClient {
             boolean soft = pack || clear < .996f;
             giants(eye, cut, start, soft);
             select(eye, cut, event);
-            band(cut, start, end, SmpLod.RANGE, 1, FADE);
+            band(cut, start, end, range(), 1, FADE);
             for (var p : SHOWN) if (!soft && !p.fading) patch(p, eye, cut, start, end);
             twice(() -> { for (var p : SHOWN) if (soft || p.fading) patch(p, eye, cut, start, end); });
         } finally {
@@ -621,7 +623,7 @@ final class SmpLodClient {
             if (d > m.range + 700) continue;
             for (int part = 0; part < 2; part++) {
                 if (m.mesh[part] == null) continue;
-                band(part == 0 ? cut : Math.max(cut, SmpLod.RANGE - 70), start, m.range * 1.2f, m.range, .84f, m.range * .3f);
+                band(part == 0 ? cut : Math.max(cut, range() - 70), start, m.range * 1.2f, m.range, .84f, m.range * .3f);
                 send("Offset", (float) (m.x - eye.x), (float) (SmpLod.BASE - eye.y), (float) (m.z - eye.z));
                 once(m.mesh[part], soft || d > m.range * .7f - 250);
             }
@@ -641,16 +643,16 @@ final class SmpLodClient {
         SHOWN.clear();
         for (var p : PATCHES.values()) {
             double dx = Math.max(0, Math.abs((p.x + .5) * TILE - eye.x) - TILE / 2.), dz = Math.max(0, Math.abs((p.z + .5) * TILE - eye.z) - TILE / 2.), d = Math.hypot(dx, dz);
-            if (d > SmpLod.RANGE + 80) continue;
+            if (d > range() + 80) continue;
             if (p.dirty && !p.building && jobs < 3) {
                 jobs++;
                 p.dirty = false;
                 p.building = true;
                 build(p);
             }
-            p.fading = d + 91 > SmpLod.RANGE - FADE;
+            p.fading = d + 91 > range() - FADE;
             p.shown = d < 230 && p.fine != null || p.coarse == null ? p.fine : p.coarse;
-            if (d > SmpLod.RANGE || p.shown == null || !p.open && d + 91 < cut) continue;
+            if (d > range() || p.shown == null || !p.open && d + 91 < cut) continue;
             if (event.getFrustum().isVisible(new AABB(p.x * TILE, SmpLod.BASE, p.z * TILE, p.x * TILE + TILE, SmpLod.BASE + p.highest + 2, p.z * TILE + TILE))) SHOWN.add(p);
         }
     }
@@ -659,7 +661,7 @@ final class SmpLodClient {
     private static final int FADE = 90;
 
     private static void patch(Patch p, Vec3 eye, int cut, float start, float end) {
-        send("Reach", p.open ? 0 : cut, start, end, SmpLod.RANGE);
+        send("Reach", p.open ? 0 : cut, start, end, range());
         send("Offset", (float) (p.x * TILE - eye.x), (float) (SmpLod.BASE - eye.y), (float) (p.z * TILE - eye.z));
         p.shown.bind();
         p.shown.draw();

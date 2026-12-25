@@ -1,0 +1,56 @@
+abre principal
+dentro
+fecha
+shader 0
+opcao dist 6
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op effect give Dev resistance infinite 10 true
+op effect give Dev saturation infinite 1 true
+op time set 5000
+op weather clear 100000
+cmd pirates clima limpo 30
+op tp Dev ~ 150 ~
+op execute at Dev run fill ~-20 ~-1 ~-14 ~20 ~-1 ~14 grass_block
+op gamemode survival Dev
+op tp Dev ~ 151 ~
+junto
+espera 100
+junto
+hud 0
+olha 90 10
+espera 5
+pegadas
+tecla key.forward 1
+espera 40
+pegadas
+tecla key.forward 0
+espera 10
+olha -90 30
+espera 5
+foto t_peg0
+olha -65 30
+espera 5
+foto t_peg1
+olha -115 45
+espera 5
+foto t_peg2
+olha -90 60
+espera 5
+foto t_peg3
+pegadas
+grafico PEGADAS 0
+espera 5
+foto t_semp
+pegadas
+grafico PEGADAS 2
+espera 5
+grafico VISTA 0
+espera 20
+olha 0 0
+espera 10
+foto t_vista0
+grafico VISTA 3
+espera 60
+foto t_vista3
+sai

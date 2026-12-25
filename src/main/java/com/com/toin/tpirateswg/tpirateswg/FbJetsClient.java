@@ -73,10 +73,7 @@ final class FbJetsClient {
         RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.setShaderColor(1, 1, 1, 1);
-        var stack = RenderSystem.getModelViewStack();
-        stack.pushMatrix();
-        stack.mul(event.getModelViewMatrix());
-        RenderSystem.applyModelViewMatrix();
+        FbInk.view(event);
         for (int i = 0; i < FbJets.SPREAD.length; i++) {
             double h = height(i, now);
             if (h <= .01) continue;
@@ -85,8 +82,7 @@ final class FbJetsClient {
             var mesh = b.build();
             if (mesh != null) BufferUploader.drawWithShader(mesh);
         }
-        stack.popMatrix();
-        RenderSystem.applyModelViewMatrix();
+        FbInk.unview();
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();
         RenderSystem.defaultBlendFunc();

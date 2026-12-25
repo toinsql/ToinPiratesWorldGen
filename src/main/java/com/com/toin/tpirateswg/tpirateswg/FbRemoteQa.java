@@ -133,6 +133,7 @@ final class FbRemoteQa {
             case "olha" -> { var p = v.split(" "); look = new float[]{Float.parseFloat(p[0]), Float.parseFloat(p[1])}; mc.player.setYRot(Float.parseFloat(p[0])); mc.player.setXRot(Float.parseFloat(p[1])); mc.player.yRotO = mc.player.getYRot(); mc.player.xRotO = mc.player.getXRot(); }
             case "slot" -> mc.player.getInventory().selected = Integer.parseInt(v);
             case "tecla" -> { var p = v.split(" "); if (v.equals("key.attack 1")) mc.mouseHandler.grabMouse(); for (KeyMapping k : mc.options.keyMappings) if (k.getName().equals(p[0])) { if (p.length > 1) k.setDown(p[1].equals("1")); else KeyMapping.click(k.getKey()); } }
+            case "pegadas" -> log(FbFx.steps() + "; eu em " + mc.player.position() + " no chao " + mc.player.onGround() + " tela " + mc.screen);
             case "fecha" -> { if (mc.screen != null) mc.screen.onClose(); }
             case "opcoes" -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options));
             case "tela" -> log("tela " + mc.screen + (mc.screen == null ? "" : " " + mc.screen.getTitle().getString()));
@@ -298,6 +299,8 @@ final class FbRemoteQa {
                 area.entrySet().stream().sorted((x, y) -> Long.compare(y.getValue()[1], x.getValue()[1])).limit(30).forEach(e -> log("ATLAS " + e.getKey() + " | " + e.getValue()[0] + " figuras | " + e.getValue()[1] / 1000 + " mil px | guardadas " + e.getValue()[2] / 1000));
             }
             case "funcoes" -> { var a = v.split(" "); FbNet.up("funcoes", FbNet.tag("a", a[0], "b", a.length > 1 ? a[1] : "")); mc.setScreen(null); }
+            case "grafico" -> { var p = v.split(" "); log(FbGraphics.set(p[0], Integer.parseInt(p[1]))); }
+            case "graficos" -> mc.setScreen(new FbGraphics.Page(null));
             case "ondas" -> FbProfile.sea(v); // LOW MEDIUM HIGH ULTRA
             case "perfil_video" -> FbProfile.apply(FbProfile.Kind.valueOf(v));
             case "animacoes" -> log(FbAnimations.state());
