@@ -173,3 +173,4 @@
 [10:20:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 00e38198 em 1808.8 63.6 1534.9 norte dele aponta -94 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20495345, maxX=20481038, maxY=222, maxZ=20495391} dista 36
 [10:20:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 718cec51 em 1735.9 62.8 1603.6 norte dele aponta -42 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20497403, maxX=20481037, maxY=217, maxZ=20497428} dista 107
 [10:20:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[10:22:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok sai 
