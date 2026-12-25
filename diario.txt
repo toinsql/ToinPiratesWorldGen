@@ -119,3 +119,4 @@
 [10:03:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=aurora2 q=204 fps=24 aquece=24 base=junto segue=0.95 curva=reta de=-47,67.0,-19,-72,-9,52 ate=-43,68.6,-19,-72,-8,50 pontos=0,0,0
 [10:03:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
 [10:03:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 0/204
+[10:03:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 24/204
