@@ -1,5 +1,5 @@
-Mem:           15983       11303        1035          52        4041        4679
- 14:01:27 up 13 min,  0 users,  load average: 7.38, 7.71, 4.34
-[14:01:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo15 384/480
-[14:01:22] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo15 408/480
-[14:01:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo15 432/480
+Mem:           15983        1806       10746          49        3824       14176
+ 14:02:21 up 13 min,  0 users,  load average: 8.28, 7.98, 4.61
+
+BUILD SUCCESSFUL in 11m 7s
+11 actionable tasks: 7 executed, 1 from cache, 3 up-to-date
