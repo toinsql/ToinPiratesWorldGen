@@ -168,7 +168,7 @@ public final class FbPose {
             case "apoia" -> { turn(m.rightArm, 1, .45f, 0, .3f); turn(m.leftArm, 1, .45f, 0, -.3f); }
             case "joelho" -> { turn(m.rightArm, 1, -.95f, .05f, 0); turn(m.leftArm, 1, -.15f, 0, -.25f); }
             case "asas" -> { turn(m.rightArm, 1, -.1f, 0, 1.75f + s); turn(m.leftArm, 1, -.1f, 0, -1.75f - s); }
-            case "cabeca" -> { turn(m.leftArm, 1, -.2f, 0, -2.5f); turn(m.rightArm, 1, -.35f, 0, .1f); }
+            case "cabeca" -> { turn(m.leftArm, 1, -2.75f, 0, -.42f); turn(m.rightArm, 1, -.35f, 0, .1f); }
             case "violao" -> { turn(m.rightArm, 1, -.80f + .09f * Mth.sin(t * .75f), -.44f, 0); turn(m.leftArm, 1, -1.30f, -.42f, 0); }
             default -> { turn(m.rightArm, 1, s, 0, .08f); turn(m.leftArm, 1, -s, 0, -.08f); }
         }
