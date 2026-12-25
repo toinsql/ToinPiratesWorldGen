@@ -1,5 +1,5 @@
-Mem:           15983       11463         244          52        4672        4519
- 12:08:57 up 3 min,  0 users,  load average: 4.03, 1.74, 0.67
-[12:08:55] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
-[12:08:57] [Worker-ResourceReload-0/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depo
-[12:08:57] [Worker-ResourceReload-0/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_slate_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depo
+Mem:           15983       11604         807          52        3968        4378
+ 12:09:31 up 4 min,  0 users,  load average: 5.83, 2.45, 0.95
+[12:09:31] [Render thread/WARN] [Moonlight/]: Found an item that was in parent tab but not in search tab. This might be a bug? 1 regions_unexplored:wisteria_chest_boat
+[12:09:31] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_witch_hazel]
+[12:09:31] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_zelkova]
