@@ -90,3 +90,4 @@
 [09:40:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=t1 q=24 fps=24 aquece=12 base=navio de=30,14,-20,28,2,50 ate=28,13,-19,28,2,50 pontos=5,11,42;5,10,9
 [09:40:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 10
 [09:41:01] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% ConsumerEventHandler.invoke | 4% Mth.lerp2 | 4% SmpSeaBands.tick | 4% SableSeasMod.onLevelTick | 4% RegionalSea.tick | 4% EventHooks.fireLevelTickPost | 4% RegionalSea.handler$hdj000$tpirateswg$local
+[09:41:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme t1 0/24
