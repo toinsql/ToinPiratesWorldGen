@@ -1,5 +1,5 @@
-Mem:           15983        9747         277          51        6354        6235
- 10:58:02 up 3 min,  0 users,  load average: 5.16, 2.22, 0.86
-[10:58:02] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Cleaning up wound texture identifiers and asset cache
-[10:58:02] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loading wound texture identifiers for Visual Health
-[10:58:02] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loaded 18 wound texture identifiers across 5 damage types
+Mem:           15983        9956        1126          52        5297        6026
+ 10:58:41 up 4 min,  0 users,  load average: 5.26, 2.61, 1.05
+[10:58:39] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[10:58:39] [Server thread/WARN] [mixin/]: Method overwrite conflict for removeIf in lithium.mixins.json:collections.chunk_tickets.SortedArraySetMixin from mod lithium, previously written by org.embeddedt.modernfix.common.mixin.bugfix.paper_chunk_patches.SortedArraySetMixin. Skipping method.
+[10:58:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
