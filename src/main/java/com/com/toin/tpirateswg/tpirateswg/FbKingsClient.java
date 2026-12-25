@@ -108,11 +108,11 @@ final class FbKingsClient {
 
     /** Na ordem em que se revezam. A cor e a luz da cena, que tambem banha as pessoas. */
     private enum Set {
-        AURORA("aurora", 0xFFFFFF, false), PROA("proa", 0xFFE2C4, false), LEME("leme", 0xFFE6D0, false), CAIS("cais", 0xFFE8D2, false), GAVEA("gavea", 0xFFE4C8, false), REIS("reis", 0xFFE2C6, true);
+        AURORA("aurora", 0xFFFFFF, false), PROA("proa", 0xFFE2C4, false), LEME("leme", 0xFFE6D0, false), CONVES("conves", 0xFFE8D2, false), MASTRO("mastro", 0xFFE4C8, false), REIS("reis", 0xFFE2C6, true);
         final String file; final int light; final boolean loop;
         Set(String f, int l, boolean r) { file = f; light = l; loop = r; }
     }
-    private static final Set[] TURN = {Set.PROA, Set.LEME, Set.CAIS, Set.GAVEA};
+    private static final Set[] TURN = {Set.PROA, Set.LEME, Set.CONVES, Set.MASTRO};
     /** Quanto uma cena entra por cima da outra, em ticks, e com quanta folga o arquivo dela e aberto antes. */
     private static final int BLEND = 12, READY = 30;
     /** Uma vez por corte: a mesma cena pode voltar com outra pessoa. */
