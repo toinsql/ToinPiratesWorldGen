@@ -43,7 +43,7 @@ final class FbPoseShow {
     private static Item now(float at) { return items.get(Math.clamp((int) ((at - LEAD) / each), 0, items.size() - 1)); }
     private static float[] lens(float at) {
         var i = now(at); if (!i.scene.equals("perto")) return FbStage.path(i.scene, Math.max(0, (at - LEAD) % each) / 20, true);
-        var c = new float[15]; c[0] = 6.5f; c[1] = 8.55f; c[2] = 28.2f + .25f * Math.max(0, (at - LEAD) % each) / each; c[4] = -.08f; c[5] = .997f; c[9] = 46; return c;
+        var c = new float[15]; c[0] = 6.5f; c[1] = 8.6f; c[2] = 27.75f + .25f * Math.max(0, (at - LEAD) % each) / each; c[4] = -.122f; c[5] = .9925f; c[9] = 50; return c;
     }
     static SmpTalkClient.Shot shot(float partial) { if (!on() || !FbStage.up()) return null; var c = lens(t + partial); return c == null ? null : FbStage.shot(c); }
     @SubscribeEvent static void tick(ClientTickEvent.Post e) { if (on() && !Minecraft.getInstance().isPaused()) { FbStage.tick(); t++; if (t > length() + 40) stop(); } }
@@ -57,8 +57,8 @@ final class FbPoseShow {
     @SubscribeEvent static void quiet(RenderGuiLayerEvent.Pre e) { if (on()) e.setCanceled(true); }
     @SubscribeEvent(priority = EventPriority.LOWEST) static void text(RenderGuiEvent.Post e) {
         if (!on() || t < LEAD) return; var g = e.getGuiGraphics(); int w = g.guiWidth(), h = g.guiHeight(); var i = now(t); int n = items.indexOf(i) + 1;
-        g.fillGradient(0, (int) (h * .72f), w, h, 0, 0xD0060A12);
-        FbDraw.center(g, n + ". " + i.name, FbDraw.PIRATE, w / 2f, h * .84f, 2, 0xFFF4DC, 1, true);
-        FbDraw.center(g, i.use, FbDraw.SLANT, w / 2f, h * .84f + 25, 1.2f, 0xFFD76A, 1, true);
+        g.fillGradient(0, (int) (h * .8f), w, h, 0, 0xD0060A12);
+        FbDraw.center(g, n + ". " + i.name, FbDraw.PIRATE, w / 2f, h * .87f, 1.8f, 0xFFF4DC, 1, true);
+        FbDraw.center(g, i.use, FbDraw.SLANT, w / 2f, h * .87f + 21, 1.2f, 0xFFD76A, 1, true);
     }
 }

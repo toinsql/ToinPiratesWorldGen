@@ -30,7 +30,7 @@ public final class FbScene {
 
     private FbScene() {}
 
-    static boolean active() { return t >= 0 || FbDivine.scene(); }
+    static boolean active() { return t >= 0 || FbDivine.scene() || FbPoseShow.on(); }
 
     static void begin() {
         var mc = Minecraft.getInstance();
