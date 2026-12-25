@@ -12,3 +12,10 @@ opcao dist 12
 opcao part 0
 vai 420 90 0
 !unzip -l shaderpacks/photon_v1.4.zip | grep -i deferred4; unzip -p shaderpacks/photon_v1.4.zip shaders/world0/deferred4_a.csh | head -50; mkdir -p /tmp/ph; cd /tmp/ph; unzip -qo $OLDPWD/shaderpacks/photon_v1.4.zip; grep -rn "^shared\|shared " shaders --include=*.csh --include=*.glsl --include=*.comp | head -40; cat shaders/shaders.properties | grep -n "profile\|deferred4" | head -20
+espera 40
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 80
+navios
+pose de=380,76,20,-40,2,60
+espera 10
+foto a1
