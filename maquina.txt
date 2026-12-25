@@ -1,5 +1,5 @@
-Mem:           15983        5929        2551          52        7898       10053
- 09:36:32 up 3 min,  0 users,  load average: 3.36, 1.51, 0.60
-[09:36:31] [Worker-ResourceReload-0/WARN] [de.ex.cr.CreateFurnitureSeatsCompat/]: [CreateFurnitureSeatsCompat] Common setup start
-[09:36:32] [Worker-ResourceReload-0/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.1.05.hex, loading
-[09:36:32] [Worker-ResourceReload-0/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-15.1.05.hex, loading
+Mem:           15983       10546         163          52        5670        5436
+ 09:37:10 up 4 min,  0 users,  load average: 4.74, 2.06, 0.82
+[09:37:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[09:37:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[09:37:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
