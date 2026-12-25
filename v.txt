@@ -1,0 +1,54 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 6000
+vai -4477 90 18900
+espera 20
+pronto 8 280
+espera 60
+op execute positioned -4477 64 18900 rotated 0 0 run sableseas ship spawn sableseas:galleon 30 0
+espera 60
+navios
+chapa maior 11 minecraft:obsidian any
+trilho maior 0.01 0 -4477,17755;-4477,17620
+espera 5
+vai -4477 100 17740
+espera 40
+navios
+pronto 10 280
+espera 60
+navios
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+comoeu pirates clima limpo 120
+op time set 12600
+trilho maior 5 0 -4477,17765;-4477,17600
+pose orb=184,44,9,52 alvo=navio mais=0,6,0
+espera 60
+foto obs3
+trilho maior 5 0 -4477,17755;-4477,17620
+grava nome=vulcao_obsidiana_costas q=150 borrao=2 aquece=20 orb=186,50,8,50;176,34,12,52 alvo=navio mais=0,7,0 quadro=.5,.56 curva=leve
+trilho maior 5 0 -4477,17730;-4477,17610
+grava nome=vulcao_obsidiana_frente q=150 borrao=2 aquece=20 k=-4465,65.5,17650,0,0,54;-4470,67.5,17640,0,0,50 alvo=navio mais=0,7,0 quadro=.52,.55 curva=leve
+trilho maior 5 0 -4477,17700;-4477,17600
+grava nome=vulcao_obsidiana_cratera q=150 borrao=2 aquece=20 orb=150,52,24,54;118,56,16,54 alvo=navio mais=0,5,0 quadro=.5,.55 curva=leve
