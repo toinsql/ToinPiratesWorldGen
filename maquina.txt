@@ -1,5 +1,5 @@
-Mem:           15700       12167         180          52        3740        3533
- 09:25:23 up 13 min,  0 users,  load average: 6.89, 5.99, 3.34
+Mem:           15700       12152         195          52        3740        3547
+ 09:25:57 up 13 min,  0 users,  load average: 6.82, 6.07, 3.47
 [09:24:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g6
 [09:24:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok hud 0
 [09:24:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
