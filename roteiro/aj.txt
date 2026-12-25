@@ -20,3 +20,4 @@ espera 1200
 reis 4
 grava nome=vivo4 tela=1 q=1160 fps=24 aquece=2 base=mundo de=0,200,0,0,0,60
 espera 60
+sai
