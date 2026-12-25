@@ -1,5 +1,5 @@
-Mem:           15700       11831         847          50        3407        3869
- 14:05:41 up 4 min,  0 users,  load average: 5.19, 2.29, 0.90
-[14:05:40] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[14:05:41] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[14:05:41] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+Mem:           15700       11741         903          50        3442        3959
+ 14:06:17 up 5 min,  0 users,  load average: 8.14, 3.31, 1.29
+[14:06:14] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 12, from 10
+[14:06:14] [Server thread/INFO] [minecraft/MinecraftServer]: Você definiu o tempo para 6000 tiques
+[14:06:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Você definiu o tempo para 6000 tiques]
