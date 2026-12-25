@@ -90,7 +90,11 @@ public final class FbTake {
             if (b instanceof dev.ryanhcode.sable.sublevel.ServerSubLevel ship) {
                 var n = new Quaterniond(ship.logicalPose().orientation()).transform(new Vector3d(0, 0, -1)); double now = Math.atan2(n.x, n.z); if (Double.isNaN(hold)) hold = now;
                 double off = Math.IEEEremainder(hold - now, Math.PI * 2); var body = dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle.of(ship);
-                if (body != null) body.addLinearAndAngularVelocity(new Vector3d(), new Vector3d(0, Math.clamp(off, -.6, .6) - body.getAngularVelocity(new Vector3d()).y, 0));
+                if (body != null) {
+                    // Quase de pe: sobra so um balanco leve, para a foto nao sair torta.
+                    var up = new Quaterniond(ship.logicalPose().orientation()).transform(new Vector3d(0, 1, 0)); var fix = up.cross(new Vector3d(0, 1, 0), new Vector3d()).mul(3); var w = body.getAngularVelocity(new Vector3d());
+                    body.addLinearAndAngularVelocity(new Vector3d(), new Vector3d((fix.x - w.x) * .7, Math.clamp(off, -.6, .6) - w.y, (fix.z - w.z) * .7));
+                }
             }
         }
         if (!glued || !(e.getLevel() instanceof net.minecraft.server.level.ServerLevel l) || l.players().isEmpty() || ++beat % 20 != 0) return;
