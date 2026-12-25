@@ -1,0 +1,8 @@
+Mem:           15983       11143         675          54        4563        4840
+Swap:           3071           0        3071
+ 16:21:03 up 2 min,  0 users,  load average: 5.03, 1.91, 0.71
+/dev/root       145G   63G   82G  44% /
+[16:21:01] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[16:21:02] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[16:21:03] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[16:21:03] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
