@@ -1,5 +1,5 @@
-Mem:           15983       12793         480          52        3105        3189
- 10:07:58 up 4 min,  0 users,  load average: 8.79, 3.77, 1.46
-[10:07:55] [Thread-50/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[10:07:55] [Thread-50/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[10:07:57] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 7234 advancements
+Mem:           15983       12922         338          52        3119        3060
+ 10:08:33 up 5 min,  0 users,  load average: 8.10, 4.16, 1.67
+[10:08:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 -75
+[10:08:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
+[10:08:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
