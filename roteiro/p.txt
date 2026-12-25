@@ -1,0 +1,56 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op time set 6000
+espera 100
+fecha
+peso
+reis 4
+espera 75
+foto a1
+peso
+espera 145
+foto a2
+espera 100
+foto a3
+espera 100
+foto a4
+peso
+espera 100
+foto a5
+espera 170
+foto a6
+peso
+espera 250
+foto a7
+espera 60
+reis 20
+espera 220
+foto b1
+espera 1400
+foto b2
+espera 260
+reis 7
+espera 1000
+foto c1
+espera 200
+janela 854 480
+espera 60
+reis 2
+espera 60
+foto d1
+espera 160
+foto d2
+espera 260
+foto d3
+espera 250
+reis 1
+espera 440
+foto e1
+peso
