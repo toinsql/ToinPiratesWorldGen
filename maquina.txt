@@ -1,5 +1,5 @@
-Mem:           15982       11564         263          52        4550        4417
- 09:48:12 up 7 min,  0 users,  load average: 9.42, 5.51, 2.38
+Mem:           15982       11510         317          52        4551        4471
+ 09:48:45 up 8 min,  0 users,  load average: 8.49, 5.72, 2.57
 [09:48:06] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Ferreiro de armas'/1969, l='ServerLevel[filme]', x=1792.95, y=63.25, z=1527.96] died, message: 'Ferreiro de armas morreu'
 [09:48:06] [Server thread/INFO] [minecraft/MinecraftServer]: Você matou 42 entidade(s)
 [09:48:06] [Server thread/INFO] [minecraft/MinecraftServer]: Você matou 13 entidade(s)
