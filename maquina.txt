@@ -1,5 +1,5 @@
-Mem:           15983       12385         324          52        3670        3597
- 10:55:01 up 6 min,  0 users,  load average: 9.74, 5.05, 2.11
-[10:54:56] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: 1545, 33, 1472)
-[10:54:56] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 1545, 33, 1458)
-[10:54:56] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 1538, 33, 1463)
+Mem:           15983       12489         217          52        3673        3493
+ 10:55:36 up 7 min,  0 users,  load average: 9.55, 5.51, 2.37
+[10:55:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
+[10:55:28] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/mowziesmobs is slow: 306 microseconds a call on average, over four times its budget of 50
+[10:55:34] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class net.minecraft.client.renderer.SpriteCoordinateExpander does not support optimized vertex writing code paths, which may cause reduced rendering performance
