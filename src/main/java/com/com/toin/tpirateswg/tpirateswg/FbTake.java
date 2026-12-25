@@ -1,0 +1,189 @@
+package com.com.toin.tpirateswg.tpirateswg;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.joml.Quaterniond;
+import org.joml.Vector3d;
+
+/**
+ * Filmadora: grava o jogo quadro a quadro, com o tempo do cliente, do servidor e do shader andando juntos, por mais devagar que a maquina desenhe.
+ * So existe na branch telas-gravador. Uso pelo roteiro: grava nome=x q=120 fps=24 aquece=24 base=navio de=x,y,z,yaw,pitch,fov ate=... pontos=x,y,z;x,y,z
+ */
+@EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
+public final class FbTake {
+    private static final Semaphore TURN = new Semaphore(0);
+    private static volatile boolean rolling;
+    private static volatile long granted, done;
+    private static float step = 1;
+    private static int frame, frames, warm;
+    private static double[] from, to;
+    private static boolean aboard, soft, save;
+    private static String name = "", ship = "";
+    private static List<Vec3> marks = List.of();
+    private static final StringBuilder NOTES = new StringBuilder();
+    private static Vec3 at = Vec3.ZERO;
+    private static float yaw, pitch, roll;
+    private static double fov = 60;
+    /** Camera parada para as fotos de ensaio. */
+    private static boolean posed;
+    private static final java.util.concurrent.ExecutorService DISK = java.util.concurrent.Executors.newFixedThreadPool(2, r -> { var t = new Thread(r, "filme"); t.setDaemon(true); return t; });
+
+    private FbTake() {}
+
+    static boolean on() { return rolling; }
+    static void free() { posed = false; Minecraft.getInstance().options.hideGui = false; }
+
+    private static double[] nums(String s) { var p = s.split(","); var o = new double[p.length]; for (int i = 0; i < o.length; i++) o[i] = Double.parseDouble(p[i]); return o; }
+
+    static void aim(String v, boolean film) {
+        Map<String, String> m = new HashMap<>();
+        for (var x : v.trim().split("\\s+")) { int i = x.indexOf('='); if (i > 0) m.put(x.substring(0, i), x.substring(i + 1)); }
+        aboard = "navio".equals(m.get("base")); ship = m.getOrDefault("navio", "");
+        from = nums(m.get("de")); to = m.containsKey("ate") ? nums(m.get("ate")) : from;
+        soft = !"reta".equals(m.get("curva"));
+        var l = new ArrayList<Vec3>();
+        if (m.containsKey("pontos")) for (var p : m.get("pontos").split(";")) { var n = nums(p); l.add(new Vec3(n[0], n[1], n[2])); }
+        marks = l;
+        Minecraft.getInstance().options.hideGui = true;
+        posed = true; frame = 0; frames = 1; warm = 0;
+        if (!film) return;
+        name = m.get("nome"); frames = Integer.parseInt(m.get("q")); warm = Integer.parseInt(m.getOrDefault("aquece", "24")); step = 20f / Float.parseFloat(m.getOrDefault("fps", "24"));
+        save = true; frame = -warm; NOTES.setLength(0);
+        TURN.drainPermits(); granted = done = 0; rolling = true;
+    }
+
+    // ---- Tempo ---------------------------------------------------------------------------------------------------------------
+
+    /** O cliente anda sempre a mesma fracao de tique por quadro. */
+    public static float step() { return rolling ? step : -1; }
+    /** Um tique do servidor para cada tique do cliente. */
+    public static void ticking(int n) {
+        long end = System.nanoTime() + 60_000_000_000L;
+        while (done < granted && System.nanoTime() < end) try { Thread.sleep(1); } catch (InterruptedException e) { return; }
+        granted += n; TURN.release(n);
+    }
+    @SubscribeEvent(priority = EventPriority.HIGHEST) static void serve(ServerTickEvent.Pre e) {
+        while (rolling) try { if (TURN.tryAcquire(200, TimeUnit.MILLISECONDS)) return; } catch (InterruptedException x) { return; }
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void served(ServerTickEvent.Post e) { if (rolling) done++; }
+
+    private static java.lang.reflect.Field last, count;
+    private static Object clock;
+    private static float seconds;
+    /** O relogio do shader segue o filme e nao o da parede. */
+    private static void shader() {
+        try {
+            if (clock == null) {
+                var c = Class.forName("net.irisshaders.iris.uniforms.SystemTimeUniforms"); clock = c.getField("TIMER").get(null);
+                last = clock.getClass().getDeclaredField("lastStartTime"); last.setAccessible(true); count = clock.getClass().getDeclaredField("frameTimeCounter"); count.setAccessible(true);
+            }
+            last.set(clock, java.util.OptionalLong.of(System.nanoTime() - (long) (step * 50_000_000L))); count.setFloat(clock, 100 + (seconds += step * .05f));
+        } catch (ReflectiveOperationException | LinkageError e) { FbRemoteQa.log("sem relogio do shader " + e); clock = null; }
+    }
+
+    // ---- Camera ----------------------------------------------------------------------------------------------------------------
+
+    static dev.ryanhcode.sable.sublevel.SubLevel hull() {
+        var mc = Minecraft.getInstance(); dev.ryanhcode.sable.sublevel.SubLevel best = null; double far = 1e12;
+        for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(mc.level).getAllSubLevels()) {
+            if (!ship.isEmpty() && !sub.getUniqueId().toString().startsWith(ship)) continue;
+            var q = sub.logicalPose().position(); double d = mc.player.distanceToSqr(q.x(), q.y(), q.z()); if (d < far) { far = d; best = sub; }
+        }
+        return best;
+    }
+
+    private static Vec3 dir(double yaw, double pitch) { double y = Math.toRadians(yaw), p = Math.toRadians(pitch); return new Vec3(-Math.sin(y) * Math.cos(p), -Math.sin(p), Math.cos(y) * Math.cos(p)); }
+
+    static SmpTalkClient.Shot shot(float partial) {
+        if (!posed) return null;
+        double k = frames <= 1 ? 0 : Math.clamp(frame / (double) (frames - 1), 0, 1); if (soft) k = k * k * (3 - 2 * k);
+        var c = new double[6]; for (int i = 0; i < 6; i++) c[i] = from[i] + (to[i] - from[i]) * k;
+        fov = c[5]; roll = 0;
+        at = new Vec3(c[0], c[1], c[2]); yaw = (float) c[3]; pitch = (float) c[4];
+        if (!aboard) return new SmpTalkClient.Shot(at, yaw, pitch);
+        var sub = hull(); if (sub == null) return null;
+        var pose = ((dev.ryanhcode.sable.sublevel.ClientSubLevel) sub).renderPose(partial);
+        at = pose.transformPosition(at);
+        var q = new Quaterniond(pose.orientation());
+        var f = q.transform(j(dir(c[3], c[4]))); var u = q.transform(j(dir(c[3], c[4] - 90)));
+        yaw = (float) Math.toDegrees(Math.atan2(-f.x, f.z)); pitch = (float) Math.toDegrees(-Math.asin(Math.clamp(f.y, -1, 1)));
+        var up = dir(yaw, pitch - 90); var right = dir(yaw, pitch).cross(up);
+        roll = (float) Math.toDegrees(Math.atan2(u.x * right.x + u.y * right.y + u.z * right.z, u.x * up.x + u.y * up.y + u.z * up.z));
+        return new SmpTalkClient.Shot(at, yaw, pitch);
+    }
+    private static Vector3d j(Vec3 v) { return new Vector3d(v.x, v.y, v.z); }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void angles(ViewportEvent.ComputeCameraAngles e) { if (posed) { e.setYaw(yaw); e.setPitch(pitch); e.setRoll(roll); } }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void lens(ViewportEvent.ComputeFov e) { if (posed) e.setFOV(fov); }
+
+    /** Onde cada ponto do conves cai na tela: x e y de 0 a 1 e o tamanho de um bloco em alturas de tela. */
+    static String project(float partial) {
+        var s = new StringBuilder(); var mc = Minecraft.getInstance(); double wide = mc.getWindow().getWidth() / (double) mc.getWindow().getHeight(), t = Math.tan(Math.toRadians(fov / 2));
+        var f = dir(yaw, pitch); var u0 = dir(yaw, pitch - 90); var r0 = f.cross(u0); double a = Math.toRadians(roll);
+        var u = u0.scale(Math.cos(a)).add(r0.scale(Math.sin(a))); var r = r0.scale(Math.cos(a)).subtract(u0.scale(Math.sin(a)));
+        for (var m : marks) {
+            var p = m; if (aboard) { var sub = hull(); if (sub != null) p = ((dev.ryanhcode.sable.sublevel.ClientSubLevel) sub).renderPose(partial).transformPosition(m); }
+            var d = p.subtract(at); double z = d.dot(f);
+            s.append(String.format(Locale.ROOT, " %.5f,%.5f,%.5f", .5 + d.dot(r) / z / t / wide / 2, .5 - d.dot(u) / z / t / 2, 1 / z / t / 2));
+        }
+        return s.toString();
+    }
+
+    // ---- Quadros ------------------------------------------------------------------------------------------------------------------
+
+    static float partial;
+    @SubscribeEvent(priority = EventPriority.HIGHEST) static void pre(RenderFrameEvent.Pre e) { partial = e.getPartialTick().getGameTimeDeltaPartialTick(true); if (rolling) shader(); }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void post(RenderFrameEvent.Post e) {
+        if (!rolling) return;
+        var mc = Minecraft.getInstance();
+        if (frame >= 0) {
+            var folder = mc.gameDirectory.toPath().resolve("filme/" + name);
+            try { Files.createDirectories(folder); } catch (java.io.IOException x) { FbRemoteQa.log("filme " + x); }
+            NOTES.append(frame).append(project(partial)).append('\n');
+            var img = Screenshot.takeScreenshot(mc.getMainRenderTarget()); var file = folder.resolve(String.format("q%04d.png", frame));
+            DISK.submit(() -> { try (img) { img.writeToFile(file); } catch (Exception x) { FbRemoteQa.log("quadro " + x); } });
+            if (frame % 24 == 0) FbRemoteQa.log("filme " + name + " " + frame + "/" + frames);
+        }
+        if (++frame >= frames) {
+            rolling = false; frame = frames - 1;
+            try { Files.writeString(mc.gameDirectory.toPath().resolve("filme/" + name + "/pontos.txt"), NOTES); } catch (java.io.IOException x) { FbRemoteQa.log("pontos " + x); }
+            DISK.submit(() -> { try { Files.writeString(Path.of(mc.gameDirectory.getPath(), "filme", name, "pronto"), "ok"); } catch (java.io.IOException x) { FbRemoteQa.log("pronto " + x); } });
+        }
+    }
+
+    /** O que ha a bordo: tamanho, rumo e um mapa do conves para escolher onde a camera e as pessoas ficam. */
+    static void chart() {
+        var mc = Minecraft.getInstance();
+        for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(mc.level).getAllSubLevels()) {
+            var q = sub.logicalPose().position(); var o = new Quaterniond(sub.logicalPose().orientation()); var n = o.transform(new Vector3d(0, 0, -1));
+            FbRemoteQa.log(String.format(Locale.ROOT, "navio %s em %.1f %.1f %.1f norte dele aponta %.0f caixa %s dista %.0f", sub.getUniqueId().toString().substring(0, 8), q.x(), q.y(), q.z(), Math.toDegrees(Math.atan2(-n.x, n.z)), sub.getPlot().getBoundingBox(), Math.sqrt(mc.player.distanceToSqr(q.x(), q.y(), q.z()))));
+        }
+    }
+    static void deck(String id) {
+        ship = id; var sub = hull(); if (sub == null) return; var mc = Minecraft.getInstance(); var b = sub.getPlot().getBoundingBox(); var p = new net.minecraft.core.BlockPos.MutableBlockPos();
+        var s = new StringBuilder("conves " + b + "\n");
+        for (int z = b.minZ(); z <= b.maxZ(); z++) { s.append(String.format("%6d ", z)); for (int x = b.minX(); x <= b.maxX(); x++) {
+            // Piso mais alto com tres blocos livres acima.
+            int best = -1; for (int y = b.maxY(); y >= b.minY(); y--) if (!mc.level.getBlockState(p.set(x, y, z)).getCollisionShape(mc.level, p).isEmpty() && mc.level.getBlockState(p.set(x, y + 1, z)).getCollisionShape(mc.level, p).isEmpty() && mc.level.getBlockState(p.set(x, y + 2, z)).getCollisionShape(mc.level, p).isEmpty()) { best = y - b.minY(); break; }
+            s.append(best < 0 ? " ." : best < 36 ? " " + Character.forDigit(best, 36) : " +"); } s.append('\n'); }
+        FbRemoteQa.log(s.toString());
+    }
+}

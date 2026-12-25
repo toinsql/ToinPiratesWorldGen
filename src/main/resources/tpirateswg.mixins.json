@@ -79,6 +79,7 @@
     "SurfaceSequenceMixin"
   ],
   "client": [
+    "TakeClockMixin",
     "BackSlotScreenMixin",
     "HullBoxesMixin",
     "HullPlaneMixin",

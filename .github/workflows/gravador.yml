@@ -1,0 +1,39 @@
+# Abre o pacote FLOODBORN e filma cenas do jogo. So existe na branch telas-gravador.
+# As ordens vem de roteiro/<sala>.txt na branch telas-controle e sao lidas ao vivo; as fotos voltam em telas-saida-<sala>.
+name: gravador
+on:
+  push:
+    branches: [telas-gravador]
+permissions:
+  contents: write
+jobs:
+  salas:
+    runs-on: ubuntu-latest
+    outputs: { salas: "${{ steps.s.outputs.salas }}" }
+    steps:
+      - id: s
+        env: { MSG: "${{ github.event.head_commit.message }}" }
+        run: |
+          l=$(printf '%s' "$MSG" | tr '\n' ' ' | sed -n 's/.*\[salas:\([a-z0-9 ]*\)\].*/\1/p' | tr -s ' ' '\n' | jq -R . | jq -sc 'map(select(. != ""))')
+          echo "salas=$l" >> "$GITHUB_OUTPUT"
+  filma:
+    needs: salas
+    if: needs.salas.outputs.salas != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: { sala: "${{ fromJson(needs.salas.outputs.salas) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - uses: actions/cache@v4
+        with: { path: palco, key: palco-v1 }
+      - uses: actions/cache@v4
+        with: { path: sable-seas, key: sable-seas-8758127d }
+      - name: Filma
+        env: { SALA: "${{ matrix.sala }}", TOKEN: "${{ github.token }}" }
+        run: bash tools/filme/sala.sh

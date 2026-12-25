@@ -161,7 +161,9 @@ neoForge {
         clientModpack {
             client()
             gameDirectory = file(providers.gradleProperty('piratesTestRoot').getOrElse('F:/Minecraft/PiratesWorldGen') + '/modpack')
-            jvmArguments.addAll('-Xms1G', '-Xmx6G', "-Djava.io.tmpdir=${gameDirectory.get().asFile}/tmp")
+            systemProperty 'tpirateswg.roteiro', providers.environmentVariable('ROTEIRO').getOrElse('')
+            programArguments.addAll('--width', '1280', '--height', '720', '--username', 'Dev')
+            jvmArguments.addAll('-Xms1G', '-Xmx7G', "-Djava.io.tmpdir=${gameDirectory.get().asFile}/tmp")
         }
 
         client {

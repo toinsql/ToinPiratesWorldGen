@@ -78,6 +78,7 @@ final class FbRemoteQa {
     private static int idle, held;
     private static float[] look;
     private static java.util.function.BooleanSupplier until;
+    private static boolean forever;
     static void log(String s) { com.mojang.logging.LogUtils.getLogger().warn("ROTEIRO | {}", s); }
 
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
@@ -92,10 +93,11 @@ final class FbRemoteQa {
             Path p = Path.of(FILE);
             if (Files.exists(p)) { var all = Files.readAllLines(p); for (; read < all.size(); read++) if (!all.get(read).isBlank()) TODO.add(all.get(read).strip()); }
         } catch (Exception x) { log(x.toString()); }
+        if (FbTake.on()) return;
         if (wait > 0) { wait--; idle = 0; return; }
         if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < (SmpErrandsQa.busy ? 16000 : 2400)) return; log("chegou em " + held + " ticks"); until = null; held = 0; wait = quick ? 0 : 20; quick = false; return; }
         // Sem mais nada para fazer, devolve a vez a quem esta na fila.
-        if (!TODO.isEmpty()) idle = 0; else if (read > 0 && ++idle == 100) { log("fim do roteiro"); mc.stop(); return; }
+        if (!TODO.isEmpty()) idle = 0; else if (read > 0 && !forever && ++idle == 100) { log("fim do roteiro"); mc.stop(); return; }
         while (wait == 0 && until == null && !TODO.isEmpty()) {
             String[] a = TODO.poll().split(" ", 2); String v = a.length > 1 ? a[1] : "";
             try { run(mc, a[0], v); log("ok " + a[0] + " " + v); } catch (Throwable x) { log("FALHA " + a[0] + " " + v + " " + x); }
@@ -114,6 +116,20 @@ final class FbRemoteQa {
         switch (op) {
             case "abre" -> { mc.options.pauseOnLostFocus = false; if (mc.getOverlay() != null || !(mc.screen instanceof FbMenuScreen)) { TODO.addFirst("abre " + v); wait = 20; pass(mc); return; } wait = 40; mc.tell(() -> mc.createWorldOpenFlows().openWorld(v, () -> log("nao abriu"))); }
             case "conecta" -> { mc.options.pauseOnLostFocus = false; if (mc.getOverlay() != null || !(mc.screen instanceof FbMenuScreen)) { TODO.addFirst("conecta " + v); wait = 20; pass(mc); return; } wait = 40; mc.tell(() -> net.minecraft.client.gui.screens.ConnectScreen.startConnecting(mc.screen, mc, net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(v), new net.minecraft.client.multiplayer.ServerData("teste", v, net.minecraft.client.multiplayer.ServerData.Type.OTHER), false, null)); }
+            // Mundo novo do SMP, com comandos, na semente pedida.
+            case "cria" -> { mc.options.pauseOnLostFocus = false; if (mc.getOverlay() != null || !(mc.screen instanceof FbMenuScreen)) { TODO.addFirst("cria " + v); wait = 20; pass(mc); return; } wait = 60; long seed = Long.parseLong(v); mc.tell(() -> {
+                var preset = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.WORLD_PRESET, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "smp"));
+                mc.createWorldOpenFlows().createFreshLevel("filme", new net.minecraft.world.level.LevelSettings("filme", net.minecraft.world.level.GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new net.minecraft.world.level.GameRules(), net.minecraft.world.level.WorldDataConfiguration.DEFAULT), new net.minecraft.world.level.levelgen.WorldOptions(seed, true, false),
+                        r -> r.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(preset).value().createWorldDimensions(), mc.screen); }); }
+            case "vivo" -> forever = true;
+            case "comoeu" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), v); }); }
+            case "pose" -> FbTake.aim(v, false);
+            case "solta" -> FbTake.free();
+            case "grava" -> { FbTake.aim(v, true); }
+            case "navios" -> FbTake.chart();
+            case "mapa" -> FbTake.deck(v);
+            case "eu" -> log("eu " + mc.player.position() + " olhando " + mc.player.getYRot() + " " + mc.player.getXRot() + " bioma " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName() + " hora " + mc.level.getDayTime() % 24000 + " fps " + mc.getFps());
+            case "vai" -> { var p = v.split(" "); var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.teleportTo(me.serverLevel(), Double.parseDouble(p[0]), Double.parseDouble(p[1]), Double.parseDouble(p[2]), 0, 0); }); }
             case "espera" -> wait = Integer.parseInt(v);
             // Servidor dedicado: cria ou digita a senha de teste, como a pessoa faria. So existe com o roteiro ligado.
             case "senha" -> {

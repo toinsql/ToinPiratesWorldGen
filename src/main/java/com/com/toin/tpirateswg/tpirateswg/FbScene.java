@@ -59,6 +59,7 @@ public final class FbScene {
     @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut event) { if (t >= 0) Minecraft.getInstance().options.setCameraType(before); t = fade = -1; }
 
     public static SmpTalkClient.Shot shot(Vec3 pos, float yaw, float pitch, float partial) {
+        var take = FbTake.shot(partial); if (take != null) return take;
         var p = Minecraft.getInstance().player;
         if (p == null) return null;
         if (t < 0) return FbDivine.shot(partial);
