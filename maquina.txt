@@ -1,5 +1,5 @@
-Mem:           15700       12156         199          52        3732        3543
- 09:24:12 up 11 min,  0 users,  load average: 8.08, 5.87, 3.10
-[09:24:09] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
-[09:24:09] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
-[09:24:09] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
+Mem:           15700       12170         177          52        3740        3530
+ 09:24:50 up 12 min,  0 users,  load average: 6.83, 5.85, 3.21
+[09:24:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g6
+[09:24:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok hud 0
+[09:24:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
