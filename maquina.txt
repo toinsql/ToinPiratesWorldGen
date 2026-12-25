@@ -1,5 +1,5 @@
-Mem:           15983       11157         682          52        4540        4825
- 10:59:20 up 5 min,  0 users,  load average: 6.94, 3.26, 1.34
-[10:59:20] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerGroupManager] Synchronizing 0 groups with Dev
-[10:59:20] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerCategoryManager] Synchronizing 3 volume categories with Dev
-[10:59:20] [Server thread/INFO] [voicechat/]: [voicechat/ServerVoiceEvents] Sent secret to Dev
+Mem:           15983       11914         218          52        4247        4068
+ 10:59:59 up 5 min,  0 users,  load average: 9.19, 4.24, 1.74
+[10:59:59] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=80, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:381(16): warning: `offset' used uninitialized'
+[10:59:59] [worldgen/WARN] [co.co.to.tp.tp.SmpModels/]: SMP missing private structure library smp-structures/salmoura.nbt
+[10:59:59] [worldgen/WARN] [co.co.to.tp.tp.SmpRepeatBiomes/]: SMP bioma_marsh occurrence 1014741422918871 fitted 0 of 3 discoveries
