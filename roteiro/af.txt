@@ -21,3 +21,4 @@ reis 15
 espera 1180
 grava nome=final15 tela=1 q=480 fps=24 aquece=2 base=mundo de=0,200,0,0,0,60
 espera 60
+sai
