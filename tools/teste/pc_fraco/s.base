@@ -1,0 +1,31 @@
+no_menu
+janela @JAN@
+opcao vsync 0
+opcao fps 260
+perfil_video LEVE
+espera 60
+abre lag
+dentro
+espera 60
+fecha
+op gamemode spectator Dev
+op tp Dev -18500 120 -7700
+op time set 7777
+espera 60
+pausa 1
+espera 120
+pausa 0
+espera 20
+estado
+pausa 1
+volta_ao_menu
+no_menu
+espera 40
+abre lag
+dentro
+espera 60
+estado
+volta_ao_menu
+no_menu
+espera 40
+sai

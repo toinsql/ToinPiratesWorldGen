@@ -1,0 +1,66 @@
+no_menu
+janela @JAN@
+opcao vsync 0
+opcao fps 260
+perfil_video LEVE
+espera 60
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op weather clear 100000
+folga auto
+mede recem 10 0
+junto
+espera 160
+barco 1
+junto
+espera 60
+conves 5
+junto
+espera 240
+folga 0
+mede navio_a0 7 0
+folga auto
+espera 40
+mede navio_a1 7 0
+folga 0
+espera 20
+mede navio_b0 7 0
+folga auto
+espera 40
+mede navio_b1 7 6
+foto @N@_navio
+barco 2 3
+junto
+espera 160
+folga 0
+mede navios_a0 7 0
+folga auto
+espera 40
+mede navios_a1 7 0
+folga 0
+espera 20
+mede navios_b0 7 0
+folga auto
+espera 40
+mede navios_b1 7 6
+foto @N@_navios
+barco 0 0
+op ride Dev dismount
+vila ilha_do_japao 0 -22 4
+mede chegada 15 0
+junto
+espera 400
+mede japao 8 0
+foto @N@_japao
+op save-all
+espera 40
+estado
+sai

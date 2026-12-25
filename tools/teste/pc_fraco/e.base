@@ -1,0 +1,61 @@
+no_menu
+janela @JAN@
+opcao vsync 0
+opcao fps 260
+perfil_video LEVE
+espera 60
+abre lag
+dentro
+espera 60
+fecha
+shader 0
+opcao part 0
+op gamerule sendCommandFeedback false
+op gamemode creative Dev
+op time set 3000
+op effect give Dev resistance infinite 10 true
+op weather clear 100000
+folga auto
+mede recem 10 0
+pilares 1
+junto
+espera 160
+barco 1
+junto
+espera 60
+conves 5
+junto
+espera 300
+folga auto
+espera 80
+mede navio_a 8 0
+mede navio_b 8 0
+foto @N@_navio
+barco 2 3
+junto
+espera 160
+mede navios_a 8 0
+mede navios_b 8 0
+foto @N@_navios
+barco 0 0
+op ride Dev dismount
+op gamemode spectator Dev
+op tp Dev -18500 120 -7700
+espera 40
+pausa 1
+espera 80
+pausa 0
+espera 20
+estado
+pausa 1
+volta_ao_menu
+no_menu
+espera 40
+abre lag
+dentro
+espera 100
+estado
+volta_ao_menu
+no_menu
+espera 40
+sai
