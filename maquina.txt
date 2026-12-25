@@ -1,5 +1,5 @@
-Mem:           15983       12999        1136          35        2218        2983
- 09:54:16 up 21 min,  0 users,  load average: 6.92, 6.87, 5.19
-[09:51:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frente 120/132
-[09:51:48] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
-[09:51:54] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 258217ms or 5164 ticks behind
+Mem:           15983       12337        1789          31        2223        3645
+ 09:54:50 up 21 min,  0 users,  load average: 4.80, 6.37, 5.07
+[09:54:27] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
+[09:54:27] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
+[09:54:27] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
