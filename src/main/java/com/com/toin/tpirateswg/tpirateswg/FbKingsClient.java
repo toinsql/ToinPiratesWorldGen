@@ -69,7 +69,7 @@ final class FbKingsClient {
                 try { d = doll(mc, id, c.getString("n"), info == null ? FbDraw.skin(id) : info.getSkin(), a); } catch (RuntimeException e) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] sem modelo de {} na tela final: {}", c.getString("n"), e.toString()); }
                 l.add(new King(id, c.getString("n"), a, b, c.getInt("v"), d));
             }
-            shut(); FbCast.load(); kings = l; cast = choose(l); trial = m.getBoolean("e"); live = m.getBoolean("jogo"); tired = false; swap = -1; counted = -1; t = 0; wait = 0;
+            shut(); FbCast.load(); kings = l; cast = choose(l); trial = m.getBoolean("e"); live = m.getBoolean("jogo") && (patience > 0 || !weak()); tired = false; swap = -1; counted = -1; t = 0; wait = 0;
             mc.setScreen(null);
             FbScore.kings(length());
         });
@@ -194,6 +194,11 @@ final class FbKingsClient {
         else if (now - last > 400_000_000L && drawn > 20) since += now - last - 50_000_000L;
         else drawn++;
         last = now;
+    }
+    /** O Sable Seas olha memoria, processador e placa quando o jogo abre; notebook de 8 GB com video integrado sai FRACO e nem tenta o navio. */
+    private static boolean weak() {
+        try { return Class.forName("com.toin.piratesableseas.client.Quality").getMethod("picked").invoke(null).toString().equals("FRACO"); }
+        catch (ReflectiveOperationException | LinkageError e) { return Runtime.getRuntime().availableProcessors() <= 2; }
     }
     private static float speed() { long d = last - since; return drawn < 3 || d <= 0 ? 0 : drawn * 1e9f / d; }
     private static void judge() {

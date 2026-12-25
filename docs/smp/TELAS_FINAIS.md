@@ -27,3 +27,11 @@ Quem administra escolhe, para todos do servidor: no menu de pausa ("Telas finais
 | `FbCastHull` | Na versão gravada, a forma do mesmo navio, sem cor, para o timão, o mastro e as grades taparem as pessoas |
 
 A abertura é sempre o clipe. Enquanto ela toca, a câmera passa por trás por cada cena que vai aparecer, até o navio estar montado; se o computador não der conta a tempo, seguem as gravadas só naquele jogo. Se não houver mar carregado por perto, ou se algo falhar, seguem as cenas gravadas. Na troca de cena, a que sai continua inteira na tela, com as pessoas, enquanto a próxima entra por cima.
+
+Com "no jogo" escolhido, cada computador ainda decide por si, sem ninguém mexer em nada:
+
+1. Perfil FRACO do Sable Seas (8 GB de memória com vídeo integrado, por exemplo): vão direto as gravadas.
+2. Navio que não monta durante a abertura, ou menos de 25 quadros por segundo com ele na tela: gravadas.
+3. Menos de 18 quadros por segundo numa cena: a próxima já vai gravada.
+
+Nas gravadas o mundo por trás não é desenhado.
