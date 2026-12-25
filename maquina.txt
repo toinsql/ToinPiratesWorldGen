@@ -1,5 +1,5 @@
-Mem:           15983        9200         232          51        6946        6782
- 14:26:33 up 2 min,  0 users,  load average: 3.50, 1.31, 0.49
-[14:26:33] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
-[14:26:33] [Render thread/WARN] [minecraft/ShaderInstance]: Shader sableseas:surf_shore could not find uniform named FogColor in the specified shader program.
-[14:26:33] [Render thread/WARN] [minecraft/ShaderInstance]: Shader sableseas:surf_shore could not find uniform named SurfTime in the specified shader program.
+Mem:           15983       11146         320          51        4912        4836
+ 14:27:12 up 3 min,  0 users,  load average: 4.02, 1.71, 0.65
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[14:27:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
