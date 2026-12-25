@@ -1,5 +1,5 @@
-Mem:           15700       12138         247          51        3702        3561
- 09:20:03 up 7 min,  0 users,  load average: 6.45, 4.16, 1.89
-[09:19:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose de=380,76,20,-90,-5,70
-[09:19:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
-[09:19:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a5
+Mem:           15700       12193         184          52        3710        3507
+ 09:20:42 up 8 min,  0 users,  load average: 5.94, 4.30, 2.03
+[09:20:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a9
+[09:20:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | eu (420.0, 90.0, 0.0) olhando 0.0 0.0 bioma tpirateswg:mar_salmoura hora 23800 fps 2
+[09:20:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok eu 
