@@ -1,5 +1,5 @@
-Mem:           15700       12230         293          52        3564        3469
- 10:12:27 up 9 min,  0 users,  load average: 7.41, 5.79, 2.71
-[10:12:08] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
-[10:12:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 72/134
-[10:12:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 96/134
+Mem:           15700       12237        1009          52        2839        3463
+ 10:13:32 up 10 min,  0 users,  load average: 9.53, 6.68, 3.22
+[10:12:52] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft: (Jigsaw block location: 1298, 21, 1679)
+[10:12:52] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft: (Jigsaw block location: 1263, 21, 1680)
+[10:12:52] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft: (Jigsaw block location: 1256, 21, 1697)
