@@ -62,3 +62,4 @@ grava nome=reis8 q=222 fps=24 aquece=24 base=navio curva=reta de=6.4,13.5,44.0,1
 espera 5
 navios
 firme 0
+sai
