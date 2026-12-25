@@ -1,5 +1,5 @@
-Mem:           15983       12223         834          53        3322        3759
- 11:09:27 up 15 min,  0 users,  load average: 6.43, 6.72, 4.42
-[11:08:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro2 24/142
-[11:08:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro2 48/142
-[11:09:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro2 72/142
+Mem:           15983       12240        1069          53        3071        3742
+ 11:10:22 up 16 min,  0 users,  load average: 9.21, 7.34, 4.76
+[11:09:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro2 96/142
+[11:09:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro2 120/142
+[11:09:59] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 87694ms or 1753 ticks behind
