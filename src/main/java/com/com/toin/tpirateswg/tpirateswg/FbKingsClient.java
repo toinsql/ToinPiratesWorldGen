@@ -213,7 +213,7 @@ final class FbKingsClient {
         if (stop < TOUR.size()) { stayed++; if (FbStage.built(actors(TOUR.get(stop)), stayed >= 12 && frames >= 12) && frames >= 4) { stop++; stayed = frames = 0; } }
         if (t != OPEN - SURE) return;
         // Computador fraco demora mais para montar: a abertura espera um pouco por ele.
-        if (stop < TOUR.size() && held < Math.max(WAIT, patience)) { held++; t--; return; }
+        if (stop < TOUR.size() && held < Math.max(WAIT, patience)) { if (held % 40 == 0) com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final: espera {} cena {}: {}", held, set(TOUR.get(stop)).file, FbStage.state(actors(TOUR.get(stop)))); held++; t--; return; }
         // Nem assim: melhor a cena gravada que um navio pela metade.
         if (stop < TOUR.size()) { live = false; FbStage.close(); }
         com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final: navio montado em {} de {} cenas, espera {}{}", stop, TOUR.size(), held, live ? "" : "; seguem as gravadas");

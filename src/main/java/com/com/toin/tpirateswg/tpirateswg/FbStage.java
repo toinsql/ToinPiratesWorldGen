@@ -129,6 +129,16 @@ final class FbStage {
         return true;
     }
 
+    /** Para entender um navio que demora: o que ja foi montado e a fila de quem monta. */
+    static String state(List<FbCast.Actor> here) {
+        var draw = Minecraft.getInstance().levelRenderer; var o = new StringBuilder("fila vazia " + draw.hasRenderedAllSections());
+        for (var a : here) { var s = a.spot(); var p = base.offset(Mth.floor(s.x()), Mth.floor(s.y()) - 1, Mth.floor(s.z())); o.append(" | ").append(p.toShortString()).append(' ').append(where.getBlockState(p).getBlock()).append(" montado ").append(draw.isSectionCompiled(p)).append(" carregado ").append(where.getChunkSource().hasChunk(p.getX() >> 4, p.getZ() >> 4)); }
+        int yes = 0, all = 0; for (var p : BlockPos.betweenClosed(base, base.offset(12, 29, 46))) if ((p.getX() & 15) == 8 && (p.getY() & 15) == 8 && (p.getZ() & 15) == 8) { all++; if (draw.isSectionCompiled(p)) yes++; }
+        o.append(" | pedacos ").append(yes).append('/').append(all).append(" camera ").append(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
+        try { var w = Class.forName("net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer").getMethod("instance").invoke(null); o.append(" | ").append(w.getClass().getMethod("getDebugStrings").invoke(w)); } catch (ReflectiveOperationException | LinkageError e) { o.append(" | sem sodium"); }
+        return o.toString();
+    }
+
     // ---- Luz -------------------------------------------------------------------------------------------------------------------------
 
     /** Hora de cada cena, em tiques do dia. */
