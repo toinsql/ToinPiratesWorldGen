@@ -63,7 +63,7 @@ public final class FbTake {
         if (m.containsKey("pontos")) for (var p : m.get("pontos").split(";")) { var n = nums(p); l.add(new Vec3(n[0], n[1], n[2])); }
         marks = l;
         Minecraft.getInstance().options.hideGui = !m.containsKey("tela"); // tela=1 filma tambem a interface
-        posed = true; frame = 0; frames = 1; warm = 0;
+        posed = !m.containsKey("tela"); frame = 0; frames = 1; warm = 0;
         if (!film) return;
         name = m.get("nome"); frames = Integer.parseInt(m.get("q")); warm = Integer.parseInt(m.getOrDefault("aquece", "24")); step = 20f / Float.parseFloat(m.getOrDefault("fps", "24"));
         save = true; frame = -warm; NOTES.setLength(0);
