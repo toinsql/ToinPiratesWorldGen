@@ -45,3 +45,14 @@ pose base=navio de=8.6,8.4,19.3,16,2,55
 elenco mastro mastro 1
 espera 20
 foto a2
+!sleep 2; C=$(curl -s https://api.github.com/repos/toinsql/ToinPiratesWorldGen/commits/telas-controle | grep -m1 sha | cut -d'"' -f4); curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/$C/elenco.txt -o elenco.txt; grep canhao elenco.txt
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+pose base=navio de=6.6,9.1,27.6,-58,4,55
+elenco canhao canhao 1
+espera 20
+foto a3
+pose base=navio de=7.6,8.9,33.6,-150,6,60
+espera 10
+foto a4

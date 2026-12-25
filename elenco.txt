@@ -9,7 +9,7 @@ luz frota 1 .9 .78 .45 .5
 # lugar: cena x y z rumo corpo bracos [altura do pulo, atraso]
 lugar leme 6.5 11 44.62 180 firme leme
 lugar proa 6.5 11.2 4.3 80 firme item
-lugar canhao 9.6 8.95 26.5 100 borda item
+lugar canhao 9.3 8.95 30.5 110 borda item
 lugar mastro 6.5 7 22.7 180 encosta encosto
 # Foto de ate sete pessoas
 lugar foto1 6.5 7 31.4 180 firme ergue
