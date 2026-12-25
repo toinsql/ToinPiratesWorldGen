@@ -69,3 +69,15 @@ trilho maior 5 0 -4477,17725;-4477,17610
 grava nome=vulcao_obsidiana_frente q=150 borrao=2 aquece=20 k=-4466,65.5,17655,0,0,54;-4470,67.5,17648,0,0,48 alvo=navio mais=0,7,0 quadro=.52,.55 curva=leve
 trilho maior 5 0 -4477,17700;-4477,17600
 grava nome=vulcao_obsidiana_cratera q=150 borrao=2 aquece=20 orb=150,48,24,54;118,52,16,54 alvo=navio mais=0,5,0 quadro=.5,.55 curva=leve
+opcao dist 12
+vai 19450 110 -9050
+espera 20
+pronto 10 240
+op time set 3000
+pose k=19350,90,-9150,0,0,60 alvo=19450,110,-9050
+espera 60
+foto jato1
+pose k=19450,140,-8900,0,0,60 alvo=19450,110,-9050
+espera 60
+foto jato2
+chao 19450 -9050 16 8
