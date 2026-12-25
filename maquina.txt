@@ -1,5 +1,5 @@
-Mem:           15983       12357        1243          53        2780        3625
- 10:06:31 up 15 min,  0 users,  load average: 11.77, 8.61, 5.13
-[10:05:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 500
-[10:05:40] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 114314ms or 2286 ticks behind
-[10:05:51] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 7234 advancements
+Mem:           15983       12375        1177          53        2828        3607
+ 10:07:15 up 15 min,  0 users,  load average: 10.67, 8.86, 5.38
+[10:06:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:06:56] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2626ms or 52 ticks behind
+[10:07:05] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis2 0/216
