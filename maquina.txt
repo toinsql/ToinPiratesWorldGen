@@ -1,5 +1,5 @@
-Mem:           15983       11689         285          53        4405        4293
- 12:50:40 up 10 min,  0 users,  load average: 6.35, 6.32, 3.28
+Mem:           15983       11710         264          53        4405        4272
+ 12:51:13 up 11 min,  0 users,  load average: 6.64, 6.37, 3.41
 [12:50:31] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=79, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:98(30): warning: `_flw_lightingSceneId' used uninitialized'
 [12:50:31] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=80, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:99(22): warning: `_flw_skyLightScale' used uninitialized'
 [12:50:32] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
