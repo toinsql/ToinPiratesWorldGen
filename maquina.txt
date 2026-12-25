@@ -1,5 +1,5 @@
-Mem:           15700       13073         229          54        2784        2627
- 09:47:54 up 35 min,  0 users,  load average: 8.18, 7.48, 6.33
+Mem:           15700       13080         222          54        2784        2620
+ 09:48:28 up 36 min,  0 users,  load average: 6.78, 7.21, 6.28
 [09:41:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio navio=bf112b64 de=20481032.50,201.40,20483082.50,0.00,-10.00,70.00
 [09:41:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 12
 [09:41:03] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto u4
