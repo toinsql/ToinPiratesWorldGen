@@ -38,3 +38,21 @@ peso
 espera 40
 !grep -a "floodborn\]" ../../jogo.log | cut -c1-300 | tail -20
 !grep -a -A12 "tela final dentro do jogo falhou" ../../jogo.log | cut -c1-240 | head -30
+reis 4
+espera 100
+peso
+espera 140
+foto b1
+peso
+espera 104
+foto b2
+espera 104
+foto b3
+espera 104
+foto b4
+espera 170
+foto b5
+peso
+espera 230
+foto b6
+peso
