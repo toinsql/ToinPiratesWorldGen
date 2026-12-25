@@ -1,5 +1,5 @@
-Mem:           15983       12641         199          52        3539        3341
- 11:00:33 up 6 min,  0 users,  load average: 7.48, 4.37, 1.88
-[11:00:31] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[11:00:31] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[11:00:31] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+Mem:           15983       12623         213          52        3544        3359
+ 11:01:06 up 6 min,  0 users,  load average: 8.54, 5.00, 2.19
+[11:00:39] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[11:00:39] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[11:00:39] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
