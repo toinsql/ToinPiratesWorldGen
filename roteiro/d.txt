@@ -34,3 +34,4 @@ foto g1
 pose base=navio de=4,13.5,43.5,170,6,65
 espera 12
 foto g2
+navios
