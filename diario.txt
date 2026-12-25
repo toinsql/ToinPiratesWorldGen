@@ -60,3 +60,10 @@
 [11:09:33] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.8 s | 100% IntegratedServer.tickServer | 79% ServerLevel.tick | 75% EntityTickList.forEach | 75% Level.guardEntityTick | 75% ServerLevel.tickNonPassenger | 70% ServerCommonPacketListenerImpl.localvar$gcm000$progressivestages$filterAdvancements | 70% AdvancementHider.filterUpdate | 70% PlayerAdvancements.flushDirty | 70% ServerCommonPacketListenerImpl.send | 70% ServerPlayer.tick | 66% ConditionalLockEngine.resolveCompiled | 66% LockRegistry.isAdvancementHiddenFor | 66% MinecraftConditionContextFactory.create | 66% LockRegistry.compiledRestrictions | 66% CompiledRuleEngine.resolve | 37% RehaulRuntime.metricValues | 25% WindowCounterStore.value | 20% CounterKey.hashCode | 20% EventBus.post | 16% ServerPlayer.doTick | 16% ServerConnectionListener.tick | 16% ServerGamePacketListenerImpl.tick | 16% Player.tick | 16% Connection.tick | 12% MinecraftConditionContextFactory.redirect$hcn000$tpirateswg$biome | 12% CounterWindow.hashCode
 [11:09:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok dentro 
 [11:09:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[11:09:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[11:09:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 10
+[11:09:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[11:09:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[11:10:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[11:10:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 6000
+[11:10:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
