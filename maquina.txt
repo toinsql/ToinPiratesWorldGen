@@ -1,5 +1,5 @@
-Mem:           15982       11057         837          52        4483        4924
- 09:46:17 up 5 min,  0 users,  load average: 7.25, 3.23, 1.29
-[09:46:16] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerCategoryManager] Synchronizing volume category speaker_blocks with all players
-[09:46:16] [VoiceChatServerThread/INFO] [voicechat/]: [voicechat/Server] Voice chat server started at port 35924
-[09:46:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] DinoBriks Rum now loaded!
+Mem:           15982       11835         296          52        4246        4146
+ 09:46:55 up 6 min,  0 users,  load average: 9.33, 4.18, 1.68
+[09:46:50] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: exposed_copper_bulb:lit=true
+[09:46:50] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_copper_bulb:lit=true
+[09:46:50] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_exposed_copper_bulb:lit=true
