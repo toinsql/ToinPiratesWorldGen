@@ -1,0 +1,8 @@
+Mem:           15700       10492         990          56        4609        5208
+Swap:           3071           0        3071
+ 15:56:44 up 5 min,  0 users,  load average: 5.32, 2.00, 0.78
+/dev/mapper/cow-root  145G   59G   86G  41% /
+[15:56:42] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[15:56:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[15:56:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[15:56:44] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
