@@ -1,5 +1,5 @@
-Mem:           15700       13021         874          53        2183        2679
- 10:10:21 up 23 min,  0 users,  load average: 5.97, 6.95, 4.89
-[10:09:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme3 24/134
-[10:09:57] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme3 48/134
-[10:10:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme3 72/134
+Mem:           15700       13018         952          53        2108        2682
+ 10:11:24 up 24 min,  0 users,  load average: 7.25, 7.14, 5.10
+[10:10:57] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[10:11:04] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[10:11:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa3 0/134
