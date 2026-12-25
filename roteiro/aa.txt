@@ -56,3 +56,17 @@ foto b10
 elenco reis foto7 7
 pose base=navio de=6.5,9.1,26.9,0,4,50
 espera 5
+!C=$(curl -s https://api.github.com/repos/toinsql/ToinPiratesWorldGen/commits/telas-controle | grep -m1 sha | cut -d'"' -f4); curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/$C/elenco.txt -o elenco.txt; wc -l elenco.txt
+pose base=navio de=6.5,10.3,25.0,0,5.5,58
+elenco frota foto15 15
+espera 30
+foto g15
+elenco frota foto13 13
+espera 30
+foto g13
+elenco frota foto11 11
+espera 30
+foto g11
+elenco frota foto8 8
+espera 30
+foto g8
