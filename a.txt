@@ -29,3 +29,15 @@ espera 100
 navios
 eu
 foto t0
+espera 40
+eu
+pronto 14 300
+eu
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 60
+navios
+shader photon_v1.4
+espera 30
+pose orb=40,60,12,55 alvo=navio
+espera 60
+foto t1
