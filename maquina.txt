@@ -1,5 +1,5 @@
-Mem:           15982       11451        1053          52        3890        4530
- 09:07:32 up 5 min,  0 users,  load average: 9.17, 4.00, 1.61
-[09:07:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | eu (650.5, 67.0, 0.5) olhando 90.0 0.0 bioma biomeswevegone:rainbow_beach hora 0 fps 3
-[09:07:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok eu 
-[09:07:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a02
+Mem:           15982       11707         785          52        3901        4274
+ 09:08:10 up 6 min,  0 users,  load average: 10.94, 5.14, 2.09
+[09:08:07] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: exposed_copper_bulb:lit=true
+[09:08:07] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_copper_bulb:lit=true
+[09:08:07] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_exposed_copper_bulb:lit=true
