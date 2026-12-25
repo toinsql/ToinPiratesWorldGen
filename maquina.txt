@@ -1,5 +1,5 @@
-Mem:           15983       11093         400          52        4886        4889
- 13:57:06 up 8 min,  0 users,  load average: 9.05, 6.04, 2.75
-[13:57:03] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 360/1160
-[13:57:05] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 37243ms or 744 ticks behind
-[13:57:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 384/1160
+Mem:           15983       11127         214          52        5037        4855
+ 13:57:44 up 9 min,  0 users,  load average: 9.41, 6.53, 3.06
+[13:57:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 600/1160
+[13:57:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 624/1160
+[13:57:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 648/1160
