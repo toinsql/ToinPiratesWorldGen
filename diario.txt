@@ -99,3 +99,4 @@
 [10:01:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 0/132
 [10:01:08] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.7 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% ConsumerEventHandler.invoke | 2% CoastalWaveField$State.flags | 2% Long2ObjectLinkedOpenHashMap.get | 2% CoastalWaveField.build | 2% EventHooks.fireLevelTickPre | 2% CoastalWaveField.tick
 [10:01:15] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[10:01:24] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 24/132
