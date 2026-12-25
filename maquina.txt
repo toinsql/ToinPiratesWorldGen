@@ -1,5 +1,5 @@
-Mem:           15700       10497         241          51        5348        5202
- 14:27:54 up 6 min,  0 users,  load average: 4.70, 2.02, 0.80
-[14:27:53] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: sablefunnyimpact:lang/en_us.json (com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Expected name at line 5 column 2 path $.sabledramaticimpact.configuration.section.sabledramaticimpa
-[14:27:54] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: better_lib:lang/en_us.json (java.lang.NullPointerException: Cannot invoke "com.google.gson.JsonObject.entrySet()" because "jsonobject" is null)
-[14:27:54] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: mowziesmobs:lang/pt_br.json (com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Unterminated object at line 239 column 5 path $.config.mowziesmobs.allowed_block_tags)
+Mem:           15700       10194        1117          51        4775        5506
+ 14:28:28 up 7 min,  0 users,  load average: 5.50, 2.47, 0.99
+[14:28:27] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 15896 ms
+[2026-12-25T14:28:28.344659161Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
+[14:28:28] [Server thread/ERROR] [de.ry.sa.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_step
