@@ -1,5 +1,5 @@
-Mem:           15983        9857         403          52        6118        6125
- 09:35:42 up 2 min,  0 users,  load average: 3.80, 1.44, 0.53
-[09:35:40] [Worker-ResourceReload-2/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:flag' referenced from: heralds_luna:block/flag_white: java.io.FileNotFoundException: minecraft:models/flag.json
-[09:35:41] [Render thread/WARN] [minecraft/ShaderInstance]: Shader moonlight:text_alpha_color could not find uniform named FogShape in the specified shader program.
-[09:35:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15983       11302         824          52        4253        4680
+ 09:36:20 up 3 min,  0 users,  load average: 4.75, 1.93, 0.74
+[09:36:18] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[09:36:18] [Server thread/WARN] [mixin/]: Method overwrite conflict for removeIf in lithium.mixins.json:collections.chunk_tickets.SortedArraySetMixin from mod lithium, previously written by org.embeddedt.modernfix.common.mixin.bugfix.paper_chunk_patches.SortedArraySetMixin. Skipping method.
+[09:36:18] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
