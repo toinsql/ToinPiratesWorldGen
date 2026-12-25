@@ -1,5 +1,5 @@
-Mem:           15700        7742         413          51        7932        7958
- 10:08:00 up 4 min,  0 users,  load average: 3.30, 1.30, 0.50
-[10:07:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[10:07:59] [Worker-ResourceReload-0/WARN] [minecraft/BlockModel]: Found 'parent' loop while loading model 'aces_spell_utils:item/example_gun' in chain: aces_spell_utils:item/example_gun -> aces_spell_utils:item/example_gun
-[10:08:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15700       11118         153          51        4815        4581
+ 10:08:39 up 5 min,  0 users,  load average: 5.19, 2.03, 0.78
+[10:08:36] [Worker-ResourceReload-1/WARN] [minecraft/BlockModel]: Found 'parent' loop while loading model 'aces_spell_utils:item/example_gun' in chain: aces_spell_utils:item/example_gun -> aces_spell_utils:item/example_gun
+[10:08:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[10:08:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
