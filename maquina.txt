@@ -1,5 +1,5 @@
-Mem:           15983       11626         265          52        4488        4356
- 12:47:50 up 8 min,  0 users,  load average: 11.79, 6.05, 2.58
-[12:47:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a6
-[12:47:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 2 memoria usada 5408 MB, cena cpu 0 ms, tela 1280x720
-[12:47:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+Mem:           15983       11661         222          52        4497        4321
+ 12:48:25 up 8 min,  0 users,  load average: 10.64, 6.33, 2.78
+[12:48:17] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: -680, 34, -112)
+[12:48:17] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: -674, 34, -105)
+[12:48:17] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: -681, 34, -98)
