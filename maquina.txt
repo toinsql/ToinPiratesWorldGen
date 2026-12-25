@@ -1,5 +1,5 @@
-Mem:           15983        9562         175          52        6641        6420
- 10:57:12 up 2 min,  0 users,  load average: 4.36, 1.53, 0.56
-[10:57:12] [Worker-ResourceReload-1/ERROR] [minecraft/Util]: Invalid path in pack: knavesneeds:textures/item/soulsweapons/translucent/translucent_sword BASE.png, ignoring
-[10:57:12] [Worker-ResourceReload-1/ERROR] [minecraft/Util]: Invalid path in pack: integrated_simply_swords:textures/item/knavesneeds/soulsweapons/translucent/translucent_sword TEST.png, ignoring
-[10:57:12] [Worker-ResourceReload-1/ERROR] [minecraft/Util]: Invalid path in pack: integrated_simply_swords:textures/item/knavesneeds/soulsweapons/translucent/translucent_sword BASE.png, ignoring
+Mem:           15983       11312         899          52        4167        4670
+ 10:57:51 up 3 min,  0 users,  load average: 4.33, 1.83, 0.70
+[2026-12-25T10:57:51.054743479Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
+[10:57:51] [Server thread/ERROR] [de.ry.sa.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_step
+[10:57:51] [Server thread/ERROR] [de.ry.sa.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_catwalk
