@@ -1,5 +1,5 @@
-Mem:           15983       10595         259          51        5524        5387
- 10:30:07 up 8 min,  0 users,  load average: 4.71, 2.32, 0.99
-[10:30:05] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[10:30:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[10:30:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15983       10389         789          52        5200        5593
+ 10:30:41 up 8 min,  0 users,  load average: 5.95, 2.85, 1.22
+[10:30:41] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[10:30:41] [Render thread/WARN] [minecraft/ShaderInstance]: Shader relics:reveal_panel could not find uniform named ColorModulator in the specified shader program.
+[10:30:41] [Render thread/WARN] [minecraft/ShaderInstance]: Shader relics:reveal_panel could not find uniform named color in the specified shader program.
