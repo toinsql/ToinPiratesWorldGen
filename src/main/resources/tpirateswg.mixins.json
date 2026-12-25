@@ -79,6 +79,7 @@
     "SurfaceSequenceMixin"
   ],
   "client": [
+    "FinaleWorldMixin",
     "BackSlotScreenMixin",
     "HullBoxesMixin",
     "HullPlaneMixin",

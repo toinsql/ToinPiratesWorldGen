@@ -12,6 +12,7 @@ public final class FbQuiet {
     private static final String[] NOISE = {"Fishing Crates", "It is recommended you download", "To hide this notice, run /progressivestages", "To disable creative bypass entirely", "bypasses most ProgressiveStages locks"};
     private FbQuiet() {}
     public static boolean scene() { return FbScene.active() || FbKingsClient.on(); }
+    public static boolean covered() { return FbKingsClient.covers(); }
     public static boolean jailed() { return !FbPerson.mine.state().isEmpty(); }
     public static boolean bar() { return scene() || FbDivineHud.on(); }
 
