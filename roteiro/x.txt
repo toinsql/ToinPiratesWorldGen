@@ -109,3 +109,18 @@ elenco canhao tst3 1
 pose base=navio de=4.9,8.4,28.2,-52,4,55
 espera 30
 foto t4
+elenco canhao tst1 1
+pose base=navio de=5.2,8.7,27.6,-57,6,52
+espera 30
+foto c1
+pose base=navio de=5.0,8.3,28.8,-68,3,55
+espera 30
+foto c2
+elenco canhao tst2 1
+pose base=navio de=5.0,8.5,26.2,-50,4,52
+espera 30
+foto c3
+elenco canhao tst3 1
+pose base=navio de=4.9,8.4,28.2,-52,4,55
+espera 30
+foto c4
