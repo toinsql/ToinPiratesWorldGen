@@ -1,5 +1,5 @@
-Mem:           15700        5087        3149          51        7851       10613
- 10:07:00 up 3 min,  0 users,  load average: 3.12, 1.16, 0.45
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808) [?:?] {re:computing_frames}
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) [?:?] {}
-[10:06:59] [modloading-worker-0/WARN] [dynamic_fps/]: Dynamic FPS config missing or corrupted! Using defaults.
+Mem:           15700        8249         171          51        7666        7450
+ 10:07:36 up 4 min,  0 users,  load average: 3.66, 1.50, 0.59
+[10:07:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[10:07:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[10:07:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
