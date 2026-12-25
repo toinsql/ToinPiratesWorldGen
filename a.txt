@@ -114,3 +114,4 @@ grava nome=galeao_dourado_lateral q=120 borrao=3 aquece=30 orb=112,46,5,40;78,42
 op time set 1500
 grava nome=galeao_dia_aereo q=132 borrao=3 aquece=30 orb=165,75,42,48;205,52,22,48 alvo=navio mais=0,4,0 curva=leve
 mapa maior
+mapa 
