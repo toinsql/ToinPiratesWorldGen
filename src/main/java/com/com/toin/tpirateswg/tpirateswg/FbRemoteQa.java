@@ -156,7 +156,6 @@ final class FbRemoteQa {
             case "fecha" -> { if (mc.screen != null) mc.screen.onClose(); }
             case "quadros" -> { long n = System.nanoTime(); log(String.format(java.util.Locale.ROOT, "quadros %s %.2f por segundo", v, (FbKingsClient.DRAWN - counted) * 1e9 / (n - since))); counted = FbKingsClient.DRAWN; since = n; }
             case "paciencia" -> FbKingsClient.patience = Integer.parseInt(v.trim());
-            case "pausa" -> mc.setScreen(new FbPauseScreen());
             case "opcoes" -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options));
             case "tela" -> log("tela " + mc.screen + (mc.screen == null ? "" : " " + mc.screen.getTitle().getString()));
             case "botao" -> { for (var w : java.util.List.copyOf(mc.screen.children())) if (w instanceof net.minecraft.client.gui.components.AbstractButton b && b.getMessage().getString().matches(v)) { b.onPress(); break; } }
@@ -344,7 +343,7 @@ final class FbRemoteQa {
             case "perfil_video" -> FbProfile.apply(FbProfile.Kind.valueOf(v));
             case "animacoes" -> log(FbAnimations.state());
             case "troca" -> { var a = v.split(" "); log(FbTune.set(a[0], a[1].equals("1"))); }
-            case "pausa" -> { if (v.equals("0")) mc.setScreen(null); else mc.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true)); }
+            case "pausa" -> mc.setScreen(v.equals("0") ? null : v.isEmpty() ? new FbPauseScreen() : new net.minecraft.client.gui.screens.PauseScreen(true));
             case "volta_ao_menu" -> { wait = 40; mc.tell(() -> { mc.level.disconnect(); mc.disconnect(new net.minecraft.client.gui.screens.TitleScreen()); }); }
             case "prio" -> { Thread.currentThread().setPriority(Integer.parseInt(v)); log("desenho em prioridade " + Thread.currentThread().getPriority() + " na linha " + Thread.currentThread().getName()); }
             case "escala" -> { FbScale.fixed = v.equals("auto") ? -1 : Integer.parseInt(v); log(FbPace.state()); }
