@@ -1,5 +1,5 @@
-Mem:           15983       11839         452          52        4088        4143
- 11:42:47 up 9 min,  0 users,  load average: 7.11, 5.94, 3.09
-[11:42:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 250
-[11:42:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto c0
-[11:42:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 230
+Mem:           15983       11824         466          52        4090        4158
+ 11:43:24 up 10 min,  0 users,  load average: 6.83, 5.99, 3.22
+[11:42:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 330
+[11:43:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok reis 2
+[11:43:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 580
