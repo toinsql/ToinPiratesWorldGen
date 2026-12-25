@@ -1,5 +1,5 @@
-Mem:           15700       12159         215          52        3712        3540
- 09:21:52 up 9 min,  0 users,  load average: 6.26, 4.73, 2.35
-[09:21:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
-[09:21:16] [Server thread/INFO] [minecraft/MinecraftServer]: Você definiu o tempo para 119300 tiques
-[09:21:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g1
+Mem:           15700       12182         190          52        3714        3517
+ 09:22:27 up 10 min,  0 users,  load average: 6.18, 4.90, 2.49
+[09:22:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g2
+[09:22:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 064d5a34 em 639.5 66.6 0.5 norte dele aponta -180 caixa BoundingBox3i{minX=20481031, minY=208, minZ=20481030, maxX=20481033, maxY=210, maxZ=20481034} dista 221
+[09:22:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
