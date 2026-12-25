@@ -57,3 +57,9 @@ op time set 167800
 espera 30
 foto a9
 eu
+!grep -rnE "define +\w*(VANILLA_SUN|SUN_SQUARE|VANILLA_MOON|SUNS|LENS_FLARE|VIGNETTE|FILM)" /tmp/ph/shaders/include /tmp/ph/shaders/settings.glsl | head; grep -n "define.*\[" /tmp/ph/shaders/settings.glsl | cut -c1-150 | head -150
+navios
+nuvens 1
+op time set 119300
+espera 40
+foto g1
