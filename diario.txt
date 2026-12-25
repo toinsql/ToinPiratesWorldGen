@@ -94,3 +94,4 @@
 [11:03:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=proa q=142 fps=24 aquece=24 base=navio curva=reta de=3.7,12.1,7.5,-157,3,58 ate=3.9,12.15,7.2,-156,3,56
 [11:03:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
 [11:03:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 0/142
+[11:03:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 24/142
