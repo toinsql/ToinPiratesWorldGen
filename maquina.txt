@@ -1,5 +1,5 @@
-Mem:           15983       11063         804          53        4512        4919
- 10:27:03 up 4 min,  0 users,  load average: 4.94, 2.29, 0.92
-[10:27:03] [Render thread/WARN] [EMI/]: [EMI] dev.emi.emi.screen.RecipeScreen is tainted by
-	 * moe.prwk.emiffect.mixin.RecipeScreenAccessor
-[10:27:03] [Render thread/WARN] [ModernFix/]: Initial datapack load took 8.468 s
+Mem:           15983       11122         733          53        4524        4860
+ 10:27:37 up 5 min,  0 users,  load average: 6.53, 2.97, 1.20
+[10:27:37] [Thread-38/ERROR] [EMI/]: [EMI] Untranslated tag #winter_drop_ruined:puffer_nautilus_food
+[10:27:37] [Thread-38/ERROR] [EMI/]: [EMI] Untranslated tag #woodworks:leaf_piles
+[10:27:37] [Thread-38/ERROR] [EMI/]: [EMI] Untranslated tag #woodworks:wooden_boards
