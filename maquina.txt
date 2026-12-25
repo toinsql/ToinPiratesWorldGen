@@ -1,5 +1,5 @@
-Mem:           15700        8201         164          51        7721        7499
- 13:42:00 up 5 min,  0 users,  load average: 3.51, 1.44, 0.59
-    minecraft:textures/atlas/blocks.png:arsenal:model/pitchfork/diamond_pitchfork
-[13:41:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[13:41:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15700       10999         263          51        4823        4700
+ 13:42:38 up 6 min,  0 users,  load average: 4.38, 1.88, 0.77
+[13:42:37] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Cleaning up wound texture identifiers and asset cache
+[13:42:37] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loading wound texture identifiers for Visual Health
+[13:42:37] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loaded 18 wound texture identifiers across 5 damage types
