@@ -20,7 +20,7 @@ comoeu pirates clima limpo 120
 fecha
 opcao dist 12
 op time set 6000
-vai 1300 90 1300
+vai 2700 90 100
 espera 20
 pronto 9 280
 espera 60
@@ -32,7 +32,7 @@ comoeu pirates clima limpo 120
 op time set 1800
 espera 40
 cola 0
-vai 1300 90 1300
+vai 2700 90 100
 espera 20
 pronto 8 150
 op time set 13300
@@ -51,7 +51,7 @@ foto ev_fogo_de_santelmo_b
 grava nome=evento_fogo_de_santelmo q=144 borrao=2 aquece=20 orb=60,52,10,58;35,42,7,56 alvo=navio:1 mais=0,7,0 curva=leve
 comoeu sableseas event stop
 cola 0
-vai 1300 90 1900
+vai 2700 90 700
 espera 20
 pronto 8 150
 op time set 14500
@@ -70,7 +70,7 @@ foto ev_mar_de_leite_b
 grava nome=evento_mar_de_leite q=144 borrao=2 aquece=20 orb=60,52,10,58;35,42,7,56 alvo=navio:1 mais=0,7,0 curva=leve
 comoeu sableseas event stop
 cola 0
-vai 1900 90 1900
+vai 3200 90 700
 espera 20
 pronto 8 150
 op time set 13400
@@ -89,7 +89,7 @@ foto ev_lanternas_b
 grava nome=evento_lanternas q=144 borrao=2 aquece=20 orb=60,52,10,58;35,42,7,56 alvo=navio:1 mais=0,7,0 curva=leve
 comoeu sableseas event stop
 cola 0
-vai 1900 90 1300
+vai 3200 90 100
 espera 20
 pronto 8 150
 op time set 13500
