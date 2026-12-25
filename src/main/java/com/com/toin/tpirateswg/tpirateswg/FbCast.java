@@ -64,7 +64,7 @@ final class FbCast {
     }
     private static float f(String s) { return Float.parseFloat(s); }
     static List<Spot> spots(String key) { return SPOTS.getOrDefault(key, List.of()); }
-    static void close() { if (sheet != null) { sheet.destroyBuffers(); sheet = null; } }
+    static void close() { FbCastHull.close(); if (sheet != null) { sheet.destroyBuffers(); sheet = null; } }
 
     private static Matrix4f lens(float[] c, float[] crop) { return new Matrix4f().scale(1 / crop[0], 1 / crop[1], 1).perspective((float) Math.toRadians(c[9]), 16 / 9f, .05f, 120); }
     private static Matrix4f eye(float[] c) { return new Matrix4f().lookAlong(new Vector3f(c[3], c[4], c[5]), new Vector3f(c[6], c[7], c[8])).translate(-c[0], -c[1], -c[2]); }
@@ -144,8 +144,9 @@ final class FbCast {
 
     /** So marca a profundidade das caixas: quem estiver atras delas some, e a imagem gravada aparece. */
     private static void hide(List<Box> boxes) {
-        if (boxes.isEmpty()) return;
         RenderSystem.colorMask(false, false, false, false); RenderSystem.disableCull(); RenderSystem.depthFunc(GL11.GL_LEQUAL);
+        boolean whole = FbCastHull.draw();
+        if (whole || boxes.isEmpty()) { RenderSystem.colorMask(true, true, true, true); RenderSystem.enableCull(); return; }
         RenderSystem.setShader(GameRenderer::getPositionShader);
         var b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
         for (var q : boxes) {
