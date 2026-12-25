@@ -40,3 +40,19 @@
 [10:07:00] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.4 s | 53% TickTask.run | 43% ServerboundFinishConfigurationPacket.handle | 43% ServerConfigurationPacketListenerImpl.handleConfigurationFinished | 39% PlayerList.placeNewPlayer | 34% EventBus.post | 22% ModuleClassLoader.loadClass | 22% ModuleClassLoader.readerToClass | 22% ModuleClassLoader.loadFromModule | 22% ModuleClassLoader.findClass | 22% EventHooks.firePlayerLoggedIn | 10% ConsumerEventHandler.invoke | 8% ServerConfigurationPacketListenerImpl.startNextTask | 8% Commands.sendCommands | 8% PlayerList.sendPlayerPermissionLevel | 8% TransformingClassLoader.maybeTransformClassBytes | 8% ServerConfigurationPacketListenerImpl.finishCurrentTask | 8% ClassTransformer.transform | 6% ServerPayloadContext.finishCurrentTask | 5% EventFactory.invokeMethod | 5% ServerLevel.addNewPlayer | 5% SubscribeEventListener.invoke | 5% EventHandlerImplCommon.event | 5% AbstractInvocationHandler.invoke | 5% FbJets.spot | 5% MixinLaunchPluginLegacy.handlesClass | 5% LaunchPluginHandler.computeLaunchPluginTransformerSet
 [10:07:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok dentro 
 [10:07:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[10:07:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[10:07:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 10
+[10:07:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[10:07:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule sendCommandFeedback false
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule doDaylightCycle false
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule doMobSpawning false
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule doWeatherCycle false
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamemode spectator Dev
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 119600
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok opcao dist 16
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok opcao part 0
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok nuvens 1
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok hud 0
+[10:07:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai 1300 90 1300
