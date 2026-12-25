@@ -1,5 +1,5 @@
-Mem:           15700       12696         228          51        3163        3004
- 11:17:19 up 12 min,  0 users,  load average: 5.27, 5.49, 2.87
-[11:16:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 144/216
-[11:16:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 168/216
-[11:17:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 192/216
+Mem:           15700       12707        1011          51        2359        2993
+ 11:18:24 up 13 min,  0 users,  load average: 6.13, 5.75, 3.14
+[11:17:57] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 95% IntegratedServer.tickServer | 90% EventBus.post | 90% EventHooks.fireServerTickPre | 90% FbTake.serve | 4% SubLevelPhysicsSystem.tick | 4% LevelChunk.postProcessGeneration | 4% SubLevelContainer.tick | 4% Reference
+[11:18:02] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.8 s | 100% IntegratedServer.tickServer | 96% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% SubLevelPhysicsSystem.tick | 3% SubLevelContainer.tick | 3% ReferenceArrayList.forEach | 3% RapierPhysicsP
+[11:18:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota 24/216
