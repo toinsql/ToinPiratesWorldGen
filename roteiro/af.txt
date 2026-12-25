@@ -1,0 +1,23 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op time set 6000
+espera 100
+fecha
+!mkdir -p cenas
+peso
+janela 1280 720
+espera 60
+reis 4
+grava nome=final4 tela=1 q=1160 fps=24 aquece=2 base=mundo de=0,200,0,0,0,60
+espera 60
+reis 15
+espera 1180
+grava nome=final15 tela=1 q=480 fps=24 aquece=2 base=mundo de=0,200,0,0,0,60
+espera 60
