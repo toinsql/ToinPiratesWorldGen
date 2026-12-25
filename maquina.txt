@@ -1,5 +1,5 @@
-Mem:           15983       11302         824          52        4253        4680
- 09:36:20 up 3 min,  0 users,  load average: 4.75, 1.93, 0.74
-[09:36:18] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
-[09:36:18] [Server thread/WARN] [mixin/]: Method overwrite conflict for removeIf in lithium.mixins.json:collections.chunk_tickets.SortedArraySetMixin from mod lithium, previously written by org.embeddedt.modernfix.common.mixin.bugfix.paper_chunk_patches.SortedArraySetMixin. Skipping method.
-[09:36:18] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+Mem:           15983       11597         521          52        4261        4386
+ 09:36:55 up 3 min,  0 users,  load average: 7.09, 2.81, 1.07
+[09:36:49] [Render thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Got state for Dev: {disabled=true, disconnected=false, uuid=380df991-f603-344c-a090-369bad2a924a, name=Dev, group=null}
+[09:36:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok dentro 
+[09:36:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
