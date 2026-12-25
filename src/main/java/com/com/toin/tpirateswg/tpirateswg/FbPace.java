@@ -43,7 +43,12 @@ public final class FbPace {
         if (level() == 0) { work.run(); return; }
         held = work; heldIn = level;
     }
-    private static void release() { var w = held; held = null; if (w != null && Minecraft.getInstance().level == heldIn) w.run(); heldIn = null; }
+    private static void release() {
+        var w = held; var mc = Minecraft.getInstance(); held = null;
+        // Ao sair do mundo o jogador some antes do mundo: ali o trabalho guardado ja nao serve.
+        if (w != null && mc.level == heldIn && mc.player != null && mc.gameMode != null) w.run();
+        heldIn = null;
+    }
     static void drawn(boolean again) { streak = again ? streak + 1 : 0; }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void tick(ClientTickEvent.Pre e) { ticked = true; from = System.nanoTime(); }
