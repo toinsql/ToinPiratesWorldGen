@@ -238,3 +238,4 @@
 [10:17:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto z3
 [10:17:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=reis5 q=216 fps=24 aquece=24 base=navio curva=reta de=6.4,13.5,44.0,180,4,70 pontos=2.6,11,40;10.4,11,40;2.8,11,38;10.2,11,38;6.5,11,41
 [10:17:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:17:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis5 0/216
