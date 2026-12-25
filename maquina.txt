@@ -1,5 +1,5 @@
-Mem:           15982       12912         373          52        3108        3069
- 09:35:55 up 8 min,  0 users,  load average: 9.02, 4.67, 1.92
-[09:35:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
-[09:35:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
-[09:35:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
+Mem:           15982       12987         292          52        3115        2994
+ 09:36:31 up 9 min,  0 users,  load average: 10.32, 5.56, 2.34
+[09:36:19] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Ferramenteiro'/2047, l='ClientLevel', x=1323.26, y=62.92, z=1329.40] died, message: 'Ferramenteiro morreu'
+[09:36:19] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Ferramenteiro'/2042, l='ClientLevel', x=1335.42, y=63.25, z=1329.00] died, message: 'Ferramenteiro morreu'
+[09:36:20] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/playeranimator is slow: 294 microseconds a call on average, over four times its budget of 50
