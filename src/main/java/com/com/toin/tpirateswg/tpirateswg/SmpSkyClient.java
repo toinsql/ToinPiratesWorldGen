@@ -58,9 +58,9 @@ final class SmpSkyClient {
             if (pack) {
                 var eye = event.getCamera().getPosition();
                 float away = (float) (1 - SmpClimate.step(.15, .7, SmpClimateClient.rain));
-                if (Math.abs(eye.x) < 47000 && eye.y > 40) FbClouds.draw(mc.level, event.getModelViewMatrix(), event.getProjectionMatrix(), event.getPartialTick().getGameTimeDeltaPartialTick(false), eye.x, eye.y, eye.z, true, away);
+                if (FbPackClouds.on() && Math.abs(eye.x) < 47000 && eye.y > 40) FbClouds.draw(mc.level, event.getModelViewMatrix(), event.getProjectionMatrix(), event.getPartialTick().getGameTimeDeltaPartialTick(false), eye.x, eye.y, eye.z, true, away);
             }
-            if (FbGraphics.on(FbGraphics.Opt.CHUVA)) shafts(event, mc);
+            if (FbPackClouds.on() && FbGraphics.on(FbGraphics.Opt.CHUVA)) shafts(event, mc);
             falling(event, mc);
             if (pack) { stack.popMatrix(); RenderSystem.applyModelViewMatrix(); }
         }
