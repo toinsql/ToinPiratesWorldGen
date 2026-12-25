@@ -19,3 +19,4 @@ espera 1200
 poses 56
 grava nome=poses tela=1 q=2110 fps=24 aquece=2 base=mundo de=0,200,0,0,0,60
 espera 60
+sai
