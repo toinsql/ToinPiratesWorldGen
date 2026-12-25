@@ -1,5 +1,5 @@
-Mem:           15700       12153         207          52        3727        3547
- 09:23:39 up 11 min,  0 users,  load average: 6.84, 5.38, 2.84
-[09:22:57] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_fish_pool (Jigsaw block location: 906, 42, 1045)
-[09:23:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
-[09:23:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g4
+Mem:           15700       12156         199          52        3732        3543
+ 09:24:12 up 11 min,  0 users,  load average: 8.08, 5.87, 3.10
+[09:24:09] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
+[09:24:09] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
+[09:24:09] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
