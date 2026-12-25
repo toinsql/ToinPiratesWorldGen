@@ -1,5 +1,5 @@
-Mem:           15983       11762         857          55        3763        4220
- 16:29:08 up  2:30,  0 users,  load average: 7.56, 6.73, 6.27
+Mem:           15983       11760         858          55        3763        4222
+ 16:29:41 up  2:30,  0 users,  load average: 5.97, 6.42, 6.18
 [15:31:04] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=86, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:99(22): warning: `_flw_skyLightScale' used uninitialized'
 [15:53:51] [iron431-patreon-service/ERROR] [io.re.ir.IronsLib/]: Failed to handle Data response: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
 [16:21:13] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2025ms or 40 ticks behind
