@@ -1,5 +1,5 @@
-Mem:           15983       12075         298          52        4005        3907
- 11:18:54 up 12 min,  0 users,  load average: 6.50, 6.57, 3.58
-[11:18:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 120/142
-[11:18:46] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
-[11:18:50] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+Mem:           15983       12179         948          52        3252        3803
+ 11:20:00 up 13 min,  0 users,  load average: 10.31, 7.74, 4.20
+[11:19:45] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
+[11:19:45] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:movement_speed'
+[11:19:45] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
