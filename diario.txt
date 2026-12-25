@@ -95,3 +95,14 @@
 [10:13:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
 [10:13:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op execute at Dev run kill @e[type=!player,distance=..150]
 [10:13:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 30
+[10:13:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op execute at Dev run kill @e[type=item,distance=..150]
+[10:13:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok velas 0.4
+[10:13:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 30
+[10:13:49] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | velas 0.4
+[10:13:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cola 1
+[10:13:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 30
+[10:13:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 9c2f9f0f em 1328.3 63.6 1769.5 norte dele aponta -49 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20487153, maxX=20481038, maxY=222, maxZ=20487199} dista 36
+[10:13:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio e46812a4 em 1289.4 63.2 1781.3 norte dele aponta -96 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20489211, maxX=20481037, maxY=217, maxZ=20489236} dista 55
+[10:13:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[10:13:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=leme q=134 fps=24 aquece=24 base=navio curva=reta de=5.2,14.0,43.8,184,2,66 ate=4.9,14.3,43.1,181,3,66 pontos=4.2,11,39;3.6,11,39;9.5,11,38.5;4.2,11,40;4,11,38
+[10:13:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
