@@ -1,5 +1,5 @@
-Mem:           15983       11461         789          51        4128        4521
- 10:50:11 up 4 min,  0 users,  load average: 6.93, 2.86, 1.09
-[10:50:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Sua jangada está na areia. Suba nela com o remo na mão e agache para lançá-la ao mar.
-[10:50:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev alcançou o progresso [To the Heights of Glory]
-[10:50:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev alcançou o progresso [Icy Crown]
+Mem:           15983       12199         174          52        4021        3783
+ 10:50:47 up 4 min,  0 users,  load average: 8.02, 3.65, 1.43
+[10:50:43] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_2_pool (Jigsaw block location: 391, 33, -208)
+[10:50:43] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 391, 33, -222)
+[10:50:43] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 398, 33, -215)
