@@ -1,5 +1,5 @@
-Mem:           15700       12237        1009          52        2839        3463
- 10:13:32 up 10 min,  0 users,  load average: 9.53, 6.68, 3.22
-[10:12:52] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft: (Jigsaw block location: 1298, 21, 1679)
-[10:12:52] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft: (Jigsaw block location: 1263, 21, 1680)
-[10:12:52] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft: (Jigsaw block location: 1256, 21, 1697)
+Mem:           15700       12301         927          52        2857        3398
+ 10:14:10 up 10 min,  0 users,  load average: 8.62, 6.81, 3.40
+[10:13:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:13:56] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2151ms or 43 ticks behind
+[10:14:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme 0/134
