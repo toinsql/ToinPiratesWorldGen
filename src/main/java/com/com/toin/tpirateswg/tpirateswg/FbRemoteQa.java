@@ -16,6 +16,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
 final class FbRemoteQa {
     private static final String FILE = System.getProperty("tpirateswg.roteiro", "");
+    static final boolean ON = !FILE.isEmpty();
     private static final ArrayDeque<String> TODO = new ArrayDeque<>();
     private static int read, wait, clock;
 

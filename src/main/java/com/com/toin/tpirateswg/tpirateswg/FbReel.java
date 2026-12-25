@@ -28,7 +28,7 @@ import org.lwjgl.system.MemoryUtil;
 
 /**
  * Cena gravada dentro do jogo e tocada pronta. Outra linha de execucao abre os quadros; a de desenho so troca duas folhas pequenas.
- * O arquivo e assets/tpirateswg/cenas/nome.m1v (feito por tools/filme/monta.py) e, ao lado, nome.txt com o ponto do chao onde cada pessoa pisa, quadro a quadro.
+ * O arquivo e assets/tpirateswg/cenas/nome.m1v (feito por tools/filme/monta.py) e, ao lado, nome.txt com a camera de cada quadro (veja FbCast).
  */
 final class FbReel implements AutoCloseable {
     private static final int AHEAD = 4;
@@ -42,7 +42,7 @@ final class FbReel implements AutoCloseable {
     private final ArrayDeque<FbReelCodec.Picture> spare = new ArrayDeque<>();
     private volatile boolean closed, ended, failed;
     private volatile int width, height, stride, rows;
-    /** x, y e tamanho de um bloco para cada ponto, por quadro. */
+    /** Camera e sol, por quadro. */
     private volatile float[][] marks = {};
     private volatile int length;
     private int before, after; // texturas
@@ -61,8 +61,9 @@ final class FbReel implements AutoCloseable {
     private void work() {
         try {
             var res = Minecraft.getInstance().getResourceManager();
-            byte[] data; try (var in = res.open(file(".m1v"))) { data = in.readAllBytes(); }
-            try (var in = res.open(file(".txt"))) {
+            var own = Minecraft.getInstance().gameDirectory.toPath().resolve("cenas"); boolean mine = FbRemoteQa.ON && java.nio.file.Files.exists(own.resolve(name + ".m1v"));
+            byte[] data; try (var in = mine ? java.nio.file.Files.newInputStream(own.resolve(name + ".m1v")) : res.open(file(".m1v"))) { data = in.readAllBytes(); }
+            try (var in = mine ? java.nio.file.Files.newInputStream(own.resolve(name + ".txt")) : res.open(file(".txt"))) {
                 marks = new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().map(l -> { var p = l.trim().split("[ ,]+"); var f = new float[p.length - 1]; for (int i = 0; i < f.length; i++) f[i] = Float.parseFloat(p[i + 1]); return f; }).toArray(float[][]::new);
             }
             var codec = new FbReelCodec(data);
@@ -155,16 +156,15 @@ final class FbReel implements AutoCloseable {
     /** Preenche a tela sem esticar: sobra cortada dos lados ou em cima. */
     private void crop(float wide, float film, float zoom) { cropX = Math.min(1, wide / film) / zoom; cropY = Math.min(1, film / wide) / zoom; }
 
-    /** Onde o ponto n do chao da cena caiu nesta tela: x, y e o tamanho de um bloco, em medidas da interface. Nulo se a cena nao tem o ponto. */
-    float[] mark(int n, float seconds, int w, int h) {
-        var all = marks; if (all.length == 0 || afterAt < 0) return null;
+    /** A camera deste instante, em blocos do navio: olho, frente, cima, abertura (o resto do trio e zero) e direcao do sol. Nula se a cena ainda nao abriu. */
+    float[] view(float seconds) {
+        var all = marks; if (all.length == 0 || afterAt < 0 || all[0].length < 15) return null;
         float at = Math.max(0, seconds * FPS); int i = (int) at; if (loop) i %= all.length; i = Math.min(i, all.length - 1);
         int j = loop ? (i + 1) % all.length : Math.min(i + 1, all.length - 1); float k = at - (int) at;
-        if (all[i].length < n * 3 + 3) return null;
-        float x = all[i][n * 3] + (all[j][n * 3] - all[i][n * 3]) * k, y = all[i][n * 3 + 1] + (all[j][n * 3 + 1] - all[i][n * 3 + 1]) * k, s = all[i][n * 3 + 2] + (all[j][n * 3 + 2] - all[i][n * 3 + 2]) * k;
-        return new float[]{((x - .5f) / cropX + .5f) * w, ((y - .5f) / cropY + .5f) * h, s / cropY * h};
+        var o = new float[15]; for (int n = 0; n < 15; n++) o[n] = all[i][n] + (all[j][n] - all[i][n]) * k;
+        return o;
     }
-    int points() { return marks.length == 0 ? 0 : marks[0].length / 3; }
+    float[] crop() { return new float[]{cropX, cropY}; }
 
     @Override public void close() {
         closed = true; synchronized (ready) { ready.clear(); spare.clear(); ready.notifyAll(); }
