@@ -27,3 +27,15 @@ op execute at Dev run kill @e[type=!player,distance=..150]
 op execute at Dev run kill @e[type=item,distance=..150]
 navios
 velas 0.4
+pose base=navio de=9.4,11.9,9.3,160,3,68
+espera 12
+foto a1
+pose base=navio de=3.6,11.9,9.3,200,3,68
+espera 12
+foto a2
+pose base=navio de=9.5,12,12.3,20,12,65
+espera 12
+foto a3
+pose base=navio de=11,12.8,34.5,150,8,62
+espera 12
+foto a4
