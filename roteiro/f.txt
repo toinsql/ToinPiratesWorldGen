@@ -32,3 +32,21 @@ vivo
 grava nome=t1 q=24 fps=24 aquece=12 base=navio de=30,14,-20,28,2,50 ate=28,13,-19,28,2,50 pontos=5,11,42;5,10,9
 espera 10
 navios
+pose base=navio de=9,12,12.2,172,2,65
+espera 12
+foto v1
+pose base=navio de=5.2,14.2,43.8,182,2,66
+espera 12
+foto v2
+pose base=navio de=9.5,12,12.3,20,12,65
+espera 12
+foto v3
+pose base=navio de=8.6,11.8,5,8,3,62
+espera 12
+foto v4
+pose base=navio de=6.5,8.4,25.5,0,-10,70
+espera 12
+foto v5
+pose base=navio de=-8,13,8,-20,4,60
+espera 12
+foto v6
