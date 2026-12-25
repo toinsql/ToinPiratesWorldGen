@@ -1,0 +1,5 @@
+Mem:           15983        5373        2996          51        8009       10609
+ 11:35:31 up 2 min,  0 users,  load average: 2.62, 0.91, 0.33
+[11:35:29] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method onLoad in copycats-neoforge.mixins.json:foundation.copycat.CopycatBlockEntityMixin from mod copycats because it already exists in com.copycatsplus.copycats.content.copycat.sliding_door.CopycatSlidingDoorBlockEntity
+[11:35:30] [modloading-worker-0/WARN] [de.ex.cr.CreateFurnitureSeatsCompat/]: [CreateFurnitureSeatsCompat] Mod constructed
+[11:35:30] [modloading-worker-0/WARN] [co.yy.gr.GrappleMod/]: Tried to broadcast packet while no server was running.
