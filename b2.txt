@@ -107,3 +107,4 @@ espera 40
 foto ev_navio_fantasma_b
 grava nome=evento_navio_fantasma q=144 borrao=2 aquece=20 orb=60,52,10,58;35,42,7,56 alvo=navio:1 mais=0,7,0 curva=leve
 comoeu sableseas event stop
+sai
