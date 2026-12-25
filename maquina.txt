@@ -1,5 +1,5 @@
-Mem:           15983       12610         289          52        3480        3372
- 10:50:55 up 4 min,  0 users,  load average: 7.42, 3.21, 1.27
-[10:50:54] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=125, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:261(17): warning: `iris_entityInfo' used uninitialized'
-[10:50:54] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=126, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:265(17): warning: `iris_entityInfo' used uninitialized'
-[10:50:54] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=127, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:264(17): warning: `iris_entityInfo' used uninitialized'
+Mem:           15983       12941         320          52        3117        3041
+ 10:51:29 up 5 min,  0 users,  load average: 8.10, 3.79, 1.53
+[10:51:27] [Thread-52/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[10:51:27] [Thread-52/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[10:51:27] [Thread-52/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
