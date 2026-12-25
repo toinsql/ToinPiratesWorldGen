@@ -50,3 +50,8 @@
 [14:17:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok opcao dist 12
 [14:17:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
 [14:17:49] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.7 s | 24% IntegratedServer.saveEverything | 24% IntegratedServer.tickServer | 16% ListTag.write | 16% NbtIo.writeUnnamedTag | 16% StringTag.write | 16% LevelStorageSource$LevelStorageAccess.saveLevelData | 16% DelegateDataOutput.writeUTF | 16% NbtIo$StringFallbackDataOutput.writeUTF | 16% LevelStorageSource$LevelStorageAccess.saveDataTag | 16% NbtIo.writeCompressed | 16% NbtIo.write | 16% NbtIo.writeUnnamedTagWithFallback | 16% CompoundTag.write | 16% CompoundTag.writeNamedTag | 8% ServerLevel.save | 4% Encoder.encodeStart | 4% KeyDispatchCodec.encode | 4% FieldEncoder.encode | 4% ListCodec.encode | 4% MapCodec$MapCodecCodec.encode | 4% DimensionDataStorage.getDataFile | 4% MapCodec$2.encode | 4% SubLevelHoldingChunkMap.moveAndSaveSubLevel | 4% DimensionDataStorage.save | 4% Codec$4.encode | 4% Codec$1.encode
+[14:17:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[14:17:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 4 memoria usada 4401 MB, cena cpu 0 ms, tela 1280x720
+[14:17:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+[14:17:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok janela 1280 720
+[14:17:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1200
