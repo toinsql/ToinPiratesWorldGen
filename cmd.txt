@@ -1,0 +1,3 @@
+# Quem fica onde nas cenas finais, em blocos do galeao contados do canto do casco (proa = z 0). Lido por FbCast.
+# luz: cor r g b, quanto de luz vem do lado da camera, forca da sombra
+luz leme 1 .86 .72 .7 .5
