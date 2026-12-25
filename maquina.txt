@@ -1,5 +1,5 @@
-Mem:           15983       11687         287          52        4405        4295
- 12:49:32 up 9 min,  0 users,  load average: 7.77, 6.53, 3.12
+Mem:           15983       11685         289          52        4405        4297
+ 12:50:06 up 10 min,  0 users,  load average: 6.54, 6.37, 3.19
 [12:48:33] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
 [12:48:33] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:movement_speed'
 [12:48:33] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
