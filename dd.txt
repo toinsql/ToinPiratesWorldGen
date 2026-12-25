@@ -27,3 +27,28 @@ chao 650 0 2 15
 op give Toin minecraft:fishing_rod
 espera 20
 slot 0
+op give Toin minecraft:fishing_rod[enchantments={levels:{"minecraft:lure":3}}]
+vai 664 65 14
+espera 10
+olha -90 4
+ator eu pele f0dc22d8
+slot 1
+camera 1
+pesca 1
+espera 20
+tecla key.use
+espera 40
+pose orb=60,4,.6,50 alvo=eu
+espera 20
+foto pesca1
+eu
+espera 300
+foto pesca2
+espera 300
+hud 1
+pose orb=60,4,.6,50 alvo=eu tela=2
+espera 20
+foto pesca3
+espera 200
+foto pesca4
+bichos
