@@ -161,7 +161,7 @@ final class FbStage {
             var d = a.doll(); var s = a.spot(); float up = FbCast.hop(s, time);
             FbPose.hold(d.getUUID(), s.hop() > 0 && up < .12f ? "pe" : s.body(), a.arms());
             var item = FbCast.HOLDS.contains(a.arms()) ? HELD.get(d) : ItemStack.EMPTY; if (d.getMainHandItem() != item) d.setItemSlot(EquipmentSlot.MAINHAND, item);
-            stand(d, s.x(), s.y() + up, s.z(), s.yaw()); seen(d);
+            stand(d, s.x(), s.y() + up - (scene.equals("proa") ? .2 : 0), s.z(), s.yaw()); seen(d); // com a vela enrolada o gurupes e mais baixo que na cena gravada
             d.yHeadRot = d.yHeadRotO = s.yaw() + 5 * Mth.sin((time + (d.getUUID().hashCode() & 63)) * .04f);
         }
         // O timao do Sable Seas ja sabe por as maos de quem pilota nos punhos da roda.
