@@ -1,5 +1,5 @@
-Mem:           15983       10672         206          51        5500        5310
- 14:15:31 up 7 min,  0 users,  load average: 4.90, 1.93, 0.76
-[14:15:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[14:15:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[14:15:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15983       11176         856          51        4347        4806
+ 14:16:06 up 8 min,  0 users,  load average: 5.32, 2.35, 0.95
+[14:16:05] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[14:16:05] [Render thread/WARN] [minecraft/ShaderInstance]: Shader moonlight:text_alpha_color could not find uniform named FogShape in the specified shader program.
+[14:16:06] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
