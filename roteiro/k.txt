@@ -70,3 +70,19 @@ foto y1
 grava nome=proa4 q=134 fps=24 aquece=24 base=navio curva=reta de=4.4,12.0,8.4,206,4,66 ate=4.7,12.0,7.9,203,3.5,66 pontos=7,10,5.5;6.2,10,5;7.5,10,6;5.5,10,5;7.5,10,4.5
 espera 5
 navios
+cola 0
+vai 1300 90 1300
+espera 500
+comoeu sableseas ship spawn sableseas:galleon 60 -95
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0.3
+espera 30
+cola 1
+espera 30
+navios
+grava nome=frente2 q=134 fps=24 aquece=24 base=navio curva=reta de=8.8,11.9,4.6,12,4,64 ate=8.5,12.0,5.1,9,3.5,64 pontos=4.5,10,9;4.5,10,7.5;3.5,10,9;8,10,9;6,10,7
+espera 5
+navios
