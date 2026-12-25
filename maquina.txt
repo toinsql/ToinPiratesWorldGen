@@ -1,5 +1,5 @@
-Mem:           15700       12003         376          51        3708        3697
- 14:08:01 up 7 min,  0 users,  load average: 9.68, 5.53, 2.32
-[14:07:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 288/1160
-[14:07:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 312/1160
-[14:07:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 336/1160
+Mem:           15700       12047         246          51        3793        3652
+ 14:08:38 up 7 min,  0 users,  load average: 8.29, 5.68, 2.51
+[14:08:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 576/1160
+[14:08:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 600/1160
+[14:08:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 624/1160
