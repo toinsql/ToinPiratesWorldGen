@@ -1,5 +1,5 @@
-Mem:           15982        5942        2580          51        7854       10039
- 09:30:51 up 3 min,  0 users,  load average: 3.03, 1.41, 0.55
-[09:30:45] [Render thread/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
-[09:30:46] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Registering Visual Health reload listener
-[09:30:48] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: mod/punchy:resourcepacks/punchy, vanilla, mod_resources, mod/sodium, mod/almanac, mod/sodium_extra, mod/parcool_compat_addon, mod/openpartiesandclaims, mod/playeranimator, mod/aeronautics_bundled, mod/a
+Mem:           15982        9808         175          51        6394        6173
+ 09:31:30 up 3 min,  0 users,  load average: 4.84, 2.05, 0.80
+[09:31:29] [Worker-ResourceReload-0/WARN] [minecraft/SpriteContents]: Unused frames in sprite cataclysm_spellbooks:item/abyssal_upgrade_orb: [4]
+[09:31:30] [Worker-ResourceReload-0/WARN] [minecraft/SpriteLoader]: Texture create_abyss:block/geothermal/geothermal_deepslate with size 35x44 limits mip level from 2 to 0
+[09:31:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
