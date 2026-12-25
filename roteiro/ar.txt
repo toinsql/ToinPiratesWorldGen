@@ -29,5 +29,5 @@ espera 60
 foto c5
 espera 400
 reis 12
-espera 1350
+espera 40
 foto d1
