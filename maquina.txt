@@ -1,5 +1,5 @@
-Mem:           15982        9028         271          52        7078        6953
- 09:44:31 up 3 min,  0 users,  load average: 3.91, 1.68, 0.65
-[09:44:30] [Worker-ResourceReload-2/ERROR] [minecraft/Util]: Invalid path in pack: knavesneeds:textures/item/soulsweapons/translucent/translucent_sword BASE.png, ignoring
-[09:44:30] [Worker-ResourceReload-2/ERROR] [minecraft/Util]: Invalid path in pack: integrated_simply_swords:textures/item/knavesneeds/soulsweapons/translucent/translucent_sword TEST.png, ignoring
-[09:44:30] [Worker-ResourceReload-2/ERROR] [minecraft/Util]: Invalid path in pack: integrated_simply_swords:textures/item/knavesneeds/soulsweapons/translucent/translucent_sword BASE.png, ignoring
+Mem:           15982       10055         400          52        5923        5926
+ 09:45:11 up 4 min,  0 users,  load average: 4.86, 2.22, 0.88
+[09:45:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/chest.png-atlas
+[09:45:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[09:45:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
