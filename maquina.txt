@@ -1,5 +1,5 @@
-Mem:           15983        8753         271          51        7354        7229
- 10:49:08 up 3 min,  0 users,  load average: 2.98, 1.31, 0.50
-    minecraft:textures/atlas/blocks.png:create_shimmer:fluid/shimmer_flow
-[10:49:08] [Worker-ResourceReload-2/WARN] [minecraft/ModelManager]: Missing textures in model arsenal:iron_pitchfork#inventory:
-    minecraft:textures/atlas/blocks.png:arsenal:model/pitchfork/diamond_pitchfork
+Mem:           15983       11874         340          51        4164        4108
+ 10:49:45 up 3 min,  0 users,  load average: 4.16, 1.81, 0.70
+[10:49:44] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Cleaning up wound texture identifiers and asset cache
+[10:49:44] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loading wound texture identifiers for Visual Health
+[10:49:44] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loaded 18 wound texture identifiers across 5 damage types
