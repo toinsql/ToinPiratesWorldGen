@@ -1,0 +1,14 @@
+vivo
+cria 20261224
+dentro
+espera 100
+fecha
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamemode spectator Dev
+eu
+foto a01
+espera 200
+eu
+foto a02
