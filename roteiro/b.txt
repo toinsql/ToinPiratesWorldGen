@@ -234,3 +234,4 @@ foto u3
 pose base=navio navio=bf112b64 de=20481032.50,201.40,20483082.50,0.00,-10.00,70.00
 espera 12
 foto u4
+sai
