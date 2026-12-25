@@ -16,3 +16,14 @@ Desde 25/12/2026 as telas finais são cenas gravadas dentro do jogo, com o Photo
 | `tools/filme/monta.py` | Transforma uma gravação no par `.m1v` + `.txt` |
 
 Se um clipe não abrir, entra a foto do menu no lugar e o resto continua.
+
+## Dentro do jogo ou gravadas
+
+Quem administra escolhe, para todos do servidor: no menu de pausa ("Telas finais: no jogo" ou "gravadas") ou com `/floodborn telas jogo` e `/floodborn telas gravadas`. A escolha fica salva no mundo (`tpirateswg_telas_finais`) e começa em "no jogo".
+
+| Peça | O que faz |
+|---|---|
+| `FbStage` | Durante a abertura, monta o galeão (`cenas/galeao.nbt`) num pedaço de mar perto, só no jogo de quem assiste, põe as pessoas nele e acerta a hora do dia. No fim devolve cada bloco. As câmeras são as dos `.txt` das cenas gravadas |
+| `FbCastHull` | Na versão gravada, a forma do mesmo navio, sem cor, para o timão, o mastro e as grades taparem as pessoas |
+
+A abertura é sempre o clipe. Se não houver mar carregado por perto, ou se algo falhar, seguem as cenas gravadas. Na troca de cena, a que sai continua inteira na tela, com as pessoas, enquanto a próxima entra por cima.
