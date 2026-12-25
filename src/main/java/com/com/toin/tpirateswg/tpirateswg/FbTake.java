@@ -81,8 +81,18 @@ public final class FbTake {
         granted += n; TURN.release(n);
     }
     /** Leva quem filma junto com o navio, para ele nunca sair do alcance. */
-    static volatile boolean glued; private static int beat;
+    static volatile boolean glued, firm; static volatile double hold = Double.NaN; private static int beat;
     @SubscribeEvent static void follow(net.neoforged.neoforge.event.tick.LevelTickEvent.Post e) {
+        if (firm && e.getLevel() instanceof net.minecraft.server.level.ServerLevel f) {
+            // Segura o rumo do maior navio, para o sol ficar parado no quadro.
+            dev.ryanhcode.sable.sublevel.SubLevel b = null; double m = 0;
+            for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(f).getAllSubLevels()) { var z = sub.getPlot().getBoundingBox(); double v = (z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1); if (v > m) { m = v; b = sub; } }
+            if (b instanceof dev.ryanhcode.sable.sublevel.ServerSubLevel ship) {
+                var n = new Quaterniond(ship.logicalPose().orientation()).transform(new Vector3d(0, 0, -1)); double now = Math.atan2(n.x, n.z); if (Double.isNaN(hold)) hold = now;
+                double off = Math.IEEEremainder(hold - now, Math.PI * 2); var body = dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle.of(ship);
+                if (body != null) body.addLinearAndAngularVelocity(new Vector3d(), new Vector3d(0, Math.clamp(off, -.15, .15) - body.getAngularVelocity(new Vector3d()).y, 0));
+            }
+        }
         if (!glued || !(e.getLevel() instanceof net.minecraft.server.level.ServerLevel l) || l.players().isEmpty() || ++beat % 20 != 0) return;
         dev.ryanhcode.sable.sublevel.SubLevel best = null; double big = 0;
         for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var z = sub.getPlot().getBoundingBox(); double v = (z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1); if (v > big) { big = v; best = sub; } }
