@@ -1,5 +1,5 @@
-Mem:           15983       10860         980          52        4538        5122
- 10:53:09 up 4 min,  0 users,  load average: 5.97, 2.62, 1.05
-[10:53:08] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[10:53:08] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[10:53:09] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+Mem:           15983       11214         612          52        4553        4768
+ 10:53:46 up 5 min,  0 users,  load average: 8.38, 3.56, 1.42
+[10:53:42] [Render thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Got state for Dev: {disabled=true, disconnected=false, uuid=380df991-f603-344c-a090-369bad2a924a, name=Dev, group=null}
+[10:53:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok dentro 
+[10:53:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
