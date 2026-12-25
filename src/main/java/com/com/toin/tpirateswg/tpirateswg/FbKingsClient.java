@@ -197,7 +197,9 @@ final class FbKingsClient {
     }
     @SubscribeEvent static void before(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre e) {
         float now = t + e.getPartialTick().getGameTimeDeltaPartialTick(true); if (t < 0 || !onStage(now)) return;
-        int c = Math.max(1, cut(now)); FbStage.light(set(c).file); FbStage.people(actors(c), kings.stream().map(King::doll).toList(), set(c).file, now);
+        int c = Math.max(1, cut(now));
+        try { FbStage.light(set(c).file); FbStage.people(actors(c), kings.stream().map(King::doll).toList(), set(c).file, now); }
+        catch (RuntimeException x) { live = false; FbStage.close(); com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final dentro do jogo falhou; seguem as cenas gravadas", x); }
     }
     @SubscribeEvent(priority = EventPriority.LOW) static void fov(net.neoforged.neoforge.client.event.ViewportEvent.ComputeFov e) {
         float now = t + (float) e.getPartialTick(); if (t < 0 || !onStage(now)) return;

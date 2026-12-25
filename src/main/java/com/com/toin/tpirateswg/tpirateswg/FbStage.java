@@ -42,7 +42,8 @@ final class FbStage {
     private static final ArrayDeque<Put> TODO = new ArrayDeque<>();
     private static final Map<BlockPos, Put> BEFORE = new HashMap<>();
     private static final Map<String, float[][]> PATHS = new HashMap<>();
-    private static final Map<Player, ItemStack> HELD = new HashMap<>();
+    /** Por identidade: o jogo compara entidades pelo numero, e o numero muda aqui. */
+    private static final Map<Player, ItemStack> HELD = new java.util.IdentityHashMap<>();
     private static BlockPos base; private static ClientLevel where; private static BlockPos wheel;
     private static long clock = -1; private static float rain, thunder;
     private static TextureTarget still; private static boolean kept;
@@ -152,7 +153,7 @@ final class FbStage {
     /** Poe cada pessoa no seu lugar, no mundo de verdade; quem nao aparece nesta cena espera no porao. */
     static void people(List<FbCast.Actor> here, List<? extends Player> all, String scene, float time) {
         if (base == null || where == null) return;
-        for (var p : all) if (p != null && !HELD.containsKey(p)) { HELD.put(p, p.getMainHandItem().copy()); p.setId(-770_000 - HELD.size()); stand(p, 6.5, 1.2, 20, 0); where.addEntity(p); }
+        for (var p : all) if (p != null && !HELD.containsKey(p)) { p.setId(-770_000 - HELD.size()); HELD.put(p, p.getMainHandItem().copy()); stand(p, 6.5, 1.2, 20, 0); where.addEntity(p); }
         for (var p : all) if (p != null && here.stream().noneMatch(a -> a.doll() == p)) stand(p, 6.5, 1.2, 20, 0);
         for (var a : here) {
             var d = a.doll(); var s = a.spot(); float up = FbCast.hop(s, time);
