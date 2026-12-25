@@ -1,5 +1,5 @@
-Mem:           15700       12334         503          51        3249        3365
- 14:19:17 up 10 min,  0 users,  load average: 6.35, 4.34, 1.89
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
-	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+Mem:           15700       12334         502          51        3250        3365
+ 14:19:50 up 10 min,  0 users,  load average: 3.67, 3.89, 1.83
+	at java.base@21.0.13.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+
