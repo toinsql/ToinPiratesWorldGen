@@ -1,5 +1,5 @@
-Mem:           15983       10316         826          51        5237        5666
- 13:54:15 up 5 min,  0 users,  load average: 5.09, 2.61, 1.09
-[13:54:10] [Server thread/WARN] [mixin/]: Method overwrite conflict for removeIf in lithium.mixins.json:collections.chunk_tickets.SortedArraySetMixin from mod lithium, previously written by org.embeddedt.modernfix.common.mixin.bugfix.paper_chunk_patches.SortedArraySetMixin. Skipping method.
-[13:54:11] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[13:54:14] [Render thread/WARN] [minecraft/ShaderInstance]: Shader moonlight:text_alpha_color could not find uniform named FogShape in the specified shader program.
+Mem:           15983       10465         674          52        5239        5517
+ 13:54:48 up 6 min,  0 users,  load average: 6.41, 3.18, 1.33
+[13:54:47] [MicrophoneThread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Simple Voice Chat] Microfone indisponível
+[13:54:47] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Got state of Dev: {disabled=true, disconnected=false, uuid=380df991-f603-344c-a090-369bad2a924a, name=Dev, group=null}
+[13:54:47] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 78% EntityTickList.forEach | 78% ServerCommonPacketListenerImpl.localvar$gcm000$progressivestages$filterAdvancements | 78% Level.guardEntityTick | 78% AdvancementHider.filterUpdate | 
