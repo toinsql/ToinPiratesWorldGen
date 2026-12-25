@@ -1,5 +1,5 @@
-Mem:           15983       12620         228          53        3532        3362
- 11:03:06 up 8 min,  0 users,  load average: 6.82, 6.01, 2.94
-[11:03:02] [Server thread/INFO] [minecraft/MinecraftServer]: Você matou Pés de Pato
-[11:03:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=reis q=216 fps=24 aquece=24 base=navio curva=reta de=6.5,9.1,26.9,0,4,50
-[11:03:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+Mem:           15983       12656         220          53        3503        3326
+ 11:03:42 up 9 min,  0 users,  load average: 6.23, 5.96, 3.06
+[11:03:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 0/216
+[11:03:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 24/216
+[11:03:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 48/216
