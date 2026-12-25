@@ -140,6 +140,8 @@ final class FbRemoteQa {
             case "ator" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { FbAtor.order(s, v); } catch (Throwable x) { log("FALHA ator " + v + " " + x + " " + (x.getCause() == null ? "" : x.getCause() + " " + x.getCause().getStackTrace()[0])); } }); }
             case "chegada" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); FbPerson.of(me).d.remove("acordou"); me.setOnGround(true); FbArrival.wake(me); }); }
             case "pesca" -> FbFishPilot.on = v.equals("1");
+            // peixe TIPO [QUALIDADE] [item]: comeca o minigame na hora, com esse desafio.
+            case "peixe" -> { var a = v.split(" "); var s = mc.getSingleplayerServer(); s.execute(() -> { try { FbFishPilot.start(s.getPlayerList().getPlayers().getFirst(), a[0], a.length > 1 ? a[1] : "SHINING", a.length > 2 ? a[2] : "minecraft:salmon"); } catch (Throwable x) { log("FALHA peixe " + x + " " + x.getCause()); } }); }
             case "fisga" -> { quick = true; long end = System.nanoTime() + 240_000_000_000L; until = () -> { held = 0; return FbFishPilot.said.startsWith(v.isEmpty() ? "REEL" : v) || System.nanoTime() > end; }; }
             case "procurados" -> FbNet.up("mural");
             case "cego" -> mc.noRender = v.equals("1");

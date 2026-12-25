@@ -55,5 +55,9 @@ public final class FbFishPilot {
     }
 
     private static void tell(String s) { String k = s.split(" ")[0]; if (!k.equals(said)) { said = k; FbRemoteQa.log("pesca " + s); } }
+    static void start(net.minecraft.server.level.ServerPlayer p, String kind, String quality, String item) throws Exception {
+        var c = Class.forName("br.com.toin.reelandripple.fishing.ServerFishingManager"); var fish = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(item)));
+        for (var m : c.getMethods()) if (m.getName().equals("startDebugSession") && m.getParameterCount() == 5) { var t = m.getParameterTypes(); m.invoke(c.getField("INSTANCE").get(null), p, t[1].getField(kind).get(null), fish, 1.4, t[4].getField(quality).get(null)); }
+    }
     private FbFishPilot() {}
 }
