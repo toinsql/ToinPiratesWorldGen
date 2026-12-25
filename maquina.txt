@@ -1,5 +1,5 @@
-Mem:           15983       11977         957          52        3445        4005
- 10:50:19 up 4 min,  0 users,  load average: 5.70, 2.43, 0.95
-[10:50:18] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
-[10:50:18] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
-[10:50:19] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:8339bb64] logged in with entity id 1813 at (652.5, 67.0, 2.5)
+Mem:           15983       12610         289          52        3480        3372
+ 10:50:55 up 4 min,  0 users,  load average: 7.42, 3.21, 1.27
+[10:50:54] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=125, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:261(17): warning: `iris_entityInfo' used uninitialized'
+[10:50:54] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=126, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:265(17): warning: `iris_entityInfo' used uninitialized'
+[10:50:54] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=127, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:264(17): warning: `iris_entityInfo' used uninitialized'
