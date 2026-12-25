@@ -1,5 +1,5 @@
-Mem:           15983       11897         532          52        3950        4085
- 13:35:53 up 6 min,  0 users,  load average: 11.01, 5.96, 2.52
-[13:35:31] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
-[13:35:31] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:movement_speed'
-[13:35:31] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
+Mem:           15983       11905         517          52        3957        4077
+ 13:36:26 up 7 min,  0 users,  load average: 9.77, 6.17, 2.70
+[13:36:01] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: 480, 33, 391)
+[13:36:01] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_2_pool (Jigsaw block location: 474, 33, 384)
+[13:36:01] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 466, 33, 391)
