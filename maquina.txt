@@ -1,5 +1,5 @@
-Mem:           15700        5386        2800          51        7900       10313
- 10:07:26 up 4 min,  0 users,  load average: 2.22, 0.87, 0.34
-[10:07:25] [modloading-worker-0/WARN] [dynamic_fps/]: Dynamic FPS config missing or corrupted! Using defaults.
-[10:07:26] [modloading-worker-0/WARN] [Supplementaries/]: Dye color white produced diffuse color -1 (white), this should never happen
-[10:07:26] [modloading-worker-0/WARN] [mixin/]: Method overwrite conflict for getChildren in accessories-common.mixins.json:client.ModelPartAccessor from mod accessories, previously written by io.github.kosmx.bendylib.mixin.IModelPartMixin. Skipping method.
+Mem:           15700        7742         413          51        7932        7958
+ 10:08:00 up 4 min,  0 users,  load average: 3.30, 1.30, 0.50
+[10:07:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[10:07:59] [Worker-ResourceReload-0/WARN] [minecraft/BlockModel]: Found 'parent' loop while loading model 'aces_spell_utils:item/example_gun' in chain: aces_spell_utils:item/example_gun -> aces_spell_utils:item/example_gun
+[10:08:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
