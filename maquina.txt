@@ -1,5 +1,5 @@
-Mem:           15982        4788        3753          48        7833       11193
- 09:43:56 up 3 min,  0 users,  load average: 3.41, 1.19, 0.44
-[09:43:54] [pool-6-thread-1/WARN] [mixin/]: Mixin alexscaves.mixins.json:SwampHutPieceMixin from mod alexscaves has multiple constructors, <init>(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePieceType;IIIIIILnet/minecraft/core/Direction;)V was selected
-
-[09:43:54] [pool-6-thread-1/INFO] [minecraft/Bootstrap]: Vanilla bootstrap took 4927 milliseconds
+Mem:           15982        6620        1872          51        7885        9361
+ 09:44:28 up 3 min,  0 users,  load average: 3.54, 1.48, 0.57
+[09:44:25] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: mod/punchy:resourcepacks/punchy, vanilla, mod_resources, mod/sodium, mod/almanac, mod/sodium_extra, mod/parcool_compat_addon, mod/openpartiesandclaims, mod/playeranimator, mod/aeronautics_bundled, mod/a
+[09:44:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vivo 
+[09:44:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
