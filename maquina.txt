@@ -1,5 +1,5 @@
-Mem:           15983       12416         255          52        3708        3566
- 11:00:10 up 5 min,  0 users,  load average: 8.40, 4.50, 1.87
-[11:00:07] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Pedreiro'/2269, l='ClientLevel', x=1319.66, y=67.93, z=1349.25] died, message: 'Pedreiro morreu'
-[11:00:07] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Pedreiro'/2266, l='ClientLevel', x=1316.29, y=67.48, z=1351.41] died, message: 'Pedreiro morreu'
-[11:00:07] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Ferreiro de armas'/2263, l='ClientLevel', x=1314.42, y=64.51, z=1351.39] died, message: 'Ferreiro de armas morreu'
+Mem:           15983       12526         233          52        3620        3456
+ 11:00:52 up 6 min,  0 users,  load average: 8.69, 5.09, 2.19
+[11:00:49] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
+[11:00:49] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
+[11:00:49] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
