@@ -116,3 +116,61 @@ ator Beto estilo common
 espera 130
 em 0 ator Beto estilo awakened
 grava nome=despertar_akker q=168 borrao=2 aquece=20 orb=-30,3.6,-.6,62;20,6,.5,54 alvo=Beto quadro=.5,.62 curva=leve mais=0,.2,0
+ator Ana some
+ator Beto some
+espera 10
+op time set 8300
+ator Ravi nasce 17590 chao 2 0 3b9031d2
+ator Lia nasce 17590 chao 14 180 bd994672
+ator Ravi imortal 1
+ator Lia imortal 1
+ator Ravi kit enxada
+ator Lia kit santoryu
+espera 20
+ator Ravi estilo common
+ator Lia estilo common
+ator Ravi olha Lia
+ator Lia olha Ravi
+espera 130
+pose k=17583,67.4,8,0,0,50 alvo=Ravi|Lia
+espera 40
+foto duelo3
+em -8 ator Ravi corre 17590 6.6
+em -8 ator Lia corre 17590 9.4
+em 6 ator Ravi olha Lia
+em 6 ator Lia olha Ravi
+em 9 ator Lia basico
+em 13 ator Ravi basico
+em 21 ator Lia basico
+em 25 ator Ravi basico
+em 33 ator Lia basico
+em 38 ator Ravi golpe enxada 2
+em 50 ator Lia golpe santoryu 2
+em 66 ator Ravi basico
+em 72 ator Lia basico
+em 80 ator Ravi basico
+grava nome=duelo_perfil q=126 borrao=3 aquece=12 k=17580.5,66.9,3,0,0,46;17583.5,67.2,8.5,0,0,42;17585,67.6,12.5,0,0,44 alvo=Ravi|Lia quadro=.5,.6 curva=leve mao=.7
+espera 60
+ator Ravi lugar 17590 chao 3 0
+ator Lia lugar 17590 chao 13 180
+ator Ravi olha Lia
+ator Lia olha Ravi
+espera 60
+em 0 ator Lia golpe santoryu 1
+em 20 ator Ravi basico
+em 26 ator Lia basico
+em 36 ator Lia basico
+em 40 ator Ravi golpe enxada 3
+em 62 ator Lia basico
+em 74 ator Lia basico
+grava nome=duelo_investida q=120 borrao=3 aquece=12 k=17588.6,67.5,-1.5,0,0,52;17587.6,67.3,.5,0,0,48 alvo=Lia|Ravi quadro=.42,.58,.5,.58 curva=leve mao=.8
+espera 60
+ator Ravi lugar 17590 chao 3 0
+ator Lia lugar 17590 chao 13 180
+ator Lia olha Ravi
+ator Ravi olha Lia
+espera 60
+em 4 ator Lia golpe santoryu 3
+em 26 ator Ravi guarda 1
+em 90 ator Ravi guarda 0
+grava nome=duelo_vendaval_sol q=138 borrao=3 aquece=16 k=17584,66.6,16,0,0,54;17586,67.4,18.5,0,0,50 alvo=Lia|Ravi quadro=.5,.62 curva=leve mao=.6
