@@ -56,3 +56,13 @@ foto a5
 pose base=navio de=2.6,9.3,35.2,-150,2,65
 espera 12
 foto a6
+fecha
+espera 5
+fecha
+espera 400
+comoeu sableseas ship spawn sableseas:galleon 60 -115
+espera 120
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+navios
