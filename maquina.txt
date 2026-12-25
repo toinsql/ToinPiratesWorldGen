@@ -1,5 +1,5 @@
-Mem:           15983        7276        1072          51        8030        8706
- 10:57:24 up 3 min,  0 users,  load average: 3.60, 1.53, 0.59
-[10:57:23] [Worker-ResourceReload-0/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite corgilib:alert frame 2: 2
-[10:57:24] [Worker-ResourceReload-1/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite simplymore:item/uniques/stasis frame 236: 31
-[10:57:24] [Worker-ResourceReload-1/WARN] [minecraft/SpriteContents]: Unused frames in sprite relics:item/springy_boot_flawless: [21, 22, 23, 24, 25]
+Mem:           15983        9747         277          51        6354        6235
+ 10:58:02 up 3 min,  0 users,  load average: 5.16, 2.22, 0.86
+[10:58:02] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Cleaning up wound texture identifiers and asset cache
+[10:58:02] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loading wound texture identifiers for Visual Health
+[10:58:02] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loaded 18 wound texture identifiers across 5 damage types
