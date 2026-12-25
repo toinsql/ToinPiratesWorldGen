@@ -217,3 +217,6 @@
 [09:30:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme teste 24/30
 [09:30:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | estado fps 1 mspt 285.79846 chunks 3983 entidades 134 em BlockPos{x=1300, y=90, z=1300} chao Block{minecraft:air} vida 20.0 [minecraft:item=63, seadwellers:mermorph=36, minecraft:tropical_fish=18, artifacts:mimic=7, minecraft:skeleton=4, minecraft:villager=3, create:super_glue=1, minecraft:player=1, minecraft:turtle=1]
 [09:30:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok estado 
+[09:31:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto m1
+[09:31:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[09:31:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto m2
