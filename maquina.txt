@@ -1,5 +1,5 @@
-Mem:           15983       12339         271          52        3769        3643
- 10:00:37 up 9 min,  0 users,  load average: 6.24, 5.88, 2.99
-[10:00:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora 120/192
-[10:00:12] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.8 s | 100% IntegratedServer.tickServer | 96% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% SubLevelPhysicsSystem.tick | 3% SubLevelContainer.tick | 3% ReferenceArrayList.forEach | 3% RapierPhysicsP
-[10:00:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora 144/192
+Mem:           15983       12347        1170          53        2862        3635
+ 10:02:02 up 10 min,  0 users,  load average: 11.16, 7.48, 3.80
+[10:01:50] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
+[10:01:50] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
+[10:01:50] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
