@@ -1,5 +1,5 @@
-Mem:           15983        4682        3843          48        7850       11300
- 09:35:59 up 3 min,  0 users,  load average: 2.63, 1.18, 0.46
-[09:35:58] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
-[09:35:59] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.3+5
-[09:35:59] [ForkJoinPool.commonPool-worker-1/WARN] [Iris/]: [Iris Update Check] This version doesn't have an update index, skipping.
+Mem:           15983        5929        2551          52        7898       10053
+ 09:36:32 up 3 min,  0 users,  load average: 3.36, 1.51, 0.60
+[09:36:31] [Worker-ResourceReload-0/WARN] [de.ex.cr.CreateFurnitureSeatsCompat/]: [CreateFurnitureSeatsCompat] Common setup start
+[09:36:32] [Worker-ResourceReload-0/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.1.05.hex, loading
+[09:36:32] [Worker-ResourceReload-0/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-15.1.05.hex, loading
