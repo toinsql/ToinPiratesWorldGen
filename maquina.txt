@@ -1,5 +1,5 @@
-Mem:           15983       11815         797          55        3770        4167
- 17:44:07 up  3:45,  0 users,  load average: 5.96, 6.56, 6.47
+Mem:           15983       11807         805          55        3770        4175
+ 17:44:41 up  3:45,  0 users,  load average: 6.54, 6.65, 6.51
 [17:02:20] [Sound engine/WARN] [mojang/Library]: Maximum sound pool size 247 reached
 [17:02:20] [Render thread/WARN] [minecraft/SoundEngine]: Failed to create new sound handle
 [17:17:05] [iron431-patreon-service/ERROR] [io.re.ir.IronsLib/]: Failed to handle Data response: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
