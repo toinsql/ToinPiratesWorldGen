@@ -208,3 +208,35 @@ superDuperVanilla.zip
 297:  #define STARS_COVERAGE 0.50 // [0.00 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.10 0.11 0.12 0.13 0.14 0.15 0.16 0.17 0.18 0.19 0.20 0.21 0.
 302:  #define GALAXY_INTENSITY 1.00 // [0.00 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.10 0.11 0.12 0.13 0.14 0.15 0.16 0.17 0.18 0.19 0.20 0.21 
 309:  #define OVERWORLD_FOG_INTENSITY 1.00 // [0.00 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.10 0.11 0.12 0.13 0.14 0.15 0.16 0.17 0.18 0.19 0.2
+==H
+[09:20:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:20:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
+[09:22:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:22:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Regra do jogo sendCommandFeedback alterada para true]
+[09:22:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
+[09:22:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:22:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
+[09:22:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:22:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
+[09:24:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:24:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
+[09:24:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:24:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Falta mar fundo e aberto por aqui
+[09:25:57] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship info
+[09:25:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Nenhum navio com tripulação carregado
+sable-client.toml
+sable-common.toml
+sable-server.toml
+sable_beyond
+sabledramaticimpact-common.toml
+sablejade-client.toml
+sableseas-client.toml
+sableseas-common.toml
+sableseas-crew.toml
+sableseas-giants.toml
+sableseas-qualidade.toml
+sableseas-server.toml
+sableseas-surf-client.toml
+sableseas-surf.toml
+sableseas-water-client.toml
+sableseas-water.toml
