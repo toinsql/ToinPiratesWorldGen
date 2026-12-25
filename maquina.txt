@@ -1,5 +1,5 @@
-Mem:           15983       10389         789          52        5200        5593
- 10:30:41 up 8 min,  0 users,  load average: 5.95, 2.85, 1.22
-[10:30:41] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[10:30:41] [Render thread/WARN] [minecraft/ShaderInstance]: Shader relics:reveal_panel could not find uniform named ColorModulator in the specified shader program.
-[10:30:41] [Render thread/WARN] [minecraft/ShaderInstance]: Shader relics:reveal_panel could not find uniform named color in the specified shader program.
+Mem:           15983       10645         530          52        5203        5337
+ 10:31:16 up 9 min,  0 users,  load average: 6.72, 3.37, 1.46
+[10:31:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=63, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='10:2(56): warning: `flw_vertexNormal' used uninitialized'
+[10:31:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=64, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='10:6(47): warning: `flw_vertexLight' used uninitialized'
+[10:31:16] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/carryon is slow: 309 microseconds a call on average, over four times its budget of 50
