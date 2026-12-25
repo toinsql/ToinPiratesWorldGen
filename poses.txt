@@ -25,7 +25,7 @@ Pulando de braços abertos | Foto em grupo, atrás | perto | 6.5 7 32.4 180 pula
 Pulo em estrela | Foto em grupo, atrás | perto | 6.5 7 32.4 180 estrela alto 1.1 0 8
 Pulo com o punho no alto | Foto em grupo, atrás | perto | 6.5 7 32.4 180 pula punho 1.05 0 0
 Braços abertos | Reserva, ainda sem uso | perto | 6.5 7 31.9 180 firme asas 0 0 1
-Mão atrás da cabeça | Reserva, ainda sem uso | perto | 6.5 7 31.9 180 pe cabeca 0 0 3
+Mão na cabeça | Reserva, ainda sem uso | perto | 6.5 7 31.9 180 pe cabeca 0 0 3
 Apontando pra frente | Reserva, ainda sem uso | perto | 6.5 7 31.9 180 firme aponta 0 0 7
 Sentado de pernas esticadas | Reserva, ainda sem uso | perto | 6.5 7 31.6 180 senta apoia 0 0 9
 Deitado de lado | Reserva, ainda sem uso | perto | 6.5 7 31.5 180 deita pe 0 0 4
