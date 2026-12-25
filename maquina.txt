@@ -1,5 +1,5 @@
-Mem:           15983       12652         167          52        3560        3330
- 11:02:53 up 8 min,  0 users,  load average: 10.98, 6.87, 3.16
-[11:02:50] [worldgen/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-330, y=91, z=30}
-[11:02:50] [worldgen/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-328, y=86, z=25}
-[11:02:50] [worldgen/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: BlockPos{x=-332, y=86, z=25}
+Mem:           15983       12731         161          52        3487        3251
+ 11:03:30 up 9 min,  0 users,  load average: 9.19, 6.92, 3.32
+[11:03:05] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2167ms or 43 ticks behind
+[11:03:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme 0/142
+[11:03:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme 24/142
