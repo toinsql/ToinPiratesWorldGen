@@ -1,5 +1,5 @@
-Mem:           15983       10528         178          52        5673        5454
- 13:26:13 up 5 min,  0 users,  load average: 4.71, 2.11, 0.87
-[13:26:12] [Worker-ResourceReload-2/WARN] [minecraft/ModelManager]: Missing textures in model arsenal:iron_pitchfork#inventory:
-    minecraft:textures/atlas/blocks.png:arsenal:model/pitchfork/diamond_pitchfork
-[13:26:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15983       10193        1368          52        4826        5789
+ 13:26:48 up 6 min,  0 users,  load average: 6.32, 2.77, 1.13
+   You can disable this message in NeoForge's common config by setting `logLegacyTagWarnings` to "SILENCED" or see individual tags with "DEV_VERBOSE".
+
+[13:26:48] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 16630 ms
