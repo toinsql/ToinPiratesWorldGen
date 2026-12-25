@@ -248,8 +248,10 @@ final class FbKingsClient {
                 feet(g, s[0], s[1], s[2] * shrink, rise * a);
                 model(g, k, s[0], s[1], s[2] * shrink, (s[0] - w / 2f) / w * -46, Set.REIS.light);
                 float wide = Math.max(1, FbDraw.width(k.name, FbDraw.BOOK));
-                if (row == 0) FbDraw.center(g, k.name, FbDraw.BOOK, s[0], Math.min(h - 12, s[1] + 5), Math.min(1, Math.max(step, 60) * .95f / wide), 0xFFF0D0, in * rise, true);
-                else FbDraw.center(g, k.name, FbDraw.BOOK, s[0], s[1] - s[2] * shrink * 2.25f, Math.min(.9f, Math.max(step, 60) * .95f / wide), 0xFFF0D0, in * rise, true);
+// Fila apertada: os nomes se revezam em duas alturas, para nenhum cobrir o vizinho.
+                boolean tight = m > 1 && step < 62; float room = tight ? step * 1.9f : Math.max(step, 60) * .95f, off = tight && i % 2 == 1 ? 9 : 0;
+                if (row == 0) FbDraw.center(g, k.name, FbDraw.BOOK, s[0], Math.min(h - (tight ? 20 : 12), s[1] + 4) + off, Math.min(tight ? .85f : 1, room / wide), 0xFFF0D0, in * rise, true);
+                else FbDraw.center(g, k.name, FbDraw.BOOK, s[0], s[1] - s[2] * shrink * 2.25f - off, Math.min(tight ? .8f : .9f, room / wide), 0xFFF0D0, in * rise, true);
             }
         }
         fall(g, w, h, .42f, .5f * in);
