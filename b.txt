@@ -1,0 +1,31 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 600
+fecha
+ilhas
+op time set 119600
+opcao dist 16
+vai 1300 90 1300
+pronto 10 300
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 100
+navios
+eu
+foto t0
