@@ -12,3 +12,25 @@ foto a01
 espera 200
 eu
 foto a02
+opcao dist 10
+opcao part 0
+vai 520 90 0
+espera 100
+eu
+op time set 23200
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 60
+navios
+pose de=560,95,30,90,15,70
+espera 20
+foto b01
+pose de=460,74,40,-135,2,60
+espera 10
+foto b02
+shader photon
+espera 40
+foto b03
+pose de=520,80,60,180,5,60
+espera 20
+foto b04
+eu
