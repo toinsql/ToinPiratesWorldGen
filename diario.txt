@@ -134,3 +134,4 @@
 [09:44:55] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.8 s | 100% IntegratedServer.tickServer | 97% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% SubLevelPhysicsSystem.tick | 2% SubLevelContainer.tick | 2% ReferenceArrayList.forEach | 2% Rapier3D.tick | 2% ServerLevel.handler$hol000$sable$tickPlotContainer | 2% ServerSubLevelContainer.tick | 2% ServerLevel.tick | 2% RapierPhysicsPipeline.prePhysicsTicks | 2% SubLevelPhysicsSystem.tickPipelinePhysics
 [09:45:05] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 0/132
 [09:45:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 24/132
+[09:45:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 48/132
