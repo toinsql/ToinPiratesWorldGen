@@ -1,3 +1,8 @@
+**24/12/2026, 21:15 · SEGUNDA RODADA DE OTIMIZAÇÃO.** Pedido do autor: 60 quadros estáveis o tempo todo em PC mais fraco que o dele, sem quebrar nada, tudo no GitHub, com continuação na nuvem se não terminasse até 21:30.
+- `codex/principal-ceu-inferno`: pegadas presas ao mundo e tela Gráficos do mod, provadas (ver PROGRESS.md).
+- `codex/otimizacao-60`: otimização em andamento. Ler [NUVEM.md](NUVEM.md) e o relatório de lá antes de continuar.
+- **Falta:** terminar a meta, juntar as duas branches (conflito esperado em `FbJetsClient`, manter a conta nova dentro de `FbInk.view/unview`, e em `FbRemoteQa`), prova final no computador do autor e, só com ordem dele, instalar e publicar.
+
 **24/12/2026 · FECHAMENTO · JAR `2134f9e` instalado na instância do autor às 15:14, pacote `2026.12.24-1814` PUBLICADO às 17:19 por ordem do autor.** Arquivos anteriores da instância em `F:/Minecraft/PiratesWorldGen/release/instancia-antes-2412/`.
 - **Antes de instalar ou publicar:** testar com a pasta `config` e o `options.txt` da instância do autor. `tmp-principal/real/config` já é essa cópia; os ajustes de teste ficaram em `config_teste` e `options_teste.txt`. Dois defeitos só apareceram assim (ModernFix `dynamic_resources` e ServerCore `prevent-moving-into-unloaded-chunks`).
 - **Medir ilha:** olhar a foto antes de aceitar o número. Mar vazio rende mais de 200 quadros. A ordem `vila` não espera o terreno nascer.

@@ -1,0 +1,72 @@
+abre principal
+dentro
+shader 0
+opcao dist 6
+op gamemode creative Dev
+op time set 5000
+cmd pirates clima limpo 30
+cmd tp @s ~ 120 ~
+espera 10
+op execute at Dev run fill ~-14 ~-1 ~-14 ~14 ~-1 ~14 sand
+op execute at Dev run fill ~-14 ~ ~-14 ~14 ~4 ~14 air
+op gamemode survival Dev
+cmd tp @s ~ ~1 ~
+espera 60
+opcoes
+espera 5
+foto q_opcoes
+fecha
+olha 90 10
+tecla key.forward 1
+espera 45
+tecla key.forward 0
+espera 4
+olha -90 40
+espera 4
+foto q_peg0
+olha -60 40
+espera 4
+foto q_peg1
+olha -120 60
+espera 4
+foto q_peg2
+espera 60
+op gamemode creative Dev
+pilares 1
+jato 20
+foto q_jato0
+olha 40 -10
+espera 4
+foto q_jato1
+olha 0 -10
+espera 4
+foto q_jato2
+op gamemode survival Dev
+op effect give Dev resistance infinite 10 true
+op effect give Dev saturation infinite 1 true
+slot 8
+teste divindade
+cena despertar
+semcena
+segue 2
+recua 20
+espera 10
+livre
+golpe ERUPCAO
+espera 10
+foto q_div0
+olha 60 35
+espera 3
+foto q_div1
+olha 100 35
+espera 3
+foto q_div2
+espera 40
+golpe LANCAS
+espera 12
+foto q_div3
+olha 140 35
+espera 3
+foto q_div4
+deus
+sai

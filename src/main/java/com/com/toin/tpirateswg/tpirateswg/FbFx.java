@@ -286,6 +286,8 @@ final class FbFx {
     private static BufferBuilder begin(String tex) { RenderSystem.setShaderTexture(0, FbDraw.art(tex)); return Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR); }
     private static void end(BufferBuilder b) { var m = b.build(); if (m != null) BufferUploader.drawWithShader(m); }
 
+    static String steps() { var p = PRINTS.peekLast(); return PRINTS.size() + " pegadas" + (p == null ? "" : ", a ultima em " + p.at); }
+
     private static void prints(float now, float partial) {
         var b = begin("pegada");
         var level = Minecraft.getInstance().level;
