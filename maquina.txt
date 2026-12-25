@@ -1,5 +1,5 @@
-Mem:           15983       10370         962          51        5045        5612
- 14:05:59 up 6 min,  0 users,  load average: 5.99, 3.24, 1.38
-[14:05:58] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for regions_unexplored:dry_bushland biome! Mobs should be added to biomes under the same mob category that the mob was
-[14:05:58] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for regions_unexplored:dry_bushland biome! Mobs should be added to biomes under the same mob category that the mob was
-[14:05:58] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for biomesoplenty:dryland biome! Mobs should be added to biomes under the same mob category that the mob was registere
+Mem:           15983       11119         210          52        5049        4863
+ 14:06:31 up 7 min,  0 users,  load average: 7.64, 3.95, 1.69
+[14:06:31] [Server thread/ERROR] [de.ry.sa.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_step
+[14:06:31] [Server thread/ERROR] [de.ry.sa.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_catwalk
+[14:06:31] [Worker-Main-3/WARN] [co.co.to.tp.tp.SmpModels/]: SMP missing private structure library smp-structures/reino.nbt
