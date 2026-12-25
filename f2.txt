@@ -32,3 +32,4 @@ ator eu pele f0dc22d8
 espera 40
 em 0 chegada
 grava nome=intro_praia_original q=530 borrao=2 aquece=6 tela=1 de=0,0,0,0,0,60
+sai
