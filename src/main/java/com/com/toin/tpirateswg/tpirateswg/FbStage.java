@@ -57,15 +57,15 @@ final class FbStage {
     /** Escolhe um pedaco de mar carregado perto da pessoa e poe o navio na fila. Falso: melhor usar as cenas gravadas. */
     static boolean raise() {
         clear();
-        var mc = Minecraft.getInstance(); var l = mc.level; if (l == null || mc.player == null || l.dimension() != Level.OVERWORLD) return false;
+        var mc = Minecraft.getInstance(); var l = mc.level; if (l == null || mc.player == null || l.dimension() != Level.OVERWORLD) { why("fora do mar"); return false; }
         CompoundTag ship;
         try (var in = mc.getResourceManager().open(ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "cenas/galeao.nbt"))) { ship = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()); }
         catch (java.io.IOException | RuntimeException e) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] sem navio para a tela final: {}", e.toString()); return false; }
         var size = ship.getList("size", 3); int sx = size.getInt(0), sy = size.getInt(1), sz = size.getInt(2);
-        var at = place(l, mc.player.blockPosition(), sx, sz, mc.options.getEffectiveRenderDistance() * 16); if (at == null) return false;
+        var at = place(l, mc.player.blockPosition(), sx, sz, mc.options.getEffectiveRenderDistance() * 16); if (at == null) { why("sem mar livre carregado"); return false; }
         var blocks = l.holderLookup(Registries.BLOCK); var kinds = new ArrayList<BlockState>(); int lost = 0;
         for (var p : ship.getList("palette", 10)) { var c = (CompoundTag) p; var s = NbtUtils.readBlockState(blocks, c); if (s.isAir() && !c.getString("Name").endsWith("air")) lost++; kinds.add(s); }
-        if (lost > 6) return false; // sem os mods do navio nao ha cenario
+        if (lost > 6) { why(lost + " blocos do navio nao existem aqui"); return false; }
         var full = new HashMap<BlockPos, Put>();
         for (var b : ship.getList("blocks", 10)) { var c = (CompoundTag) b; var p = c.getList("pos", 3); var pos = at.offset(p.getInt(0), p.getInt(1), p.getInt(2)); var s = kinds.get(c.getInt("state")); if (!s.isAir()) full.put(pos, new Put(pos, s, c.contains("nbt") ? c.getCompound("nbt") : null)); if (s.getBlock().getDescriptionId().endsWith("deck_wheel")) wheel = pos; }
         // Em volta fica so mar e ceu, mesmo que ali houvesse outra coisa.
@@ -79,8 +79,10 @@ final class FbStage {
         base = at; where = l; return true;
     }
 
+    private static void why(String s) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final dentro do jogo: {}; vao as cenas gravadas", s); }
+
     private static BlockPos place(ClientLevel l, BlockPos me, int sx, int sz, int far) {
-        int y = l.getSeaLevel() - DRAFT; BlockPos best = null; double least = 260;
+        int y = l.getSeaLevel() - DRAFT; BlockPos best = null; double least = 1500;
         for (int r = 48; r <= Math.max(48, far - 48) && r <= 112; r += 16) for (int k = 0; k < 16; k++) {
             int x = me.getX() + (int) (r * Math.cos(k * Math.PI / 8)) - sx / 2, z = me.getZ() + (int) (r * Math.sin(k * Math.PI / 8)) - sz / 2;
             double cost = r * .15; boolean loaded = true;
@@ -92,6 +94,7 @@ final class FbStage {
             }
             if (loaded && cost < least) { least = cost; best = new BlockPos(x, y, z); }
         }
+        com.mojang.logging.LogUtils.getLogger().info("[floodborn] tela final: navio em {}, custo {}", best, least);
         return best;
     }
 
