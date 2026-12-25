@@ -1,5 +1,5 @@
-Mem:           15983       12344        1166          53        2869        3638
- 10:02:35 up 11 min,  0 users,  load average: 10.08, 7.57, 3.95
-[10:01:50] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
-[10:01:50] [worldgen/ERROR] [minecraft/SignBlockEntity]: Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a json array: null; Second: Not a JSON object: null; Failed to parse either. First: Failed to parse either. First: Not a string: null; Second: Not a 
-[10:02:07] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: create_structures:grotten/ent (Jigsaw block location: 841, 26, 1735)
+Mem:           15983       12288        1218          53        2873        3694
+ 10:03:11 up 11 min,  0 users,  load average: 9.86, 7.77, 4.15
+[10:02:45] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 1975, 33, 1294)
+[10:02:45] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 1970, 33, 1287)
+[10:02:45] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_2_pool (Jigsaw block location: 1978, 33, 1280)
