@@ -1,0 +1,111 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 20
+op time set 3000
+vai -17472 190 -303
+espera 10
+pronto 17 240
+pose k=-17472,190,-303,0,0,70 alvo=-17561,79,-58
+pronto 17 90
+espera 6
+foto ilha_do_japao_1
+vai -17813 102 9
+espera 10
+pronto 17 240
+pose k=-17813,102,9,0,0,65 alvo=-17561,84,-58
+pronto 17 90
+espera 6
+foto ilha_do_japao_2
+op time set 3000
+vai 31044 190 -4658
+espera 10
+pronto 17 240
+pose k=31044,190,-4658,0,0,70 alvo=30955,79,-4413
+pronto 17 90
+espera 6
+foto ilha_dos_moinhos_1
+vai 30703 102 -4346
+espera 10
+pronto 17 240
+pose k=30703,102,-4346,0,0,65 alvo=30955,84,-4413
+pronto 17 90
+espera 6
+foto ilha_dos_moinhos_2
+op time set 3000
+vai -13191 190 21763
+espera 10
+pronto 17 240
+pose k=-13191,190,21763,0,0,70 alvo=-13280,79,22008
+pronto 17 90
+espera 6
+foto cidade_de_ouro_1
+vai -13532 102 22075
+espera 10
+pronto 17 240
+pose k=-13532,102,22075,0,0,65 alvo=-13280,84,22008
+pronto 17 90
+espera 6
+foto cidade_de_ouro_2
+op time set 3000
+vai 22233 190 -210
+espera 10
+pronto 17 240
+pose k=22233,190,-210,0,0,70 alvo=22144,79,35
+pronto 17 90
+espera 6
+foto ilha_do_farol_1
+vai 21892 102 102
+espera 10
+pronto 17 240
+pose k=21892,102,102,0,0,65 alvo=22144,84,35
+pronto 17 90
+espera 6
+foto ilha_do_farol_2
+op time set 3000
+vai 72 166 -198
+espera 10
+pronto 17 240
+pose k=72,166,-198,0,0,70 alvo=0,79,0
+pronto 17 90
+espera 6
+foto reino_central_1
+vai -204 95 55
+espera 10
+pronto 17 240
+pose k=-204,95,55,0,0,65 alvo=0,84,0
+pronto 17 90
+espera 6
+foto reino_central_2
+op time set 3000
+vai 31034 190 -22333
+espera 10
+pronto 17 240
+pose k=31034,190,-22333,0,0,70 alvo=30945,79,-22088
+pronto 17 90
+espera 6
+foto cemiterio_das_baleias_1
+vai 30693 102 -22021
+espera 10
+pronto 17 240
+pose k=30693,102,-22021,0,0,65 alvo=30945,84,-22088
+pronto 17 90
+espera 6
+foto cemiterio_das_baleias_2

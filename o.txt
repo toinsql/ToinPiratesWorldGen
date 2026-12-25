@@ -1,0 +1,111 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 20
+op time set 3000
+vai -4388 190 17381
+espera 10
+pronto 17 240
+pose k=-4388,190,17381,0,0,70 alvo=-4477,79,17626
+pronto 17 90
+espera 6
+foto ilha_do_vulcao_1
+vai -4729 102 17693
+espera 10
+pronto 17 240
+pose k=-4729,102,17693,0,0,65 alvo=-4477,84,17626
+pronto 17 90
+espera 6
+foto ilha_do_vulcao_2
+op time set 3000
+vai 35334 190 -166
+espera 10
+pronto 17 240
+pose k=35334,190,-166,0,0,70 alvo=35245,79,79
+pronto 17 90
+espera 6
+foto baratie_1
+vai 34993 102 146
+espera 10
+pronto 17 240
+pose k=34993,102,146,0,0,65 alvo=35245,84,79
+pronto 17 90
+espera 6
+foto baratie_2
+op time set 3000
+vai -13096 190 -9160
+espera 10
+pronto 17 240
+pose k=-13096,190,-9160,0,0,70 alvo=-13185,79,-8915
+pronto 17 90
+espera 6
+foto ilha_opalina_1
+vai -13437 102 -8848
+espera 10
+pronto 17 240
+pose k=-13437,102,-8848,0,0,65 alvo=-13185,84,-8915
+pronto 17 90
+espera 6
+foto ilha_opalina_2
+op time set 3000
+vai 125 190 -9025
+espera 10
+pronto 17 240
+pose k=125,190,-9025,0,0,70 alvo=36,79,-8780
+pronto 17 90
+espera 6
+foto ilha_real_larimar_1
+vai -216 102 -8713
+espera 10
+pronto 17 240
+pose k=-216,102,-8713,0,0,65 alvo=36,84,-8780
+pronto 17 90
+espera 6
+foto ilha_real_larimar_2
+op time set 3000
+vai -8648 190 -30401
+espera 10
+pronto 17 240
+pose k=-8648,190,-30401,0,0,70 alvo=-8737,79,-30156
+pronto 17 90
+espera 6
+foto ilha_dos_vampiros_1
+vai -8989 102 -30089
+espera 10
+pronto 17 240
+pose k=-8989,102,-30089,0,0,65 alvo=-8737,84,-30156
+pronto 17 90
+espera 6
+foto ilha_dos_vampiros_2
+op time set 3000
+vai 4567 190 8626
+espera 10
+pronto 17 240
+pose k=4567,190,8626,0,0,70 alvo=4478,79,8871
+pronto 17 90
+espera 6
+foto ilha_real_heliotropio_1
+vai 4226 102 8938
+espera 10
+pronto 17 240
+pose k=4226,102,8938,0,0,65 alvo=4478,84,8871
+pronto 17 90
+espera 6
+foto ilha_real_heliotropio_2

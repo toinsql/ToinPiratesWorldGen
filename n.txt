@@ -1,0 +1,111 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 20
+op time set 3000
+vai -4234 190 -9069
+espera 10
+pronto 17 240
+pose k=-4234,190,-9069,0,0,70 alvo=-4323,79,-8824
+pronto 17 90
+espera 6
+foto ilha_iceberg_1
+vai -4575 102 -8757
+espera 10
+pronto 17 240
+pose k=-4575,102,-8757,0,0,65 alvo=-4323,84,-8824
+pronto 17 90
+espera 6
+foto ilha_iceberg_2
+op time set 3000
+vai 92987 220 -9840
+espera 10
+pronto 17 240
+pose k=92987,220,-9840,0,0,70 alvo=92964,165,-9778
+pronto 17 90
+espera 6
+foto ilha_dos_anjos_biblicos_1
+vai 92900 172 -9761
+espera 10
+pronto 17 240
+pose k=92900,172,-9761,0,0,65 alvo=92964,170,-9778
+pronto 17 90
+espera 6
+foto ilha_dos_anjos_biblicos_2
+op time set 3000
+vai 17822 190 -9061
+espera 10
+pronto 17 240
+pose k=17822,190,-9061,0,0,70 alvo=17733,79,-8816
+pronto 17 90
+espera 6
+foto ilha_da_cachoeira_1
+vai 17481 102 -8749
+espera 10
+pronto 17 240
+pose k=17481,102,-8749,0,0,65 alvo=17733,84,-8816
+pronto 17 90
+espera 6
+foto ilha_da_cachoeira_2
+op time set 3000
+vai -35205 190 -34894
+espera 10
+pronto 17 240
+pose k=-35205,190,-34894,0,0,70 alvo=-35294,79,-34649
+pronto 17 90
+espera 6
+foto santuario_da_asa_norte_1
+vai -35546 102 -34582
+espera 10
+pronto 17 240
+pose k=-35546,102,-34582,0,0,65 alvo=-35294,84,-34649
+pronto 17 90
+espera 6
+foto santuario_da_asa_norte_2
+op time set 3000
+vai 143 190 -17936
+espera 10
+pronto 17 240
+pose k=143,190,-17936,0,0,70 alvo=54,79,-17691
+pronto 17 90
+espera 6
+foto ilha_das_torres_gigantes_1
+vai -198 102 -17624
+espera 10
+pronto 17 240
+pose k=-198,102,-17624,0,0,65 alvo=54,84,-17691
+pronto 17 90
+espera 6
+foto ilha_das_torres_gigantes_2
+op time set 3000
+vai -6 190 34481
+espera 10
+pronto 17 240
+pose k=-6,190,34481,0,0,70 alvo=-95,79,34726
+pronto 17 90
+espera 6
+foto santuario_da_asa_sul_1
+vai -347 102 34793
+espera 10
+pronto 17 240
+pose k=-347,102,34793,0,0,65 alvo=-95,84,34726
+pronto 17 90
+espera 6
+foto santuario_da_asa_sul_2

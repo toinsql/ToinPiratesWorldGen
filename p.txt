@@ -1,0 +1,111 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 20
+op time set 3000
+vai 8877 190 30020
+espera 10
+pronto 17 240
+pose k=8877,190,30020,0,0,70 alvo=8788,79,30265
+pronto 17 90
+espera 6
+foto castelo_negro_1
+vai 8536 102 30332
+espera 10
+pronto 17 240
+pose k=8536,102,30332,0,0,65 alvo=8788,84,30265
+pronto 17 90
+espera 6
+foto castelo_negro_2
+op time set 3000
+vai 13289 190 -30457
+espera 10
+pronto 17 240
+pose k=13289,190,-30457,0,0,70 alvo=13200,79,-30212
+pronto 17 90
+espera 6
+foto ilha_dos_navios_congelados_1
+vai 12948 102 -30145
+espera 10
+pronto 17 240
+pose k=12948,102,-30145,0,0,65 alvo=13200,84,-30212
+pronto 17 90
+espera 6
+foto ilha_dos_navios_congelados_2
+op time set 3000
+vai 99054 220 -2342
+espera 10
+pronto 17 240
+pose k=99054,220,-2342,0,0,70 alvo=99031,165,-2278
+pronto 17 90
+espera 6
+foto ilha_da_lua_1
+vai 98965 172 -2260
+espera 10
+pronto 17 240
+pose k=98965,172,-2260,0,0,65 alvo=99031,170,-2278
+pronto 17 90
+espera 6
+foto ilha_da_lua_2
+op time set 3000
+vai -8737 190 12964
+espera 10
+pronto 17 240
+pose k=-8737,190,12964,0,0,70 alvo=-8826,79,13209
+pronto 17 90
+espera 6
+foto ilha_da_arvore_gigante_1
+vai -9078 102 13276
+espera 10
+pronto 17 240
+pose k=-9078,102,13276,0,0,65 alvo=-8826,84,13209
+pronto 17 90
+espera 6
+foto ilha_da_arvore_gigante_2
+op time set 3000
+vai 93027 220 7388
+espera 10
+pronto 17 240
+pose k=93027,220,7388,0,0,70 alvo=92997,165,7470
+pronto 17 90
+espera 6
+foto ilha_rosquinha_1
+vai 92913 172 7492
+espera 10
+pronto 17 240
+pose k=92913,172,7492,0,0,65 alvo=92997,170,7470
+pronto 17 90
+espera 6
+foto ilha_rosquinha_2
+op time set 3000
+vai 17679 190 -229
+espera 10
+pronto 17 240
+pose k=17679,190,-229,0,0,70 alvo=17590,79,16
+pronto 17 90
+espera 6
+foto ilha_do_coliseu_1
+vai 17338 102 83
+espera 10
+pronto 17 240
+pose k=17338,102,83,0,0,65 alvo=17590,84,16
+pronto 17 90
+espera 6
+foto ilha_do_coliseu_2

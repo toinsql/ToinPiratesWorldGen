@@ -1,0 +1,111 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 20
+op time set 3000
+vai 93056 220 5159
+espera 10
+pronto 17 240
+pose k=93056,220,5159,0,0,70 alvo=93028,165,5236
+pronto 17 90
+espera 6
+foto cidade_dourada_celeste_1
+vai 92949 172 5257
+espera 10
+pronto 17 240
+pose k=92949,172,5257,0,0,65 alvo=93028,170,5236
+pronto 17 90
+espera 6
+foto cidade_dourada_celeste_2
+op time set 3000
+vai 8959 190 17348
+espera 10
+pronto 17 240
+pose k=8959,190,17348,0,0,70 alvo=8870,79,17593
+pronto 17 90
+espera 6
+foto ilha_doce_1
+vai 8618 102 17660
+espera 10
+pronto 17 240
+pose k=8618,102,17660,0,0,65 alvo=8870,84,17593
+pronto 17 90
+espera 6
+foto ilha_doce_2
+op time set 3000
+vai 102056 220 -2334
+espera 10
+pronto 17 240
+pose k=102056,220,-2334,0,0,70 alvo=102032,165,-2269
+pronto 17 90
+espera 6
+foto ilha_das_baleias_voadoras_1
+vai 101965 172 -2251
+espera 10
+pronto 17 240
+pose k=101965,172,-2251,0,0,65 alvo=102032,170,-2269
+pronto 17 90
+espera 6
+foto ilha_das_baleias_voadoras_2
+op time set 3000
+vai -8744 190 -17933
+espera 10
+pronto 17 240
+pose k=-8744,190,-17933,0,0,70 alvo=-8833,79,-17688
+pronto 17 90
+espera 6
+foto ilha_de_poseidon_1
+vai -9085 102 -17621
+espera 10
+pronto 17 240
+pose k=-9085,102,-17621,0,0,65 alvo=-8833,84,-17688
+pronto 17 90
+espera 6
+foto ilha_de_poseidon_2
+op time set 3000
+vai -35211 190 -4710
+espera 10
+pronto 17 240
+pose k=-35211,190,-4710,0,0,70 alvo=-35300,79,-4465
+pronto 17 90
+espera 6
+foto ilha_pirata_1
+vai -35552 102 -4398
+espera 10
+pronto 17 240
+pose k=-35552,102,-4398,0,0,65 alvo=-35300,84,-4465
+pronto 17 90
+espera 6
+foto ilha_pirata_2
+op time set 3000
+vai 35433 190 4120
+espera 10
+pronto 17 240
+pose k=35433,190,4120,0,0,70 alvo=35344,79,4365
+pronto 17 90
+espera 6
+foto ilha_dos_espadachins_1
+vai 35092 102 4432
+espera 10
+pronto 17 240
+pose k=35092,102,4432,0,0,65 alvo=35344,84,4365
+pronto 17 90
+espera 6
+foto ilha_dos_espadachins_2

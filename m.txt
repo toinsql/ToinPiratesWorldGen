@@ -1,0 +1,111 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 20
+op time set 3000
+vai -4280 190 13026
+espera 10
+pronto 17 240
+pose k=-4280,190,13026,0,0,70 alvo=-4369,79,13271
+pronto 17 90
+espera 6
+foto ilha_das_flores_gigantes_1
+vai -4621 102 13338
+espera 10
+pronto 17 240
+pose k=-4621,102,13338,0,0,65 alvo=-4369,84,13271
+pronto 17 90
+espera 6
+foto ilha_das_flores_gigantes_2
+op time set 3000
+vai 9003 190 13049
+espera 10
+pronto 17 240
+pose k=9003,190,13049,0,0,70 alvo=8914,79,13294
+pronto 17 90
+espera 6
+foto massive_garden_1
+vai 8662 102 13361
+espera 10
+pronto 17 240
+pose k=8662,102,13361,0,0,65 alvo=8914,84,13294
+pronto 17 90
+espera 6
+foto massive_garden_2
+op time set 3000
+vai 13245 190 8586
+espera 10
+pronto 17 240
+pose k=13245,190,8586,0,0,70 alvo=13156,79,8831
+pronto 17 90
+espera 6
+foto ilha_da_arvore_da_vida_1
+vai 12904 102 8898
+espera 10
+pronto 17 240
+pose k=12904,102,8898,0,0,65 alvo=13156,84,8831
+pronto 17 90
+espera 6
+foto ilha_da_arvore_da_vida_2
+op time set 3000
+vai -3 190 -34944
+espera 10
+pronto 17 240
+pose k=-3,190,-34944,0,0,70 alvo=-92,79,-34699
+pronto 17 90
+espera 6
+foto ilha_do_eclipse_1
+vai -344 102 -34632
+espera 10
+pronto 17 240
+pose k=-344,102,-34632,0,0,65 alvo=-92,84,-34699
+pronto 17 90
+espera 6
+foto ilha_do_eclipse_2
+op time set 3000
+vai -35112 190 17432
+espera 10
+pronto 17 240
+pose k=-35112,190,17432,0,0,70 alvo=-35201,79,17677
+pronto 17 90
+espera 6
+foto jaya_1
+vai -35453 102 17744
+espera 10
+pronto 17 240
+pose k=-35453,102,17744,0,0,65 alvo=-35201,84,17677
+pronto 17 90
+espera 6
+foto jaya_2
+op time set 3000
+vai 92986 220 -7574
+espera 10
+pronto 17 240
+pose k=92986,220,-7574,0,0,70 alvo=92961,165,-7504
+pronto 17 90
+espera 6
+foto prisao_da_divindade_1
+vai 92889 172 -7485
+espera 10
+pronto 17 240
+pose k=92889,172,-7485,0,0,65 alvo=92961,170,-7504
+pronto 17 90
+espera 6
+foto prisao_da_divindade_2
