@@ -54,3 +54,4 @@ pose base=navio de=3.8,12.1,7.3,-157,3,58
 espera 20
 foto a2
 sai
+sai
