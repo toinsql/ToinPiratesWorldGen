@@ -1,5 +1,5 @@
-Mem:           15700       12377         166          53        3545        3323
- 15:58:09 up 7 min,  0 users,  load average: 7.12, 4.02, 1.69
+Mem:           15700       12392         250          53        3446        3308
+ 15:58:42 up 7 min,  0 users,  load average: 6.37, 4.18, 1.83
 [15:57:59] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.EntityMeshBoundsCache$BoundsCollector does not support optimized vertex writing code paths, which may cause reduced rendering performance
 [15:57:59] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.PhysicalFishRenderer$SolidShadowVertexConsumer does not support optimized vertex writing code paths, which may cause reduced rendering performance
 [15:58:00] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class net.minecraft.client.renderer.SpriteCoordinateExpander does not support optimized vertex writing code paths, which may cause reduced rendering performance
