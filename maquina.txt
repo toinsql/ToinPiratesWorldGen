@@ -1,5 +1,5 @@
-Mem:           15982        7663         705          51        8009        8318
- 10:57:20 up 2 min,  0 users,  load average: 4.13, 1.64, 0.62
-[10:57:20] [Worker-ResourceReload-0/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:compass_28' referenced from: minecraft:compass_28: java.io.FileNotFoundException: minecraft:models/compass_28.json
-[10:57:20] [Worker-ResourceReload-0/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:compass_26' referenced from: minecraft:compass_26: java.io.FileNotFoundException: minecraft:models/compass_26.json
-[10:57:20] [Worker-ResourceReload-0/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:compass_29' referenced from: minecraft:compass_29: java.io.FileNotFoundException: minecraft:models/compass_29.json
+Mem:           15982       11112         327          51        4938        4869
+ 10:57:59 up 3 min,  0 users,  load average: 4.48, 2.08, 0.81
+[10:57:59] [Worker-ResourceReload-2/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:compass_28' referenced from: minecraft:compass_28: java.io.FileNotFoundException: minecraft:models/compass_28.json
+[10:57:59] [Worker-ResourceReload-2/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:compass_26' referenced from: minecraft:compass_26: java.io.FileNotFoundException: minecraft:models/compass_26.json
+[10:57:59] [Worker-ResourceReload-2/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:compass_29' referenced from: minecraft:compass_29: java.io.FileNotFoundException: minecraft:models/compass_29.json
