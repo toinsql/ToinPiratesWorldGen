@@ -184,6 +184,6 @@ public final class FbTake {
             // Piso mais alto com tres blocos livres acima.
             int best = -1; for (int y = b.maxY(); y >= b.minY(); y--) if (!mc.level.getBlockState(p.set(x, y, z)).getCollisionShape(mc.level, p).isEmpty() && mc.level.getBlockState(p.set(x, y + 1, z)).getCollisionShape(mc.level, p).isEmpty() && mc.level.getBlockState(p.set(x, y + 2, z)).getCollisionShape(mc.level, p).isEmpty()) { best = y - b.minY(); break; }
             s.append(best < 0 ? " ." : best < 36 ? " " + Character.forDigit(best, 36) : " +"); } s.append('\n'); }
-        FbRemoteQa.log(s.toString());
+        try { Files.createDirectories(mc.gameDirectory.toPath().resolve("medidas")); Files.writeString(mc.gameDirectory.toPath().resolve("medidas/conves.txt"), s); } catch (java.io.IOException e) { FbRemoteQa.log("conves " + e); }
     }
 }

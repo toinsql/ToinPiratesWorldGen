@@ -34,12 +34,15 @@ git init -q -b x ../controle; declare -A FEITO; n=0
 while kill -0 $JOGO 2>/dev/null; do
   sleep 6; n=$((n+1))
   if git -C ../controle fetch -q --depth 1 "$REPO" telas-controle 2>/dev/null; then
-    git -C ../controle show FETCH_HEAD:roteiro/$SALA.txt > novas.txt 2>/dev/null && [ $(wc -l < novas.txt) -gt $(wc -l < ordens.txt) ] && tail -n +$(($(wc -l < ordens.txt)+1)) novas.txt >> ordens.txt
+    git -C ../controle show FETCH_HEAD:roteiro/$SALA.txt > novas.txt 2>/dev/null && [ $(wc -l < novas.txt) -gt $(wc -l < ordens.txt) ] && {
+      # Linha com ! e para a maquina, o resto e para o jogo.
+      tail -n +$(($(wc -l < ordens.txt)+1)) novas.txt > trecho.txt
+      while IFS= read -r l; do case "$l" in '!'*) (cd $P; timeout 100 bash -c "${l#!}") >> $SAIDA/cmd.txt 2>&1 < /dev/null; echo >> ordens.txt ;; *) printf '%s\n' "$l" >> ordens.txt ;; esac; done < trecho.txt; }
   fi
   for f in $P/screenshots/*.png; do [ -f "$f" ] || continue; b=$(basename $f .png); [ -n "${FEITO[$b]:-}" ] && continue; sleep 1; convert "$f" -quality 88 $SAIDA/$b.jpg && FEITO[$b]=1; done
   for d in $P/filme/*/; do [ -f "$d/pronto" ] || continue; b=f_$(basename $d); [ -n "${FEITO[$b]:-}" ] && continue
     ffmpeg -loglevel error -y -framerate 24 -i $d/q%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p $SAIDA/$b.mkv < /dev/null; cp $d/pontos.txt $SAIDA/$b.txt; FEITO[$b]=1; rm -f $d/q*.png; done
-  grep -aE 'ROTEIRO|Navio|FALHA|Exception|Caused by|OutOfMemory' jogo.log | tail -400 | cut -c1-3000 > $SAIDA/diario.txt
+  grep -aE 'ROTEIRO|FALHA|ShaderCompile|OutOfMemory' jogo.log | tail -300 | cut -c1-3000 > $SAIDA/diario.txt
   [ $((n % 5)) = 0 ] && { free -m | sed -n 2p; uptime; tail -3 jogo.log | cut -c1-300; } > $SAIDA/maquina.txt
   manda
 done

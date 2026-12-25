@@ -79,7 +79,11 @@
     "SurfaceSequenceMixin"
   ],
   "client": [
+<<<<<<< HEAD
     "TakeClockMixin",
+=======
+    "FinaleWorldMixin",
+>>>>>>> telas-finais
     "BackSlotScreenMixin",
     "HullBoxesMixin",
     "HullPlaneMixin",
