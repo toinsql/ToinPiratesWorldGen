@@ -63,3 +63,12 @@ nuvens 1
 op time set 119300
 espera 40
 foto g1
+!printf 'VANILLA_SUN=true\nVIGNETTE=false\n' >> "shaderpacks/photon_v1.4.zip.txt"
+op gamerule sendCommandFeedback true
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 60
+hud 1
+solta
+espera 5
+foto g2
+navios
