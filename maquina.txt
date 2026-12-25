@@ -1,5 +1,5 @@
-Mem:           15983       11711         913          54        3757        4271
- 15:46:09 up  1:47,  0 users,  load average: 6.21, 5.70, 5.57
+Mem:           15983       11716         908          54        3757        4266
+ 15:46:42 up  1:47,  0 users,  load average: 5.72, 5.65, 5.56
 [15:31:04] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=84, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:97(21): warning: `_flw_normalMatrix' used uninitialized'
 [15:31:04] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=85, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:98(30): warning: `_flw_lightingSceneId' used uninitialized'
 [15:31:04] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=86, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:99(22): warning: `_flw_skyLightScale' used uninitialized'
