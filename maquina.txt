@@ -1,5 +1,5 @@
-Mem:           15983       12739         830          53        2811        3243
- 11:10:00 up 15 min,  0 users,  load average: 7.67, 6.68, 4.29
+Mem:           15983       12763         805          53        2812        3219
+ 11:10:33 up 16 min,  0 users,  load average: 7.58, 6.78, 4.41
 [11:09:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco frota foto15 15
 [11:09:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 30
 [11:09:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto b15
