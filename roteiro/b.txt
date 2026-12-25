@@ -168,3 +168,5 @@ foto n2
 espera 30
 foto n3
 estado
+shader photon_v1.4
+espera 30
