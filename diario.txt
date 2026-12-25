@@ -80,3 +80,9 @@
 [09:36:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio dd6cea62 em 1295.9 63.4 1352.6 norte dele aponta -84 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20485115, maxX=20481037, maxY=217, maxZ=20485140} dista 59
 [09:36:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 73f36f47 em 1268.8 34.4 1359.1 norte dele aponta -180 caixa BoundingBox3i{minX=20481032, minY=208, minZ=20487176, maxX=20481032, maxY=208, maxZ=20487176} dista 87
 [09:36:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[09:36:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio de=30,14,-20,28,2,50
+[09:36:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 12
+[09:36:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g1
+[09:36:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio de=4,13.5,43.5,170,6,65
+[09:36:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 12
+[09:36:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g2
