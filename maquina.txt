@@ -1,5 +1,5 @@
-Mem:           15983       12505         175          52        3699        3477
- 09:39:02 up 6 min,  0 users,  load average: 8.26, 3.88, 1.61
-[09:38:59] [Render thread/WARN] [Iris/]: - The block farmersdelight:rice_panicles has no property with the name half, ignoring!
-[09:38:59] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'flywheel:instancing' to 'flywheel:off'
-[09:38:59] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
+Mem:           15983       12569         177          52        3634        3413
+ 09:39:37 up 6 min,  0 users,  load average: 9.29, 4.58, 1.92
+[09:39:31] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[09:39:31] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[09:39:31] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
