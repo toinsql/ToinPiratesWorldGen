@@ -108,3 +108,4 @@ comoeu sableseas ship spawn sableseas:galleon 60 90
 espera 100
 navios
 foto i1
+navios
