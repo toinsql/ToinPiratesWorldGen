@@ -1,12 +1,3 @@
-[09:04:06] [main/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
-[09:04:06] [main/WARN] [mixin/]: Error loading class: net/diebuddies/physics/PhysicsMod (java.lang.ClassNotFoundException: net.diebuddies.physics.PhysicsMod)
-[09:04:06] [main/WARN] [mixin/]: Error loading class: net/diebuddies/opengl/TextureHelper (java.lang.ClassNotFoundException: net.diebuddies.opengl.TextureHelper)
-[09:04:06] [main/WARN] [mixin/]: Error loading class: com/portingdeadmods/cable_facades/events/GameClientEvents$2 (java.lang.ClassNotFoundException: com.portingdeadmods.cable_facades.events.GameClientEvents$2)
-[09:04:06] [main/WARN] [mixin/]: Error loading class: com/direwolf20/justdirethings/client/renderers/OurRenderTypes (java.lang.ClassNotFoundException: com.direwolf20.justdirethings.client.renderers.OurRenderTypes)
-[09:04:06] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
-[09:04:06] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
-[09:04:06] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/lib/effect/BillboardingEffectRenderer (java.lang.ClassNotFoundException: mekanism.client.render.lib.effect.BillboardingEffectRenderer)
-[09:04:06] [main/WARN] [mixin/]: Error loading class: blusunrize/immersiveengineering/client/utils/IEGLShaders (java.lang.ClassNotFoundException: blusunrize.immersiveengineering.client.utils.IEGLShaders)
 [09:04:07] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/notenoughanimations/logic/PlayerTransformer (java.lang.ClassNotFoundException: dev.tr7zw.notenoughanimations.logic.PlayerTransformer)
 [09:04:07] [main/WARN] [mixin/]: Error loading class: strm/touchnmotion/TouchNMotionHook$Drawn (java.lang.ClassNotFoundException: strm.touchnmotion.TouchNMotionHook$Drawn)
 [09:04:07] [main/WARN] [mixin/]: Error loading class: strm/touchnmotion/TouchNMotionHook (java.lang.ClassNotFoundException: strm.touchnmotion.TouchNMotionHook)
@@ -393,3 +384,17 @@ net.irisshaders.iris.gl.shader.ShaderCompileException: deferred4_a: deferred4_a:
 [09:09:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader photon_v1.4
 [09:09:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
 [09:09:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto d02
+[09:10:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio navio=52ba de=20481032.5,207.0,20483081.0,180.0,5.0,70.0
+[09:10:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 8
+[09:10:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto e1
+[09:10:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio navio=52ba de=20481032.5,207.0,20483077.0,0.0,5.0,70.0
+[09:10:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 8
+[09:10:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto e2
+[09:10:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio navio=52ba de=20481036.0,209.0,20483097.0,150.0,12.0,70.0
+[09:10:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 8
+[09:10:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto e3
+[09:10:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio navio=52ba de=20481012.0,207.0,20483043.0,-40.0,2.0,60.0
+[09:10:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 8
+[09:10:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto e4
+[09:10:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader superDuper
+[09:10:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 50
