@@ -1,5 +1,5 @@
-Mem:           15983       11940         333          53        4107        4042
- 11:53:22 up 20 min,  0 users,  load average: 6.09, 6.23, 4.63
-[11:53:10] [iron431-patreon-service/ERROR] [io.re.ir.IronsLib/]: Failed to handle Data response: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
-[11:53:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto k5
+Mem:           15983       11928         344          53        4107        4054
+ 11:53:57 up 20 min,  0 users,  load average: 5.43, 6.04, 4.63
 [11:53:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 300
+[11:53:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok reis 6
+[11:53:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 920
