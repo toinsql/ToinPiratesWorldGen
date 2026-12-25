@@ -30,7 +30,7 @@ A abertura é sempre o clipe. Enquanto ela toca, a câmera passa por trás por c
 
 Com "no jogo" escolhido, vale para computador fraco também. As gravadas entram sozinhas, só naquele computador, em dois casos:
 
-1. O navio não monta durante a abertura, que ainda espera até 3 segundos a mais por ele.
+1. O navio não monta durante a abertura, que ainda espera até 5 segundos a mais por ele.
 2. Uma cena passa com menos de 12 quadros por segundo: a próxima já vai gravada.
 
 Nas gravadas o mundo por trás não é desenhado.

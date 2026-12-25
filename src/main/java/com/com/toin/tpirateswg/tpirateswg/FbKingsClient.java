@@ -69,7 +69,7 @@ final class FbKingsClient {
                 try { d = doll(mc, id, c.getString("n"), info == null ? FbDraw.skin(id) : info.getSkin(), a); } catch (RuntimeException e) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] sem modelo de {} na tela final: {}", c.getString("n"), e.toString()); }
                 l.add(new King(id, c.getString("n"), a, b, c.getInt("v"), d));
             }
-            shut(); FbCast.load(); kings = l; cast = choose(l); trial = m.getBoolean("e"); live = m.getBoolean("jogo"); touring = false; tired = false; swap = -1; counted = -1; t = 0; wait = 0;
+            shut(); FbCast.load(); kings = l; cast = choose(l); trial = m.getBoolean("e"); live = m.getBoolean("jogo"); touring = false; held = 0; tired = false; swap = -1; counted = -1; t = 0; wait = 0;
             mc.setScreen(null);
             FbScore.kings(length());
         });
@@ -172,7 +172,7 @@ final class FbKingsClient {
         FbDraw.image(g, "vinheta", 0, 0, w, h, 0, .3f * a);
     }
     private static boolean roll(GuiGraphics g, int w, int h, int cut, float now, float a) {
-        var r = reel(cut); float age = Math.max(0, now - begins(cut));
+        var r = reel(cut); float age = Math.max(0, now - begins(cut)) + (cut == 0 ? held : 0);
         r.draw(g, age / 20, set(cut).loop ? near() + .05f * FbDraw.ease(age / GROUP) : 1, 1, a);
         return r.live() && !r.failed();
     }
@@ -183,7 +183,7 @@ final class FbKingsClient {
     // ---- Dentro do jogo ----------------------------------------------------------------------------------------------------------------
 
     /** O mundo volta a ser desenhado um pouco antes da primeira cena, para o navio ja estar montado quando a abertura acabar. */
-    private static final int LATE = 60, SURE = 28, WAIT = 60;
+    private static final int SURE = 28, WAIT = 100;
     /** Enquanto a abertura toca, a camera passa por tras em cada cena que vai aparecer, para o jogo montar o navio antes. */
     private static final List<Integer> TOUR = new java.util.ArrayList<>(); private static int stop, stayed, frames, held;
     // Cada computador mede a si mesmo: se desenhar o navio pesa, ele passa sozinho para as cenas gravadas, sem ninguem mexer em nada.
@@ -209,7 +209,7 @@ final class FbKingsClient {
     private static boolean touring;
     private static void tour() {
         if (t > OPEN - SURE || !FbStage.ready()) return;
-        if (!touring) { touring = true; TOUR.clear(); stop = stayed = frames = held = 0; var seen = new java.util.HashSet<String>(); for (int c = 1; c < cuts(); c++) if (seen.add(set(c).file)) TOUR.add(c); }
+        if (!touring) { touring = true; TOUR.clear(); stop = stayed = frames = 0; var seen = new java.util.HashSet<String>(); for (int c = 1; c < cuts(); c++) if (seen.add(set(c).file)) TOUR.add(c); }
         if (stop < TOUR.size()) { stayed++; if (FbStage.built(actors(TOUR.get(stop)), stayed >= 12 && frames >= 12) && frames >= 4) { stop++; stayed = frames = 0; } }
         if (t != OPEN - SURE) return;
         // Computador fraco demora mais para montar: a abertura espera um pouco por ele.
@@ -222,8 +222,8 @@ final class FbKingsClient {
     private static int view(float now) { return now < OPEN && stop < TOUR.size() ? TOUR.get(stop) : Math.max(1, cut(now)); }
     private static void stage() {
         // Quem acabou de voltar dos ceus ainda esta recebendo o mar: tenta algumas vezes durante a abertura.
-        if (!FbStage.up() && t < OPEN - LATE && t % 10 == 3) FbStage.raise();
-        if (!FbStage.up() && t == OPEN - LATE) live = false;
+        if (!FbStage.up() && t <= OPEN - SURE && (t + held) % 10 == 3) FbStage.raise();
+        if (!FbStage.up() && t == OPEN - SURE) { if (held++ < Math.max(WAIT, patience)) t--; else live = false; }
         FbStage.tick(); if (live && FbStage.up()) tour(); if (live && FbStage.up()) judge();
         if (t == length() - FADE + 1) FbStage.clear();
     }

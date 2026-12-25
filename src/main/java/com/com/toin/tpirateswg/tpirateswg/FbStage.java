@@ -85,8 +85,8 @@ final class FbStage {
     private static void why(String s) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final dentro do jogo: {}", s); }
 
     private static BlockPos place(ClientLevel l, BlockPos me, int sx, int sz, int far) {
-        int y = l.getSeaLevel() - DRAFT; BlockPos best = null; double least = 1500;
-        for (int r = 40; r <= Math.max(56, far - 40) && r <= 112; r += 8) for (int k = 0; k < 16; k++) {
+        int y = l.getSeaLevel() - DRAFT; BlockPos best = null; double least = 4500;
+        for (int r = 32; r <= Math.max(64, far - 40) && r <= 112; r += 8) for (int k = 0; k < 16; k++) {
             int x = me.getX() + (int) (r * Math.cos(k * Math.PI / 8)) - sx / 2, z = me.getZ() + (int) (r * Math.sin(k * Math.PI / 8)) - sz / 2;
             double cost = r * .15; boolean loaded = true;
             // Conta o que ha acima do mar no lugar do navio e, valendo menos, no horizonte que as cameras mostram.
