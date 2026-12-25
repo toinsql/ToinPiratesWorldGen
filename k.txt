@@ -1,0 +1,20 @@
+opcao dist 10
+op time set 1000
+vai 0 110 0
+espera 20
+pronto 9 300
+chao 0 0 20 8
+bichos
+acha mural
+pose k=0,160,110,0,0,70 alvo=0,75,0
+espera 40
+foto rc1
+pose k=110,95,0,0,0,65 alvo=0,75,0
+espera 40
+foto rc2
+pose k=-110,95,30,0,0,65 alvo=0,75,0
+espera 40
+foto rc3
+pose k=30,85,-60,0,0,65 alvo=0,75,0
+espera 40
+foto rc4
