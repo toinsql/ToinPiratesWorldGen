@@ -1,5 +1,5 @@
-Mem:           15700       12660         325          51        3102        3040
- 11:15:35 up 11 min,  0 users,  load average: 7.46, 5.69, 2.62
-[11:14:56] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2202ms or 44 ticks behind
-[11:15:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 0/216
-[11:15:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 24/216
+Mem:           15700       12692         207          51        3188        3008
+ 11:16:10 up 11 min,  0 users,  load average: 6.41, 5.61, 2.69
+[11:15:39] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[11:15:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 48/216
+[11:15:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 72/216
