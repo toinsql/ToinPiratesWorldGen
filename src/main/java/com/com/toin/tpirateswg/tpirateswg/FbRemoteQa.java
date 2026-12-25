@@ -96,7 +96,7 @@ final class FbRemoteQa {
         } catch (Exception x) { log(x.toString()); }
         if (FbTake.on()) { for (var o : FbTake.due()) { var a = o.split(" ", 2); try { run(mc, a[0], a.length > 1 ? a[1] : ""); log("deixa " + o); } catch (Throwable x) { log("FALHA " + o + " " + x); } } return; }
         if (wait > 0) { wait--; idle = 0; return; }
-        if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < (SmpErrandsQa.busy ? 16000 : 2400)) return; log("chegou em " + held + " ticks"); until = null; held = 0; wait = quick ? 0 : 20; quick = false; return; }
+        if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < (SmpErrandsQa.busy ? 16000 : 2400)) return; if (held > 0) log("chegou em " + held + " ticks"); until = null; held = 0; wait = quick ? 0 : 20; quick = false; return; }
         // Sem mais nada para fazer, devolve a vez a quem esta na fila.
         if (!TODO.isEmpty()) idle = 0; else if (read > 0 && !forever && ++idle == 100) { log("fim do roteiro"); mc.stop(); return; }
         while (wait == 0 && until == null && !TODO.isEmpty()) {
@@ -108,6 +108,13 @@ final class FbRemoteQa {
     /** Avisos de outros mods na primeira tela: fecha como a pessoa faria. */
     private static void pass(Minecraft mc) { if (mc.screen != null && mc.getOverlay() == null && !mc.screen.getClass().getName().startsWith("net.minecraft")) for (var w : java.util.List.copyOf(mc.screen.children()).reversed()) if (w instanceof net.minecraft.client.gui.components.Button b && b.active && b.visible) { log("aperta " + b.getMessage().getString()); b.onPress(); return; } }
 
+    /** Ouve a resposta dos comandos, que nao aparece na tela. */
+    private static final net.minecraft.commands.CommandSource EAR = new net.minecraft.commands.CommandSource() {
+        @Override public void sendSystemMessage(net.minecraft.network.chat.Component c) { log("resposta " + c.getString()); }
+        @Override public boolean acceptsSuccess() { return true; }
+        @Override public boolean acceptsFailure() { return true; }
+        @Override public boolean shouldInformAdmins() { return false; }
+    };
     private static int asked;
     private static volatile boolean arrived;
     private static boolean quick;
@@ -123,7 +130,7 @@ final class FbRemoteQa {
                 mc.createWorldOpenFlows().createFreshLevel("filme", new net.minecraft.world.level.LevelSettings("filme", net.minecraft.world.level.GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new net.minecraft.world.level.GameRules(), net.minecraft.world.level.WorldDataConfiguration.DEFAULT), new net.minecraft.world.level.levelgen.WorldOptions(seed, true, false),
                         r -> r.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(preset).value().createWorldDimensions(), mc.screen); }); }
             case "vivo" -> forever = true;
-            case "comoeu" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), v); }); }
+            case "comoeu" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4).withSource(EAR), v); }); }
             case "poses" -> { if (v.equals("fim")) FbPoseShow.stop(); else FbPoseShow.start(v); }
             case "pose" -> FbTake.aim(v, false);
             case "trilho", "chapa" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { var l = s.getPlayerList().getPlayers().getFirst().serverLevel(); if (op.equals("trilho")) FbTake.rail(l, v); else FbTake.plate(l, v); } catch (Throwable x) { log("FALHA " + op + " " + v + " " + x); } }); }
@@ -164,7 +171,8 @@ final class FbRemoteQa {
             case "velas" -> FbTake.sails(Double.parseDouble(v));
             case "eu" -> log("eu " + mc.player.position() + " olhando " + mc.player.getYRot() + " " + mc.player.getXRot() + " bioma " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName() + " hora " + mc.level.getDayTime() % 24000 + " fps " + mc.getFps());
             case "vai" -> { var p = v.split(" "); var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.teleportTo(me.serverLevel(), Double.parseDouble(p[0]), Double.parseDouble(p[1]), Double.parseDouble(p[2]), 0, 0); }); }
-            case "espera" -> wait = Integer.parseInt(v);
+            // Conta tiques dos dois lados: com o servidor atrasado, espera ele tambem.
+            case "espera" -> { int n = Integer.parseInt(v); var s = mc.getSingleplayerServer(); if (s == null || mc.level == null) { wait = n; } else { int from = s.getTickCount(); int[] mine = {0}; long end = System.nanoTime() + 240_000_000_000L; quick = true; until = () -> { held = 0; return ++mine[0] >= n && s.getTickCount() - from >= n || System.nanoTime() > end; }; } }
             // Servidor dedicado: cria ou digita a senha de teste, como a pessoa faria. So existe com o roteiro ligado.
             case "senha" -> {
                 if (!(mc.screen instanceof FbLoginScreen s)) { if (asked++ < 40) { TODO.addFirst(op); wait = 10; pass(mc); } return; } // o servidor lembra de quem acabou de sair
@@ -175,7 +183,7 @@ final class FbRemoteQa {
             }
             case "dentro" -> { if (mc.player == null || mc.level == null) { TODO.addFirst(op); wait = 10; } }
             case "cmd" -> mc.player.connection.sendCommand(v);
-            case "op" -> { var s = mc.getSingleplayerServer(); s.execute(() -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), v)); }
+            case "op" -> { var s = mc.getSingleplayerServer(); s.execute(() -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSource(EAR), v)); }
             case "livre" -> look = null;
             case "foto" -> Screenshot.grab(mc.gameDirectory, "r_" + v + ".png", mc.getMainRenderTarget(), c -> {});
             case "camera" -> mc.options.setCameraType(CameraType.values()[Integer.parseInt(v)]);

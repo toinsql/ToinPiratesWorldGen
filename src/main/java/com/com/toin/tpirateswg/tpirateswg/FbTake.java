@@ -92,7 +92,7 @@ public final class FbTake {
     static boolean posed() { return posed; } static Vec3 eye() { return at; }
     /** Um tique do servidor para cada tique do cliente. */
     public static void ticking(int n) {
-        long end = System.nanoTime() + 60_000_000_000L;
+        long end = System.nanoTime() + 120_000_000_000L;
         while (done < granted && System.nanoTime() < end) try { Thread.sleep(1); } catch (InterruptedException e) { return; }
         granted += n; TURN.release(n);
     }
@@ -263,7 +263,7 @@ public final class FbTake {
         double raw = frames <= 1 ? 0 : Math.clamp((frame + (blur > 1 ? (sub + .5) / blur / 2 : 0)) / (double) (frames - 1), 0, 1), k = eased(raw); var c = along(k);
         Vec3 t = null;
         if (!aimAt.isEmpty()) {
-            t = subject(aimAt, partial); if (t == null) t = soften == null ? Vec3.ZERO : soften; else t = t.add(plus);
+            t = subject(aimAt, partial); if (t == null) { if (soften == null) return null; t = soften; } else t = t.add(plus);
             if (first == null) first = t; if (still) t = first;
             // O alvo treme a cada tique; o olhar vai atras dele devagar.
             if (soften == null || frames <= 1) soften = t; else soften = soften.lerp(t, Math.min(1, glide * 24 * step / 20 / Math.max(.2, 1)));
