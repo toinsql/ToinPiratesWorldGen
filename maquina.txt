@@ -1,5 +1,5 @@
-Mem:           15982       12493         263          52        3622        3489
- 11:01:36 up 7 min,  0 users,  load average: 9.30, 5.85, 2.58
-[11:01:35] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_2_pool (Jigsaw block location: 903, 33, 1072)
-[11:01:35] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 910, 33, 1065)
-[11:01:35] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_fish_pool (Jigsaw block location: 906, 42, 1045)
+Mem:           15982       12539         211          52        3628        3442
+ 11:02:09 up 7 min,  0 users,  load average: 9.64, 6.31, 2.86
+[11:01:42] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:movement_speed'
+[11:01:42] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
+[11:01:55] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: create_structures:grotten/ent (Jigsaw block location: 841, 26, 1735)
