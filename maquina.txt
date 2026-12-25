@@ -1,5 +1,5 @@
-Mem:           15982       12881         264          52        3233        3100
- 09:11:58 up 9 min,  0 users,  load average: 5.72, 6.13, 3.24
+Mem:           15982       12969         174          52        3234        3012
+ 09:12:31 up 10 min,  0 users,  load average: 6.40, 6.27, 3.40
 [09:11:32] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'flywheel:instancing' to 'flywheel:off'
 [09:11:32] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'flywheel:instancing' to 'flywheel:off'
 [09:11:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto e7
