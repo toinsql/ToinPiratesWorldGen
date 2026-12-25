@@ -1,3 +1,9 @@
+**24/12/2026, noite · OTIMIZAÇÃO PARA PC FRACO · EM ANDAMENTO em `codex/otimizacao-60`, enviada ao GitHub, sem juntar e sem publicar.** Meta do autor: 60 quadros estáveis o tempo todo. Ainda não alcançada.
+- **Ler primeiro:** "Segunda rodada" em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md): causas das paradas, o que entrou, números, recusas e a lista "Falta".
+- **Compilar:** a pasta precisa de `run/mods`, `run/config` e `run/compile-libs`, que não vão para o Git. No PC do autor são atalhos para `principal-ceu-inferno/run`. Na nuvem eles não existem: sem os JARs dos mods dá para revisar o código, não compilar nem medir.
+- **Medir:** `tools/teste/pc_fraco/roda.sh <nome> <roteiro> 1280 720` (trocar o `S=`). Comparar só liga e desliga na mesma abertura (`folga 0` e `folga auto`), alternados, e abrir a foto antes de aceitar o nome da cena.
+- **Maior suspeito que resta:** limpezas do Java de 25 a 50 ms, várias por minuto de jogo em convés.
+
 **24/12/2026 · FECHAMENTO · JAR `2134f9e` instalado na instância do autor às 15:14, pacote `2026.12.24-1814` PUBLICADO às 17:19 por ordem do autor.** Arquivos anteriores da instância em `F:/Minecraft/PiratesWorldGen/release/instancia-antes-2412/`.
 - **Antes de instalar ou publicar:** testar com a pasta `config` e o `options.txt` da instância do autor. `tmp-principal/real/config` já é essa cópia; os ajustes de teste ficaram em `config_teste` e `options_teste.txt`. Dois defeitos só apareceram assim (ModernFix `dynamic_resources` e ServerCore `prevent-moving-into-unloaded-chunks`).
 - **Medir ilha:** olhar a foto antes de aceitar o número. Mar vazio rende mais de 200 quadros. A ordem `vila` não espera o terreno nascer.

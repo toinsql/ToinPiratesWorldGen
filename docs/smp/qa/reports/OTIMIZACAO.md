@@ -56,7 +56,7 @@ No Médio, os 1 % piores ficaram entre 31 e 59 quadros nas cenas aquecidas, e o 
 | `FbSeaMesh` | sem folga, a malha do mar serve a mais de um quadro, deslocada pela câmera |
 | `SailRestMixin`, `LaterDripMixin` | velas e efeitos de bloco saem do quadro que já tem tique |
 | `DryHoldMixin`, `GlassRestMixin`, `HotspotReachMixin` | porão seco, vidros do casco e cardumes distantes deixam de custar todo quadro |
-| `FbWarm` | abre as classes dos mods na tela de título (15 s em segundo plano) e põe a linha do desenho na frente |
+| `FbWarm` | abre as classes dos mods na tela de título (15 a 21 s em segundo plano) |
 | `FbDisk` | `level.dat` e arquivo do jogador gravados sem parar o servidor, com a mesma confirmação do disco |
 | `FbScale` | escala do mundo com interface nítida, só quando o vídeo passa de 13,5 ms; desligada com shader |
 | `FbJetsClient` | coluna d'água: cada ponto calculado uma vez, não quatro |
@@ -79,6 +79,7 @@ Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda 
 | Com as classes abertas no menu (b2) | 39,5 | 4,5 | 416 ms |
 | Com as classes abertas no menu (b3) | 27,1 | 3,0 | 436 ms |
 
+- **Ressalva da entrada:** b2 e b3 também tinham a linha do desenho em prioridade máxima (recusada abaixo), e b2 tinha o compilador do Java em prioridade normal. O ganho só fica atribuído à abertura das classes quando se repetir sem os dois.
 - **O 1 % pior quase não se mexeu.** Em 7 s há 2 a 8 limpezas do Java de 25 a 50 ms cada, e são elas que ocupam a lista dos piores quadros. Próximo alvo.
 - **A média sobe entre uma medida e a seguinte** porque o Java ainda está compilando; por isso as medidas foram alternadas.
 - **Cenas que não valem:** "chegada" e "japao" de b1 e b2 (a ordem de viagem falhou), e em b3 (só mar à distância). Em b3 as medidas chamadas `navio` e `navios` foram feitas na praia do nascimento, não no convés; entram acima só como praia.

@@ -2052,3 +2052,8 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Os três consertos do autor, provados no jogo com o JAR instalado (rK e rL):** números 3, 7, 1 e 5 trocam a casa sem fruta; 2, 9 e 4 trocam com a Pyro ativa; 6 troca depois de tirá-la. Violão em primeira pessoa com as costas para quem toca. Espaço das costas do Arsenal vazio, item devolvido ao inventário. A caixa vazia acima do escudo é a do Fighting Arts (`ativo true` na sobrevivência, `false` no criativo). Fotos em `docs/smp/qa/reports/fechamento-2412/`. Violão visto de fora não foi fotografado de novo.
 - **Publicado (24/12, 17:19), por ordem do autor:** pacote `2026.12.24-1814`, commit `6ce7d04` do repositório FLOODBORN. Prova pelo endereço público: uma pasta com o atualizador antigo e outra com o novo receberam os JARs certos, o Quark 62 e a versão nova. O ZIP público é idêntico ao local. O jogo não foi aberto a partir dessas pastas. O GitHub leva uns cinco minutos para mostrar o manifesto novo.
 - **Instância do autor:** os 226 mods idênticos ao manifesto publicado; nos ajustes que o pacote impõe, só muda a escrita, não o conteúdo.
+
+### 2026-12-24, noite · Otimização para PC fraco (segunda rodada, `codex/otimizacao-60`)
+- **EM ANDAMENTO.** Alvo imitado: 4 núcleos lógicos, 3.500 MB, Leve, 1280×720. Com a guarda dos 60, na mesma cena: convés +16 %, três navios +29 %, praia +18 % na média de quadros. O 1 % pior quase não mudou e segue bem abaixo de 60.
+- **Paradas do registro do autor** explicadas em OTIMIZACAO.md. A de 7,1 s bate com a gravação do `level.dat` ao pausar; o conserto entrou, falta provar no jogo.
+- **Recusado:** prioridade máxima para a linha do desenho. **Próximo:** limpezas do Java, navio grande, tempestade, chegada, batalha e 1920×1080.

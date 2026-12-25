@@ -382,3 +382,5 @@ Decisões do agente dentro do pedido:
 - **Passar água por cima da borda** é a mecânica do Sable Seas do autor e não foi alterada.
 - **Travessia segue o relógio, não os tiques:** depois de uma parada o servidor corre os tiques atrasados de uma vez; soltar gente por contagem de tiques derruba quem ainda não recebeu o convés (`FbJets`).
 - **Última prova antes de instalar ou publicar:** abrir o JAR com a cópia da pasta `config` e do `options.txt` da instância do autor, não só com os ajustes de teste. Foi assim que apareceu a queda do ModernFix.
+
+**24/12/2026, 20h · Otimização, segunda rodada (autor).** O autor não viu diferença na primeira. Pede 60 quadros estáveis o tempo todo em computador fraco, com os testes adaptados para isso, sem quebrar nada. Tudo deve ir para o GitHub. Publicar aos jogadores continua exigindo ordem própria.
