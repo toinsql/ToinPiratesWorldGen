@@ -45,3 +45,11 @@ foto c01
 pose de=420,80,60,180,5,60
 espera 20
 foto c02
+pose de=420,78,20,-15,8,60
+espera 10
+foto d01
+mapa 52ba
+navios
+shader photon_v1.4
+espera 60
+foto d02
