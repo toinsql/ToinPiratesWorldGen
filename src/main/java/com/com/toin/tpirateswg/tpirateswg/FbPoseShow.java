@@ -58,7 +58,7 @@ final class FbPoseShow {
     @SubscribeEvent(priority = EventPriority.LOWEST) static void text(RenderGuiEvent.Post e) {
         if (!on() || t < LEAD) return; var g = e.getGuiGraphics(); int w = g.guiWidth(), h = g.guiHeight(); var i = now(t); int n = items.indexOf(i) + 1;
         g.fillGradient(0, (int) (h * .8f), w, h, 0, 0xD0060A12);
-        FbDraw.center(g, n + ". " + i.name, FbDraw.PIRATE, w / 2f, h * .87f, 1.8f, 0xFFF4DC, 1, true);
+        FbStage.glow(g, w, h, 1); FbDraw.center(g, n + ". " + i.name, FbDraw.PIRATE, w / 2f, h * .87f, 1.8f, 0xFFF4DC, 1, true);
         FbDraw.center(g, i.use, FbDraw.SLANT, w / 2f, h * .87f + 21, 1.2f, 0xFFD76A, 1, true);
     }
 }
