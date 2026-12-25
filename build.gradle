@@ -279,6 +279,14 @@ def ponderApi = tasks.register('extractPonder', Sync) {
     }
     into layout.buildDirectory.dir('ponder-api')
 }
+def veilApi = tasks.register('extractVeil', Sync) {
+    from(zipTree(sableJar)) {
+        include 'META-INF/jarjar/veil-neoforge-*.jar'
+        eachFile { path = 'veil.jar' }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('veil-api')
+}
 def sableCompanion = tasks.register('extractSableCompanion', Sync) {
     from(zipTree(sableJar)) {
         include 'META-INF/jarjar/sable-companion-common-*.jar'
@@ -296,6 +304,7 @@ dependencies {
     compileOnly fileTree('run/compile-libs') { include 'spmovesets-*.jar' }
     compileOnly files(layout.buildDirectory.file('ponder-api/ponder.jar')).builtBy(ponderApi)
     compileOnly files(layout.buildDirectory.file('sable-api/companion.jar')).builtBy(sableCompanion)
+    compileOnly files(layout.buildDirectory.file('veil-api/veil.jar')).builtBy(veilApi)
     // The modpack loads owo-lib from its own mods directory.
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

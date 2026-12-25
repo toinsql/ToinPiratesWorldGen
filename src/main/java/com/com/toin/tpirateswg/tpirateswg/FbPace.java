@@ -18,6 +18,8 @@ public final class FbPace {
     /** Chave geral, para medir com e sem na mesma cena; -1 deixa o nivel automatico. */
     public static volatile boolean on = true;
     static int fixed = -1;
+    /** So para medir com e sem: devolve as passadas de tela inteira que nao mudam nada. */
+    public static boolean passes;
     private static final float[] RING = new float[90];
     private static int at, filled, level, calm, wait;
     private static long last, from;
