@@ -1,5 +1,5 @@
-Mem:           15983       11962         300          54        4119        4020
- 13:19:59 up 40 min,  0 users,  load average: 4.97, 5.76, 5.56
+Mem:           15983       11968         294          54        4119        4014
+ 13:20:34 up 40 min,  0 users,  load average: 5.47, 5.79, 5.58
 [12:50:32] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
 [13:11:47] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.EntityMeshBoundsCache$BoundsCollector does not support optimized vertex writing code paths, which may cause reduced rendering performance
 [13:11:47] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.PhysicalFishRenderer$SolidShadowVertexConsumer does not support optimized vertex writing code paths, which may cause reduced rendering performance
