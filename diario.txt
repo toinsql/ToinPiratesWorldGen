@@ -164,3 +164,4 @@
 [10:15:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
 [10:15:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=frente2 q=134 fps=24 aquece=24 base=navio curva=reta de=8.8,11.9,4.6,12,4,64 ate=8.5,12.0,5.1,9,3.5,64 pontos=4.5,10,9;4.5,10,7.5;3.5,10,9;8,10,9;6,10,7
 [10:15:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:15:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frente2 0/134
