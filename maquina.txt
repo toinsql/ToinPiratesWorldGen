@@ -1,5 +1,5 @@
-Mem:           15983       11145         873          52        4360        4837
- 10:28:24 up 5 min,  0 users,  load average: 5.83, 2.91, 1.19
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
-	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+Mem:           15983       11300         715          52        4364        4682
+ 10:28:58 up 6 min,  0 users,  load average: 7.65, 3.69, 1.52
+[10:28:55] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_witch_hazel]
+[10:28:55] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_zelkova]
+[10:28:56] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 75% EntityTickList.forEach | 75% Level.guardEntityTick | 75% ServerLevel.tickNonPassenger | 75% ServerLevel.tick | 67% ServerCommonPacketListenerImpl.localvar$gcm000$progressivestages
