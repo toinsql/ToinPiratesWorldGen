@@ -1,5 +1,5 @@
-Mem:           15700       12263         359          53        3467        3437
- 16:03:49 up 12 min,  0 users,  load average: 5.43, 4.76, 2.72
+Mem:           15700       12255         367          53        3467        3445
+ 16:04:21 up 13 min,  0 users,  load average: 4.77, 4.65, 2.76
 [16:02:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
 [16:02:21] [Render thread/WARN] [co.co.to.tp.tp.FbKingsClient/]: [floodborn] tela final: cena leme a 3.0324137 quadros por segundo
 [16:03:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto c5
