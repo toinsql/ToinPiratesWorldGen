@@ -51,3 +51,7 @@
 [10:53:30] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 4.4 s | 47% TickTask.run | 42% ServerboundFinishConfigurationPacket.handle | 42% ServerConfigurationPacketListenerImpl.handleConfigurationFinished | 38% PlayerList.placeNewPlayer | 30% EventBus.post | 21% EventHooks.firePlayerLoggedIn | 11% ConsumerEventHandler.invoke | 11% ModuleClassLoader.loadClass | 11% ModuleClassLoader.readerToClass | 11% ModuleClassLoader.loadFromModule | 11% ModuleClassLoader.findClass | 6% ServerLevel.addNewPlayer | 6% Commands.sendCommands | 6% PlayerList.sendPlayerPermissionLevel | 6% AutomaticRecipeUnlockModule.onPlayerLoggedIn | 6% ServerLevel.addPlayer | 5% ServerRecipeBook.addRecipes | 5% SubscribeEventListener.invoke | 5% ServerEventHandler.onPlayerJoin | 5% FbJets.spot | 5% FbJets.login | 5% ServerPlayer.awardRecipes | 5% FbJets.tell | 3% PlayerAdvancements.load | 3% EventFactory.invokeMethod | 3% ServerPlayer.<init>
 [10:53:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok dentro 
 [10:53:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[10:53:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[10:53:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 10
+[10:53:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[10:53:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
