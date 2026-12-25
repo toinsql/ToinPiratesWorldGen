@@ -86,3 +86,4 @@ foto z4
 grava nome=reis6 q=216 fps=24 aquece=24 base=navio curva=reta de=6.4,13.5,44.0,180,4,70 pontos=2.6,11,40;10.4,11,40;2.8,11,38;10.2,11,38;6.5,11,41
 espera 5
 navios
+sai
