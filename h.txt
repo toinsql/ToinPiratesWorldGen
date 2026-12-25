@@ -99,3 +99,20 @@ grava nome=duelo_vendaval q=132 borrao=2 aquece=16 orb=200,4.6,1.1,52;150,6,2,48
 espera 60
 em 2 ator Ana golpe santoryu 7
 grava nome=duelo_dragao q=156 borrao=2 aquece=16 orb=205,5,-.6,62;165,8,.4,58 alvo=Ana quadro=.5,.72 curva=leve mais=0,.4,0
+ator Ana lugar 17590 chao 10 0
+ator Ana olha nada
+op time set 10400
+ator Ana estilo common
+espera 130
+em 0 ator Ana estilo awakened
+grava nome=despertar_santoryu q=168 borrao=2 aquece=20 orb=28,3.6,-.7,62;-18,6,.4,54 alvo=Ana quadro=.5,.62 curva=leve mais=0,.2,0
+espera 60
+em 0 ator Ana golpe santoryu 7
+grava nome=golpe_dragao q=144 borrao=2 aquece=16 orb=205,5,-.6,62;165,8,.4,58 alvo=Ana quadro=.5,.72 curva=leve mais=0,.4,0
+ator Ana some
+ator Beto lugar 17590 chao 10 0
+ator Beto olha nada
+ator Beto estilo common
+espera 130
+em 0 ator Beto estilo awakened
+grava nome=despertar_akker q=168 borrao=2 aquece=20 orb=-30,3.6,-.6,62;20,6,.5,54 alvo=Beto quadro=.5,.62 curva=leve mais=0,.2,0
