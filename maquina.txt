@@ -1,5 +1,5 @@
-Mem:           15982       10706         244          51        5428        5275
- 09:05:38 up 3 min,  0 users,  load average: 4.50, 1.90, 0.73
-[09:05:36] [Worker-ResourceReload-1/WARN] [minecraft/BlockModel]: Found 'parent' loop while loading model 'aces_spell_utils:item/example_gun' in chain: aces_spell_utils:item/example_gun -> aces_spell_utils:item/example_gun
-[09:05:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[09:05:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15982       11748         250          51        4383        4233
+ 09:06:17 up 4 min,  0 users,  load average: 4.40, 2.19, 0.88
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808) [?:?] {re:computing_frames}
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) [?:?] {}
+[09:06:16] [Worker-ResourceReload-0/WARN] [ne.ne.ne.re.DataMapLoader/]: Found data map file for non-existent data map type 'create_dragons_plus:fan_processing_catalysts/coloring' on registry 'minecraft:block'.

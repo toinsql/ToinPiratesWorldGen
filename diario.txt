@@ -270,3 +270,6 @@ com.google.gson.JsonParseException: Model loader 'forge:item' not found. Registe
 [09:06:04] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: mowziesmobs:lang/pt_br.json (com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Unterminated object at line 239 column 5 path $.config.mowziesmobs.allowed_block_tags)
 [09:06:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
 java.io.IOException: Couldn't compile dynamic fragment program (relics:astral_nebula, relics:astral_nebula) : 0:78(18): error: operands to arithmetic operators must be numeric
+[09:06:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[09:06:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+java.lang.IllegalStateException: Failed to parse either. First: Not a string: null; Second: Not a JSON object: null
