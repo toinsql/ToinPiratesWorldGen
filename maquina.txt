@@ -1,5 +1,5 @@
-Mem:           15700        8484         229          52        7375        7216
- 15:55:13 up 4 min,  0 users,  load average: 3.36, 1.33, 0.50
-[15:55:12] [Worker-ResourceReload-2/WARN] [minecraft/ModelManager]: Missing textures in model arsenal:iron_pitchfork#inventory:
-    minecraft:textures/atlas/blocks.png:arsenal:model/pitchfork/diamond_pitchfork
-[15:55:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15700       10833         340          52        4915        4867
+ 15:55:51 up 4 min,  0 users,  load average: 3.68, 1.70, 0.67
+[15:55:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 parcool:textures/atlas/gui.png-atlas
+[15:55:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 parcool:textures/atlas/parcool_guide_img.png-atlas
+[15:55:50] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
