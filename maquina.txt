@@ -1,5 +1,5 @@
-Mem:           15700       12334         502          51        3250        3365
- 14:19:50 up 10 min,  0 users,  load average: 3.67, 3.89, 1.83
-	at java.base@21.0.13.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+Mem:           15700       12241         595          51        3250        3458
+ 14:20:23 up 11 min,  0 users,  load average: 2.30, 3.53, 1.78
+	at java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
 
 
