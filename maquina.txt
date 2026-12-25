@@ -1,5 +1,5 @@
-Mem:           15983       11304         791          52        4332        4678
- 11:09:10 up 5 min,  0 users,  load average: 6.15, 3.26, 1.37
-[11:09:09] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[11:09:09] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
-[11:09:10] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+Mem:           15983       11522         565          52        4341        4460
+ 11:09:46 up 5 min,  0 users,  load average: 8.08, 4.04, 1.70
+[11:09:43] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/mowziesmobs is slow: 309 microseconds a call on average, over four times its budget of 50
+[11:09:43] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class punchy.client.render.NoVertices does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[11:09:45] [Render thread/WARN] [minecraft/SoundEngine]: Unable to play empty soundEvent: minecraft:entity.tropical_fish.ambient
