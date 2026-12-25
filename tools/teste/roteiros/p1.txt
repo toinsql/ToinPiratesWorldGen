@@ -1,0 +1,71 @@
+abre principal
+dentro
+shader 0
+opcao dist 8
+espera 40
+cmd pirates tp cidade_de_ouro
+espera 260
+op gamemode survival Dev
+op time set 5000
+cmd pirates clima limpo 30
+opcoes
+espera 10
+foto p_opcoes
+graficos
+espera 10
+foto p_graficos
+fecha
+fecha
+espera 20
+olha 90 10
+tecla key.forward 1
+espera 50
+tecla key.forward 0
+espera 6
+olha -90 45
+espera 5
+foto p_peg0
+olha -65 45
+espera 5
+foto p_peg1
+olha -90 70
+espera 5
+foto p_peg2
+op time set 18000
+cmd pirates clima aurora 30
+espera 160
+olha 0 -25
+espera 5
+foto p_aur2
+grafico AURORA 0
+espera 10
+foto p_aur0
+grafico AURORA 3
+grafico NUVENS 0
+espera 10
+foto p_aur3
+grafico AURORA 2
+grafico NUVENS 3
+cmd pirates clima limpo 30
+op time set 5000
+pilares 1
+espera 60
+jato 20
+foto p_jato0
+olha 40 -10
+espera 4
+foto p_jato1
+teste divindade
+espera 500
+deus
+foto p_div0
+olha 60 25
+espera 4
+foto p_div1
+olha 100 25
+espera 4
+foto p_div2
+espera 40
+foto p_div3
+deus
+sai

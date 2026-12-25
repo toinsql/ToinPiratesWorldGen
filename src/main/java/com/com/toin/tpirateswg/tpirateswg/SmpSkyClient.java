@@ -60,14 +60,14 @@ final class SmpSkyClient {
                 float away = (float) (1 - SmpClimate.step(.15, .7, SmpClimateClient.rain));
                 if (Math.abs(eye.x) < 47000 && eye.y > 40) FbClouds.draw(mc.level, event.getModelViewMatrix(), event.getProjectionMatrix(), event.getPartialTick().getGameTimeDeltaPartialTick(false), eye.x, eye.y, eye.z, true, away);
             }
-            shafts(event, mc);
+            if (FbGraphics.on(FbGraphics.Opt.CHUVA)) shafts(event, mc);
             falling(event, mc);
             if (pack) { stack.popMatrix(); RenderSystem.applyModelViewMatrix(); }
         }
         if (event.getStage() != (pack ? RenderLevelStageEvent.Stage.AFTER_LEVEL : RenderLevelStageEvent.Stage.AFTER_SKY)) return;
         if (shader == null || event.getCamera().getFluidInCamera() != FogType.NONE || event.getCamera().getPosition().x < -47000) return;
         float open = (1 - Math.max(SmpClimateClient.fog, SmpRemakeClient.murk())) * FbClouds.sight(1);
-        float aurora = SmpClimateClient.aurora * open, eclipse = SmpClimateClient.eclipse * FbClouds.sight(1), bow = SmpClimateClient.rainbow * open * Math.clamp((mc.level.getSkyDarken(1) - .35f) * 2.2f, 0, 1), stars = SmpClimateClient.stars * open;
+        float aurora = SmpClimateClient.aurora * SmpClimateClient.north() * open, eclipse = SmpClimateClient.eclipse * FbClouds.sight(1), bow = (FbGraphics.on(FbGraphics.Opt.ARCO) ? 1 : 0) * SmpClimateClient.rainbow * open * Math.clamp((mc.level.getSkyDarken(1) - .35f) * 2.2f, 0, 1), stars = SmpClimateClient.stars * FbGraphics.of(FbGraphics.Opt.CADENTES, 0, .5f, 1) * open;
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         if (pack && eclipse > .003f) shade(mc, eclipse);
         if (pack && SmpClimateClient.fog > .01f && event.getCamera().getPosition().y < 150) {

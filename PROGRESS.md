@@ -2053,7 +2053,15 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Publicado (24/12, 17:19), por ordem do autor:** pacote `2026.12.24-1814`, commit `6ce7d04` do repositório FLOODBORN. Prova pelo endereço público: uma pasta com o atualizador antigo e outra com o novo receberam os JARs certos, o Quark 62 e a versão nova. O ZIP público é idêntico ao local. O jogo não foi aberto a partir dessas pastas. O GitHub leva uns cinco minutos para mostrar o manifesto novo.
 - **Instância do autor:** os 226 mods idênticos ao manifesto publicado; nos ajustes que o pacote impõe, só muda a escrita, não o conteúdo.
 
+
 ### 2026-12-24, noite · Otimização para PC fraco (segunda rodada, `codex/otimizacao-60`)
 - **EM ANDAMENTO.** Alvo imitado: 4 núcleos lógicos, 3.500 MB, Leve, 1280×720. Com a guarda dos 60, na mesma cena: convés +16 %, três navios até +29 %, praia cerca de +12 % na média de quadros, já descontado o aquecimento. O 1 % pior quase não mudou e segue bem abaixo de 60.
 - **Paradas do registro do autor** explicadas em OTIMIZACAO.md. A de 7,1 s bate com a gravação do `level.dat` ao pausar; o conserto entrou e passou em pausar, sair e reabrir; a parada de 7 s não foi repetida.
 - **Recusado:** prioridade máxima para a linha do desenho. **Próximo:** limpezas do Java, navio grande, tempestade, chegada, batalha e 1920×1080.
+
+**24/12/2026 (noite) · Pegadas, Gráficos do mod e segunda rodada de otimização.**
+- **Pegadas, sangue, mira do canhão, avisos da Divindade e jatos andavam com a tela sem shader.** A rotação da câmera era somada à que o jogo já tinha guardado. `FbInk.view` agora sempre troca. Provado sem shader: trilha de 10 pegadas em três ângulos, avisos da Divindade e jato do Sky Pillar em dois. Sangue e mira usam o mesmo desenho e não foram fotografados. Com shader não foi repetido. Fotos em `docs/smp/qa/reports/graficos-2412/` (as das pegadas foram clareadas 9 vezes: o piso de teste estava sem luz).
+- **Gráficos do mod** (`FbGraphics`): botão na tela de Opções, 14 opções mais o interruptor das nuvens com shader. Provado no jogo: a tela, aurora em três níveis, pegadas desligadas. As outras opções compilam e não foram vistas uma a uma.
+- **Otimização para PC fraco** em `codex/otimizacao-60`, medida com 4 núcleos e 3.500 MB. Números no relatório daquela branch. Ainda não juntada.
+- **Nada publicado aos jogadores nem instalado na instância do autor.**
+

@@ -119,6 +119,9 @@ public final class SmpVolcanoSmokeClient {
         var puffs = new ArrayList<Puff>(700);
         float day = inHell() ? .75f : Math.clamp(mc.level.getSkyDarken(1), .3f, 1f);
         plume(puffs, cam, t, day, mc.gameRenderer.getRenderDistance() * 3.4);
+        int few = FbGraphics.get(FbGraphics.Opt.FUMACA);
+        // So a coluna ao longe rareia. A fumaca do tunel esconde a passagem e fica sempre inteira.
+        if (few < 2) { int[] n = {0}; int keep = few == 0 ? 3 : 2; puffs.removeIf(p -> n[0]++ % keep != 0); puffs.replaceAll(p -> new Puff(p.x, p.y, p.z, p.size * (keep == 3 ? 1.45f : 1.25f), p.spin, p.variant, Math.min(1, p.alpha * 1.2f), p.shade, p.glow, p.far)); }
         mouth(puffs, cam, t);
         around(puffs, cam, t);
         if (puffs.isEmpty()) return;

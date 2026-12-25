@@ -16,12 +16,16 @@ final class FbInk {
     static boolean late() { return SmpLodClient.shaderpack(); }
     static boolean now(RenderLevelStageEvent e, RenderLevelStageEvent.Stage plain) { return e.getStage() == (late() ? RenderLevelStageEvent.Stage.AFTER_LEVEL : plain); }
 
+    /**
+     * Prende o desenho ao mundo. Conforme o momento do quadro, o jogo ja guardou ou nao a rotacao da camera aqui; somar a
+     * nossa por cima a aplicava duas vezes e o desenho andava junto com a tela. Por isso sempre troca, nunca multiplica.
+     */
+    static void view(RenderLevelStageEvent e) { RenderSystem.getModelViewStack().pushMatrix().set(e.getModelViewMatrix()); RenderSystem.applyModelViewMatrix(); }
+    static void unview() { RenderSystem.getModelViewStack().popMatrix(); RenderSystem.applyModelViewMatrix(); }
+
     static void on(RenderLevelStageEvent e) {
-        var stack = RenderSystem.getModelViewStack();
-        stack.pushMatrix();
-        if (late()) { Minecraft.getInstance().getMainRenderTarget().bindWrite(true); stack.set(e.getModelViewMatrix()); }
-        else stack.mul(e.getModelViewMatrix());
-        RenderSystem.applyModelViewMatrix();
+        if (late()) Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+        view(e);
         RenderSystem.enableBlend();
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         RenderSystem.enableDepthTest();
@@ -38,8 +42,7 @@ final class FbInk {
     static void off() {
         RenderSystem.polygonOffset(0, 0);
         RenderSystem.disablePolygonOffset();
-        RenderSystem.getModelViewStack().popMatrix();
-        RenderSystem.applyModelViewMatrix();
+        unview();
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();

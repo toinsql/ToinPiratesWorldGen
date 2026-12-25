@@ -36,7 +36,7 @@ final class FbCloudDive {
         var eye = mc.gameRenderer.getMainCamera().getPosition();
         move = eye.distanceToSqr(last) > 400 ? Vec3.ZERO : eye.subtract(last);
         last = eye;
-        float to = SmpClimate.rules(mc.level) && (!SmpLodClient.shaderpack() || FbPackClouds.active()) ? FbClouds.inside(eye.x, eye.y, eye.z, mc.level.getGameTime()) : 0;
+        float to = SmpClimate.rules(mc.level) && FbGraphics.on(FbGraphics.Opt.NUVENS) && (!SmpLodClient.shaderpack() || FbPackClouds.active()) ? FbClouds.inside(eye.x, eye.y, eye.z, mc.level.getGameTime()) : 0;
         if (crossing > 0) { crossing--; to = 1; }
         if (to > .3f && in < .12f && before <= in) FbDraw.sound(SoundEvents.BREEZE_IDLE_AIR, .55f, .35f);
         in += (to - in) * .3f;

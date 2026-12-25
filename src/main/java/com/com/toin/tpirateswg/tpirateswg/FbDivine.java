@@ -268,7 +268,7 @@ final class FbDivine {
     private static void fling(Vec3 at, float r, float power) {
         var level = Minecraft.getInstance().level;
         if (level == null) return;
-        int n = Math.min((int) (6 + r * 3.2f), 260 - CHUNKS.size());
+        int n = Math.min((int) ((6 + r * 3.2f) * FbGraphics.of(FbGraphics.Opt.PEDACOS, 0, .35f, 1)), 260 - CHUNKS.size());
         for (int i = 0; i < n; i++) {
             double a = DICE.nextDouble() * Math.PI * 2, d = Math.sqrt(DICE.nextDouble()) * r, x = at.x + Math.cos(a) * d, z = at.z + Math.sin(a) * d;
             var pos = net.minecraft.core.BlockPos.containing(x, at.y + .5, z);
