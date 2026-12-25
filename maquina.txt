@@ -1,5 +1,5 @@
-Mem:           15700       11118         153          51        4815        4581
- 10:08:39 up 5 min,  0 users,  load average: 5.19, 2.03, 0.78
-[10:08:36] [Worker-ResourceReload-1/WARN] [minecraft/BlockModel]: Found 'parent' loop while loading model 'aces_spell_utils:item/example_gun' in chain: aces_spell_utils:item/example_gun -> aces_spell_utils:item/example_gun
-[10:08:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[10:08:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15700       11218         698          51        4170        4482
+ 10:09:16 up 6 min,  0 users,  load average: 6.38, 2.65, 1.04
+[10:09:15] [Server thread/ERROR] [de.ry.sa.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_step
+[10:09:15] [Server thread/ERROR] [de.ry.sa.Sable/]: Failed to apply tag physics properties. Unknown block: copycats:copycat_catwalk
+[10:09:15] [Worker-Main-1/WARN] [co.co.to.tp.tp.SmpModels/]: SMP missing private structure library smp-structures/reino.nbt
