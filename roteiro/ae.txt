@@ -62,3 +62,36 @@ reis 14
 espera 1450
 foto e1
 espera 330
+!C=$(curl -s https://api.github.com/repos/toinsql/ToinPiratesWorldGen/commits/telas-controle | grep -m1 sha | cut -d'"' -f4); curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/$C/elenco.txt -o elenco.txt; wc -l elenco.txt
+janela 1280 720
+espera 60
+reis 2
+espera 580
+foto k2
+espera 330
+reis 11
+espera 1220
+foto k11
+espera 26
+foto k11b
+espera 330
+reis 15
+espera 1515
+foto k15
+espera 330
+reis 4
+espera 830
+foto k4
+espera 300
+reis 5
+espera 850
+foto k5
+espera 300
+reis 6
+espera 920
+foto k6
+espera 300
+reis 9
+espera 1080
+foto k9
+espera 300
