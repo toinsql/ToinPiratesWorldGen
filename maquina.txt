@@ -1,5 +1,5 @@
-Mem:           15983       11122         733          53        4524        4860
- 10:27:37 up 5 min,  0 users,  load average: 6.53, 2.97, 1.20
-[10:27:37] [Thread-38/ERROR] [EMI/]: [EMI] Untranslated tag #winter_drop_ruined:puffer_nautilus_food
-[10:27:37] [Thread-38/ERROR] [EMI/]: [EMI] Untranslated tag #woodworks:leaf_piles
-[10:27:37] [Thread-38/ERROR] [EMI/]: [EMI] Untranslated tag #woodworks:wooden_boards
+Mem:           15983       11765         279          53        4336        4217
+ 10:28:15 up 5 min,  0 users,  load average: 8.29, 3.89, 1.58
+[10:28:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=72, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:1080(13): warning: `light_color' used uninitialized'
+[10:28:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=73, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:1588(81): warning: `ambient_color' used uninitialized'
+[10:28:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=74, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:1591(103): warning: `light_color' used uninitialized'
