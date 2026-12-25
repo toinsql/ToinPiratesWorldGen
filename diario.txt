@@ -80,3 +80,4 @@
 [09:58:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=reis q=216 fps=24 aquece=24 base=navio curva=reta de=6.5,8.8,24.5,0,-13,68 pontos=8.9,7,30.5;4.1,7,30.5;9.3,11,36.3;3.7,11,36.3;8.9,7,32.5;4.1,7,32.5
 [09:58:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
 [09:58:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 0/216
+[09:58:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 24/216
