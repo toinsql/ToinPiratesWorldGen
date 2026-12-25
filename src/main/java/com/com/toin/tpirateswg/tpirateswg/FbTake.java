@@ -179,6 +179,17 @@ public final class FbTake {
             FbRemoteQa.log(String.format(Locale.ROOT, "navio %s em %.1f %.1f %.1f norte dele aponta %.0f caixa %s dista %.0f", sub.getUniqueId().toString().substring(0, 8), q.x(), q.y(), q.z(), Math.toDegrees(Math.atan2(-n.x, n.z)), sub.getPlot().getBoundingBox(), Math.sqrt(mc.player.distanceToSqr(q.x(), q.y(), q.z()))));
         }
     }
+    /** Abre ou recolhe todo o pano do maior navio, sem precisar de tripulacao. */
+    static void sails(double share) {
+        ship = ""; var h = hull(); if (h == null) return; var id = h.getUniqueId(); var server = Minecraft.getInstance().getSingleplayerServer();
+        server.execute(() -> { for (var level : server.getAllLevels()) { var c = dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(level); if (c == null) continue;
+            for (var sub : c.getAllSubLevels()) if (sub.getUniqueId().equals(id)) try {
+                var k = Class.forName("com.toin.piratesableseas.navigation.ShipControls");
+                for (var m : k.getMethods()) if (m.getName().equals("canvas") && m.getParameterTypes()[1].isInstance(sub)) m.invoke(null, level, sub, share);
+                for (var m : k.getMethods()) if (m.getName().equals("trimAll")) m.invoke(null, level, sub);
+                FbRemoteQa.log("velas " + share);
+            } catch (ReflectiveOperationException e) { FbRemoteQa.log("velas " + e); } } });
+    }
     static void deck(String id) {
         ship = id; var sub = hull(); if (sub == null) return; var mc = Minecraft.getInstance(); var b = sub.getPlot().getBoundingBox(); var p = new net.minecraft.core.BlockPos.MutableBlockPos();
         var s = new StringBuilder("conves " + b + "\n");

@@ -128,6 +128,7 @@ final class FbRemoteQa {
             case "grava" -> { FbTake.aim(v, true); }
             case "navios" -> FbTake.chart();
             case "mapa" -> FbTake.deck(v);
+            case "velas" -> FbTake.sails(Double.parseDouble(v));
             case "eu" -> log("eu " + mc.player.position() + " olhando " + mc.player.getYRot() + " " + mc.player.getXRot() + " bioma " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName() + " hora " + mc.level.getDayTime() % 24000 + " fps " + mc.getFps());
             case "vai" -> { var p = v.split(" "); var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.teleportTo(me.serverLevel(), Double.parseDouble(p[0]), Double.parseDouble(p[1]), Double.parseDouble(p[2]), 0, 0); }); }
             case "espera" -> wait = Integer.parseInt(v);
