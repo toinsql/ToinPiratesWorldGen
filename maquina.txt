@@ -1,0 +1,8 @@
+Mem:           15983       12075         285          57        4024        3907
+Swap:           3071           0        3071
+ 16:21:06 up 17 min,  0 users,  load average: 5.71, 6.17, 4.54
+/dev/root       145G   63G   82G  44% /
+[16:20:52] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 5.4 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:20:56] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.4 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:20:59] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.5 s | 98% IntegratedServer.tickServer | 98% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 1% ThreadedLevelLightEngine.tryScheduleUpdate | 1% ServerChunkCache$MainThreadExecutor.pollTask | 1% Processor
+[16:21:04] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 5.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
