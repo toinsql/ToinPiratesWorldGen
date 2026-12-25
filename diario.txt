@@ -111,3 +111,9 @@
 [10:11:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 72/134
 [10:12:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 96/134
 [10:12:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 120/134
+[10:12:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio a59c1d64 em 1344.6 63.5 1727.8 norte dele aponta -95 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20489201, maxX=20481038, maxY=222, maxZ=20489247} dista 37
+[10:12:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio aa4a74a8 em 1310.9 63.2 1797.1 norte dele aponta -78 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20491259, maxX=20481037, maxY=217, maxZ=20491284} dista 85
+[10:12:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[10:12:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cola 0
+[10:12:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai 1300 90 2100
+[10:12:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 500
