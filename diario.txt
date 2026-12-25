@@ -109,3 +109,6 @@
 [13:37:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 8 memoria usada 3300 MB, cena cpu 0 ms, tela 1280x720
 [13:37:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
 [13:37:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 230
+[13:37:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto b6
+[13:37:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 11 memoria usada 4230 MB, cena cpu 0 ms, tela 1280x720
+[13:37:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
