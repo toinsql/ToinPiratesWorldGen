@@ -18,3 +18,4 @@ janela 1280 720
 espera 1200
 poses 56
 grava nome=poses2 tela=1 q=400 fps=24 aquece=2 base=mundo de=0,200,0,0,0,60
+sai
