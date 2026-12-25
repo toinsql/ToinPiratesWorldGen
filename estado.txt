@@ -1,3 +1,4 @@
 09:41:40 baixando
 09:41:48 mods 224
 09:41:48 compilando
+09:42:43 abrindo
