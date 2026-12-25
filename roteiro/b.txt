@@ -157,3 +157,5 @@ estado
 foto m1
 espera 40
 foto m2
+!echo ==N; cd /tmp/ph/shaders; grep -rnE "AUTO_EXPOSURE|MANUAL_EXPOSURE" settings.glsl | cut -c1-200; f=$(grep -rlE "imageStore\(.*exposure|histogram" program | head -4); echo $f; grep -rn "exposure" program/c0* program/c1* program/c2* include/post* 2>/dev/null | cut -c1-220 | head -50
+!echo ==T; cd /tmp/ph/shaders; grep -rnE "isnan|max0\(history|frameTime\b" program include | cut -c1-200 | head -60
