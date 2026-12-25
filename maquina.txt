@@ -1,5 +1,5 @@
-Mem:           15983        9956        1126          52        5297        6026
- 10:58:41 up 4 min,  0 users,  load average: 5.26, 2.61, 1.05
-[10:58:39] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
-[10:58:39] [Server thread/WARN] [mixin/]: Method overwrite conflict for removeIf in lithium.mixins.json:collections.chunk_tickets.SortedArraySetMixin from mod lithium, previously written by org.embeddedt.modernfix.common.mixin.bugfix.paper_chunk_patches.SortedArraySetMixin. Skipping method.
-[10:58:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+Mem:           15983       10133         945          52        5300        5849
+ 10:59:15 up 4 min,  0 users,  load average: 6.40, 3.14, 1.28
+[10:59:13] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/playeranimator is slow: 485 microseconds a call on average, over four times its budget of 50
+[10:59:14] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class punchy.client.render.NoVertices does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[10:59:15] [Render thread/WARN] [minecraft/SoundEngine]: Unable to play empty soundEvent: minecraft:entity.tropical_fish.ambient
