@@ -210,3 +210,15 @@ espera 12
 foto s4
 navios
 velas 1
+pose base=navio navio=bf112b64 de=20481033.00,207.50,20483100.50,180.00,4.00,68.00
+espera 12
+foto q1
+pose base=navio navio=bf112b64 de=20481028.50,201.70,20483090.00,-160.00,-4.00,65.00
+espera 12
+foto q2
+pose base=navio navio=bf112b64 de=20481035.50,202.20,20483071.00,-15.00,-6.00,65.00
+espera 12
+foto q3
+pose base=navio navio=bf112b64 de=20481033.00,217.00,20483077.00,175.00,30.00,70.00
+espera 12
+foto q4
