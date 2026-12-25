@@ -131,7 +131,7 @@ final class FbRemoteQa {
             case "mapa" -> FbTake.deck(v);
             // Tela final com N pessoas inventadas; a primeira e quem joga.
             case "reis" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var l = new net.minecraft.nbt.ListTag(); int n = Integer.parseInt(v);
-                String[] names = {"Dev", "CapitaoGancho", "Maré", "Corvo_do_Mar", "Ana", "BarbaRuiva77", "Tito", "Sereia", "Papagaio", "Lua", "Bento", "Coral", "Zeca", "Perola", "Rex", "Onda", "Nico", "Duda", "Fumaça", "Sal"};
+                String[] names = {"Capitã", "CapitaoGancho", "Maré", "Corvo_do_Mar", "Ana", "BarbaRuiva77", "Tito", "Sereia", "Papagaio", "Lua", "Bento", "Coral", "Zeca", "Perola", "Rex", "Onda", "Nico", "Duda", "Fumaça", "Sal"};
                 for (int i = 0; i < n; i++) l.add(FbNet.tag("id", i == 0 ? me.getUUID() : java.util.UUID.nameUUIDFromBytes(names[i % 20].getBytes()), "n", names[i % 20], "f0", i % 10, "f1", (i + 3) % 10, "v", i == 1 ? 2 : 1));
                 FbNet.send(me, "reis", FbNet.tag("q", l, "e", false)); }); }
             case "peso" -> { var r = Runtime.getRuntime(); long cpu = 0; var b = java.lang.management.ManagementFactory.getThreadMXBean(); for (long id : b.getAllThreadIds()) { var i = b.getThreadInfo(id); if (i != null && i.getThreadName().startsWith("tpirateswg cena")) cpu += b.getThreadCpuTime(id); }
