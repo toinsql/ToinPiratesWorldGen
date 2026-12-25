@@ -1,5 +1,5 @@
-Mem:           15982       11847         241          53        4290        4134
- 09:54:22 up 13 min,  0 users,  load average: 8.65, 7.53, 4.39
-[09:53:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto d6
-[09:54:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 335c27fa em 1787.4 63.0 1590.5 norte dele aponta -84 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20497403, maxX=20481037, maxY=217, maxZ=20497428} dista 102
-[09:54:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+Mem:           15982       11913         273          53        4193        4068
+ 09:55:00 up 14 min,  0 users,  load average: 8.14, 7.57, 4.54
+[09:54:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio de=6.5,8.8,24.5,0,-13,68
+[09:54:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 12
+[09:54:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto e2
