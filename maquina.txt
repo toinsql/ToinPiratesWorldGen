@@ -1,5 +1,5 @@
-Mem:           15983       11990         265          52        4124        3992
- 11:02:10 up 7 min,  0 users,  load average: 9.99, 6.43, 2.89
-[11:01:50] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok firme -142
-[11:01:50] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 400
-[11:01:53] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: create_structures:grotten/ent (Jigsaw block location: 841, 26, 1735)
+Mem:           15983       12080         295          52        4004        3902
+ 11:02:46 up 8 min,  0 users,  load average: 11.35, 7.28, 3.33
+[11:02:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco mastro mastro 1
+[11:02:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 20
+[11:02:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a2
