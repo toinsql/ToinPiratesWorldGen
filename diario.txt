@@ -212,3 +212,4 @@
 [10:10:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=proa3 q=134 fps=24 aquece=24 base=navio curva=reta de=3.4,11.9,9.8,201,3,68 ate=3.7,12.0,9.1,197,2.5,68 pontos=7,10,5.5;6.2,10,5;7.5,10,6;5.5,10,5;7.5,10,4.5
 [10:10:57] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
 [10:11:04] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[10:11:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa3 0/134
