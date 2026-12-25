@@ -1,0 +1,29 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+op gamemode survival Toin
+eu
+opcao dist 12
+op time set 6000
+espera 20
+pronto 10 200
+chao 650 0 2 15
+op give Toin minecraft:fishing_rod
+espera 20
+slot 0
