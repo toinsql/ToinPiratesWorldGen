@@ -1,5 +1,5 @@
-Mem:           15700       12720         429          53        2937        2980
- 09:32:56 up 20 min,  0 users,  load average: 4.76, 6.16, 4.60
-[09:32:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto n3
-[09:32:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | estado fps 2 mspt 29.184052 chunks 3983 entidades 134 em BlockPos{x=1300, y=90, z=1300} chao Block{minecraft:air} vida 20.0 [minecraft:item=63, seadwellers:mermorph=36, minecraft:tropical_fish=18, artifacts:mimic=7, minecraft:sk
-[09:32:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok estado 
+Mem:           15700       13016         234          53        2836        2684
+ 09:33:37 up 21 min,  0 users,  load average: 6.70, 6.44, 4.76
+[09:33:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio navio=bf112b64 de=20481042.00,209.00,20483067.00,20.00,8.00,60.00
+[09:33:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 12
+[09:33:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto o4
