@@ -44,3 +44,4 @@ eu
 chao -650 0 2 13
 em 0 chegada
 grava nome=intro_praia_original q=516 borrao=2 aquece=30 tela=1 de=0,0,0,0,0,60
+chao 650 0 2 15
