@@ -16,3 +16,40 @@ shaders/program/d4a_generate_sky_sh.csh:31:shared vec3 shared_memory[256][9];
 4:profile.ultra  = INFO=3 shadowMapResolution=2048  SHADOW_PCF  SHADOW_COLOR  SHADOW_VPS  ENTITY_SHADOWS  BLOCK_ENTITY_SHADOWS  ENVIRONMENT_REFLECTIONS  SHADER_AO=SHADER_AO_GTAO  VL  AIR_FOG_COLORED_LIGHT_SHAFTS  WATER_CAUSTICS  WATER_PARALLAX  COLORED_LIGHTS  SHADOW_SSRT
 8:screen              = INFO <profile> <empty> <empty> [world] [lighting] [sky] [fog] [materials] [water] [post] <empty> <empty> <empty> [misc] [mods]
 220:program.world0/deferred4_a.enabled = SH_SKYLIGHT
+const ivec3 workGroups = ivec3(1, 1, 1);
+
+layout(rgba16f) writeonly uniform image2D colorimg4;
+
+uniform sampler2D colortex4;
+
+#ifdef MC_GL_KHR_shader_subgroup_arithmetic
+// 32 here is to match the *potential* number of subgroups in the workgroup. 
+// On NVIDIA/AMD, it's likely we're wasting memory here, but it ensures we won't crash and die on Intel.
+shared vec3 shared_memory[32][9];
+#else
+shared vec3 shared_memory[256][9];
+#endif
+
+uniform int worldTime;
+uniform int worldDay;
+uniform int moonPhase;
+/tmp/ph/shaders/program/c0_vl.vsh:70:#if defined WORLD_OVERWORLD && defined SH_SKYLIGHT
+/tmp/ph/shaders/program/d4_deferred_shading.vsh:26:#if defined SH_SKYLIGHT
+/tmp/ph/shaders/program/d4_deferred_shading.vsh:114:#ifdef SH_SKYLIGHT
+/tmp/ph/shaders/program/voxy_translucent.glsl:147:#if defined WORLD_OVERWORLD && defined SH_SKYLIGHT
+/tmp/ph/shaders/program/d4a_generate_sky_sh.csh:79:#ifndef SH_SKYLIGHT
+/tmp/ph/shaders/program/c1_blend_layers.vsh:69:#if defined WORLD_OVERWORLD && defined SH_SKYLIGHT
+/tmp/ph/shaders/program/d4_deferred_shading.fsh:31:#if defined SH_SKYLIGHT
+/tmp/ph/shaders/program/gbuffers_all_translucent.fsh:375:#if defined WORLD_OVERWORLD && defined SH_SKYLIGHT
+grep: write error: Broken pipe
+Aurora Fantasy.5.6.1.zip
+Bloop-1.8.0-Alpha-3.zip
+Mello 0.7341.zip
+Mellow Edited v3.2.zip
+Mellow v3.5.1.zip
+Noobie-Shaders-v1.2.zip
+photon_v1.4.zip
+photon_v1.4.zip.txt
+superDuperVanilla.zip
+§9§lVanil§b§lletix §c[§f1.2.0§c].zip
+§lE-LITE shaders 5.1.5.zip
