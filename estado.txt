@@ -2,3 +2,4 @@
 10:26:52 mods 224
 10:26:53 compilando
 10:27:42 abrindo
+10:33:32 jogo fechou
