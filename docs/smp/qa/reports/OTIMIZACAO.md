@@ -82,8 +82,8 @@ Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda 
 | Com as classes abertas no menu, sem mexer em prioridade (c1) | 28,6 | 1,9 | 551 ms |
 
 - **Entrada:** b2 e b3 também tinham a linha do desenho em prioridade máxima; c1 não, e o ganho ficou. O c1 usou limpezas menores do Java. É uma abertura de cada, com variação grande entre elas.
-- **O 1 % pior quase não se mexeu.** Em 7 s há 2 a 8 limpezas do Java de 25 a 50 ms cada, e são elas que ocupam a lista dos piores quadros. Próximo alvo.
-- **A média sobe entre uma medida e a seguinte** porque o Java ainda está compilando; por isso as medidas foram alternadas.
+- **O 1 % pior quase não se mexeu.** Em 7 s há 2 a 8 limpezas do Java, de 20 a 50 ms cada. Elas explicam parte dos piores quadros, mas não todos: com limpezas mais curtas (c1) o número não melhorou.
+- **Desconto do aquecimento:** a média sobe sozinha de uma medida para a outra, porque o Java ainda está compilando, e o "ligado" veio sempre depois do "desligado". Comparando cada medida com a média das duas vizinhas, o ganho na praia cai de cerca de 20 % para **cerca de 12 %**. O convés já está descontado (desligado antes e depois). Os três navios não têm a medida de controle depois, então os 29 % são teto.
 - **Cenas que não valem:** "chegada" e "japao" de todas as rodadas (a ordem de viagem falhou ou só havia mar à distância). Em b3 e c1 as medidas chamadas `navio` e `navios` foram feitas na praia do nascimento, não no convés; entram acima só como praia.
 
 ### Testado e recusado nesta rodada
