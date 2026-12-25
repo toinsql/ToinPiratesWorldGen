@@ -1,5 +1,5 @@
-Mem:           15983       10679         295          52        5404        5303
- 09:55:06 up 3 min,  0 users,  load average: 3.92, 1.92, 0.76
-	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843) [?:?] {re:computing_frames}
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808) [?:?] {re:computing_frames}
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) [?:?] {}
+Mem:           15983       11224         960          52        4195        4758
+ 09:55:43 up 4 min,  0 users,  load average: 5.87, 2.65, 1.06
+[09:55:41] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[09:55:42] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[09:55:42] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
