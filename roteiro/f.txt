@@ -31,3 +31,4 @@ navios
 vivo
 grava nome=t1 q=24 fps=24 aquece=12 base=navio de=30,14,-20,28,2,50 ate=28,13,-19,28,2,50 pontos=5,11,42;5,10,9
 espera 10
+navios
