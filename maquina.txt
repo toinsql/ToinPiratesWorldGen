@@ -1,0 +1,8 @@
+Mem:           15982       13001         336          56        3037        2980
+Swap:           3071           0        3071
+ 15:52:15 up 21 min,  0 users,  load average: 9.14, 7.78, 5.42
+/dev/root       145G   63G   82G  44% /
+[15:51:44] [Server thread/INFO] [de.ry.sa.Sable/]: Saving sub-levels for level 'ServerLevel[filme]'/fightingarts:matter_domain
+[15:51:44] [Server thread/INFO] [de.ry.sa.Sable/]: Saving sub-levels for level 'ServerLevel[filme]'/spmovesets:abismo
+[15:51:44] [Server thread/INFO] [de.ry.sa.Sable/]: Saving sub-levels for level 'ServerLevel[filme]'/sableseas:belly
+[15:51:44] [Server thread/INFO] [de.ry.sa.Sable/]: Saving sub-levels for level 'ServerLevel[filme]'/spmovesets:empireo
