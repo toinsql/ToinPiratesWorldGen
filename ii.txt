@@ -79,3 +79,4 @@ grava nome=ilha_baleias_voadoras_por_baixo q=150 borrao=2 aquece=20 k=101990,172
 op time set 12300
 espera 130
 grava nome=ilha_baleias_voadoras_entardecer q=150 borrao=2 aquece=20 orb=310,150,4,56;275,130,14,56 alvo=102032,198,-2269 quadro=.5,.5 curva=leve
+sai
