@@ -34,3 +34,14 @@ pose de=520,80,60,180,5,60
 espera 20
 foto b04
 eu
+estado
+foto c00
+vai 420 90 0
+espera 60
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 100
+navios
+foto c01
+pose de=420,80,60,180,5,60
+espera 20
+foto c02
