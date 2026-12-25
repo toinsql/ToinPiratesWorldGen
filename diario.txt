@@ -37,3 +37,9 @@
 [11:24:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
 [11:24:50] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
 [11:24:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:24:57] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:24:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:24:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:25:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:25:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:25:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
