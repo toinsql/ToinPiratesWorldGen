@@ -1,5 +1,5 @@
-Mem:           15982        5958        2584          52        7835       10023
- 09:43:51 up 3 min,  0 users,  load average: 2.47, 1.10, 0.43
-[09:43:49] [modloading-sync-worker/WARN] [ne.ne.fm.co.ConfigTracker/CONFIG]: Configuration file /home/runner/work/ToinPiratesWorldGen/ToinPiratesWorldGen/palco-agora/modpack/config/create_submarine-client.toml is not correct. Correcting
-[09:43:50] [Render thread/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
-[09:43:51] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Registering Visual Health reload listener
+Mem:           15982        9028         271          52        7078        6953
+ 09:44:31 up 3 min,  0 users,  load average: 3.91, 1.68, 0.65
+[09:44:30] [Worker-ResourceReload-2/ERROR] [minecraft/Util]: Invalid path in pack: knavesneeds:textures/item/soulsweapons/translucent/translucent_sword BASE.png, ignoring
+[09:44:30] [Worker-ResourceReload-2/ERROR] [minecraft/Util]: Invalid path in pack: integrated_simply_swords:textures/item/knavesneeds/soulsweapons/translucent/translucent_sword TEST.png, ignoring
+[09:44:30] [Worker-ResourceReload-2/ERROR] [minecraft/Util]: Invalid path in pack: integrated_simply_swords:textures/item/knavesneeds/soulsweapons/translucent/translucent_sword BASE.png, ignoring
