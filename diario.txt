@@ -366,3 +366,10 @@ net.irisshaders.iris.gl.shader.ShaderCompileException: deferred4_a: deferred4_a:
 [09:08:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto b04
 [09:08:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | eu (520.0, 90.0, 0.0) olhando 0.0 0.0 bioma tpirateswg:mar_salmoura hora 23200 fps 10
 [09:08:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok eu 
+[09:08:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | estado fps 4 mspt 27.639631 chunks 3089 entidades 57 em BlockPos{x=520, y=90, z=0} chao Block{minecraft:air} vida 20.0 [minecraft:tropical_fish=24, seadwellers:mermorph=15, minecraft:falling_block=6, minecraft:skeleton=3, artifacts:mimic=3, minecraft:drowned=2, minecraft:turtle=2, minecraft:player=1, minecraft:item=1]
+[09:08:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok estado 
+[09:08:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto c00
+[09:08:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai 420 90 0
+[09:08:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[09:08:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:08:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
