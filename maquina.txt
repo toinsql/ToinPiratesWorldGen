@@ -1,5 +1,5 @@
-Mem:           15700       11229         550          51        4308        4471
- 09:56:52 up 9 min,  0 users,  load average: 7.89, 3.43, 1.39
-0:915(5): warning: `rainbow_amount' used uninitialized
-0:923(22): warning: `rainbow_amount' used uninitialized
-
+Mem:           15700       12408         184          51        3495        3292
+ 09:57:27 up 10 min,  0 users,  load average: 8.96, 4.18, 1.71
+[09:57:25] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[09:57:25] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[09:57:25] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
