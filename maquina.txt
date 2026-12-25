@@ -1,5 +1,5 @@
-Mem:           15700       12415         686          53        2983        3285
- 10:19:57 up 16 min,  0 users,  load average: 6.95, 7.34, 4.77
-[10:19:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis6 72/216
-[10:19:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis6 96/216
-[10:19:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis6 120/216
+Mem:           15700       12410         566          53        3110        3290
+ 10:20:34 up 17 min,  0 users,  load average: 7.27, 7.37, 4.87
+[10:19:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis6 144/216
+[10:20:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis6 168/216
+[10:20:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis6 192/216
