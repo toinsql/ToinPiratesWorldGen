@@ -1,0 +1,66 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode survival Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+espera 20
+pronto 10 200
+espera 40
+!printf 'SH_SKYLIGHT=false\nCLOUDS_TEMPORAL_UPSCALING=2\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+comoeu pirates clima limpo 120
+op clear Toin
+op give Toin minecraft:fishing_rod[enchantments={levels:{"minecraft:lure":3}}]
+slot 0
+op time set 1800
+vai 664 65 14
+espera 10
+olha -90 4
+ator eu pele f0dc22d8
+camera 1
+espera 40
+em 14 tecla key.use
+grava nome=pesca_arremesso_b q=72 borrao=2 aquece=20 orb=50,4.5,.4,48;85,3.6,.6,46 alvo=eu quadro=.42,.56 curva=leve mao=.4
+op kill @e[type=minecraft:item]
+pesca 1
+em 2 peixe RADIAL_LOOP SHINING minecraft:salmon
+em 78 peixe RISING_BUBBLES SHINING minecraft:salmon
+grava nome=pesca_minigame_1 q=180 borrao=2 aquece=10 orb=140,3.4,.5,54;120,3,.6,52 alvo=eu mais=0,.2,0 quadro=.36,.55 tela=2 curva=leve mao=.3
+espera 40
+em 0 tecla key.use
+espera 20
+em 2 peixe ABYSSAL_SPIRAL RADIANT minecraft:tropical_fish
+em 78 peixe TRI_SECTOR RADIANT minecraft:tropical_fish
+grava nome=pesca_minigame_2 q=180 borrao=2 aquece=10 orb=35,3.6,.3,52;60,3.1,.4,50 alvo=eu mais=0,.2,0 quadro=.36,.56 tela=2 curva=leve mao=.3
+espera 40
+em 0 tecla key.use
+espera 20
+em 2 peixe PENDULUM_ARC OPULENT minecraft:cod
+em 78 peixe PULSE_RING OPULENT minecraft:cod
+grava nome=pesca_minigame_3 q=180 borrao=2 aquece=10 orb=200,3.8,1,58;170,3.2,1,56 alvo=eu mais=0,.3,0 quadro=.4,.6 tela=2 curva=leve mao=.3
+espera 40
+em 0 tecla key.use
+espera 20
+op time set 12300
+espera 130
+em 2 peixe LINEAR_SWEEP RADIANT minecraft:salmon
+em 80 peixe RADIAL_LOOP RADIANT minecraft:salmon
+grava nome=pesca_minigame_por_do_sol q=180 borrao=2 aquece=20 orb=250,5,.2,50;225,4.2,.5,48 alvo=eu quadro=.45,.6 tela=2 curva=leve

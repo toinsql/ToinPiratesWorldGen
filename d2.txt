@@ -52,3 +52,5 @@ grava nome=pesca_minigame_4 q=168 borrao=2 aquece=20 orb=90,4.5,.2,50;70,3.8,.4,
 op time set 12500
 fisga
 grava nome=pesca_por_do_sol q=168 borrao=2 aquece=20 orb=250,5,.2,50;225,4.2,.5,48 alvo=eu quadro=.45,.6 tela=2 curva=leve
+corta
+sai
