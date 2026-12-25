@@ -18,3 +18,88 @@ nuvens 1
 hud 0
 comoeu pirates clima limpo 600
 fecha
+opcao dist 16
+op time set 119600
+vai 1300 90 1300
+espera 20
+pronto 14 300
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 60
+navios
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+op time set 119600
+pose orb=40,52,9,50 alvo=navio
+espera 200
+foto photo1.4_aurora
+op time set 6000
+pose orb=-140,46,14,55 alvo=navio
+espera 200
+foto photo1.4_dia
+op time set 12600
+pose orb=70,60,5,45 alvo=navio
+espera 200
+foto photo1.4_tarde
+peso
+shader bsl
+espera 40
+op time set 119600
+pose orb=40,52,9,50 alvo=navio
+espera 200
+foto bslbsl_aurora
+op time set 6000
+pose orb=-140,46,14,55 alvo=navio
+espera 200
+foto bslbsl_dia
+op time set 12600
+pose orb=70,60,5,45 alvo=navio
+espera 200
+foto bslbsl_tarde
+peso
+shader kappa
+espera 40
+op time set 119600
+pose orb=40,52,9,50 alvo=navio
+espera 200
+foto kappappa_aurora
+op time set 6000
+pose orb=-140,46,14,55 alvo=navio
+espera 200
+foto kappappa_dia
+op time set 12600
+pose orb=70,60,5,45 alvo=navio
+espera 200
+foto kappappa_tarde
+peso
+shader complementary-unbound
+espera 40
+op time set 119600
+pose orb=40,52,9,50 alvo=navio
+espera 200
+foto complund_aurora
+op time set 6000
+pose orb=-140,46,14,55 alvo=navio
+espera 200
+foto complund_dia
+op time set 12600
+pose orb=70,60,5,45 alvo=navio
+espera 200
+foto complund_tarde
+peso
+shader complementary-reimagined
+espera 40
+op time set 119600
+pose orb=40,52,9,50 alvo=navio
+espera 200
+foto complned_aurora
+op time set 6000
+pose orb=-140,46,14,55 alvo=navio
+espera 200
+foto complned_dia
+op time set 12600
+pose orb=70,60,5,45 alvo=navio
+espera 200
+foto complned_tarde
+peso
+peso
