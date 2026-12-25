@@ -96,3 +96,13 @@
 [09:48:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 400
 [09:49:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
 [09:49:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 120
+[09:49:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op execute at Dev run kill @e[type=!player,distance=..150]
+[09:49:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 30
+[09:50:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op execute at Dev run kill @e[type=item,distance=..150]
+[09:50:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio d73ee86e em 1689.9 61.7 1539.5 norte dele aponta -100 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20485115, maxX=20481037, maxY=217, maxZ=20485140} dista 77
+[09:50:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio f8408dad em 1704.4 64.0 1537.0 norte dele aponta 96 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20489201, maxX=20481038, maxY=222, maxZ=20489247} dista 64
+[09:50:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio fab05c7e em 1754.4 62.7 1540.2 norte dele aponta 104 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20491259, maxX=20481037, maxY=217, maxZ=20491284} dista 49
+[09:50:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[09:50:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok velas 0.4
+[09:50:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[09:50:02] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | velas 0.4
