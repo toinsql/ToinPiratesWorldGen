@@ -157,7 +157,7 @@ final class FbKingsClient {
     }
 
     /** Pouca gente: a foto chega mais perto. */
-    private static float near() { int n = kings.size(); return n <= 3 ? 1.12f : 1; }
+    private static float near() { int n = kings.size(); return n <= 3 ? 1.06f : 1; }
 
     /** Sombra que so escurece o lado do texto, sem caixa. */
     private static void shade(GuiGraphics g, float x0, float x1, int h, float a) {
@@ -246,7 +246,7 @@ final class FbKingsClient {
         rise(g, w, h, .3f, .55f * in);
         // Legenda da foto: todos os nomes, em quantas linhas precisar.
         var font = Minecraft.getInstance().font; float size = n > 7 ? .8f : 1; var line = String.join("  ·  ", kings.stream().map(King::name).toList());
-        var rows = font.split(FbDraw.say(line, FbDraw.BOOK), (int) (w * (n > 7 ? .94f : .82f) / size)); float y = h - (n > 7 ? 15 : 18) - rows.size() * 11 * size;
+        var rows = font.split(FbDraw.say(line, FbDraw.BOOK), (int) (w * (n > 7 ? .94f : .82f) / size)); float y = h - (n > 7 ? 15 : 12) - rows.size() * 11 * size;
         if (in > .03f) for (var r : rows) { g.pose().pushPose(); g.pose().translate(w / 2f - font.width(r) * size / 2, y, 0); g.pose().scale(size, size, 1); g.drawString(font, r, 0, 0, SmpQuestHud.alpha(0xFFF0D0, in * FbDraw.ease((now - 24) / 20)), true); g.pose().popPose(); y += 11 * size; }
         if (now > 90) FbDraw.text(g, "Agachar: voltar ao mar", FbDraw.SLANT, w - 8 - .9f * FbDraw.width("Agachar: voltar ao mar", FbDraw.SLANT), h - 12, .9f, 0xE0D8C0, .6f * in, true);
     }
