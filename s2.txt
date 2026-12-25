@@ -57,3 +57,4 @@ grava nome=baleia_tapa_por_do_sol q=150 borrao=3 aquece=20 orb=120,80,4,44;95,66
 navios
 em 2 comoeu sableseas giant act 5
 grava nome=baleia_vista_do_navio q=150 borrao=3 aquece=20 base=navio navio=1 k=2.5,12.4,42,0,0,60;4,11.8,37,0,0,56 alvo=baleia mais=0,6,0 curva=leve mao=1
+sai
