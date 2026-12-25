@@ -100,3 +100,5 @@
 [13:57:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 432/1160
 [13:57:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 456/1160
 [13:57:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 480/1160
+[13:57:22] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 504/1160
+[13:57:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 528/1160
