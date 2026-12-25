@@ -1,0 +1,31 @@
+# nome | onde | cena | x y z rumo corpo bracos pulo atraso funcao
+Mãos no timão | Cena do leme, qualquer função | leme | 6.5 11 44.62 180 firme leme 0 0 5
+Arma erguida na proa | Guerreiro, Artilheiro e Mergulhador | proa | 6.5 11.2 4.3 80 firme ergue 0 0 2
+Luneta na proa | Navegador | proa | 6.5 11.2 4.3 80 firme luneta 0 0 7
+Violão na proa | Bardo | proa | 6.5 11.2 4.3 80 firme violao 0 0 6
+Item erguido no canhão | Artilheiro, Guerreiro e Mergulhador | canhao | 8.2 7 29.6 130 firme ergue 0 0 0
+Item nas duas mãos | Médico, Cozinheiro e Ladrão | canhao | 8.2 7 29.6 130 firme colo 0 0 4
+Ferramenta baixa | Carpinteiro e Timoneiro | canhao | 8.2 7 29.6 130 firme baixo 0 0 9
+Violão no canhão | Bardo | canhao | 8.2 7 29.6 130 firme violao 0 0 6
+Encostado de braços cruzados | Cena do mastro, quase todas as funções | mastro | 6.3 7 22.75 180 encosta cruza 0 0 2
+Encostado com a gazua | Ladrão, no mastro | mastro | 6.3 7 22.75 180 encosta colo 0 0 1
+Encostado com o machado | Carpinteiro, no mastro | mastro | 6.3 7 22.75 180 encosta baixo 0 0 9
+Encostado com o violão | Bardo, no mastro | mastro | 6.3 7 22.75 180 encosta violao 0 0 6
+Braços cruzados | Foto em grupo | perto | 6.5 7 31.9 180 firme cruza 0 0 2
+Item erguido | Foto em grupo | perto | 6.5 7 31.9 180 firme ergue 0 0 8
+Mãos na cintura | Foto em grupo | perto | 6.5 7 31.9 180 firme cintura 0 0 3
+Punho no alto | Foto em grupo | perto | 6.5 7 31.9 180 firme punho 0 0 1
+Acenando | Foto em grupo | perto | 6.5 7 31.9 180 firme acena 0 0 4
+Os dois braços pro alto | Foto em grupo, na sacada | perto | 6.5 7 31.9 180 pe alto 0 0 7
+Abraço de lado | Foto em grupo, em dupla | perto | 5.97 7 31.9 178 pe abracad 0 0 1 ; 7.03 7 31.9 182 pe abracae 0 0 3
+Ajoelhado | Foto em grupo, na frente | perto | 6.5 7 31.6 180 joelho joelho 0 0 9
+Sentado de pernas cruzadas | Foto em grupo, na frente | perto | 6.5 7 31.6 180 indio colo 0 0 4
+Sentado tocando violão | Foto em grupo, Bardo na frente | perto | 6.5 7 31.6 180 indio violao 0 0 6
+Pulando de braços abertos | Foto em grupo, atrás | perto | 6.5 7 32.4 180 pula alto 1.15 0 5
+Pulo em estrela | Foto em grupo, atrás | perto | 6.5 7 32.4 180 estrela alto 1.1 0 8
+Pulo com o punho no alto | Foto em grupo, atrás | perto | 6.5 7 32.4 180 pula punho 1.05 0 0
+Braços abertos | Reserva, ainda sem uso | perto | 6.5 7 31.9 180 firme asas 0 0 1
+Mão atrás da cabeça | Reserva, ainda sem uso | perto | 6.5 7 31.9 180 pe cabeca 0 0 3
+Apontando pra frente | Reserva, ainda sem uso | perto | 6.5 7 31.9 180 firme aponta 0 0 7
+Sentado de pernas esticadas | Reserva, ainda sem uso | perto | 6.5 7 31.6 180 senta apoia 0 0 9
+Deitado de lado | Reserva, ainda sem uso | perto | 6.5 7 31.5 180 deita pe 0 0 4
