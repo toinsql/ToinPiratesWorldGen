@@ -80,8 +80,8 @@ final class FbStage {
         base = at; where = l; return true;
     }
 
-    /** A vela da proa fica enrolada no gurupes: aberta, ela tapa quem posa la. */
-    private static CompoundTag furled(BlockState s, CompoundTag t) { if (s.getBlock().getDescriptionId().endsWith("bowsprit") && t.contains("Hung")) { t = t.copy(); t.putInt("Opening", 0); t.putInt("Target", 0); } return t; }
+    /** A vela da proa fica enrolada e reta em cima do gurupes, onde a pessoa pisa: aberta, ela taparia quem posa la. */
+    private static CompoundTag furled(BlockState s, CompoundTag t) { if (s.getBlock().getDescriptionId().endsWith("bowsprit") && t.contains("Hung")) { t = t.copy(); t.putInt("Opening", 0); t.putInt("Target", 0); t.putInt("Angle", 0); t.putInt("TrimTarget", 0); } return t; }
     private static void why(String s) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final dentro do jogo: {}", s); }
 
     private static BlockPos place(ClientLevel l, BlockPos me, int sx, int sz, int far) {
@@ -168,7 +168,7 @@ final class FbStage {
             var d = a.doll(); var s = a.spot(); float up = FbCast.hop(s, time);
             FbPose.hold(d.getUUID(), s.hop() > 0 && up < .12f ? "pe" : s.body(), a.arms());
             var item = FbCast.HOLDS.contains(a.arms()) ? HELD.get(d) : ItemStack.EMPTY; if (d.getMainHandItem() != item) d.setItemSlot(EquipmentSlot.MAINHAND, item);
-            stand(d, s.x(), s.y() + up - (scene.equals("proa") ? .3 : 0), s.z(), s.yaw()); seen(d); // com a vela enrolada o gurupes e mais baixo que na cena gravada
+            stand(d, s.x(), s.y() + up, s.z(), s.yaw()); seen(d);
             d.yHeadRot = d.yHeadRotO = s.yaw() + 5 * Mth.sin((time + (d.getUUID().hashCode() & 63)) * .04f);
         }
         // O timao do Sable Seas ja sabe por as maos de quem pilota nos punhos da roda.
