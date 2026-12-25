@@ -126,3 +126,7 @@
 [13:48:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1368/2110
 [13:48:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1392/2110
 [13:48:25] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1416/2110
+[13:48:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1440/2110
+[13:48:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1464/2110
+[13:48:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1488/2110
+[13:48:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme poses 1512/2110
