@@ -34,3 +34,11 @@ op execute at Dev run kill @e[type=item,distance=..150]
 velas 0.35
 espera 200
 navios
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+espera 20
+pose base=navio de=3.6,12.9,43.3,-80,8,55
+elenco leme leme 1
+espera 20
+foto a1
