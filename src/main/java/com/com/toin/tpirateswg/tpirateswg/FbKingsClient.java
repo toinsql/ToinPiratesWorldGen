@@ -184,7 +184,9 @@ final class FbKingsClient {
     /** O mundo volta a ser desenhado um pouco antes da primeira cena, para o navio ja estar montado quando a abertura acabar. */
     private static final int EARLY = 70;
     private static void stage() {
-        if (t == 3 && !FbStage.raise()) { live = false; com.mojang.logging.LogUtils.getLogger().info("[floodborn] tela final: sem mar livre por perto, vao as cenas gravadas"); return; }
+        // Quem acabou de voltar dos ceus ainda esta recebendo o mar: tenta algumas vezes durante a abertura.
+        if (!FbStage.up() && t < OPEN - EARLY && t % 10 == 3) FbStage.raise();
+        if (!FbStage.up() && t == OPEN - EARLY) live = false;
         FbStage.tick();
         if (t == length() - FADE + 1) FbStage.clear();
     }
