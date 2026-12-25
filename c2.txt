@@ -126,3 +126,21 @@ espera 40
 foto ev_granizo_b
 grava nome=evento_granizo q=144 borrao=2 aquece=20 orb=60,52,10,58;35,42,7,56 alvo=navio:1 mais=0,7,0 curva=leve
 comoeu sableseas event stop
+cola 0
+vai 3200 90 1200
+espera 20
+pronto 8 150
+op time set 4000
+comoeu sableseas ship spawn sableseas:galleon 45 90
+cola 1
+velas 1
+espera 100
+comoeu sableseas event onda_gigante
+espera 125
+grava nome=evento_onda_gigante q=168 borrao=2 aquece=20 orb=20,95,30,58;-15,75,14,58 alvo=navio:1 mais=0,6,0 curva=leve mao=.5
+espera 100
+comoeu sableseas event stop
+espera 40
+comoeu sableseas event onda_gigante
+espera 125
+grava nome=evento_onda_gigante_2 q=168 borrao=2 aquece=20 orb=200,95,30,58;165,75,14,58 alvo=navio:1 mais=0,6,0 curva=leve mao=.5
