@@ -40,6 +40,8 @@ final class FbCast {
     /** Cor de quem recebe a luz da cena e forca da sombra. */
     private static final Map<String, float[]> LIGHT = new HashMap<>();
     private static TextureTarget sheet;
+    /** Ligado enquanto as pessoas da cena sao desenhadas. */
+    static boolean busy;
 
     private FbCast() {}
 
@@ -87,7 +89,7 @@ final class FbCast {
         var oldLens = new Matrix4f(RenderSystem.getProjectionMatrix()); var oldSort = RenderSystem.getVertexSorting();
         RenderSystem.setProjectionMatrix(lens(c, crop), VertexSorting.DISTANCE_TO_ORIGIN);
         var stack = RenderSystem.getModelViewStack(); stack.pushMatrix(); stack.set(eye(c)); RenderSystem.applyModelViewMatrix();
-        var who = mc.getEntityRenderDispatcher(); who.setRenderShadow(false);
+        var who = mc.getEntityRenderDispatcher(); who.setRenderShadow(false); busy = true;
         try {
             // A limpeza da profundidade so vale com a mascara ligada, e a interface costuma deixar desligada.
             // Sombras: cada pessoa achatada no chao, uma vez na direcao do sol e outra reta para baixo.
@@ -114,7 +116,7 @@ final class FbCast {
             RenderSystem.setShaderColor(1, 1, 1, 1);
             paint(main, a, false);
         } finally {
-            who.setRenderShadow(true); RenderSystem.setShaderColor(1, 1, 1, 1);
+            busy = false; who.setRenderShadow(true); RenderSystem.setShaderColor(1, 1, 1, 1);
             stack.popMatrix(); RenderSystem.applyModelViewMatrix(); RenderSystem.setProjectionMatrix(oldLens, oldSort);
             main.bindWrite(true); com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
             RenderSystem.enableBlend(); RenderSystem.defaultBlendFunc();

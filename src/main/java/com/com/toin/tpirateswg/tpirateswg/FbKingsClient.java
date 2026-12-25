@@ -158,7 +158,7 @@ final class FbKingsClient {
     }
 
     /** Pouca gente: a foto chega mais perto. */
-    private static float near() { return kings.size() <= 3 ? 1.12f : 1; }
+    private static float near() { int n = kings.size(); return n <= 3 ? 1.12f : n > 7 && n <= 11 ? 1.1f : 1; }
 
     /** Sombra que so escurece o lado do texto, sem caixa. */
     private static void shade(GuiGraphics g, float x0, float x1, int h, float a) {
@@ -230,20 +230,20 @@ final class FbKingsClient {
         g.pose().popPose();
     }
 
-    /** Foto em grupo. Ate sete pessoas, um arranjo proprio e a camera mais perto; dai em diante, as filas do elenco se completam em ordem. */
+    /** Foto em grupo. De uma a quinze pessoas, um arranjo para cada quantidade; ate sete, com a camera mais perto. Acima disso, as filas do elenco se completam em ordem. */
     private static void all(GuiGraphics g, int w, int h, float now, float t, float a) {
         float in = FbDraw.ease(now / 26) * a, seconds = now / 20;
         int n = kings.size(); var film = reel(cuts() - 1); var cam = film.view(seconds);
-        var spots = n <= 7 ? FbCast.spots("foto" + n) : FbCast.spots("fotao");
+        var spots = FbCast.spots(n <= 15 ? "foto" + n : "fotao");
         if (cam != null) {
             var l = new ArrayList<FbCast.Actor>();
             for (int i = 0; i < n && !spots.isEmpty(); i++) { var k = kings.get(i); var s = spots.get(i % spots.size()); if (k.doll != null) l.add(new FbCast.Actor(k.doll, s, arms(k.a, s.arms()))); }
             FbCast.draw(g, set(cuts() - 1).file, cam, film.crop(), l, t, t - (float) Math.floor(t), Math.min(1, FbDraw.ease(now / BLEND)) * a);
         }
-        fall(g, w, h, .42f, .5f * in);
-        float s = Math.min(4.2f, w * .9f / FbDraw.width("Os Novos Reis dos Mares", FbDraw.PIRATE));
-        FbDraw.center(g, n > 1 ? "Os Novos Reis dos Mares" : "O Novo Rei dos Mares", FbDraw.PIRATE, w / 2f, h * .07f - (1 - in) * 8, s, 0xFFF4DC, in, true);
-        FbDraw.center(g, trial ? "Ensaio: na luta de verdade, tudo isto fica para sempre." : "O mundo afundou. Vocês o fizeram flutuar.", FbDraw.SLANT, w / 2f, h * .07f + s * 11 + 2, 1.3f, 0xFFF4DC, in * FbDraw.ease((now - 40) / 24), true);
+        fall(g, w, h, n > 7 ? .3f : .42f, .5f * in);
+        float s = Math.min(n > 7 ? 2.8f : 4.2f, w * .9f / FbDraw.width("Os Novos Reis dos Mares", FbDraw.PIRATE)); float top = h * (n > 7 ? .035f : .07f);
+        FbDraw.center(g, n > 1 ? "Os Novos Reis dos Mares" : "O Novo Rei dos Mares", FbDraw.PIRATE, w / 2f, top - (1 - in) * 8, s, 0xFFF4DC, in, true);
+        FbDraw.center(g, trial ? "Ensaio: na luta de verdade, tudo isto fica para sempre." : "O mundo afundou. Vocês o fizeram flutuar.", FbDraw.SLANT, w / 2f, top + s * 11 + 2, n > 7 ? 1.1f : 1.3f, 0xFFF4DC, in * FbDraw.ease((now - 40) / 24), true);
         rise(g, w, h, .3f, .55f * in);
         // Legenda da foto: todos os nomes, em quantas linhas precisar.
         var font = Minecraft.getInstance().font; float size = n > 12 ? .85f : 1; var line = String.join("  ·  ", kings.stream().map(King::name).toList());
