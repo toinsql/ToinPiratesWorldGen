@@ -1,5 +1,5 @@
-Mem:           15700        7678         391          50        8017        8022
- 11:10:54 up 6 min,  0 users,  load average: 4.61, 1.68, 0.63
-[11:10:53] [Worker-ResourceReload-2/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:compass_29' referenced from: minecraft:compass_29: java.io.FileNotFoundException: minecraft:models/compass_29.json
-[11:10:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[11:10:53] [Worker-ResourceReload-2/WARN] [minecraft/BlockModel]: Found 'parent' loop while loading model 'aces_spell_utils:item/example_gun' in chain: aces_spell_utils:item/example_gun -> aces_spell_utils:item/example_gun
+Mem:           15700       11200         218          50        4668        4500
+ 11:11:32 up 7 min,  0 users,  load average: 4.73, 2.08, 0.81
+[11:11:30] [Worker-ResourceReload-0/WARN] [minecraft/BlockModel]: Found 'parent' loop while loading model 'aces_spell_utils:item/example_gun' in chain: aces_spell_utils:item/example_gun -> aces_spell_utils:item/example_gun
+[11:11:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:11:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
