@@ -139,3 +139,7 @@
 [10:36:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis8 168/222
 [10:36:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis8 192/222
 [10:36:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis8 216/222
+[10:36:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 640cefce em 1378.0 63.4 1685.8 norte dele aponta -127 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20485105, maxX=20481038, maxY=222, maxZ=20485151} dista 37
+[10:36:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio ff0fe707 em 1334.3 63.1 1794.2 norte dele aponta -90 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20487163, maxX=20481037, maxY=217, maxZ=20487188} dista 122
+[10:36:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[10:36:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok firme 0
