@@ -132,3 +132,5 @@
 [11:05:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 20
 [11:05:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a3
 [11:05:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco x
+[11:06:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=canhao q=142 fps=24 aquece=24 base=navio curva=reta de=6.5,9.15,27.4,-57,2,55 ate=6.75,9.1,27.7,-57,2,54
+[11:06:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
