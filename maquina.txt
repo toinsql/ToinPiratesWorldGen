@@ -1,5 +1,5 @@
-Mem:           15983       11561         781          51        4036        4421
- 10:52:28 up 3 min,  0 users,  load average: 6.83, 2.76, 1.05
-[10:52:27] [Render thread/WARN] [Moonlight/]: Found an item that was in parent tab but not in search tab. This might be a bug? 1 regions_unexplored:wisteria_chest_boat
-[10:52:27] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_witch_hazel]
-[10:52:27] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_zelkova]
+Mem:           15983       12210         222          51        3946        3772
+ 10:53:05 up 4 min,  0 users,  load average: 8.81, 3.80, 1.47
+[10:53:04] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[10:53:04] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.EntityMeshBoundsCache$BoundsCollector does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[10:53:04] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.PhysicalFishRenderer$SolidShadowVertexConsumer does not support optimized vertex writing code paths, which may cause reduced rendering performance
