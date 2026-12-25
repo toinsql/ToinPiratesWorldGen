@@ -1,5 +1,5 @@
-Mem:           15700        7338         727          50        8021        8362
- 14:04:28 up 3 min,  0 users,  load average: 4.12, 1.49, 0.56
-[14:04:28] [Worker-ResourceReload-0/INFO] [voicechat/]: [voicechat/NativeValidator] Successfully initialized LAME
-[14:04:28] [Worker-ResourceReload-0/INFO] [voicechat/]: [voicechat/ClothConfig] Using Cloth Config GUI
-[14:04:28] [ForkJoinPool.commonPool-worker-2/ERROR] [macu_lib/]: Failed to fetch cape list: HTTP 403
+Mem:           15700       11355         283          50        4447        4345
+ 14:05:05 up 4 min,  0 users,  load average: 4.42, 1.84, 0.71
+[14:05:04] [Worker-ResourceReload-2/WARN] [minecraft/SpriteLoader]: Texture create_abyss:block/geothermal/geothermal_deepslate with size 35x44 limits mip level from 3 to 0
+[14:05:05] [Worker-ResourceReload-1/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:post' referenced from: heralds_luna:block/post: java.io.FileNotFoundException: minecraft:models/post.json
+[14:05:05] [Worker-ResourceReload-1/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:flag' referenced from: heralds_luna:block/flag_white: java.io.FileNotFoundException: minecraft:models/flag.json
