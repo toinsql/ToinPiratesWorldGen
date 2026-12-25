@@ -29,3 +29,15 @@ foto a3
 comoeu sableseas ship spawn sableseas:galleon 60 90
 espera 120
 navios
+fecha
+espera 5
+fecha
+tela
+espera 60
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 120
+navios
+foto a4
+pose de=380,76,20,-90,-5,70
+espera 5
+foto a5
