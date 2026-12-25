@@ -1,5 +1,5 @@
-Mem:           15983        8333         217          51        7828        7649
- 11:33:53 up 2 min,  0 users,  load average: 3.48, 1.37, 0.52
-[ALSOFT] (EE) Could not query RTKit: No such file or directory (2)
-[11:33:53] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device No Output
-[11:33:53] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+Mem:           15983       11268         207          51        4943        4714
+ 11:34:32 up 3 min,  0 users,  load average: 3.42, 1.60, 0.62
+[11:34:31] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Cleaning up wound texture identifiers and asset cache
+[11:34:31] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loading wound texture identifiers for Visual Health
+[11:34:31] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loaded 18 wound texture identifiers across 5 damage types
