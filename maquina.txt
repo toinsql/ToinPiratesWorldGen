@@ -1,5 +1,5 @@
-Mem:           15700       11521         277          51        4289        4179
- 13:46:57 up 10 min,  0 users,  load average: 7.05, 5.62, 2.68
-[13:46:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1080/1160
-[13:46:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1104/1160
-[13:46:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1128/1160
+Mem:           15700       11516        1394          51        3177        4184
+ 13:48:50 up 12 min,  0 users,  load average: 8.73, 6.91, 3.50
+[13:47:47] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=84, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:97(21): warning: `_flw_normalMatrix' used uninitialized'
+[13:47:47] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=85, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:98(30): warning: `_flw_lightingSceneId' used uninitialized'
+[13:47:47] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=86, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:99(22): warning: `_flw_skyLightScale' used uninitialized'
