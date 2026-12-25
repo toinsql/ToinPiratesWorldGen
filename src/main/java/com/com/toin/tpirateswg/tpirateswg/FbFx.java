@@ -103,6 +103,7 @@ final class FbFx {
 
     private static final Map<Integer, long[]> SIGHT = new HashMap<>();
     @SubscribeEvent static void name(RenderNameTagEvent event) {
+        if (FbCast.busy) { event.setCanRender(TriState.FALSE); return; } // na foto final o nome vai na legenda
         var mc = Minecraft.getInstance();
         if (!(event.getEntity() instanceof Player p) || mc.player == null || p == mc.player || mc.player.isSpectator()) return;
         var s = SIGHT.computeIfAbsent(p.getId(), k -> new long[]{-99, 0});
