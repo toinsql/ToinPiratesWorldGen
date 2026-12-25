@@ -1,5 +1,5 @@
-Mem:           15700       12895        1145          52        2035        2805
- 11:24:51 up 20 min,  0 users,  load average: 6.36, 6.62, 4.44
-[11:24:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco frota foto11 11
-[11:24:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
-[11:24:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto h11
+Mem:           15700       12210        1820          49        2040        3489
+ 11:25:25 up 20 min,  0 users,  load average: 4.65, 6.20, 4.37
+[11:25:01] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
+[11:25:01] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
+[11:25:01] [Server thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
