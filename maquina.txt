@@ -1,5 +1,5 @@
-Mem:           15983       11874         295          52        4210        4108
- 11:16:22 up 9 min,  0 users,  load average: 10.41, 6.57, 3.03
-[11:16:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok velas 0
-[11:16:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
-[11:16:08] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | velas 0.0
+Mem:           15983       11945         218          52        4216        4037
+ 11:17:00 up 10 min,  0 users,  load average: 9.63, 6.83, 3.25
+[11:16:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[11:16:53] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3274ms or 65 ticks behind
+[11:16:57] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% ConsumerEventHandler.invoke | 4% SmpSeaBands.tick | 4% SableSeasMod.onLevelTick | 4% Long2ObjectOpenHashM
