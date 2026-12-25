@@ -56,3 +56,8 @@ trilho maior 6 0 -4477,17690;-4477,17590
 grava nome=vulcao_obsidiana_cratera q=156 borrao=2 aquece=20 orb=150,56,26,54;112,60,16,54 alvo=navio mais=0,6,0 quadro=.5,.55 curva=leve
 trilho maior 6 0 -4477,17745;-4477,17600
 grava nome=vulcao_obsidiana_conves q=144 borrao=2 aquece=20 base=navio k=6.5,13.5,41,180,4,64;6.5,12.6,34,180,-4,62 curva=leve mao=.6
+trilho maior 6 0 -4477,17700;-4477,17610
+velas 1
+grava nome=vulcao_obsidiana_cratera_b q=156 borrao=2 aquece=20 k=-4450,82,17606,0,0,62;-4449,72,17616,0,0,62 alvo=navio mais=0,6,0 quadro=.45,.55 curva=leve
+trilho maior 6 0 -4477,17680;-4477,17605
+grava nome=vulcao_obsidiana_cratera_alto q=150 borrao=2 aquece=20 k=-4500,104,17600,0,0,60;-4506,92,17618,0,0,60 alvo=navio mais=0,4,0 quadro=.55,.5 curva=leve
