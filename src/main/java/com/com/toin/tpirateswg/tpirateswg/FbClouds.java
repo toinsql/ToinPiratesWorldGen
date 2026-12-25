@@ -331,6 +331,8 @@ public final class FbClouds {
     static void draw(ClientLevel level, Matrix4f view, Matrix4f projection, float partial, double cx, double cy, double cz, boolean only, float alpha) {
         var mc = Minecraft.getInstance();
         alpha *= sight(partial);
+        // Do diluvio em diante o ceu e dela: a fenda se abre onde estariam as nuvens.
+        if (FbZenith.ON) alpha *= FbDelugeClient.clouds();
         if (shader == null || alpha < .01f || SmpClimate.CLIENT.rules == null || !FbGraphics.on(FbGraphics.Opt.NUVENS)) return;
         long now = level.getGameTime(), s = SmpClimate.CLIENT.rules.seed();
         if (storms != only || seed != s) {

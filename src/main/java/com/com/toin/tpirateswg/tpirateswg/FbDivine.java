@@ -328,7 +328,8 @@ final class FbDivine {
     static SmpTalkClient.Shot rise(Vec3 stage, float turn, float t) {
         float k = FbDraw.ease(t / 236), a = turn + Mth.lerp(k, -.75f, 0), r = Mth.lerp(k, 56, 33);
         var at = stage.add(Math.cos(a) * r, Mth.lerp(k, 6, 4.5f), Math.sin(a) * r);
-        var to = stage.add(0, Mth.lerp(FbDraw.ease((t - 60) / 130), 20, 11), 0).subtract(at);
+        // A Ismare do Zenith nasce de pe na arena: no fim o quadro desce ate caber da coroa a barra do vestido.
+        var to = stage.add(0, Mth.lerp(FbDraw.ease((t - 60) / 130), FbZenith.ON ? 14 : 20, FbZenith.ON ? 7 : 11), 0).subtract(at);
         float shake = t > 60 && t < 165 ? .5f : 0;
         return new SmpTalkClient.Shot(at, (float) Math.toDegrees(Math.atan2(to.z, to.x)) - 90 + shake * Mth.sin(t * 2.3f), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())) + shake * Mth.sin(t * 3.1f));
     }

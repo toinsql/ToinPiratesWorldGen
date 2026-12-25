@@ -173,7 +173,10 @@ final class FbDivineStage {
         var over = p.server.overworld();
         double x = at.getX() + .5 + Math.cos(a) * 21, z = at.getZ() + .5 + Math.sin(a) * 21;
         over.getChunk(BlockPos.containing(x, at.getY(), z));
-        int y = at.getY() - 3; while (y < at.getY() + 8 && !over.noCollision(p.getType().getDimensions().makeBoundingBox(x, y, z))) y++;
+        java.util.function.IntPredicate free = h -> over.noCollision(p.getType().getDimensions().makeBoundingBox(x, h, z));
+        // Do chao da arena para cima; so desce se ali houver um buraco. De baixo para cima a pessoa acabava no mar, sob o piso.
+        int y = at.getY();
+        if (free.test(y)) while (y > at.getY() - 3 && free.test(y - 1)) y--; else while (y < at.getY() + 8 && !free.test(y)) y++;
         p.teleportTo(over, x, y + .05, z, (float) Math.toDegrees(Math.atan2(at.getZ() - z, at.getX() - x)) - 90, 0);
         p.fallDistance = 0;
         p.clearFire();

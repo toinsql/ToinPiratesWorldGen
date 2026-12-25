@@ -32,6 +32,8 @@ final class FbDelugeClient {
 
     /** Durante uma cena a fala dela sai na faixa preta, e o nome da fase e o nosso. O resto continua na tela dele. */
     private static void words(ClientTickEvent.Post e) {
+        var one = Minecraft.getInstance().level == null ? null : her();
+        clouds = one == null && Minecraft.getInstance().level == null ? 1 : Mth.approach(clouds, one != null && one.phase() > 1 ? 0 : 1, .03f);
         if (theirs != null || Caption.handler == null || Minecraft.getInstance().level == null) return;
         theirs = Caption.handler;
         Caption.handler = c -> {
@@ -47,6 +49,9 @@ final class FbDelugeClient {
         var id = e.getOriginalSound().getLocation();
         if (id.getNamespace().equals("zenith")) switch (id.getPath()) { case "music_ismare", "music_deluge", "music_abyss", "music_veil", "music_cosmos", "music_era" -> e.setSound(null); default -> {} }
     }
+
+    private static float clouds = 1;
+    static float clouds() { return clouds; }
 
     static ZBoss her() {
         var l = Minecraft.getInstance().level;
@@ -84,7 +89,7 @@ final class FbDelugeClient {
             // Ela bebe o mar: a camera fecha a volta e recua no estouro.
             case "queda" -> {
                 float burst = FbDraw.ease((now - 98) / 16);
-                return around(her, -1.9f + 1.5f * k, Mth.lerp(burst, Mth.lerp(FbDraw.ease(now / 96), 25, 15), 23), Mth.lerp(k, 1.4f, 7), her.add(0, 7, 0), now > 86 && now < 124 ? .6f : 0, now);
+                return around(her, -1.9f + 1.5f * k, Mth.lerp(burst, Mth.lerp(FbDraw.ease(now / 96), 25, 17), 30), Mth.lerp(k, 1.4f, 6), her.add(0, Mth.lerp(burst, 7, 9.5f), 0), now > 86 && now < 124 ? .6f : 0, now);
             }
             // O ceu se abre em cima dela.
             case "rasgo" -> {
@@ -96,9 +101,10 @@ final class FbDelugeClient {
                 for (var e : mc.level.entitiesForRendering()) if (e instanceof EnderDragon d) dragon = d;
                 if (now < 126 || dragon == null) { float j = FbDraw.ease((now - 46) / 100); return around(her, 1.25f + .55f * j, Mth.lerp(j, 24, 17), Mth.lerp(j, 5, 2.4f), her.add(0, 7, 0), now > 98 && now < 124 ? 1.1f : 0, now); }
                 // O Dragao que ela chamou passa por cima do grupo.
-                var d = dragon.getPosition(partial).add(0, 2, 0);
+                // Ele pode estar bem no alto: o olhar sobe com ele, sem nunca perder ela de vista.
+                var d = dragon.getPosition(partial).add(0, 2, 0); d = new Vec3(d.x, Math.min(d.y, her.y + 24), d.z);
                 float j = FbDraw.ease((now - 126) / 58);
-                return FbFilm.aim(her.add(Mth.lerp(j, -13, -17), Mth.lerp(j, 3, 5), Mth.lerp(j, -13, -19)), her.add(0, 9, 0).lerp(d, .55 + .3 * j), .3f, now);
+                return FbFilm.aim(her.add(Mth.lerp(j, -17, -21), Mth.lerp(j, 3, 5), Mth.lerp(j, -17, -23)), her.add(0, 9, 0).lerp(d, .15 + .3 * j), .3f, now);
             }
             case "subida" -> {
                 if (now < 50) return around(her, .9f + .35f * k, 19, 1.6, her.add(0, 8, 0), .3f, now);
