@@ -1,5 +1,5 @@
-Mem:           15700       12808        1123          52        2144        2892
- 11:21:14 up 16 min,  0 users,  load average: 6.99, 6.22, 3.76
-[11:20:40] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.8 s | 100% IntegratedServer.tickServer | 97% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% AbstractChannelHandlerContext.safeExecute | 2% SingleThreadEventExecutor.execute0 | 2% SingleThreadEventEx
-[11:20:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota2 0/216
-[11:21:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota2 24/216
+Mem:           15700       12802        1031          52        2242        2898
+ 11:21:49 up 17 min,  0 users,  load average: 6.31, 6.16, 3.83
+[11:21:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota2 72/216
+[11:21:35] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: create_structures:grotten/ent (Jigsaw block location: 841, 26, 1735)
+[11:21:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frota2 96/216
