@@ -69,13 +69,19 @@ public final class FbAnimations {
         catch (Throwable ignored) {}
     }
 
-    private static int molds = -1;
+    private static int molds = -1, played;
+    private static boolean early = true;
 
     /** Liga a leitura adiantada e a soltura dos moldes de modelo. So no cliente. */
     static void register(net.neoforged.bus.api.IEventBus mod) {
+        mod.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) -> FbShare.begin());
         mod.addListener((net.neoforged.neoforge.client.event.ModelEvent.BakingCompleted e) -> molds = 200);
         var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
-        bus.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> { if (molds > 0 && Minecraft.getInstance().getOverlay() == null && --molds == 0) FbTrim.models(Minecraft.getInstance().getModelManager()); });
+        bus.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> { if (molds > 0 && Minecraft.getInstance().getOverlay() == null && --molds == 0) { FbTrim.models(Minecraft.getInstance().getModelManager()); FbShare.models(); } FbPixels.tick(Minecraft.getInstance());
+            // No menu e um minuto depois de entrar em cada mundo, quando a maioria das classes ja nasceu.
+            if (molds == 0 && early || Minecraft.getInstance().level != null && ++played == 1200) { early = false; net.minecraft.Util.backgroundExecutor().execute(FbTrim::mixins); }
+            if (Minecraft.getInstance().level == null) played = 0;
+        });
         bus.addListener((net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) -> { if (e.getLevel().isClientSide && !LATE.isEmpty()) warm(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e.getEntity()), e.getEntity()); });
         bus.addListener((net.neoforged.neoforge.event.level.ChunkEvent.Load e) -> {
             if (!e.getLevel().isClientSide() || LATE.isEmpty() || !(e.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk c)) return;
