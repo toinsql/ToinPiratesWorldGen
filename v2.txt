@@ -61,3 +61,4 @@ velas 1
 grava nome=vulcao_obsidiana_cratera_b q=156 borrao=2 aquece=20 k=-4450,82,17606,0,0,62;-4449,72,17616,0,0,62 alvo=navio mais=0,6,0 quadro=.45,.55 curva=leve
 trilho maior 6 0 -4477,17680;-4477,17605
 grava nome=vulcao_obsidiana_cratera_alto q=150 borrao=2 aquece=20 k=-4500,104,17600,0,0,60;-4506,92,17618,0,0,60 alvo=navio mais=0,4,0 quadro=.55,.5 curva=leve
+sai
