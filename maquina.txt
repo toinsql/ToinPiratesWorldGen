@@ -1,0 +1,5 @@
+Mem:           15983        5283        3080          51        8014       10699
+ 13:31:35 up 2 min,  0 users,  load average: 2.82, 1.10, 0.41
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808) [?:?] {re:computing_frames}
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) [?:?] {}
+[13:31:34] [modloading-worker-0/WARN] [dynamic_fps/]: Dynamic FPS config missing or corrupted! Using defaults.
