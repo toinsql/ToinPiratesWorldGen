@@ -146,14 +146,29 @@ final class FbKingsClient {
         int last = cut; REELS.entrySet().removeIf(e -> { if (e.getKey() >= last - (now < begins(last) + BLEND ? 1 : 0)) return false; e.getValue().close(); return true; });
         if (cut + 1 < cuts() && now > begins(cut + 1) - READY) reel(cut + 1).warm();
         float in = cut == 0 ? 1 : FbDraw.ease((now - begins(cut)) / BLEND);
-        if (cut > 0 && in < 1) roll(g, w, h, cut - 1, now, a);
+        // Cada cena leva junto as pessoas dela: a que sai continua inteira por baixo enquanto a outra entra por cima.
+        if (cut > 0 && in < 1) { roll(g, w, h, cut - 1, now, a); people(g, cut - 1, now, a); }
         if (!roll(g, w, h, cut, now, a * in) && in >= 1) FbDraw.image(g, "menu_mar", 0, 0, w, h, 0xFFFFFF, a);
+        people(g, cut, now, a * in);
         FbDraw.image(g, "vinheta", 0, 0, w, h, 0, .3f * a);
     }
     private static boolean roll(GuiGraphics g, int w, int h, int cut, float now, float a) {
         var r = reel(cut); float age = Math.max(0, now - begins(cut));
         r.draw(g, age / 20, set(cut).loop ? near() + .05f * FbDraw.ease(age / GROUP) : 1, 1, a);
         return r.live() && !r.failed();
+    }
+
+    /** Quem aparece nesta cena, no lugar e na pose de cada um. */
+    private static void people(GuiGraphics g, int cut, float now, float a) {
+        if (cut == 0) return;
+        var film = reel(cut); var cam = film.view((now - begins(cut)) / 20); if (cam == null) return;
+        var scene = set(cut).file; var l = new ArrayList<FbCast.Actor>(); int n = kings.size();
+        if (cut <= n) { var k = kings.get(cut - 1); var spots = FbCast.spots(scene); if (k.doll != null && !spots.isEmpty()) l.add(new FbCast.Actor(k.doll, spots.getFirst(), arms(k.a, spots.getFirst().arms()))); }
+        else {
+            var spots = FbCast.spots(n <= 15 ? "foto" + n : "fotao");
+            for (int i = 0; i < n && !spots.isEmpty(); i++) { var k = kings.get(i); var s = spots.get(i % spots.size()); if (k.doll != null) l.add(new FbCast.Actor(k.doll, s, arms(k.a, s.arms()))); }
+        }
+        FbCast.draw(g, scene, cam, film.crop(), l, now, now - (float) Math.floor(now), a);
     }
 
     /** Pouca gente: a foto chega mais perto. */
@@ -205,7 +220,6 @@ final class FbKingsClient {
         boolean left = i % 2 == 1;
         if (cam != null && !spots.isEmpty() && k.doll != null) {
             var s = spots.getFirst(); left = FbCast.where(cam, film.crop(), s.x(), s.y() + 1, s.z())[0] < .5f;
-            FbCast.draw(g, scene, cam, film.crop(), List.of(new FbCast.Actor(k.doll, s, arms(k.a, s.arms()))), t, t - (float) Math.floor(t), Math.min(1, FbDraw.ease(now / BLEND)) * a * (1 - FbDraw.ease((now - each()) / BLEND)));
         } else FbDraw.bust(g, FbDraw.skin(k.id), w * (left ? .16f : .68f), h * .4f, h * .3f);
         // Janela pequena: o bloco de texto encolhe inteiro para caber.
         float fit = Math.min(1, h / 310f); shade(g, left ? w : 0, left ? w * .3f : w * .7f, h, .74f * v);
@@ -233,12 +247,6 @@ final class FbKingsClient {
     private static void all(GuiGraphics g, int w, int h, float now, float t, float a) {
         float in = FbDraw.ease(now / 26) * a, seconds = now / 20;
         int n = kings.size(); var film = reel(cuts() - 1); var cam = film.view(seconds);
-        var spots = FbCast.spots(n <= 15 ? "foto" + n : "fotao");
-        if (cam != null) {
-            var l = new ArrayList<FbCast.Actor>();
-            for (int i = 0; i < n && !spots.isEmpty(); i++) { var k = kings.get(i); var s = spots.get(i % spots.size()); if (k.doll != null) l.add(new FbCast.Actor(k.doll, s, arms(k.a, s.arms()))); }
-            FbCast.draw(g, set(cuts() - 1).file, cam, film.crop(), l, t, t - (float) Math.floor(t), Math.min(1, FbDraw.ease(now / BLEND)) * a);
-        }
         fall(g, w, h, n > 7 ? .3f : .42f, .5f * in);
         float fit = Math.min(1, h / 330f); // janela pequena: letras menores, para nao tapar ninguem
         float s = Math.min((n > 7 ? 2.6f : 3.2f) * fit, w * .9f / FbDraw.width("Os Novos Reis dos Mares", FbDraw.PIRATE)); float top = h * (n > 7 ? .035f : .05f);
