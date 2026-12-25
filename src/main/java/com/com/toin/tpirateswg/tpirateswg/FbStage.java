@@ -119,7 +119,7 @@ final class FbStage {
         if (base != null && where == Minecraft.getInstance().level) { TODO.clear(); BEFORE.values().stream().sorted(java.util.Comparator.comparingInt((Put p) -> p.pos.getY()).reversed()).forEach(p -> set(p, false)); calm(); }
         drop();
     }
-    private static void drop() { for (var d : HELD.keySet()) if (d.level() == Minecraft.getInstance().level && Minecraft.getInstance().level != null) Minecraft.getInstance().level.removeEntity(d.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED); HELD.clear(); TODO.clear(); BEFORE.clear(); base = null; where = null; wheel = null; clock = -1; }
+    private static void drop() { HELD.forEach((d, i) -> d.setItemSlot(EquipmentSlot.MAINHAND, i)); for (var d : HELD.keySet()) if (d.level() == Minecraft.getInstance().level && Minecraft.getInstance().level != null) Minecraft.getInstance().level.removeEntity(d.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED); HELD.clear(); TODO.clear(); BEFORE.clear(); base = null; where = null; wheel = null; clock = -1; }
     static void close() { clear(); if (still != null) { still.destroyBuffers(); still = null; } kept = false; }
 
     /** Se o pedaco do navio em volta das pessoas desta cena ja foi montado para desenhar. */
@@ -168,7 +168,7 @@ final class FbStage {
             var d = a.doll(); var s = a.spot(); float up = FbCast.hop(s, time);
             FbPose.hold(d.getUUID(), s.hop() > 0 && up < .12f ? "pe" : s.body(), a.arms());
             var item = FbCast.HOLDS.contains(a.arms()) ? HELD.get(d) : ItemStack.EMPTY; if (d.getMainHandItem() != item) d.setItemSlot(EquipmentSlot.MAINHAND, item);
-            stand(d, s.x(), s.y() + up - (scene.equals("proa") ? .2 : 0), s.z(), s.yaw()); seen(d); // com a vela enrolada o gurupes e mais baixo que na cena gravada
+            stand(d, s.x(), s.y() + up - (scene.equals("proa") ? .3 : 0), s.z(), s.yaw()); seen(d); // com a vela enrolada o gurupes e mais baixo que na cena gravada
             d.yHeadRot = d.yHeadRotO = s.yaw() + 5 * Mth.sin((time + (d.getUUID().hashCode() & 63)) * .04f);
         }
         // O timao do Sable Seas ja sabe por as maos de quem pilota nos punhos da roda.
