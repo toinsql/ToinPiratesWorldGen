@@ -92,7 +92,7 @@ final class FbRemoteQa {
         if (look != null && mc.player != null) { mc.player.setYRot(look[0]); mc.player.setXRot(look[1]); mc.player.yRotO = look[0]; mc.player.xRotO = look[1]; }
         if (++clock % 10 == 0) try {
             Path p = Path.of(FILE);
-            if (Files.exists(p)) { var all = Files.readAllLines(p); for (; read < all.size(); read++) if (!all.get(read).isBlank()) TODO.add(all.get(read).strip()); }
+            if (Files.exists(p)) { var all = Files.readAllLines(p); for (; read < all.size(); read++) { var o = all.get(read).strip(); if (o.equals("corta")) { TODO.clear(); FbTake.forget(); wait = 0; until = null; log("cortou a fila"); } else if (!o.isEmpty()) TODO.add(o); } }
         } catch (Exception x) { log(x.toString()); }
         if (FbTake.on()) { for (var o : FbTake.due()) { var a = o.split(" ", 2); try { run(mc, a[0], a.length > 1 ? a[1] : ""); log("deixa " + o); } catch (Throwable x) { log("FALHA " + o + " " + x); } } return; }
         if (wait > 0) { wait--; idle = 0; return; }
