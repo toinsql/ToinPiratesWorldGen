@@ -1,0 +1,8 @@
+Mem:           15700       11304         196          57        4592        4396
+Swap:           3071           0        3071
+ 15:52:14 up 21 min,  0 users,  load average: 3.48, 3.81, 3.03
+/dev/mapper/cow-root  145G   60G   86G  41% /
+[15:52:13] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 462 blocos ignorado
+[15:52:13] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 462 blocos ignorado
+[15:52:13] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 462 blocos ignorado
+[15:52:13] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 462 blocos ignorado
