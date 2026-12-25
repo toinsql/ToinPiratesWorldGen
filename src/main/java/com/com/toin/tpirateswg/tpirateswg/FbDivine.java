@@ -189,6 +189,7 @@ final class FbDivine {
         /** Na ultima fase o corpo fica longe, do tamanho de uma montanha; no palco so entram a mao ou o coracao. */
         private boolean huge;
         @Override public void render(FbDivinity e, float yaw, float partial, PoseStack pose, MultiBufferSource buf, int light) {
+            if (e.stageOnly()) return;
             if (e.stage() < 4) { super.render(e, yaw, partial, pose, buf, light); return; }
             var at = e.getPosition(partial); var h = Vec3.atBottomCenterOf(e.home());
             float age = e.tickCount + partial, fade = e.phase() == FbDivinity.Act.FIM ? FbDraw.ease((FbClient.clock() + partial - e.since()) / 210f) : 0;
@@ -247,6 +248,7 @@ final class FbDivine {
         FbNet.onClient("presagio_linha", t -> LANES.add(new Lane(new Vec3(t.getDouble("x"), t.getDouble("y"), t.getDouble("z")), t.getFloat("a"), t.getFloat("l"), t.getFloat("w"), FbClient.clock(), t.getInt("t"), t.getInt("k"))));
         FbNet.onClient("div_blocos", t -> fling(new Vec3(t.getDouble("x"), t.getDouble("y"), t.getDouble("z")), t.getFloat("r"), t.getFloat("p")));
         FbFilm.init(); FbDivineHud.init(); FbKingsClient.init();
+        if (FbZenith.ON) FbDelugeClient.init(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         FbNet.onClient("divindade_fala", t -> { line = t.getString("t"); lineAge = 0; });
         FbNet.onClient("nova_era", t -> {
             var l = t.getList("n", 8); names = l.stream().map(net.minecraft.nbt.Tag::getAsString).toList();
@@ -258,9 +260,11 @@ final class FbDivine {
 
     /** Na batalha final nenhuma faixa cobre a Divindade; as estrelas esperam o fim. */
     static boolean near() {
-        for (var e : Minecraft.getInstance().level.entitiesForRendering()) if (e instanceof FbDivinity) return true;
+        for (var e : Minecraft.getInstance().level.entitiesForRendering()) if (e instanceof FbDivinity || FbZenith.goddess(e)) return true;
         return false;
     }
+    /** Fala dela na tela, letra por letra. */
+    static void line(String s) { line = s; lineAge = 0; }
     static boolean scene() { return FbFilm.on() || dawn >= 0 || FbKingsClient.on(); }
 
     private static final java.util.Random DICE = new java.util.Random();

@@ -39,7 +39,9 @@ final class FbScore {
     static void win() { victory = 20 * 48; fight = 0; }
     /** Ha trilha de momento tocando: a musica do lugar espera. */
     static String playing() { return ON.keySet().toString(); }
-    static boolean busy() { return !ON.isEmpty(); }
+    static boolean busy() { return guest || !ON.isEmpty(); }
+    /** Um chefe do Zenith por perto toca a musica dele. */
+    private static boolean guest;
 
     private static String want(Minecraft mc) {
         var p = mc.player;
@@ -51,6 +53,8 @@ final class FbScore {
             case RASGO, FENDA, DRAGAO, CORRENTES, LIVRE -> "epica.fim";
             case SUBIDA, NOITE, ESPACO -> "epica.espaco";
         };
+        guest = false;
+        if (FbZenith.ON && kings <= 0) { String own = FbDelugeClient.music(mc); if (own != null) { fight = 0; guest = own.isEmpty(); return own; } }
         if (kings > 0) { kings--; return "epica.reis"; }
         if (FbFilm.on()) return last;
         if (victory > 0) { victory--; return "epica.vitoria"; }
@@ -83,7 +87,7 @@ final class FbScore {
         if (!ON.containsKey(id)) { var t = new Track(id); ON.put(id, t); mc.getSoundManager().play(t); }
     }
 
-    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { ON.values().forEach(Track::end); ON.clear(); fight = victory = hell = kings = 0; rival = null; last = ""; }
+    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { ON.values().forEach(Track::end); ON.clear(); fight = victory = hell = kings = 0; guest = false; rival = null; last = ""; }
 
     private static final class Track extends AbstractTickableSoundInstance {
         float goal = 1;

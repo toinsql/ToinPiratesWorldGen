@@ -267,6 +267,11 @@ final class FbPatio {
     private static String act(ServerPlayer p, ServerLevel l, String name) {
         l = p.serverLevel();
         var b = boss(p, l);
+        if (b == null && FbZenith.trying(p.server)) {
+            if (name.equals("parar")) { FbZenith.stop(p.server); return "A luta parou."; }
+            FbZenith.skip(p, name);
+            return null;
+        }
         if (b == null) return "Ela não está por perto. Comece a luta primeiro.";
         if (name.equals("parar")) { b.stop(); return "A luta parou."; }
         b.skip(l, name);

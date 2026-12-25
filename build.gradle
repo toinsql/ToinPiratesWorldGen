@@ -26,6 +26,9 @@ sourceSets.main.resources {
     exclude("src/generated/**/.cache") // datagen cache files
 }
 
+// Assinaturas do Zenith, o mod da batalha final: so para compilar, nunca dentro do JAR.
+sourceSets { zenithApi { resources.srcDirs = [] } }
+
 repositories {
     maven {
         name = "Modrinth"
@@ -72,6 +75,8 @@ neoForge {
         mappingsVersion = project.parchment_mappings_version
         minecraftVersion = project.parchment_minecraft_version
     }
+
+    addModdingDependenciesTo(sourceSets.zenithApi)
 
     // This line is optional. Access Transformers are automatically detected
     // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
@@ -285,6 +290,7 @@ def sableCompanion = tasks.register('extractSableCompanion', Sync) {
 dependencies {
     compileOnly files("run/compile-libs/aeroportals-1.21.1-1.2.0.jar")
     compileOnly files(sableJar)
+    compileOnly sourceSets.zenithApi.output
     // cbcJar: canhoes do Create Big Cannons, so para compilar a mira do artilheiro.
     compileOnly fileTree('run/mods') { include 'createbigcannons-*.jar', 'create-1.21.1-*.jar', 'irons_spellbooks-*.jar', 'fighting-arts-*.jar', 'curios-neoforge-*.jar', 'corpse-neoforge-*.jar' }
     compileOnly fileTree('run/compile-libs') { include 'spmovesets-*.jar' }

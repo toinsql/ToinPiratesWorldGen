@@ -99,7 +99,7 @@ public class tpirateswg {
         FbBlocks.register(modEventBus);
         modEventBus.addListener(FbEntities::attributes);
         modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FbUnused::tabs);
-        FbRoles.init(); FbFall.init(); FbBounty.init(); FbTheft.init(); FbLocks.init(); FbCrew.init(); SmpErrands.serverSide(); FbArrival.init(); FbPowers.init(); FbPort.init(); FbPush.init(); FbSkins.init(); FbLogin.init();
+        FbRoles.init(); FbFall.init(); FbBounty.init(); FbTheft.init(); FbLocks.init(); FbCrew.init(); SmpErrands.serverSide(); FbArrival.init(); FbPowers.init(); FbPort.init(); FbPush.init(); FbSkins.init(); FbLogin.init(); FbZenith.init();
 
         BLOCKS.register(modEventBus);
         SmpPastureNest.REGISTER.register(modEventBus);

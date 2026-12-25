@@ -187,6 +187,12 @@ final class FbRemoteQa {
                 if (op.equals("fere")) for (int i = 0; i < Integer.parseInt(v); i++) { b.invulnerableTime = 0; b.hurt(b.damageSources().playerAttack(me), 60); }
                 log("deus fase " + b.stage() + " " + b.phase() + " golpe " + b.doing() + " forma " + b.form() + " escudo " + b.shielded() + " vida " + (int) b.getHealth() + "/" + (int) b.getMaxHealth() + " selos " + seals + " eu " + me.serverLevel().dimension().location() + " " + me.blockPosition().toShortString() + " vida " + (int) me.getHealth() + " ela " + b.blockPosition().toShortString());
             }); }
+            case "z", "zfere", "zgesto", "zquebra", "zvida", "zcai" -> { if (!FbZenith.ON) { log("sem zenith"); return; } var s = mc.getSingleplayerServer(); s.execute(() -> {
+                var me = s.getPlayerList().getPlayers().getFirst();
+                switch (op) { case "zfere" -> { var p = v.split(" "); FbDeluge.hit(me, Integer.parseInt(p[0]), Float.parseFloat(p[1])); } case "zgesto" -> FbDeluge.act(v); case "zquebra" -> log("quebrou " + FbDeluge.shatter(me)); case "zvida" -> FbDeluge.set(Float.parseFloat(v)); case "zcai" -> FbDeluge.drop(); default -> {} }
+                log(FbDeluge.state(s) + " | eu " + me.serverLevel().dimension().location() + " " + me.blockPosition().toShortString() + " vida " + (int) me.getHealth() + " estado " + FbPerson.of(me).state());
+            }); }
+            case "zolha" -> { var at = FbZenith.ON ? FbDelugeClient.face() : null; if (at != null) { var d = at.subtract(mc.player.getEyePosition()); look = new float[]{(float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90, (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance()))}; } }
             case "teste" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), "teste " + v); }); }
             case "cena" -> { quick = true; until = () -> FbFilm.now().equals(v); }
             case "semcena" -> until = () -> !FbFilm.on();

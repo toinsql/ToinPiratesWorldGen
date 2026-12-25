@@ -5,21 +5,16 @@ on: [push, pull_request]
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          fetch-tags: true
-
-      - name: Setup JDK 21
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Build with Gradle
-        run: ./gradlew build
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { java-version: '21', distribution: temurin }
+      - uses: gradle/actions/setup-gradle@v4
+      # Os mods de terceiros vem do manifesto publico do pacote; os modelos das ilhas, que nao ficam no git, vem do JAR publicado.
+      - name: Preparar
+        run: bash tools/nuvem/preparar.sh && bash tools/nuvem/modelos.sh
+      - name: Compilar
+        run: ./gradlew build --console=plain
+      - uses: actions/upload-artifact@v4
+        with: { name: tpirateswg, path: build/libs/*.jar, retention-days: 5 }

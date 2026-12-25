@@ -48,7 +48,7 @@ public final class FbTune {
         }
         var m = (Mob) e;
         if (m.getTarget() != null || m.getLastHurtByMob() != null || m.isLeashed() || m.isDeadOrDying() || m.hurtTime > 0 || m.getMaxHealth() >= 150) return false;
-        if (m instanceof OwnableEntity o && o.getOwnerUUID() != null || m instanceof Raider r && r.hasActiveRaid() || m instanceof FbDivinity || m instanceof FbGuard) return false;
+        if (m instanceof OwnableEntity o && o.getOwnerUUID() != null || m instanceof Raider r && r.hasActiveRaid() || m instanceof FbDivinity || m instanceof FbGuard || FbZenith.ours(m)) return false;
         if (!m.onGround() && !m.isInWater() && !m.isNoGravity() && !(m instanceof FlyingMob) && !(m instanceof FlyingAnimal)) return false;
         m.setNoActionTime(m.getNoActionTime() + 1);
         if (m instanceof AgeableMob a && a.getAge() != 0) a.setAge(a.getAge() + (a.getAge() < 0 ? 1 : -1));
