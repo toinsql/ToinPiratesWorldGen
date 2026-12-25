@@ -122,6 +122,13 @@ final class FbStage {
     private static void drop() { for (var d : HELD.keySet()) if (d.level() == Minecraft.getInstance().level && Minecraft.getInstance().level != null) Minecraft.getInstance().level.removeEntity(d.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED); HELD.clear(); TODO.clear(); BEFORE.clear(); base = null; where = null; wheel = null; clock = -1; }
     static void close() { clear(); if (still != null) { still.destroyBuffers(); still = null; } kept = false; }
 
+    /** Se o pedaco do navio em volta das pessoas desta cena ja foi montado para desenhar. */
+    static boolean built(List<FbCast.Actor> here, boolean waited) {
+        var draw = Minecraft.getInstance().levelRenderer; if (!waited && !draw.hasRenderedAllSections()) return false;
+        for (var a : here) { var s = a.spot(); if (!draw.isSectionCompiled(base.offset(Mth.floor(s.x()), Mth.floor(s.y()) - 1, Mth.floor(s.z())))) return false; }
+        return true;
+    }
+
     // ---- Luz -------------------------------------------------------------------------------------------------------------------------
 
     /** Hora de cada cena, em tiques do dia. */
