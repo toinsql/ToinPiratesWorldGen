@@ -1,0 +1,157 @@
+/tmp/kp/shaders/settings.glsl:163:#define refractionEnabled
+/tmp/kp/LICENSE
+
+/tmp/kp:
+LICENSE
+shaders
+
+/tmp/kp/shaders:
+block.properties
+entity.properties
+image
+lang
+lib
+program
+settings.glsl
+shaders.properties
+world-1
+world0
+world1
+grep: /tmp/kp/*/*/settings.glsl: No such file or directory
+/tmp/kp/shaders/settings.glsl:22:#define rainbowsEnabled
+/tmp/kp/shaders/settings.glsl:23:#define volumeWorldTimeAnim
+/tmp/kp/shaders/settings.glsl:26:    #define rayleighRedMult 1.00    //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:27:    #define rayleighGreenMult 1.00  //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:28:    #define rayleighBlueMult 1.00   //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:30:    #define mieRedMult 1.00         //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:31:    #define mieGreenMult 1.00       //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:32:    #define mieBlueMult 1.00        //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:34:    #define ozoneRedMult 1.00       //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:35:    #define ozoneGreenMult 1.00     //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:36:    #define ozoneBlueMult 1.00      //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:38:    #define mistRedMult 1.00        //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:39:    #define mistGreenMult 1.00      //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:40:    #define mistBlueMult 1.00       //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:43:    #define CLOUD_RENDER_LOD 3.0    //[5.0 4.0 3.0 2.0 1.0]
+/tmp/kp/shaders/settings.glsl:44:    #define cloudTemporalUpscaleEnabled
+/tmp/kp/shaders/settings.glsl:46:    #define cloudReflectionsToggle
+/tmp/kp/shaders/settings.glsl:49:    #define RSKY_SB_CloudVolume
+/tmp/kp/shaders/settings.glsl:50:    #define RSKY_SB_CloudV_DirectDither
+/tmp/kp/shaders/settings.glsl:51:    #define RSKY_SB_CloudV_AmbientDither
+/tmp/kp/shaders/settings.glsl:52:    #define RSKY_SB_CloudV_HQMultiscatter
+/tmp/kp/shaders/settings.glsl:53:    #define cloudLocalCoverage
+/tmp/kp/shaders/settings.glsl:55:    #define RSKY_SB_CirrusCloud
+/tmp/kp/shaders/settings.glsl:56:    #define RSKY_SB_CirrocumulusCloud
+/tmp/kp/shaders/settings.glsl:57:    #define RSKY_SB_NoctilucentCloud
+/tmp/kp/shaders/settings.glsl:60:    #define RSKY_SB_CloudWeather
+/tmp/kp/shaders/settings.glsl:61:    #define RSKY_SF_WeatherHumidity 0.5     //[0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0]
+/tmp/kp/shaders/settings.glsl:62:    #define RSKY_SF_WeatherTemperature 0.5  //[0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0]
+/tmp/kp/shaders/settings.glsl:63:    #define RSKY_SF_WeatherTurbulence 0.5   //[0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0]
+/tmp/kp/shaders/settings.glsl:64:    #define RSKY_SF_WeatherCirrusBlend 0.5  //[0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0]
+/tmp/kp/shaders/settings.glsl:67:    #define fogVolumeEnabled
+/tmp/kp/shaders/settings.glsl:69:    #define fogDensityMult 1.0      //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:70:    #define mistMieAnisotropy 0.8   //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9]
+/tmp/kp/shaders/settings.glsl:71:    #define fogSmoothingEnabled
+/tmp/kp/shaders/settings.glsl:74:    #define RFOG_SB_FogWeather
+/tmp/kp/shaders/settings.glsl:77:    #define airTransmittanceHQ
+/tmp/kp/shaders/settings.glsl:79:    #define ATMOS_RenderPlanet
+/tmp/kp/shaders/settings.glsl:80:    #define PLANET_BOUNCELIGHT
+/tmp/kp/shaders/settings.glsl:83:    #define waterVolumeEnabled
+/tmp/kp/shaders/settings.glsl:84:    #define waterDensity 1.0        //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:87:    #define netherSmokeEnabled
+/tmp/kp/shaders/settings.glsl:88:    #define netherSmokeDensity 1.0  //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:89:    #define netherSmokeEmission
+/tmp/kp/shaders/settings.glsl:90:    #define netherSmokeEmissionMult 1.0      //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:91:    #define netherHazeDensity 1.0   //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:93:    #define endSmokeGlow
+/tmp/kp/shaders/settings.glsl:94:    #define endSmokeGlowDynamic
+/tmp/kp/shaders/settings.glsl:95:    #define endSmokeGlowStrength 1.0    //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:99://#define directionalLMEnabled
+/tmp/kp/shaders/settings.glsl:100://#define UseLightleakPrevention
+/tmp/kp/shaders/settings.glsl:103:    #define sunlightIllum 1.0       //[0.1 0.2 0.3 0.4 0.5 0.75 1.0 1.25 1.5 1.75 2.0 2.5 3.0 3.5 4.0]
+/tmp/kp/shaders/settings.glsl:104:    #define sunlightRedMult 1.00    //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:105:    #define sunlightGreenMult 1.00  //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:106:    #define sunlightBlueMult 1.00   //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:108:    #define moonlightIllum 1.0      //[0.1 0.2 0.3 0.4 0.5 0.75 1.0 1.25 1.5 1.75 2.0 2.5 3.0 3.5 4.0]
+/tmp/kp/shaders/settings.glsl:109:    #define moonlightRedMult 1.00   //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:110:    #define moonlightGreenMult 1.00 //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:111:    #define moonlightBlueMult 1.00  //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:113:    #define skylightIllum 1.0       //[0.1 0.2 0.3 0.4 0.5 0.75 1.0 1.25 1.5 1.75 2.0 2.5 3.0 3.5 4.0]
+/tmp/kp/shaders/settings.glsl:114:    #define skylightRedMult 1.00    //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:115:    #define skylightGreenMult 1.00  //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:116:    #define skylightBlueMult 1.00   //[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00]
+/tmp/kp/shaders/settings.glsl:118:    #define blocklightIllum 1.0     //[0.1 0.2 0.3 0.4 0.5 0.75 1.0 1.25 1.5 1.75 2.0 2.5 3.0 3.5 4.0]
+/tmp/kp/shaders/settings.glsl:119:    #define blocklightBaseTemp 3400 //[1000 1200 1400 1600 1800 2000 2200 2400 2600 2800 3000 3200 3400 3600 3800 4000 4200 4400 4600 4800 5000]
+/tmp/kp/shaders/settings.glsl:120:    #define minimumAmbientIllum 1.0 //[0.0 0.1 0.2 0.3 0.4 0.5 0.75 1.0 1.25 1.5 1.75 2.0 2.5 3.0 3.5 4.0]
+/tmp/kp/shaders/settings.glsl:123:    #define shadowVPSEnabled
+/tmp/kp/shaders/settings.glsl:124:    #define shadowPenumbraScale 1.0         //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0 2.2 2.4 2.6 2.8 3.0]
+/tmp/kp/shaders/settings.glsl:125:    #define contactShadowsEnabled
+/tmp/kp/shaders/settings.glsl:126:    #define shadowFilterIterations 15    //[6 9 12 15 18 21 24 27 30]
+/tmp/kp/shaders/settings.glsl:127:    #define subsurfaceScatteringEnabled
+/tmp/kp/shaders/settings.glsl:128:    #define subsurfaceScatterMode 2     //[0 1 2 3]
+/tmp/kp/shaders/settings.glsl:131:    #define indirectResReduction 2  //[4 3 2 1]
+/tmp/kp/shaders/settings.glsl:132:    #define ssptEnabled
+/tmp/kp/shaders/settings.glsl:134:    #define ssptSPP 2               //[1 2 3 4 5 6]
+/tmp/kp/shaders/settings.glsl:135:    #define ssptBounces 1           //[1 2 3 4 5 6]
+/tmp/kp/shaders/settings.glsl:136:    #define ssptLightmapBlend 1.0   //[0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:137:    #define ssptEmissionDistance 8.0   //[2.0 4.0 6.0 8.0 10.0 12.0 14.0 16.0 18.0 20.0 22.0 24.0 26.0 28.0 30.0 32.0]
+/tmp/kp/shaders/settings.glsl:138:    #define ssptEmissionMode 0      //[0 1 2] 0-hardcoded only, 1-hardcoded+lab, 2-lab only
+/tmp/kp/shaders/settings.glsl:139:    #define ssptAdvancedEmission      //A bit slower but does provide hardcoded colors for some emitters, enable this to get a more similar color response to KappaPT
+/tmp/kp/shaders/settings.glsl:140:    #define labEmissionCurve 1.0    //[1.0 1.2 1.4 1.6 1.8 2.0 2.2 2.4 2.6 2.8 3.0]
+/tmp/kp/shaders/settings.glsl:142:    #define RINDIRECT_USE_SSAO
+/tmp/kp/shaders/settings.glsl:145:    #define maxFrames 256.0     //[16.0 32.0 64.0 128.0 192.0 256.0 384.0 512.0 768.0 1024.0]
+/tmp/kp/shaders/settings.glsl:146:    #define minAccumMult 1.0    //[0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0] Accumulation Weight Mult
+/tmp/kp/shaders/settings.glsl:147:    #define ADAPT_STRENGTH 1.0  //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5] Adaptive Strength
+/tmp/kp/shaders/settings.glsl:149:    #define SVGF_FILTER
+/tmp/kp/shaders/settings.glsl:150:    #define SVGF_RAD 1              //[1 2 3] Filter Radius
+/tmp/kp/shaders/settings.glsl:151:    #define SVGF_STRICTNESS 1.0     //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0] Luminance Strictness
+/tmp/kp/shaders/settings.glsl:152:    #define SVGF_NORMALEXP 1.0      //[0.2 0.4 0.6 0.8 1.0 1.2 1.4 1.6 1.8 2.0]
+/tmp/kp/shaders/settings.glsl:156:#define normalmapEnabled
+/tmp/kp/shaders/settings.glsl:157:#define normalmapFormat 0       //[0 1]
+/tmp/kp/shaders/settings.glsl:158://#define vertexAttributeFix
+/tmp/kp/shaders/settings.glsl:159:#define wetnessMode 0           //[0 1 2]
+/tmp/kp/shaders/settings.glsl:160:#define puddleRippleSpeed 1.0   //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:161:#define windEffectsEnabled
+/tmp/kp/shaders/settings.glsl:162:#define windIntensity 1.0  //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:163:#define refractionEnabled
+/tmp/kp/shaders/settings.glsl:167:    #define pomSamples 32   //[8 16 32 64 128 256 512]
+/tmp/kp/shaders/settings.glsl:168:    #define pomShadowSamples 16     //[4 8 16 32 64]
+/tmp/kp/shaders/settings.glsl:169:    #define pomDepth 0.25   //[0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0]
+/tmp/kp/shaders/settings.glsl:173:    #define slopeNormalStrength 0.024f
+/tmp/kp/shaders/settings.glsl:177:    #define specularHighlightsEnabled
+/tmp/kp/shaders/settings.glsl:178:    #define roughReflectionsEnabled
+/tmp/kp/shaders/settings.glsl:179:    #define roughReflectionSamples 4    //[2 3 4 5 6 7 8]
+/tmp/kp/shaders/settings.glsl:181:    #define screenspaceReflectionsEnabled
+/tmp/kp/shaders/settings.glsl:184:    #define roughnessThreshold 0.7      //[0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0]
+/tmp/kp/shaders/settings.glsl:185:    #define skyOcclusionThreshold 0.9   //[0.5 0.6 0.7 0.8 0.9 1.0]
+/tmp/kp/shaders/settings.glsl:189:#define anamorphStretch 1.00    //[0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50]
+/tmp/kp/shaders/settings.glsl:192:    #define bloomEnabled
+/tmp/kp/shaders/settings.glsl:193:    #define bloomIntensity 1.0      //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:194:    #define bloomyFog
+/tmp/kp/shaders/settings.glsl:198:    #define DoFQuality 1    //[0 1 2]
+/tmp/kp/shaders/settings.glsl:199:    #define DoFChromaDispersion
+/tmp/kp/shaders/settings.glsl:201:    #define camFocus 0 // [0 1 2 3]
+/tmp/kp/shaders/settings.glsl:202:    #define camManFocDis 5 // [0.1 0.2 0.3 0.4 0.5 0.7 0.9 1 1.1 1.2 1.3 1.4 1.5 1.6 1.8 1.9 2 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 3 4 5 6 7 8 9 10 12 14 16 24 32 40 48 56 64 72 80 88 96 104 112 120 128 136 144 152 160 168 176 184 192 200 208 216 224 232 240 248 256]
+/tmp/kp/shaders/settings.glsl:206:    #define LOCAL_EXPOSURE
+/tmp/kp/shaders/settings.glsl:208:    #define exposureDecay 1.0           //[0.2 0.4 0.6 0.8 1.0 1.2 1.4 1.6 1.8 2.0 2.5 3.0 4.0]
+/tmp/kp/shaders/settings.glsl:209:    #define autoExposureBias 0.0
+/tmp/kp/shaders/settings.glsl:210:    #define exposureBias 1.0            //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:211:    #define exposureDarkClamp 1.0       //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.2 1.4 1.6 1.8 2.0 2.2 2.4 2.6 2.8 3.0 3.5 4.0 5.0 6.0 8.0 10.0 15.0 20.0]
+/tmp/kp/shaders/settings.glsl:212:    #define exposureBrightClamp 1.0     //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.2 1.4 1.6 1.8 2.0 2.2 2.4 2.6 2.8 3.0 3.5 4.0 5.0 6.0]
+/tmp/kp/shaders/settings.glsl:214:    #define exposureComplexEnabled
+/tmp/kp/shaders/settings.glsl:215:    #define exposureBrightPercentage 0.6    //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9]
+/tmp/kp/shaders/settings.glsl:216:    #define exposureDarkPercentage 0.5      //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9]
+/tmp/kp/shaders/settings.glsl:217:    #define exposureBrightWeight 0.1        //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0]
+/tmp/kp/shaders/settings.glsl:218:    #define exposureDarkWeight 1.0          //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0]
+/tmp/kp/shaders/settings.glsl:219:    #define exposureAverageWeight 1.0       //[0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5]
+/tmp/kp/shaders/settings.glsl:222:    #define manualExposureValue 14.0     //[0.1 0.3 0.5 1.0 1.5 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 10.0 12.0 14.0 16.0 18.0 20.0 25.0 30.0 40.0 50.0]
+/tmp/kp/shaders/settings.glsl:227:    #define lensFlareBokehLod 2
+/tmp/kp/shaders/settings.glsl:228:    #define lensFlareThreshold 35   //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1 2 3 4 5 6 8 10 12 14 16 18 20 25 30 35 40 45 50 60 70 80 90]
+/tmp/kp/shaders/settings.glsl:231:    #define motionblurToggle
+/tmp/kp/shaders/settings.glsl:232:    #define motionblurSamples 8     //[4 6 8 10 12 14 16 18 20]
+/tmp/kp/shaders/settings.glsl:233:    #define motionblurScale 1.0     //[0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0]
+/tmp/kp/shaders/settings.glsl:237:#define taaEnabled
+/tmp/kp/shaders/settings.glsl:238:#define imageSharpenEnabled
+/tmp/kp/shaders/settings.glsl:239:#define TAAU_FXAA_PostPass
+/tmp/kp/shaders/settings.glsl:243://#define freezeAtmosAnim
+/tmp/kp/shaders/settings.glsl:244:#define atmosAnimOffset 0     //[0 50 100 150 200 250 300 350 400 450 500 600 700 800 900 1000]

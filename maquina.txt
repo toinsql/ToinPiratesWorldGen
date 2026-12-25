@@ -1,0 +1,8 @@
+Mem:           15982       14236         259          56        1868        1745
+Swap:           3071           0        3071
+ 15:52:16 up 19 min,  0 users,  load average: 7.03, 6.55, 4.66
+/dev/root       145G   63G   82G  44% /
+[15:51:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 12600
+[15:51:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=70,60,5,45 alvo=navio
+[15:51:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:51:58] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 12600 tiques

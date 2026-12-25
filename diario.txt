@@ -1,0 +1,175 @@
+[15:34:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vivo 
+[15:34:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:34:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:34:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:34:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:03] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:05] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:08] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:14] [VeilVanillaShaderCompileThread#0/ERROR] [Veil/]: Couldn't load vanilla shader from fightingarts:shaders/core/matter_skin_eyes.fsh, skipping
+	at TRANSFORMER/veil@4.3.2/foundry.veil.impl.client.render.dynamicbuffer.VanillaShaderCompiler.compileShader(VanillaShaderCompiler.java:78) ~[veil-neoforge-1.21.1-4.3.2.jar%23802!/:4.3.2] {re:mixin,re:classloading}
+	at TRANSFORMER/veil@4.3.2/foundry.veil.impl.client.render.dynamicbuffer.VanillaShaderCompiler.lambda$reload$2(VanillaShaderCompiler.java:127) ~[veil-neoforge-1.21.1-4.3.2.jar%23802!/:4.3.2] {re:mixin,re:classloading}
+[15:35:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:22] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:24] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:25] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:36] [VeilVanillaShaderCompileThread#0/ERROR] [Veil/]: Couldn't load vanilla shader from fightingarts:shaders/core/matter_skin_eyes.fsh, skipping
+	at TRANSFORMER/veil@4.3.2/foundry.veil.impl.client.render.dynamicbuffer.VanillaShaderCompiler.compileShader(VanillaShaderCompiler.java:78) ~[veil-neoforge-1.21.1-4.3.2.jar%23802!/:4.3.2] {re:mixin,re:classloading}
+	at TRANSFORMER/veil@4.3.2/foundry.veil.impl.client.render.dynamicbuffer.VanillaShaderCompiler.lambda$reload$2(VanillaShaderCompiler.java:127) ~[veil-neoforge-1.21.1-4.3.2.jar%23802!/:4.3.2] {re:mixin,re:classloading}
+[15:35:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:35:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:36:19] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 5.6 s | 44% TickTask.run | 37% ServerboundFinishConfigurationPacket.handle | 37% ServerConfigurationPacketListenerImpl.handleConfigurationFinished | 32% PlayerList.placeNewPlayer | 29% EventBus.post | 18% EventHooks.firePlayerLoggedIn | 9% ModuleClassLoader.loadClass | 9% ModuleClassLoader.readerToClass | 9% ModuleClassLoader.loadFromModule | 9% ModuleClassLoader.findClass | 7% EventFactory.invokeMethod | 7% EventHandlerImplCommon.event | 7% AbstractInvocationHandler.invoke | 7% EventFactory$1.handleInvocation | 6% ConsumerEventHandler.invoke | 6% FTBTeams.playerLoggedIn | 6% TeamManagerImpl.playerLoggedIn | 5% PlayerAdvancements.load | 5% ServerLevel.addNewPlayer | 5% SubscribeEventListener.invoke | 5% ServerPlayer.<init> | 5% PlayerAdvancements.registerListeners | 5% PlayerList.getPlayerAdvancements | 5% PlayerAdvancements.<init> | 5% Commands.sendCommands | 5% PlayerList.sendPlayerPermissionLevel
+[15:36:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok dentro 
+[15:36:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:36:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | pausado por punchymoves.client.tutorial.TutorialScreen@47f952c6
+[15:36:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[15:36:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 10
+[15:36:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[15:36:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule doDaylightCycle false
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule doMobSpawning false
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule doWeatherCycle false
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule announceAdvancements false
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule mobGriefing false
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamemode spectator Toin
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok opcao part 0
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok nuvens 1
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok hud 0
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu pirates clima limpo 600
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok opcao dist 16
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 119600
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai 1300 90 1300
+[15:36:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 20
+[15:36:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo doDaylightCycle alterada para false
+[15:36:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo doMobSpawning alterada para false
+[15:36:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo doWeatherCycle alterada para false
+[15:36:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo announceAdvancements alterada para false
+[15:36:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo mobGriefing alterada para false
+[15:36:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o modo de jogo de Toin para Modo Espectador
+[15:36:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta O número inteiro não deve ser maior que 120 (encontrado: 600)
+[15:36:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta ...ima limpo 600← [AQUI]
+[15:36:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 119600 tiques
+[15:36:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pronto 14 300
+[15:36:56] [Worker-Main-2/WARN] [co.co.to.tp.tp.SmpChunkWait/]: [floodborn] com.google.common.collect.ImmutableList.forEach pediu um chunk pronto durante a geracao; respondi vazio para nao travar
+[15:41:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | pronto desistiu, faltam 160
+[15:41:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[15:41:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:41:40] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Galeão do tesouro com 20 tripulantes a 60 blocos
+[15:41:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio a0fe556b em 1293.1 63.1 1359.2 norte dele aponta 102 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20483057, maxX=20481038, maxY=222, maxZ=20483103} dista 65
+[15:41:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 3d880b3d em 1325.3 64.5 1328.1 norte dele aponta 90 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20485115, maxX=20481037, maxY=217, maxZ=20485140} dista 46
+[15:41:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[15:41:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader photon_v1.4
+[15:41:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[15:42:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 119600
+[15:42:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=40,52,9,50 alvo=navio
+[15:42:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:42:13] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 119600 tiques
+[15:42:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto photo1.4_aurora
+[15:42:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 6000
+[15:42:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=-140,46,14,55 alvo=navio
+[15:42:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:42:51] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 6000 tiques
+[15:43:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto photo1.4_dia
+[15:43:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 12600
+[15:43:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=70,60,5,45 alvo=navio
+[15:43:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:43:27] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 12600 tiques
+[15:44:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto photo1.4_tarde
+[15:44:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 1 memoria usada 4237 MB, cena cpu 0 ms, tela 1920x1080
+[15:44:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+[15:44:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader bsl
+[15:44:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[15:44:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 119600
+[15:44:15] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 119600 tiques
+[15:44:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=40,52,9,50 alvo=navio
+[15:44:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:44:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto bslbsl_aurora
+[15:44:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 6000
+[15:44:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=-140,46,14,55 alvo=navio
+[15:44:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:44:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 6000 tiques
+[15:45:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto bslbsl_dia
+[15:45:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 12600
+[15:45:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=70,60,5,45 alvo=navio
+[15:45:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:45:09] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 12600 tiques
+[15:45:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto bslbsl_tarde
+[15:45:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 1 memoria usada 3599 MB, cena cpu 0 ms, tela 1920x1080
+[15:45:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+[15:45:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader kappa
+[15:45:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[15:45:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 119600
+[15:45:58] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 119600 tiques
+[15:45:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=40,52,9,50 alvo=navio
+[15:45:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:46:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto kappappa_aurora
+[15:46:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 6000
+[15:46:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=-140,46,14,55 alvo=navio
+[15:46:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:46:44] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 6000 tiques
+[15:47:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto kappappa_dia
+[15:47:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 12600
+[15:47:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=70,60,5,45 alvo=navio
+[15:47:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:47:30] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 12600 tiques
+[15:48:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto kappappa_tarde
+[15:48:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 0 memoria usada 4531 MB, cena cpu 0 ms, tela 1920x1080
+[15:48:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+[15:48:24] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader complementary-unbound
+[15:48:24] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[15:48:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 119600
+[15:48:59] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 119600 tiques
+[15:48:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=40,52,9,50 alvo=navio
+[15:48:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:49:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto complund_aurora
+[15:49:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 6000
+[15:49:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=-140,46,14,55 alvo=navio
+[15:49:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:49:28] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 6000 tiques
+[15:50:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto complund_dia
+[15:50:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 12600
+[15:50:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=70,60,5,45 alvo=navio
+[15:50:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:50:00] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 12600 tiques
+[15:50:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto complund_tarde
+[15:50:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | peso fps 1 memoria usada 4348 MB, cena cpu 0 ms, tela 1920x1080
+[15:50:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+[15:50:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader complementary-reimagined
+[15:50:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[15:50:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 119600
+[15:50:58] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 119600 tiques
+[15:50:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=40,52,9,50 alvo=navio
+[15:50:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:51:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto complned_aurora
+[15:51:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 6000
+[15:51:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=-140,46,14,55 alvo=navio
+[15:51:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:51:30] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 6000 tiques
+[15:51:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto complned_dia
+[15:51:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 12600
+[15:51:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=70,60,5,45 alvo=navio
+[15:51:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[15:51:58] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 12600 tiques
