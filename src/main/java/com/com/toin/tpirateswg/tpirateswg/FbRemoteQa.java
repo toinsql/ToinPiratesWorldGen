@@ -99,7 +99,7 @@ final class FbRemoteQa {
         if (until != null) { idle = 0; if (!until.getAsBoolean() && ++held < (SmpErrandsQa.busy ? 16000 : 2400)) return; if (held > 0) log("chegou em " + held + " ticks"); until = null; held = 0; wait = quick ? 0 : 20; quick = false; return; }
         // Sem mais nada para fazer, devolve a vez a quem esta na fila.
         if (!TODO.isEmpty()) idle = 0; else if (read > 0 && !forever && ++idle == 100) { log("fim do roteiro"); mc.stop(); return; }
-        while (wait == 0 && until == null && !TODO.isEmpty()) {
+        while (wait == 0 && until == null && !FbTake.on() && !TODO.isEmpty()) {
             String[] a = TODO.poll().split(" ", 2); String v = a.length > 1 ? a[1] : "";
             try { run(mc, a[0], v); log("ok " + a[0] + " " + v); } catch (Throwable x) { log("FALHA " + a[0] + " " + v + " " + x); }
         }
