@@ -1,5 +1,5 @@
-Mem:           15983       13384         694          52        2289        2598
- 10:16:24 up 13 min,  0 users,  load average: 7.35, 7.20, 4.23
-[10:15:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frente2 48/134
-[10:16:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frente2 72/134
-[10:16:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme frente2 96/134
+Mem:           15983       13415         968          52        1982        2567
+ 10:17:21 up 13 min,  0 users,  load average: 9.84, 7.91, 4.66
+[10:16:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio a6ad89f0 em 1288.1 62.7 1387.9 norte dele aponta -53 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20501499, maxX=20481037, maxY=217, maxZ=20501524} dista 144
+[10:16:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[10:16:43] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 66748ms or 1334 ticks behind
