@@ -1,5 +1,5 @@
-Mem:           15700       12504         304          53        3280        3195
- 09:30:23 up 18 min,  0 users,  load average: 7.92, 7.24, 4.60
-[09:29:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto l2
-[09:30:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=teste q=30 fps=24 aquece=12 base=navio navio=bf112b64 de=20481034.50,204.60,20483060.50,0.00,4.00,65.00 ate=20481035.20,204.90,20483060.00,0.00,4.00,65.00 pontos=20481030.50,203.00,20483065.00;20481034.50,203.00,20
-[09:30:19] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2248ms or 44 ticks behind
+Mem:           15700       12504         651          53        2932        3196
+ 09:31:03 up 18 min,  0 users,  load average: 6.41, 6.94, 4.61
+[09:30:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | estado fps 1 mspt 285.79846 chunks 3983 entidades 134 em BlockPos{x=1300, y=90, z=1300} chao Block{minecraft:air} vida 20.0 [minecraft:item=63, seadwellers:mermorph=36, minecraft:tropical_fish=18, artifacts:mimic=7, minecraft:sk
+[09:30:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok estado 
+[09:30:48] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 14331ms or 286 ticks behind
