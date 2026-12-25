@@ -1,0 +1,370 @@
+[15:45:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vivo 
+[15:45:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:45:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:45:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:45:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:45:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:45:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:45:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:45:57] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:45:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:45:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:03] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:07] [VeilVanillaShaderCompileThread#0/ERROR] [Veil/]: Couldn't load vanilla shader from fightingarts:shaders/core/matter_skin_eyes.fsh, skipping
+	at TRANSFORMER/veil@4.3.2/foundry.veil.impl.client.render.dynamicbuffer.VanillaShaderCompiler.compileShader(VanillaShaderCompiler.java:78) ~[veil-neoforge-1.21.1-4.3.2.jar%23802!/:4.3.2] {re:mixin,re:classloading}
+	at TRANSFORMER/veil@4.3.2/foundry.veil.impl.client.render.dynamicbuffer.VanillaShaderCompiler.lambda$reload$2(VanillaShaderCompiler.java:127) ~[veil-neoforge-1.21.1-4.3.2.jar%23802!/:4.3.2] {re:mixin,re:classloading}
+[15:46:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:24] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:25] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:27] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:30] [VeilVanillaShaderCompileThread#0/ERROR] [Veil/]: Couldn't load vanilla shader from fightingarts:shaders/core/matter_skin_eyes.fsh, skipping
+	at TRANSFORMER/veil@4.3.2/foundry.veil.impl.client.render.dynamicbuffer.VanillaShaderCompiler.compileShader(VanillaShaderCompiler.java:78) ~[veil-neoforge-1.21.1-4.3.2.jar%23802!/:4.3.2] {re:mixin,re:classloading}
+	at TRANSFORMER/veil@4.3.2/foundry.veil.impl.client.render.dynamicbuffer.VanillaShaderCompiler.lambda$reload$2(VanillaShaderCompiler.java:127) ~[veil-neoforge-1.21.1-4.3.2.jar%23802!/:4.3.2] {re:mixin,re:classloading}
+[15:46:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:46:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[15:47:17] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 5.0 s | 37% TickTask.run | 33% ServerboundFinishConfigurationPacket.handle | 33% ServerConfigurationPacketListenerImpl.handleConfigurationFinished | 31% PlayerList.placeNewPlayer | 22% EventBus.post | 14% EventHooks.firePlayerLoggedIn | 11% ModuleClassLoader.loadClass | 11% ModuleClassLoader.readerToClass | 11% ModuleClassLoader.loadFromModule | 11% ModuleClassLoader.findClass | 8% TransformingClassLoader.maybeTransformClassBytes | 8% ClassTransformer.transform | 6% Commands.sendCommands | 6% PlayerList.sendPlayerPermissionLevel | 5% ServerLevel.addNewPlayer | 5% IntegratedServer.tickServer | 5% ServerLevel.addPlayer | 4% ConsumerEventHandler.invoke | 4% EventFactory.invokeMethod | 4% EventHandlerImplCommon.event | 4% AbstractInvocationHandler.invoke | 4% FbJets.spot | 4% FbJets.login | 4% FbJets.tell | 4% EventFactory$1.handleInvocation | 3% CommandHelper.toResult
+[15:47:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok dentro 
+[15:47:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:47:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[15:47:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 10
+[15:47:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[15:47:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule doDaylightCycle false
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule doMobSpawning false
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule doWeatherCycle false
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule announceAdvancements false
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamerule mobGriefing false
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op gamemode spectator Toin
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok opcao part 0
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok nuvens 1
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok hud 0
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu pirates clima limpo 120
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok opcao dist 14
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 11500
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai -4477 120 17740
+[15:47:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 20
+[15:47:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo doDaylightCycle alterada para false
+[15:47:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo doMobSpawning alterada para false
+[15:47:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo doWeatherCycle alterada para false
+[15:47:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo announceAdvancements alterada para false
+[15:47:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Regra do jogo mobGriefing alterada para false
+[15:47:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o modo de jogo de Toin para Modo Espectador
+[15:47:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Tempo daqui por 120 min: limpo
+[15:47:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 11500 tiques
+[15:47:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pronto 12 300
+[15:52:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | pronto desistiu, faltam 4
+[15:52:42] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | vulcao (-4476.5, 63.2, 17676.0) inferno (-100476.5, 250.0, 17706.0)
+[15:52:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vulcao 
+[15:52:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok chao -4477 17700 16 8
+[15:52:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose k=-4477,75,17800,180,-5,60
+[15:52:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:52:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto vul1
+[15:52:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose k=-4420,95,17760,0,0,60 alvo=-4477,70,17650
+[15:52:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:52:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto vul2
+[15:52:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose k=-4477,140,17850,0,0,60 alvo=-4477,90,17626
+[15:52:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:52:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto vul3
+[15:52:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose k=-4477,72,17690,180,0,75
+[15:52:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:52:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto vul4
+[15:53:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok chao -4477 17740 2 12
+[15:53:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu execute positioned -4477 64 17740 rotated 180 0 run sableseas ship spawn sableseas:corsair 5 180
+[15:53:38] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:53:38] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Falta mar fundo e aberto por aqui
+[15:53:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[15:53:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok chapa maior 9 minecraft:obsidian
+[15:53:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok trilho maior 4 0 -4477,17740;-4477,17600
+[15:53:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | casco 15 de minecraft:obsidian
+[15:53:41] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | trilho e8a7191f altura 66.53378213675938
+[15:53:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader photon_v1.4
+[15:53:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 40
+[15:54:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok nuvens 0
+[15:54:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 12000
+[15:54:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose k=-4470,70,17700,0,0,55 alvo=navio
+[15:54:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 80
+[15:54:06] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 12000 tiques
+[15:54:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio e8a7191f em -4477.0 66.5 17600.0 norte dele aponta -180 caixa BoundingBox3i{minX=20481031, minY=208, minZ=20481030, maxX=20481033, maxY=210, maxZ=20481034} dista 100
+[15:54:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[15:54:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto obs1
+[15:54:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose k=-4477,85,17770,0,0,50 alvo=navio
+[15:54:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:54:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto obs2
+[15:54:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok trilho maior 0.01 0 -4477,17755;-4477,17620
+[15:54:56] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | trilho e8a7191f altura 66.49482727050781
+[15:54:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[15:55:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok chapa maior 11 minecraft:obsidian any
+[15:55:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio e8a7191f em -4477.0 66.6 17754.9 norte dele aponta -180 caixa BoundingBox3i{minX=20481031, minY=208, minZ=20481030, maxX=20481033, maxY=210, maxZ=20481034} dista 23
+[15:55:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[15:55:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok op time set 12600
+[15:55:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose orb=184,44,9,52 alvo=navio mais=0,6,0
+[15:55:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 80
+[15:55:02] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | casco 0 de minecraft:obsidian
+[15:55:02] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | resposta Você definiu o tempo para 12600 tiques
+[15:55:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto obs3
+[15:55:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok trilho maior 5 0 -4477,17750;-4477,17620
+[15:55:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=vulcao_obsidiana_costas q=150 borrao=2 aquece=20 orb=186,50,7,50;176,34,11,52 alvo=navio mais=0,7,0 quadro=.5,.56 curva=leve
+[15:55:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok trilho maior 5 0 -4477,17725;-4477,17610
+[15:55:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=vulcao_obsidiana_frente q=150 borrao=2 aquece=20 k=-4466,65.5,17655,0,0,54;-4470,67.5,17648,0,0,48 alvo=navio mais=0,7,0 quadro=.52,.55 curva=leve
+[15:55:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok trilho maior 5 0 -4477,17700;-4477,17600
+[15:55:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=vulcao_obsidiana_cratera q=150 borrao=2 aquece=20 orb=150,48,24,54;118,52,16,54 alvo=navio mais=0,5,0 quadro=.5,.55 curva=leve
+[15:55:10] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | trilho e8a7191f altura 66.57403564453125
+[15:55:10] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | trilho e8a7191f altura 66.57403564453125
+[15:55:10] [Server thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | trilho e8a7191f altura 66.57403564453125
+[15:55:14] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.7 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:19] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.7 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:25] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.8 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:28] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.8 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vulcao_obsidiana_cratera 0/150
+[15:55:30] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:33] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:35] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:37] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 96% IntegratedServer.tickServer | 96% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% ChunkMap$TrackedEntity.updatePlayer | 3% ChunkMap.move | 3% EntityPresenceEnforcer.isPresenceDeniedInternal | 3% EntityPresenceEnforcer.shouldConcealTracking | 3% ServerChunkCache.move | 3% ChunkMap$TrackedEntity.handler$gep000$progressivestages$filterTracking | 3% CompiledRuleEngine.actionMatches | 3% TickTask.run | 3% ServerboundMoveVehiclePacket.handle | 3% ServerGamePacketListenerImpl.handleMoveVehicle | 3% CompiledRuleEngine.resolveUntracked | 3% EntityPresenceEnforcer.decision | 3% EntityPresenceEnforcer.isPresenceDenied | 3% CompiledRuleEngine.resolve
+[15:55:40] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:42] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:45] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 2% ServerPlayer.doTick | 2% ActionProcessor.onTickPlayer | 2% EventHooks.firePlayerTickPost | 2% ServerConnectionListener.tick | 2% ActionProcessor.processAction | 2% ServerGamePacketListenerImpl.tick | 2% Player.tick | 2% Connection.tick
+[15:55:47] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:48] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:51] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:53] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:56] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:55:58] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:00] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:03] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:05] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:08] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:10] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:12] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:15] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vulcao_obsidiana_cratera 24/150
+[15:56:17] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:20] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:22] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:24] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:27] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:29] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:32] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 98% IntegratedServer.tickServer | 98% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 2% ChunkMap$TrackedEntity.updatePlayer | 2% ChunkMap.move | 2% EntityPresenceEnforcer.isPresenceDeniedInternal | 2% EntityPresenceEnforcer.shouldConcealTracking | 2% RehaulRuntime.entityPresenceContext | 2% ServerChunkCache.move | 2% ChunkMap$TrackedEntity.handler$gep000$progressivestages$filterTracking | 2% EntityPresenceContextCache$Key.equals | 2% ServerGamePacketListenerImpl.handleMovePlayer | 2% EntityPresenceContextCache$AuthoritativeRevision.equals | 2% EntityPresenceContextCache.contextFor | 2% TickTask.run | 2% EntityPresenceContextCache.getOrCreate | 2% ServerboundMovePlayerPacket$Rot.handle | 2% EntityPresenceContextCache$PlayerFacts.equals | 2% EntityPresenceEnforcer.isPresenceDenied | 2% ServerboundMovePlayerPacket.handle
+[15:56:33] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:35] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:38] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:40] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:43] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:45] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:48] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:51] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:52] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:55] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:56:57] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 96% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% ServerLevel.handler$ibc000$sable$tickPlotContainer | 3% SubLevelPhysicsSystem.tick | 3% SubLevelContainer.tick | 3% ReferenceArrayList.forEach | 3% RapierPhysicsPipeline.physicsTick | 3% Rapier3D.step | 3% ServerSubLevelContainer.tick | 3% ServerLevel.tick | 3% SubLevelPhysicsSystem.tickPipelinePhysics
+[15:56:59] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:02] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:03] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vulcao_obsidiana_cratera 48/150
+[15:57:04] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:07] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:09] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:11] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:14] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:16] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:19] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 1% ConsumerEventHandler.invoke | 1% RegionalSea.handler$hfp000$tpirateswg$local | 1% SmpSeaBands.tick | 1% SableSeasMod.onLevelTick | 1% Long2ObjectOpenHashMap.computeIfAbsent | 1% SmpClimate$Side.swell | 1% SmpClimate$Forced.weight | 1% SmpClimate$Side.forced | 1% RegionalSea.tick | 1% EventHooks.fireLevelTickPost | 1% SmpClimate$Side.glow | 1% SmpClimate$Side.rain
+[15:57:22] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:24] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:27] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:29] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:32] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:34] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% ServerPlayer.doTick | 3% EventHooks.firePlayerTickPost | 3% ResourceLocation.fromNamespaceAndPath | 3% LockRegistry.isFluidBlockedFor | 3% ConditionalLockEngine.resolveCompiled | 3% ResourceLocation.createUntrusted | 3% RehaulRuntime.id | 3% MinecraftConditionContextFactory.create | 3% ResourceLocation.handler$kbf000$moonlight$validateValidNamespace | 3% ConditionalLockEngine.resolve | 3% RehaulRuntime.metricValues | 3% ServerConnectionListener.tick | 3% RehaulRuntime.key | 3% ServerGamePacketListenerImpl.tick | 3% ResourceLocation.<init> | 3% ResourceLocationSanityCheck.validateNamespace | 3% Player.tick | 3% FluidEnforcer.applySubmersionEffects | 3% CompiledRuleEngine.resolve | 3% Connection.tick | 3% ServerEventHandler.onPlayerTick
+[15:57:36] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:39] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:41] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 96% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% LivingEntity.tick | 3% Entity.checkInsideBlocks | 3% EntityTickList.forEach | 3% Level.guardEntityTick | 3% AbstractFish.travel | 3% ServerLevel.tickNonPassenger | 3% Mob.aiStep | 3% Entity.tryCheckInsideBlocks | 3% AbstractSchoolingFish.tick | 3% Mob.tick | 3% LivingEntity.aiStep | 3% Entity.move | 3% ServerLevel.tick | 3% AbstractFish.aiStep
+[15:57:44] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:46] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:48] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:51] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vulcao_obsidiana_cratera 72/150
+[15:57:53] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:56] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:57:58] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:00] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:03] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:06] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:09] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:11] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% ServerPlayer.doTick | 2% ActionProcessor.onTickPlayer | 2% EventHooks.firePlayerTickPost | 2% ContinuableAction.tick | 2% Action.tick | 2% ServerConnectionListener.tick | 2% ActionProcessor.processAction | 2% ServerGamePacketListenerImpl.tick | 2% Player.tick | 2% Connection.tick
+[15:58:13] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:16] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:18] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:21] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:23] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:25] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:29] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:31] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:34] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:36] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% ConsumerEventHandler.invoke | 2% SurfServer.read | 2% SurfServer.tick | 2% ServerChunkCache.getChunkNow | 2% EventHooks.fireLevelTickPre
+[15:58:38] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:41] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vulcao_obsidiana_cratera 96/150
+[15:58:43] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:47] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:49] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% ConsumerEventHandler.invoke | 2% SableSeasMod.onLevelTick | 2% HullDamageManager.tick | 2% EventHooks.fireLevelTickPost
+[15:58:51] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:54] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:56] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:58:59] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:02] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:04] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:07] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:09] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:12] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:15] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:17] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:20] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:22] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% ServerPlayer.doTick | 2% ActionProcessor.onTickPlayer | 2% EventHooks.firePlayerTickPost | 2% ServerConnectionListener.tick | 2% ActionProcessor.processAction | 2% ServerGamePacketListenerImpl.tick | 2% Player.tick | 2% Connection.tick
+[15:59:25] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:28] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:30] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:33] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.4 s | 100% IntegratedServer.tickServer | 98% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 1% EntityTickList.forEach | 1% Level.guardEntityTick | 1% Entity.getFirstPassenger | 1% Boat.getControllingPassenger | 1% ServerLevel.tickNonPassenger | 1% Boat.tickLerp | 1% Boat.tick | 1% Entity.isControlledByLocalInstance | 1% ServerLevel.tick
+[15:59:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vulcao_obsidiana_cratera 120/150
+[15:59:35] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:39] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:41] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:43] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:46] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.4 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:49] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:52] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:54] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[15:59:56] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:00] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.4 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:02] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:05] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:07] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:10] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:13] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.4 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:15] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:19] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.3 s | 100% IntegratedServer.tickServer | 98% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 1% ServerLevel.handler$ibc000$sable$tickPlotContainer | 1% SubLevelPhysicsSystem.tick | 1% SubLevelContainer.tick | 1% ReferenceArrayList.forEach | 1% RapierPhysicsPipeline.physicsTick | 1% Rapier3D.step | 1% ServerSubLevelContainer.tick | 1% ServerLevel.tick | 1% SubLevelPhysicsSystem.tickPipelinePhysics
+[16:00:21] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:23] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:27] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vulcao_obsidiana_cratera 144/150
+[16:00:29] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:32] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.4 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:34] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:37] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[16:00:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok opcao dist 12
+[16:00:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai 19450 110 -9050
+[16:00:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 20
+[16:00:39] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.5 s | 97% IntegratedServer.tickServer | 95% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 2% ServerLevel.handler$ibc000$sable$tickPlotContainer | 2% SubLevelPhysicsSystem.tick | 2% DistanceManager$PlayerTicketTracker.runAllUpdates | 2% SubLevelContainer.tick | 2% ReferenceArrayList.forEach | 2% RapierPhysicsPipeline.physicsTick | 2% ChunkTracker.checkNeighborsAfterUpdate | 2% ServerChunkCache$MainThreadExecutor.pollTask | 2% DistanceManager.runAllUpdates | 2% ServerChunkCache.runDistanceManagerUpdates | 2% DynamicGraphMinFixedPoint.runUpdates | 2% Rapier3D.step | 2% DistanceManager$FixedPlayerDistanceChunkTracker.runAllUpdates | 2% ServerChunkCache.pollTask | 2% ServerSubLevelContainer.tick | 2% DynamicGraphMinFixedPoint.checkNeighbor | 2% ServerLevel.tick | 2% SubLevelPhysicsSystem.tickPipelinePhysics
+[16:00:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pronto 10 240
+[16:00:59] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:00:59] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:00:59] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
+[16:01:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: [floodborn] passo de 35852 blocos ignorado
