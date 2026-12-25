@@ -78,3 +78,4 @@ em 30 ator Kai golpe kungfu -1
 em 40 ator Kai golpe kungfu 2
 em 74 ator Kai golpe kungfu 3
 grava nome=golpes_kungfu_b q=156 borrao=2 aquece=20 orb=60,6.5,.4,56;105,7.5,1.4,54 alvo=Kai quadro=.5,.62 curva=leve mao=.4
+sai
