@@ -167,7 +167,7 @@ public final class FbTake {
     }
 
     /** Quem filma e fantasma e vai junto com a camera, para o mundo carregar em volta dela. */
-    @SubscribeEvent static void along(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) { var p = Minecraft.getInstance().player; if (posed && path != null && p != null && p.isSpectator() && !glued && at.lengthSqr() > 1) { p.setDeltaMovement(Vec3.ZERO); p.setPos(at.x, at.y - 1.6, at.z); } }
+    @SubscribeEvent static void along(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) { var p = Minecraft.getInstance().player; if (posed && path != null && p != null && p.isSpectator() && !glued && at.lengthSqr() > 1) { p.setDeltaMovement(Vec3.ZERO); var back = dir(yaw, 0); p.setPos(at.x - back.x * 7, at.y + 5, at.z - back.z * 7); } }
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void serve(ServerTickEvent.Pre e) {
         while (rolling) try { if (TURN.tryAcquire(200, TimeUnit.MILLISECONDS)) return; } catch (InterruptedException x) { return; }
     }
