@@ -115,3 +115,4 @@ op time set 1500
 grava nome=galeao_dia_aereo q=132 borrao=3 aquece=30 orb=165,75,42,48;205,52,22,48 alvo=navio mais=0,4,0 curva=leve
 mapa maior
 mapa 
+!cd shaderpacks && unzip -o -q kappa-shader.zip -d /tmp/kp; grep -rniE "refract" /tmp/kp --include=*.glsl --include=*.properties | grep -iE "define|const|option" | head -30; ls /tmp/kp /tmp/kp/*; grep -nE "^#define|^//#define|^    #define" -r /tmp/kp/*/settings.glsl /tmp/kp/*/*/settings.glsl | head -150
