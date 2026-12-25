@@ -74,7 +74,7 @@ public final class FbTake {
         if (m.containsKey("pontos")) for (var p : m.get("pontos").split(";")) { var n = nums(p); l.add(new Vec3(n[0], n[1], n[2])); }
         marks = l;
         Minecraft.getInstance().options.hideGui = !m.containsKey("tela"); // tela=1 filma tambem a interface
-        posed = !m.containsKey("tela"); frame = 0; frames = 1; warm = 0;
+        posed = !m.containsKey("tela") || path != null; bare = "2".equals(m.get("tela")); frame = 0; frames = 1; warm = 0;
         if (!film) return;
         name = m.get("nome"); frames = Integer.parseInt(m.get("q")); warm = Integer.parseInt(m.getOrDefault("aquece", "24")); whole = step = 20f / Float.parseFloat(m.getOrDefault("fps", "24")); blur = Math.max(1, Integer.parseInt(m.getOrDefault("borrao", "1"))); sub = 0; sum = null; ahead = Math.round(warm * whole); tock = -ahead; seconds = 0;
         save = true; frame = -warm; NOTES.setLength(0);
@@ -305,6 +305,8 @@ public final class FbTake {
     }
     /** A camera em blocos do navio, no formato de FbReel.view. O sol segue a inclinacao que o Photon usa. */
     static float tilt = -35;
+    /** tela=2: some com vida, mira, barra e chat; fica so a interface dos mods de pesca. */
+    static boolean bare;
     static float[] view(float partial) {
         var sub = aboard ? hull() : null; if (sub == null) return null; var mc = Minecraft.getInstance();
         double k = frames <= 1 ? 0 : Math.clamp(frame / (double) (frames - 1), 0, 1); if (soft) k = k * k * (3 - 2 * k);
@@ -321,7 +323,7 @@ public final class FbTake {
     static String stage = "", list = ""; static int people;
     private static final List<net.minecraft.client.player.AbstractClientPlayer> CAST = new ArrayList<>();
     static void rehearse(String v) { var p = v.trim().split("\\s+"); if (p.length < 3) { stage = ""; return; } stage = p[0]; list = p[1]; people = Integer.parseInt(p[2]); FbCast.load(); CAST.clear(); for (int i = 0; i < people; i++) CAST.add(FbKingsClient.extra(i)); Minecraft.getInstance().options.hideGui = false; }
-    @SubscribeEvent static void quiet(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre e) { if (!stage.isEmpty()) e.setCanceled(true); }
+    @SubscribeEvent static void quiet(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre e) { if (!stage.isEmpty() || bare && posed && !e.getName().getNamespace().startsWith("reel")) e.setCanceled(true); }
     @SubscribeEvent(priority = EventPriority.LOWEST) static void overlay(net.neoforged.neoforge.client.event.RenderGuiEvent.Post e) {
         if (stage.isEmpty() || rolling || !posed) return;
         float part = e.getPartialTick().getGameTimeDeltaPartialTick(true); var v = view(part); if (v == null) return;

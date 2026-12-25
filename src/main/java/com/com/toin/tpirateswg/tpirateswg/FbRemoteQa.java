@@ -138,6 +138,7 @@ final class FbRemoteQa {
             case "em" -> FbTake.cue(v);
             case "sem_deixas" -> FbTake.forget();
             case "ator" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { FbAtor.order(s, v); } catch (Throwable x) { log("FALHA ator " + v + " " + x + " " + (x.getCause() == null ? "" : x.getCause() + " " + x.getCause().getStackTrace()[0])); } }); }
+            case "chegada" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); FbPerson.of(me).d.remove("acordou"); me.setOnGround(true); FbArrival.wake(me); }); }
             case "pesca" -> FbFishPilot.on = v.equals("1");
             case "procurados" -> FbNet.up("mural");
             case "cego" -> mc.noRender = v.equals("1");
