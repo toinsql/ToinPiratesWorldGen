@@ -1,5 +1,5 @@
-Mem:           15983       11914         218          52        4247        4068
- 10:59:59 up 5 min,  0 users,  load average: 9.19, 4.24, 1.74
-[10:59:59] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=80, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:381(16): warning: `offset' used uninitialized'
-[10:59:59] [worldgen/WARN] [co.co.to.tp.tp.SmpModels/]: SMP missing private structure library smp-structures/salmoura.nbt
-[10:59:59] [worldgen/WARN] [co.co.to.tp.tp.SmpRepeatBiomes/]: SMP bioma_marsh occurrence 1014741422918871 fitted 0 of 3 discoveries
+Mem:           15983       12641         199          52        3539        3341
+ 11:00:33 up 6 min,  0 users,  load average: 7.48, 4.37, 1.88
+[11:00:31] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[11:00:31] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[11:00:31] [Thread-48/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
