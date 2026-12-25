@@ -25,7 +25,7 @@ public final class FbScale {
     private FbScale() {}
 
     static double video() { return video; }
-    static float now() { return FbPace.on && !broken ? STEPS[fixed >= 0 ? Math.min(fixed, STEPS.length - 1) : step] : 1; }
+    static float now() { return FbPace.on && !broken && (fixed >= 0 || !FbGraphics.on(FbGraphics.Opt.RESOLUCAO)) ? STEPS[fixed >= 0 ? Math.min(fixed, STEPS.length - 1) : step] : 1; }
 
     static void begin() {
         slot = (slot + 1) % ASK.length;

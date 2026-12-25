@@ -12,9 +12,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.IntStream;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
@@ -29,28 +31,31 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 /** Opcoes de graficos dos efeitos do mod. Nada aqui muda regra do jogo: evento, recompensa e perigo continuam iguais com tudo no minimo. */
 @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT)
 public final class FbGraphics {
-    /** Nome, explicacao, valor em cada conjunto (Leve, Medio, Bonito) e os niveis, do mais leve para o mais bonito. */
+    /** Nome, explicacao, valor em cada conjunto (Batata, Leve, Medio, Bonito) e os niveis, do mais leve para o mais bonito. */
     public enum Opt {
-        NUVENS("Nuvens", "Até onde as nuvens do mod aparecem. Perto é mais leve.", 1, 2, 3, "Desligadas", "Perto", "Médias", "Longe"),
-        VISTA("Vista ao longe", "Ilhas, mar e marcos além da distância de visão do jogo.", 1, 2, 2, "Desligada", "Perto", "Longe"),
-        AURORA("Aurora boreal", "Força das luzes no céu à noite. O evento acontece do mesmo jeito.", 2, 2, 2, "Desligada", "Fraca", "Normal", "Forte"),
-        CADENTES("Estrelas cadentes", "Riscos no céu nas noites de chuva de estrelas. A que cai no mundo sempre aparece.", 1, 2, 2, "Desligadas", "Poucas", "Todas"),
-        ARCO("Arco-íris", "Arco depois da chuva.", 1, 1, 1, "Desligado", "Ligado"),
-        CHUVA("Chuva ao longe", "Cortinas de chuva vistas de fora da tempestade.", 0, 1, 1, "Desligada", "Ligada"),
-        NEVOA("Neblina", "Neblina dos dias fechados. Fraca deixa ver mais longe.", 2, 2, 2, "Desligada", "Fraca", "Normal"),
-        MAR("Mar brilhante", "Brilho e faíscas do mar nas noites de plâncton.", 1, 2, 2, "Desligado", "Só o brilho", "Completo"),
-        FUMACA("Fumaça do vulcão", "Quantidade de rolos de fumaça no vulcão e na descida.", 1, 2, 2, "Pouca", "Média", "Toda"),
-        PEGADAS("Pegadas", "Marcas de passos no chão.", 1, 2, 2, "Desligadas", "Só perto", "Todas"),
-        ITENS("Brilho dos itens", "Anel, feixe e nome nos itens caídos, e a estrela na mochila.", 1, 1, 1, "Desligado", "Ligado"),
-        PEDACOS("Blocos no ar", "Pedaços do chão que voam nos golpes da Divindade.", 1, 2, 2, "Desligados", "Poucos", "Todos"),
-        TREMOR("Tremor da tela", "Força do tremor nas pancadas e explosões.", 3, 3, 3, "Desligado", "Fraco", "Médio", "Normal"),
-        CLAROES("Clarões", "Força dos clarões que cobrem a tela.", 2, 2, 2, "Mínimos", "Fracos", "Normais");
+        NUVENS("Nuvens", "Até onde as nuvens do mod aparecem. Perto é mais leve.", 1, 1, 2, 3, "Desligadas", "Perto", "Médias", "Longe"),
+        VOLUME("Forma das nuvens", "Simples usa blocos maiores cedo e tira o véu das bordas.", 0, 1, 2, 2, "Simples", "Sem véu", "Completa"),
+        VISTA("Vista ao longe", "Ilhas, mar e marcos além da distância de visão do jogo.", 1, 1, 2, 2, "Desligada", "Perto", "Longe"),
+        AURORA("Aurora boreal", "Força das luzes no céu à noite. O evento acontece do mesmo jeito.", 2, 2, 2, 2, "Desligada", "Fraca", "Normal", "Forte"),
+        CADENTES("Estrelas cadentes", "Riscos no céu nas noites de chuva de estrelas. A que cai no mundo sempre aparece.", 1, 1, 2, 2, "Desligadas", "Poucas", "Todas"),
+        ARCO("Arco-íris", "Arco depois da chuva.", 1, 1, 1, 1, "Desligado", "Ligado"),
+        CHUVA("Chuva ao longe", "Cortinas de chuva vistas de fora da tempestade.", 0, 0, 1, 1, "Desligada", "Ligada"),
+        NEVOA("Neblina", "Neblina dos dias fechados. Fraca deixa ver mais longe.", 2, 2, 2, 2, "Desligada", "Fraca", "Normal"),
+        MAR("Mar brilhante", "Brilho e faíscas do mar nas noites de plâncton.", 1, 1, 2, 2, "Desligado", "Só o brilho", "Completo"),
+        FUMACA("Fumaça do vulcão", "Quantidade de rolos de fumaça no vulcão e na descida.", 0, 1, 2, 2, "Pouca", "Média", "Toda"),
+        PEGADAS("Pegadas", "Marcas de passos no chão.", 0, 1, 2, 2, "Desligadas", "Só perto", "Todas"),
+        ITENS("Brilho dos itens", "Anel, feixe e nome nos itens caídos, e a estrela na mochila.", 1, 1, 1, 1, "Desligado", "Ligado"),
+        PEDACOS("Blocos no ar", "Pedaços do chão que voam nos golpes da Divindade.", 1, 1, 2, 2, "Desligados", "Poucos", "Todos"),
+        TREMOR("Tremor da tela", "Força do tremor nas pancadas e explosões.", 3, 3, 3, 3, "Desligado", "Fraco", "Médio", "Normal"),
+        CLAROES("Clarões", "Força dos clarões que cobrem a tela.", 2, 2, 2, 2, "Mínimos", "Fracos", "Normais"),
+        GUARDA("Guarda dos 60 quadros", "Quando o jogo pesa, espalha o trabalho do mar, das velas e das partículas entre os quadros. Com folga não muda nada.", 1, 1, 1, 1, "Desligada", "Ligada"),
+        RESOLUCAO("Resolução do mundo", "Automática desenha o mundo um pouco menor só enquanto o vídeo não dá conta. Letras e menus ficam sempre nítidos.", 0, 0, 0, 0, "Automática", "Sempre cheia");
 
         final String title, tip;
         final int[] sets;
         final String[] steps;
         int value;
-        Opt(String title, String tip, int light, int mid, int rich, String... steps) { this.title = title; this.tip = tip; sets = new int[]{light, mid, rich}; this.steps = steps; value = rich; }
+        Opt(String title, String tip, int bare, int light, int mid, int rich, String... steps) { this.title = title; this.tip = tip; sets = new int[]{bare, light, mid, rich}; this.steps = steps; value = rich; }
     }
 
     /** Teto temporario, para quem precisa aliviar o video por um instante sem mudar a escolha da pessoa. */
@@ -98,35 +103,67 @@ public final class FbGraphics {
 
     // ---- Tela -----------------------------------------------------------------------------------------------------
 
+    /** Tamanho das figuras dos navios quando a tela abriu; -2 fora dela. */
+    private static int began = -2;
+
     static final class Page extends OptionsSubScreen {
         Page(Screen last) { super(last, Minecraft.getInstance().options, Component.literal("Gráficos do mod")); }
 
-        private static OptionInstance<Integer> row(Opt o) {
-            return new OptionInstance<>(o.title, v -> Tooltip.create(Component.literal(o.tip)), (name, v) -> Component.literal(o.steps[v]),
-                new OptionInstance.Enum<>(IntStream.range(0, o.steps.length).boxed().toList(), Codec.INT), o.value, v -> o.value = v);
+        private static OptionInstance<Integer> row(String title, String tip, String[] steps, int now, java.util.function.IntConsumer put) {
+            return new OptionInstance<>(title, v -> Tooltip.create(Component.literal(tip)), (name, v) -> Component.literal(steps[v]),
+                new OptionInstance.Enum<>(IntStream.range(0, steps.length).boxed().toList(), Codec.INT), now, put::accept);
         }
 
-        @Override protected void addOptions() {
-            List<OptionInstance<?>> rows = new ArrayList<>();
-            for (var o : Opt.values()) rows.add(row(o));
-            rows.add(OptionInstance.createBoolean("Nuvens do mod com shader", v -> Tooltip.create(Component.literal("Troca as nuvens do pacote de shader pelas do mod.")),
-                (name, v) -> Component.literal(v ? "Ligadas" : "Desligadas"), FbPackClouds.on(), v -> { if (v != FbPackClouds.on()) FbPackClouds.toggle(); }));
+        private void part(String title, List<OptionInstance<?>> rows) {
+            if (rows.isEmpty()) return;
+            list.addSmall(new StringWidget(310, 20, Component.literal(title).withStyle(ChatFormatting.GOLD), font), null);
             list.addSmall(rows.toArray(OptionInstance[]::new));
         }
 
-        @Override protected void addFooter() {
-            var foot = layout.addToFooter(LinearLayout.horizontal().spacing(6));
-            for (var k : FbProfile.Kind.values()) foot.addChild(Button.builder(Component.literal(k.title), b -> { preset(k.ordinal()); minecraft.setScreen(new Page(lastScreen)); })
-                .width(64).tooltip(Tooltip.create(Component.literal("Usa os valores do conjunto " + k.title + " só nos efeitos do mod."))).build());
-            foot.addChild(Button.builder(net.minecraft.network.chat.CommonComponents.GUI_DONE, b -> onClose()).width(100).build());
+        private static List<OptionInstance<?>> rows(Opt... of) {
+            var rows = new ArrayList<OptionInstance<?>>();
+            for (var o : of) rows.add(row(o.title, o.tip, o.steps, o.value, v -> o.value = v));
+            return rows;
         }
 
-        @Override public void removed() { save(); super.removed(); }
+        @Override protected void addOptions() {
+            var sky = rows(Opt.NUVENS, Opt.VOLUME, Opt.VISTA, Opt.AURORA, Opt.CADENTES, Opt.ARCO, Opt.CHUVA, Opt.NEVOA);
+            sky.add(OptionInstance.createBoolean("Nuvens do mod com shader", v -> Tooltip.create(Component.literal("Troca as nuvens do pacote de shader pelas do mod.")),
+                (name, v) -> Component.literal(v ? "Ligadas" : "Desligadas"), FbPackClouds.on(), v -> { if (v != FbPackClouds.on()) FbPackClouds.toggle(); }));
+            part("Céu e nuvens", sky);
+            var sea = rows(Opt.MAR);
+            for (var o : FbSea.open()) sea.add(row(o.title, o.tip, o.steps, FbSea.get(o), v -> FbSea.set(o, v)));
+            if (began == -2) began = FbSea.get(FbSea.Opt.TEXTURAS);
+            part("Mar e navios", sea);
+            part("Efeitos", rows(Opt.FUMACA, Opt.PEGADAS, Opt.ITENS, Opt.PEDACOS, Opt.TREMOR, Opt.CLAROES));
+            part("Desempenho", rows(Opt.GUARDA, Opt.RESOLUCAO));
+            list.addSmall(Button.builder(Component.literal("Escolher tudo pelo meu PC"), b -> { FbProfile.apply(FbProfile.fit()); minecraft.setScreen(new Page(lastScreen)); })
+                .tooltip(Tooltip.create(Component.literal("Olha a memória e o vídeo deste computador e põe o conjunto que cabe nele, também nas opções do jogo."))).width(150).build(), null);
+        }
+
+        @Override protected void addFooter() {
+            var foot = layout.addToFooter(LinearLayout.horizontal().spacing(5));
+            for (var k : FbProfile.Kind.values()) foot.addChild(Button.builder(Component.literal(k.title), b -> { preset(k.ordinal()); FbSea.apply(k); minecraft.setScreen(new Page(lastScreen)); })
+                .width(52).tooltip(Tooltip.create(Component.literal("Põe o conjunto " + k.title + " nesta tela inteira. As opções de vídeo do jogo ficam como estão."))).build());
+            foot.addChild(Button.builder(net.minecraft.network.chat.CommonComponents.GUI_DONE, b -> onClose()).width(80).build());
+        }
+
+        @Override public void removed() {
+            save();
+            super.removed();
+        }
+
+        @Override public void onClose() {
+            super.onClose();
+            // As figuras so mudam de tamanho quando o jogo as le de novo.
+            if (began != FbSea.get(FbSea.Opt.TEXTURAS)) minecraft.reloadResourcePacks();
+            began = -2;
+        }
     }
 
     @SubscribeEvent static void button(ScreenEvent.Init.Post e) {
         if (e.getScreen() instanceof OptionsScreen s)
-            e.addListener(Button.builder(Component.literal(s.width < 480 ? "Efeitos" : "Gráficos do mod"), b -> Minecraft.getInstance().setScreen(new Page(s))).bounds(6, 6, Math.clamp(s.width / 2 - 162, 60, 120), 20)
-                .tooltip(Tooltip.create(Component.literal("Nuvens, aurora, estrelas cadentes, neblina e os outros efeitos do mod"))).build());
+            e.addListener(Button.builder(Component.literal(s.width < 480 ? "Gráficos" : "Gráficos do mod"), b -> Minecraft.getInstance().setScreen(new Page(s))).bounds(6, 6, Math.clamp(s.width / 2 - 162, 60, 120), 20)
+                .tooltip(Tooltip.create(Component.literal("Nuvens, mar, navios, neblina e os outros efeitos, do mais leve ao mais bonito"))).build());
     }
 }

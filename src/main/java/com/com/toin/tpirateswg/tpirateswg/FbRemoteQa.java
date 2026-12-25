@@ -327,7 +327,8 @@ final class FbRemoteQa {
             case "funcoes" -> { var a = v.split(" "); FbNet.up("funcoes", FbNet.tag("a", a[0], "b", a.length > 1 ? a[1] : "")); mc.setScreen(null); }
             case "grafico" -> { var p = v.split(" "); log(FbGraphics.set(p[0], Integer.parseInt(p[1]))); }
             case "graficos" -> mc.setScreen(new FbGraphics.Page(null));
-            case "ondas" -> FbProfile.sea(v); // LOW MEDIUM HIGH ULTRA
+            case "mar_opcao" -> { var p = v.split(" "); log(FbSea.set(p[0], Integer.parseInt(p[1]))); }
+            case "ondas" -> { try { FbSea.old(v); } catch (ReflectiveOperationException x) { log(x.toString()); } } // LOW MEDIUM HIGH ULTRA
             case "perfil_video" -> FbProfile.apply(FbProfile.Kind.valueOf(v));
             case "animacoes" -> log(FbAnimations.state());
             case "troca" -> { var a = v.split(" "); log(FbTune.set(a[0], a[1].equals("1"))); }

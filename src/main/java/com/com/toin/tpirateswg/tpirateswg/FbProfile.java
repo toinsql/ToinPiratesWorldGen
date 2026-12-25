@@ -15,12 +15,13 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
-/** Tres conjuntos de opcoes de video. O primeiro sai sozinho na primeira abertura do pacote, pelo video e pela memoria do PC; depois quem manda e a pessoa. */
+/** Quatro conjuntos de opcoes de video. O primeiro sai sozinho na primeira abertura do pacote, pelo video e pela memoria do PC; depois quem manda e a pessoa. */
 public final class FbProfile {
     enum Kind {
-        LEVE("Leve", 8, 5, 1, 2, .75, false, ParticleStatus.DECREASED, GraphicsStatus.FAST, "MEDIUM"),
-        MEDIO("Médio", 10, 6, 2, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "HIGH"),
-        BONITO("Bonito", 12, 8, 3, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "HIGH");
+        BATATA("Batata", 6, 5, 0, 2, .5, false, ParticleStatus.MINIMAL, GraphicsStatus.FAST, "FRACO"),
+        LEVE("Leve", 8, 5, 1, 2, .75, false, ParticleStatus.DECREASED, GraphicsStatus.FAST, "FRACO"),
+        MEDIO("Médio", 10, 6, 2, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "MEDIO"),
+        BONITO("Bonito", 12, 8, 3, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "BONITO");
         final String title; final int far, live, blend, mip; final double bodies; final boolean shadows; final ParticleStatus dust; final GraphicsStatus look; final String sea;
         Kind(String title, int far, int live, int blend, int mip, double bodies, boolean shadows, ParticleStatus dust, GraphicsStatus look, String sea) {
             this.title = title; this.far = far; this.live = live; this.blend = blend; this.mip = mip; this.bodies = bodies; this.shadows = shadows; this.dust = dust; this.look = look; this.sea = sea;
@@ -29,6 +30,9 @@ public final class FbProfile {
 
     private static boolean fresh;
     private static Kind mine;
+    /** Versao dos conjuntos que ja valeu nesta pasta. Na 1 o mar do Leve ficava mais pesado que o Fraco do proprio Sable Seas. */
+    private static final int EDITION = 2;
+    private static boolean stale;
 
     private FbProfile() {}
 
@@ -37,7 +41,7 @@ public final class FbProfile {
     /** Antes de o jogo gravar as opcoes dele: pasta nova e a que ainda tem so as poucas linhas que vem no pacote. */
     static void register() {
         try {
-            if (Files.exists(file())) mine = Kind.valueOf(Files.readString(file()).strip().toUpperCase(Locale.ROOT));
+            if (Files.exists(file())) { var a = Files.readString(file()).strip().split("\\s+"); mine = Kind.valueOf(a[0].toUpperCase(Locale.ROOT)); stale = a.length < 2 || Integer.parseInt(a[1]) < EDITION; }
             else { var o = FMLPaths.GAMEDIR.get().resolve("options.txt"); fresh = !Files.exists(o) || Files.readAllLines(o).size() < 20; }
         } catch (Exception e) { com.mojang.logging.LogUtils.getLogger().warn("Perfil de video: {}", e.toString()); }
         FbGraphics.load(mine == null ? -1 : mine.ordinal());
@@ -45,15 +49,34 @@ public final class FbProfile {
     }
 
     @SubscribeEvent static void first(ClientTickEvent.Post e) {
-        if (!fresh || Minecraft.getInstance().getOverlay() != null || Minecraft.getInstance().screen == null) return;
-        fresh = false;
-        apply(fit(memory(), com.mojang.blaze3d.platform.GlUtil.getRenderer()));
+        var mc = Minecraft.getInstance();
+        if (!fresh && !stale || mc.getOverlay() != null || mc.screen == null) return;
+        if (fresh) apply(fit()); else renew(mc);
+        fresh = stale = false;
     }
+
+    /** Quem ja tinha um conjunto recebe o mar certo dele. So passa ao Batata o PC que e dele e que nunca mexeu nas opcoes do Leve. */
+    private static void renew(Minecraft mc) {
+        var o = mc.options; var k = Kind.LEVE;
+        boolean same = mine == k && o.renderDistance().get() == k.far && o.simulationDistance().get() == k.live && o.biomeBlendRadius().get() == k.blend && o.particles().get() == k.dust && o.graphicsMode().get() == k.look;
+        if (same && fit() == Kind.BATATA) {
+            apply(Kind.BATATA);
+            net.minecraft.client.gui.components.toasts.SystemToast.add(mc.getToasts(), net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION, Component.literal("Desempenho: Batata"), Component.literal("Mais leve para este PC. Troque em Opções."));
+            return;
+        }
+        // O nivel antigo do mar so sai do caminho se ainda for o que o conjunto antigo escreveu.
+        try { if (FbSea.old().equals(mine == Kind.LEVE ? "MEDIUM" : "HIGH")) FbSea.apply(mine); }
+        catch (ReflectiveOperationException | RuntimeException | LinkageError t) { com.mojang.logging.LogUtils.getLogger().warn("Nivel do mar: {}", t.toString()); }
+        write();
+    }
+
+    static Kind fit() { return fit(memory(), com.mojang.blaze3d.platform.GlUtil.getRenderer()); }
 
     static long memory() { return ((com.sun.management.OperatingSystemMXBean) java.lang.management.ManagementFactory.getOperatingSystemMXBean()).getTotalMemorySize() >> 20; }
 
-    /** Ate 12 GB e sempre Leve. Com mais, video integrado fica no Medio e placa propria no Bonito. */
+    /** PC de 8 GB sem placa propria e Batata; ate 12 GB e sempre Leve. Com mais, video integrado fica no Medio e placa propria no Bonito. */
     static Kind fit(long megas, String card) {
+        if (megas < 9_300 && !own(card)) return Kind.BATATA;
         if (megas < 12_500) return Kind.LEVE;
         return own(card) ? Kind.BONITO : Kind.MEDIO;
     }
@@ -74,25 +97,32 @@ public final class FbProfile {
         if (atlas) { mc.updateMaxMipLevel(k.mip); mc.delayTextureReload(); }
         o.save();
         FbGraphics.preset(k.ordinal());
-        sea(k.sea);
-        try { Files.createDirectories(file().getParent()); Files.writeString(file(), k.name().toLowerCase(Locale.ROOT)); } catch (java.io.IOException e) { com.mojang.logging.LogUtils.getLogger().warn("Perfil de video nao gravou: {}", e.toString()); }
+        FbSea.apply(k);
+        if (k == Kind.BATATA) plain();
+        write();
         com.mojang.logging.LogUtils.getLogger().info("Perfil de video: {}", k.title);
     }
 
-    /** Alcance e detalhe das ondas, pelos niveis que o proprio Sable Seas oferece. */
-    @SuppressWarnings({"unchecked", "rawtypes"}) static void sea(String level) {
-        if (!net.neoforged.fml.ModList.get().isLoaded("sableseas")) return;
-        try {
-            var type = Class.forName("com.toin.piratesableseas.client.GraphicsPreset");
-            for (var f : Class.forName("com.toin.piratesableseas.SableSeasConfig").getFields())
-                if (f.get(null) instanceof net.neoforged.neoforge.common.ModConfigSpec.EnumValue v && v.getDefault().getClass() == type) { v.set(Enum.valueOf((Class) type, level)); v.save(); }
-        } catch (Throwable t) { com.mojang.logging.LogUtils.getLogger().warn("Nivel do mar fica como esta: {}", t.toString()); }
+    private static void write() {
+        try { Files.createDirectories(file().getParent()); Files.writeString(file(), mine.name().toLowerCase(Locale.ROOT) + " " + EDITION); } catch (java.io.IOException e) { com.mojang.logging.LogUtils.getLogger().warn("Perfil de video nao gravou: {}", e.toString()); }
     }
+
+    /** No Batata o shader sai: nenhum cabe em video integrado com 8 GB. */
+    private static void plain() {
+        if (!net.neoforged.fml.ModList.get().isLoaded("iris")) return;
+        try {
+            var type = Class.forName("net.irisshaders.iris.api.v0.IrisApi"); var config = type.getMethod("getConfig").invoke(type.getMethod("getInstance").invoke(null));
+            var c = Class.forName("net.irisshaders.iris.api.v0.IrisApiConfig");
+            if ((boolean) c.getMethod("areShadersEnabled").invoke(config)) c.getMethod("setShadersEnabledAndApply", boolean.class).invoke(config, false);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) { com.mojang.logging.LogUtils.getLogger().warn("Shader fica como esta: {}", e.toString()); }
+    }
+
+    static String title() { return mine == null ? "sem conjunto" : mine.title; }
 
     @SubscribeEvent static void button(ScreenEvent.Init.Post e) {
         if (!(e.getScreen() instanceof OptionsScreen s)) return;
         e.addListener(CycleButton.<Kind>builder(k -> Component.literal(k.title)).withValues(Kind.values()).withInitialValue(mine == null ? Kind.MEDIO : mine)
-            .withTooltip(k -> Tooltip.create(Component.literal(switch (k) { case LEVE -> "PC de 8 GB ou vídeo integrado"; case MEDIO -> "Meio-termo"; case BONITO -> "Placa de vídeo própria. Aqui cabem os shaders"; })))
+            .withTooltip(k -> Tooltip.create(Component.literal(switch (k) { case BATATA -> "Notebook de 8 GB sem placa de vídeo. Desliga os shaders"; case LEVE -> "Vídeo integrado mais novo ou PC de 12 GB"; case MEDIO -> "Meio-termo"; case BONITO -> "Placa de vídeo própria. Aqui cabem os shaders"; })))
             .create(s.width - 126, 6, 120, 20, Component.literal("Desempenho"), (b, k) -> apply(k)));
     }
 }

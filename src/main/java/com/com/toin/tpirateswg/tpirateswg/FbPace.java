@@ -20,13 +20,15 @@ public final class FbPace {
     static int fixed = -1;
     private static final float[] RING = new float[90];
     private static int at, filled, level, calm, wait;
-    private static long last;
+    private static long last, from;
+    /** Tempo gasto de verdade no tique e no desenho desde o quadro anterior, sem a espera do limite de quadros. */
+    private static float work, load;
     private static boolean ticked, heavy, reuse;
     private static int streak;
 
     private FbPace() {}
 
-    public static int level() { return !on ? 0 : fixed >= 0 ? fixed : level; }
+    public static int level() { return !on || !FbGraphics.on(FbGraphics.Opt.GUARDA) ? 0 : fixed >= 0 ? fixed : level; }
     /** Este quadro ja carrega um tique do jogo, que e o trabalho que mais provoca engasgo. */
     public static boolean heavy() { return heavy; }
     /** O mar deste quadro pode usar a malha do quadro anterior. */
@@ -42,14 +44,22 @@ public final class FbPace {
     private static void release() { var w = held; held = null; if (w != null && Minecraft.getInstance().level == heldIn) w.run(); heldIn = null; }
     static void drawn(boolean again) { streak = again ? streak + 1 : 0; }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST) static void tick(ClientTickEvent.Pre e) { ticked = true; }
+    @SubscribeEvent(priority = EventPriority.HIGHEST) static void tick(ClientTickEvent.Pre e) { ticked = true; from = System.nanoTime(); }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void tock(ClientTickEvent.Post e) { work += (System.nanoTime() - from) / 1e6f; }
+
+    /** Intervalo que o limite de quadros ou a sincronia vertical ja impoem, em ms; 0 sem limite. */
+    private static float period(Minecraft mc) {
+        int cap = mc.options.framerateLimit().get(), rate = mc.options.enableVsync().get() ? mc.getWindow().getRefreshRate() : 0;
+        return Math.max(cap < 260 && cap > 0 ? 1000f / cap : 0, rate > 0 ? 1000f / rate : 0);
+    }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void frame(RenderFrameEvent.Pre e) {
         long now = System.nanoTime();
         heavy = ticked; ticked = false;
         if (!heavy) release();
         float ms = last == 0 ? 0 : (now - last) / 1e6f;
-        last = now;
+        last = from = now;
+        load += (work - load) * .03f; work = 0;
         var mc = Minecraft.getInstance();
         if (on) FbScale.begin();
         if (mc.level == null || mc.isPaused() || !mc.isWindowActive() && fixed < 0 && System.getProperty("tpirateswg.roteiro") == null) { filled = 0; level = 0; reuse = false; FbScale.rest(); return; }
@@ -61,15 +71,19 @@ public final class FbPace {
         if (filled < RING.length || ++wait < 30) return;
         wait = 0;
         FbScale.judge();
+        // Quem joga preso em 60 tem todo quadro com 16,7 ms: atraso ali e perder a vez, e folga e o trabalho caber de sobra.
+        float period = period(mc), limit = Math.max(15.6f, period * 1.2f);
         int late = 0; float sum = 0;
-        for (float f : RING) { sum += f; if (f > 15.6f) late++; }
+        for (float f : RING) { sum += f; if (f > limit) late++; }
         float mean = sum / RING.length;
         if (late > 6 && level < TOP) { level++; calm = 0; filled = 0; }
-        else if (late <= 1 && mean < 11 && level > 0) { if (++calm > 14) { level--; calm = 0; filled = 0; } }
+        else if (late <= 1 && level > 0 && (mean < 11 || period > 11 && load < 9.5f && FbScale.video() < 11)) { if (++calm > 14) { level--; calm = 0; filled = 0; } }
         else calm = 0;
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST) static void drawn(RenderFrameEvent.Post e) { if (on) FbScale.end(); }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void drawn(RenderFrameEvent.Post e) { if (on) FbScale.end(); work += (System.nanoTime() - from) / 1e6f; }
 
-    static String state() { return "folga nivel " + level() + (fixed >= 0 ? " fixo" : "") + ", escala do mundo " + FbScale.now() + ", video " + Math.round(FbScale.video() * 10) / 10. + " ms, malhas do mar repetidas " + FbSeaMesh.again + " de " + (FbSeaMesh.again + FbSeaMesh.built); }
+    @SubscribeEvent static void debug(net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent.DebugText e) { if (Minecraft.getInstance().getDebugOverlay().showDebugScreen()) e.getLeft().add("Floodborn: " + FbProfile.title() + ", " + state()); }
+
+    static String state() { return "folga nivel " + level() + (fixed >= 0 ? " fixo" : "") + ", escala do mundo " + FbScale.now() + ", video " + Math.round(FbScale.video() * 10) / 10. + " ms, trabalho " + Math.round(load * 10) / 10. + " ms, malhas do mar repetidas " + FbSeaMesh.again + " de " + (FbSeaMesh.again + FbSeaMesh.built); }
 }

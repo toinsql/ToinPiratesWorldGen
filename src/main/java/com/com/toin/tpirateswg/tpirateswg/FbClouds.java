@@ -305,7 +305,7 @@ public final class FbClouds {
     private static void walk(Node n, double x, double z, long now, Frustum view, double reach) {
         double d = far(n, x, z);
         if (d > reach) return;
-        if (n.level > 0 && d < SPLIT[n.level]) {
+        if (n.level > 0 && d < SPLIT[n.level] * FbGraphics.of(FbGraphics.Opt.VOLUME, .5f, 1)) {
             boolean all = true;
             var sub = new Node[4];
             for (int i = 0; i < 4; i++) { sub[i] = node(n.level - 1, n.x * 2 + (i & 1), n.z * 2 + (i >> 1)); all &= sub[i].ready; }
@@ -424,7 +424,7 @@ public final class FbClouds {
         for (var n : SHOW) if (n.solid != null && (alpha < .99f || far(n, x, z) < 24 && cy > BASE - 24 || far(n, x, z) + n.size() * 1.42 > reach * .6)) one(n, n.solid, offset, x, cy, z);
         RenderSystem.colorMask(true, true, true, true);
         for (var n : SHOW) if (n.solid != null) one(n, n.solid, offset, x, cy, z);
-        if (fancy) {
+        if (fancy && (only || FbGraphics.get(FbGraphics.Opt.VOLUME) > 1)) {
             RenderSystem.depthMask(false);
             for (int i = SHOW.size() - 1; i >= 0; i--) if (SHOW.get(i).soft != null) one(SHOW.get(i), SHOW.get(i).soft, offset, x, cy, z);
             RenderSystem.depthMask(true);
