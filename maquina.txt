@@ -1,5 +1,5 @@
-Mem:           15982       13019         270          51        3104        2962
- 09:35:22 up 8 min,  0 users,  load average: 8.12, 4.06, 1.64
-[09:35:14] [worldgen/WARN] [co.co.to.tp.tp.SmpChunkWait/]: [floodborn] com.google.common.collect.ImmutableList.forEach pediu um chunk pronto durante a geracao; respondi vazio para nao travar
-[09:35:16] [Render thread/WARN] [ModernFix/]: Time from main menu to in-game was 84.0237 seconds
-[09:35:16] [Render thread/WARN] [ModernFix/]: Total time to load game and open world was 177.6847 seconds
+Mem:           15982       12912         373          52        3108        3069
+ 09:35:55 up 8 min,  0 users,  load average: 9.02, 4.67, 1.92
+[09:35:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
+[09:35:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
+[09:35:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
