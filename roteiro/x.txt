@@ -73,3 +73,23 @@ firme -142
 espera 300
 grava nome=mastro2 q=142 fps=24 aquece=24 base=navio curva=reta de=7.7,8.5,18.8,4,2,55 ate=7.6,8.45,19.2,4.5,2,54
 espera 5
+!C=$(curl -s https://api.github.com/repos/toinsql/ToinPiratesWorldGen/commits/telas-controle | grep -m1 sha | cut -d'"' -f4); curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/$C/elenco.txt -o elenco.txt; wc -l elenco.txt
+firme -121
+espera 200
+elenco canhao tst1 1
+pose base=navio de=6.6,9.1,27.6,-57,2,55
+espera 30
+foto t1
+elenco canhao tst2 1
+espera 30
+foto t2
+elenco canhao tst3 1
+espera 30
+foto t3
+elenco canhao tst4 1
+espera 30
+foto t4
+elenco mastro mastro 1
+pose base=navio de=7.65,8.48,19,4,2,55
+espera 30
+foto t5

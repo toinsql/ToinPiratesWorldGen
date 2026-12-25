@@ -10,7 +10,7 @@ luz frota 1 .9 .78 .45 .5
 lugar leme 6.5 11 44.62 180 firme leme
 lugar proa 6.5 11.2 4.3 80 firme item
 lugar canhao 9.75 8.87 30.5 110 borda item
-lugar mastro 6.5 7 22.7 180 encosta encosto
+lugar mastro 6.3 7 22.75 180 encosta encosto
 # Foto de ate sete pessoas
 lugar foto1 6.5 7 31.4 180 firme ergue
 lugar foto2 5.97 7 31.5 176 pe abracae
@@ -163,3 +163,8 @@ caixa frota 6.375 11 35.375 6.625 12 35.625
 caixa frota 7.375 11 35.375 7.625 12 35.625
 caixa frota 8.375 11 35.375 8.625 12 35.625
 caixa frota 1 7 35 12 11 36
+
+lugar tst1 8.0 7 30.0 135 firme cruza
+lugar tst2 8.15 7 31.5 120 encosta cruza
+lugar tst3 8.6 7 29.3 140 firme ergue
+lugar tst4 9.75 8.72 30.5 125 borda apoia
