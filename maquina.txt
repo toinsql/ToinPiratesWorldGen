@@ -1,0 +1,8 @@
+Mem:           15982       10808         708          56        4865        5173
+Swap:           3071           0        3071
+ 15:56:51 up 12 min,  0 users,  load average: 7.19, 3.09, 1.24
+/dev/root       145G   63G   82G  44% /
+[15:56:50] [VoiceChatPacketProcessingThread/INFO] [voicechat/]: [voicechat] Successfully authenticated player 380df991-f603-344c-a090-369bad2a924a
+[15:56:50] [VoiceChatConnectionThread/INFO] [voicechat/]: [voicechat] Server acknowledged authentication
+[15:56:50] [Render thread/INFO] [Punchy/]: Punchy: built-in mod support on for punchy/playeranimator, punchy/mowziesmobs, punchy/carryon, punchy/camera, punchy/invisibility, punchy/accessories, punchy/create_backtank, punchy/create_extendo_grip, punchy/brush, punchy/charged_throw
+[15:56:50] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2034ms or 40 ticks behind
