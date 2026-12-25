@@ -122,3 +122,4 @@
 [09:43:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=leme q=132 fps=24 aquece=24 base=navio curva=reta de=5.2,14.0,43.8,184,2,66 ate=4.9,14.3,43.1,181,3,66 pontos=3.6,11,39;3.4,11,38;9.5,11,38.5;4.2,11,40
 [09:43:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
 [09:43:16] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme 0/132
+[09:43:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme 24/132
