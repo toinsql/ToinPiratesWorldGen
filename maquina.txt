@@ -1,5 +1,5 @@
-Mem:           15982        4441        3907          51        8029       11540
- 09:04:23 up 2 min,  0 users,  load average: 3.16, 1.08, 0.39
- Expected: [Lnet/minecraft/core/BlockPos;, Lnet/minecraft/world/level/block/state/BlockState;]
-    Found: [Lnet/minecraft/core/BlockPos;]
-Available: [Lnet/minecraft/core/BlockPos;]
+Mem:           15982        5838        2478          51        8061       10143
+ 09:04:59 up 2 min,  0 users,  load average: 3.45, 1.36, 0.51
+[09:04:59] [Worker-ResourceReload-2/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite simplymore:item/uniques/glimmerstep/shimmer frame 55: 16
+[09:04:59] [Worker-ResourceReload-2/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite simplymore:item/uniques/glimmerstep/shimmer frame 56: 17
+[09:04:59] [Worker-ResourceReload-2/WARN] [minecraft/SpriteContents]: Invalid frame index on sprite simplymore:item/uniques/glimmerstep/shimmer frame 57: 18
