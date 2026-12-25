@@ -1,5 +1,5 @@
-Mem:           15700       10999         263          51        4823        4700
- 13:42:38 up 6 min,  0 users,  load average: 4.38, 1.88, 0.77
-[13:42:37] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Cleaning up wound texture identifiers and asset cache
-[13:42:37] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loading wound texture identifiers for Visual Health
-[13:42:37] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loaded 18 wound texture identifiers across 5 damage types
+Mem:           15700       10892        1076          51        4118        4808
+ 13:43:13 up 7 min,  0 users,  load average: 5.95, 2.51, 1.02
+[13:43:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] DinoBriks Rum now loaded!
+[13:43:12] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 6, from 0
+[13:43:12] [Render thread/WARN] [io.ne.bo.Bootstrap/]: Unknown channel option 'SO_BROADCAST' for channel '[id: 0x9bf1cf79]'
