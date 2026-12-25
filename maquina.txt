@@ -1,5 +1,5 @@
-Mem:           15700        5133        2958          52        7996       10567
- 15:54:38 up 3 min,  0 users,  load average: 2.45, 0.94, 0.35
-[15:54:36] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method mirror in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[15:54:36] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method rotate in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[15:54:38] [modloading-worker-0/WARN] [de.ry.sa.Sable/]: NOTE: Sable is loaded with Flywheel. Sable contains extensive shader overrides and a full light-storage replacement. Expect this to cause compatibility issues. If issues arise, please report them to the Sable issue tracker (https://github.com/
+Mem:           15700        8484         229          52        7375        7216
+ 15:55:13 up 4 min,  0 users,  load average: 3.36, 1.33, 0.50
+[15:55:12] [Worker-ResourceReload-2/WARN] [minecraft/ModelManager]: Missing textures in model arsenal:iron_pitchfork#inventory:
+    minecraft:textures/atlas/blocks.png:arsenal:model/pitchfork/diamond_pitchfork
+[15:55:12] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
