@@ -1,5 +1,5 @@
-Mem:           15982       11725         348          51        4303        4256
- 14:16:44 up 4 min,  0 users,  load average: 5.80, 2.56, 1.00
-[14:16:44] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerCategoryManager] Synchronizing volume category walkie_talkies with all players
-[14:16:44] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerCategoryManager] Synchronizing volume category speaker_blocks with all players
-[14:16:44] [VoiceChatServerThread/INFO] [voicechat/]: [voicechat/Server] Voice chat server started at port 36656
+Mem:           15982       11919         247          51        4210        4062
+ 14:17:24 up 4 min,  0 users,  load average: 8.51, 3.61, 1.42
+[14:17:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok peso 
+[14:17:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok janela 1280 720
+[14:17:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1200
