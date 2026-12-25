@@ -1,5 +1,5 @@
-Mem:           15983       11437         214          51        4727        4545
- 10:51:55 up 3 min,  0 users,  load average: 5.48, 2.10, 0.79
-[10:51:53] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
-[10:51:53] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
-[10:51:53] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
+Mem:           15983       11561         781          51        4036        4421
+ 10:52:28 up 3 min,  0 users,  load average: 6.83, 2.76, 1.05
+[10:52:27] [Render thread/WARN] [Moonlight/]: Found an item that was in parent tab but not in search tab. This might be a bug? 1 regions_unexplored:wisteria_chest_boat
+[10:52:27] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_witch_hazel]
+[10:52:27] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_zelkova]
