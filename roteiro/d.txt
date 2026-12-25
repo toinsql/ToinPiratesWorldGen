@@ -35,3 +35,15 @@ pose base=navio de=4,13.5,43.5,170,6,65
 espera 12
 foto g2
 navios
+pose base=navio de=7,14.5,43.5,180,4,68
+espera 12
+foto h1
+pose base=navio de=6.5,8.4,25.5,0,-10,70
+espera 12
+foto h2
+pose base=navio de=8.6,11.8,5,8,3,62
+espera 12
+foto h3
+pose base=navio de=2.5,8.7,33,-160,-4,65
+espera 12
+foto h4
