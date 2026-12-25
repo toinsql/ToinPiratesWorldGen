@@ -1,5 +1,5 @@
-Mem:           15982       11748         250          51        4383        4233
- 09:06:17 up 4 min,  0 users,  load average: 4.40, 2.19, 0.88
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808) [?:?] {re:computing_frames}
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) [?:?] {}
-[09:06:16] [Worker-ResourceReload-0/WARN] [ne.ne.ne.re.DataMapLoader/]: Found data map file for non-existent data map type 'create_dragons_plus:fan_processing_catalysts/coloring' on registry 'minecraft:block'.
+Mem:           15982       11323        1204          51        3866        4658
+ 09:06:52 up 4 min,  0 users,  load average: 5.79, 2.77, 1.12
+[09:06:49] [Render thread/WARN] [io.ne.bo.Bootstrap/]: Unknown channel option 'SO_BROADCAST' for channel '[id: 0x05eaf477]'
+[09:06:51] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
+[09:06:51] [Render thread/WARN] [minecraft/PathPackResources]: Non [a-z0-9_.-] character in namespace .DS_Store in pack , ignoring
