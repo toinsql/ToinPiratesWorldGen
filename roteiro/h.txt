@@ -26,3 +26,4 @@ espera 100
 op execute at Dev run kill @e[type=!player,distance=..150]
 op execute at Dev run kill @e[type=item,distance=..150]
 navios
+velas 0.4
