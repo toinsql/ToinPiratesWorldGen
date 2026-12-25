@@ -1,5 +1,5 @@
-Mem:           15983        5351        3034          52        7993       10631
- 10:56:36 up 2 min,  0 users,  load average: 2.80, 0.95, 0.35
-[10:56:34] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method mirror in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[10:56:34] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method rotate in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[10:56:36] [modloading-worker-0/WARN] [de.ry.sa.Sable/]: NOTE: Sable is loaded with Flywheel. Sable contains extensive shader overrides and a full light-storage replacement. Expect this to cause compatibility issues. If issues arise, please report them to the Sable issue tracker (https://github.com/
+Mem:           15983        9562         175          52        6641        6420
+ 10:57:12 up 2 min,  0 users,  load average: 4.36, 1.53, 0.56
+[10:57:12] [Worker-ResourceReload-1/ERROR] [minecraft/Util]: Invalid path in pack: knavesneeds:textures/item/soulsweapons/translucent/translucent_sword BASE.png, ignoring
+[10:57:12] [Worker-ResourceReload-1/ERROR] [minecraft/Util]: Invalid path in pack: integrated_simply_swords:textures/item/knavesneeds/soulsweapons/translucent/translucent_sword TEST.png, ignoring
+[10:57:12] [Worker-ResourceReload-1/ERROR] [minecraft/Util]: Invalid path in pack: integrated_simply_swords:textures/item/knavesneeds/soulsweapons/translucent/translucent_sword BASE.png, ignoring
