@@ -1,5 +1,5 @@
-Mem:           15982       11165         246          52        4967        4817
- 09:45:44 up 5 min,  0 users,  load average: 4.60, 2.32, 0.93
-[09:45:44] [Worker-ResourceReload-0/INFO] [minecraft/TagEntry]: Etiqueta segue sem luminousworld:baby_pheonix, que nao existe
-[09:45:44] [Worker-ResourceReload-0/INFO] [minecraft/TagEntry]: Etiqueta segue sem luminousworld:pheonix, que nao existe
-[09:45:44] [Worker-ResourceReload-0/INFO] [minecraft/TagEntry]: Etiqueta segue sem luminousworld:wind_pheonix, que nao existe
+Mem:           15982       11057         837          52        4483        4924
+ 09:46:17 up 5 min,  0 users,  load average: 7.25, 3.23, 1.29
+[09:46:16] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerCategoryManager] Synchronizing volume category speaker_blocks with all players
+[09:46:16] [VoiceChatServerThread/INFO] [voicechat/]: [voicechat/Server] Voice chat server started at port 35924
+[09:46:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] DinoBriks Rum now loaded!
