@@ -31,3 +31,11 @@ eu
 foto t0
 !unzip -l mods/reel.and.ripple*.jar mods/reel_and_ripple*.jar 2>/dev/null | awk '{print $4}' | grep -v '/$' | head -300; ls mods | grep -i reel
 !mkdir -p /tmp/s; for j in mods/*.jar; do rm -rf /tmp/s/*; unzip -qqo "$j" '*.class' -d /tmp/s 2>/dev/null; r=$(grep -rlaP '\x01\x00\x03(Dev|dev)' /tmp/s 2>/dev/null | head -5 | tr '\n' ' '); [ -n "$r" ] && echo "DEV $j $r"; done
+op time set 6000
+ator Dev nasce 1300.5 100 1310 180 d2d91fa5
+ator Ana nasce 1303.5 100 1310 180 d136fd15
+op fill 1290 98 1300 1312 98 1320 minecraft:oak_planks
+espera 60
+pose k=1302,101.6,1305,0,8,60
+espera 40
+foto dev
