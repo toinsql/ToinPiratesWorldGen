@@ -66,3 +66,4 @@
 [15:58:56] [Render thread/WARN] [co.co.to.tp.tp.FbKingsClient/]: [floodborn] tela final: navio montado em 5 de 5 cenas, espera 0
 [15:59:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto c1
 [15:59:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 104
+[15:59:46] [Render thread/WARN] [co.co.to.tp.tp.FbKingsClient/]: [floodborn] tela final: cena canhao a 1.7396337 quadros por segundo
