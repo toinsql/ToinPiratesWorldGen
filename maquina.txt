@@ -1,5 +1,5 @@
-Mem:           15983       12442         765          54        3174        3540
- 10:12:43 up 21 min,  0 users,  load average: 5.96, 7.83, 6.01
-[10:12:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis3 120/216
-[10:12:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis3 144/216
-[10:12:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis3 168/216
+Mem:           15983       12426        1137          54        2817        3556
+ 10:14:12 up 22 min,  0 users,  load average: 9.10, 8.58, 6.45
+[10:14:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=reis4 q=216 fps=24 aquece=24 base=navio curva=reta de=6.5,8.8,24.5,0,-13,68 pontos=8.9,7,30.5;4.1,7,30.5;9.3,11,36.3;3.7,11,36.3;8.9,7,32.5;4.1,7,32.5
+[10:14:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:14:04] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2280ms or 45 ticks behind
