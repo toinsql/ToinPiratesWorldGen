@@ -222,3 +222,12 @@
 [09:31:20] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto m2
 [09:32:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok shader photon_v1.4
 [09:32:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 30
+[09:32:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto n1
+[09:32:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=t2 q=2 fps=24 aquece=0 base=navio navio=bf112b64 de=20481034.50,204.60,20483060.50,0.00,4.00,65.00 pontos=20481030.50,203.00,20483065.00;20481034.50,203.00,20483067.00
+[09:32:34] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[09:32:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme t2 0/2
+[09:32:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto n2
+[09:32:35] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 30
+[09:32:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto n3
+[09:32:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | estado fps 2 mspt 29.184052 chunks 3983 entidades 134 em BlockPos{x=1300, y=90, z=1300} chao Block{minecraft:air} vida 20.0 [minecraft:item=63, seadwellers:mermorph=36, minecraft:tropical_fish=18, artifacts:mimic=7, minecraft:skeleton=4, minecraft:villager=3, create:super_glue=1, minecraft:player=1, minecraft:turtle=1]
+[09:32:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok estado 
