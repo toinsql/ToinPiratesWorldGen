@@ -84,3 +84,4 @@ foto d5
 pose base=navio de=2.6,9.3,35.2,-150,2,65
 espera 12
 foto d6
+navios
