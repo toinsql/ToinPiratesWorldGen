@@ -22,3 +22,16 @@ espera 400
 comoeu sableseas ship spawn sableseas:galleon 60 90
 espera 200
 navios
+op time set 119600
+vai -198 95 40
+espera 300
+pose de=-198,92,130,180,12,70
+espera 30
+foto a1
+pose de=-260,85,60,-110,8,70
+espera 12
+foto a2
+pose de=-150,85,90,150,8,70
+espera 12
+foto a3
+estado
