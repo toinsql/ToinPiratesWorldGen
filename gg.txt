@@ -1,0 +1,129 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 4000
+vai 8788 180 30265
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 8788 30265 16 11
+pose k=8788,200,30266,0,89,75
+espera 60
+foto castelo_negro_cima
+pose k=8878,130,30355,0,0,65 alvo=8788,80,30265
+pronto 9 60
+espera 60
+foto castelo_negro_lado
+pose k=8718,105,30165,0,0,65 alvo=8788,85,30265
+pronto 9 60
+espera 60
+foto castelo_negro_lado2
+bichos
+op time set 4000
+vai -8737 180 -30156
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -8737 -30156 16 11
+pose k=-8737,200,-30155,0,89,75
+espera 60
+foto ilha_dos_vampiros_cima
+pose k=-8647,130,-30066,0,0,65 alvo=-8737,80,-30156
+pronto 9 60
+espera 60
+foto ilha_dos_vampiros_lado
+pose k=-8807,105,-30256,0,0,65 alvo=-8737,85,-30156
+pronto 9 60
+espera 60
+foto ilha_dos_vampiros_lado2
+bichos
+op time set 4000
+vai 22144 180 35
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 22144 35 16 11
+pose k=22144,200,36,0,89,75
+espera 60
+foto ilha_do_farol_cima
+pose k=22234,130,125,0,0,65 alvo=22144,80,35
+pronto 9 60
+espera 60
+foto ilha_do_farol_lado
+pose k=22074,105,-65,0,0,65 alvo=22144,85,35
+pronto 9 60
+espera 60
+foto ilha_do_farol_lado2
+bichos
+op time set 4000
+vai 13200 180 -30212
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 13200 -30212 16 11
+pose k=13200,200,-30211,0,89,75
+espera 60
+foto ilha_dos_navios_congelados_cima
+pose k=13290,130,-30122,0,0,65 alvo=13200,80,-30212
+pronto 9 60
+espera 60
+foto ilha_dos_navios_congelados_lado
+pose k=13130,105,-30312,0,0,65 alvo=13200,85,-30212
+pronto 9 60
+espera 60
+foto ilha_dos_navios_congelados_lado2
+bichos
+op time set 4000
+vai 30945 180 -22088
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 30945 -22088 16 11
+pose k=30945,200,-22087,0,89,75
+espera 60
+foto cemiterio_das_baleias_cima
+pose k=31035,130,-21998,0,0,65 alvo=30945,80,-22088
+pronto 9 60
+espera 60
+foto cemiterio_das_baleias_lado
+pose k=30875,105,-22188,0,0,65 alvo=30945,85,-22088
+pronto 9 60
+espera 60
+foto cemiterio_das_baleias_lado2
+bichos
+op time set 4000
+vai 30955 180 -4413
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 30955 -4413 16 11
+pose k=30955,200,-4412,0,89,75
+espera 60
+foto ilha_dos_moinhos_cima
+pose k=31045,130,-4323,0,0,65 alvo=30955,80,-4413
+pronto 9 60
+espera 60
+foto ilha_dos_moinhos_lado
+pose k=30885,105,-4513,0,0,65 alvo=30955,85,-4413
+pronto 9 60
+espera 60
+foto ilha_dos_moinhos_lado2
+bichos

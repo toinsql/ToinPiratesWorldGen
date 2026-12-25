@@ -1,0 +1,129 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 4000
+vai 93028 290 5236
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 93028 5236 16 11
+pose k=93028,310,5237,0,89,75
+espera 60
+foto cidade_dourada_celeste_cima
+pose k=93118,240,5326,0,0,65 alvo=93028,190,5236
+pronto 9 60
+espera 60
+foto cidade_dourada_celeste_lado
+pose k=92958,215,5136,0,0,65 alvo=93028,195,5236
+pronto 9 60
+espera 60
+foto cidade_dourada_celeste_lado2
+bichos
+op time set 4000
+vai 92964 290 -9778
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 92964 -9778 16 11
+pose k=92964,310,-9777,0,89,75
+espera 60
+foto ilha_dos_anjos_biblicos_cima
+pose k=93054,240,-9688,0,0,65 alvo=92964,190,-9778
+pronto 9 60
+espera 60
+foto ilha_dos_anjos_biblicos_lado
+pose k=92894,215,-9878,0,0,65 alvo=92964,195,-9778
+pronto 9 60
+espera 60
+foto ilha_dos_anjos_biblicos_lado2
+bichos
+op time set 4000
+vai -35294 180 -34649
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -35294 -34649 16 11
+pose k=-35294,200,-34648,0,89,75
+espera 60
+foto santuario_da_asa_norte_cima
+pose k=-35204,130,-34559,0,0,65 alvo=-35294,80,-34649
+pronto 9 60
+espera 60
+foto santuario_da_asa_norte_lado
+pose k=-35364,105,-34749,0,0,65 alvo=-35294,85,-34649
+pronto 9 60
+espera 60
+foto santuario_da_asa_norte_lado2
+bichos
+op time set 4000
+vai 102032 290 -2269
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 102032 -2269 16 11
+pose k=102032,310,-2268,0,89,75
+espera 60
+foto ilha_das_baleias_voadoras_cima
+pose k=102122,240,-2179,0,0,65 alvo=102032,190,-2269
+pronto 9 60
+espera 60
+foto ilha_das_baleias_voadoras_lado
+pose k=101962,215,-2369,0,0,65 alvo=102032,195,-2269
+pronto 9 60
+espera 60
+foto ilha_das_baleias_voadoras_lado2
+bichos
+op time set 4000
+vai 99031 290 -2278
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 99031 -2278 16 11
+pose k=99031,310,-2277,0,89,75
+espera 60
+foto ilha_da_lua_cima
+pose k=99121,240,-2188,0,0,65 alvo=99031,190,-2278
+pronto 9 60
+espera 60
+foto ilha_da_lua_lado
+pose k=98961,215,-2378,0,0,65 alvo=99031,195,-2278
+pronto 9 60
+espera 60
+foto ilha_da_lua_lado2
+bichos
+op time set 4000
+vai 96003 290 7539
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 96003 7539 16 11
+pose k=96003,310,7540,0,89,75
+espera 60
+foto porto_celeste_cima
+pose k=96093,240,7629,0,0,65 alvo=96003,190,7539
+pronto 9 60
+espera 60
+foto porto_celeste_lado
+pose k=95933,215,7439,0,0,65 alvo=96003,195,7539
+pronto 9 60
+espera 60
+foto porto_celeste_lado2
+bichos

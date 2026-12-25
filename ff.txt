@@ -1,0 +1,129 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 4000
+vai 8870 180 17593
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 8870 17593 16 11
+pose k=8870,200,17594,0,89,75
+espera 60
+foto ilha_doce_cima
+pose k=8960,130,17683,0,0,65 alvo=8870,80,17593
+pronto 9 60
+espera 60
+foto ilha_doce_lado
+pose k=8800,105,17493,0,0,65 alvo=8870,85,17593
+pronto 9 60
+espera 60
+foto ilha_doce_lado2
+bichos
+op time set 4000
+vai -4369 180 13271
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -4369 13271 16 11
+pose k=-4369,200,13272,0,89,75
+espera 60
+foto ilha_das_flores_gigantes_cima
+pose k=-4279,130,13361,0,0,65 alvo=-4369,80,13271
+pronto 9 60
+espera 60
+foto ilha_das_flores_gigantes_lado
+pose k=-4439,105,13171,0,0,65 alvo=-4369,85,13271
+pronto 9 60
+espera 60
+foto ilha_das_flores_gigantes_lado2
+bichos
+op time set 4000
+vai -17561 180 -58
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -17561 -58 16 11
+pose k=-17561,200,-57,0,89,75
+espera 60
+foto ilha_do_japao_cima
+pose k=-17471,130,32,0,0,65 alvo=-17561,80,-58
+pronto 9 60
+espera 60
+foto ilha_do_japao_lado
+pose k=-17631,105,-158,0,0,65 alvo=-17561,85,-58
+pronto 9 60
+espera 60
+foto ilha_do_japao_lado2
+bichos
+op time set 4000
+vai -35300 180 -4465
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -35300 -4465 16 11
+pose k=-35300,200,-4464,0,89,75
+espera 60
+foto ilha_pirata_cima
+pose k=-35210,130,-4375,0,0,65 alvo=-35300,80,-4465
+pronto 9 60
+espera 60
+foto ilha_pirata_lado
+pose k=-35370,105,-4565,0,0,65 alvo=-35300,85,-4465
+pronto 9 60
+espera 60
+foto ilha_pirata_lado2
+bichos
+op time set 4000
+vai -13280 180 22008
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -13280 22008 16 11
+pose k=-13280,200,22009,0,89,75
+espera 60
+foto cidade_de_ouro_cima
+pose k=-13190,130,22098,0,0,65 alvo=-13280,80,22008
+pronto 9 60
+espera 60
+foto cidade_de_ouro_lado
+pose k=-13350,105,21908,0,0,65 alvo=-13280,85,22008
+pronto 9 60
+espera 60
+foto cidade_de_ouro_lado2
+bichos
+op time set 4000
+vai 35245 180 79
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 35245 79 16 11
+pose k=35245,200,80,0,89,75
+espera 60
+foto baratie_cima
+pose k=35335,130,169,0,0,65 alvo=35245,80,79
+pronto 9 60
+espera 60
+foto baratie_lado
+pose k=35175,105,-21,0,0,65 alvo=35245,85,79
+pronto 9 60
+espera 60
+foto baratie_lado2
+bichos

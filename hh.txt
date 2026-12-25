@@ -1,0 +1,129 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamerule announceAdvancements false
+op gamerule mobGriefing false
+op gamemode spectator Toin
+opcao part 0
+nuvens 1
+hud 0
+comoeu pirates clima limpo 120
+fecha
+opcao dist 12
+op time set 4000
+vai 13156 180 8831
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 13156 8831 16 11
+pose k=13156,200,8832,0,89,75
+espera 60
+foto ilha_da_arvore_da_vida_cima
+pose k=13246,130,8921,0,0,65 alvo=13156,80,8831
+pronto 9 60
+espera 60
+foto ilha_da_arvore_da_vida_lado
+pose k=13086,105,8731,0,0,65 alvo=13156,85,8831
+pronto 9 60
+espera 60
+foto ilha_da_arvore_da_vida_lado2
+bichos
+op time set 4000
+vai 36 180 -8780
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao 36 -8780 16 11
+pose k=36,200,-8779,0,89,75
+espera 60
+foto ilha_real_larimar_cima
+pose k=126,130,-8690,0,0,65 alvo=36,80,-8780
+pronto 9 60
+espera 60
+foto ilha_real_larimar_lado
+pose k=-34,105,-8880,0,0,65 alvo=36,85,-8780
+pronto 9 60
+espera 60
+foto ilha_real_larimar_lado2
+bichos
+op time set 4000
+vai -8833 180 -17688
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -8833 -17688 16 11
+pose k=-8833,200,-17687,0,89,75
+espera 60
+foto ilha_de_poseidon_cima
+pose k=-8743,130,-17598,0,0,65 alvo=-8833,80,-17688
+pronto 9 60
+espera 60
+foto ilha_de_poseidon_lado
+pose k=-8903,105,-17788,0,0,65 alvo=-8833,85,-17688
+pronto 9 60
+espera 60
+foto ilha_de_poseidon_lado2
+bichos
+op time set 4000
+vai -95 180 34726
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -95 34726 16 11
+pose k=-95,200,34727,0,89,75
+espera 60
+foto santuario_da_asa_sul_cima
+pose k=-5,130,34816,0,0,65 alvo=-95,80,34726
+pronto 9 60
+espera 60
+foto santuario_da_asa_sul_lado
+pose k=-165,105,34626,0,0,65 alvo=-95,85,34726
+pronto 9 60
+espera 60
+foto santuario_da_asa_sul_lado2
+bichos
+op time set 4000
+vai -100477 360 12626
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -100477 12626 16 11
+pose k=-100477,380,12627,0,89,75
+espera 60
+foto trono_do_nucleo_cima
+pose k=-100387,310,12716,0,0,65 alvo=-100477,260,12626
+pronto 9 60
+espera 60
+foto trono_do_nucleo_lado
+pose k=-100547,285,12526,0,0,65 alvo=-100477,265,12626
+pronto 9 60
+espera 60
+foto trono_do_nucleo_lado2
+bichos
+op time set 4000
+vai -92 180 -34699
+espera 10
+comoeu pirates clima limpo 120
+pronto 11 220
+chao -92 -34699 16 11
+pose k=-92,200,-34698,0,89,75
+espera 60
+foto ilha_do_eclipse_cima
+pose k=-2,130,-34609,0,0,65 alvo=-92,80,-34699
+pronto 9 60
+espera 60
+foto ilha_do_eclipse_lado
+pose k=-162,105,-34799,0,0,65 alvo=-92,85,-34699
+pronto 9 60
+espera 60
+foto ilha_do_eclipse_lado2
+bichos
