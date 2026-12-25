@@ -35,3 +35,32 @@ navios
 grava nome=aurora q=192 fps=24 aquece=24 base=junto segue=0.8 curva=reta de=-46,67.2,-20,-72,-9,52 ate=-42,68.4,-18,-70,-8,50 pontos=0,0,0
 espera 5
 navios
+vai 1900 90 1300
+espera 500
+fecha
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0.7
+espera 50
+vai 1830 90 1330
+espera 20
+navios
+grava nome=aurora2 q=204 fps=24 aquece=24 base=junto segue=0.95 curva=reta de=-47,67.0,-19,-72,-9,52 ate=-43,68.6,-19,-72,-8,50 pontos=0,0,0
+espera 5
+navios
+vai 1900 90 1800
+espera 500
+comoeu sableseas ship spawn sableseas:galleon 50 130
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0
+espera 100
+navios
+grava nome=reis2 q=216 fps=24 aquece=24 base=navio curva=reta de=6.5,8.8,24.5,0,-13,68 pontos=8.9,7,30.5;4.1,7,30.5;9.3,11,36.3;3.7,11,36.3;8.9,7,32.5;4.1,7,32.5
+espera 5
+navios
