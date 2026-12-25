@@ -1,0 +1,5 @@
+Mem:           15983        4579        3947          48        7848       11403
+ 10:28:16 up 6 min,  0 users,  load average: 2.70, 1.18, 0.50
+[10:28:13] [pool-6-thread-1/WARN] [mixin/]: Method overwrite conflict for getUpdateTag in irons_spellbooks.mixins.json:LecternBlockEntityMixin from mod irons_spellbooks, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityUpdateMixin. Skipping method.
+[10:28:16] [pool-6-thread-1/WARN] [mixin/]: Mixin alexscaves.mixins.json:SwampHutPieceMixin from mod alexscaves has multiple constructors, <init>(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePieceType;IIIIIILnet/minecraft/core/Direction;)V was selected
+
