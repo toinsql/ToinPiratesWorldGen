@@ -1,5 +1,5 @@
-Mem:           15983       11604         807          52        3968        4378
- 12:09:31 up 4 min,  0 users,  load average: 5.83, 2.45, 0.95
-[12:09:31] [Render thread/WARN] [Moonlight/]: Found an item that was in parent tab but not in search tab. This might be a bug? 1 regions_unexplored:wisteria_chest_boat
-[12:09:31] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_witch_hazel]
-[12:09:31] [Render thread/ERROR] [Moonlight/]: Failed to find target item before for items: [1 supplementaries:biomeswevegone/cannon_boat_zelkova]
+Mem:           15983       11400         969          52        4009        4582
+ 12:10:09 up 4 min,  0 users,  load average: 8.59, 3.48, 1.35
+[12:10:05] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
+[12:10:05] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme final4 0/1160
+[12:10:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme final4 24/1160
