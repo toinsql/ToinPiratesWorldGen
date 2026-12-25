@@ -40,3 +40,8 @@ pose base=navio de=6.2,9.0,24.2,-70,2,55
 elenco canhao canhao 1
 espera 20
 foto a1
+firme 0
+pose base=navio de=8.6,8.4,19.3,16,2,55
+elenco mastro mastro 1
+espera 20
+foto a2
