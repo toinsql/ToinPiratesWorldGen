@@ -1,0 +1,18 @@
+-rw-r--r-- 1 runner runner 6992 Dec 25 11:24 elenco.txt
+
+cenas:
+total 19976
+drwxr-xr-x  2 runner runner    4096 Dec 25 11:24 .
+drwxr-xr-x 25 runner runner    4096 Dec 25 11:24 ..
+-rw-r--r--  1 runner runner 2890867 Dec 25 11:24 canhao.m1v
+-rw-r--r--  1 runner runner   18103 Dec 25 11:24 canhao.txt
+-rw-r--r--  1 runner runner 4415882 Dec 25 11:24 frota.m1v
+-rw-r--r--  1 runner runner   23904 Dec 25 11:24 frota.txt
+-rw-r--r--  1 runner runner 1819766 Dec 25 11:24 leme.m1v
+-rw-r--r--  1 runner runner   18350 Dec 25 11:24 leme.txt
+-rw-r--r--  1 runner runner 3372869 Dec 25 11:24 mastro.m1v
+-rw-r--r--  1 runner runner   18309 Dec 25 11:24 mastro.txt
+-rw-r--r--  1 runner runner 3413666 Dec 25 11:24 proa.m1v
+-rw-r--r--  1 runner runner   18350 Dec 25 11:24 proa.txt
+-rw-r--r--  1 runner runner 4386874 Dec 25 11:24 reis.m1v
+-rw-r--r--  1 runner runner   23787 Dec 25 11:24 reis.txt

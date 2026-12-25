@@ -1,5 +1,5 @@
-Mem:           15983        5561        2837          51        7980       10421
- 11:23:52 up 2 min,  0 users,  load average: 2.84, 1.33, 0.52
-[11:23:50] [modloading-sync-worker/WARN] [minecraft/SynchedEntityData]: defineId called for: class net.mrwilfis.treasures_of_the_dead.entity.custom.chestVariants.TreasureChestEntity from class net.mrwilfis.treasures_of_the_dead.entity.custom.AbstractChestEntity
-[11:23:50] [modloading-sync-worker/WARN] [minecraft/SynchedEntityData]: defineId called for: class net.mrwilfis.treasures_of_the_dead.entity.custom.chestVariants.TreasureChestEntity from class net.mrwilfis.treasures_of_the_dead.entity.custom.AbstractChestEntity
-[11:23:52] [modloading-sync-worker/WARN] [ne.ne.fm.co.ConfigTracker/CONFIG]: Configuration file /home/runner/work/ToinPiratesWorldGen/ToinPiratesWorldGen/palco-agora/modpack/config/create_submarine-client.toml is not correct. Correcting
+Mem:           15983        8391         240          51        7747        7591
+ 11:24:33 up 3 min,  0 users,  load average: 4.28, 1.91, 0.75
+[11:24:32] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[11:24:32] [Worker-ResourceReload-2/WARN] [GeckoLib/]: Unsupported geometry json version: 1.21.0 for model treasures_of_the_dead:geo/dagger.geo.json. Supported versions: 1.12.0. Remove any rotated face UVs and re-export the model to fix
+[11:24:32] [Worker-ResourceReload-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.1.05.hex, loading
