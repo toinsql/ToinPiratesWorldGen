@@ -1,0 +1,64 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op time set 6000
+espera 100
+fecha
+!mkdir -p cenas
+peso
+reis 15
+espera 1515
+foto b1
+espera 26
+foto b2
+espera 330
+reis 4
+espera 240
+foto a1
+espera 104
+foto a2
+espera 104
+foto a3
+espera 104
+foto a4
+espera 170
+foto a5
+espera 340
+reis 8
+espera 980
+foto c1
+espera 360
+reis 11
+espera 1220
+foto c2
+espera 360
+reis 1
+espera 250
+foto c0
+espera 230
+foto c3
+espera 330
+reis 2
+espera 580
+foto c4
+espera 330
+reis 7
+espera 900
+foto c5
+espera 340
+reis 13
+espera 1370
+foto c6
+espera 330
+janela 854 480
+espera 60
+reis 14
+espera 1450
+foto e1
+espera 330
