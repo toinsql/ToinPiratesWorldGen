@@ -1,5 +1,5 @@
-Mem:           15982       12560         278          52        3540        3421
- 11:03:54 up 9 min,  0 users,  load average: 6.94, 6.31, 3.23
-[11:03:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 0/142
-[11:03:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 24/142
-[11:03:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 48/142
+Mem:           15982       12548         291          52        3538        3433
+ 11:04:31 up 10 min,  0 users,  load average: 5.95, 6.13, 3.29
+[11:03:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 72/142
+[11:04:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 96/142
+[11:04:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 120/142
