@@ -104,7 +104,7 @@ final class FbDelugeClient {
                 // Ele pode estar bem no alto: o olhar sobe com ele, sem nunca perder ela de vista.
                 var d = dragon.getPosition(partial).add(0, 2, 0); d = new Vec3(d.x, Math.min(d.y, her.y + 24), d.z);
                 float j = FbDraw.ease((now - 126) / 58);
-                return FbFilm.aim(her.add(Mth.lerp(j, -17, -21), Mth.lerp(j, 3, 5), Mth.lerp(j, -17, -23)), her.add(0, 9, 0).lerp(d, .15 + .3 * j), .3f, now);
+                return FbFilm.aim(her.add(Mth.lerp(j, -13, -16), Mth.lerp(j, 3, 5), Mth.lerp(j, -13, -17)), her.add(0, 9, 0).lerp(d, .15 + .3 * j), .3f, now);
             }
             case "subida" -> {
                 if (now < 50) return around(her, .9f + .35f * k, 19, 1.6, her.add(0, 8, 0), .3f, now);
