@@ -1,5 +1,5 @@
-Mem:           15983       12826         727          30        2800        3156
- 09:46:15 up 13 min,  0 users,  load average: 6.06, 6.85, 4.08
-[09:45:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 48/132
-[09:45:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 72/132
-[09:46:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 96/132
+Mem:           15983       12889        1127          30        2334        3093
+ 09:47:16 up 14 min,  0 users,  load average: 6.31, 6.81, 4.26
+[09:46:54] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 91% EventBus.post | 91% EventHooks.fireServerTickPre | 91% FbTake.serve | 4% SubLevelPhysicsSystem.tick | 4% SubLevelContainer.tick | 4% ReferenceArrayList.forEach | 4% Rapier3D.tick 
+[09:46:57] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.8 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[09:47:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 0/216
