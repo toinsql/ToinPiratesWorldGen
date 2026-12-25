@@ -1,5 +1,5 @@
-Mem:           15983       11356         637          52        4387        4626
- 09:38:24 up 5 min,  0 users,  load average: 5.45, 2.81, 1.17
-	at TRANSFORMER/voicechat@1.21.1-2.6.28/de.maxhenkel.voicechat.voice.client.microphone.JavaxMicrophone.getDefaultDevice(JavaxMicrophone.java:131) ~[voicechat-neoforge-1.21.1-2.6.28.jar%23628!/:?] {re:classloading}
-	... 6 more
-[09:38:24] [MicrophoneThread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Simple Voice Chat] Microfone indisponível
+Mem:           15983       12505         175          52        3699        3477
+ 09:39:02 up 6 min,  0 users,  load average: 8.26, 3.88, 1.61
+[09:38:59] [Render thread/WARN] [Iris/]: - The block farmersdelight:rice_panicles has no property with the name half, ignoring!
+[09:38:59] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'flywheel:instancing' to 'flywheel:off'
+[09:38:59] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
