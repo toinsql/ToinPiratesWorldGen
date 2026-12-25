@@ -1,5 +1,5 @@
-Mem:           15983       12352         872          53        3156        3630
- 10:05:06 up 13 min,  0 users,  load average: 7.06, 7.49, 4.48
-[10:04:43] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% ConsumerEventHandler.invoke | 4% SeaField.solve | 4% GerstnerOcean.sampleWave | 4% SableSeasMod.onLevelTi
-[10:04:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 120/204
-[10:05:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 144/204
+Mem:           15983       12357        1243          53        2780        3625
+ 10:06:31 up 15 min,  0 users,  load average: 11.77, 8.61, 5.13
+[10:05:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 500
+[10:05:40] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 114314ms or 2286 ticks behind
+[10:05:51] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 7234 advancements
