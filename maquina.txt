@@ -1,5 +1,5 @@
-Mem:           15983        5568        2923          51        7887       10414
- 10:28:49 up 7 min,  0 users,  load average: 2.93, 1.43, 0.62
-[10:28:46] [modloading-sync-worker/WARN] [ne.ne.fm.co.ConfigTracker/CONFIG]: Configuration file /home/runner/work/ToinPiratesWorldGen/ToinPiratesWorldGen/palco-agora/modpack/config/create_submarine-client.toml is not correct. Correcting
-[10:28:47] [Render thread/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
-[10:28:48] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Registering Visual Health reload listener
+Mem:           15983        8831         171          51        7376        7151
+ 10:29:28 up 7 min,  0 users,  load average: 3.37, 1.74, 0.76
+[10:29:27] [Worker-ResourceReload-2/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/void_tentacle_animations.json'
+[10:29:27] [Worker-ResourceReload-2/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_lib:animations/wizard_armor_animation.json'
+[10:29:27] [Worker-ResourceReload-2/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/wizard_armor_animation.json'
