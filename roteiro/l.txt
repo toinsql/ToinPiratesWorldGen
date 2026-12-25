@@ -53,3 +53,19 @@ navios
 grava nome=leme q=134 fps=24 aquece=24 base=navio curva=reta de=5.2,14.0,43.8,184,2,66 ate=4.9,14.3,43.1,181,3,66 pontos=4.2,11,39;3.6,11,39;9.5,11,38.5;4.2,11,40;4,11,38
 espera 5
 navios
+cola 0
+vai 1300 90 2100
+espera 500
+comoeu sableseas ship spawn sableseas:galleon 60 -62
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0.4
+espera 30
+cola 1
+espera 30
+navios
+grava nome=leme2 q=134 fps=24 aquece=24 base=navio curva=reta de=5.6,14.0,43.8,184,2,66 ate=5.3,14.3,43.2,181,3,66 pontos=4.2,11,39;3.6,11,39;9.5,11,38.5;4.2,11,40;3.8,11,38.5
+espera 5
+navios
