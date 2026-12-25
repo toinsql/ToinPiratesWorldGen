@@ -43,6 +43,9 @@ final class FbCommands {
                 .then(Commands.literal("soltar").then(who().executes(does((p, c) -> FbPrison.free(p) ? "solto da prisão." : "não estava preso."))))
                 .then(Commands.literal("recompensa").then(who().then(Commands.argument("valor", LongArgumentType.longArg(0)).executes(does((p, c) -> { long n = LongArgumentType.getLong(c, "valor"); FbBounty.set(p, n); return "recompensa de " + FbMoney.text(n) + "."; })))))
                 .then(Commands.literal("reri").then(who().then(Commands.argument("valor", LongArgumentType.longArg(1, 100_000_000)).executes(does((p, c) -> { long n = LongArgumentType.getLong(c, "valor"); FbMoney.pay(p, n, "Presente do mar"); return "recebeu " + FbMoney.text(n) + "."; })))))
+                .then(Commands.literal("telas").executes(c -> { c.getSource().sendSuccess(() -> Component.literal(FbKings.said(c.getSource().getServer())), false); return 1; })
+                        .then(Commands.literal("jogo").executes(c -> { FbKings.ingame(c.getSource().getServer(), true); c.getSource().sendSuccess(() -> Component.literal(FbKings.said(c.getSource().getServer())), true); return 1; }))
+                        .then(Commands.literal("gravadas").executes(c -> { FbKings.ingame(c.getSource().getServer(), false); c.getSource().sendSuccess(() -> Component.literal(FbKings.said(c.getSource().getServer())), true); return 1; })))
                 .then(Commands.literal("navios").executes(c -> { FbOwnShips.open(c.getSource().getPlayerOrException(), "", ""); return 1; }))
                 .then(Commands.literal("frutas").executes(c -> {
                     var all = FbPowers.owned(c.getSource().getServer());
