@@ -1,5 +1,5 @@
-Mem:           15700        4880        3217          50        7988       10820
- 14:03:54 up 3 min,  0 users,  load average: 2.79, 0.98, 0.36
-[14:03:54] [Render thread/INFO] [mojang/Window]: OpenGL Vendor: Mesa
-[14:03:54] [Render thread/INFO] [mojang/Window]: OpenGL Renderer: llvmpipe (LLVM 22.1.2, 256 bits)
-[14:03:54] [Render thread/INFO] [mojang/Window]: OpenGL Version: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+Mem:           15700        7338         727          50        8021        8362
+ 14:04:28 up 3 min,  0 users,  load average: 4.12, 1.49, 0.56
+[14:04:28] [Worker-ResourceReload-0/INFO] [voicechat/]: [voicechat/NativeValidator] Successfully initialized LAME
+[14:04:28] [Worker-ResourceReload-0/INFO] [voicechat/]: [voicechat/ClothConfig] Using Cloth Config GUI
+[14:04:28] [ForkJoinPool.commonPool-worker-2/ERROR] [macu_lib/]: Failed to fetch cape list: HTTP 403
