@@ -1,5 +1,5 @@
-Mem:           15983       12023         318          52        4038        3959
- 12:07:56 up 36 min,  0 users,  load average: 5.29, 4.75, 4.51
+Mem:           15983       12017         325          52        4038        3966
+ 12:08:29 up 37 min,  0 users,  load average: 5.92, 4.96, 4.59
 [11:50:20] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=80, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='16:99(22): warning: `_flw_skyLightScale' used uninitialized'
 [11:55:13] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.EntityMeshBoundsCache$BoundsCollector does not support optimized vertex writing code paths, which may cause reduced rendering performance
 [11:55:13] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class br.com.toin.reelandripple.client.render.PhysicalFishRenderer$SolidShadowVertexConsumer does not support optimized vertex writing code paths, which may cause reduced rendering performance
