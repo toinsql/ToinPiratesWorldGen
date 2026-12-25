@@ -153,12 +153,12 @@ public final class FbPose {
         float s = .05f * Mth.sin(t * .09f);
         switch (what) {
             case "leme" -> { turn(m.rightArm, 1, -1.35f + s, -.12f, 0); turn(m.leftArm, 1, -1.05f - s, .12f, 0); }
-            case "ergue" -> { turn(m.rightArm, 1, -2.85f + s, 0, .22f); hip(m); }
-            case "alto" -> { turn(m.rightArm, 1, -2.9f + s, 0, .35f); turn(m.leftArm, 1, -2.9f - s, 0, -.35f); }
-            case "punho" -> { turn(m.leftArm, 1, -2.9f + 2 * s, 0, -.2f); turn(m.rightArm, 1, -.25f, 0, .15f); }
+            case "ergue" -> { turn(m.rightArm, 1, -2.85f + s, 0, -.25f); hip(m); }
+            case "alto" -> { turn(m.rightArm, 1, -2.9f + s, 0, -.45f); turn(m.leftArm, 1, -2.9f - s, 0, .45f); }
+            case "punho" -> { turn(m.leftArm, 1, -2.9f + 2 * s, 0, .25f); turn(m.rightArm, 1, -.25f, 0, .15f); }
             case "cruza" -> { turn(m.rightArm, 1, -.95f, -.72f, 0); turn(m.leftArm, 1, -1.08f, .72f, 0); }
             case "cintura" -> { turn(m.rightArm, 1, .35f, -.55f, .85f); hip(m); }
-            case "acena" -> { turn(m.leftArm, 1, -2.75f, 0, -.35f + .3f * Mth.sin(t * .35f)); turn(m.rightArm, 1, -.1f, 0, .12f); }
+            case "acena" -> { turn(m.leftArm, 1, -2.75f, 0, .55f + .3f * Mth.sin(t * .35f)); turn(m.rightArm, 1, -.1f, 0, .12f); }
             case "abracad" -> { turn(m.rightArm, 1, -.1f, 0, 1.42f); turn(m.leftArm, 1, -.05f, 0, -.1f); }
             case "abracae" -> { turn(m.leftArm, 1, -.1f, 0, -1.42f); turn(m.rightArm, 1, -.05f, 0, .1f); }
             case "aponta" -> { turn(m.rightArm, 1, -1.6f + s, .1f, 0); hip(m); }
