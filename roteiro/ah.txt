@@ -36,3 +36,4 @@ foto a6
 peso
 !C=$(curl -s https://api.github.com/repos/toinsql/ToinPiratesWorldGen/commits/telas-controle | grep -m1 sha | cut -d'"' -f4); curl -s https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/$C/poses.txt -o poses.txt; wc -l poses.txt
 espera 40
+!grep -a "floodborn\]" ../../jogo.log | cut -c1-300 | tail -20
