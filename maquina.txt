@@ -1,5 +1,5 @@
-Mem:           15983        5562        2837          52        7979       10420
- 12:43:59 up 4 min,  0 users,  load average: 3.27, 1.51, 0.61
-[12:43:56] [modloading-sync-worker/WARN] [ne.ne.fm.co.ConfigTracker/CONFIG]: Configuration file /home/runner/work/ToinPiratesWorldGen/ToinPiratesWorldGen/palco-agora/modpack/config/create_submarine-client.toml is not correct. Correcting
-[12:43:57] [Render thread/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
-[12:43:58] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Registering Visual Health reload listener
+Mem:           15983        8427         206          52        7746        7555
+ 12:44:36 up 4 min,  0 users,  load average: 4.06, 1.96, 0.80
+[12:44:35] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Cleaning up wound texture identifiers and asset cache
+[12:44:35] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loading wound texture identifiers for Visual Health
+[12:44:35] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loaded 18 wound texture identifiers across 5 damage types
