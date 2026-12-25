@@ -1,0 +1,4 @@
+[13:42:28] [main/WARN] [Sodium-Workarounds/]: Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
+[13:42:59] [modloading-worker-0/ERROR] [macu_lib/]: Failed to fetch roles from URL: https://raw.githubusercontent.com/macuguita/macuguita-website/refs/heads/main/supporters.json
+[13:43:21] [modloading-sync-worker/WARN] [Moonlight/]: Failed to find child for WoodType: luminous_nether:mushroom - stripped_log. Ignored! ERROR: No value present
+[13:43:32] [Render thread/ERROR] [minecraft/Minecraft]: Shutdown failure!
