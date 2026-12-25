@@ -1,5 +1,5 @@
-Mem:           15983       11778         837          55        3767        4204
- 17:11:19 up  3:12,  0 users,  load average: 6.82, 6.21, 6.25
+Mem:           15983       11785         829          55        3767        4197
+ 17:11:52 up  3:12,  0 users,  load average: 5.98, 6.06, 6.20
 [17:02:20] [Render thread/WARN] [minecraft/SoundEngine]: Failed to create new sound handle
 [17:02:20] [Sound engine/WARN] [mojang/Library]: Maximum sound pool size 247 reached
 [17:02:20] [Render thread/WARN] [minecraft/SoundEngine]: Failed to create new sound handle
