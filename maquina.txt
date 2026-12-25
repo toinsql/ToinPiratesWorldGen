@@ -1,5 +1,5 @@
-Mem:           15700       12160         203          52        3724        3540
- 09:23:05 up 10 min,  0 users,  load average: 6.41, 5.14, 2.68
+Mem:           15700       12153         207          52        3727        3547
+ 09:23:39 up 11 min,  0 users,  load average: 6.84, 5.38, 2.84
 [09:22:57] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_fish_pool (Jigsaw block location: 906, 42, 1045)
 [09:23:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
 [09:23:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto g4
