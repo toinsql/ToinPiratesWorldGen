@@ -21,13 +21,17 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -143,17 +147,16 @@ final class FbDeluge {
     private static void cast(ServerLevel l, String id, CompoundTag t) { for (var p : crowd(l)) FbNet.send(p, id, t); }
     private static boolean stands(ServerPlayer p) { return p.isAlive() && !(p.isCreative() && !FbArrival.QA) && !FbFall.helpless(p); }
 
-    /** So quem luta fere: parede, queda de bloco, raio e coisas do cenario nao contam, e nada a fere durante uma cena. */
-    private static void struck(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+    /** Monstros da ilha, parede e raio perdido nao gastam a vida dela (os vindicadores da prisao levavam metade em segundos), e nada a fere durante uma cena. */
+    private static void struck(LivingIncomingDamageEvent e) {
         if (!goddess(e.getEntity()) || e.getEntity().level().isClientSide) return;
         var by = e.getSource();
-        boolean order = by.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY), stop = !order && (by.getEntity() == null || scene > 0 && War.get(e.getEntity().getServer()).on);
-        if (FbArrival.QA && hits++ < 60) note("golpe nela " + by.getMsgId() + " " + e.getAmount() + " de " + by.getEntity() + " por " + by.getDirectEntity() + (stop ? " barrado" : "") + (order ? " " + java.util.Arrays.stream(Thread.currentThread().getStackTrace()).skip(2).map(x -> x.getClassName().replaceAll(".*\\.", "") + "." + x.getMethodName()).filter(x -> !x.contains("EventBus") && !x.contains("lambda")).limit(14).toList() : ""));
-        if (stop) e.setCanceled(true);
+        if (by.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        var who = by.getEntity();
+        boolean stray = who instanceof Enemy ? !FbZenith.ours(who) && who.getTags().stream().noneMatch(x -> x.startsWith("zenith_"))
+                : who == null && (by.is(DamageTypes.IN_WALL) || by.is(DamageTypes.CRAMMING) || by.is(DamageTypes.LIGHTNING_BOLT) || by.is(DamageTypes.FALLING_BLOCK));
+        if (stray || scene > 0 && War.get(e.getEntity().getServer()).on) e.setCanceled(true);
     }
-    private static int hits;
-    private static float before;
-    private static void note(String s) { com.mojang.logging.LogUtils.getLogger().warn("ROTEIRO | {}", s); }
 
     // ---- A cada tique ----------------------------------------------------------------------------------------------------------------
 
@@ -164,7 +167,6 @@ final class FbDeluge {
         if (!w.on) return;
         if (boss == null || boss.isRemoved()) boss = find(s, w);
         if (boss == null) { gone(s, w); return; }
-        if (FbArrival.QA) { float now = boss.getHealth(); if (before - now > 20) note("vida dela caiu de " + (int) before + " para " + (int) now + " gesto " + boss.animator.clip()); before = now; }
         lost = 0;
         var l = (ServerLevel) boss.level();
         var all = crowd(l);
