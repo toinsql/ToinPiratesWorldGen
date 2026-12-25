@@ -1,5 +1,5 @@
-Mem:           15983       11586         392          52        4402        4396
- 10:31:35 up 8 min,  0 users,  load average: 8.78, 6.15, 2.82
-[10:31:06] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
-[10:31:06] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:movement_speed'
-[10:31:06] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
+Mem:           15983       11600         370          52        4408        4382
+ 10:32:12 up 9 min,  0 users,  load average: 6.97, 6.03, 2.92
+[10:31:43] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 260
+[10:31:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok reis 7
+[10:31:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1000
