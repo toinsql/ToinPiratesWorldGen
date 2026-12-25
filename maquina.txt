@@ -1,5 +1,5 @@
-Mem:           15700        5109        2983          51        7994       10591
- 14:15:41 up 6 min,  0 users,  load average: 2.34, 1.03, 0.43
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) [?:?] {}
-[14:15:40] [modloading-worker-0/WARN] [dynamic_fps/]: Dynamic FPS config missing or corrupted! Using defaults.
-[14:15:41] [modloading-worker-0/WARN] [Supplementaries/]: Dye color white produced diffuse color -1 (white), this should never happen
+Mem:           15700        8118         305          51        7663        7582
+ 14:16:16 up 7 min,  0 users,  load average: 3.36, 1.41, 0.58
+[14:16:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[14:16:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[14:16:15] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
