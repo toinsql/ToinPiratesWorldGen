@@ -41,7 +41,7 @@ while kill -0 $JOGO 2>/dev/null; do
   fi
   for f in $P/screenshots/*.png; do [ -f "$f" ] || continue; b=$(basename $f .png); [ -n "${FEITO[$b]:-}" ] && continue; sleep 1; convert "$f" -quality 88 $SAIDA/$b.jpg && FEITO[$b]=1; done
   for d in $P/filme/*/; do [ -f "$d/pronto" ] || continue; b=f_$(basename $d); [ -n "${FEITO[$b]:-}" ] && continue
-    ffmpeg -loglevel error -y -framerate 24 -i $d/q%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p $SAIDA/$b.mkv < /dev/null; cp $d/pontos.txt $SAIDA/$b.txt; FEITO[$b]=1; rm -f $d/q*.png; done
+    ffmpeg -loglevel error -y -framerate 24 -i $d/q%04d.png -c:v libx264 -crf 15 -maxrate 14M -bufsize 28M -preset medium -pix_fmt yuv444p $SAIDA/$b.mkv < /dev/null; cp $d/pontos.txt $SAIDA/$b.txt; FEITO[$b]=1; rm -f $d/q*.png; done
   grep -aE 'ROTEIRO|FALHA|floodborn\]|ShaderCompile|OutOfMemory' jogo.log | tail -300 | cut -c1-3000 > $SAIDA/diario.txt
   [ $((n % 5)) = 0 ] && { free -m | sed -n 2p; uptime; tail -3 jogo.log | cut -c1-300; } > $SAIDA/maquina.txt
   manda
