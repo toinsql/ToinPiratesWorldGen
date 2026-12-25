@@ -1,5 +1,5 @@
-Mem:           15983       10619         513          52        5247        5363
- 13:55:26 up 7 min,  0 users,  load average: 10.13, 4.54, 1.87
-[13:55:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok janela 1280 720
-[13:55:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1200
-[13:55:22] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/playeranimator is slow: 227 microseconds a call on average, over four times its budget of 50
+Mem:           15983       10691         432          52        5256        5291
+ 13:55:59 up 7 min,  0 users,  load average: 11.54, 5.53, 2.30
+[13:55:59] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: -680, 34, -112)
+[13:55:59] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: -674, 34, -105)
+[13:55:59] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: -681, 34, -98)
