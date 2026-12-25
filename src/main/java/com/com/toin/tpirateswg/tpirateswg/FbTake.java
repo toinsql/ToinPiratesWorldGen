@@ -34,7 +34,8 @@ public final class FbTake {
     private static float step = 1;
     private static int frame, frames, warm;
     private static double[] from, to;
-    private static boolean aboard, soft, save;
+    private static boolean aboard, beside, soft, save;
+    private static double chase; private static Vec3 origin;
     private static String name = "", ship = "";
     private static List<Vec3> marks = List.of();
     private static final StringBuilder NOTES = new StringBuilder();
@@ -55,7 +56,7 @@ public final class FbTake {
     static void aim(String v, boolean film) {
         Map<String, String> m = new HashMap<>();
         for (var x : v.trim().split("\\s+")) { int i = x.indexOf('='); if (i > 0) m.put(x.substring(0, i), x.substring(i + 1)); }
-        aboard = "navio".equals(m.get("base")); ship = m.getOrDefault("navio", "");
+        aboard = "navio".equals(m.get("base")); beside = "junto".equals(m.get("base")); chase = Double.parseDouble(m.getOrDefault("segue", "0")); origin = null; ship = m.getOrDefault("navio", "");
         from = nums(m.get("de")); to = m.containsKey("ate") ? nums(m.get("ate")) : from;
         soft = !"reta".equals(m.get("curva"));
         var l = new ArrayList<Vec3>();
@@ -119,15 +120,21 @@ public final class FbTake {
         var c = new double[6]; for (int i = 0; i < 6; i++) c[i] = from[i] + (to[i] - from[i]) * k;
         fov = c[5]; roll = 0;
         at = new Vec3(c[0], c[1], c[2]); yaw = (float) c[3]; pitch = (float) c[4];
-        if (!aboard) return new SmpTalkClient.Shot(at, yaw, pitch);
+        if (!aboard && !beside) return new SmpTalkClient.Shot(at, yaw, pitch);
         var sub = hull(); if (sub == null) return null;
+        if (beside) {
+            // Ao lado do navio: x e z contados dele no comeco da cena, y do mundo; segue diz quanto a camera acompanha.
+            var here = sub.logicalPose().position(); var o = ((dev.ryanhcode.sable.sublevel.ClientSubLevel) sub).renderPose(partial).position();
+            if (origin == null) origin = new Vec3(here.x(), 0, here.z());
+            at = at.add(origin.x + (o.x() - origin.x) * chase, 0, origin.z + (o.z() - origin.z) * chase);
+            return new SmpTalkClient.Shot(at, yaw, pitch);
+        }
         var pose = ((dev.ryanhcode.sable.sublevel.ClientSubLevel) sub).renderPose(partial);
         at = pose.transformPosition(plot(sub, at));
         var q = new Quaterniond(pose.orientation());
-        var f = q.transform(j(dir(c[3], c[4]))); var u = q.transform(j(dir(c[3], c[4] - 90)));
+        var f = q.transform(j(dir(c[3], c[4])));
         yaw = (float) Math.toDegrees(Math.atan2(-f.x, f.z)); pitch = (float) Math.toDegrees(-Math.asin(Math.clamp(f.y, -1, 1)));
-        var up = dir(yaw, pitch - 90); var right = dir(yaw, pitch).cross(up);
-        roll = (float) Math.toDegrees(Math.atan2(u.x * right.x + u.y * right.y + u.z * right.z, u.x * up.x + u.y * up.y + u.z * up.z));
+        roll = 0; // O jogo ignora a inclinacao da camera aqui: o horizonte fica reto e o navio balanca.
         return new SmpTalkClient.Shot(at, yaw, pitch);
     }
     private static Vector3d j(Vec3 v) { return new Vector3d(v.x, v.y, v.z); }
