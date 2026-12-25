@@ -26,6 +26,76 @@ No Médio, os 1 % piores ficaram entre 31 e 59 quadros nas cenas aquecidas, e o 
 
 **Ao abrir o jogo**, os dois primeiros minutos rendem metade: o Java ainda está compilando o pacote. Isso não some, só encurta.
 
+## Segunda rodada: PC fraco e 60 quadros estáveis (24/12, noite)
+
+**Estado: em andamento, meta NÃO alcançada.** Branch `codex/otimizacao-60`. Não juntar nem publicar antes de fechar a lista "Falta" abaixo.
+
+**Alvo imitado:** processo do jogo preso a 4 núcleos lógicos (2 físicos) do 5600G, `-XX:ActiveProcessorCount=4`, 3.500 MB, conjunto Leve, 1280×720, visão 8, shader desligado. O vídeo continua sendo a Vega daqui, então um PC com vídeo mais fraco não foi imitado.
+
+### As quatro paradas do jogo do autor (19h16 a 20h06)
+
+| Hora | Parada | Causa | Grau de certeza |
+|---|---|---|---|
+| 19:18:46 | 2,0 s | entrada no mundo: mods sincronizando e EMI recarregando juntos | visto no registro |
+| 19:19:33 | 2,0 s | terreno novo e conquistas 40 s depois de entrar | provável |
+| 19:41:54 | 3,2 s | volta da Divindade ao Overworld: gravação e recarga do mundo | visto no registro |
+| 20:05:44 | 7,1 s | pausa: os pedaços do mapa saíram em 0,2 s e o servidor ficou parado logo depois, na hora de gravar o `level.dat` | provável, falta repetir no jogo |
+
+### O que se achou
+
+- **O gargalo é o processador.** O vídeo gasta de 1 a 6 ms por quadro; o processador, de 12 a 37. Baixar a resolução para 70 % não rendeu nada mensurável no convés (`escala 3`).
+- **PC de até 4 núcleos:** o Minecraft só põe a linha do desenho na frente quando o Java vê mais de 4 núcleos. Nos outros, o compilador e a limpeza do Java passam por cima dela. Na primeira rodada isto não aparecia porque o jogo via 12.
+- **Entrada no mundo:** cerca de 8.500 classes dos mods só eram abertas depois de entrar.
+- **Quadro com tique:** o tique do cliente cai inteiro em um quadro e é ele que forma o 1 % pior.
+
+### O que entrou no código
+
+| Peça | O que faz |
+|---|---|
+| `FbPace` | guarda dos 60: olha os últimos 90 quadros e sobe ou desce o nível de alívio sozinho (0 a 3), com espera para não oscilar |
+| `FbSeaMesh` | sem folga, a malha do mar serve a mais de um quadro, deslocada pela câmera |
+| `SailRestMixin`, `LaterDripMixin` | velas e efeitos de bloco saem do quadro que já tem tique |
+| `DryHoldMixin`, `GlassRestMixin`, `HotspotReachMixin` | porão seco, vidros do casco e cardumes distantes deixam de custar todo quadro |
+| `FbWarm` | abre as classes dos mods na tela de título (15 s em segundo plano) e põe a linha do desenho na frente |
+| `FbDisk` | `level.dat` e arquivo do jogador gravados sem parar o servidor, com a mesma confirmação do disco |
+| `FbScale` | escala do mundo com interface nítida, só quando o vídeo passa de 13,5 ms; desligada com shader |
+| `FbJetsClient` | coluna d'água: cada ponto calculado uma vez, não quatro |
+
+Ordens de teste novas em `FbRemoteQa`: `folga 0|auto|1|2|3`, `escala 0..4|auto`, `prio 5|10`. Ferramentas em `tools/teste/pc_fraco/` (trocar o `S=` do topo).
+
+### Medido
+
+Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda dos 60 na MESMA abertura e na mesma posição de câmera.
+
+| Cena (rodada) | Desligado: quadros / 1 % piores | Ligado: quadros / 1 % piores | Ganho na média |
+|---|---|---|---|
+| Convés junto dos Pilares (b2) | 28,5 (duas medidas) / 9,7 e 17,0 | 33,1 / 9,8 | +16 % |
+| Três navios junto dos Pilares (b2) | 19,4 / 11,3 | 25,1 / 12,0 | +29 % |
+| Praia com mar à vista (b3, quatro medidas de cada) | 65,9 / 14 a 26 | 78,1 / 14 a 21 | +18 % |
+
+| Entrada no mundo, primeiros 10 s | Quadros | 1 % piores | Pior quadro |
+|---|---|---|---|
+| Sem abrir as classes antes (b1) | 11,1 | 1,2 | 817 ms |
+| Com as classes abertas no menu (b2) | 39,5 | 4,5 | 416 ms |
+| Com as classes abertas no menu (b3) | 27,1 | 3,0 | 436 ms |
+
+- **O 1 % pior quase não se mexeu.** Em 7 s há 2 a 8 limpezas do Java de 25 a 50 ms cada, e são elas que ocupam a lista dos piores quadros. Próximo alvo.
+- **A média sobe entre uma medida e a seguinte** porque o Java ainda está compilando; por isso as medidas foram alternadas.
+- **Cenas que não valem:** "chegada" e "japao" de b1 e b2 (a ordem de viagem falhou), e em b3 (só mar à distância). Em b3 as medidas chamadas `navio` e `navios` foram feitas na praia do nascimento, não no convés; entram acima só como praia.
+
+### Testado e recusado nesta rodada
+
+- **Pôr a linha do desenho em prioridade máxima:** o Minecraft não faz isso em PC de até 4 núcleos, e parecia um achado. Alternado na praia, uma vez piorou (87 → 78 quadros, tique do servidor 16 → 53 ms) e outra melhorou (79 → 95). E pôr o navio no mundo, que gera terreno, levou 64 e 71 s contra 27 s. Ficou fora.
+- **Compilador do Java em prioridade normal** (`-XX:CompilerThreadPriority=0`): só foi medido junto do item acima, sem ganho separado. Ficou fora.
+
+### Falta
+
+1. Medir as limpezas do Java com lotes menores (`-XX:G1NewSizePercent=8 -XX:MaxGCPauseMillis=12`), rodada `c1`.
+2. Medir com navio grande, tempestade, chegada em ilha nova e batalha, e repetir em 1920×1080.
+3. Provar `FbDisk` com o disco ocupado e conferir que mundo e jogador voltam iguais depois de sair e entrar.
+4. Conferir em foto: borda do mar ao girar a câmera com a malha repetida, porão com água entrando (`DryHoldMixin`), vidro quebrado no casco.
+5. `FbScale` nunca entrou sozinho aqui, porque o vídeo tem folga: falta testar em vídeo fraco de verdade.
+
 ## O que pesava e o que mudou
 
 | Peso achado | O que foi feito | Antes | Depois |

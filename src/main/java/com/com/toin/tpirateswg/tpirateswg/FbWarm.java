@@ -19,8 +19,6 @@ public final class FbWarm {
     private FbWarm() {}
 
     @SubscribeEvent static void title(ScreenEvent.Init.Post e) {
-        // O jogo so poe a linha do desenho na frente em PC com mais de 4 nucleos; nos outros o compilador e a limpeza do Java passavam por cima dela.
-        if (Thread.currentThread().getPriority() < Thread.MAX_PRIORITY) Thread.currentThread().setPriority(Thread.MAX_PRIORITY);
         if (began || !(e.getScreen() instanceof TitleScreen) || Boolean.getBoolean("tpirateswg.semAquecer")) return;
         began = true;
         var t = new Thread(FbWarm::run, "FLOODBORN aquecimento");

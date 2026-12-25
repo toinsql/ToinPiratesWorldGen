@@ -87,6 +87,8 @@
     "GlassRestMixin",
     "LaterDripMixin",
     "DryHoldMixin",
+    "HotspotReachMixin",
+    "ThinMotesMixin",
     "SeaReuseMixin",
     "SeaMarginMixin",
     "SeaTileMixin",

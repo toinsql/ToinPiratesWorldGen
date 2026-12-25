@@ -17,7 +17,6 @@ op effect give Dev resistance infinite 10 true
 op weather clear 100000
 folga auto
 mede recem 10 0
-op tp Dev -19500 72 -8500
 junto
 espera 160
 barco 1
@@ -66,7 +65,7 @@ op ride Dev dismount
 vila ilha_do_japao 0 -22 4
 mede chegada 15 0
 junto
-espera 100
+espera 400
 mede japao 8 0
 foto @N@_japao
 op save-all
