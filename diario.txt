@@ -109,3 +109,5 @@
 [11:04:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme leme 120/142
 [11:04:25] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 8a0caf25 em 1327.7 63.5 871.1 norte dele aponta -172 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20483057, maxX=20481038, maxY=222, maxZ=20483103} dista 36
 [11:04:25] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[11:05:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=leme2 q=142 fps=24 aquece=24 base=navio curva=reta de=3.55,13.2,43.2,-79,12,57 ate=3.8,13.25,43.3,-79,12,55
+[11:05:31] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
