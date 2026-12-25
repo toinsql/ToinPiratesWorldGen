@@ -13,13 +13,13 @@ lugar canhao 8.2 7 29.6 130 firme item
 lugar mastro 6.3 7 22.75 180 encosta encosto
 # Foto de ate sete pessoas
 lugar foto1 6.5 7 31.90 180 firme ergue
-lugar foto2 5.97 7 32.00 176 pe abracae
-lugar foto2 7.03 7 32.00 184 pe abracad
+lugar foto2 5.97 7 32.00 176 pe abracad
+lugar foto2 7.03 7 32.00 184 pe abracae
 lugar foto3 5.55 7 32.50 174 firme punho
 lugar foto3 7.45 7 32.50 186 firme cruza
 lugar foto3 6.5 7 31.70 180 joelho joelho
-lugar foto4 5.95 7 32.60 176 pe abracae
-lugar foto4 7.05 7 32.60 184 pe abracad
+lugar foto4 5.95 7 32.60 176 pe abracad
+lugar foto4 7.05 7 32.60 184 pe abracae
 lugar foto4 5.0 7 31.80 170 joelho joelho
 lugar foto4 7.95 7 31.80 190 indio colo
 lugar foto5 5.0 7 32.70 172 firme cruza
@@ -47,27 +47,27 @@ lugar foto8 7.80 7 32.85 188 firme cintura
 lugar foto8 5.00 7 31.65 171 joelho joelho
 lugar foto8 6.50 7 31.55 180 indio colo
 lugar foto8 8.00 7 31.65 189 joelho joelho
-lugar foto8 5.85 7 34.09 176 pula alto 1.3 0
-lugar foto8 7.15 7 34.09 184 estrela alto 1.25 .45
-lugar foto9 5.94 7 32.95 177 pe abracae
-lugar foto9 7.06 7 32.85 183 pe abracad
+lugar foto8 5.72 7 34.09 175 pula alto 1.3 0
+lugar foto8 7.28 7 34.09 185 estrela alto 1.25 .45
+lugar foto9 5.94 7 32.95 177 pe abracad
+lugar foto9 7.06 7 32.85 183 pe abracae
 lugar foto9 4.82 7 32.85 170 firme cruza
 lugar foto9 8.18 7 32.95 190 firme cintura
 lugar foto9 5.00 7 31.65 171 joelho joelho
 lugar foto9 6.50 7 31.55 180 indio colo
 lugar foto9 8.00 7 31.65 189 joelho joelho
-lugar foto9 5.40 7 34.09 173 pula alto 1.3 0
-lugar foto9 7.60 7 34.09 187 estrela alto 1.25 .45
-lugar foto10 5.94 7 32.95 177 pe abracae
-lugar foto10 7.06 7 32.85 183 pe abracad
+lugar foto9 5.18 7 34.09 172 pula alto 1.3 0
+lugar foto9 7.82 7 34.09 188 estrela alto 1.25 .45
+lugar foto10 5.94 7 32.95 177 pe abracad
+lugar foto10 7.06 7 32.85 183 pe abracae
 lugar foto10 4.82 7 32.85 170 firme cruza
 lugar foto10 8.18 7 32.95 190 firme cintura
 lugar foto10 4.62 7 31.65 169 joelho joelho
 lugar foto10 5.88 7 31.55 176 indio colo
 lugar foto10 7.12 7 31.65 184 indio colo
 lugar foto10 8.38 7 31.55 191 joelho joelho
-lugar foto10 5.40 7 34.09 173 pula alto 1.3 0
-lugar foto10 7.60 7 34.09 187 estrela alto 1.25 .45
+lugar foto10 5.18 7 34.09 172 pula alto 1.3 0
+lugar foto10 7.82 7 34.09 188 estrela alto 1.25 .45
 lugar foto11 6.50 7 32.85 180 firme ergue
 lugar foto11 5.52 7 32.95 174 pe abracae
 lugar foto11 7.48 7 32.95 186 pe abracad
@@ -77,8 +77,8 @@ lugar foto11 4.62 7 31.65 169 joelho joelho
 lugar foto11 5.88 7 31.55 176 indio colo
 lugar foto11 7.12 7 31.65 184 indio colo
 lugar foto11 8.38 7 31.55 191 joelho joelho
-lugar foto11 5.02 7 34.09 171 pula alto 1.3 0
-lugar foto11 7.98 7 34.09 189 estrela alto 1.25 .45
+lugar foto11 4.73 7 34.09 169 pula alto 1.3 0
+lugar foto11 8.27 7 34.09 191 estrela alto 1.25 .45
 lugar foto12 6.50 7 32.10 180 firme ergue
 lugar foto12 5.20 7 32.00 172 firme cruza
 lugar foto12 7.80 7 32.00 188 firme cintura
@@ -86,26 +86,26 @@ lugar foto12 4.62 7 30.80 169 joelho joelho
 lugar foto12 5.88 7 30.70 176 indio colo
 lugar foto12 7.12 7 30.80 184 indio colo
 lugar foto12 8.38 7 30.70 191 joelho joelho
-lugar foto12 5.85 7 33.50 176 pula alto 1.3 0
-lugar foto12 7.15 7 33.50 184 estrela alto 1.25 .45
+lugar foto12 5.72 7 33.50 175 pula alto 1.3 0
+lugar foto12 7.28 7 33.50 185 estrela alto 1.25 .45
 lugar foto12 5.30 11 36.00 173 pe punho
 lugar foto12 6.50 11 36.00 180 pe alto
 lugar foto12 7.70 11 36.00 187 pe acena
-lugar foto13 5.94 7 32.10 177 pe abracae
-lugar foto13 7.06 7 32.00 183 pe abracad
+lugar foto13 5.94 7 32.10 177 pe abracad
+lugar foto13 7.06 7 32.00 183 pe abracae
 lugar foto13 4.82 7 32.00 170 firme cruza
 lugar foto13 8.18 7 32.10 190 firme cintura
 lugar foto13 4.62 7 30.80 169 joelho joelho
 lugar foto13 5.88 7 30.70 176 indio colo
 lugar foto13 7.12 7 30.80 184 indio colo
 lugar foto13 8.38 7 30.70 191 joelho joelho
-lugar foto13 5.40 7 33.50 173 pula alto 1.3 0
-lugar foto13 7.60 7 33.50 187 estrela alto 1.25 .45
+lugar foto13 5.18 7 33.50 172 pula alto 1.3 0
+lugar foto13 7.82 7 33.50 188 estrela alto 1.25 .45
 lugar foto13 5.30 11 36.00 173 pe punho
 lugar foto13 6.50 11 36.00 180 pe alto
 lugar foto13 7.70 11 36.00 187 pe acena
-lugar foto14 5.94 7 32.10 177 pe abracae
-lugar foto14 7.06 7 32.00 183 pe abracad
+lugar foto14 5.94 7 32.10 177 pe abracad
+lugar foto14 7.06 7 32.00 183 pe abracae
 lugar foto14 4.82 7 32.00 170 firme cruza
 lugar foto14 8.18 7 32.10 190 firme cintura
 lugar foto14 4.64 7 30.80 169 indio colo
@@ -113,8 +113,8 @@ lugar foto14 5.57 7 30.70 174 joelho joelho
 lugar foto14 6.50 7 30.80 180 indio colo
 lugar foto14 7.43 7 30.70 186 joelho joelho
 lugar foto14 8.36 7 30.80 191 indio colo
-lugar foto14 5.40 7 33.50 173 pula alto 1.3 0
-lugar foto14 7.60 7 33.50 187 estrela alto 1.25 .45
+lugar foto14 5.18 7 33.50 172 pula alto 1.3 0
+lugar foto14 7.82 7 33.50 188 estrela alto 1.25 .45
 lugar foto14 5.30 11 36.00 173 pe punho
 lugar foto14 6.50 11 36.00 180 pe alto
 lugar foto14 7.70 11 36.00 187 pe acena
@@ -128,8 +128,8 @@ lugar foto15 5.57 7 30.70 174 joelho joelho
 lugar foto15 6.50 7 30.80 180 indio colo
 lugar foto15 7.43 7 30.70 186 joelho joelho
 lugar foto15 8.36 7 30.80 191 indio colo
-lugar foto15 5.02 7 33.50 171 pula alto 1.3 0
-lugar foto15 7.98 7 33.50 189 estrela alto 1.25 .45
+lugar foto15 4.73 7 33.50 169 pula alto 1.3 0
+lugar foto15 8.27 7 33.50 191 estrela alto 1.25 .45
 lugar foto15 5.30 11 36.00 173 pe punho
 lugar foto15 6.50 11 36.00 180 pe alto
 lugar foto15 7.70 11 36.00 187 pe acena
