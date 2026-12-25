@@ -94,7 +94,7 @@ public final class FbTake {
                 var c = Class.forName("net.irisshaders.iris.uniforms.SystemTimeUniforms"); clock = c.getField("TIMER").get(null);
                 last = clock.getClass().getDeclaredField("lastStartTime"); last.setAccessible(true); count = clock.getClass().getDeclaredField("frameTimeCounter"); count.setAccessible(true);
             }
-            last.set(clock, java.util.OptionalLong.of(System.nanoTime() - (long) (step * 50_000_000L))); count.setFloat(clock, 100 + (seconds += step * .05f));
+            last.set(clock, java.util.OptionalLong.of(net.minecraft.Util.getNanos() - (long) (step * 50_000_000L))); count.setFloat(clock, 100 + (seconds += step * .05f));
         } catch (ReflectiveOperationException | LinkageError e) { FbRemoteQa.log("sem relogio do shader " + e); clock = null; }
     }
 
