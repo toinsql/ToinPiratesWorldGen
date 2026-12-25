@@ -1,5 +1,5 @@
-Mem:           15983       10465         674          52        5239        5517
- 13:54:48 up 6 min,  0 users,  load average: 6.41, 3.18, 1.33
-[13:54:47] [MicrophoneThread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Simple Voice Chat] Microfone indisponível
-[13:54:47] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Got state of Dev: {disabled=true, disconnected=false, uuid=380df991-f603-344c-a090-369bad2a924a, name=Dev, group=null}
-[13:54:47] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 78% EntityTickList.forEach | 78% ServerCommonPacketListenerImpl.localvar$gcm000$progressivestages$filterAdvancements | 78% Level.guardEntityTick | 78% AdvancementHider.filterUpdate | 
+Mem:           15983       10619         513          52        5247        5363
+ 13:55:26 up 7 min,  0 users,  load average: 10.13, 4.54, 1.87
+[13:55:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok janela 1280 720
+[13:55:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1200
+[13:55:22] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/playeranimator is slow: 227 microseconds a call on average, over four times its budget of 50
