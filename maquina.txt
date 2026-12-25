@@ -1,5 +1,5 @@
-Mem:           15982       12703         193          52        3482        3278
- 09:35:41 up 7 min,  0 users,  load average: 9.95, 6.12, 2.75
-[09:35:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai -198 95 40
-[09:35:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 300
-[09:35:41] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 7236 advancements
+Mem:           15982       12764         225          52        3389        3217
+ 09:36:20 up 8 min,  0 users,  load average: 11.00, 6.80, 3.10
+[09:36:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | estado fps 1 mspt 20.062199 chunks 3783 entidades 26 em BlockPos{x=-198, y=95, z=40} chao Block{minecraft:air} vida 20.0 [minecraft:tropical_fish=20, seadwellers:mermorph=2, minecraft:turtle=2, reel_and_ripple:fishing_hotspot=1,
+[09:36:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok estado 
+[09:36:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | fim do roteiro

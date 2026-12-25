@@ -95,3 +95,4 @@
 [09:36:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a3
 [09:36:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | estado fps 1 mspt 20.062199 chunks 3783 entidades 26 em BlockPos{x=-198, y=95, z=40} chao Block{minecraft:air} vida 20.0 [minecraft:tropical_fish=20, seadwellers:mermorph=2, minecraft:turtle=2, reel_and_ripple:fishing_hotspot=1, minecraft:player=1]
 [09:36:11] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok estado 
+[09:36:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | fim do roteiro
