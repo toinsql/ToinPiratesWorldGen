@@ -32,3 +32,4 @@ reis 12
 espera 40
 foto d1
 !grep -a "tela final\|o navio montou" jogo.log logs/latest.log run/logs/latest.log 2>/dev/null | tail -12
+sai
