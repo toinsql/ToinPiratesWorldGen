@@ -1,5 +1,5 @@
-Mem:           15983       11765         279          53        4336        4217
- 10:28:15 up 5 min,  0 users,  load average: 8.29, 3.89, 1.58
-[10:28:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=72, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:1080(13): warning: `light_color' used uninitialized'
-[10:28:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=73, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:1588(81): warning: `ambient_color' used uninitialized'
-[10:28:15] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=74, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:1591(103): warning: `light_color' used uninitialized'
+Mem:           15983       12524         212          53        3643        3458
+ 10:28:51 up 6 min,  0 users,  load average: 7.98, 4.27, 1.79
+[10:28:47] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 7234 advancements
+[10:28:49] [worldgen/WARN] [co.co.to.tp.tp.SmpModels/]: SMP missing private structure library smp-structures/salmoura.nbt
+[10:28:49] [worldgen/WARN] [co.co.to.tp.tp.SmpRepeatBiomes/]: SMP bioma_marsh occurrence 1014741422918871 fitted 0 of 3 discoveries
