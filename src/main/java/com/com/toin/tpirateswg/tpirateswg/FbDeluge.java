@@ -74,6 +74,7 @@ final class FbDeluge {
     static void init(IEventBus bus) {
         bus.addListener(FbDeluge::moment);
         bus.addListener(FbDeluge::tick);
+        bus.addListener(FbDeluge::struck);
         bus.addListener((ServerStoppedEvent e) -> reset());
     }
     private static void reset() { boss = null; empty = lost = scene = 0; dark = crown = -1; ending = false; }
@@ -142,6 +143,18 @@ final class FbDeluge {
     private static void cast(ServerLevel l, String id, CompoundTag t) { for (var p : crowd(l)) FbNet.send(p, id, t); }
     private static boolean stands(ServerPlayer p) { return p.isAlive() && !(p.isCreative() && !FbArrival.QA) && !FbFall.helpless(p); }
 
+    /** So quem luta fere: parede, queda de bloco, raio e coisas do cenario nao contam, e nada a fere durante uma cena. */
+    private static void struck(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (!goddess(e.getEntity()) || e.getEntity().level().isClientSide) return;
+        var by = e.getSource();
+        boolean order = by.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY), stop = !order && (by.getEntity() == null || scene > 0 && War.get(e.getEntity().getServer()).on);
+        if (FbArrival.QA && hits++ < 60) note("golpe nela " + by.getMsgId() + " " + e.getAmount() + " de " + by.getEntity() + " por " + by.getDirectEntity() + (stop ? " barrado" : "") + (order ? " " + java.util.Arrays.stream(Thread.currentThread().getStackTrace()).skip(2).map(x -> x.getClassName().replaceAll(".*\\.", "") + "." + x.getMethodName()).filter(x -> !x.contains("EventBus") && !x.contains("lambda")).limit(14).toList() : ""));
+        if (stop) e.setCanceled(true);
+    }
+    private static int hits;
+    private static float before;
+    private static void note(String s) { com.mojang.logging.LogUtils.getLogger().warn("ROTEIRO | {}", s); }
+
     // ---- A cada tique ----------------------------------------------------------------------------------------------------------------
 
     private static void tick(ServerTickEvent.Post e) {
@@ -151,6 +164,7 @@ final class FbDeluge {
         if (!w.on) return;
         if (boss == null || boss.isRemoved()) boss = find(s, w);
         if (boss == null) { gone(s, w); return; }
+        if (FbArrival.QA) { float now = boss.getHealth(); if (before - now > 20) note("vida dela caiu de " + (int) before + " para " + (int) now + " gesto " + boss.animator.clip()); before = now; }
         lost = 0;
         var l = (ServerLevel) boss.level();
         var all = crowd(l);
