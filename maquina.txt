@@ -1,5 +1,5 @@
-Mem:           15983       12560         282          52        3537        3422
- 09:40:12 up 7 min,  0 users,  load average: 9.19, 5.11, 2.20
-[09:40:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 200
-[09:40:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
-[09:40:05] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2013ms or 40 ticks behind
+Mem:           15983       12525         312          53        3543        3457
+ 09:40:48 up 7 min,  0 users,  load average: 10.19, 5.80, 2.54
+[09:40:33] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Ferramenteiro'/2042, l='ClientLevel', x=1332.35, y=63.88, z=1383.34] died, message: 'Ferramenteiro morreu'
+[09:40:33] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Ferreiro de armas'/2045, l='ClientLevel', x=1326.58, y=63.38, z=1385.87] died, message: 'Ferreiro de armas morreu'
+[09:40:33] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Ferreiro de armas'/2046, l='ClientLevel', x=1328.65, y=64.62, z=1382.18] died, message: 'Ferreiro de armas morreu'
