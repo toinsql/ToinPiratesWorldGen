@@ -1,5 +1,5 @@
-Mem:           15700       13128         843          53        2108        2572
- 10:13:06 up 26 min,  0 users,  load average: 9.08, 7.56, 5.45
+Mem:           15700       13072         897          53        2109        2628
+ 10:13:39 up 26 min,  0 users,  load average: 8.79, 7.64, 5.55
 [10:12:18] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa3 120/134
 [10:12:26] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 85004ms or 1700 ticks behind
 [10:12:44] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: create_structures:grotten/ent (Jigsaw block location: 841, 26, 1735)
