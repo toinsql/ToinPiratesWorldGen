@@ -1,5 +1,5 @@
-Mem:           15982       12198         321          51        3858        3783
- 09:34:47 up 7 min,  0 users,  load average: 9.23, 3.71, 1.44
-0:915(5): warning: `rainbow_amount' used uninitialized
-0:923(22): warning: `rainbow_amount' used uninitialized
-
+Mem:           15982       13019         270          51        3104        2962
+ 09:35:22 up 8 min,  0 users,  load average: 8.12, 4.06, 1.64
+[09:35:14] [worldgen/WARN] [co.co.to.tp.tp.SmpChunkWait/]: [floodborn] com.google.common.collect.ImmutableList.forEach pediu um chunk pronto durante a geracao; respondi vazio para nao travar
+[09:35:16] [Render thread/WARN] [ModernFix/]: Time from main menu to in-game was 84.0237 seconds
+[09:35:16] [Render thread/WARN] [ModernFix/]: Total time to load game and open world was 177.6847 seconds
