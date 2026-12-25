@@ -1,5 +1,5 @@
-Mem:           15983       12000         346          51        4033        3982
- 11:49:43 up 18 min,  0 users,  load average: 5.12, 5.60, 4.16
+Mem:           15983       12004         342          51        4033        3978
+ 11:50:16 up 19 min,  0 users,  load average: 4.42, 5.37, 4.14
 [11:45:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto e1
 [11:45:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 330
 [11:45:42] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
