@@ -1,0 +1,5 @@
+Mem:           15983        4618        3818          47        7938       11364
+ 13:51:43 up 3 min,  0 users,  load average: 3.04, 1.31, 0.50
+[13:51:42] [pool-6-thread-1/WARN] [mixin/]: Mixin alexscaves.mixins.json:SwampHutPieceMixin from mod alexscaves has multiple constructors, <init>(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePieceType;IIIIIILnet/minecraft/core/Direction;)V was selected
+
+[13:51:42] [pool-6-thread-1/INFO] [minecraft/Bootstrap]: Vanilla bootstrap took 5969 milliseconds
