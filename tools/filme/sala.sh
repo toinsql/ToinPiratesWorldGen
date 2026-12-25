@@ -16,7 +16,7 @@ for i in 1 2 3 4 5 6; do (cd $FERR && bash tools/nuvem/preparar.sh tudo $RAIZ/pa
 [ $(ls pacote/mods | wc -l) -gt 200 ] || { diz "pacote incompleto"; manda; exit 1; }
 wait; tail -2 instala.log
 cp -rl pacote/. $P/; cp -r fb/arquivos/. $P/
-rm -f $P/mods/Toin-Pirate-Sable-Seas-*.jar $P/mods/fighting-arts-*.jar $P/mods/tpirateswg-*.jar; cp jars/*.jar $P/mods/; cp extra/*.jar $P/mods/ 2>/dev/null
+rm -f $P/mods/dynamic-fps-*.jar $P/mods/Toin-Pirate-Sable-Seas-*.jar $P/mods/fighting-arts-*.jar $P/mods/tpirateswg-*.jar; cp jars/*.jar $P/mods/; cp extra/*.jar $P/mods/ 2>/dev/null
 # Os shaders da comparacao: so neste computador, direto da pagina oficial deles no Modrinth.
 mkdir -p $P/shaderpacks shaders
 for s in bsl-shaders kappa-shader complementary-unbound complementary-reimagined; do
