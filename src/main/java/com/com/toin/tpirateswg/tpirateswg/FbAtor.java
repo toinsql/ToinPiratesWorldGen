@@ -153,6 +153,8 @@ final class FbAtor extends ServerPlayer {
         ServerPlayer p = a[0].equals("eu") ? s.getPlayerList().getPlayers().getFirst() : of(a[0]);
         var me = p instanceof FbAtor x ? x : null;
         switch (a[1]) {
+            case "pele" -> { String skin = a[2]; try (var in = FbAtor.class.getResourceAsStream("/assets/tpirateswg/textures/entity/" + (skin.startsWith("guarda") ? "guarda/" + skin : "npc/laby_" + skin) + ".png")) {
+                var t = FbNet.tag("id", p.getUUID(), "f", FINE.contains(skin)); t.putByteArray("b", in.readAllBytes()); FbNet.all(s, "pele", t); } }
             case "some" -> { me.gone(); CAST.remove(a[0]); }
             case "vai", "corre" -> { me.goal = new Vec3(n(a[2]), p.getY(), n(a[3])); me.run = a[1].equals("corre"); me.pace = a.length > 4 ? n(a[4]) : 1; me.plank = null; }
             case "frente" -> { var f = Vec3.directionFromRotation(0, p.getYRot()).scale(n(a[2])); me.goal = p.position().add(f); me.run = a.length > 3 && a[3].equals("corre"); me.pace = a.length > 4 ? n(a[4]) : 1; }
