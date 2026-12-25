@@ -86,3 +86,9 @@
 [09:19:24] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 81.3 s | 2% ServerChunkCache$MainThreadExecutor.pollTask | 2% ServerChunkCache.pollTask | 2% ServerChunkCache$MainThreadExecutor.doRunTask | 1% LevelChunk.postProcessGeneration | 1% ChunkResult$Success.ifSuccess | 0% IntegratedServer.tickServer | 0% LevelChunk.tpirateswg$closed | 0% IntegratedServer.saveEverything | 0% ServerChunkCache.runDistanceManagerUpdates | 0% LevelChunk.wrapOperation$hfn000$tpirateswg$still | 0% ProcessorMailbox.registerForExecution | 0% ProcessorMailbox.tell | 0% Level.getBlockState | 0% LevelReader.getChunk | 0% PlayerList.saveAll | 0% IntegratedPlayerList.save | 0% PlayerAdvancements.save | 0% DistanceManager.runAllUpdates | 0% Level.getChunk | 0% PlayerList.save | 0% SimpleRegionStorage.read | 0% Block.updateFromNeighbourShapes | 0% IOWorker.loadAsync | 0% IOWorker.submitTask | 0% Encoder.encodeStart | 0% BushBlock.updateShape
 [09:19:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 90
 [09:19:33] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 120
+[09:19:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 064d5a34 em 639.5 66.6 0.5 norte dele aponta -180 caixa BoundingBox3i{minX=20481031, minY=208, minZ=20481030, maxX=20481033, maxY=210, maxZ=20481034} dista 221
+[09:19:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[09:19:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a4
+[09:19:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose de=380,76,20,-90,-5,70
+[09:19:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[09:19:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a5
