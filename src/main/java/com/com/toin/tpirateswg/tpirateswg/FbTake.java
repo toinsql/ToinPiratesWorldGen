@@ -121,7 +121,13 @@ public final class FbTake {
     // ---- Trilho: leva um navio por um caminho marcado, com um balanco leve ---------------------------------------------------------
     private static final class Rail { java.util.UUID id; double[][] pts; double speed, s, y; int at; boolean over; }
     private static final Map<java.util.UUID, Rail> RAILS = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Navio pela ordem de tamanho: 1 e o maior. */
+    static dev.ryanhcode.sable.sublevel.SubLevel nth(Iterable<? extends dev.ryanhcode.sable.sublevel.SubLevel> all, String n) {
+        var l = new ArrayList<dev.ryanhcode.sable.sublevel.SubLevel>(); all.forEach(l::add);
+        l.sort(java.util.Comparator.comparingDouble(x -> { var z = x.getPlot().getBoundingBox(); return -(z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1); })); int i = Integer.parseInt(n) - 1; return i < l.size() ? l.get(i) : null;
+    }
     static dev.ryanhcode.sable.sublevel.SubLevel served(net.minecraft.server.level.ServerLevel l, String id) {
+        if (id.matches("[1-9]")) return nth(dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels(), id);
         dev.ryanhcode.sable.sublevel.SubLevel best = null; double big = 0;
         for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(l).getAllSubLevels()) { var z = sub.getPlot().getBoundingBox(); double v = (z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1); if (id.equals("maior") ? v > big : sub.getUniqueId().toString().startsWith(id)) { big = v; best = sub; } }
         return best;
@@ -191,6 +197,7 @@ public final class FbTake {
 
     static dev.ryanhcode.sable.sublevel.SubLevel hull() {
         var mc = Minecraft.getInstance(); dev.ryanhcode.sable.sublevel.SubLevel best = null; double far = 1e12;
+        if (ship.matches("[1-9]")) return nth(dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(mc.level).getAllSubLevels(), ship);
         for (var sub : dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(mc.level).getAllSubLevels()) {
             if (!ship.isEmpty() && !sub.getUniqueId().toString().startsWith(ship)) continue;
             var q = sub.logicalPose().position(); var z = sub.getPlot().getBoundingBox(); double d = ship.isEmpty() ? -(z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1) : mc.player.distanceToSqr(q.x(), q.y(), q.z()); if (d < far) { far = d; best = sub; }

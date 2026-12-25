@@ -185,7 +185,7 @@ final class FbAtor extends ServerPlayer {
             case "conves" -> { // conves <navio|maior> x y z rumo : cantos do navio, como na camera
                 var c = dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(p.serverLevel()); dev.ryanhcode.sable.sublevel.SubLevel best = null; double big = 0;
                 for (var sub : c.getAllSubLevels()) { var z = sub.getPlot().getBoundingBox(); double q = (z.maxX() - z.minX() + 1.0) * (z.maxY() - z.minY() + 1) * (z.maxZ() - z.minZ() + 1); if (a[2].equals("maior") ? q > big : sub.getUniqueId().toString().startsWith(a[2])) { big = q; best = sub; } }
-                var b = best.getPlot().getBoundingBox(); me.deck = best.getUniqueId(); me.plank = new org.joml.Vector3d(b.minX() + n(a[3]), b.minY() + n(a[4]), b.minZ() + n(a[5])); me.deckYaw = (float) n(a[6]);
+                best = FbTake.served(p.serverLevel(), a[2]); var b = best.getPlot().getBoundingBox(); me.deck = best.getUniqueId(); me.plank = new org.joml.Vector3d(b.minX() + n(a[3]), b.minY() + n(a[4]), b.minZ() + n(a[5])); me.deckYaw = (float) n(a[6]);
             }
             case "cmd" -> s.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), v.split("\\s+", 3)[2]);
             case "kit", "estilo", "golpe", "basico", "guarda", "tecla", "avanca" -> art(p, a);
