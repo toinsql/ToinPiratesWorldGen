@@ -101,3 +101,4 @@ comoeu sableseas ship info
 espera 5
 foto h1
 hud 0
+!echo ==H; grep -aE 'CHAT|Falta|deep|sableseas' ../../jogo.log | tail -15 | cut -c1-300; ls config | grep -i -E 'sable|toin'
