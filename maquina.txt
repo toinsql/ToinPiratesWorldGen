@@ -1,5 +1,5 @@
-Mem:           15982       12866         249          52        3263        3115
- 09:51:00 up 10 min,  0 users,  load average: 9.22, 6.97, 3.39
+Mem:           15982       12951         269          52        3159        3030
+ 09:51:32 up 11 min,  0 users,  load average: 7.37, 6.75, 3.45
 [09:50:22] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio f8408dad em 1655.5 63.9 1563.1 norte dele aponta -25 caixa BoundingBox3i{minX=20481026, minY=193, minZ=20489201, maxX=20481038, maxY=222, maxZ=20489247} dista 117
 [09:50:22] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio fab05c7e em 1689.7 62.7 1560.8 norte dele aponta -27 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20491259, maxX=20481037, maxY=217, maxZ=20491284} dista 90
 [09:50:22] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
