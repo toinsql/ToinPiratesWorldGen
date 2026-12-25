@@ -1,5 +1,5 @@
-Mem:           15983       10133         945          52        5300        5849
- 10:59:15 up 4 min,  0 users,  load average: 6.40, 3.14, 1.28
-[10:59:13] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/playeranimator is slow: 485 microseconds a call on average, over four times its budget of 50
-[10:59:14] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class punchy.client.render.NoVertices does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[10:59:15] [Render thread/WARN] [minecraft/SoundEngine]: Unable to play empty soundEvent: minecraft:entity.tropical_fish.ambient
+Mem:           15983       11208         175          52        4996        4774
+ 10:59:51 up 5 min,  0 users,  load average: 8.84, 4.19, 1.71
+[10:59:44] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[10:59:45] [worldgen/WARN] [co.co.to.tp.tp.SmpModels/]: SMP missing private structure library smp-structures/salmoura.nbt
+[10:59:45] [worldgen/WARN] [co.co.to.tp.tp.SmpRepeatBiomes/]: SMP bioma_marsh occurrence 1014741422918871 fitted 0 of 3 discoveries
