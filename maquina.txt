@@ -1,5 +1,5 @@
-Mem:           15983       11079         565          52        4735        4903
- 13:56:28 up 8 min,  0 users,  load average: 10.52, 5.87, 2.57
-[13:56:22] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.7 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% ServerPlayer.doTick | 3% EventHooks.firePlayerTickPost | 3% NetworkHandler.sendChallengeHud | 3% RehaulRu
-[13:56:22] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.BufferBuilder does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[13:56:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 96/1160
+Mem:           15983       11093         400          52        4886        4889
+ 13:57:06 up 8 min,  0 users,  load average: 9.05, 6.04, 2.75
+[13:57:03] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 360/1160
+[13:57:05] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 37243ms or 744 ticks behind
+[13:57:06] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 384/1160
