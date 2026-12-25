@@ -43,7 +43,9 @@ public final class FbTemplates {
     }
 
     /** Uma versao antiga so muda a paleta, os moveis com dados e os bichos: os blocos simples passam por fora da conversao. */
-    public static CompoundTag convert(CompoundTag tag, UnaryOperator<CompoundTag> fixer) {
+    public static CompoundTag convert(CompoundTag tag, int version, UnaryOperator<CompoundTag> mojang) {
+        boolean old = version < net.minecraft.SharedConstants.getCurrentVersion().getDataVersion().getVersion();
+        UnaryOperator<CompoundTag> fixer = old ? t -> FbConverted.of(t, mojang) : mojang;
         if (!(tag.get("blocks") instanceof Blocks blocks)) return fixer.apply(tag);
         tag.put("blocks", blocks.special());
         var out = fixer.apply(tag);

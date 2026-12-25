@@ -23,6 +23,6 @@ abstract class LeanTemplatesMixin {
 
     @WrapOperation(method = "readStructure(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/datafix/DataFixTypes;updateToCurrentVersion(Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/nbt/CompoundTag;I)Lnet/minecraft/nbt/CompoundTag;"))
     private CompoundTag tpirateswg$convert(DataFixTypes type, DataFixer fixer, CompoundTag tag, int version, Operation<CompoundTag> usual) {
-        return FbTemplates.convert(tag, t -> usual.call(type, fixer, t, version));
+        return FbTemplates.convert(tag, version, t -> usual.call(type, fixer, t, version));
     }
 }
