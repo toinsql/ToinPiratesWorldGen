@@ -70,7 +70,7 @@ espera 60
 foto mural1
 pose k=8,118,-20,0,0,50 alvo=8,116,-41
 em 4 procurados
-grava nome=procurados_tela q=144 borrao=2 aquece=20 k=2,118,-18,0,0,56;10,118,-24,0,0,56 alvo=8,118,-60 tela=1 curva=leve
+grava nome=procurados_tela q=144 borrao=2 aquece=20 k=2,118,-18,0,0,56;10,118,-24,0,0,56 alvo=8,118,-60 tela=2 curva=leve
 fecha
 hud 0
 ator Ana some
