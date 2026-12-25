@@ -1,0 +1,8 @@
+Mem:           15983        1201       13307          50        1850       14781
+Swap:           3071           0        3071
+ 18:03:18 up 45 min,  0 users,  load average: 7.49, 7.71, 6.59
+/dev/root       145G   63G   82G  44% /
+[18:03:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[18:03:13] [Server thread/INFO] [Puzzles Lib/]: Dispatching unloading event for config sealife-server.toml
+[18:03:13] [Server thread/INFO] [Puzzles Lib/]: Dispatching unloading event for config illagerinvasion-server.toml
+[18:03:13] [Render thread/INFO] [ChunkBuilder/]: Stopping worker threads
