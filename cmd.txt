@@ -1,0 +1,14 @@
+ls: cannot access 'elenco.txt': No such file or directory
+cenas:
+total 14352
+drwxr-xr-x  2 runner runner    4096 Dec 25 11:10 .
+drwxr-xr-x 29 runner runner    4096 Dec 25 11:10 ..
+-rw-r--r--  1 runner runner 3352909 Dec 25 11:10 canhao.m1v
+-rw-r--r--  1 runner runner   18203 Dec 25 11:10 canhao.txt
+-rw-r--r--  1 runner runner   23944 Dec 25 11:10 frota.txt
+-rw-r--r--  1 runner runner   18350 Dec 25 11:10 leme.txt
+-rw-r--r--  1 runner runner 3375644 Dec 25 11:10 mastro.m1v
+-rw-r--r--  1 runner runner   18289 Dec 25 11:10 mastro.txt
+-rw-r--r--  1 runner runner 3413666 Dec 25 11:10 proa.m1v
+-rw-r--r--  1 runner runner 4423715 Dec 25 11:10 reis.m1v
+-rw-r--r--  1 runner runner   23720 Dec 25 11:10 reis.txt
