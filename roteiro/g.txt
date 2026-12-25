@@ -26,3 +26,13 @@ espera 100
 op execute at Dev run kill @e[type=!player,distance=..150]
 op execute at Dev run kill @e[type=item,distance=..150]
 navios
+fecha
+espera 5
+fecha
+espera 400
+comoeu sableseas ship spawn sableseas:galleon 60 -110
+espera 120
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+navios
