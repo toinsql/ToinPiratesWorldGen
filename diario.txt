@@ -76,3 +76,6 @@
 [10:28:33] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 29.8 s | 2% ServerChunkCache$MainThreadExecutor.pollTask | 2% ServerChunkCache.pollTask | 2% IntegratedServer.tickServer | 2% ServerChunkCache$MainThreadExecutor.doRunTask | 2% IntegratedServer.saveEverything | 1% LevelChunk.postProcessGeneration | 1% ChunkResult$Success.ifSuccess | 0% LevelChunk.tpirateswg$closed | 0% LevelChunk.wrapOperation$hfn000$tpirateswg$still | 0% Encoder.encodeStart | 0% ModuleClassLoader.loadClass | 0% ModuleClassLoader.readerToClass | 0% PlayerList.saveAll | 0% IntegratedPlayerList.save | 0% PlayerAdvancements.save | 0% ModuleClassLoader.loadFromModule | 0% DataResult$Success.flatMap | 0% ModuleClassLoader.findClass | 0% LevelStorageSource$LevelStorageAccess.saveDataTag | 0% ServerLevel.save | 0% Level.getBlockState | 0% PlayerList.save | 0% ListTag.write | 0% NbtIo.writeUnnamedTag | 0% StringTag.write | 0% PalettedContainer.get
 [10:28:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
 [10:28:54] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 500
+[10:29:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cola 0
+[10:29:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai 1750 90 1500
+[10:29:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 500
