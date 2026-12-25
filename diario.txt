@@ -197,3 +197,13 @@ com.google.gson.JsonParseException: Model loader 'forge:item' not found. Registe
 [09:05:43] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: sablefunnyimpact:lang/en_us.json (com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Expected name at line 5 column 2 path $.sabledramaticimpact.configuration.section.sabledramaticimpact.common.toml.title)
 [09:05:43] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: better_lib:lang/en_us.json (java.lang.NullPointerException: Cannot invoke "com.google.gson.JsonObject.entrySet()" because "jsonobject" is null)
 [09:05:43] [Render thread/WARN] [minecraft/ClientLanguage]: Skipped language file: mowziesmobs:lang/pt_br.json (com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Unterminated object at line 239 column 5 path $.config.mowziesmobs.allowed_block_tags)
+[09:05:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[09:05:48] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[09:05:49] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[09:05:50] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[09:05:51] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+java.io.IOException: Couldn't compile dynamic fragment program (relics:astral_nebula, relics:astral_nebula) : 0:78(18): error: operands to arithmetic operators must be numeric
+com.google.gson.JsonParseException: Invalid rotation 40.0 found, only -45/-22.5/0/22.5/45 allowed
+com.google.gson.JsonParseException: Invalid rotation 42.5 found, only -45/-22.5/0/22.5/45 allowed
+com.google.gson.JsonParseException: Model loader 'forge:item' not found. Registered loaders: supplementaries:extra_rotation, supplementaries:blackboard, neoforge:item_layers, amendments:waterlogged_lily, supplementaries:flower_box, amendments:hanging_pot, neoforge:fluid_container, neoforge:composite, supplementaries:rope_knot, supplementaries:jar, supplementaries:book_pile, amendments:carpet_overlay, supplementaries:faucet, supplementaries:random_rotation, amendments:cauldron, neoforge:empty, amendments:tool_hook, supplementaries:goblet, neoforge:separate_transforms, supplementaries:frame_block, neoforge:elements, amendments:wall_lantern, neoforge:obj, supplementaries:way_sign, supplementaries:rope_bunting
+[09:05:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
