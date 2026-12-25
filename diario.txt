@@ -206,3 +206,4 @@
 [11:17:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok elenco x
 [11:17:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=canhao2 q=142 fps=24 aquece=24 base=navio curva=reta de=5.55,8.6,27.05,-61,4,51 ate=5.75,8.55,27.3,-61.5,4,50
 [11:17:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[11:17:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme canhao2 0/142
