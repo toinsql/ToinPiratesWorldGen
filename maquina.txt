@@ -1,5 +1,5 @@
-Mem:           15983       13295         785          52        2287        2687
- 10:14:14 up 10 min,  0 users,  load average: 7.27, 6.64, 3.62
-[10:13:53] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa4 48/134
-[10:14:03] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa4 72/134
-[10:14:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa4 96/134
+Mem:           15983       13323         943          52        2101        2659
+ 10:15:10 up 11 min,  0 users,  load average: 10.11, 7.45, 4.06
+[10:15:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 -95
+[10:15:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
+[10:15:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
