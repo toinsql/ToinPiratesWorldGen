@@ -1,5 +1,5 @@
-Mem:           15983       12321        1153          53        2906        3661
- 10:03:51 up 12 min,  0 users,  load average: 8.98, 7.85, 4.33
-[10:03:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
-[10:03:31] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2368ms or 47 ticks behind
-[10:03:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 0/204
+Mem:           15983       12348         999          53        3032        3634
+ 10:04:28 up 13 min,  0 users,  load average: 7.61, 7.63, 4.41
+[10:03:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 24/204
+[10:04:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 48/204
+[10:04:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 72/204
