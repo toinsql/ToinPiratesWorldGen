@@ -115,3 +115,7 @@
 [10:03:19] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 72/132
 [10:03:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 96/132
 [10:03:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 120/132
+[10:03:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 6f6ce9a3 em 1346.2 62.8 1316.6 norte dele aponta -53 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20485115, maxX=20481037, maxY=217, maxZ=20485140} dista 56
+[10:03:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
+[10:03:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vai 1300 90 1700
+[10:03:47] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 500
