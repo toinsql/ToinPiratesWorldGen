@@ -70,7 +70,7 @@ public final class FbClouds {
     private static Vec3 flashAt = Vec3.ZERO;
     private static float flash, flashBefore;
     private static final java.util.concurrent.atomic.AtomicBoolean HELD = new java.util.concurrent.atomic.AtomicBoolean();
-    static int drawn, quads;
+    static int drawn, quads, faces;
     static long worked;
 
     private FbClouds() {}
@@ -78,6 +78,8 @@ public final class FbClouds {
     private static final class Node {
         final int level, x, z;
         VertexBuffer solid, soft;
+        /** Primeiro quadrado de cada lado (oeste, leste, baixo, cima, norte, sul) na malha solida, e o total no fim. */
+        int[] sides = new int[7];
         long built = Long.MIN_VALUE, seen;
         boolean asked, ready;
         float top;
@@ -87,7 +89,7 @@ public final class FbClouds {
         void close() { if (solid != null) solid.close(); if (soft != null) soft.close(); solid = soft = null; }
     }
 
-    private record Work(Node node, int epoch, long time, MeshData solid, MeshData soft, float top) {}
+    private record Work(Node node, int epoch, long time, MeshData solid, MeshData soft, float top, int[] sides) {}
 
     private static final java.util.concurrent.ConcurrentLinkedQueue<Work> DONE = new java.util.concurrent.ConcurrentLinkedQueue<>();
 
@@ -173,38 +175,59 @@ public final class FbClouds {
         var memory = MEMORY.get();
         var solid = new BufferBuilder(memory[0], VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_NORMAL);
         var soft = new BufferBuilder(memory[1], VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_NORMAL);
-        for (int y = 0; y < highest; y++) for (int f = 0; f < 6; f++) {
+        // Um lado de cada vez, para o desenho pular os que estao de costas. Faixas iguais e vizinhas viram um quadrado so.
+        int[] sides = new int[7], made = new int[1];
+        for (int f = 0; f < 6; f++) {
+            sides[f] = made[0];
             int nx = f == 0 ? -1 : f == 1 ? 1 : 0, ny = f == 2 ? -1 : f == 3 ? 1 : 0, nz = f == 4 ? -1 : f == 5 ? 1 : 0;
-            boolean alongZ = nx != 0;
-            for (int row = 1; row <= N; row++) {
-                int from = -1, kind = 0;
-                for (int s = 1; s <= N + 1; s++) {
-                    int next = 0;
-                    if (s <= N) {
-                        int i = alongZ ? row : s, k = alongZ ? s : row, at = i + side * (k + side * y), me = cell[at];
-                        if (me != 0) {
-                            int up = y + ny, other = up < 0 || up >= tall ? 0 : cell[i + nx + side * (k + nz + side * up)];
-                            if (other < me && !(me == 1 && other != 0)) {
-                                int l = other == 0 && up >= 0 && up < tall && ny == 0 ? Math.max(light[at], light[i + nx + side * (k + nz + side * up)]) : light[at];
-                                next = me << 12 | l << 4 | Math.round(15 * gloom[i + k * side]) | 1 << 16;
+            boolean alongZ = nx != 0, flat = ny != 0;
+            // Nas faces deitadas a faixa cresce de fila em fila; nas de pe, de andar em andar.
+            for (int o = 0; o < (flat ? highest : N); o++) {
+                List<int[]> open = new ArrayList<>(), next = new ArrayList<>();
+                for (int step = 0; step < (flat ? N : highest); step++) {
+                    int y = flat ? o : step, row = (flat ? step : o) + 1, from = -1, kind = 0;
+                    for (int s = 1; s <= N + 1; s++) {
+                        int here = 0;
+                        if (s <= N) {
+                            int i = alongZ ? row : s, k = alongZ ? s : row, at = i + side * (k + side * y), me = cell[at];
+                            if (me != 0) {
+                                int up = y + ny, other = up < 0 || up >= tall ? 0 : cell[i + nx + side * (k + nz + side * up)];
+                                if (other < me && !(me == 1 && other != 0)) {
+                                    int l = other == 0 && up >= 0 && up < tall && ny == 0 ? Math.max(light[at], light[i + nx + side * (k + nz + side * up)]) : light[at];
+                                    here = me << 12 | l << 4 | Math.round(15 * gloom[i + k * side]) | 1 << 16;
+                                }
                             }
                         }
+                        if (here == kind) continue;
+                        if (kind != 0) next.add(grown(open, from - 1, s - 1, kind, step));
+                        from = s;
+                        kind = here;
                     }
-                    if (next == kind) continue;
-                    if (kind != 0) face(kind >> 12 & 3, kind, solid, soft, voxel, f, row - 1, y, from - 1, s - 1, nx, ny, nz);
-                    from = s;
-                    kind = next;
+                    for (var r : open) if (r[4] == step) face(r, o, solid, soft, voxel, f, made, nx, ny, nz);
+                    var spare = open; open = next; next = spare; next.clear();
                 }
+                for (var r : open) face(r, o, solid, soft, voxel, f, made, nx, ny, nz);
             }
         }
+        sides[6] = made[0];
         worked += System.nanoTime() - began;
-        return new Work(node, epoch, now, solid.build(), soft.build(), highest * voxel);
+        return new Work(node, epoch, now, solid.build(), soft.build(), highest * voxel, sides);
     }
 
-    private static void face(int me, int kind, BufferBuilder solid, BufferBuilder soft, int v, int f, int row, int y, int a, int b, int nx, int ny, int nz) {
+    /** Faixa {comeco, fim, cor, primeira fila, fila seguinte a ultima}: continua a de baixo quando e igual, ou comeca outra. */
+    private static int[] grown(List<int[]> open, int a, int b, int kind, int at) {
+        for (var r : open) if (r[0] == a && r[1] == b && r[2] == kind && r[4] == at) { r[4] = at + 1; return r; }
+        return new int[]{a, b, kind, at, at + 1};
+    }
+
+    private static void face(int[] r, int o, BufferBuilder solid, BufferBuilder soft, int v, int f, int[] made, int nx, int ny, int nz) {
+        int kind = r[2], me = kind >> 12 & 3, a = r[0] * v, b = r[1] * v, c = r[3] * v, d = r[4] * v, e = o * v;
         var out = me == 2 ? solid : soft;
-        float x0, x1, z0, z1, y0 = y * v, y1 = y0 + v;
-        if (nx != 0) { x0 = row * v; x1 = x0 + v; z0 = a * v; z1 = b * v; } else { x0 = a * v; x1 = b * v; z0 = row * v; z1 = z0 + v; }
+        if (me == 2) made[0]++;
+        float x0, x1, y0, y1, z0, z1;
+        if (ny != 0) { x0 = a; x1 = b; z0 = c; z1 = d; y0 = e; y1 = e + v; }
+        else if (nx != 0) { z0 = a; z1 = b; y0 = c; y1 = d; x0 = e; x1 = e + v; }
+        else { x0 = a; x1 = b; y0 = c; y1 = d; z0 = e; z1 = e + v; }
         int color = (me == 2 ? 255 : 92) << 24 | (kind >> 4 & 15) * 17 << 16 | (kind & 15) * 17 << 8;
         float[][] q = switch (f) {
             case 0 -> new float[][]{{x0, y0, z0}, {x0, y0, z1}, {x0, y1, z1}, {x0, y1, z0}};
@@ -214,7 +237,7 @@ public final class FbClouds {
             case 4 -> new float[][]{{x1, y0, z0}, {x0, y0, z0}, {x0, y1, z0}, {x1, y1, z0}};
             default -> new float[][]{{x0, y0, z1}, {x1, y0, z1}, {x1, y1, z1}, {x0, y1, z1}};
         };
-        for (var c : q) out.addVertex(c[0], c[1], c[2]).setColor(color).setNormal(nx, ny, nz);
+        for (var w : q) out.addVertex(w[0], w[1], w[2]).setColor(color).setNormal(nx, ny, nz);
     }
 
     /** Quanto a camera esta dentro de uma nuvem, 0 a 1. Mesma conta da malha, num ponto so. */
@@ -356,6 +379,7 @@ public final class FbClouds {
             VertexBuffer.unbind();
             w.node.built = w.time;
             w.node.top = w.top;
+            w.node.sides = w.sides;
             w.node.ready = true;
             w.node.asked = false;
             BUSY.decrementAndGet();
@@ -418,7 +442,7 @@ public final class FbClouds {
         shader.safeGetUniform("Flash").set((float) (flashAt.x - cx), (float) (flashAt.y - cy), (float) (flashAt.z - cz), Mth.lerp(partial, flashBefore, flash));
         shader.apply();
         var offset = shader.getUniform("Offset");
-        quads = 0;
+        quads = faces = 0;
         // Onde a nuvem se dissolve, a profundidade vai antes: sem isso a parede de tras aparece por dentro.
         RenderSystem.colorMask(false, false, false, false);
         for (var n : SHOW) if (n.solid != null && (alpha < .99f || far(n, x, z) < 24 && cy > BASE - 24 || far(n, x, z) + n.size() * 1.42 > reach * .6)) one(n, n.solid, offset, x, cy, z);
@@ -439,11 +463,23 @@ public final class FbClouds {
 
     private static void one(Node n, VertexBuffer mesh, com.mojang.blaze3d.shaders.Uniform offset, double x, double y, double z) {
         if (offset == null) return;
-        offset.set((float) (n.x * (double) n.size() - x), (float) (ground - y), (float) (n.z * (double) n.size() - z));
+        double ox = n.x * (double) n.size() - x, oy = ground - y, oz = n.z * (double) n.size() - z;
+        offset.set((float) ox, (float) oy, (float) oz);
         offset.upload();
         mesh.bind();
-        mesh.draw();
-        quads++;
+        if (mesh != n.solid) { mesh.draw(); quads++; return; }
+        // Lado que esta de costas para a camera em todo o pedaco nem vai para o video.
+        int seen = (ox + n.size() > 0 ? 1 : 0) | (ox < 0 ? 2 : 0) | (oy + n.top > 0 ? 4 : 0) | (oy < 0 ? 8 : 0) | (oz + n.size() > 0 ? 16 : 0) | (oz < 0 ? 32 : 0);
+        // A lista de indices e uma so para o jogo inteiro e troca de tamanho quando cresce.
+        var type = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS).type();
+        for (int f = 0; f < 6; f++) {
+            if ((seen >> f & 1) == 0) continue;
+            int g = f;
+            while (g < 5 && (seen >> g + 1 & 1) != 0) g++;
+            int from = n.sides[f] * 6, count = n.sides[g + 1] * 6 - from;
+            if (count > 0) { GL11.glDrawElements(GL11.GL_TRIANGLES, count, type.asGLType, (long) from * type.bytes); quads++; faces += count / 6; }
+            f = g;
+        }
     }
 
     @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
