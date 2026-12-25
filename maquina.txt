@@ -1,5 +1,5 @@
-Mem:           15983       10849         225          52        5305        5133
- 10:27:47 up 4 min,  0 users,  load average: 5.06, 2.48, 0.99
-[10:27:44] [Worker-ResourceReload-1/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:flag' referenced from: heralds_luna:block/flag_white: java.io.FileNotFoundException: minecraft:models/flag.json
-[10:27:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
-[10:27:46] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15983       11145         873          52        4360        4837
+ 10:28:24 up 5 min,  0 users,  load average: 5.83, 2.91, 1.19
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
