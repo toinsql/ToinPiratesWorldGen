@@ -1,5 +1,5 @@
-Mem:           15983       10043         312          51        6023        5939
- 10:06:12 up 2 min,  0 users,  load average: 3.93, 1.40, 0.51
-[10:06:11] [Render thread/WARN] [co.gi.al.al.AlexsCaves/]: Could not apply radiation glow layer to spmovesets:ent_ancestral, has custom renderer that is not LivingEntityRenderer.
-[10:06:11] [Render thread/WARN] [co.gi.al.al.AlexsCaves/]: Could not apply radiation glow layer to spmovesets:cubo_vacio, has custom renderer that is not LivingEntityRenderer.
-[10:06:11] [Render thread/WARN] [co.gi.al.al.AlexsCaves/]: Could not apply radiation glow layer to spmovesets:pyro_dragon, has custom renderer that is not LivingEntityRenderer.
+Mem:           15983       11307        1013          51        4058        4675
+ 10:06:48 up 3 min,  0 users,  load average: 5.99, 2.14, 0.79
+[10:06:46] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[10:06:47] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
+[10:06:47] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de nascimento: 0%
