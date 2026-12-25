@@ -1,5 +1,5 @@
-Mem:           15983       11522         565          52        4341        4460
- 11:09:46 up 5 min,  0 users,  load average: 8.08, 4.04, 1.70
-[11:09:43] [Render thread/WARN] [Punchy/]: Punchy API: the leaveHandsToMinecraft callback of punchy/mowziesmobs is slow: 309 microseconds a call on average, over four times its budget of 50
-[11:09:43] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class punchy.client.render.NoVertices does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[11:09:45] [Render thread/WARN] [minecraft/SoundEngine]: Unable to play empty soundEvent: minecraft:entity.tropical_fish.ambient
+Mem:           15983       11549         531          52        4347        4433
+ 11:10:26 up 6 min,  0 users,  load average: 10.28, 5.08, 2.15
+[11:10:09] [Thread-46/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[11:10:09] [Thread-46/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[11:10:09] [Thread-46/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
