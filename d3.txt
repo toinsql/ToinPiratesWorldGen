@@ -64,3 +64,4 @@ espera 130
 em 2 peixe LINEAR_SWEEP RADIANT minecraft:salmon
 em 80 peixe RADIAL_LOOP RADIANT minecraft:salmon
 grava nome=pesca_minigame_por_do_sol q=180 borrao=2 aquece=20 orb=250,5,.2,50;225,4.2,.5,48 alvo=eu quadro=.45,.6 tela=2 curva=leve
+sai
