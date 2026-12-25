@@ -28,3 +28,9 @@ op execute at Dev run kill @e[type=item,distance=..150]
 velas 1
 espera 200
 navios
+pose base=navio de=30,14,-20,28,2,50
+espera 12
+foto g1
+pose base=navio de=4,13.5,43.5,170,6,65
+espera 12
+foto g2
