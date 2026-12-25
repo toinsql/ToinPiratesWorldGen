@@ -42,6 +42,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * A Divindade que afundou o mundo, em quatro fases. Na prisao dela: o corpo e as asas (o grupo se divide pelos pedestais), depois o diluvio.
+ * Com o Zenith instalado, esta classe so faz a abertura (a esfera que racha): a luta e a Ismare dele, conduzida por FbDeluge.
  * No End, com o Dragao acorrentado a ela ate o grupo quebrar as correntes. Entre as estrelas, gigantesca, com o corpo desenhado longe e so a mao ou o coracao ao alcance.
  */
 public final class FbDivinity extends Mob implements Enemy {
@@ -132,7 +133,7 @@ public final class FbDivinity extends Mob implements Enemy {
     /** Chamada quando a quarta asa encaixa, ou de novo por quem quiser outra luta. null se comecou. */
     static String wake(ServerLevel level, BlockPos pedestal, int cx, int cz) {
         var d = Won.get(level.getServer());
-        if (!level.getEntitiesOfClass(FbDivinity.class, new AABB(pedestal).inflate(90)).isEmpty()) return "Ela já está acordada.";
+        if (!level.getEntitiesOfClass(FbDivinity.class, new AABB(pedestal).inflate(90)).isEmpty() || FbZenith.busy(level, pedestal)) return "Ela já está acordada.";
         long left = d.next - System.currentTimeMillis();
         if (left > 0) return "Ela dorme. Volta a acordar em " + (left / 86_400_000L > 0 ? left / 86_400_000L + " dias" : FbPowers.hours(left)) + ".";
         var boss = FbEntities.DIVINITY.get().create(level);
@@ -146,12 +147,24 @@ public final class FbDivinity extends Mob implements Enemy {
         return null;
     }
 
+    // ---- O que a luta do Zenith precisa saber ---------------------------------------------------------------------------------
+
+    boolean rehearsal() { return trial; }
+    boolean again() { return rematch; }
+    Set<UUID> fought() { return fought; }
+    /** So o palco da abertura: sem corpo, sem voz e sem golpes. */
+    boolean stageOnly() { return FbZenith.ON; }
+    private boolean opened;
+    private void enter() { if (opened) return; opened = true; FbZenith.open(this); }
+    /** Vencida, ela dorme sete dias. */
+    static void sleep(net.minecraft.server.MinecraftServer s) { var won = Won.get(s); won.times++; won.next = System.currentTimeMillis() + 7 * 86_400_000L; won.setDirty(); }
+
     private void place(BlockPos at) { heart = at; entityData.set(HOME, at); }
     /** Manda a cena para todos: de onde se filma e quem aparece. */
     private void film(String id) {
         var l = new ListTag();
         for (var p : crowd(130)) { var me = FbPerson.of(p); var t = FbNet.tag("id", p.getUUID(), "n", p.getGameProfile().getName(), "f", me.role(0) == null ? "" : me.role(0).label, "x", p.getX(), "y", p.getY(), "z", p.getZ()); l.add(t); }
-        cast("cena", FbNet.tag("id", id, "x", heart.getX(), "y", heart.getY(), "z", heart.getZ(), "q", l));
+        cast("cena", FbNet.tag("id", id, "x", heart.getX(), "y", heart.getY(), "z", heart.getZ(), "q", l, "d", stageOnly() ? INTRO + FbZenith.OPEN_END - 4 : 0, "n", stageOnly() ? INTRO + FbZenith.ENTER + 121 : 0));
     }
 
     static final class Won extends net.minecraft.world.level.saveddata.SavedData {
@@ -168,7 +181,7 @@ public final class FbDivinity extends Mob implements Enemy {
     /** Linha de acontecimento sob a barra dela, com relogio. Vazio apaga. */
     private void event(String s, int ticks) { cast("div_evento", FbNet.tag("t", s, "n", ticks)); }
     private List<ServerPlayer> fighters() { var l = new ArrayList<>(crowd(80)); l.removeIf(p -> p.isCreative() && !FbArrival.QA || !p.isAlive() || FbFall.helpless(p)); return l; }
-    private void say(String s) { for (var p : crowd(110)) FbNet.send(p, "divindade_fala", FbNet.tag("t", s)); }
+    private void say(String s) { if (!stageOnly()) for (var p : crowd(110)) FbNet.send(p, "divindade_fala", FbNet.tag("t", s)); }
     private void sound(SoundEvent s, float pitch, float volume) { level().playSound(null, getX(), getY() + 5, getZ(), s, SoundSource.HOSTILE, volume, pitch); }
     private double floor() { return heart.getY(); }
     Vec3 mid() { return new Vec3(heart.getX() + .5, heart.getY(), heart.getZ() + .5); }
@@ -187,6 +200,8 @@ public final class FbDivinity extends Mob implements Enemy {
         setDeltaMovement(Vec3.ZERO);
         if (!(level() instanceof ServerLevel l)) return;
         act++; move++;
+        // Luta antiga guardada no meio, de antes do Zenith: acaba em paz e o grupo volta para a arena.
+        if (stageOnly() && phase() != Act.DESPERTAR) { leave(); return; }
         var here = fighters();
         for (var p : here) fought.add(p.getUUID());
         if (stage() > 2 && tickCount % 100 == 1) FbDivineStage.prepare(l.getServer(), heart);
@@ -388,6 +403,7 @@ public final class FbDivinity extends Mob implements Enemy {
         if (act == 30) say("Conheço esse peso. São as minhas asas.");
         if (act == 110) say("Eu fiz o mar para ter silêncio.");
         if (act == 190) say("Vão ficar lá embaixo, com os outros.");
+        if (stageOnly()) { if (act >= FbZenith.ENTER) enter(); if (act >= FbZenith.OPEN_END) discard(); return; }
         setPos(getX(), Mth.lerp(Math.min(1, act / 200d), floor() + 13, floor() + 2.4), getZ());
         if (act > 240) { sound(SoundEvents.WITHER_SPAWN, .7f, 5); quake(3, mid()); flash(0xBFEFFF, .6f); given = 0; phase(Act.CORPO); }
     }
@@ -420,6 +436,7 @@ public final class FbDivinity extends Mob implements Enemy {
     // ---- Ensaio, no patio de testes ----------------------------------------------------------------------------------------
     private boolean trial;
     static void trial(ServerLevel level, BlockPos heart) {
+        if (FbZenith.trying(level.getServer())) FbZenith.stop(level.getServer());
         for (var old : level.getEntitiesOfClass(FbDivinity.class, new AABB(heart).inflate(120))) old.stop();
         var boss = FbEntities.DIVINITY.get().create(level);
         if (boss == null) return;
@@ -435,6 +452,7 @@ public final class FbDivinity extends Mob implements Enemy {
         if (!trial) return;
         for (var id : echoes) if (id != null && l.getEntity(id) instanceof Entity e) e.discard();
         clear(); entityData.set(WINGS, 0); cast("div_corta", new CompoundTag());
+        if (stageOnly()) { enter(); discard(); return; }
         switch (to) {
             case "corpo" -> { setPos(getX(), floor() + 2.4, getZ()); fill(); phase(Act.CORPO); }
             case "asas" -> { super.setHealth(getMaxHealth() * .55f); split(l); }
@@ -1147,8 +1165,7 @@ public final class FbDivinity extends Mob implements Enemy {
         var kings = FbKings.crown(server, all, trial, rematch);
         for (var p : all) FbNet.send(p, "reis", kings);
         if (!trial) {
-            var won = Won.get(server);
-            won.times++; won.next = System.currentTimeMillis() + 7 * 86_400_000L; won.setDirty();
+            sleep(server);
             for (var p : server.getPlayerList().getPlayers()) if (!all.contains(p)) FbNet.send(p, "nova_era", FbNet.tag("n", FbKings.names(all), "r", rematch));
         }
         FbDivineStage.release(server);

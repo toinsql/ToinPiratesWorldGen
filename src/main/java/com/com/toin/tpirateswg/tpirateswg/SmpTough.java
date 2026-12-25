@@ -29,7 +29,7 @@ final class SmpTough {
     }
 
     @SubscribeEvent static void join(EntityJoinLevelEvent event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof Mob mob) || !(mob instanceof Enemy) || mob instanceof FbGuard || mob instanceof FbDivinity) return;
+        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof Mob mob) || !(mob instanceof Enemy) || mob instanceof FbGuard || mob instanceof FbDivinity || FbZenith.hers(mob)) return;
         var data = mob.getPersistentData();
         if (data.contains(MARK)) return;
         double t = tier(level, mob.getBlockX(), mob.getBlockZ());

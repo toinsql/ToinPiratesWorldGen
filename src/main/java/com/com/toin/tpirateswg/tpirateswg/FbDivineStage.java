@@ -34,7 +34,7 @@ final class FbDivineStage {
     static final BlockPos END = new BlockPos(512, 90, 512), SPACE = new BlockPos(-512, 120, 512);
     static final int END_R = 40, SPACE_R = 27;
     private static final TicketType<ChunkPos> TICKET = TicketType.create("tpirateswg_divindade", Comparator.comparingLong(ChunkPos::toLong));
-    private static final String BACK = "divindade_volta";
+    static final String BACK = "divindade_volta";
 
     private static final class Job { final ArrayDeque<int[]> todo = new ArrayDeque<>(); boolean done; }
     private static final Map<BlockPos, Job> JOBS = new HashMap<>();
@@ -173,7 +173,10 @@ final class FbDivineStage {
         var over = p.server.overworld();
         double x = at.getX() + .5 + Math.cos(a) * 21, z = at.getZ() + .5 + Math.sin(a) * 21;
         over.getChunk(BlockPos.containing(x, at.getY(), z));
-        int y = at.getY() - 3; while (y < at.getY() + 8 && !over.noCollision(p.getType().getDimensions().makeBoundingBox(x, y, z))) y++;
+        java.util.function.IntPredicate free = h -> over.noCollision(p.getType().getDimensions().makeBoundingBox(x, h, z));
+        // Do chao da arena para cima; so desce se ali houver um buraco. De baixo para cima a pessoa acabava no mar, sob o piso.
+        int y = at.getY();
+        if (free.test(y)) while (y > at.getY() - 3 && free.test(y - 1)) y--; else while (y < at.getY() + 8 && !free.test(y)) y++;
         p.teleportTo(over, x, y + .05, z, (float) Math.toDegrees(Math.atan2(at.getZ() - z, at.getX() - x)) - 90, 0);
         p.fallDistance = 0;
         p.clearFire();
@@ -224,7 +227,7 @@ final class FbDivineStage {
     /** Quem saiu no meio e voltou depois do fim. */
     @SubscribeEvent static void moved(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) { if (e.getEntity() instanceof ServerPlayer p) { light(p, false); FbPerson.of(p).d.remove(BACK); } }
 
-    @SubscribeEvent static void spawn(MobSpawnEvent.PositionCheck e) { if (e.getSpawnType() == net.minecraft.world.entity.MobSpawnType.NATURAL && near(e.getLevel().getLevel(), e.getX(), e.getZ(), 100) != null) e.setResult(MobSpawnEvent.PositionCheck.Result.FAIL); }
-    @SubscribeEvent static void dig(BlockEvent.BreakEvent e) { if (e.getLevel() instanceof Level l && !e.getPlayer().isCreative() && near(l, e.getPos().getX(), e.getPos().getZ(), 80) != null) e.setCanceled(true); }
-    @SubscribeEvent static void place(BlockEvent.EntityPlaceEvent e) { if (e.getLevel() instanceof Level l && !(e.getEntity() instanceof ServerPlayer p && p.isCreative()) && near(l, e.getPos().getX(), e.getPos().getZ(), 80) != null) e.setCanceled(true); }
+    @SubscribeEvent static void spawn(MobSpawnEvent.PositionCheck e) { if (e.getSpawnType() == net.minecraft.world.entity.MobSpawnType.NATURAL && (FbZenith.sky(e.getLevel().getLevel()) || near(e.getLevel().getLevel(), e.getX(), e.getZ(), 100) != null)) e.setResult(MobSpawnEvent.PositionCheck.Result.FAIL); }
+    @SubscribeEvent static void dig(BlockEvent.BreakEvent e) { if (e.getLevel() instanceof Level l && !e.getPlayer().isCreative() && (FbZenith.sky(l) || near(l, e.getPos().getX(), e.getPos().getZ(), 80) != null)) e.setCanceled(true); }
+    @SubscribeEvent static void place(BlockEvent.EntityPlaceEvent e) { if (e.getLevel() instanceof Level l && !(e.getEntity() instanceof ServerPlayer p && p.isCreative()) && (FbZenith.sky(l) || near(l, e.getPos().getX(), e.getPos().getZ(), 80) != null)) e.setCanceled(true); }
 }

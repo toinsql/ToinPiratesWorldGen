@@ -32,7 +32,7 @@ final class FbFilm {
     private static List<Face> cast = List.of();
     private static CameraType before = CameraType.FIRST_PERSON;
     private static float turn;
-    private static int held;
+    private static int held, named;
     /** Clarao que cobre a troca de lugar. */
     private static int veil = -1;
     private static float shade;
@@ -51,6 +51,9 @@ final class FbFilm {
             for (var x : m.getList("q", 10)) { var c = (net.minecraft.nbt.CompoundTag) x; l.add(new Face(c.getUUID("id"), c.getString("n"), c.getString("f"), new Vec3(c.getDouble("x"), c.getDouble("y"), c.getDouble("z")))); }
             cast = l;
             length = switch (id) { case "despertar" -> FbDivinity.INTRO + 238; case "queda" -> 96; case "rasgo" -> 132; case "fenda" -> 172; case "subida" -> 134; case "noite" -> 196; case "fim" -> 240; default -> 60; };
+            // Com o Zenith, quem dita o tempo e o gesto dela.
+            int own = m.getInt("d"); named = own > 0 ? m.getInt("n") : 0; if (own > 0) length = own;
+            if (FbZenith.ON) FbDelugeClient.begin();
             turn = id.equals("despertar") ? FbDivine.clearest(stage) : 0;
             var mc = Minecraft.getInstance();
             if (t < 0) { before = mc.options.getCameraType(); if (before == CameraType.THIRD_PERSON_FRONT) before = CameraType.FIRST_PERSON; }
@@ -72,6 +75,7 @@ final class FbFilm {
         if (mc.level == null || mc.player == null || mc.isPaused()) return;
         // O servidor pode andar mais devagar que a tela: a cena espera por ele antes de devolver o controle.
         if (t == length - 17 && held++ < 300) for (var x : mc.level.entitiesForRendering()) if (x instanceof FbDivinity d && d.scene()) { t--; break; }
+        if (FbZenith.ON && t == length - 17 && held < 300 && FbDelugeClient.scene()) t--;
         if (t >= 0 && ++t > length) stop();
         if (veil >= 0) { veil++; if (veil > 14 && !(mc.screen instanceof ReceivingLevelScreen) || veil > 240) veil = -1; }
         shade = Mth.approach(shade, veil >= 0 ? 1 : 0, veil >= 0 ? .25f : .04f);
@@ -82,14 +86,14 @@ final class FbFilm {
         if (title > 0 && t == title) { FbDraw.sound(SoundEvents.WARDEN_SONIC_BOOM, .5f, .5f); FbDraw.sound(SoundEvents.BELL_RESONATE, .4f, .8f); }
     }
 
-    private static int title() { return switch (id) { case "despertar" -> FbDivinity.INTRO + 176; case "queda" -> 58; case "fenda" -> 128; case "noite" -> 126; default -> -1; }; }
+    private static int title() { return named != 0 ? named : switch (id) { case "despertar" -> FbDivinity.INTRO + 176; case "queda" -> 58; case "fenda" -> 128; case "noite" -> 126; default -> -1; }; }
     private static int each() { return Math.max(16, (FbDivinity.INTRO - 44) / Math.max(1, Math.min(6, cast.size()))); }
 
     // ---- Camera --------------------------------------------------------------------------------------------------------------
 
     private static Vec3 where(Face f, float partial) { var p = Minecraft.getInstance().level.getPlayerByUUID(f.id); return p == null ? f.at : p.getPosition(partial); }
 
-    private static SmpTalkClient.Shot aim(Vec3 at, Vec3 to, float shake, float time) {
+    static SmpTalkClient.Shot aim(Vec3 at, Vec3 to, float shake, float time) {
         var d = to.subtract(at);
         return new SmpTalkClient.Shot(at, (float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90 + shake * Mth.sin(time * 2.3f), (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())) + shake * Mth.sin(time * 3.1f));
     }
@@ -100,6 +104,7 @@ final class FbFilm {
         float now = t + partial, k = FbDraw.ease(now / length);
         FbDivinity boss = null; EnderDragon dragon = null;
         for (var e : mc.level.entitiesForRendering()) { if (e instanceof FbDivinity d) boss = d; if (e instanceof EnderDragon d && d.distanceToSqr(stage) < 200 * 200) dragon = d; }
+        if (FbZenith.ON && !id.equals("despertar")) { var own = FbDelugeClient.shot(id, stage, now, length, partial); if (own != null) return own; }
         var her = boss == null ? stage.add(0, 3, 0) : boss.getPosition(partial);
         switch (id) {
             case "despertar" -> {
@@ -165,7 +170,7 @@ final class FbFilm {
             if (id.equals("despertar") && now >= 42 && now < FbDivinity.INTRO && !cast.isEmpty()) face(g, w, h, now);
             if (id.equals("despertar") && now > FbDivinity.INTRO - 7 && now < FbDivinity.INTRO + 8) g.fill(0, 0, w, h, SmpQuestHud.alpha(0, 1 - Math.abs(now - FbDivinity.INTRO) / 8));
             switch (id) {
-                case "despertar" -> name(g, w, h, now, "A Divindade", "Aquela que afundou o mundo");
+                case "despertar" -> name(g, w, h, now, "A Divindade", FbZenith.ON ? "Ismaré, Mãe do Dilúvio" : "Aquela que afundou o mundo");
                 case "queda" -> name(g, w, h, now, "O Dilúvio", "Segunda fase");
                 case "fenda" -> name(g, w, h, now, "O Fim", "Terceira fase");
                 case "noite" -> name(g, w, h, now, "O Silêncio", "Última fase");
