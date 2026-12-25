@@ -103,3 +103,14 @@ espera 200
 foto complned_tarde
 peso
 peso
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+op time set 23500
+navios
+grava nome=galeao_amanhecer_proa q=120 borrao=3 aquece=30 orb=32,40,2.2,42;8,33,3.2,42 alvo=navio mais=0,6,0 quadro=.52,.5 curva=leve
+grava nome=galeao_dourado_lateral q=120 borrao=3 aquece=30 orb=112,46,5,40;78,42,7,40 alvo=navio mais=0,7,0 quadro=.5,.52 curva=leve
+op time set 1500
+grava nome=galeao_dia_aereo q=132 borrao=3 aquece=30 orb=165,75,42,48;205,52,22,48 alvo=navio mais=0,4,0 curva=leve
+mapa maior
