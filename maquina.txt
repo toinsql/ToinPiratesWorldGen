@@ -1,5 +1,5 @@
-Mem:           15983       11579        1084          53        3717        4403
- 14:29:05 up 30 min,  0 users,  load average: 5.32, 6.00, 5.47
+Mem:           15983       11575        1088          53        3717        4407
+ 14:29:37 up 30 min,  0 users,  load average: 4.89, 5.81, 5.42
 [14:13:25] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: -680, 34, -112)
 [14:13:25] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: -674, 34, -105)
 [14:13:25] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: -681, 34, -98)
