@@ -130,3 +130,5 @@
 [13:58:58] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1152/1160
 [13:59:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok reis 15
 [13:59:10] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 1180
+[14:00:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=vivo15 tela=1 q=480 fps=24 aquece=2 base=mundo de=0,200,0,0,0,60
+[14:00:17] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 60
