@@ -19,3 +19,10 @@ navios
 pose de=380,76,20,-40,2,60
 espera 10
 foto a1
+!sed -n 20,36p /tmp/ph/shaders/program/d4a_generate_sky_sh.csh; grep -rn "SH_SKYLIGHT" /tmp/ph/shaders | head -8; printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\n' > "shaderpacks/photon_v1.4.zip.txt"; ls shaderpacks | head -30
+shader photon_v1.4
+espera 60
+foto a2
+op time set 0
+espera 20
+foto a3
