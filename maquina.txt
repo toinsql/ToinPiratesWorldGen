@@ -1,0 +1,8 @@
+Mem:           15700       12196         169          56        3726        3504
+Swap:           3071           0        3071
+ 16:21:02 up 11 min,  0 users,  load average: 7.45, 5.00, 2.16
+/dev/mapper/cow-root  145G   59G   86G  41% /
+[16:21:02] [Render thread/WARN] [Iris/]: - The block farmersdelight:rice_panicles has no property with the name half, ignoring!
+[16:21:02] [Render thread/INFO] [ChunkBuilder/]: Stopping worker threads
+[16:21:02] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[16:21:02] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'flywheel:instancing' to 'flywheel:off'
