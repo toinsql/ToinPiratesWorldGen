@@ -49,3 +49,4 @@ em 50 ator Joao vai 665 14 .6
 grava nome=praia_naufrago_levanta q=156 borrao=2 aquece=20 orb=205,3.4,-.5,48;170,5.5,.8,46 alvo=Joao mais=0,-.2,0 quadro=.45,.55 curva=leve
 op time set 600
 grava nome=praia_ilha_aerea q=144 borrao=2 aquece=20 orb=250,85,34,42;205,60,16,42 alvo=650,66,0 quadro=.5,.55 curva=leve
+sai
