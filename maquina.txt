@@ -1,5 +1,5 @@
-Mem:           15983        4854        3526          51        7998       11128
- 10:48:34 up 2 min,  0 users,  load average: 2.66, 1.04, 0.39
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808) [?:?] {re:computing_frames}
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) [?:?] {}
-[10:48:33] [modloading-worker-0/WARN] [dynamic_fps/]: Dynamic FPS config missing or corrupted! Using defaults.
+Mem:           15983        8753         271          51        7354        7229
+ 10:49:08 up 3 min,  0 users,  load average: 2.98, 1.31, 0.50
+    minecraft:textures/atlas/blocks.png:create_shimmer:fluid/shimmer_flow
+[10:49:08] [Worker-ResourceReload-2/WARN] [minecraft/ModelManager]: Missing textures in model arsenal:iron_pitchfork#inventory:
+    minecraft:textures/atlas/blocks.png:arsenal:model/pitchfork/diamond_pitchfork
