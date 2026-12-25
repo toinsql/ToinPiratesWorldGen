@@ -1,5 +1,5 @@
-Mem:           15983        5057        3324          51        7997       10925
- 10:50:42 up 2 min,  0 users,  load average: 2.93, 0.98, 0.35
-[10:50:39] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method mirror in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[10:50:39] [modloading-worker-0/WARN] [mixin/]: Discarding @Unique public method rotate in copycats-common.mixins.json:copycat.panel.CopycatPanelBlockMixin from mod copycats because it already exists in com.simibubi.create.content.decoration.copycat.CopycatPanelBlock
-[10:50:41] [modloading-worker-0/WARN] [de.ry.sa.Sable/]: NOTE: Sable is loaded with Flywheel. Sable contains extensive shader overrides and a full light-storage replacement. Expect this to cause compatibility issues. If issues arise, please report them to the Sable issue tracker (https://github.com/
+Mem:           15983        9197         238          51        6943        6785
+ 10:51:18 up 2 min,  0 users,  load average: 2.95, 1.19, 0.45
+[10:51:17] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Cleaning up wound texture identifiers and asset cache
+[10:51:17] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loading wound texture identifiers for Visual Health
+[10:51:17] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Loaded 18 wound texture identifiers across 5 damage types
