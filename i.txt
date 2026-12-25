@@ -55,3 +55,17 @@ foto obs1
 pose k=-4477,85,17770,0,0,50 alvo=navio
 espera 60
 foto obs2
+trilho maior 0.01 0 -4477,17755;-4477,17620
+espera 60
+chapa maior 11 minecraft:obsidian any
+navios
+op time set 12600
+pose orb=184,44,9,52 alvo=navio mais=0,6,0
+espera 80
+foto obs3
+trilho maior 5 0 -4477,17750;-4477,17620
+grava nome=vulcao_obsidiana_costas q=150 borrao=2 aquece=20 orb=186,50,7,50;176,34,11,52 alvo=navio mais=0,7,0 quadro=.5,.56 curva=leve
+trilho maior 5 0 -4477,17725;-4477,17610
+grava nome=vulcao_obsidiana_frente q=150 borrao=2 aquece=20 k=-4466,65.5,17655,0,0,54;-4470,67.5,17648,0,0,48 alvo=navio mais=0,7,0 quadro=.52,.55 curva=leve
+trilho maior 5 0 -4477,17700;-4477,17600
+grava nome=vulcao_obsidiana_cratera q=150 borrao=2 aquece=20 orb=150,48,24,54;118,52,16,54 alvo=navio mais=0,5,0 quadro=.5,.55 curva=leve
