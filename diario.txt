@@ -123,3 +123,4 @@
 [10:04:09] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 48/204
 [10:04:23] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 72/204
 [10:04:37] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora2 96/204
+[10:04:43] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% ConsumerEventHandler.invoke | 4% SeaField.solve | 4% GerstnerOcean.sampleWave | 4% SableSeasMod.onLevelTick | 4% GerstnerOcean.dampedSample | 4% SableSubLevelHandler.onServerLevelTick | 4% NavalPhysics.tick | 4% SeaField.of | 4% SableSubLevelHandler.processSubLevels | 4% GerstnerOcean.regionalSample | 4% GerstnerOcean.sampleRest | 4% EventHooks.fireLevelTickPost
