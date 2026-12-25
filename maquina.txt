@@ -1,5 +1,5 @@
-Mem:           15982       11557         261          52        4560        4424
- 09:49:21 up 8 min,  0 users,  load average: 9.04, 6.15, 2.83
-[09:48:51] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class net.minecraft.client.renderer.SpriteCoordinateExpander does not support optimized vertex writing code paths, which may cause reduced rendering performance
-[09:48:54] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 7234 advancements
-[09:49:07] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2305ms or 46 ticks behind
+Mem:           15982       11615         199          52        4564        4366
+ 09:49:56 up 9 min,  0 users,  load average: 9.75, 6.65, 3.12
+[09:49:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok comoeu sableseas ship spawn sableseas:galleon 60 -110
+[09:49:52] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 120
+[09:49:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
