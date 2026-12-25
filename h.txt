@@ -36,3 +36,27 @@ foto col3
 pose k=17590,190,17,0,89,70
 espera 40
 foto col4
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+op time set 12300
+vai 17590 90 16
+espera 20
+pronto 8 120
+ator Ana nasce 17586 chao 16 -90 d136fd15
+ator Beto nasce 17594 chao 16 90 d1c93fbc
+ator Ana imortal 1
+ator Beto imortal 1
+ator Ana kit santoryu
+ator Beto kit enxada
+espera 20
+ator Ana estilo simple
+ator Beto estilo simple
+espera 60
+pose orb=60,7,1.6,50 alvo=Ana|Beto
+espera 60
+foto duelo1
+em -6 ator Ana estilo awakened
+grava nome=despertar_santoryu q=168 borrao=2 aquece=20 orb=25,4.2,-.9,58;-20,6.5,.2,50 alvo=Ana quadro=.5,.55,.5,.6 curva=leve mais=0,.2,0
+espera 5
