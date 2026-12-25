@@ -1,5 +1,5 @@
-Mem:           15982       12474         215          52        3690        3507
- 09:47:29 up 6 min,  0 users,  load average: 8.49, 4.59, 1.91
-[09:47:29] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: exposed_copper_bulb:lit=true
-[09:47:29] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_copper_bulb:lit=true
-[09:47:29] [Render thread/WARN] [Iris/]: Failed to parse an ResourceLocation in item.properties for the key item.10061: state properties are currently not supported: waxed_exposed_copper_bulb:lit=true
+Mem:           15982       12678         234          52        3466        3303
+ 09:48:01 up 7 min,  0 users,  load average: 7.62, 4.76, 2.06
+[09:47:45] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[09:47:45] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+[09:47:45] [Thread-49/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
