@@ -1,5 +1,5 @@
-Mem:           15983       11876         307          52        4195        4106
- 11:14:37 up 7 min,  0 users,  load average: 8.56, 4.88, 2.13
-[11:14:32] [Thread-52/ERROR] [EMI/]: [EMI] Recipe chisel:magenta_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[11:14:32] [Thread-52/ERROR] [EMI/]: [EMI] Recipe chisel:orange_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
-[11:14:32] [Thread-52/ERROR] [EMI/]: [EMI] Recipe chisel:pink_concrete not present in recipe manager. Consider prefixing its path with '/' if it is synthetic.
+Mem:           15983       11879         297          52        4203        4103
+ 11:15:12 up 8 min,  0 users,  load average: 9.38, 5.50, 2.44
+[11:15:03] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: 1545, 33, 1472)
+[11:15:03] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 1545, 33, 1458)
+[11:15:03] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 1538, 33, 1463)
