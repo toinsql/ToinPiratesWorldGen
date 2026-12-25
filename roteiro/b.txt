@@ -85,3 +85,8 @@ comoeu sableseas ship spawn sableseas:galleon 60 90
 espera 80
 navios
 foto g4
+estado
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 60
+navios
+foto g5
