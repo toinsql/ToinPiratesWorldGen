@@ -27,3 +27,10 @@ Quem administra escolhe, para todos do servidor: no menu de pausa ("Telas finais
 | `FbCastHull` | Na versão gravada, a forma do mesmo navio, sem cor, para o timão, o mastro e as grades taparem as pessoas |
 
 A abertura é sempre o clipe. Enquanto ela toca, a câmera passa por trás por cada cena que vai aparecer, até o navio estar montado; se o computador não der conta a tempo, seguem as gravadas só naquele jogo. Se não houver mar carregado por perto, ou se algo falhar, seguem as cenas gravadas. Na troca de cena, a que sai continua inteira na tela, com as pessoas, enquanto a próxima entra por cima.
+
+Com "no jogo" escolhido, vale para computador fraco também. As gravadas entram sozinhas, só naquele computador, em dois casos:
+
+1. O navio não monta durante a abertura, que ainda espera até 5 segundos a mais por ele.
+2. Uma cena passa com menos de 12 quadros por segundo: a próxima já vai gravada.
+
+Nas gravadas o mundo por trás não é desenhado.

@@ -23,6 +23,7 @@ final class FbRemoteQa {
     private FbRemoteQa() {}
 
     /** Fotografa a pilha do servidor 40 vezes por segundo e diz onde ele gasta o tempo. */
+    private static long counted, since;
     private static void profile(int seconds) {
         var server = Minecraft.getInstance().getSingleplayerServer();
         if (server == null) return;
@@ -165,6 +166,8 @@ final class FbRemoteQa {
             case "tecla" -> { var p = v.split(" "); if (v.equals("key.attack 1")) mc.mouseHandler.grabMouse(); for (KeyMapping k : mc.options.keyMappings) if (k.getName().equals(p[0])) { if (p.length > 1) k.setDown(p[1].equals("1")); else KeyMapping.click(k.getKey()); } }
             case "pegadas" -> log(FbFx.steps() + "; eu em " + mc.player.position() + " no chao " + mc.player.onGround() + " tela " + mc.screen);
             case "fecha" -> { if (mc.screen != null) mc.screen.onClose(); }
+            case "quadros" -> { long n = System.nanoTime(); log(String.format(java.util.Locale.ROOT, "quadros %s %.2f por segundo", v, (FbKingsClient.DRAWN - counted) * 1e9 / (n - since))); counted = FbKingsClient.DRAWN; since = n; }
+            case "paciencia" -> FbKingsClient.patience = Integer.parseInt(v.trim());
             case "pausa" -> mc.setScreen(new FbPauseScreen());
             case "opcoes" -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options));
             case "tela" -> log("tela " + mc.screen + (mc.screen == null ? "" : " " + mc.screen.getTitle().getString()));

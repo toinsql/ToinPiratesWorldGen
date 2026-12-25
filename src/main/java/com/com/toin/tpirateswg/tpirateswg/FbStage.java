@@ -85,8 +85,8 @@ final class FbStage {
     private static void why(String s) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final dentro do jogo: {}", s); }
 
     private static BlockPos place(ClientLevel l, BlockPos me, int sx, int sz, int far) {
-        int y = l.getSeaLevel() - DRAFT; BlockPos best = null; double least = 1500;
-        for (int r = 40; r <= Math.max(56, far - 40) && r <= 112; r += 8) for (int k = 0; k < 16; k++) {
+        int y = l.getSeaLevel() - DRAFT; BlockPos best = null; double least = 4500;
+        for (int r = 32; r <= Math.max(64, far - 40) && r <= 112; r += 8) for (int k = 0; k < 16; k++) {
             int x = me.getX() + (int) (r * Math.cos(k * Math.PI / 8)) - sx / 2, z = me.getZ() + (int) (r * Math.sin(k * Math.PI / 8)) - sz / 2;
             double cost = r * .15; boolean loaded = true;
             // Conta o que ha acima do mar no lugar do navio e, valendo menos, no horizonte que as cameras mostram.
@@ -127,6 +127,16 @@ final class FbStage {
         var draw = Minecraft.getInstance().levelRenderer; if (!waited && !draw.hasRenderedAllSections()) return false;
         for (var a : here) { var s = a.spot(); if (!draw.isSectionCompiled(base.offset(Mth.floor(s.x()), Mth.floor(s.y()) - 1, Mth.floor(s.z())))) return false; }
         return true;
+    }
+
+    /** Para entender um navio que demora: o que ja foi montado e a fila de quem monta. */
+    static String state(List<FbCast.Actor> here) {
+        var draw = Minecraft.getInstance().levelRenderer; var o = new StringBuilder("fila vazia " + draw.hasRenderedAllSections());
+        for (var a : here) { var s = a.spot(); var p = base.offset(Mth.floor(s.x()), Mth.floor(s.y()) - 1, Mth.floor(s.z())); o.append(" | ").append(p.toShortString()).append(' ').append(where.getBlockState(p).getBlock()).append(" montado ").append(draw.isSectionCompiled(p)).append(" carregado ").append(where.getChunkSource().hasChunk(p.getX() >> 4, p.getZ() >> 4)); }
+        int yes = 0, all = 0; for (var p : BlockPos.betweenClosed(base, base.offset(12, 29, 46))) if ((p.getX() & 15) == 8 && (p.getY() & 15) == 8 && (p.getZ() & 15) == 8) { all++; if (draw.isSectionCompiled(p)) yes++; }
+        o.append(" | pedacos ").append(yes).append('/').append(all).append(" camera ").append(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
+        try { var w = Class.forName("net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer").getMethod("instance").invoke(null); o.append(" | ").append(w.getClass().getMethod("getDebugStrings").invoke(w)); } catch (ReflectiveOperationException | LinkageError e) { o.append(" | sem sodium"); }
+        return o.toString();
     }
 
     // ---- Luz -------------------------------------------------------------------------------------------------------------------------

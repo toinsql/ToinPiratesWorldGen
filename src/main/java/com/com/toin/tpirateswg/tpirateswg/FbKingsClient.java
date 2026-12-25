@@ -69,7 +69,7 @@ final class FbKingsClient {
                 try { d = doll(mc, id, c.getString("n"), info == null ? FbDraw.skin(id) : info.getSkin(), a); } catch (RuntimeException e) { com.mojang.logging.LogUtils.getLogger().warn("[floodborn] sem modelo de {} na tela final: {}", c.getString("n"), e.toString()); }
                 l.add(new King(id, c.getString("n"), a, b, c.getInt("v"), d));
             }
-            shut(); FbCast.load(); kings = l; cast = choose(l); trial = m.getBoolean("e"); live = m.getBoolean("jogo"); t = 0; wait = 0;
+            shut(); FbCast.load(); kings = l; cast = choose(l); trial = m.getBoolean("e"); live = m.getBoolean("jogo"); touring = false; held = 0; tired = false; swap = -1; counted = -1; t = 0; wait = 0;
             mc.setScreen(null);
             FbScore.kings(length());
         });
@@ -150,12 +150,12 @@ final class FbKingsClient {
     private static FbReel reel(int cut) { return REELS.computeIfAbsent(cut, c -> new FbReel(set(c).file, set(c).loop)); }
 
     /** A cena tapa a tela inteira: o mundo por tras nao precisa ser desenhado. Volta um pouco antes do fim, para estar pronto. */
-    static boolean covers() { return t > 2 && (!live || t < OPEN - EARLY) && t < length() - FADE - 20 && REELS.values().stream().anyMatch(FbReel::live); }
+    static boolean covers() { return t > 2 && (!live || t < OPEN && !FbStage.ready()) && t < length() - FADE - 20 && REELS.values().stream().anyMatch(FbReel::live); }
 
     private static void film(GuiGraphics g, int w, int h, float now, float a) {
         int cut = 0; while (cut + 1 < cuts() && now >= begins(cut + 1)) cut++;
         int last = cut; REELS.entrySet().removeIf(e -> { if (e.getKey() >= last - (now < begins(last) + BLEND ? 1 : 0)) return false; e.getValue().close(); return true; });
-        if (!live && cut + 1 < cuts() && now > begins(cut + 1) - READY) reel(cut + 1).warm();
+        if ((!live || tired) && cut + 1 < cuts() && now > begins(cut + 1) - READY) reel(cut + 1).warm();
         float in = cut == 0 ? 1 : FbDraw.ease((now - begins(cut)) / BLEND);
         if (live && cut > 0) {
             // O mundo ja esta desenhado por baixo; a cena que sai vem por cima e some.
@@ -166,13 +166,14 @@ final class FbKingsClient {
             FbDraw.image(g, "vinheta", 0, 0, w, h, 0, .3f * a); return;
         }
         // Cada cena leva junto as pessoas dela: a que sai continua inteira por baixo enquanto a outra entra por cima.
+        if (cut > 0 && in < 1 && cut == swap) { if (!roll(g, w, h, cut, now, a)) FbDraw.image(g, "menu_mar", 0, 0, w, h, 0xFFFFFF, a); people(g, cut, now, a); FbStage.last(g, w, h, a * (1 - in)); FbDraw.image(g, "vinheta", 0, 0, w, h, 0, .3f * a); return; }
         if (cut > 0 && in < 1) { roll(g, w, h, cut - 1, now, a); people(g, cut - 1, now, a); }
         if (!roll(g, w, h, cut, now, a * in) && in >= 1) FbDraw.image(g, "menu_mar", 0, 0, w, h, 0xFFFFFF, a);
         people(g, cut, now, a * in);
         FbDraw.image(g, "vinheta", 0, 0, w, h, 0, .3f * a);
     }
     private static boolean roll(GuiGraphics g, int w, int h, int cut, float now, float a) {
-        var r = reel(cut); float age = Math.max(0, now - begins(cut));
+        var r = reel(cut); float age = Math.max(0, now - begins(cut)) + (cut == 0 ? held : 0);
         r.draw(g, age / 20, set(cut).loop ? near() + .05f * FbDraw.ease(age / GROUP) : 1, 1, a);
         return r.live() && !r.failed();
     }
@@ -183,36 +184,60 @@ final class FbKingsClient {
     // ---- Dentro do jogo ----------------------------------------------------------------------------------------------------------------
 
     /** O mundo volta a ser desenhado um pouco antes da primeira cena, para o navio ja estar montado quando a abertura acabar. */
-    private static final int EARLY = 110, SURE = 28;
+    private static final int SURE = 28, WAIT = 100;
     /** Enquanto a abertura toca, a camera passa por tras em cada cena que vai aparecer, para o jogo montar o navio antes. */
-    private static final List<Integer> TOUR = new java.util.ArrayList<>(); private static int stop, stayed, frames;
+    private static final List<Integer> TOUR = new java.util.ArrayList<>(); private static int stop, stayed, frames, held;
+    // Cada computador mede a si mesmo: se desenhar o navio pesa, ele passa sozinho para as cenas gravadas, sem ninguem mexer em nada.
+    private static final int HARD = 12; private static long since, last; private static int drawn, counted = -1, swap = -1; private static boolean tired;
+    private static void count(int part) {
+        long now = System.nanoTime(); if (part != counted) { counted = part; since = now; drawn = 0; }
+        // Uma parada isolada (coleta de memoria, disco) nao conta como computador fraco.
+        else if (now - last > 400_000_000L && drawn > 20) since += now - last - 50_000_000L;
+        else drawn++;
+        last = now;
+    }
+    /** Quadros desenhados desde que o jogo abriu, para os testes medirem. */
+    static long DRAWN;
+    private static float speed() { long d = last - since; return drawn < 3 || d <= 0 ? 0 : drawn * 1e9f / d; }
+    private static void judge() {
+        if (t < OPEN) return;
+        int c = cut(t); if (c + 1 < cuts() && t == begins(c + 1) - READY - 4) com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final: cena {} a {} quadros por segundo", set(c).file, speed());
+        if (patience > 0) return; if (!tired && c + 1 < cuts() && t == begins(c + 1) - READY - 4 && counted == c && speed() < HARD) { tired = true; com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final: {} quadros por segundo; a proxima cena vai gravada", Math.round(speed())); }
+        if (tired && c > 0 && t == begins(c)) { live = false; swap = c; FbStage.clear(); }
+    }
+    /** So nos testes, em maquina sem placa de video: quantos tiques a abertura pode esperar o navio montar. */
+    static int patience;
+    private static boolean touring;
     private static void tour() {
-        if (t == OPEN - EARLY) { TOUR.clear(); stop = stayed = frames = 0; var seen = new java.util.HashSet<String>(); for (int c = 1; c < cuts(); c++) if (seen.add(set(c).file)) TOUR.add(c); }
-        if (t < OPEN - EARLY || t > OPEN - SURE || !FbStage.ready()) return;
+        if (t > OPEN - SURE || !FbStage.ready()) return;
+        if (!touring) { touring = true; TOUR.clear(); stop = stayed = frames = 0; var seen = new java.util.HashSet<String>(); for (int c = 1; c < cuts(); c++) if (seen.add(set(c).file)) TOUR.add(c); }
         if (stop < TOUR.size()) { stayed++; if (FbStage.built(actors(TOUR.get(stop)), stayed >= 12 && frames >= 12) && frames >= 4) { stop++; stayed = frames = 0; } }
-        // O computador nao deu conta de montar tudo a tempo: melhor a cena gravada que um navio pela metade.
-        if (t == OPEN - SURE && stop < TOUR.size()) { live = false; FbStage.close(); com.mojang.logging.LogUtils.getLogger().info("[floodborn] tela final: o navio montou {} de {} cenas a tempo; seguem as gravadas", stop, TOUR.size()); }
-        else if (t == OPEN - SURE) com.mojang.logging.LogUtils.getLogger().info("[floodborn] tela final: navio pronto em {} cenas", stop);
+        if (t != OPEN - SURE) return;
+        // Computador fraco demora mais para montar: a abertura espera um pouco por ele.
+        if (stop < TOUR.size() && held < Math.max(WAIT, patience)) { if (held % 40 == 0) com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final: espera {} cena {}: {}", held, set(TOUR.get(stop)).file, FbStage.state(actors(TOUR.get(stop)))); held++; t--; return; }
+        // Nem assim: melhor a cena gravada que um navio pela metade.
+        if (stop < TOUR.size()) { live = false; FbStage.close(); }
+        com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final: navio montado em {} de {} cenas, espera {}{}", stop, TOUR.size(), held, live ? "" : "; seguem as gravadas");
     }
     /** A cena que a camera ve: antes da hora, a que esta sendo montada. */
     private static int view(float now) { return now < OPEN && stop < TOUR.size() ? TOUR.get(stop) : Math.max(1, cut(now)); }
     private static void stage() {
         // Quem acabou de voltar dos ceus ainda esta recebendo o mar: tenta algumas vezes durante a abertura.
-        if (!FbStage.up() && t < OPEN - EARLY && t % 10 == 3) FbStage.raise();
-        if (!FbStage.up() && t == OPEN - EARLY) live = false;
-        FbStage.tick(); if (live && FbStage.up()) tour();
+        if (!FbStage.up() && t <= OPEN - SURE && (t + held) % 10 == 3) FbStage.raise();
+        if (!FbStage.up() && t == OPEN - SURE) { if (held++ < Math.max(WAIT, patience)) t--; else live = false; }
+        FbStage.tick(); if (live && FbStage.up()) tour(); if (live && FbStage.up()) judge();
         if (t == length() - FADE + 1) FbStage.clear();
     }
     private static float[] lens(float now) { int c = view(now); return FbStage.path(set(c).file, Math.max(0, now - begins(c)) / 20, set(c).loop); }
-    private static boolean onStage(float now) { return live && FbStage.up() && now > OPEN - EARLY && now < length() - FADE; }
+    private static boolean onStage(float now) { return live && FbStage.up() && (touring || now >= OPEN) && now < length() - FADE; }
     /** Chamado pela camera do jogo, antes de o quadro ser desenhado. */
     static SmpTalkClient.Shot shot(float partial) {
         float now = t + partial; if (t < 0 || !onStage(now)) return null;
         var c = lens(now); if (c == null) return null; return FbStage.shot(c);
     }
     @SubscribeEvent static void before(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre e) {
-        float now = t + e.getPartialTick().getGameTimeDeltaPartialTick(true); if (t < 0 || !onStage(now)) return;
-        int c = view(now); if (now < OPEN) frames++;
+        DRAWN++; float now = t + e.getPartialTick().getGameTimeDeltaPartialTick(true); if (t < 0 || !onStage(now)) return;
+        int c = view(now); if (now < OPEN) frames++; if (now >= OPEN) count(cut(now));
         try { FbStage.light(set(c).file); FbStage.people(actors(c), kings.stream().map(King::doll).toList(), set(c).file, now); }
         catch (RuntimeException x) { live = false; FbStage.close(); com.mojang.logging.LogUtils.getLogger().warn("[floodborn] tela final dentro do jogo falhou; seguem as cenas gravadas", x); }
     }
