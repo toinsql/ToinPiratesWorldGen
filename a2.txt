@@ -95,3 +95,4 @@ grava nome=rei_breu_2 q=150 borrao=2 aquece=20 orb=75,42,2.5,54;52,34,4,54 alvo=
 navios
 comoeu sableseas giant remove
 espera 10
+corta
