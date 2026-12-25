@@ -52,3 +52,26 @@ foto pesca3
 espera 200
 foto pesca4
 bichos
+fecha
+hud 0
+op clear Toin
+op give Toin minecraft:fishing_rod[enchantments={levels:{"minecraft:lure":3}}]
+espera 20
+slot 0
+espera 20
+tecla key.use
+espera 60
+pose orb=60,4,.6,50 alvo=eu
+espera 20
+foto pesca5
+espera 300
+foto pesca6
+espera 200
+pose orb=60,4,.6,50 alvo=eu tela=2
+espera 20
+foto pesca7
+espera 100
+foto pesca8
+espera 100
+foto pesca9
+bichos
