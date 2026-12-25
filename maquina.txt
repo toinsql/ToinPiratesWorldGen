@@ -1,5 +1,5 @@
-Mem:           15700       12631         279          52        3175        3069
- 10:00:33 up 13 min,  0 users,  load average: 6.51, 5.31, 2.63
-[10:00:00] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 144/216
-[10:00:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 168/216
-[10:00:25] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 192/216
+Mem:           15700       12662        1098          52        2319        3037
+ 10:01:51 up 14 min,  0 users,  load average: 7.41, 6.00, 3.09
+[10:01:39] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:movement_speed'
+[10:01:39] [worldgen/WARN] [minecraft/AttributeMap]: Ignoring unknown attribute 'minecraft:follow_range'
+[10:01:50] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 72/132
