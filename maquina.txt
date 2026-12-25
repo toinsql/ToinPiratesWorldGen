@@ -1,5 +1,5 @@
-Mem:           15983       13261         325          52        2790        2721
- 10:11:59 up 8 min,  0 users,  load average: 7.54, 6.20, 3.01
-[10:11:29] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 24/134
-[10:11:44] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 48/134
+Mem:           15983       13280         202          52        2893        2702
+ 10:12:34 up 9 min,  0 users,  load average: 6.97, 6.19, 3.11
 [10:11:59] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 72/134
+[10:12:13] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 96/134
+[10:12:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 120/134
