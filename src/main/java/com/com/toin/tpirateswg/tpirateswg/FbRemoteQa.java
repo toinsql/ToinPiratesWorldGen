@@ -141,7 +141,7 @@ final class FbRemoteQa {
             case "cego" -> mc.noRender = v.equals("1");
             // pronto [chunks] [limite]: espera o mundo em volta chegar e o desenho dele terminar. Enquanto falta chao, nao desenha nada.
             case "pronto" -> { var a = v.trim().split("\\s+"); int r = v.isBlank() ? mc.options.getEffectiveRenderDistance() - 1 : Integer.parseInt(a[0]); long end = System.nanoTime() + (a.length > 1 ? Long.parseLong(a[1]) : 420) * 1_000_000_000L; int[] calm = {0}; quick = true; until = () -> {
-                int cx = mc.player.getBlockX() >> 4, cz = mc.player.getBlockZ() >> 4, miss = 0; for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) if (x * x + z * z <= r * r && !mc.level.hasChunk(cx + x, cz + z)) miss++;
+                int cx = mc.player.getBlockX() >> 4, cz = mc.player.getBlockZ() >> 4, miss = 0; for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) if (x * x + z * z <= r * r && mc.level.getChunkSource().getChunk(cx + x, cz + z, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, false) == null) miss++;
                 held = 0; boolean late = System.nanoTime() > end; mc.noRender = miss > 0 && !late; if (late) { log("pronto desistiu, faltam " + miss); return true; } if (miss > 0) { calm[0] = 0; return false; }
                 boolean drawn; try { var w = Class.forName("net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer"); drawn = (Boolean) w.getMethod("isTerrainRenderComplete").invoke(w.getMethod("instance").invoke(null)); } catch (ReflectiveOperationException x) { drawn = true; }
                 calm[0] = drawn ? calm[0] + 1 : 0; return calm[0] > 12; }; }
@@ -172,7 +172,7 @@ final class FbRemoteQa {
             case "eu" -> log("eu " + mc.player.position() + " olhando " + mc.player.getYRot() + " " + mc.player.getXRot() + " bioma " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName() + " hora " + mc.level.getDayTime() % 24000 + " fps " + mc.getFps());
             case "vai" -> { var p = v.split(" "); var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.teleportTo(me.serverLevel(), Double.parseDouble(p[0]), Double.parseDouble(p[1]), Double.parseDouble(p[2]), 0, 0); }); }
             // Conta tiques dos dois lados: com o servidor atrasado, espera ele tambem.
-            case "espera" -> { int n = Integer.parseInt(v); var s = mc.getSingleplayerServer(); if (s == null || mc.level == null) { wait = n; } else { int from = s.getTickCount(); int[] mine = {0}; long end = System.nanoTime() + 240_000_000_000L; quick = true; until = () -> { held = 0; return ++mine[0] >= n && s.getTickCount() - from >= n || System.nanoTime() > end; }; } }
+            case "espera" -> { int n = Integer.parseInt(v); var s = mc.getSingleplayerServer(); if (s == null || mc.level == null) { wait = n; } else { int from = s.getTickCount(); int[] mine = {0}; long end = System.nanoTime() + 150_000_000_000L; quick = true; until = () -> { held = 0; if (mc.isPaused() && mc.screen != null) { log("pausado por " + mc.screen); mc.setScreen(null); } return ++mine[0] >= n && s.getTickCount() - from >= n || System.nanoTime() > end; }; } }
             // Servidor dedicado: cria ou digita a senha de teste, como a pessoa faria. So existe com o roteiro ligado.
             case "senha" -> {
                 if (!(mc.screen instanceof FbLoginScreen s)) { if (asked++ < 40) { TODO.addFirst(op); wait = 10; pass(mc); } return; } // o servidor lembra de quem acabou de sair
