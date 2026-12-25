@@ -98,3 +98,5 @@
 [10:00:12] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.8 s | 100% IntegratedServer.tickServer | 96% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% SubLevelPhysicsSystem.tick | 3% SubLevelContainer.tick | 3% ReferenceArrayList.forEach | 3% RapierPhysicsPipeline.physicsTick | 3% Rapier3D.step | 3% ServerLevel.handler$hol000$sable$tickPlotContainer | 3% ServerSubLevelContainer.tick | 3% ServerLevel.tick | 3% SubLevelPhysicsSystem.tickPipelinePhysics
 [10:00:26] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora 144/192
 [10:00:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme aurora 168/192
+[10:00:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | navio 44763d4e em 1238.2 62.9 1321.0 norte dele aponta 34 caixa BoundingBox3i{minX=20481027, minY=198, minZ=20485115, maxX=20481037, maxY=217, maxZ=20485140} dista 71
+[10:00:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok navios 
