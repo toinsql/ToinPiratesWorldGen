@@ -4,8 +4,11 @@ Desde 25/12/2026 as telas finais são cenas gravadas dentro do jogo, com o Photo
 
 | Peça | O que faz |
 |---|---|
-| `assets/tpirateswg/cenas/*.m1v` | As seis cenas: `aurora` (abertura), `proa`, `leme`, `mastro`, `conves` (uma por pessoa, em rodízio) e `reis` (o grupo, em laço). MPEG-1, 1280x720, 24 quadros por segundo |
-| `assets/tpirateswg/cenas/*.txt` | Onde cada pessoa pisa no convés, quadro a quadro: x, y e tamanho de um bloco na tela |
+| `assets/tpirateswg/cenas/*.m1v` | As sete cenas: `aurora` (abertura), `proa`, `leme`, `canhao`, `mastro` (uma por pessoa, pela função) e o fundo da foto, em laço: `reis` (até 7) ou `frota` (8 ou mais). MPEG-1, 1280x720, 24 quadros por segundo |
+| `assets/tpirateswg/cenas/<cena>.txt` | A câmera de cada quadro, em blocos do navio: olho, frente, cima, abertura e direção do sol |
+| `assets/tpirateswg/cenas/elenco.txt` | Onde cada pessoa fica, para onde olha, a pose e a luz da cena. `foto1` a `foto15` são os arranjos da foto por quantidade de gente; `fotao` cobre mais de quinze |
+| `FbCast` | Desenha as pessoas com a mesma câmera da gravação, com sombra no convés e escondidas pelo que está na frente |
+| `tools/filme/elenco.py` | Refaz os arranjos de 8 a 15 |
 | `FbReelCodec` | Abre os quadros em Java puro, sem biblioteca de fora |
 | `FbReel` | Outra linha de execução abre 4 quadros à frente; a placa guarda só dois. Entre um quadro e outro a imagem é misturada, então anda liso a 60 |
 | `FbKingsClient` | A ordem das cenas, os textos e as pessoas (únicas coisas desenhadas na hora, por causa da skin de quem venceu) |
