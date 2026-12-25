@@ -48,3 +48,30 @@ pronto 10 90
 foto esp6
 acha torii
 bichos
+ator Kai nasce 35342 chao 4345 180 e1a6d5aa
+ator Kai imortal 1
+ator Kai kit kungfu
+espera 10
+ator Kai estilo common
+vai 35342 125 4345
+espera 20
+pronto 9 60
+chao 35342 4345 3 10
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+op time set 11300
+pose orb=30,6,1.2,55 alvo=Kai
+espera 100
+foto kai1
+pose orb=200,6,1.2,55 alvo=Kai
+espera 60
+foto kai2
+em 0 ator Kai estilo awakened
+grava nome=despertar_kungfu q=168 borrao=2 aquece=20 orb=30,4,-.6,60;-20,6.5,.5,54 alvo=Kai quadro=.5,.62 curva=leve mais=0,.2,0
+espera 40
+em 2 ator Kai golpe kungfu 1
+em 60 ator Kai golpe kungfu 2
+em 90 ator Kai golpe kungfu 3
+grava nome=golpes_kungfu q=144 borrao=2 aquece=12 orb=60,6,.2,58;110,7,1,54 alvo=Kai quadro=.5,.62 curva=leve
