@@ -1,5 +1,5 @@
-Mem:           15983       12032         177          52        4171        3950
- 11:17:38 up 10 min,  0 users,  load average: 7.60, 6.65, 3.34
-[11:17:25] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.9 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
-[11:17:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 24/142
-[11:17:31] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.8 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+Mem:           15983       12064         176          52        4139        3918
+ 11:18:17 up 11 min,  0 users,  load average: 7.09, 6.68, 3.50
+[11:18:05] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.6 s | 100% IntegratedServer.tickServer | 95% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% SubLevelPhysicsSystem.tick | 4% SubLevelContainer.tick | 4% ReferenceArrayList.forEach | 4% Rapier3D.tick 
+[11:18:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme mastro 72/142
+[11:18:14] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.5 s | 100% IntegratedServer.tickServer | 95% EventBus.post | 95% EventHooks.fireServerTickPre | 95% FbTake.serve | 4% SubLevelPhysicsSystem.tick | 4% SubLevelContainer.tick | 4% ReferenceArrayList.forEach | 4% Rapier3D.tick 
