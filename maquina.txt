@@ -1,5 +1,5 @@
-Mem:           15982       11786         207          53        4386        4195
- 09:52:25 up 11 min,  0 users,  load average: 6.77, 7.12, 3.87
-[09:51:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok pose base=navio de=2.6,9.3,35.2,-150,2,65
-[09:51:55] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 12
-[09:51:56] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok foto a6
+Mem:           15982       11776         215          53        4388        4205
+ 09:53:02 up 12 min,  0 users,  load average: 6.15, 6.93, 3.93
+[09:52:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[09:52:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok fecha 
+[09:52:40] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 400
