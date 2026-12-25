@@ -1,5 +1,5 @@
-Mem:           15983       11879         297          52        4203        4103
- 11:15:12 up 8 min,  0 users,  load average: 9.38, 5.50, 2.44
-[11:15:03] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: 1545, 33, 1472)
-[11:15:03] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_1_pool (Jigsaw block location: 1545, 33, 1458)
-[11:15:03] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_4_pool (Jigsaw block location: 1538, 33, 1463)
+Mem:           15983       11848         325          52        4205        4134
+ 11:15:46 up 8 min,  0 users,  load average: 9.47, 5.96, 2.71
+[11:15:42] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 100
+[11:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Galeão do tesouro com 20 tripulantes a 60 blocos]
+[11:15:46] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2008ms or 40 ticks behind
