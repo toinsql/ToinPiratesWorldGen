@@ -381,6 +381,8 @@ final class FbRemoteQa {
                 n.put("aldeoes", level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, me.getBoundingBox().inflate(150)).size()); n.put("sem_saque", empty); n.put("com_saque", full); log("conta " + n + " pequenos " + SmpTiny.DONE);
             }); }
             case "trava" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { try { Thread.sleep(Integer.parseInt(v)); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }); }
+            // Salva e volta ao menu, como quem fecha o mundo.
+            case "fora" -> { wait = 60; mc.tell(() -> { if (mc.level != null) mc.level.disconnect(); mc.disconnect(new FbMenuScreen()); }); }
             case "sai" -> mc.stop();
             default -> log("ordem desconhecida " + op);
         }
