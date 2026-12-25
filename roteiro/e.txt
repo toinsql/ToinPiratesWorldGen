@@ -30,3 +30,10 @@ espera 200
 navios
 grava nome=t1 q=24 fps=24 aquece=12 base=navio de=30,14,-20,28,2,50 ate=28,13,-19,28,2,50 pontos=5,11,42;5,10,9
 espera 10
+vai 1750 90 1500
+espera 500
+comoeu sableseas ship spawn sableseas:galleon 60 90
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+op execute at Dev run kill @e[type=item,distance=..150]
+navios
