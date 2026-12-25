@@ -1,5 +1,5 @@
-Mem:           15700       11741         903          50        3442        3959
- 14:06:17 up 5 min,  0 users,  load average: 8.14, 3.31, 1.29
-[14:06:14] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 12, from 10
-[14:06:14] [Server thread/INFO] [minecraft/MinecraftServer]: Você definiu o tempo para 6000 tiques
-[14:06:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Você definiu o tempo para 6000 tiques]
+Mem:           15700       11683         949          51        3455        4017
+ 14:06:51 up 5 min,  0 users,  load average: 9.86, 4.30, 1.70
+[14:06:43] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_2_pool (Jigsaw block location: 150, 33, 816)
+[14:06:43] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_additions_3_pool (Jigsaw block location: 144, 33, 809)
+[14:06:43] [worldgen/WARN] [lithostitched/]: Couldn't find template pool reference: minecraft:seadwellers_fish_pool (Jigsaw block location: 156, 42, 789)
