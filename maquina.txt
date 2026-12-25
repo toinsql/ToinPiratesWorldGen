@@ -1,5 +1,5 @@
-Mem:           15983       12927         825          33        2600        3055
- 09:49:04 up 16 min,  0 users,  load average: 5.81, 6.53, 4.44
-[09:48:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 120/216
-[09:48:45] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 144/216
-[09:49:01] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme reis 168/216
+Mem:           15983       12981        1225          35        2146        3001
+ 09:50:10 up 17 min,  0 users,  load average: 7.09, 6.66, 4.62
+[09:50:04] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.8 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 96% EventHooks.fireServerTickPre | 96% FbTake.serve | 3% ConsumerEventHandler.invoke | 3% SableSeasMod.onLevelTick | 3% EventHooks.fireLevelTickPost | 3% Navigati
+[09:50:08] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 3.3 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 98% EventHooks.fireServerTickPre | 98% FbTake.serve | 1% ConsumerEventHandler.invoke | 1% SeaField.solve | 1% ServerChunkCache.handler$hck000$tpirateswg$really | 
+[09:50:09] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 1.7 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
