@@ -83,5 +83,7 @@ espera 130
 em 0 ator Nix estilo awakened
 grava nome=despertar_materia q=180 borrao=2 aquece=20 orb=28,4,-.5,60;-20,7,.6,54 alvo=Nix mais=0,.3,0 quadro=.5,.62 curva=leve mao=.4
 espera 40
+op execute as Nix run fightingarts debug reset
+espera 10
 em 2 ator Nix golpe materia 7
 grava nome=golpe_materia q=156 borrao=2 aquece=20 orb=160,8,1.5,58;120,11,3,56 alvo=Nix quadro=.5,.65 curva=leve mao=.4

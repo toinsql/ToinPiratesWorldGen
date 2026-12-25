@@ -51,3 +51,34 @@ em 4 ator Lia golpe santoryu 3
 em 26 ator Ravi guarda 1
 em 90 ator Ravi guarda 0
 grava nome=duelo_vendaval_sol q=138 borrao=3 aquece=16 k=17584,66.6,16,0,0,54;17586,67.4,18.5,0,0,50 alvo=Lia|Ravi quadro=.5,.62 curva=leve mao=.6
+ator Ravi lugar 17590 chao 4 0
+ator Lia lugar 17590 chao 12 180
+ator Lia olha Ravi
+ator Ravi olha Lia
+ator Lia estilo awakened
+ator Ravi estilo awakened
+espera 200
+op execute as Lia run fightingarts debug reset
+op execute as Ravi run fightingarts debug reset
+op time set 9000
+espera 20
+em 2 ator Lia golpe santoryu 3
+em 6 ator Ravi golpe enxada 2
+em 40 ator Lia basico
+em 46 ator Ravi basico
+em 54 ator Lia basico
+em 60 ator Ravi golpe enxada 4
+em 74 ator Lia golpe santoryu 2
+em 96 ator Ravi basico
+grava nome=duelo_despertos_giro q=156 borrao=3 aquece=16 orb=70,12,1.2,54;150,9,.8,52 alvo=Ravi|Lia mais=0,.6,0 quadro=.5,.6 curva=leve mao=.8
+op execute as Lia run fightingarts debug reset
+op execute as Ravi run fightingarts debug reset
+ator Ravi lugar 17590 chao 0 0
+ator Lia lugar 17590 chao 14 180
+ator Lia olha Ravi
+ator Ravi olha Lia
+op time set 11600
+espera 60
+em 2 ator Lia golpe santoryu 7
+em 10 ator Ravi golpe enxada 5
+grava nome=duelo_golpes_finais_por_do_sol q=156 borrao=3 aquece=16 k=17577,67,14,0,0,60;17580,67.6,5,0,0,60 alvo=Ravi|Lia mais=0,1.5,0 quadro=.5,.62 curva=leve mao=.8

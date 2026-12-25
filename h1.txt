@@ -54,3 +54,27 @@ grava nome=despertar_akker q=180 borrao=2 aquece=20 orb=-30,3.6,-.6,62;20,6.5,.4
 espera 60
 em 2 ator Ravi golpe enxada 5
 grava nome=golpe_raizes_akker q=132 borrao=2 aquece=20 orb=150,7,2,56;110,9,3,54 alvo=Ravi quadro=.5,.6 curva=leve
+op execute as Ravi run fightingarts debug reset
+espera 40
+em 2 ator Ravi golpe enxada 5
+grava nome=golpe_raizes_akker_b q=132 borrao=2 aquece=20 orb=150,8,2,56;110,10,3,54 alvo=Ravi mais=0,.6,0 quadro=.5,.6 curva=leve
+ator Ravi some
+op time set 9500
+ator Lia nasce 17590 chao 6 0 bd994672
+ator Lia imortal 1
+ator Lia kit santoryu
+espera 20
+ator Lia estilo common
+espera 130
+ator Lia estilo awakened
+espera 200
+op execute as Lia run fightingarts debug reset
+espera 10
+em 2 ator Lia golpe santoryu 7
+grava nome=golpe_dragao_santoryu_b q=168 borrao=2 aquece=20 orb=215,6,-.4,62;150,11,2,62 alvo=Lia mais=0,1.5,0 quadro=.5,.7 curva=leve mao=.5
+op execute as Lia run fightingarts debug reset
+ator Lia lugar 17590 chao 24 180
+espera 60
+op execute as Lia run fightingarts debug reset
+em 2 ator Lia golpe santoryu 7
+grava nome=golpe_dragao_de_frente q=156 borrao=2 aquece=20 k=17597,67,0,0,0,60;17600,69,4,0,0,60 alvo=Lia mais=0,2,0 quadro=.5,.6 curva=leve mao=.8
