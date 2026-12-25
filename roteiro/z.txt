@@ -12,3 +12,17 @@ espera 100
 fecha
 !mkdir -p cenas
 peso
+!for f in proa leme canhao mastro reis frota; do for e in m1v txt; do curl -sf https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/be8ecd6c749711825f1666350642dd57d36a85a4/src/main/resources/assets/tpirateswg/cenas/$f.$e -o cenas/$f.$e; done; done; curl -sf https://raw.githubusercontent.com/toinsql/ToinPiratesWorldGen/be8ecd6c749711825f1666350642dd57d36a85a4/src/main/resources/assets/tpirateswg/cenas/elenco.txt -o elenco.txt; ls -la cenas elenco.txt
+reis 4
+espera 240
+foto a1
+espera 104
+foto a2
+espera 104
+foto a3
+espera 104
+foto a4
+espera 160
+foto a5
+peso
+espera 350
