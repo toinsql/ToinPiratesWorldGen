@@ -1,5 +1,5 @@
-Mem:           15982        9808         175          51        6394        6173
- 09:31:30 up 3 min,  0 users,  load average: 4.84, 2.05, 0.80
-[09:31:29] [Worker-ResourceReload-0/WARN] [minecraft/SpriteContents]: Unused frames in sprite cataclysm_spellbooks:item/abyssal_upgrade_orb: [4]
-[09:31:30] [Worker-ResourceReload-0/WARN] [minecraft/SpriteLoader]: Texture create_abyss:block/geothermal/geothermal_deepslate with size 35x44 limits mip level from 2 to 0
-[09:31:30] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15982       10942         289          51        5145        5039
+ 09:32:10 up 4 min,  0 users,  load average: 5.05, 2.43, 0.97
+[09:32:07] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 parcool:textures/atlas/parcool_guide_img.png-atlas
+[09:32:07] [Render thread/WARN] [minecraft/ShaderInstance]: Shader moonlight:text_alpha_color could not find uniform named FogShape in the specified shader program.
+[09:32:07] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
