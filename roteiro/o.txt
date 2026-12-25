@@ -1,0 +1,64 @@
+vivo
+cria 20261224
+dentro
+espera 60
+fecha
+espera 10
+fecha
+espera 40
+fecha
+op gamerule sendCommandFeedback false
+op gamerule doDaylightCycle false
+op gamerule doMobSpawning false
+op gamerule doWeatherCycle false
+op gamemode spectator Dev
+op time set 119600
+opcao dist 16
+opcao part 0
+nuvens 1
+hud 0
+vai 1300 90 1300
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+comoeu pirates clima limpo 120
+espera 100
+fecha
+espera 500
+cola 0
+vai 1750 90 1500
+espera 500
+comoeu sableseas ship spawn sableseas:galleon 60 -112
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0.35
+espera 30
+cola 1
+espera 30
+navios
+firme 1
+espera 60
+grava nome=reis7 q=222 fps=24 aquece=24 base=navio curva=reta de=6.4,13.5,44.0,180,4,70 pontos=2.6,11,40;10.4,11,40;2.8,11,38;10.2,11,38;6.5,11,41
+espera 5
+navios
+firme 0
+cola 0
+vai 1300 90 1700
+espera 500
+comoeu sableseas ship spawn sableseas:galleon 60 -72
+espera 100
+op execute at Dev run kill @e[type=!player,distance=..150]
+espera 30
+op execute at Dev run kill @e[type=item,distance=..150]
+velas 0.35
+espera 30
+cola 1
+espera 30
+navios
+firme 1
+espera 60
+grava nome=reis8 q=222 fps=24 aquece=24 base=navio curva=reta de=6.4,13.5,44.0,180,4,70 pontos=2.6,11,40;10.4,11,40;2.8,11,38;10.2,11,38;6.5,11,41
+espera 5
+navios
+firme 0
