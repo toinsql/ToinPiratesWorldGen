@@ -1,5 +1,5 @@
-Mem:           15982        6620        1872          51        7885        9361
- 09:44:28 up 3 min,  0 users,  load average: 3.54, 1.48, 0.57
-[09:44:25] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: mod/punchy:resourcepacks/punchy, vanilla, mod_resources, mod/sodium, mod/almanac, mod/sodium_extra, mod/parcool_compat_addon, mod/openpartiesandclaims, mod/playeranimator, mod/aeronautics_bundled, mod/a
-[09:44:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok vivo 
-[09:44:28] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+Mem:           15982        9549         216          52        6612        6432
+ 09:45:06 up 4 min,  0 users,  load average: 5.02, 2.05, 0.79
+[09:45:03] [Worker-ResourceReload-1/WARN] [minecraft/ModelBakery]: Unable to load model: 'minecraft:flag' referenced from: heralds_luna:block/flag_white: java.io.FileNotFoundException: minecraft:models/flag.json
+[09:45:04] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
+[09:45:05] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok cria 20261224
