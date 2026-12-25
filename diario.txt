@@ -104,3 +104,9 @@
 [10:01:50] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 72/132
 [10:02:02] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 96/132
 [10:02:14] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme conves 120/132
+[10:02:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok grava nome=proa q=132 fps=24 aquece=24 base=navio curva=reta de=9.5,12.0,9.6,161,3,68 ate=9.3,11.9,9.0,157,2.5,68 pontos=7,10,5.5;6.2,10,6;7.5,10,6;5.5,10,5
+[10:02:21] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | ok espera 5
+[10:02:31] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.0 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
+[10:02:38] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.2 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 97% EventHooks.fireServerTickPre | 97% FbTake.serve | 2% ConsumerEventHandler.invoke | 2% SmpSeaBands.tick | 2% SableSeasMod.onLevelTick | 2% Long2ObjectOpenHashMap.computeIfAbsent | 2% SmpClimate$Side.swell | 2% RegionalSea.tick | 2% EventHooks.fireLevelTickPost | 2% RegionalSea.handler$hdj000$tpirateswg$local
+[10:02:41] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme proa 0/132
+[10:02:44] [vigia/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | parada de 2.1 s | 100% IntegratedServer.tickServer | 100% EventBus.post | 100% EventHooks.fireServerTickPre | 100% FbTake.serve
