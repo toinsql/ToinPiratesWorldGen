@@ -183,3 +183,15 @@ pose base=navio navio=bf112b64 de=20481042.00,209.00,20483067.00,20.00,8.00,60.0
 espera 12
 foto o4
 op time set 119600
+pose base=navio navio=bf112b64 de=20481032.50,201.40,20483082.50,0.00,-10.00,70.00
+espera 12
+foto p1
+pose base=navio navio=bf112b64 de=20481036.00,202.00,20483075.00,-40.00,-4.00,60.00
+espera 12
+foto p2
+pose base=navio navio=bf112b64 de=20481029.50,201.60,20483088.00,-150.00,0.00,65.00
+espera 12
+foto p3
+pose base=navio navio=bf112b64 de=20481034.60,204.80,20483062.00,8.00,3.00,62.00
+espera 12
+foto p4
