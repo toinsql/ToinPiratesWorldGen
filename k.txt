@@ -24,13 +24,12 @@ vai 8 120 -41
 espera 20
 pronto 11 280
 espera 60
-!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+!printf 'SH_SKYLIGHT=false\nCLOUDS_TEMPORAL_UPSCALING=2\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
 shader photon_v1.4
 espera 40
 nuvens 0
 comoeu pirates clima limpo 120
 op time set 2500
-grava nome=reino_castelo_aereo q=156 borrao=2 aquece=20 orb=28,150,52,46;-12,118,30,46 alvo=2,122,-45 quadro=.5,.55 curva=leve
 op time set 11000
 grava nome=reino_castelo_dourado q=144 borrao=2 aquece=20 k=62,118,52,0,0,58;48,122,26,0,0,54;30,126,14,0,0,54 alvo=4,128,-40 quadro=.5,.5 curva=leve
 op time set 4500

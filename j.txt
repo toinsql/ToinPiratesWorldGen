@@ -29,16 +29,17 @@ ator Kai imortal 1
 espera 20
 op execute at Kai run fill ~-3 ~ ~-3 ~3 ~2 ~3 minecraft:air replace #minecraft:replaceable
 op execute at Kai run fill ~-3 ~ ~-3 ~3 ~2 ~3 minecraft:air replace #minecraft:flowers
-op execute at Kai run fill ~-2 ~ ~-2 ~2 ~1 ~2 minecraft:air replace #minecraft:leaves
+op execute at Kai run fill ~-8 ~ ~-8 ~8 ~40 ~8 minecraft:air replace #minecraft:leaves
+op execute at Kai run fill ~-8 ~ ~-8 ~8 ~40 ~8 minecraft:air replace #minecraft:logs
 ator Kai kit kungfu
 espera 10
 ator Kai estilo common
-!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+!printf 'SH_SKYLIGHT=false\nCLOUDS_TEMPORAL_UPSCALING=2\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
 shader photon_v1.4
 espera 40
 nuvens 0
 comoeu pirates clima limpo 120
-op time set 7600
+op time set 7000
 espera 130
 em 0 ator Kai estilo awakened
 grava nome=despertar_kungfu q=180 borrao=2 aquece=20 orb=30,4,-.5,60;-20,6.5,.4,54 alvo=Kai mais=0,.2,0 quadro=.5,.62 curva=leve mao=.4
@@ -53,7 +54,7 @@ ator Yuna imortal 1
 ator Yuna kit highwood
 espera 10
 ator Yuna estilo common
-op time set 5000
+op time set 6800
 espera 130
 em 0 ator Yuna estilo awakened
 grava nome=despertar_highwood q=180 borrao=2 aquece=20 orb=35,4,-.4,58;-15,6,.4,54 alvo=Yuna mais=0,.2,0 quadro=.5,.62 curva=leve mao=.4
