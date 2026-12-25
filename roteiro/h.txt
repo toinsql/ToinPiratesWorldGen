@@ -58,3 +58,4 @@ pose base=mundo de=1655,68.5,1558,-108,-9,55
 espera 12
 foto b2
 navios
+sai
