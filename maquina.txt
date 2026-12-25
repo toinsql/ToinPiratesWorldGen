@@ -1,5 +1,5 @@
-Mem:           15982        4980        3582          47        7811       11001
- 09:30:18 up 2 min,  0 users,  load average: 2.95, 1.18, 0.44
-[09:30:17] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
-[09:30:17] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.3+5
-[09:30:18] [ForkJoinPool.commonPool-worker-2/WARN] [Iris/]: [Iris Update Check] This version doesn't have an update index, skipping.
+Mem:           15982        5942        2580          51        7854       10039
+ 09:30:51 up 3 min,  0 users,  load average: 3.03, 1.41, 0.55
+[09:30:45] [Render thread/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
+[09:30:46] [Render thread/INFO] [wi.de.vi.VisualHealth/]: Registering Visual Health reload listener
+[09:30:48] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: mod/punchy:resourcepacks/punchy, vanilla, mod_resources, mod/sodium, mod/almanac, mod/sodium_extra, mod/parcool_compat_addon, mod/openpartiesandclaims, mod/playeranimator, mod/aeronautics_bundled, mod/a
