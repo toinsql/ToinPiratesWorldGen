@@ -33,3 +33,18 @@ bichos
 comoeu sableseas giant spawn baleia 90
 espera 100
 bichos
+!printf 'SH_SKYLIGHT=false\nENTITY_SHADOWS=true\nBLOCK_ENTITY_SHADOWS=true\nVL=true\nENVIRONMENT_REFLECTIONS=true\nSHADOW_COLOR=true\nshadowMapResolution=2048\nSHADER_AO=SHADER_AO_GTAO\nVANILLA_SUN=true\nVIGNETTE=false\n' > "shaderpacks/photon_v1.4.zip.txt"
+shader photon_v1.4
+espera 40
+nuvens 0
+op time set 1200
+espera 60
+pose alvo=baleia orb=60,40,14,55
+espera 60
+foto baleia1
+comoeu sableseas giant act 5
+espera 25
+foto baleia2
+espera 25
+foto baleia3
+navios
