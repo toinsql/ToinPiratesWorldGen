@@ -1,5 +1,5 @@
-Mem:           15700       12094         885          51        3106        3605
- 14:10:37 up 9 min,  0 users,  load average: 8.25, 6.34, 3.11
+Mem:           15700       12064         915          51        3107        3636
+ 14:11:09 up 10 min,  0 users,  load average: 5.44, 5.85, 3.06
 [14:09:36] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1128/1160
 [14:09:39] [Render thread/WARN] [co.co.to.tp.tp.FbRemoteQa/]: ROTEIRO | filme vivo4 1152/1160
 [14:09:39] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 26248ms or 524 ticks behind
