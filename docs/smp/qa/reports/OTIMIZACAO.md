@@ -201,6 +201,7 @@ Servidor de 3.072 MB montado do canal de teste, vazio por mais de um minuto, jog
 | Nova | no máximo 2,2 s, em sete entradas |
 
 - **Causa na publicada:** a linha principal espera em `ServerChunkCache.getChunk` um pedaço de terreno que depende da conversão de construções antigas. `estruturas.bin` tira essa conta.
+- **Servidor recém-ligado:** com o jogador entrando 8 s depois de abrir, a nova também atrasou, 5,8 s e 3,8 s somados em vários tiques lentos. A publicada não foi medida assim.
 - **Sem explicação:** na primeira de todas as entradas na versão nova, um tique de 12,5 s dentro da física do Sable, fora do passo nativo. Não voltou em onze entradas seguintes, e não havia retrato da pilha na hora.
 - Depois de entrar: 20 tiques por segundo, 16 ms de média, com o jogo e o servidor na mesma máquina de quatro núcleos.
 - **Windows:** `teste/prova_windows.py` do FLOODBORN roda no GitHub e passa inteiro: pacote publicado do zero, versão nova, segunda abertura e volta, numa pasta com espaço e acento.
