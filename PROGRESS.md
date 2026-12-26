@@ -2087,3 +2087,9 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Provado na nuvem (Linux):** pacote inteiro no Prism oficial 12.0.0, em modo demonstração, aberto pela janela e por atalho; e com servidor de verdade reiniciando junto.
 - **NÃO provado:** Prism de verdade no Windows e com conta logada.
 - **Mudou de casa:** o fonte do atualizador agora vive em `atualizador/` no FLOODBORN; o de `pacote/atualizador` daqui ficou para trás.
+
+**26/12/2026 · Título novo no menu e na pausa (branch `claude/titulo-novo`, saído de `claude/reinicio-automatico`).**
+- **Pedido do autor:** usar no jogo e no launcher o título dourado que ele fez no Minecraft Title Generator.
+- **Feito:** `textures/gui/fb/titulo.png` no lugar do nome e do lema em texto (`FbMenu.logo`, `FbMenuScreen`, `FbPauseScreen`). Na pausa, o título do jogador continua embaixo.
+- **Provado na nuvem (Linux):** pacote inteiro até o menu, e a tela de pausa aberta por um JAR só de teste, fora de um mundo.
+- **JAR:** o publicado, com só as classes mudadas e a imagem trocadas. As outras vieram iguais.

@@ -367,12 +367,8 @@ final class FbMenu {
         return new org.joml.Matrix4f(proj).m02(c.x).m12(c.y).m22(c.z + 1).m32(c.w);
     }
 
-    static void logo(GuiGraphics g, float x, float y, float scale, float a) {
-        FbDraw.text(g, NAME, FbDraw.PIRATE, x + 1.4f * scale, y + 1.6f * scale, 4 * scale, 0x1A0B10, .75f * a, false);
-        FbDraw.text(g, NAME, FbDraw.PIRATE, x, y, 4 * scale, 0xFFE3A8, a, false);
-        FbDraw.rect(g, x + 2, y + 41 * scale, x + 2 + 44 * scale, y + 41.8f * scale, SmpQuestHud.alpha(0xE9A65C, a));
-        FbDraw.text(g, MOTTO, FbDraw.SLANT, x + 2, y + 46 * scale, 1.35f * scale, 0xF6D7B0, a, true);
-    }
+    /** O titulo do autor, com nome e lema na mesma imagem (1024 x 179). */
+    static void logo(GuiGraphics g, float x, float y, float w, float a) { FbDraw.image(g, "titulo", x, y, w, w * 179 / 1024, 0xFFFFFF, a); }
 
     /** Linha do menu: um losango que acende e o texto que anda um pouco para a frente. */
     static void item(GuiGraphics g, String s, float x, float y, float scale, float k, float a) {

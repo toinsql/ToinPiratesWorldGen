@@ -57,8 +57,8 @@ final class FbPauseScreen extends PauseScreen {
         float in = FbDraw.ease(age / 8), s = scale(), x = left();
         renderBlurredBackground(partial);
         g.drawManaged(() -> { for (int i = 0, w = (int) (width * .6f); i < w; i++) g.fill(i, 0, i + 1, height, SmpQuestHud.alpha(0x080C16, .82f * in * (1 - i / (float) w))); });
-        FbDraw.text(g, FbMenu.NAME, FbDraw.PIRATE, x, height * .16f, 2.6f * s, 0xFFE3A8, in, true);
-        FbDraw.text(g, FbPerson.mine.chosen() ? FbPerson.mine.title().label : FbMenu.MOTTO, FbDraw.SLANT, x + 1, height * .16f + 29 * s, 1.15f * s, 0xF6D7B0, in, true);
+        FbMenu.logo(g, x - 2 * s, height * .15f, 172 * s, in);
+        if (FbPerson.mine.chosen()) FbDraw.text(g, FbPerson.mine.title().label, FbDraw.SLANT, x + 1, height * .15f + 33 * s, 1.15f * s, 0xF6D7B0, in, true);
         int now = at(mx, my);
         if (now >= 0 && now != pick) { pick = now; FbMenu.hover(); }
         for (int i = 0; i < rows.size(); i++) {

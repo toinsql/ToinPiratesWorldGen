@@ -68,7 +68,7 @@ final class FbMenuScreen extends TitleScreen {
         float in = FbDraw.ease(age / 30), s = scale(), x = left();
         FbMenu.backdrop(g, mx, my, FbDraw.ease(age / 22) * (1 - FbDraw.ease(leave)), 1);
         float a = in * (1 - FbDraw.ease(leave * 1.6f));
-        FbMenu.logo(g, x, height * .15f - 6 * (1 - in), s, a);
+        FbMenu.logo(g, x - 4 * s, height * .17f - 6 * (1 - in), 262 * s, a);
         int now = at(mx, my);
         if (now >= 0) pick = now;
         if (pick != over) { over = pick; if (pick >= 0) FbMenu.hover(); }
