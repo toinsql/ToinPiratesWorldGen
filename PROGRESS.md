@@ -2080,3 +2080,10 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Medido na nuvem, em rodadas alternadas:** Batata com 52 a 104 % mais quadros que o Leve publicado; processo uns 700 MB menor; servidor novo a 20 tiques por segundo com 8,2 ms.
 - **NÃO provado:** os 60 quadros num notebook de 8 GB. Falta o canal de teste no notebook real.
 - **Publicada em 26/12** com ordem do autor, sem teste em notebook real (FLOODBORN `main`, `b112d66`). Pacote conferido pelo endereço oficial com o atualizador antigo: 266 arquivos iguais.
+
+**26/12/2026 · Reinício automático do jogo (branch `claude/reinicio-automatico`, saído de `claude/elegant-cannon-4qsfz2`).**
+- **Pedido do autor:** o jogo reiniciar sozinho depois de baixar a atualização.
+- **Feito:** o menu conta 10 s, fecha, o atualizador troca os arquivos e abre o jogo de novo (`FbUpdate`, `FbMenuScreen`). `Esc` deixa para depois. Procura novidade ao voltar ao menu e a cada cinco minutos.
+- **Provado na nuvem (Linux):** pacote inteiro no Prism oficial 12.0.0, em modo demonstração, aberto pela janela e por atalho; e com servidor de verdade reiniciando junto.
+- **NÃO provado:** Prism de verdade no Windows e com conta logada.
+- **Mudou de casa:** o fonte do atualizador agora vive em `atualizador/` no FLOODBORN; o de `pacote/atualizador` daqui ficou para trás.

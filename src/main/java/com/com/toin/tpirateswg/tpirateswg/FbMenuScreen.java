@@ -79,6 +79,7 @@ final class FbMenuScreen extends TitleScreen {
         horizon(g, a * FbDraw.ease((age - 26) / 20), s);
         String radio = FbGuests.note();
         if (!radio.isEmpty()) FbDraw.text(g, radio, FbDraw.BOOK, width - FbDraw.width(radio, FbDraw.BOOK) * .85f * s - 13, height - 16, .85f * s, 0xE4CDB0, a * .8f, true);
+        FbUpdate.tick();
         String news = FbUpdate.text();
         if (!news.isEmpty()) {
             float w = FbDraw.width(news, FbDraw.BOOK) * s;
@@ -124,6 +125,7 @@ final class FbMenuScreen extends TitleScreen {
         if (key == GLFW.GLFW_KEY_UP || key == GLFW.GLFW_KEY_W) { pick = (pick <= 0 ? rows.size() : pick) - 1; return true; }
         if ((key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_SPACE) && pick >= 0 && leave <= 0) { FbMenu.press(); rows.get(pick).run.run(); return true; }
         if (key == GLFW.GLFW_KEY_F8) { FbMenu.vanilla(); return true; }
+        if (key == GLFW.GLFW_KEY_ESCAPE && FbUpdate.later()) return true;
         if (key == GLFW.GLFW_KEY_ESCAPE && asking) { onClose(); return true; }
         return false;
     }
