@@ -1,3 +1,10 @@
+**25/12/2026 · OTIMIZAÇÃO SUPREMA PARA PC DE 8 GB · PRONTA em `claude/elegant-cannon-4qsfz2` (aqui e no FLOODBORN), NÃO publicada.** Junta `codex/otimizacao-60`, `boss-zenith`, `telas-finais` e o Calmaria.
+- **Ler primeiro:** "Terceira rodada" em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md): números, recusas e como medir sem se enganar.
+- **Provar no notebook, sem publicar:** compilar, `python3 teste.py JAR RAMO` no FLOODBORN, enviar os dois arquivos de `.anexos/` para a versão `arquivos` do GitHub, enviar o ramo e pôr o endereço em `floodborn/manifesto_url.txt` do notebook.
+- **Publicar, só com ordem do autor:** `python3 teste.py JAR RAMO --publicar`, depois levar o ramo do FLOODBORN para a `main`. Os anexos sobem antes da `main`.
+- **Se mudar estrutura antiga no pacote:** refazer `arquivos/floodborn/estruturas.bin` com a ordem de teste `converte_estruturas`. Sem refazer nada quebra: o que não estiver lá é convertido na hora.
+- **Chaves para comparar:** `-Dtpirateswg.figurasInteiras=true`, ordens `passadas 0|1`, `mar_opcao NOME nivel`, `conta_nuvens`, `peso`.
+
 
 **24/12/2026, noite · OTIMIZAÇÃO PARA PC FRACO · EM ANDAMENTO em `codex/otimizacao-60`, enviada ao GitHub, sem juntar e sem publicar.** Meta do autor: 60 quadros estáveis o tempo todo. Ainda não alcançada.
 - **Ler primeiro:** "Segunda rodada" em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md): causas das paradas, o que entrou, números, recusas e a lista "Falta".

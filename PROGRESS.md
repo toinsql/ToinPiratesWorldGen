@@ -2073,3 +2073,10 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Vindicadores da ilha levavam metade da vida dela em segundos:** agora monstro, parede e raio perdido não a ferem (`FbDeluge.struck`).
 - **Mods novos conferidos com o código daqui:** Sable Seas 0.14.0 (todos os encaixes existem; `HullBoxesMixin` não encontra mais o que trocava, porque o mod agora tem a própria grade) e Fighting Arts repaginado.
 - **Nada publicado.** A `main` do FLOODBORN espera a ordem do autor.
+
+**25/12/2026 · Otimização para PC de 8 GB sem placa de vídeo (branch `claude/elegant-cannon-4qsfz2`).**
+- **Pedido do autor:** 60 quadros estáveis sem shader em notebook de 8 GB, opções de qualidade para mar, nuvens e navios, e o Calmaria no pacote.
+- **Feito:** conjunto Batata e página Gráficos por seções; memória presa menor (figuras comprimidas, faces repetidas, JARs internos no disco, mixins já aplicados, construções já convertidas); Calmaria; PC de 8 GB com 3.000 MB; montador do servidor.
+- **Medido na nuvem, em rodadas alternadas:** Batata com 52 a 104 % mais quadros que o Leve publicado; processo uns 700 MB menor; servidor novo a 20 tiques por segundo com 8,2 ms.
+- **NÃO provado:** os 60 quadros num notebook de 8 GB. Falta o canal de teste no notebook real.
+- **Nada publicado.**

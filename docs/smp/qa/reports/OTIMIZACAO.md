@@ -111,6 +111,92 @@ Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda 
 4. Conferir em foto: borda do mar ao girar a câmera com a malha repetida, porão com água entrando (`DryHoldMixin`), vidro quebrado no casco.
 5. `FbScale` nunca entrou sozinho aqui, porque o vídeo tem folga: falta testar em vídeo fraco de verdade.
 
+## Terceira rodada: PC de 8 GB sem placa de vídeo (25/12, nuvem)
+
+**Estado: pronto no ramo `claude/elegant-cannon-4qsfz2` dos dois repositórios, NÃO publicado.** Junta `codex/otimizacao-60`, `boss-zenith` e `telas-finais`.
+
+**Máquina das medições:** nuvem com 4 núcleos a 2,8 GHz, sem placa de vídeo. O vídeo é feito pelo processador (llvmpipe), 640×360, com 2 linhas. **Os quadros daqui não são os de um notebook**; servem só para comparar uma versão com a outra. Os 60 quadros em notebook de 8 GB **não foram provados**.
+
+### Como medir sem se enganar
+
+- A nuvem oscila: a mesma versão, no mesmo lugar, deu de 23 a 90 quadros na primeira medida de duas rodadas seguidas. Uma rodada só não prova nada. Valem as rodadas alternadas (publicada, nova, publicada, nova), com a máquina sem mais nada.
+- `GALLIUM_NOOP=1` desliga o desenho e mostra só o custo do processador por quadro. O jogo sempre cai ao fechar nesse modo, também na versão publicada: o driver falso não guarda o que o Flywheel escreve. Não usar para prova de estabilidade.
+- A primeira amostra de memória de cada linha no gravador do Java carrega tudo desde a abertura. Sem tirá-la, um mod qualquer parece criar metade do lixo.
+- Esperar o terreno terminar de montar (55 s depois de entrar) antes da primeira medida.
+
+### Antes e depois
+
+Publicada: JAR `caeab7d4` do pacote de 24/12, conjunto Leve (o mais fraco que existia), 3.500 MB. Batata: 3.000 MB. Média de duas rodadas alternadas de cada, duas medidas de 8 s por cena, terreno já montado, mundo com a Nau e três barcos.
+
+**Vídeo e processador juntos** (o que mais parece um PC sem placa de vídeo):
+
+| Cena | Publicada, Leve: quadros / 1 % piores | Leve novo | Batata novo | Batata sobre a publicada |
+|---|---|---|---|---|
+| Praia | 11,2 / 8,5 | 11,2 / 7,2 | **19,8 / 12,3** | +77 % |
+| Convés | 10,4 / 6,6 | 12,9 / 9,5 | **21,2 / 13,7** | +104 % |
+| Mar aberto | 8,4 / 3,9 | 10,0 / 5,1 | **12,8 / 6,8** | +52 % |
+| Volta à praia, jogo quente | 11,5 / 8,4 | 12,4 / 8,1 | **22,8 / 16,2** | +98 % |
+
+**Só o processador** (`GALLIUM_NOOP=1`):
+
+| Cena | Publicada, Leve | Leve novo | Batata novo |
+|---|---|---|---|
+| Praia | 110 / 27 | 119 / 41 | 118 / 42 |
+| Convés | 126 / 36 | 133 / 47 | 137 / 31 |
+| Mar aberto | 248 / 33 | 221 / 34 | 269 / 43 |
+| Volta à praia | 164 / 41 | 158 / 49 | 188 / 57 |
+
+- **No processador, o Leve novo empata com o publicado.** Tirando o vídeo da conta, só o Batata ganha, de 7 a 15 %.
+- **Processo inteiro, no pico:** 7,0 a 7,2 GB na publicada; 6,8 GB no Leve novo; 6,3 a 6,4 GB no Batata. Aqui o vídeo mora dentro do processo, então num PC de verdade a divisão é outra.
+- **Os dois primeiros minutos** continuam rendendo perto da metade, em todas as versões: o Java ainda compila e o terreno ainda monta.
+
+**Viagem longa com 3.000 MB:** 84 saltos por terreno novo em 11 minutos, com vídeo. Sem falta de memória, sem limpeza completa, memória viva entre 2,15 e 2,4 GB do começo ao fim, saída limpa. Com reserva de 15 % não houve falha de cópia; com 10 % houve duas (107 e 151 ms) e as outras pausas ficaram iguais, então ficaram os 15 %.
+
+
+### O que entrou
+
+| Peça | O que faz | Medido |
+|---|---|---|
+| Conjunto **Batata** e tela Gráficos por seções | abaixo do Leve: visão 6, mar, nuvens, cordas, velas, borrifo e vidros do navio com nível próprio; "Escolher tudo pelo meu PC" | tabela acima |
+| Calmaria 1.0.0 (projeto do autor, ramo `duet` do Sable Seas) | navio parado dorme na física | 10 navios parados: 34,3 → 17,1 ms por tique (medido no projeto dele); a trava `PhysicsStepMixin` continua ativa: 17 a 18 mil passos guardados por rodada |
+| `FbConverted` | 6.476 construções antigas chegam convertidas em `floodborn/estruturas.bin` (5,6 MB); a chave é o conteúdo, então arquivo mudado converte como antes | conversor 162 → 10 MB; some a parada de cerca de 6 s do servidor. 3.037 comparadas com o conversor do jogo: 0 diferentes |
+| `FbPixels` | figuras já enviadas ao vídeo ficam comprimidas na memória; voltam se alguém pedir | 338 → 40 MB fora do Java |
+| `FbShare` | faces de modelo iguais viram uma só depois da carga | 2.628.854 → 1.462.373 faces, 1,6 s em segundo plano |
+| `FbTrim`: JARs internos no disco | arquivo de trabalho `floodborn/jars-*.tmp`, apagado ao fechar ou na abertura seguinte | 92 MB (89 no servidor) |
+| `FbTrim.mixins` | receita de mixin já aplicada em todos os alvos fica só com o cabeçalho | 3.967 soltas (2.164 no servidor) |
+| `HandDepthMixin`, `OutlineRestMixin` | duas passadas de tela cheia do Veil e do contorno só rodam quando alguém as usa | cerca de 8 a 10 % dos quadros aqui |
+| `FbClouds` | faces iguais vizinhas viram uma; lado de costas para a câmera não é desenhado | 23,9 mil → 11,1 mil faces (Simples) |
+| `EmiQuietMixin` | recarga do EMI em prioridade baixa | sem ganho medido no Linux, que ignora a prioridade |
+| Memória do PC de 8 GB: 3.500 → 3.000 MB, `SoftRefLRUPolicyMSPerMB=50` | só cabe porque a memória presa caiu | processo cerca de 600 MB menor, pausas parecidas |
+
+Memória viva do Java no convés: cerca de 2.450 → 1.970 a 2.350 MB.
+
+### Testado e recusado
+
+- **`-XX:+UseStringDeduplication`:** limpezas mais caras (34 → 55 s de processador) sem memória que compensasse.
+- **Reserva do Java em 10 % com 3.000 MB:** falhas de cópia na viagem longa.
+- **Juntar itens repetidos das receitas:** 10 MB; o ModernFix já cuida do resto.
+- **`mixin.perf.clear_mixin_classinfo` do ModernFix:** relê todas as classes para auditar antes de soltar. `FbTrim.mixins` solta só o que já terminou.
+- **Um culpado pelo lixo de memória:** não existe. São cerca de 230 MB por segundo espalhados por dezenas de mods; o maior, as buscas do Relics em cada bloco de água, fica perto de 10 %.
+
+### Servidor
+
+`FLOODBORN/servidor/montar_servidor.py` monta a pasta a partir do manifesto (210 mods; saem os que só servem na tela). Prova com 3.072 MB e o mundo dos navios: abriu, 20 tiques por segundo, 8,2 ms no meio, 3,3 GB de processo, jangada dormindo, terreno novo gerado, gravou e fechou limpo.
+
+### Conferido
+
+- Nuvens de baixo, de lado, por dentro e por cima, publicada e nova lado a lado: iguais. Texturas inteiras depois da compressão, na praia, no convés e no mar.
+- Com `mixin.perf.dynamic_resources=true` do ModernFix (a opção da instância do autor): abre, joga e fecha sem queda.
+- Erros do registro iguais aos da versão publicada.
+- `FbPace`: sair do mundo com trabalho guardado dava erro (`gameMode` nulo). Corrigido.
+- Atualizador: 14 de 14 regras de memória e argumentos, entre elas não mexer em quem escreveu ou apagou os próprios.
+
+### Falta
+
+1. **Notebook de 8 GB de verdade.** `FLOODBORN/teste.py` prepara o canal de teste: quem puser o endereço em `floodborn/manifesto_url.txt` recebe a versão nova, e mais ninguém.
+2. Primeiros dois minutos e as limpezas do Java de 20 a 50 ms, que formam boa parte do 1 % pior.
+3. Vários jogadores juntos com o Calmaria.
+
 ## O que pesava e o que mudou
 
 | Peso achado | O que foi feito | Antes | Depois |
