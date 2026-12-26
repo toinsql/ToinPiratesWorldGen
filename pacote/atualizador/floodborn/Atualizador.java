@@ -289,9 +289,9 @@ public final class Atualizador {
 
     // ---- Memoria do jogo conforme o PC --------------------------------------------------------------------------------
 
-    /** Memoria do jogo em MB. PC de 8 GB (com o video tirando a parte dele) fica com 3.500; nunca mais que metade do que existe. */
+    /** Memoria do jogo em MB. PC de 8 GB (com o video tirando a parte dele) fica com 3.000; nunca mais que metade do que existe. */
     static int memoryFor(long total) {
-        int want = total < 10_000 ? 3500 : total < 14_000 ? 4500 : 6000;
+        int want = total < 10_000 ? 3000 : total < 14_000 ? 4500 : 6000;
         return (int) Math.max(3000, Math.min(want, total / 2));
     }
 
@@ -312,6 +312,9 @@ public final class Atualizador {
     /** Argumentos do Java medidos em 24/12/2026 com 3.500 MB: gaveta de codigo maior e limpezas curtas. */
     static final String JAVA = "-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:ReservedCodeCacheSize=512m -XX:G1HeapRegionSize=4M -XX:G1NewSizePercent=20 -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=40 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=20 -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem";
 
+    /** Com 3.000 MB o Java solta antes o que da para ler de novo. */
+    static String argsFor(int want) { return want > 3000 ? JAVA : JAVA + " -XX:SoftRefLRUPolicyMSPerMB=50"; }
+
     private static String value(String cfg, String key) { var m = java.util.regex.Pattern.compile("(?m)^" + key + "=(.*)$").matcher(cfg); return m.find() ? m.group(1).strip().replaceAll("^\"|\"$", "") : ""; }
 
     private static String with(String cfg, String key, String value) {
@@ -323,10 +326,10 @@ public final class Atualizador {
     }
 
     /** Poe os argumentos uma unica vez, e so onde a pessoa nao escreveu os dela. Depois disso, tirar ou trocar no Prism vale. */
-    static String armed(String cfg, String before) {
+    static String armed(String cfg, String before, String args) {
         String now = value(cfg, "JvmArgs");
-        if (before.equals(JAVA) || !now.isEmpty() && !now.equals(before) || now.equals(JAVA) && value(cfg, "OverrideJavaArgs").equals("true")) return null;
-        return with(with(cfg, "OverrideJavaArgs", "true"), "JvmArgs", '"' + JAVA + '"');
+        if (before.equals(args) || now.isEmpty() && !before.isEmpty() || !now.isEmpty() && !now.equals(before) && !now.equals(JAVA) || now.equals(args) && value(cfg, "OverrideJavaArgs").equals("true")) return null;
+        return with(with(cfg, "OverrideJavaArgs", "true"), "JvmArgs", '"' + args + '"');
     }
 
     private static String armedBefore(Path game) throws IOException { var f = game.resolve("floodborn/java.txt"); return Files.exists(f) ? Files.readString(f).trim() : ""; }
@@ -336,9 +339,10 @@ public final class Atualizador {
     /** O Prism guarda os ajustes na cabeca e regrava o arquivo ao sair, entao a troca espera ele fechar. Vale a partir da proxima vez que o Prism abrir. */
     private static void tune(Path game) throws IOException {
         var cfg = instance(game);
+        var args = argsFor(memoryFor(installed()));
         // Instancia nova ja vem com os argumentos: fica anotado, para respeitar quem os tirar depois.
-        if (cfg != null && Files.exists(cfg) && value(Files.readString(cfg), "JvmArgs").equals(JAVA)) write(game.resolve("floodborn/java.txt"), JAVA);
-        if (cfg == null || !Files.exists(cfg) || tuned(Files.readString(cfg), ours(game), memoryFor(installed())) == null && armed(Files.readString(cfg), armedBefore(game)) == null) return;
+        if (cfg != null && Files.exists(cfg) && value(Files.readString(cfg), "JvmArgs").equals(args)) write(game.resolve("floodborn/java.txt"), args);
+        if (cfg == null || !Files.exists(cfg) || tuned(Files.readString(cfg), ours(game), memoryFor(installed())) == null && armed(Files.readString(cfg), armedBefore(game), args) == null) return;
         var prism = ProcessHandle.current().parent().orElse(null);
         if (prism == null) return;
         var self = Path.of(URI.create(Atualizador.class.getProtectionDomain().getCodeSource().getLocation().toString()));
@@ -355,11 +359,11 @@ public final class Atualizador {
             pause(1500);
             int want = memoryFor(installed());
             var cfg = instance(game);
-            String old = Files.readString(cfg), text = tuned(old, ours(game), want), java = armed(text == null ? old : text, armedBefore(game));
+            String old = Files.readString(cfg), text = tuned(old, ours(game), want), args = argsFor(want), java = armed(text == null ? old : text, armedBefore(game), args);
             if (text == null && java == null) return;
             write(cfg, java == null ? text : java);
             if (text != null) write(game.resolve("floodborn/memoria.txt"), Integer.toString(want));
-            if (java != null) write(game.resolve("floodborn/java.txt"), JAVA);
+            if (java != null) write(game.resolve("floodborn/java.txt"), args);
         }
     }
 
