@@ -126,7 +126,7 @@ Uma abertura do jogo por coluna de rodada. "Desligado" e "ligado" são a guarda 
 
 ### Antes e depois
 
-Publicada: JAR `caeab7d4` do pacote de 24/12, conjunto Leve (o mais fraco que existia), 3.500 MB. Batata: 3.000 MB. Média de duas rodadas alternadas de cada, duas medidas de 8 s por cena, terreno já montado, mundo com a Nau e três barcos.
+Publicada: JAR `caeab7d4` do pacote de 24/12, conjunto Leve (o mais fraco que existia), 3.500 MB. Batata: 3.000 MB, ainda com reserva de 10 %. Média de duas rodadas alternadas de cada, duas medidas de 8 s por cena, terreno já montado, mundo com a Nau e três barcos.
 
 **Vídeo e processador juntos** (o que mais parece um PC sem placa de vídeo):
 
