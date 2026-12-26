@@ -191,6 +191,20 @@ Memória viva do Java no convés: cerca de 2.450 → 1.970 a 2.350 MB.
 - `FbPace`: sair do mundo com trabalho guardado dava erro (`gameMode` nulo). Corrigido.
 - Atualizador: 14 de 14 regras de memória e argumentos, entre elas não mexer em quem escreveu ou apagou os próprios.
 
+### Servidor dedicado com um jogador entrando (26/12)
+
+Servidor de 3.072 MB montado do canal de teste, vazio por mais de um minuto, jogador novo entrando com senha. Três entradas de cada versão, alternadas, e mais quatro só da nova. Atraso acumulado do servidor logo depois da senha:
+
+| Versão | Atraso |
+|---|---|
+| Publicada | 13,1 s, 14,4 s, 10,7 s |
+| Nova | no máximo 2,2 s, em sete entradas |
+
+- **Causa na publicada:** a linha principal espera em `ServerChunkCache.getChunk` um pedaço de terreno que depende da conversão de construções antigas. `estruturas.bin` tira essa conta.
+- **Sem explicação:** na primeira de todas as entradas na versão nova, um tique de 12,5 s dentro da física do Sable, fora do passo nativo. Não voltou em onze entradas seguintes, e não havia retrato da pilha na hora.
+- Depois de entrar: 20 tiques por segundo, 16 ms de média, com o jogo e o servidor na mesma máquina de quatro núcleos.
+- **Windows:** `teste/prova_windows.py` do FLOODBORN roda no GitHub e passa inteiro: pacote publicado do zero, versão nova, segunda abertura e volta, numa pasta com espaço e acento.
+
 ### Falta
 
 1. **Notebook de 8 GB de verdade.** `FLOODBORN/teste.py` prepara o canal de teste: quem puser o endereço em `floodborn/manifesto_url.txt` recebe a versão nova, e mais ninguém.
