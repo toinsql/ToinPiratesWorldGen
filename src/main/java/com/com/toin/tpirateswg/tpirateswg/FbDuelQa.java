@@ -26,12 +26,14 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 final class FbDuelQa {
     private static int left, all, beat;
     private static String how = "";
+    private static volatile String mine = "";
     private static float taken, given;
     private static int hits, denied, blows;
 
     private FbDuelQa() {}
 
     static void kit(ServerPlayer p, String style) {
+        mine = style;
         var kit = fightingarts.StyleWeapons.of(p);
         kit.clearContent();
         p.getInventory().selected = 8;
@@ -48,7 +50,7 @@ final class FbDuelQa {
         };
         for (int i = 0; i < items.length; i++) kit.setItem(i, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(items[i]))));
         if (style.equals("highwood")) kit.getItem(1).set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(net.minecraft.world.item.Items.ARROW, 64), new ItemStack(net.minecraft.world.item.Items.ARROW, 64))));
-        FbRemoteQa.log("estilo " + style + " " + FbPowers.styleOf(p));
+        FbRemoteQa.log("estilo " + style);
     }
 
     /** luta 400 golpes, luta 200 parado, luta 200 alt */
@@ -91,7 +93,7 @@ final class FbDuelQa {
         if (how.equals("parado")) return;
         if (near > 5) mc.options.keyUp.setDown(true);
         if (how.equals("alt")) { if (beat % 5 == 0) for (KeyMapping k : mc.options.keyMappings) if (k.getKey().getValue() == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_ALT) { KeyMapping.click(k.getKey()); break; } return; }
-        if (FbPowers.styleOf(mc.player).equals("highwood")) mc.options.keyAttack.setDown(beat % 26 < 22);
+        if (mine.equals("highwood")) mc.options.keyAttack.setDown(beat % 26 < 22);
         else if (beat % 4 == 0) KeyMapping.click(mc.options.keyAttack.getKey());
         if (beat % 24 == 0) KeyMapping.click(mc.options.keyHotbarSlots[beat / 24 % 7].getKey());
     }

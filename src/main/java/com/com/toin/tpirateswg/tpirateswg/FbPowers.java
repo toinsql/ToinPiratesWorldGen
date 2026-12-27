@@ -109,9 +109,6 @@ final class FbPowers {
         static void leave(ServerPlayer p) { var s = fightingarts.StyleService.current(p); if (s != null && s.mode() != fightingarts.StyleMode.NONE) fightingarts.StyleService.toggle(p, s.mode()); }
     }
 
-    /** O estilo que a pessoa segura agora, para o roteiro de testes. */
-    static String styleOf(net.minecraft.world.entity.player.Player p) { return !ARTS ? "" : p instanceof ServerPlayer s ? Arts.style(s) : fightingarts.StyleWeapons.of(p).highwood() ? "highwood" : ""; }
-
     /** Sai do estilo de luta antes de alguem mexer nas armas dele. */
     static void sheathe(ServerPlayer p) { if (ARTS) Arts.leave(p); }
 
