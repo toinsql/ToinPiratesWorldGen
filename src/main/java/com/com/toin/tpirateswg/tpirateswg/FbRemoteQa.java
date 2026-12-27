@@ -134,6 +134,8 @@ final class FbRemoteQa {
             case "eu" -> log("eu " + mc.player.position() + " olhando " + mc.player.getYRot() + " " + mc.player.getXRot() + " bioma " + mc.level.getBiome(mc.player.blockPosition()).getRegisteredName() + " hora " + mc.level.getDayTime() % 24000 + " fps " + mc.getFps());
             case "vai" -> { var p = v.split(" "); var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); me.teleportTo(me.serverLevel(), Double.parseDouble(p[0]), Double.parseDouble(p[1]), Double.parseDouble(p[2]), 0, 0); }); }
             case "espera" -> wait = Integer.parseInt(v);
+            case "estilo" -> { var s = mc.getSingleplayerServer(); s.execute(() -> FbDuelQa.kit(s.getPlayerList().getPlayers().getFirst(), v)); }
+            case "luta" -> { var p = v.split(" "); FbDuelQa.start(Integer.parseInt(p[0]), p[1]); until = FbDuelQa::over; quick = true; }
             // Servidor dedicado: cria ou digita a senha de teste, como a pessoa faria. So existe com o roteiro ligado.
             case "senha" -> {
                 if (!(mc.screen instanceof FbLoginScreen s)) { if (asked++ < 40) { TODO.addFirst(op); wait = 10; pass(mc); } return; } // o servidor lembra de quem acabou de sair

@@ -109,6 +109,9 @@ final class FbPowers {
         static void leave(ServerPlayer p) { var s = fightingarts.StyleService.current(p); if (s != null && s.mode() != fightingarts.StyleMode.NONE) fightingarts.StyleService.toggle(p, s.mode()); }
     }
 
+    /** O estilo que a pessoa segura agora, para o roteiro de testes. */
+    static String styleOf(net.minecraft.world.entity.player.Player p) { return !ARTS ? "" : p instanceof ServerPlayer s ? Arts.style(s) : fightingarts.StyleWeapons.of(p).highwood() ? "highwood" : ""; }
+
     /** Sai do estilo de luta antes de alguem mexer nas armas dele. */
     static void sheathe(ServerPlayer p) { if (ARTS) Arts.leave(p); }
 
@@ -166,7 +169,9 @@ final class FbPowers {
         if (!(e.getEntity() instanceof ServerPlayer p) || !SmpNpcs.smp(p.level())) return;
         if (ARTS && p.tickCount % 4 == 0) {
             String style = Arts.style(p);
-            if (!style.isEmpty()) { String why = fight(p, style); if (why != null && !p.isCreative()) { Arts.leave(p); FbRoles.tell(p, why); } }
+            // Quem esta caido ou morto guarda as armas do estilo: os golpes dele nao passam pelo ataque comum do jogo.
+            if (!style.isEmpty() && FbFall.helpless(p)) Arts.leave(p);
+            else if (!style.isEmpty()) { String why = fight(p, style); if (why != null && !p.isCreative()) { Arts.leave(p); FbRoles.tell(p, why); } }
         }
         if (FRUITS && p.tickCount % 40 == 5) {
             var me = FbPerson.of(p);
