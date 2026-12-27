@@ -1,0 +1,5 @@
+novo com/com/toin/tpirateswg/tpirateswg/FbDuelQa.class
+muda com/com/toin/tpirateswg/tpirateswg/FbPowers.class
+muda com/com/toin/tpirateswg/tpirateswg/FbRemoteQa.class
+muda com/com/toin/tpirateswg/tpirateswg/FbTiles$Guard.class
+muda com/com/toin/tpirateswg/tpirateswg/SmpRouteHeights$SurfaceCell.class
