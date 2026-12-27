@@ -34,6 +34,8 @@ final class FbDuelQa {
 
     static void kit(ServerPlayer p, String style) {
         mine = style;
+        // No teste a mesma pessoa passa por todos os estilos.
+        FbPerson.of(p).d.remove("estilo");
         var kit = fightingarts.StyleWeapons.of(p);
         kit.clearContent();
         p.getInventory().selected = 8;
