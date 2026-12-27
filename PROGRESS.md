@@ -2093,3 +2093,8 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Feito:** `textures/gui/fb/titulo.png` no lugar do nome e do lema em texto (`FbMenu.logo`, `FbMenuScreen`, `FbPauseScreen`). Na pausa, o título do jogador continua embaixo.
 - **Provado na nuvem (Linux):** pacote inteiro até o menu, e a tela de pausa aberta por um JAR só de teste, fora de um mundo.
 - **JAR:** o publicado, com só as classes mudadas e a imagem trocadas. As outras vieram iguais.
+
+**27/12/2026 · Mods da casa compatíveis entre si (branch `compat-mods`, saído de `claude/titulo-novo`).**
+- **Pedido do autor:** todos os mods feitos por nós com suporte entre si.
+- **Feito aqui:** quem está caído ou morto guarda as armas do estilo de luta (`FbPowers.tick`), porque os golpes do Fighting Arts não passam pelo ataque comum do jogo. O roteiro de testes ganhou `estilo` e `luta` (`FbDuelQa`).
+- **Nos outros mods:** Fighting Arts, branch `compat-mods` (chefes que nada paralisa, partes e cristais). Zenith, branch `compat-mods` (esquiva desligada com o modo ataque ligado).
