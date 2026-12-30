@@ -34,6 +34,16 @@ final class FbQa {
         switch (g) {
             case "telas" -> screens();
             case "gestos" -> gestures();
+            case "pegadas" -> {
+                beach(0);
+                step(1, () -> at(p -> seed(p, "bardo", "guerreiro", 1)));
+                step(80, () -> mc.setScreen(null));
+                footprints();
+                step(1, () -> mc.player.setYRot(157));
+                step(8, () -> shot("fb_giro"));
+                step(1, () -> mc.player.setXRot(72));
+                step(8, () -> { log("{}", FbFx.steps()); shot("fb_perto"); });
+            }
             case "vila" -> town();
             case "queda" -> fall();
             case "divindade" -> divine();
@@ -141,10 +151,14 @@ final class FbQa {
         step(20, () -> shot("fb_violao_mao_1p")); step(1, () -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT)); step(5, () -> shot("fb_violao_mao"));
         step(1, () -> mc.options.keyUse.setDown(true)); step(30, () -> shot("fb_violao")); step(1, () -> mc.options.setCameraType(CameraType.FIRST_PERSON)); step(14, () -> { shot("fb_violao_1p"); mc.options.keyUse.setDown(false); });
         for (int i = 0; i < 3; i++) { int k = i; step(5, () -> { at(p -> p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack((k == 0 ? FbItems.MASK_FOX : k == 1 ? FbItems.MASK_SKULL : FbItems.MASK_SCARF).get()))); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); }); step(12, () -> shot("fb_mascara_" + k)); }
+        footprints();
+        step(1, () -> { FbNet.up("habilidade", FbNet.tag("n", 0)); }); step(12, () -> shot("fb_habilidade"));
+    }
+
+    private static void footprints() {
         // Pegadas: anda dez blocos de bota e olha para tras.
         step(1, () -> { at(p -> { p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY); p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new ItemStack(net.minecraft.world.item.Items.IRON_BOOTS)); var c = p.blockPosition(); for (var q : BlockPos.betweenClosed(c.offset(-3, -1, -1), c.offset(3, -1, 16))) p.serverLevel().setBlockAndUpdate(q, Blocks.SAND.defaultBlockState()); for (var q : BlockPos.betweenClosed(c.offset(-3, 0, -1), c.offset(3, 3, 16))) p.serverLevel().setBlockAndUpdate(q, Blocks.AIR.defaultBlockState()); }); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.player.setYRot(0); mc.options.keyUp.setDown(true); });
         step(56, () -> { mc.options.keyUp.setDown(false); mc.player.setYRot(180); mc.player.setXRot(35); }); step(8, () -> shot("fb_pegadas"));
-        step(1, () -> { FbNet.up("habilidade", FbNet.tag("n", 0)); }); step(12, () -> shot("fb_habilidade"));
     }
 
     private static void town() {

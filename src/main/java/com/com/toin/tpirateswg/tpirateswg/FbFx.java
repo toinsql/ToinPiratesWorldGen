@@ -32,7 +32,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
@@ -47,7 +46,7 @@ import org.joml.Vector4f;
 final class FbFx {
     private static final class Eye { float k, shown, pop = -99; int stage; boolean sees; int left; }
     private static final Map<Integer, Eye> EYES = new HashMap<>();
-    private record Print(UUID ship, Vec3 at, float yaw, boolean left, float loud, int tint, long born) {}
+    private record Print(UUID ship, Vec3 at, float yaw, float loud, int tint, long born) {}
     private static final ArrayDeque<Print> PRINTS = new ArrayDeque<>();
     /** Sangue de quem esta caido: gotas pelo caminho e poca onde a pessoa para. */
     private record Blood(UUID ship, Vec3 at, float turn, float size, int shape, long born) {}
@@ -97,7 +96,23 @@ final class FbFx {
 
     static void dropRescue() { MARKS.removeIf(m -> "f_medico".equals(m.icon)); }
 
-    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut e) { EYES.clear(); PRINTS.clear(); BLOOD.clear(); BLED.clear(); LAST.clear(); FOOT.clear(); MARKS.clear(); arc = List.of(); }
+    private static void clearSteps() {
+        PRINTS.clear();
+        LAST.clear();
+        FOOT.clear();
+        ALOFT.clear();
+    }
+
+    @SubscribeEvent static void unload(net.neoforged.neoforge.event.level.LevelEvent.Unload e) {
+        if (!(e.getLevel() instanceof net.minecraft.client.multiplayer.ClientLevel)) return;
+        clearSteps();
+        EYES.clear();
+        BLOOD.clear();
+        BLED.clear();
+        MARKS.clear();
+        arc = List.of();
+        arcLeft = 0;
+    }
 
     // ---- Apelido atras da parede ----------------------------------------------------------------
 
@@ -126,7 +141,7 @@ final class FbFx {
         while (!BLOOD.isEmpty() && now - BLOOD.peekFirst().born > WET) BLOOD.removeFirst();
         for (var p : mc.level.players()) bleed(mc, p, now);
         int steps = FbGraphics.get(FbGraphics.Opt.PEGADAS), walk = steps == 1 ? 16 : 48;
-        if (steps == 0) PRINTS.clear();
+        if (steps == 0) clearSteps();
         else for (var p : mc.level.players()) {
             if (p.isSpectator() || p.isInvisible() || p.isInWater() || p.isPassenger() || p.getAbilities().flying || p.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition()) > walk * walk) { LAST.remove(p.getId()); ALOFT.remove(p.getId()); continue; }
             // No ar guarda o ultimo passo: quem anda pulando so encosta um instante, e esse toque tambem marca.
@@ -149,7 +164,7 @@ final class FbFx {
             // So fica marca onde a sola inteira cabe na mesma face do chao.
             Double ground = ship == null ? floor(mc.level, foot, r) : Double.valueOf(at.y);
             if (ground == null) continue;
-            PRINTS.add(new Print(ship, new Vec3(foot.x, ground, foot.z), yaw, left, soft ? .55f : .20f, tint(p, soft), now));
+            PRINTS.add(new Print(ship, new Vec3(foot.x, ground, foot.z), yaw, soft ? .55f : .20f, tint(p, soft), now));
             while (PRINTS.size() > 400) PRINTS.removeFirst();
         }
     }
@@ -211,10 +226,10 @@ final class FbFx {
         end(b);
     }
 
-    private static final double SOLE = .125, LONG = .25;
+    private static final double SOLE = 2.0 / 16;
 
     /** Altura do chao sob os quatro cantos da sola; nula se ela passaria da beirada, cairia em planta ou em degrau. */
-    private static Double floor(net.minecraft.world.level.Level level, Vec3 at, double r) { return floor(level, at, r, SOLE, LONG * .8); }
+    private static Double floor(net.minecraft.world.level.Level level, Vec3 at, double r) { return floor(level, at, r, SOLE, SOLE); }
     private static Double floor(net.minecraft.world.level.Level level, Vec3 at, double r, double wide, double tall) {
         double c = Math.cos(r), s = Math.sin(r), y = Double.NaN;
         for (int i = 0; i < 4; i++) {
@@ -268,18 +283,19 @@ final class FbFx {
         if (mc.level == null) return;
         Camera cam = event.getCamera();
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false), now = mc.level.getGameTime() + partial;
-        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES && !EYES.isEmpty()) {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES && (!EYES.isEmpty() || !PRINTS.isEmpty())) {
             // Os olhos sao pecas de verdade: junto das criaturas valem com e sem shader.
             eye = cam.getPosition();
             var buf = mc.renderBuffers().bufferSource();
-            eyes(new PoseStack(), buf, partial, now);
+            // Mesmo passe e mesma camera das entidades, inclusive com Iris.
+            if (!PRINTS.isEmpty()) prints(buf, now, partial);
+            if (!EYES.isEmpty()) eyes(new PoseStack(), buf, partial, now);
             buf.endBatch();
         }
-        if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) || PRINTS.isEmpty() && arc.isEmpty() && BLOOD.isEmpty()) return;
+        if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) || arc.isEmpty() && BLOOD.isEmpty()) return;
         eye = cam.getPosition();
         FbInk.on(event);
         if (!BLOOD.isEmpty()) stains(now, partial);
-        if (!PRINTS.isEmpty()) prints(now, partial);
         if (!arc.isEmpty()) arc(cam, now);
         FbInk.off();
     }
@@ -289,22 +305,28 @@ final class FbFx {
 
     static String steps() { var p = PRINTS.peekLast(); return PRINTS.size() + " pegadas" + (p == null ? "" : ", a ultima em " + p.at); }
 
-    private static void prints(float now, float partial) {
-        var b = begin("pegada");
+    private static void prints(net.minecraft.client.renderer.MultiBufferSource buf, float now, float partial) {
+        var b = buf.getBuffer(net.minecraft.client.renderer.RenderType.entityTranslucent(FbDraw.art("pegada")));
         var level = Minecraft.getInstance().level;
         for (var p : PRINTS) {
             float age = now - p.born, a = p.loud * Math.min(1, (180 - age) / 70f);
             if (a <= .01f || p.ship == null && p.at.distanceToSqr(eye) > 40 * 40) continue;
             double r = Math.toRadians(p.yaw), c = Math.cos(r), s = Math.sin(r);
             var pts = new Vec3[4];
-            for (int i = 0; i < 4; i++) { double qx = i == 0 || i == 3 ? -SOLE : SOLE, qz = i < 2 ? LONG : -LONG; pts[i] = p.at.add(qx * c - qz * s, .002, qx * s + qz * c); }
+            for (int i = 0; i < 4; i++) { double qx = i == 0 || i == 3 ? -SOLE : SOLE, qz = i < 2 ? SOLE : -SOLE; pts[i] = p.at.add(qx * c - qz * s, .002, qx * s + qz * c); }
             if (p.ship != null) { pts = Decks.world(p.ship, pts, partial); if (pts == null) continue; }
             else if (level.getBlockState(BlockPos.containing(p.at.x, p.at.y - .01, p.at.z)).isAir()) continue;
-            float lit = FbInk.light(level, BlockPos.containing(pts[0].x, pts[0].y + .3, pts[0].z)), u0 = p.left ? 0 : 1, u1 = 1 - u0;
-            int col = SmpQuestHud.alpha(mix(0, p.tint, lit), a);
-            for (int i = 0; i < 4; i++) b.addVertex((float) (pts[i].x - eye.x), (float) (pts[i].y - eye.y), (float) (pts[i].z - eye.z)).setUv(i == 0 || i == 3 ? u0 : u1, i < 2 ? 0 : 1).setColor(col);
+            int light = net.minecraft.client.renderer.LevelRenderer.getLightColor(level, BlockPos.containing(pts[0].add(0, .1, 0)));
+            int col = SmpQuestHud.alpha(p.tint, a);
+            Vec3 normal = pts[1].subtract(pts[0]).cross(pts[3].subtract(pts[0])).normalize();
+            for (int i = 0; i < 4; i++) {
+                Vec3 v = pts[i].subtract(eye);
+                b.addVertex((float) v.x, (float) v.y, (float) v.z).setColor(col)
+                    .setUv(i == 0 || i == 3 ? 0 : 1, i < 2 ? 0 : 1)
+                    .setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
+                    .setLight(light).setNormal((float) normal.x, (float) normal.y, (float) normal.z);
+            }
         }
-        end(b);
     }
 
     /** O olho e uma peca pequena de verdade em cima da cabeca: fechado, desconfiado, arregalado. */

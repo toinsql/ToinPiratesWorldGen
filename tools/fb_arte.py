@@ -407,10 +407,14 @@ def symbols():
     im, d = new(); w = (255, 255, 255, 255); d.ellipse(s(6, 3, 26, 21), fill=w); d.rounded_rectangle(s(10, 17, 22, 26), W(2), fill=w); cut(im, lambda q: (q.ellipse(s(9, 10, 15, 16), fill=255), q.ellipse(s(17, 10, 23, 16), fill=255), q.polygon([(x*Z, y*Z) for x, y in ((16, 16), (14.2, 19.4), (17.8, 19.4))], fill=255), q.rectangle(s(12.8, 22, 13.6, 27), fill=255), q.rectangle(s(15.6, 22, 16.4, 27), fill=255), q.rectangle(s(18.4, 22, 19.2, 27), fill=255))); fin(im, 'caveira', 64)
     # vinheta branca, tingida em jogo
     n = 256; y, x = np.mgrid[0:n, 0:n]; q = np.hypot((x-127.5)/127.5, (y-127.5)/127.5); a = np.clip((q-.45)/.8, 0, 1)**1.6*255; save(Image.fromarray(np.dstack([np.full((n, n), 255)]*3+[a]).astype('uint8'), 'RGBA'), T+'gui/fb/vinheta.png')
-    # pegada: sola de bota
-    im = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(im); c = (255, 255, 255, 255); d.ellipse(s(10, 2, 22, 19), fill=c); d.rounded_rectangle(s(11, 21, 21, 30), W(3), fill=c)
-    for k in range(4): cut(im, lambda q, k=k: q.rectangle(s(8, 5.4+k*3.6, 24, 6.3+k*3.6), fill=255))
-    fin(im, 'pegada', 32)
+    # Sola 4 x 4 do jogador. A borda frontal e mais funda.
+    im = Image.new('RGBA', (4, 4))
+    im.putdata([(255, 255, 255, a) for a in (
+        245, 235, 235, 230,
+        223, 178, 184, 161,
+        213, 186, 174, 152,
+        156, 140, 143, 129)])
+    fin(im, 'pegada', 4)
     im, d = new(); w = (255, 255, 255, 255); d.ellipse(s(2, 2, 30, 30), outline=w, width=W(1.4)); d.ellipse(s(8, 8, 24, 24), outline=w, width=W(.7)); d.ellipse(s(15, 15, 17, 17), fill=w)
     for k in range(4): t = k*math.pi/2; ln(d, [(16+11*math.cos(t), 16+11*math.sin(t)), (16+15*math.cos(t), 16+15*math.sin(t))], 1.8, w)
     fin(im, 'anel_mira', 64)

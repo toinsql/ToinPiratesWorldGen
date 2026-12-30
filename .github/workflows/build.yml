@@ -22,3 +22,28 @@ jobs:
           comm -23 /tmp/a /tmp/b | tee /tmp/falta; ls -l build/libs; test $(wc -l < /tmp/falta) -lt 12
       - uses: actions/upload-artifact@v4
         with: { name: tpirateswg, path: build/libs/*.jar, retention-days: 5 }
+      - name: Caminhar e girar a câmera em mundo descartável
+        if: github.ref == 'refs/heads/fix/visuais'
+        env:
+          PIRATES_MQDK_CLIENT_ROOT: ${{ github.workspace }}/build/mqdk-client-passos
+          PIRATES_MQDK_SEED: '12345678'
+          PIRATES_QA_SURVIVE: cena_pegadas
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          game="$PIRATES_MQDK_CLIENT_ROOT/leve"
+          mkdir -p "$game"/{tmp,config,mods}
+          cp -r run/config/tpirateswg "$game/config/"
+          echo 'earlyWindowControl = false' > "$game/config/fml.toml"
+          printf 'renderDistance:5\nsimulationDistance:5\nlang:pt_br\nskipMultiplayerWarning:true\n' > "$game/options.txt"
+          timeout 650 xvfb-run -a -s "-screen 0 1280x720x24" bash gradlew runClientLite --console=plain > build/passos.log 2>&1 || { tail -100 build/passos.log; exit 1; }
+          grep -E '[1-9][0-9]* pegadas' build/passos.log
+          for name in pegadas giro perto; do test -s "$game/screenshots/cena_fb_$name.png"; done
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref == 'refs/heads/fix/visuais'
+        with:
+          name: passos
+          path: |
+            build/passos.log
+            build/mqdk-client-passos/leve/screenshots/
+            build/mqdk-client-passos/leve/logs/latest.log
