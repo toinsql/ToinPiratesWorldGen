@@ -1,6 +1,6 @@
 name: Build
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   build:
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: tpirateswg, path: build/libs/*.jar, retention-days: 5 }
       - name: Caminhar e girar a câmera em mundo descartável
-        if: github.ref == 'refs/heads/qa/video-pegadas'
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/qa/video-pegadas'
         env:
           PIRATES_MQDK_CLIENT_ROOT: ${{ github.workspace }}/build/mqdk-client-passos
           PIRATES_MQDK_SEED: '12345678'
@@ -63,7 +63,7 @@ jobs:
           grep -E '[1-9][0-9]* pegadas' build/passos.log
           for name in pegadas giro perto; do test -s "$game/screenshots/cena_fb_$name.png"; done
       - uses: actions/upload-artifact@v4
-        if: always() && github.ref == 'refs/heads/qa/video-pegadas'
+        if: always() && (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/qa/video-pegadas')
         with:
           name: passos
           path: |
