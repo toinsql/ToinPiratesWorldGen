@@ -37,12 +37,26 @@ final class FbQa {
             case "pegadas" -> {
                 beach(0);
                 step(1, () -> at(p -> seed(p, "bardo", "guerreiro", 1)));
-                step(80, () -> mc.setScreen(null));
-                footprints();
-                step(1, () -> mc.player.setYRot(157));
-                step(8, () -> shot("fb_giro"));
-                step(1, () -> mc.player.setXRot(72));
+                step(150, () -> { mc.setScreen(null); mc.options.hideGui = true; });
+                step(40, () -> log("INICIO_VIDEO"));
+                step(20, () -> {});
+                prepareTrack();
+                step(1, () -> {
+                    mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                    mc.player.setXRot(32);
+                });
+                step(54, () -> mc.options.keyUp.setDown(false));
+                step(12, () -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+                pan(0, 32, 180, 39, 40);
+                step(10, () -> shot("fb_pegadas"));
+                pan(180, 39, 157, 41, 18);
+                step(4, () -> shot("fb_giro"));
+                pan(157, 41, 204, 49, 32);
+                pan(204, 49, 178, 74, 28);
                 step(8, () -> { log("{}", FbFx.steps()); shot("fb_perto"); });
+                pan(178, 74, 180, 42, 24);
+                step(14, () -> log("FIM_VIDEO"));
+                step(15, () -> {});
             }
             case "vila" -> town();
             case "queda" -> fall();
@@ -155,9 +169,23 @@ final class FbQa {
         step(1, () -> { FbNet.up("habilidade", FbNet.tag("n", 0)); }); step(12, () -> shot("fb_habilidade"));
     }
 
-    private static void footprints() {
+    private static void pan(float from, float tilt, float to, float end, int ticks) {
+        for (int i = 1; i <= ticks; i++) {
+            float t = (float) (.5 - .5 * Math.cos(Math.PI * i / ticks));
+            step(1, () -> {
+                mc.player.setYRot(from + (to - from) * t);
+                mc.player.setXRot(tilt + (end - tilt) * t);
+            });
+        }
+    }
+
+    private static void prepareTrack() {
         // Pegadas: anda dez blocos de bota e olha para tras.
         step(1, () -> { at(p -> { p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY); p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new ItemStack(net.minecraft.world.item.Items.IRON_BOOTS)); var c = p.blockPosition(); for (var q : BlockPos.betweenClosed(c.offset(-3, -1, -1), c.offset(3, -1, 16))) p.serverLevel().setBlockAndUpdate(q, Blocks.SAND.defaultBlockState()); for (var q : BlockPos.betweenClosed(c.offset(-3, 0, -1), c.offset(3, 3, 16))) p.serverLevel().setBlockAndUpdate(q, Blocks.AIR.defaultBlockState()); }); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.player.setYRot(0); mc.options.keyUp.setDown(true); });
+    }
+
+    private static void footprints() {
+        prepareTrack();
         step(56, () -> { mc.options.keyUp.setDown(false); mc.player.setYRot(180); mc.player.setXRot(35); }); step(8, () -> shot("fb_pegadas"));
     }
 

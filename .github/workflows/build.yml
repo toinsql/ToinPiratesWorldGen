@@ -23,7 +23,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: tpirateswg, path: build/libs/*.jar, retention-days: 5 }
       - name: Caminhar e girar a câmera em mundo descartável
-        if: github.ref == 'refs/heads/fix/visuais'
+        if: github.ref == 'refs/heads/qa/video-pegadas'
         env:
           PIRATES_MQDK_CLIENT_ROOT: ${{ github.workspace }}/build/mqdk-client-passos
           PIRATES_MQDK_SEED: '12345678'
@@ -31,6 +31,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
         run: |
+          if ! command -v ffmpeg; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
           game="$PIRATES_MQDK_CLIENT_ROOT/leve"
           mkdir -p "$game"/{tmp,config,mods}
           # Mesmo conjunto naval de tools/smp_qa.py, nas versões do manifesto.
@@ -57,14 +58,16 @@ jobs:
               break
             fi
           done) &
-          timeout 480 xvfb-run -a -s "-screen 0 1280x720x24" bash gradlew runClientLite --console=plain 2>&1 | tee build/passos.log || { tail -100 build/passos.log; exit 1; }
+          timeout 480 xvfb-run -a -s "-screen 0 1280x720x24" bash tools/nuvem/filmar.sh 2>&1 | tee build/passos.log || { tail -100 build/passos.log; exit 1; }
+          test -s build/pegadas.mp4
           grep -E '[1-9][0-9]* pegadas' build/passos.log
           for name in pegadas giro perto; do test -s "$game/screenshots/cena_fb_$name.png"; done
       - uses: actions/upload-artifact@v4
-        if: always() && github.ref == 'refs/heads/fix/visuais'
+        if: always() && github.ref == 'refs/heads/qa/video-pegadas'
         with:
           name: passos
           path: |
+            build/pegadas.mp4
             build/passos.log
             build/mqdk-client-passos/leve/screenshots/
             build/mqdk-client-passos/leve/logs/latest.log
