@@ -33,11 +33,30 @@ jobs:
         run: |
           game="$PIRATES_MQDK_CLIENT_ROOT/leve"
           mkdir -p "$game"/{tmp,config,mods}
+          # Mesmo conjunto naval de tools/smp_qa.py, nas versões do manifesto.
+          cp run/mods/{sable-neoforge-*,create-1.21.1-*}.jar "$game/mods/"
+          while IFS=$'\t' read -r mode sha size path url; do
+            case "$path" in
+              mods/create-aeronautics-bundled-*|mods/player-animation-lib-*|mods/Toin-Pirate-Sable-Seas-*|mods/Alpha-create_submarine-*|mods/sodium-neoforge-*)
+                curl -fsSL --retry 3 "$url" -o "$game/$path"
+                echo "$sha  $game/$path" | sha512sum -c - ;;
+            esac
+          done < /tmp/manifesto.txt
+          echo '[client]' > "$game/config/create_submarine-client.toml"
+          echo 'disableStartupScreens = true' >> "$game/config/create_submarine-client.toml"
+          echo '{"safetyScreenSeen":true,"pressureChoiceSeen":true}' > "$game/config/create_submarine_client_state.json"
           cp -r run/config/tpirateswg "$game/config/"
           echo 'earlyWindowControl = false' > "$game/config/fml.toml"
           echo '{"pegadas":2}' > "$game/config/tpirateswg/graficos.json"
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nguiScale:2\nmaxFps:45\nrenderDistance:5\nsimulationDistance:5\nlang:pt_br\nskipMultiplayerWarning:true\n' > "$game/options.txt"
           set -o pipefail
+          (while sleep 10; do
+            if grep -qE 'Crash Report UUID:|SMP coast completed' build/passos.log; then
+              sleep 15
+              pkill -f 'net.neoforged.devlaunch.Main' || true
+              break
+            fi
+          done) &
           timeout 480 xvfb-run -a -s "-screen 0 1280x720x24" bash gradlew runClientLite --console=plain 2>&1 | tee build/passos.log || { tail -100 build/passos.log; exit 1; }
           grep -E '[1-9][0-9]* pegadas' build/passos.log
           for name in pegadas giro perto; do test -s "$game/screenshots/cena_fb_$name.png"; done
