@@ -35,8 +35,10 @@ jobs:
           mkdir -p "$game"/{tmp,config,mods}
           cp -r run/config/tpirateswg "$game/config/"
           echo 'earlyWindowControl = false' > "$game/config/fml.toml"
-          printf 'renderDistance:5\nsimulationDistance:5\nlang:pt_br\nskipMultiplayerWarning:true\n' > "$game/options.txt"
-          timeout 650 xvfb-run -a -s "-screen 0 1280x720x24" bash gradlew runClientLite --console=plain > build/passos.log 2>&1 || { tail -100 build/passos.log; exit 1; }
+          echo '{"pegadas":2}' > "$game/config/tpirateswg/graficos.json"
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nguiScale:2\nmaxFps:45\nrenderDistance:5\nsimulationDistance:5\nlang:pt_br\nskipMultiplayerWarning:true\n' > "$game/options.txt"
+          set -o pipefail
+          timeout 480 xvfb-run -a -s "-screen 0 1280x720x24" bash gradlew runClientLite --console=plain 2>&1 | tee build/passos.log || { tail -100 build/passos.log; exit 1; }
           grep -E '[1-9][0-9]* pegadas' build/passos.log
           for name in pegadas giro perto; do test -s "$game/screenshots/cena_fb_$name.png"; done
       - uses: actions/upload-artifact@v4
