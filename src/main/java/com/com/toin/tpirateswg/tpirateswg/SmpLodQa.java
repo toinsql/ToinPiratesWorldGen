@@ -23,6 +23,9 @@ final class SmpLodQa {
             "flores", List.of("bioma_poppy_fields", "ilha_linda", "ilha_dos_pandas_vermelhos", "bioma_lavender_field"),
             "cores", List.of("bioma_maple_forest", "ilha_do_amor", "bioma_aspen_boreal", "bioma_sunflower_plains", "bioma_prairie", "bioma_pumpkin_fields"));
     private static final int PERTO = Integer.getInteger("tpirateswg.lodPerto", Integer.parseInt(System.getenv().getOrDefault("PIRATES_QA_LOD_PERTO", "120")));
+    private static final boolean CUSTO = List.of(System.getenv().getOrDefault("PIRATES_QA_SURVIVE", "").split("_")).contains("custo");
+    private static final String[] PARTS = {"tudo", "nada", "sem mar", "sem ilhas", "sem marcos", "sem leitura da agua", "lados juntos", "uma passada", "sem pintar"};
+    private static final List<List<Long>> SPLIT = new ArrayList<>();
     private static List<Scene> scenes;
     private static int index, ticks, quiet;
     private static CompletableFuture<?> job;
@@ -158,6 +161,21 @@ final class SmpLodQa {
             counting = null;
             SmpLodClient.muted = false;
             log("RESULTADO {} | com: {} | {} | sem: {}", s.id, fps(ON_FRAMES), SmpLodClient.stats() + " " + SmpSwatch.stats(), fps(OFF_FRAMES));
+        }
+        if (CUSTO && t >= 160 && t < 160 + 5 * PARTS.length * 20) {
+            // Uma parte desligada por vez, em rodizio, na mesma cena: diz quanto cada uma custa.
+            int part = (t - 160) / 20 % PARTS.length;
+            while (SPLIT.size() < PARTS.length) SPLIT.add(new ArrayList<>());
+            if (inside == 0) { counting = null; SmpLodClient.muted = part == 1; SmpLodClient.skip = part < 2 ? 0 : 1 << part - 2; }
+            if (inside == 4) { counting = SPLIT.get(part); last = 0; }
+            return;
+        }
+        if (CUSTO) {
+            counting = null;
+            SmpLodClient.muted = false;
+            SmpLodClient.skip = 0;
+            for (int i = 0; i < SPLIT.size(); i++) log("CUSTO {} {}: {}", s.id, PARTS[i], fps(SPLIT.get(i)));
+            SPLIT.clear();
         }
         if (t > 162) { index++; placed = false; }
     }

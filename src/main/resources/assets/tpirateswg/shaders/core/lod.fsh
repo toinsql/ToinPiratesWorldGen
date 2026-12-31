@@ -1,16 +1,16 @@
 #version 150
 
 in vec3 rel;
-in vec4 tint;
-in vec3 spot;
-in vec3 cell;
+flat in vec4 tint;
+flat in vec3 spot;
+in vec2 mist;
 
 uniform vec4 ColorModulator;
 uniform vec4 FogColor;
+uniform vec3 Offset;
+uniform vec4 Glow;  // cor do sol baixo
 uniform vec4 Reach; // recorte perto, inicio da nevoa, fim da nevoa, distancia em que some
 uniform vec2 Haze;  // nevoa maxima, largura do sumico
-uniform vec3 Veil;  // forca da bruma, onde ela comeca, altura do olho sobre o mar; forca zero = so a nevoa comum
-uniform vec4 Glow;  // cor do sol baixo; o sinal do alfa diz de que lado ele esta
 uniform float Through; // com shaderpack: largura do degrade de entrada
 uniform vec3 Sea;   // tempo, camera x, camera z; tempo zero = nao e mar
 
@@ -19,6 +19,7 @@ uniform sampler2D SceneDepth;
 uniform mat4 Seen;            // camera do jogo e a inversa
 uniform mat4 Unseen;
 uniform float Rim;            // passe da emenda: so o fio de pixels entre a agua de verdade e o vazio
+uniform float Mute;           // passada que so marca a profundidade: nao ha cor a calcular
 uniform float Dusk;           // sol baixo: a agua fica laranja e nao pode ser confundida com sargaco
 uniform float Edge;           // onde a agua de verdade termina; zero = nao ha o que copiar
 
@@ -78,11 +79,16 @@ void main() {
         else if (enter < fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;
     }
     if (alpha <= 0.004) discard;
+    if (Mute > 0.0) {
+        fragColor = vec4(0.0);
+        return;
+    }
     // Flores no pasto, frestas na copa, grao da pedra: um ponto por bloco. Longe os pontos crescem junto com o pixel, em vez de
     // virar uma cor so: papoula misturada com capim daria marrom, e de verdade se veem os dois.
     float share = 1.0 - tint.a;
     vec3 face = tint.rgb;
     if (share > 0.004) {
+        vec3 cell = rel - Offset + 0.01; // a face cai na divisa entre dois blocos: o empurrao escolhe um
         vec3 size = exp2(ceil(log2(max(fwidth(cell) * 0.8, vec3(1.0)))));
         face = mix(face, spot, step(dice(floor(cell / size)), share));
     }
@@ -90,7 +96,7 @@ void main() {
     if (Sea.x > 0.0) {
         vec2 w = rel.xz + Sea.yz;
         float calm = clamp(1.0 - d / 700.0, 0.0, 1.0);
-        float swell = sin(w.x * 0.11 + Sea.x * 0.9 + 1.7 * sin(w.y * 0.05)) * sin(w.y * 0.13 - Sea.x * 0.7 + 1.3 * sin(w.x * 0.04));
+        float swell = calm <= 0.0 ? 0.0 : sin(w.x * 0.11 + Sea.x * 0.9 + 1.7 * sin(w.y * 0.05)) * sin(w.y * 0.13 - Sea.x * 0.7 + 1.3 * sin(w.x * 0.04));
         if (Edge > 0.0) {
             vec2 dir = rel.xz / max(d, 0.01);
             vec2 turn = vec2(-dir.y, dir.x);
@@ -110,23 +116,9 @@ void main() {
             color *= 1.0 + 0.03 * calm * swell * clamp(out_ * 2.0, 0.0, 1.0);
         } else color *= 1.0 + 0.07 * calm * swell;
     }
-    float haze = clamp((d - Reach.y) / max(1.0, Reach.z - Reach.y), 0.0, 1.0) * Haze.x;
-    if (Veil.x > 0.0) {
-        float far = clamp((d - Veil.y) / max(1.0, Reach.w - Veil.y), 0.0, 1.0);
-        // O ar umido fica rente ao mar: o pe da ilha some antes e o cume continua recortado.
-        float low = 0.72 + 0.38 * exp(-max(rel.y + Veil.z, 0.0) / 34.0);
-        haze = 1.0 - (1.0 - haze) * exp(-Veil.x * low * far * far * sqrt(far));
-        // Antes de sumir a cor perde forca, como nas ilhas de verdade no horizonte.
-        color = mix(color, vec3(dot(color, vec3(0.299, 0.587, 0.114))), 0.22 * haze);
-    }
+    // O mar tem faces de centenas de blocos: so nele a nevoa e por pixel.
+    float haze = Sea.x > 0.0 ? clamp((d - Reach.y) / max(1.0, Reach.z - Reach.y), 0.0, 1.0) * Haze.x : mist.x;
     // Com shaderpack a cor do ceu e do pacote: a nevoa vira transparencia e deixa o ceu dele aparecer.
     if (Through > 0.0) fragColor = vec4(color, alpha * (1.0 - haze));
-    else {
-        vec3 air = FogColor.rgb;
-        if (Glow.a != 0.0 && Veil.x > 0.0) {
-            float toward = max(rel.x / max(length(rel), 0.01) * sign(Glow.a), 0.0);
-            air = mix(air, Glow.rgb, 0.45 * abs(Glow.a) * toward * toward * toward);
-        }
-        fragColor = vec4(mix(color, air, haze), alpha);
-    }
+    else fragColor = vec4(mix(color, mix(FogColor.rgb, Glow.rgb, mist.y), haze), alpha);
 }
