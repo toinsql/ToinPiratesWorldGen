@@ -165,7 +165,10 @@ public final class FbPackClouds {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || !active() || !SmpLodClient.shaderpack()) return;
         var mc = Minecraft.getInstance();
         var eye = e.getCamera().getPosition();
-        if (mc.level == null || eye.x < -47000 || mc.options.getCloudsType() == net.minecraft.client.CloudStatus.OFF || e.getCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE) return;
+        // Iris overrides getCloudsType() to suppress vanilla clouds. Our separate layer
+        // must read the player's actual setting, even when the pack declares clouds=off.
+        FbClouds.drawn = 0;
+        if (mc.level == null || eye.x < -47000 || mc.options.cloudStatus().get() == net.minecraft.client.CloudStatus.OFF || e.getCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE) return;
         mc.getMainRenderTarget().bindWrite(true); // alguns pacotes deixam a area de desenho no tamanho de um mapa interno
         FbClouds.draw(mc.level, e.getModelViewMatrix(), e.getProjectionMatrix(), e.getPartialTick().getGameTimeDeltaPartialTick(false), eye.x, eye.y, eye.z, false, 1 - SmpVolcanoSmokeClient.strength());
     }

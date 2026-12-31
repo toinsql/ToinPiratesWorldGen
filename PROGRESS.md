@@ -2102,3 +2102,5 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 ### Compatibilidade Iris no FLOODBORN · 31/12/2026
 
 Na branch qa-shaders-floodborn, a [prova de movimento e nuvens](https://github.com/toinsql/ToinPiratesWorldGen/actions/runs/52975921247) passou nos seis pacotes. Mudanças de cliente em pegadas, convés, malhas e opções restauráveis de nuvem. A integração com todos os mods revelou duas traduções ausentes do Progressive Stages no Jade que abortavam o carregamento de recursos em desenvolvimento. Adicionadas as chaves e uma verificação para reprovar capturas cobertas por telas. Sem alterações nas ilhas, geração, peças ou fila de aprovação.
+
+O teste com a contagem renovada a cada quadro revelou que o Iris substitui getCloudsType() para ocultar as nuvens vanilla. A camada do FLOODBORN consulta diretamente a preferência do jogador. A fila de geração usa agora uma caixa na altura das nuvens. A correção de compatibilidade com Veil 4.3.2 se restringe à expressão afetada do fragmento astral_nebula de Relics. Sem alteração dos arquivos dos pacotes externos.

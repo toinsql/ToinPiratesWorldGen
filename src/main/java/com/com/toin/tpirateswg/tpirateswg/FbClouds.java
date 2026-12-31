@@ -384,7 +384,7 @@ public final class FbClouds {
             w.node.asked = false;
             BUSY.decrementAndGet();
         }
-        boolean fancy = mc.options.getCloudsType() == CloudStatus.FANCY || only;
+        boolean fancy = mc.options.cloudStatus().get() == CloudStatus.FANCY || only;
         final int BASE = base(cx);
         ground = BASE;
         double time = now + partial, x = cx - time * DX, z = cz - time * DZ, reach = (fancy ? REACH : 2200) * FbGraphics.of(FbGraphics.Opt.NUVENS, 0, .35f, .65f, 1);
