@@ -55,7 +55,9 @@ final class SmpSkyClient {
                 stack.pushMatrix().set(event.getModelViewMatrix());
                 RenderSystem.applyModelViewMatrix();
             }
-            if (pack) {
+            // The full layer already includes storm fronts. Switching the shared mesh
+            // cache between storms-only and full twice per frame discards every upload.
+            if (pack && !FbPackClouds.active() && mc.options.cloudStatus().get() != net.minecraft.client.CloudStatus.OFF) {
                 var eye = event.getCamera().getPosition();
                 float away = (float) (1 - SmpClimate.step(.15, .7, SmpClimateClient.rain));
                 if (Math.abs(eye.x) < 47000 && eye.y > 40) FbClouds.draw(mc.level, event.getModelViewMatrix(), event.getProjectionMatrix(), event.getPartialTick().getGameTimeDeltaPartialTick(false), eye.x, eye.y, eye.z, true, away);

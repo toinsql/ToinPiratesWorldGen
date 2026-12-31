@@ -63,6 +63,8 @@ public final class FbSeaMesh {
 
     /** Verdadeiro quando a malha guardada serviu e o quadro ja tem mar. */
     public static boolean replay(RenderLevelStageEvent e) {
+        // Iris usa buffers proprios antes de desenhar agua e espuma em passes diferentes.
+        if (SmpLodClient.shaderpack()) { valid = building = false; return false; }
         var c = e.getCamera(); var p = c.getPosition();
         if (FbPace.reuse() && valid && level == Minecraft.getInstance().level && p.distanceToSqr(eye) < .5
                 && Math.abs(net.minecraft.util.Mth.wrapDegrees(c.getYRot() - yaw)) < 2.6f && Math.abs(c.getXRot() - pitch) < 2.6f) try {

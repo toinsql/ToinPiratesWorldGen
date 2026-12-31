@@ -586,7 +586,7 @@ final class SmpLodClient {
         SmpLodSea.dusk = Math.clamp((.42f - Mth.cos(mc.level.getSunAngle(partial))) * 5, 0, 1);
         shader.safeGetUniform("Dusk").set(SmpLodSea.dusk);
         if (pack) {
-            mc.getMainRenderTarget().bindWrite(false);
+            mc.getMainRenderTarget().bindWrite(true);
             if (wet > .5f && eye.y > 62.8) SmpLodSea.sample(mc, eye, event.getCamera().getYRot(), event.getModelViewMatrix(), event.getProjectionMatrix(), (int) (far * .62f));
         }
         float[] real = SmpLodSea.color();
@@ -725,7 +725,7 @@ final class SmpLodClient {
         next.apply();
     }
 
-    private static java.lang.invoke.MethodHandle iris;
+    private static java.lang.invoke.MethodHandle iris, irisShadow;
     private static boolean irisChecked;
 
     static boolean shaderpack() {
@@ -734,11 +734,17 @@ final class SmpLodClient {
             try {
                 var api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
                 var one = api.getMethod("getInstance").invoke(null);
+                irisShadow = java.lang.invoke.MethodHandles.publicLookup().unreflect(api.getMethod("isRenderingShadowPass")).bindTo(one);
                 iris = java.lang.invoke.MethodHandles.publicLookup().unreflect(api.getMethod("isShaderPackInUse")).bindTo(one);
             } catch (ReflectiveOperationException | LinkageError e) { iris = null; }
         }
         if (iris == null) return false;
         try { return (boolean) iris.invoke(); } catch (Throwable e) { return false; }
+    }
+
+    static boolean shadowPass() {
+        if (!shaderpack() || irisShadow == null) return false;
+        try { return (boolean) irisShadow.invokeExact(); } catch (Throwable ignored) { return false; }
     }
 
     private static void giants(Vec3 eye, int cut, float start, boolean soft, net.minecraft.client.renderer.culling.Frustum view, float dots, Quality quality) {

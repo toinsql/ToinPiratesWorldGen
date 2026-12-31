@@ -34,7 +34,7 @@ public final class FbPace {
     /** Este quadro ja carrega um tique do jogo, que e o trabalho que mais provoca engasgo. */
     public static boolean heavy() { return heavy; }
     /** O mar deste quadro pode usar a malha do quadro anterior. */
-    public static boolean reuse() { return reuse; }
+    public static boolean reuse() { return reuse && !SmpLodClient.shaderpack(); }
     private static Runnable held;
     private static Object heldIn;
     /** Trabalho do tique que pode esperar um quadro. Nunca se perde nem se acumula: se outro chegar antes, o guardado roda na hora. */

@@ -1,0 +1,76 @@
+name: Pegadas e céu
+on:
+  push:
+    branches: [qa-shaders-floodborn]
+    paths-ignore: ["**/*.md"]
+permissions:
+  contents: read
+jobs:
+  shaders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: ${{ fromJSON(contains(github.event.head_commit.message, '[elite]') && '["elite"]' || '["sdv","kappa","elite","photon","unbound","complementary"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { java-version: '21', distribution: temurin }
+      - uses: gradle/actions/setup-gradle@v4
+      # Os mods de terceiros vem do manifesto publico do pacote; os modelos das ilhas, que nao ficam no git, vem do JAR publicado.
+      - name: Preparar
+        run: bash tools/nuvem/preparar.sh && bash tools/nuvem/modelos.sh
+      - name: Caminhar e girar a câmera em mundo descartável
+        env:
+          PIRATES_QA_JANELA: 960x540
+          PIRATES_SHADER_QA: ${{ matrix.pack }}
+          PIRATES_MQDK_CLIENT_ROOT: ${{ github.workspace }}/build/mqdk-client-passos
+          PIRATES_MQDK_SEED: '12345678'
+          PIRATES_QA_SURVIVE: cena_pegadas
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          game="$PIRATES_MQDK_CLIENT_ROOT/leve"
+          mkdir -p "$game"/{tmp,config,mods}
+          bash tools/install-shader.sh "$game" "$PIRATES_SHADER_QA"
+          mkdir -p "$game/floodborn"
+          echo 'medio 2' > "$game/floodborn/perfil.txt"
+          # Mesmo conjunto naval de tools/smp_qa.py, nas versões do manifesto.
+          cp run/mods/{sable-neoforge-*,create-1.21.1-*}.jar "$game/mods/"
+          while IFS=$'\t' read -r mode sha size path url; do
+            case "$path" in
+              mods/create-aeronautics-bundled-*|mods/player-animation-lib-*|mods/Toin-Pirate-Sable-Seas-*|mods/Alpha-create_submarine-*|mods/sodium-neoforge-*)
+                curl -fsSL --retry 3 "$url" -o "$game/$path"
+                echo "$sha  $game/$path" | sha512sum -c - ;;
+            esac
+          done < /tmp/manifesto.txt
+          echo '[client]' > "$game/config/create_submarine-client.toml"
+          echo 'disableStartupScreens = true' >> "$game/config/create_submarine-client.toml"
+          echo '{"safetyScreenSeen":true,"pressureChoiceSeen":true}' > "$game/config/create_submarine_client_state.json"
+          cp -r run/config/tpirateswg "$game/config/"
+          echo 'earlyWindowControl = false' > "$game/config/fml.toml"
+          echo '{"pegadas":2,"nuvens":2}' > "$game/config/tpirateswg/graficos.json"
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nguiScale:2\nmaxFps:45\nrenderDistance:5\nsimulationDistance:5\nlang:pt_br\nskipMultiplayerWarning:true\n' > "$game/options.txt"
+          set -o pipefail
+          (while sleep 10; do
+            if grep -qE 'Crash Report UUID:|SMP coast completed' build/passos.log; then
+              sleep 15
+              pkill -f 'net.neoforged.devlaunch.Main' || true
+              break
+            fi
+          done) &
+          timeout 1400 xvfb-run -a -s "-screen 0 1280x720x24" bash gradlew runClientLite --console=plain 2>&1 | tee build/passos.log || { tail -100 build/passos.log; exit 1; }
+          grep -E 'shader ativo true nuvens true malhas [1-9]' build/passos.log
+          if grep -Ei 'GL_INVALID|shader compilation failed|disabling shaders|ShaderCompileException' build/passos.log; then exit 1; fi
+          grep -E 'trilha [1-9][0-9]* pegadas' build/passos.log
+          if grep -F "captura obstruida" build/passos.log; then exit 1; fi
+          for name in pegadas giro perto ceu nuvens itens contraste parede; do test -s "$game/screenshots/cena_fb_$name.png"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: passos-${{ matrix.pack }}
+          path: |
+            build/passos.log
+            build/mqdk-client-passos/leve/screenshots/
+            build/mqdk-client-passos/leve/logs/latest.log

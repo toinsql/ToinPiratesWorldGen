@@ -42,27 +42,54 @@ final class FbQa {
             }
             case "gestos" -> gestures();
             case "pegadas" -> {
+                boolean shaders = System.getenv("PIRATES_SHADER_QA") != null;
+                if (shaders) step(1, () -> at(p -> p.setInvulnerable(true)));
                 beach(0);
                 step(1, () -> at(p -> seed(p, "bardo", "guerreiro", 1)));
                 step(150, () -> { mc.setScreen(null); mc.options.hideGui = true; });
                 step(40, () -> log("INICIO_VIDEO"));
                 step(20, () -> {});
-                prepareTrack();
-                step(1, () -> {
-                    mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-                    mc.player.setXRot(32);
-                });
-                step(54, () -> mc.options.keyUp.setDown(false));
+                if (shaders) shaderTrack();
+                else {
+                    prepareTrack();
+                    step(1, () -> {
+                        mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                        mc.player.setXRot(32);
+                    });
+                    step(54, () -> mc.options.keyUp.setDown(false));
+                }
                 step(12, () -> mc.options.setCameraType(CameraType.FIRST_PERSON));
-                pan(0, 32, 180, 39, 40);
-                step(10, () -> shot("fb_pegadas"));
-                pan(180, 39, 157, 41, 18);
+                pan(0, 32, 180, 39, shaders ? 14 : 40);
+                step(10, () -> { log("trilha {}", FbFx.steps()); shot("fb_pegadas"); });
+                // No llvmpipe, um quadro pode levar varios ticks. Registrar a aproximacao antes dos 180 ticks de vida.
+                pan(180, 39, 157, 41, shaders ? 7 : 18);
                 step(4, () -> shot("fb_giro"));
-                pan(157, 41, 204, 49, 32);
-                pan(204, 49, 178, 74, 28);
+                pan(157, 41, 204, 49, shaders ? 9 : 32);
+                pan(204, 49, 178, 74, shaders ? 9 : 28);
                 step(8, () -> { log("{}", FbFx.steps()); shot("fb_perto"); });
                 pan(178, 74, 180, 42, 24);
                 step(14, () -> log("FIM_VIDEO"));
+                if (shaders) {
+                    step(5, () -> { mc.player.setYRot(180); mc.player.setXRot(-18); });
+                    step(50, () -> {
+                        log("shader ativo {} nuvens {} malhas {}", SmpLodClient.shaderpack(), FbPackClouds.active(), FbClouds.drawn);
+                        shot("fb_ceu");
+                    });
+                    step(5, () -> mc.player.setYRot(90));
+                    // A primeira direcao pode estar limpa. Procurar uma malha real antes da segunda foto.
+                    step(40, () -> {});
+                    int[] search = {0};
+                    until(960, () -> {
+                        if (FbClouds.drawn > 0) return true;
+                        if (++search[0] % 120 == 0) mc.player.setYRot(mc.player.getYRot() + 45);
+                        return false;
+                    }, () -> {
+                        log("shader ativo {} nuvens {} malhas {}", SmpLodClient.shaderpack(), FbPackClouds.active(), FbClouds.drawn);
+                        shot("fb_nuvens");
+                    });
+                    itemMarkers();
+                    step(1, () -> at(p -> p.setInvulnerable(false)));
+                }
                 step(15, () -> {});
             }
             case "vila" -> town();
@@ -184,6 +211,69 @@ final class FbQa {
                 mc.player.setXRot(tilt + (end - tilt) * t);
             });
         }
+    }
+
+    /** O servidor monta a pista antes do primeiro passo. A tecla pode ser solta por uma tela de inicio. */
+    private static void shaderTrack() {
+        var start = new BlockPos[1];
+        step(1, () -> at(p -> {
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new ItemStack(net.minecraft.world.item.Items.IRON_BOOTS));
+            var c = p.blockPosition();
+            start[0] = c;
+            for (var q : BlockPos.betweenClosed(c.offset(-3, -2, -2), c.offset(3, 3, 16))) {
+                var block = q.getY() < c.getY() ? Blocks.SAND : Blocks.AIR;
+                p.serverLevel().setBlockAndUpdate(q, block.defaultBlockState());
+            }
+            p.teleportTo(p.serverLevel(), c.getX()+.5, c.getY()+.01, c.getZ()+.5, 0, 32);
+        }));
+        until(150, () -> mc.player.onGround() && mc.level.getBlockState(mc.player.getOnPos()).is(Blocks.SAND), () -> {
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            mc.setScreen(null);
+        });
+        until(140, () -> {
+            mc.player.setYRot(0);
+            mc.player.setXRot(32);
+            mc.options.keyUp.setDown(true);
+            return mc.player.getZ() - start[0].getZ() >= 10;
+        }, () -> {
+            mc.options.keyUp.setDown(false);
+            log("pista {} blocos, {}", mc.player.getZ() - start[0].getZ(), FbFx.steps());
+        });
+    }
+
+    /** A mesma pedra em quatro raridades, em piso claro, escuro e atrás de uma parede. */
+    private static void itemMarkers() {
+        step(1, () -> {
+            mc.player.setYRot(180);
+            mc.player.setXRot(12);
+            at(p -> {
+                var l = p.serverLevel();
+                var c = p.blockPosition();
+                for (var drop : l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(12))) drop.discard();
+                for (int i = 0; i < 4; i++) {
+                    var stack = new ItemStack(net.minecraft.world.item.Items.STONE);
+                    stack.set(net.minecraft.core.component.DataComponents.RARITY, net.minecraft.world.item.Rarity.values()[i]);
+                    var item = new net.minecraft.world.entity.item.ItemEntity(l, p.getX() + (i - 1.5) * 1.5, c.getY() + .1, p.getZ() - 5, stack);
+                    item.setDeltaMovement(Vec3.ZERO);
+                    item.setNeverPickUp();
+                    l.addFreshEntity(item);
+                }
+            });
+        });
+        step(50, () -> shot("fb_itens"));
+        step(1, () -> at(p -> {
+            var c = p.blockPosition();
+            for (var pos : BlockPos.betweenClosed(c.offset(-3, -1, -7), c.offset(3, -1, -3)))
+                p.serverLevel().setBlockAndUpdate(pos, Blocks.BLACK_CONCRETE.defaultBlockState());
+        }));
+        step(45, () -> shot("fb_contraste"));
+        step(1, () -> at(p -> {
+            var c = p.blockPosition();
+            for (var pos : BlockPos.betweenClosed(c.offset(-3, 0, -2), c.offset(3, 4, -2)))
+                p.serverLevel().setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+        }));
+        step(45, () -> shot("fb_parede"));
     }
 
     private static void prepareTrack() {

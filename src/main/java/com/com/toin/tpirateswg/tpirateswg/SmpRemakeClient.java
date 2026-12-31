@@ -258,7 +258,11 @@ public final class SmpRemakeClient {
 
     @SubscribeEvent
     static void onRender(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || scene == null) return;
+        if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_PARTICLES) || scene == null) return;
+        FbInk.world(event, () -> drawScene(event));
+    }
+
+    private static void drawScene(RenderLevelStageEvent event) {
         var mc = Minecraft.getInstance();
         if (mc.level == null) return;
         var cam = event.getCamera().getPosition();

@@ -314,13 +314,13 @@ public final class FbClouds {
         return Math.sqrt(dx * dx + dz * dz);
     }
 
-    private static void ask(Node n, double d, long now, Frustum view, double cx, double cz) {
+    private static void ask(Node n, double d, long now, Frustum view) {
         n.seen = now;
         if (n.asked) return;
         long age = n.built == Long.MIN_VALUE ? Long.MAX_VALUE : now - n.built;
         if (age < LIFE[n.level] && age >= 0) return;
         // Primeiro o que falta, depois o mais velho; o que esta atras da camera espera.
-        double s = n.size(), score = (n.ready ? 6000 - Math.min(5000, age) + d * .3 : d) + (view.isVisible(new AABB(n.x * s - cx, 0, n.z * s - cz, (n.x + 1) * s - cx, 1, (n.z + 1) * s - cz).move(cx, 0, cz)) ? 0 : 900);
+        double s = n.size(), score = (n.ready ? 6000 - Math.min(5000, age) + d * .3 : d) + (view.isVisible(new AABB(n.x * s, ground, n.z * s, (n.x + 1) * s, ground + TALL, (n.z + 1) * s)) ? 0 : 900);
         if (score < want) { want = score; wanted = n; }
     }
 
@@ -332,10 +332,10 @@ public final class FbClouds {
             boolean all = true;
             var sub = new Node[4];
             for (int i = 0; i < 4; i++) { sub[i] = node(n.level - 1, n.x * 2 + (i & 1), n.z * 2 + (i >> 1)); all &= sub[i].ready; }
-            if (all || !n.ready) { for (var s : sub) walk(s, x, z, now, view, reach); if (!all) ask(n, d * .5, now, view, 0, 0); return; }
-            for (var s : sub) ask(s, far(s, x, z), now, view, 0, 0);
+            if (all || !n.ready) { for (var s : sub) walk(s, x, z, now, view, reach); if (!all) ask(n, d * .5, now, view); return; }
+            for (var s : sub) ask(s, far(s, x, z), now, view);
             n.seen = now;
-        } else ask(n, d, now, view, 0, 0);
+        } else ask(n, d, now, view);
         if (n.ready) SHOW.add(n);
     }
 
@@ -384,7 +384,7 @@ public final class FbClouds {
             w.node.asked = false;
             BUSY.decrementAndGet();
         }
-        boolean fancy = mc.options.getCloudsType() == CloudStatus.FANCY || only;
+        boolean fancy = mc.options.cloudStatus().get() == CloudStatus.FANCY || only;
         final int BASE = base(cx);
         ground = BASE;
         double time = now + partial, x = cx - time * DX, z = cz - time * DZ, reach = (fancy ? REACH : 2200) * FbGraphics.of(FbGraphics.Opt.NUVENS, 0, .35f, .65f, 1);
@@ -415,7 +415,7 @@ public final class FbClouds {
                 } catch (Throwable t) { com.mojang.logging.LogUtils.getLogger().warn("Nuvem {} {} {}: {}", node.level, node.x, node.z, t.toString()); BUSY.decrementAndGet(); }
             });
         }
-        if (SHOW.isEmpty()) return;
+        if (SHOW.isEmpty()) { drawn = 0; return; }
         SHOW.removeIf(n -> n.solid == null && n.soft == null || !frustum.isVisible(new AABB(n.x * (double) n.size(), BASE, n.z * (double) n.size(), (n.x + 1) * (double) n.size(), BASE + n.top, (n.z + 1) * (double) n.size())));
         SHOW.sort((a, b) -> Double.compare(far(a, x, z), far(b, x, z)));
         drawn = SHOW.size();

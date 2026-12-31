@@ -67,7 +67,10 @@ final class SmpCinemaQa {
     static void step(int wait, Runnable run) { STEPS.add(new Step(wait, null, run)); }
     static void until(int limit, BooleanSupplier when, Runnable run) { STEPS.add(new Step(limit, when, run)); }
     static void at(Consumer<ServerPlayer> run) { job = server.submit(() -> run.accept(server.getPlayerList().getPlayer(mc.player.getUUID()))); }
-    static void shot(String name) { Screenshot.grab(mc.gameDirectory, "cena_" + name + ".png", mc.getMainRenderTarget(), m -> {}); log("foto {}", name); }
+    static void shot(String name) {
+        if (System.getenv("PIRATES_SHADER_QA") != null && mc.screen != null)
+            log("captura obstruida {} por {}", name, mc.screen.getClass().getName());
+        Screenshot.grab(mc.gameDirectory, "cena_" + name + ".png", mc.getMainRenderTarget(), m -> {}); log("foto {}", name); }
     static NaturalIslands.Island island(String id) { return gen.naturalBiomes().chart().findSite(id).island(); }
 
     static boolean loaded() {

@@ -60,10 +60,14 @@ final class FbJetsClient {
 
     @SubscribeEvent static void render(RenderLevelStageEvent event) {
         var mc = Minecraft.getInstance();
-        if (spot == null || mc.level == null || mc.level.dimension() != net.minecraft.world.level.Level.OVERWORLD || event.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER) return;
+        if (spot == null || mc.level == null || mc.level.dimension() != net.minecraft.world.level.Level.OVERWORLD || !FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_WEATHER)) return;
         var cam = event.getCamera().getPosition();
         double far = away(cam);
         if (far > 1400) return;
+        FbInk.world(event, () -> jets(event, mc, cam, far));
+    }
+
+    private static void jets(RenderLevelStageEvent event, Minecraft mc, Vec3 cam, double far) {
         double now = mc.level.getGameTime() + event.getPartialTick().getGameTimeDeltaPartialTick(false);
         float day = Math.clamp(mc.level.getSkyDarken(1), .25f, 1);
         RenderSystem.enableBlend();
@@ -73,7 +77,6 @@ final class FbJetsClient {
         RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.setShaderColor(1, 1, 1, 1);
-        FbInk.view(event);
         for (int i = 0; i < FbJets.SPREAD.length; i++) {
             double h = height(i, now);
             if (h <= .01) continue;
@@ -82,7 +85,6 @@ final class FbJetsClient {
             var mesh = b.build();
             if (mesh != null) BufferUploader.drawWithShader(mesh);
         }
-        FbInk.unview();
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();
         RenderSystem.defaultBlendFunc();
