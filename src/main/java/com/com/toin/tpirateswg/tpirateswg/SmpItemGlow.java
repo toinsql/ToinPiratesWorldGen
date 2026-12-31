@@ -148,9 +148,9 @@ final class SmpItemGlow {
                     double a = Math.TAU * k / bits + t * .025 * (rank > 1 ? 1.6 : 1), x = p.x + r * Math.cos(a), z = p.z + r * Math.sin(a), y = p.y + .025, on = fade * pulse * (k % 3 == 0 ? .95 : .45);
                     if (pack) {
                         // A dark rim preserves white and yellow pixels on sunlit sand.
-                        double strength = Math.clamp((26 - d) / 8, 0, 1) * (rank == 0 ? .80 : 1);
+                        double strength = Math.clamp((26 - d) / 8, 0, 1);
                         square(b, x, y, z, s + .014, 0x141622, .75 * strength);
-                        on = strength * (k % 3 == 0 ? 1 : .72 + .2 * pulse);
+                        on = strength * (k % 3 == 0 ? 1 : .80 + .16 * pulse);
                     }
                     square(b, x, y, z, s, c, on);
                 }
@@ -174,8 +174,8 @@ final class SmpItemGlow {
             double h = (.9 + .75 * rank) * in * (.94 + .06 * Math.sin(t * .09));
             for (int k = 0; k < 2; k++) {
                 double w = k == 0 ? .10 + .02 * rank : .032;
-                double on = (pack ? (k == 0 ? .52 : 1) : (k == 0 ? .20 : .55)) * fade * pulse;
-                int tone = k == 0 ? c : SmpLod.mix(c, 0xFFFFFF, pack ? .28 : .6);
+                double on = fade * (pack ? (k == 0 ? .52 * pulse : 1) : (k == 0 ? .20 : .55) * pulse);
+                int tone = k == 0 ? c : SmpLod.mix(c, 0xFFFFFF, pack ? .12 : .6);
                 v(b, p.x - side.x * w, p.y + .05, p.z - side.z * w, tone, on); v(b, p.x + side.x * w, p.y + .05, p.z + side.z * w, tone, on);
                 v(b, p.x + side.x * w * .5, p.y + h, p.z + side.z * w * .5, tone, 0); v(b, p.x - side.x * w * .5, p.y + h, p.z - side.z * w * .5, tone, 0);
             }
@@ -205,7 +205,23 @@ final class SmpItemGlow {
         var font = mc.font;
         var buffers = mc.renderBuffers().bufferSource();
         float left = -font.width(text) / 2f;
-        font.drawInBatch(text, left, -4, 0x20FFFFFF, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0x90101820, LightTexture.FULL_BRIGHT);
+        // A placa não deve escrever profundidade sobre os glifos nem cobrir o texto.
+        var matrix = pose.last().pose();
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableCull();
+        RenderSystem.depthMask(false);
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        var plate = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        int bg = 0xD0101820;
+        plate.addVertex(matrix, left - 2, -6, 0).setColor(bg);
+        plate.addVertex(matrix, left - 2, 6, 0).setColor(bg);
+        plate.addVertex(matrix, -left + 2, 6, 0).setColor(bg);
+        plate.addVertex(matrix, -left + 2, -6, 0).setColor(bg);
+        BufferUploader.drawWithShader(plate.buildOrThrow());
+        RenderSystem.depthMask(true);
+        RenderSystem.enableCull();
+        RenderSystem.disableBlend();
         font.drawInBatch(text, left, -4, 0xFF000000 | color(stack), false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
         buffers.endBatch();
         pose.popPose();
