@@ -415,7 +415,7 @@ public final class FbClouds {
                 } catch (Throwable t) { com.mojang.logging.LogUtils.getLogger().warn("Nuvem {} {} {}: {}", node.level, node.x, node.z, t.toString()); BUSY.decrementAndGet(); }
             });
         }
-        if (SHOW.isEmpty()) return;
+        if (SHOW.isEmpty()) { drawn = 0; return; }
         SHOW.removeIf(n -> n.solid == null && n.soft == null || !frustum.isVisible(new AABB(n.x * (double) n.size(), BASE, n.z * (double) n.size(), (n.x + 1) * (double) n.size(), BASE + n.top, (n.z + 1) * (double) n.size())));
         SHOW.sort((a, b) -> Double.compare(far(a, x, z), far(b, x, z)));
         drawn = SHOW.size();

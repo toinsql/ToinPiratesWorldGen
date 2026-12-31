@@ -69,7 +69,17 @@ final class FbQa {
                         shot("fb_ceu");
                     });
                     step(5, () -> mc.player.setYRot(90));
-                    step(40, () -> shot("fb_nuvens"));
+                    // A primeira direcao pode estar limpa. Procurar uma malha real antes da segunda foto.
+                    step(40, () -> {});
+                    int[] search = {0};
+                    until(240, () -> {
+                        if (FbClouds.drawn > 0) return true;
+                        if (++search[0] % 30 == 0) mc.player.setYRot(mc.player.getYRot() + 45);
+                        return false;
+                    }, () -> {
+                        log("shader ativo {} nuvens {} malhas {}", SmpLodClient.shaderpack(), FbPackClouds.active(), FbClouds.drawn);
+                        shot("fb_nuvens");
+                    });
                     step(1, () -> at(p -> p.setInvulnerable(false)));
                 }
                 step(15, () -> {});

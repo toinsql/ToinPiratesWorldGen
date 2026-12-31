@@ -133,6 +133,7 @@
     "FruitStageMixin",
     "LateAnimationMixin",
     "EntityAtlasMixin",
+    "VeilNebulaMixin",
     "VeilQuietMixin"
   ],
   "injectors": {
