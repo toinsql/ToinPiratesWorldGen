@@ -2098,3 +2098,13 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Pedido do autor:** todos os mods feitos por nós com suporte entre si.
 - **Feito aqui:** quem está caído ou morto guarda as armas do estilo de luta (`FbPowers.tick`), porque os golpes do Fighting Arts não passam pelo ataque comum do jogo. O roteiro de testes ganhou `estilo` e `luta` (`FbDuelQa`).
 - **Nos outros mods:** Fighting Arts, branch `compat-mods` (chefes que nada paralisa, partes e cristais). Zenith, branch `compat-mods` (esquiva desligada com o modo ataque ligado).
+
+**31/12/2026 · Vista ao longe fiel e com névoa (branch `claude/relaxed-feynman-yg3140`).**
+- **Pedido do autor:** o LOD mostrar o que o jogador vai ver, só que mais simples (ilhas de flores apareciam verdes), com névoa de distância e sem quebrar os quadros.
+- **Causa:** o servidor chutava a cor pelo nome do bioma e as flores nunca entravam na conta.
+- **Feito:** `SmpSwatch` planta uma amostra por bioma com as regras do gerador, fora do mundo; a vista leva blocos (`SmpPaint`) e o cliente pinta com a textura instalada (`SmpLodColors`). Flores em pontos do tamanho de um bloco, troncos, terra na encosta, pedra só no paredão, nada de mata embaixo das esculturas nem nas clareiras dos povoados. Bruma que nasce na borda dos chunks, é mais densa rente ao mar e pega a cor do pôr do sol. O mar de longe usa a cor da água real também sem shader. A ilha visitada fica na memória do cliente.
+- **Provado no jogo (Linux, vídeo por software, Biomes O' Plenty, BWG e Regions Unexplored):** papoulas, Ilha Linda, pandas, lavanda, bordos, Ilha do Amor, Vulcão, Elefante, Escalada, Árvore da Vida, capital, céu, noite e volta a ilha visitada. Papoulas e Árvore da Vida conferidas com os chunks reais no mesmo ponto. Nenhum bioma falhou na amostra (0,3 a 3 s cada um, em segundo plano).
+- **Com E-LITE 5.1.5 e Iris:** papoulas, Linda, pandas e lavanda com cor e névoa certas, sem erro do mod. Só esse shaderpack foi testado.
+- **Custo medido em vídeo por software, 960×540, sem shader:** o LOD inteiro passou de 5,2 para 9,2 ms por quadro na Linda e de 4,8 para 6,8 ms nas papoulas. **Ficou mais pesado que antes**, porque agora há copas, troncos e encostas onde antes havia chão liso. Com E-LITE, 854×480, o LOD novo soma de 17 a 36 ms (o antigo não foi medido assim).
+- **NÃO provado:** quadros numa placa de vídeo real, o modpack inteiro, vários jogadores e os biomas aspen, sunflower, prairie e pumpkin.
+- **Para distribuir:** cliente e servidor precisam do mesmo JAR (canal do LOD na versão 2). Nada foi publicado aos jogadores. **Próximo passo:** o autor medir os quadros no PC dele com e sem a vista, perto da Ilha Linda.
