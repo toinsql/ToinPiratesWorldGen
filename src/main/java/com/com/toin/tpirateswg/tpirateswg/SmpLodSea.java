@@ -29,12 +29,14 @@ final class SmpLodSea {
 
     private SmpLodSea() {}
 
-    static void forget() { known = false; wait = 0; }
+    static void forget() { known = false; wait = 0; shown = 1; }
 
     /** Cor lida, ou nulo enquanto nenhuma amostra serviu. */
     static float[] color() { return known ? COLOR : null; }
 
     static float dusk;
+    /** Parte do mapa recebido que ja esta desenhada: encurta quando a leitura cai no vazio e volta a crescer quando acha agua. */
+    static float shown = 1;
 
     static void sample(Minecraft mc, Vec3 eye, float yaw, Matrix4f view, Matrix4f projection, int cut) {
         if (wait > 0) {
@@ -45,7 +47,8 @@ final class SmpLodSea {
         if (now < next) return;
         next = now + (known ? 1000 : 125);
         // Quatro direcoes em rodizio: uma ilha ou um navio na frente nao impede a leitura.
-        double a = Math.toRadians(yaw + 90 + new int[]{0, 24, -24, 12}[turn++ & 3]), d = Math.max(24, cut);
+        double a = Math.toRadians(yaw + 90 + new int[]{0, 24, -24, 12}[turn++ & 3]), d = Math.max(24, cut * (1 + .15 * (turn >> 2 & 3)));
+        // Do alto, o ponto mais perto fica fora da tela: a cada volta tenta um pouco mais longe.
         double x = eye.x + Math.cos(a) * d, z = eye.z + Math.sin(a) * d;
         var at = BlockPos.containing(x, 62, z);
         if (!SmpLodClient.loaded(mc.level, at.getX() >> 4, at.getZ() >> 4) || !mc.level.getFluidState(at).is(FluidTags.WATER) || !mc.level.getBlockState(at.above()).isAir()) return;
@@ -110,7 +113,9 @@ final class SmpLodSea {
         GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER, 0);
         // Se a profundidade nao e a da agua, havia algo na frente.
         float ratio = (1 - DATA.getFloat(BYTES)) / expected;
+        if (ratio < .5f) { shown = Math.max(.25f, shown * .8f); next = 0; }
         if (ratio < .8f || ratio > 1.3f) return;
+        shown = Math.min(1, shown * 1.06f);
         // Sargaco, vitoria-regia e barco nao sao agua: so valem pixels em que o azul nao perde para o verde.
         var pixels = new java.util.ArrayList<int[]>(W * H);
         for (int n = 0; n < W * H; n++) {

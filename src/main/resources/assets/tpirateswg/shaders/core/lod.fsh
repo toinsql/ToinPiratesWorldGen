@@ -101,15 +101,31 @@ void main() {
         if (Edge > 0.0) {
             vec2 dir = rel.xz / max(d, 0.01);
             vec2 turn = vec2(-dir.y, dir.x);
+            // O mapa pode ainda nao ter chegado ate Edge: anda para dentro ate achar agua e depois afina o ponto. Com o mapa cheio, para na primeira.
+            float shore = Edge;
+            float last = Edge;
+            bool hit = false;
+            for (int s = 0; s < 12; s++) {
+                if (water(dir, shore * 0.98).a > 0.3) { hit = true; break; }
+                last = shore;
+                shore *= 0.88;
+            }
+            if (!hit) { shore = Edge; }
+            else if (shore < Edge) {
+                for (int s = 0; s < 4; s++) {
+                    float half_ = 0.5 * shore + 0.5 * last;
+                    if (water(dir, half_ * 0.98).a > 0.3) { shore = half_; } else { last = half_; }
+                }
+            }
             // O tom geral vem de um leque na borda; o detalhe, da agua logo antes dela, espelhada.
             vec4 sum = vec4(0.0);
             for (int i = -Fan; i <= Fan; i++) for (int k = 0; k < 4; k += Fan > 2 ? 1 : 2) {
                 vec2 w2 = normalize(dir + turn * float(i) * 0.3 / float(Fan));
-                vec4 c = water(w2, Edge * (0.97 - 0.10 * float(k) - 0.012 * abs(float(i))));
+                vec4 c = water(w2, shore * (0.97 - 0.10 * float(k) - 0.012 * abs(float(i))));
                 sum += vec4(c.rgb * c.a, c.a);
             }
-            float out_ = d / Edge - 1.0;
-            vec4 near = water(dir, Edge * (0.99 - 0.55 * (1.0 - exp(-max(out_, 0.0) * 1.2))));
+            float out_ = d / shore - 1.0;
+            vec4 near = water(dir, shore * (0.99 - 0.55 * (1.0 - exp(-max(out_, 0.0) * 1.2))));
             float trust = smoothstep(2.0, 12.0, sum.a * (Fan > 2 ? 1.0 : 4.4));
             // Perto da emenda vale o leque; ao longe, a cor media medida, que nao tem listra.
             vec3 tone = mix(color, sum.rgb / max(sum.a, 0.001), trust * (0.30 + 0.70 * exp(-max(out_, 0.0) * 2.2)));

@@ -141,6 +141,8 @@ final class SmpLodClient {
     private static final float[][] round = new float[SIDES][], goal = new float[SIDES][];
     private static final float[] tones = new float[SIDES * 4];
     private static boolean balanced;
+    /** Ate onde o mapa ja chegou em todos os lados. Navegando depressa, ou num servidor lento, e bem menos que a distancia pedida. */
+    private static float arrived, arriving;
 
     static void hello(SmpLod.Hello p) { on = p.on(); }
 
@@ -492,6 +494,7 @@ final class SmpLodClient {
         int c = (int) water[3];
         for (int i = 0; i < 3; i++) water[i] += ((c >> 16 - 8 * i & 255) / 255f - water[i]) * .04f;
         for (int i = 0; i < SIDES; i++) for (int k = 0; k < 3; k++) round[i][k] += (goal[i][k] - round[i][k]) * .04f;
+        arrived += (arriving - arrived) * .08f;
         wet = ease(wet, seaNear ? 1 : 0, .03f);
     }
 
@@ -500,11 +503,16 @@ final class SmpLodClient {
         balanced = net.neoforged.fml.ModList.get().isLoaded("sableseas");
         int far = mc.options.getEffectiveRenderDistance() * 16 - 8;
         var found = new float[SIDES][];
+        arriving = far;
         for (int i = 0; i < SIDES; i++) {
             double a = i * Math.TAU / SIDES;
+            boolean any = false;
             for (int d = far; d > 0 && found[i] == null; d -= 16) {
                 var p = BlockPos.containing(eye.x + Math.cos(a) * d, SmpLod.BASE, eye.z + Math.sin(a) * d);
-                if (loaded(level, p.getX() >> 4, p.getZ() >> 4) && level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) found[i] = tint(level, p);
+                if (!loaded(level, p.getX() >> 4, p.getZ() >> 4)) continue;
+                if (!any) arriving = Math.min(arriving, d);
+                any = true;
+                if (level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) found[i] = tint(level, p);
             }
         }
         for (int i = 0; i < SIDES; i++) {
@@ -604,6 +612,8 @@ final class SmpLodClient {
         float far = mc.options.getEffectiveRenderDistance() * 16;
         // Com a borda do pacote empurrada para o horizonte (IrisFarMixin) nada se dissolve: a vista so ocupa o que ficou vazio.
         boolean whole = pack && SmpLodFar.pushed;
+        // O ultimo pedaco que chegou ainda nao aparece: o jogo espera os vizinhos dele.
+        float edge = Math.max(32, Math.min(far, arrived) - 20);
         int cut = pack && !whole ? (int) (far * .76f) : near(mc);
         float start = fogStart(mc), end = fogEnd(mc);
         // Mesma camera do jogo, sem plano de fundo. O jogo escreve a - b/d; aqui e 1 - c/d, com c escolhido para o chunk de
@@ -621,7 +631,7 @@ final class SmpLodClient {
         shader.safeGetUniform("Dusk").set(SmpLodSea.dusk);
         if (pack) {
             mc.getMainRenderTarget().bindWrite(true);
-            if (wet > .5f && eye.y > 62.8) SmpLodSea.sample(mc, eye, event.getCamera().getYRot(), event.getModelViewMatrix(), event.getProjectionMatrix(), (int) (far * .62f));
+            if (wet > .5f && eye.y > 62.8) SmpLodSea.sample(mc, eye, event.getCamera().getYRot(), event.getModelViewMatrix(), event.getProjectionMatrix(), (int) Math.min(far * .62f, edge * .75f * SmpLodSea.shown));
         }
         float[] real = SmpLodSea.color();
         // O por do sol acende a bruma do lado dele, como faz com o ceu.
@@ -643,7 +653,7 @@ final class SmpLodClient {
         var quality = quality();
         // Continuar a agua do pacote custa uma copia da tela e dezenas de leituras por ponto: so nos dois niveis de cima.
         boolean copied = pack && quality.ordinal() >= Quality.MEDIA.ordinal() && wet > .01f && eye.y > 62.8 && SmpLodSea.copy(mc);
-        shader.safeGetUniform("Edge").set(copied ? whole ? far - 20f : far * .74f : 0f);
+        shader.safeGetUniform("Edge").set(copied ? whole ? edge : Math.min(edge, far * .74f) : 0f);
         shader.safeGetUniform("Fan").set(quality == Quality.ALTA ? 5 : 2);
         if (copied) {
             var seen = new Matrix4f(event.getProjectionMatrix()).mul(event.getModelViewMatrix());
@@ -687,7 +697,9 @@ final class SmpLodClient {
                     use(shader);
                     if (sea == null) sea = disc();
                     send("ColorModulator", tone[0], tone[1], tone[2], clear * wet);
-                    send("Reach", cut, start, end, 1e6f);
+                    // Comeca ja perto da camera: quem navega depressa ve mapa que ainda nao chegou, e ali ficava o ceu branco.
+                    // A profundidade o deixa atras de tudo o que o jogo desenhou.
+                    send("Reach", whole ? 24 : cut, start, end, 1e6f);
                     haze(1, 1);
                     send("Veil", 0, 0, 0);
                     send("Sea", (mc.level.getGameTime() % 24000 + partial) / 20f + .01f, (float) (eye.x % 4096), (float) (eye.z % 4096));
@@ -1061,7 +1073,7 @@ final class SmpLodClient {
 
     /** Numeros para o QA: pedacos guardados, desenhaveis e marcos. */
     static String stats() {
-        return "LOD pedacos=" + PATCHES.size() + " vistos=" + PATCHES.values().stream().filter(p -> p.seen != 0).count() + " quadrados=" + painted + " troca=" + (int) turn + " marcos=" + MARKS.keySet() + sizes() + " claro=" + clear + " mar=" + wet + " nevoa=" + realFog + " capital=" + SmpSkylineClient.quads() + " agua=" + java.util.Arrays.toString(SmpLodSea.color()) + "/" + java.util.Arrays.toString(water);
+        return "LOD cor=" + java.util.Arrays.toString(SmpLodSea.color()) + " chegou=" + arrived + " desenhado=" + SmpLodSea.shown + " pedacos=" + PATCHES.size() + " vistos=" + PATCHES.values().stream().filter(p -> p.seen != 0).count() + " quadrados=" + painted + " troca=" + (int) turn + " marcos=" + MARKS.keySet() + sizes() + " claro=" + clear + " mar=" + wet + " nevoa=" + realFog + " capital=" + SmpSkylineClient.quads() + " agua=" + java.util.Arrays.toString(SmpLodSea.color()) + "/" + java.util.Arrays.toString(water);
     }
 
     @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)

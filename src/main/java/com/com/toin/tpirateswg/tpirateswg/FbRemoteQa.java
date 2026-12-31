@@ -165,6 +165,7 @@ final class FbRemoteQa {
             case "digita" -> { for (char c : v.toCharArray()) mc.screen.charTyped(c, 0); }
             case "opcao" -> { var p = v.split(" "); if (p[0].equals("dist")) mc.options.renderDistance().set(Integer.parseInt(p[1])); if (p[0].equals("part")) mc.options.particles().set(net.minecraft.client.ParticleStatus.byId(Integer.parseInt(p[1]))); if (p[0].equals("vsync")) mc.options.enableVsync().set(p[1].equals("1")); if (p[0].equals("fps")) mc.options.framerateLimit().set(Integer.parseInt(p[1])); if (p[0].equals("graficos")) mc.options.graphicsMode().set(net.minecraft.client.GraphicsStatus.byId(Integer.parseInt(p[1]))); if (p[0].equals("sim")) mc.options.simulationDistance().set(Integer.parseInt(p[1])); }
             case "fichas" -> log("fichas " + SmpTileRepair.fixed);
+            case "vista" -> log(SmpLodClient.stats());
             case "estado" -> {
                 var s = mc.getSingleplayerServer(); var l = mc.level; var p = mc.player;
                 int n = 0; var kinds = new java.util.HashMap<String, Integer>();

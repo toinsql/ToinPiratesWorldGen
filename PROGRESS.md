@@ -2141,3 +2141,5 @@ O teste com a contagem renovada a cada quadro revelou que o Iris substitui getCl
 - **Fica como é:** a mancha escura perto da câmera é o fundo do mar carregado visto pela água. Além dele aparece o tapete.
 - **Juntado:** `qa-shaders-floodborn` (nuvens, pegadas, brilho dos itens e convés com Iris). Os outros ramos de trabalho já estavam na `master`; `takes-*` são saídas de gravação.
 - **NÃO medido:** quadros por segundo desta mudança. Ela tira uma leitura da tela e acrescenta 16 consultas de bioma a cada meio segundo.
+- **Com shader (E-LITE 5.2, pacote inteiro):** apareceu uma faixa branca entre o mapa já carregado e o mar de longe quando o mapa demora a chegar. O JAR publicado antes tinha a mesma faixa. O mar agora começa perto da câmera, atrás de tudo o que o jogo desenhou, e a cor da água do shader é lida onde o mapa chegou de fato, não na distância pedida.
+- **Veil:** ele recompila os shaders do jogo e recusou `lodsea.vsh` com função que devolve matriz indexada e escolha com `?`. Reescrito só com `if`; a recusa sumiu do registro.
