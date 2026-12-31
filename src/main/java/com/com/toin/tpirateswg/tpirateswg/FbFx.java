@@ -284,22 +284,25 @@ final class FbFx {
         if (mc.level == null) return;
         Camera cam = event.getCamera();
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false), now = mc.level.getGameTime() + partial;
-        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES && (!EYES.isEmpty() || !PRINTS.isEmpty())) {
+        boolean latePrints = !PRINTS.isEmpty() && FbInk.late();
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES && (!EYES.isEmpty() || !latePrints && !PRINTS.isEmpty())) {
             // Os olhos sao pecas de verdade: junto das criaturas valem com e sem shader.
             eye = cam.getPosition();
             var buf = mc.renderBuffers().bufferSource();
             // Mesmo passe e mesma camera das entidades, inclusive com Iris.
-            if (!PRINTS.isEmpty()) {
+            if (!latePrints && !PRINTS.isEmpty()) {
                 prints(buf, now, partial);
                 buf.endBatch(net.minecraft.client.renderer.RenderType.entityTranslucent(FbDraw.art("pegada")));
             }
             if (!EYES.isEmpty()) eyes(new PoseStack(), buf, partial, now);
             if (!EYES.isEmpty()) buf.endBatch();
         }
-        if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) || arc.isEmpty() && BLOOD.isEmpty()) return;
+        if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) || arc.isEmpty() && BLOOD.isEmpty() && !latePrints) return;
         eye = cam.getPosition();
         FbInk.on(event);
         try {
+            // Alguns pacotes tratam alpha de entidade como recorte: a sola ficava preta ate sumir.
+            if (latePrints) prints(null, now, partial);
             if (!BLOOD.isEmpty()) stains(now, partial);
             if (!arc.isEmpty()) arc(cam, now);
         } finally { FbInk.off(); }
@@ -311,7 +314,8 @@ final class FbFx {
     static String steps() { var p = PRINTS.peekLast(); return PRINTS.size() + " pegadas" + (p == null ? "" : ", a ultima em " + p.at); }
 
     private static void prints(net.minecraft.client.renderer.MultiBufferSource buf, float now, float partial) {
-        var b = buf.getBuffer(net.minecraft.client.renderer.RenderType.entityTranslucent(FbDraw.art("pegada")));
+        var ink = buf == null ? begin("pegada") : null;
+        var b = ink != null ? ink : buf.getBuffer(net.minecraft.client.renderer.RenderType.entityTranslucent(FbDraw.art("pegada")));
         var level = Minecraft.getInstance().level;
         for (var p : PRINTS) {
             float age = now - p.born, a = p.loud * Math.min(1, (180 - age) / 70f);
@@ -321,17 +325,22 @@ final class FbFx {
             for (int i = 0; i < 4; i++) { double qx = i == 0 || i == 3 ? -SOLE : SOLE, qz = i < 2 ? SOLE : -SOLE; pts[i] = p.at.add(qx * c - qz * s, .002, qx * s + qz * c); }
             if (p.ship != null) { pts = Decks.world(p.ship, pts, partial); if (pts == null) continue; }
             else if (level.getBlockState(BlockPos.containing(p.at.x, p.at.y - .01, p.at.z)).isAir()) continue;
-            int light = net.minecraft.client.renderer.LevelRenderer.getLightColor(level, BlockPos.containing(pts[0].add(0, .1, 0)));
-            int col = SmpQuestHud.alpha(p.tint, a);
+            var pos = BlockPos.containing(pts[0].add(0, .1, 0));
+            int light = ink == null ? net.minecraft.client.renderer.LevelRenderer.getLightColor(level, pos) : 0;
+            int tint = ink == null ? p.tint : mix(0, p.tint, FbInk.light(level, pos));
+            int col = SmpQuestHud.alpha(tint, a);
             Vec3 normal = pts[1].subtract(pts[0]).cross(pts[3].subtract(pts[0])).normalize();
+            // Desenho unilateral: por baixo de um conves nao se ve a sola.
+            if (ink != null && normal.dot(eye.subtract(pts[0])) <= 0) continue;
             for (int i = 0; i < 4; i++) {
                 Vec3 v = pts[i].subtract(eye);
                 b.addVertex((float) v.x, (float) v.y, (float) v.z).setColor(col)
-                    .setUv(i == 0 || i == 3 ? 0 : 1, i < 2 ? 0 : 1)
-                    .setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
+                    .setUv(i == 0 || i == 3 ? 0 : 1, i < 2 ? 0 : 1);
+                if (ink == null) b.setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
                     .setLight(light).setNormal((float) normal.x, (float) normal.y, (float) normal.z);
             }
         }
+        if (ink != null) end(ink);
     }
 
     /** O olho e uma peca pequena de verdade em cima da cabeca: fechado, desconfiado, arregalado. */

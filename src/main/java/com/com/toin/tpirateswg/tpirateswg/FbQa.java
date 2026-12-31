@@ -48,11 +48,13 @@ final class FbQa {
                 step(54, () -> mc.options.keyUp.setDown(false));
                 step(12, () -> mc.options.setCameraType(CameraType.FIRST_PERSON));
                 pan(0, 32, 180, 39, 40);
-                step(10, () -> shot("fb_pegadas"));
-                pan(180, 39, 157, 41, 18);
+                step(10, () -> { log("trilha {}", FbFx.steps()); shot("fb_pegadas"); });
+                // No llvmpipe, um quadro pode levar varios ticks. Registrar a aproximacao antes dos 180 ticks de vida.
+                boolean shaders = System.getenv("PIRATES_SHADER_QA") != null;
+                pan(180, 39, 157, 41, shaders ? 7 : 18);
                 step(4, () -> shot("fb_giro"));
-                pan(157, 41, 204, 49, 32);
-                pan(204, 49, 178, 74, 28);
+                pan(157, 41, 204, 49, shaders ? 9 : 32);
+                pan(204, 49, 178, 74, shaders ? 9 : 28);
                 step(8, () -> { log("{}", FbFx.steps()); shot("fb_perto"); });
                 pan(178, 74, 180, 42, 24);
                 step(14, () -> log("FIM_VIDEO"));

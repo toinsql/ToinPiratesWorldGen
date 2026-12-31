@@ -59,8 +59,8 @@ jobs:
             fi
           done) &
           timeout 1400 xvfb-run -a -s "-screen 0 1280x720x24" bash gradlew runClientLite --console=plain 2>&1 | tee build/passos.log || { tail -100 build/passos.log; exit 1; }
-          grep 'shader ativo true nuvens true' build/passos.log
-          ! grep -Ei 'GL_INVALID|shader compilation failed|failed to load shaderpack' build/passos.log
+          grep -E 'shader ativo true nuvens true malhas [1-9]' build/passos.log
+          if grep -Ei 'GL_INVALID|shader compilation failed|disabling shaders|ShaderCompileException' build/passos.log; then exit 1; fi
           grep -E '[1-9][0-9]* pegadas' build/passos.log
           for name in pegadas giro perto ceu; do test -s "$game/screenshots/cena_fb_$name.png"; done
       - uses: actions/upload-artifact@v4
