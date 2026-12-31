@@ -1063,7 +1063,7 @@ final class SmpLodClient {
 
     /** Numeros para o QA: pedacos guardados, desenhaveis e marcos. */
     static String stats() {
-        return "LOD cor=" + java.util.Arrays.toString(SmpLodSea.color()) + " desenhado=" + SmpLodSea.shown + " pedacos=" + PATCHES.size() + " vistos=" + PATCHES.values().stream().filter(p -> p.seen != 0).count() + " quadrados=" + painted + " troca=" + (int) turn + " marcos=" + MARKS.keySet() + sizes() + " claro=" + clear + " mar=" + wet + " nevoa=" + realFog + " capital=" + SmpSkylineClient.quads() + " agua=" + java.util.Arrays.toString(SmpLodSea.color()) + "/" + java.util.Arrays.toString(water);
+        return "LOD cor=" + java.util.Arrays.toString(SmpLodSea.color()) + " fundo=" + SmpLodSea.seen + " desenhado=" + SmpLodSea.shown + " pedacos=" + PATCHES.size() + " vistos=" + PATCHES.values().stream().filter(p -> p.seen != 0).count() + " quadrados=" + painted + " troca=" + (int) turn + " marcos=" + MARKS.keySet() + sizes() + " claro=" + clear + " mar=" + wet + " nevoa=" + realFog + " capital=" + SmpSkylineClient.quads() + " agua=" + java.util.Arrays.toString(SmpLodSea.color()) + "/" + java.util.Arrays.toString(water);
     }
 
     @EventBusSubscriber(modid = tpirateswg.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)

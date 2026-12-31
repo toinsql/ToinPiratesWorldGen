@@ -35,6 +35,8 @@ final class SmpLodSea {
     static float[] color() { return known ? COLOR : null; }
 
     static float dusk;
+    /** Ultima profundidade lida e quanto ela vale da esperada, para o registro do QA. */
+    static String seen = "";
 
     private static void shrink() { shown = Math.max(.25f, shown * .85f); next = System.currentTimeMillis() + 125; }
 
@@ -116,9 +118,11 @@ final class SmpLodSea {
         GL15.glGetBufferSubData(GL21.GL_PIXEL_PACK_BUFFER, 0, DATA);
         GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER, 0);
         // Se a profundidade nao e a da agua, havia algo na frente.
-        float ratio = (1 - DATA.getFloat(BYTES)) / expected;
-        if (ratio < .5f) shrink();
-        if (ratio < .8f || ratio > 1.3f) return;
+        // Mais fundo que a superficie ainda e agua: ha pacote que grava a profundidade do chao do mar.
+        float deep = DATA.getFloat(BYTES), ratio = (1 - deep) / expected;
+        seen = deep + " " + ratio;
+        if (deep >= 1) shrink();
+        if (deep >= 1 || ratio > 1.3f) return;
         shown = Math.min(1, shown * 1.06f);
         // Sargaco, vitoria-regia e barco nao sao agua: so valem pixels em que o azul nao perde para o verde.
         var pixels = new java.util.ArrayList<int[]>(W * H);

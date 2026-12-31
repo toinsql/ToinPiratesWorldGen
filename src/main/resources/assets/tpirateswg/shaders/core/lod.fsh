@@ -36,7 +36,8 @@ vec4 water(vec2 dir, float at) {
     float z = textureLod(SceneDepth, uv, 0.0).r;
     if (z >= 1.0) return vec4(0.0);
     vec4 back = Unseen * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0);
-    float off = abs(back.y / back.w - rel.y);
+    // Ha pacote que grava a profundidade do fundo, nao a da superficie. Visto daqui de cima, tudo o que esta abaixo do nivel e agua.
+    float off = back.y / back.w - rel.y;
     vec3 seen = textureLod(Scene, uv, 0.0).rgb;
     // Sargaco e folha flutuante nao sao agua: sem isto apareceriam espelhados no mar de longe.
     float plant = smoothstep(0.02, 0.10, seen.g - seen.b) * (1.0 - Dusk);
@@ -61,7 +62,7 @@ void main() {
         bool void_ = z >= 1.0;
         if (!void_) {
             vec4 back = Unseen * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0);
-            if (abs(back.y / back.w - rel.y) > 5.0) discard;
+            if (back.y / back.w - rel.y > 5.0) discard;
         }
         float shut = min(min(textureLod(SceneDepth, uv + vec2(0.0, 1.0) / size, 0.0).r, textureLod(SceneDepth, uv - vec2(0.0, 1.0) / size, 0.0).r),
                 min(textureLod(SceneDepth, uv + vec2(1.0, 0.0) / size, 0.0).r, textureLod(SceneDepth, uv - vec2(1.0, 0.0) / size, 0.0).r));
