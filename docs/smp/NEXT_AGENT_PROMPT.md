@@ -2,6 +2,7 @@
 - **Como funciona:** `SmpSwatch` planta uma amostra de 64 x 64 de cada bioma, fora do mundo e na fila da geração; `SmpPaint` leva blocos e pesos; `SmpLodColors` tira a cor da textura instalada. Bioma que falhar volta ao palpite antigo (`guess`) e aparece no registro como `SMP LOD sem amostra`.
 - **Testar:** `PIRATES_QA_SURVIVE=lod_flores_cores_rapido` (cores), `lod_nevoa`, `lod_marco`, `lod_rever`. Sem `rapido`, cada ilha ganha a foto real do mesmo ponto; usar `PIRATES_QA_LOD_PERTO=45`, senão os chunks não chegam até ela. `lod_..._custo` diz quanto cada parte custa.
 - **Não repetir:** tirar o mar de longe de baixo dos chunks. A água real é translúcida e fica um anel claro.
+- **Qualidades:** níveis em `SmpLodClient.Quality`. O custo é número de faces, quase nada é programa de vídeo ou chamada de desenho. `PIRATES_QA_LOD_NIVEIS=3,1,2,4` repete cada cena por nível e `PIRATES_QA_LOD_SO=linda` filtra. Conferir sempre o Vulcão ao mexer no sumiço: a ilha da frente não pode pintar céu por cima do cone.
 - **Falta:** placa de vídeo de verdade, pacote inteiro e servidor com mais de um jogador. O canal da vista passou à versão 2: cliente e servidor precisam do mesmo JAR para vê-la.
 
 

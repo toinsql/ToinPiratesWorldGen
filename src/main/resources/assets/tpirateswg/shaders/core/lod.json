@@ -20,6 +20,7 @@
     { "name": "Mute", "type": "float", "count": 1, "values": [0] },
     { "name": "Rim", "type": "float", "count": 1, "values": [0] },
     { "name": "Dusk", "type": "float", "count": 1, "values": [0] },
+    { "name": "Fan", "type": "int", "count": 1, "values": [5] },
     { "name": "Edge", "type": "float", "count": 1, "values": [0] }
   ]
 }

@@ -12,12 +12,23 @@ import static com.com.toin.tpirateswg.tpirateswg.SmpSkyline.*;
 /** Malha da capital vista do mar. SmpLodClient a desenha com a mesma nevoa do resto da vista. */
 @EventBusSubscriber(modid=tpirateswg.MODID,value=Dist.CLIENT)
 final class SmpSkylineClient {
-    /** Perto, colunas de 2 blocos; longe, de 4, que ja dao menos de dois pixels. */
-    private static SmpLodClient.Mesh near, far;
+    /** Colunas de 2, 4 e 8 blocos: vale a maior que ainda aparece pequena na tela. */
+    private static final SmpLodClient.Mesh[] SIZES=new SmpLodClient.Mesh[3];
     private static int quads;
     private static final int[] TINT={0x7a9b57,0x4f7a3a,0x9a7350,0xc2beb4};
 
-    static SmpLodClient.Mesh mesh(double distance) { return distance<560 ? near : far; }
+    static SmpLodClient.Mesh mesh(double dots,float most,int faces) {
+        int i=2;
+        while(i>0 && STEP*(1<<i)*dots>most) i--;
+        while(i<2 && SIZES[i]!=null && SIZES[i].first[6]>faces && STEP*(2<<i)*dots<=most*1.7) i++;
+        return SIZES[i];
+    }
+
+    static String sizes() {
+        var out=new StringBuilder();
+        for(var m:SIZES) if(m!=null) out.append(' ').append(m.first[6]);
+        return out.toString();
+    }
 
     static int quads() { return quads; }
 
@@ -27,16 +38,16 @@ final class SmpSkylineClient {
     }
 
     private static void clear() {
-        if (near!=null) near.close();
-        if (far!=null) far.close();
-        near=far=null;
+        for(int i=0;i<3;i++) {
+            if (SIZES[i]!=null) SIZES[i].close();
+            SIZES[i]=null;
+        }
     }
 
     static void receive(SmpSkyline data) {
         clear();
         quads=0;
-        near=build(data.cells(),1);
-        far=build(data.cells(),2);
+        for(int i=0;i<3;i++) SIZES[i]=build(data.cells(),1<<i);
     }
 
     private static SmpLodClient.Mesh build(byte[] cells,int f) {
@@ -50,11 +61,13 @@ final class SmpSkylineClient {
                 if(h>ground[k] || a+b==0) { ground[k]=h; tint[k]=TINT[cells[i+1]&3]; }
                 if(l>h) leaf[k]=Math.max(leaf[k],l);
             }
-            // Keep the space below the leaves open. Otherwise trees become solid cliffs.
-            if(leaf[k]<=ground[k]) leaf[k]=0;
-            else under[k]=Math.max(ground[k],leaf[k]-5);
             green[k]=TINT[1];
         }
+        // Telhado e copa com um degrau de diferenca viram um plano so.
+        SmpLodMesh.settle(ground,n,f);
+        SmpLodMesh.settle(leaf,n,f);
+        // Keep the space below the leaves open. Otherwise trees become solid cliffs.
+        for(int k=0;k<n*n;k++) under[k]=leaf[k]>ground[k] ? Math.max(ground[k],leaf[k]-5) : (leaf[k]=0);
         layer(out,n,s,ground,none,tint);
         layer(out,n,s,leaf,under,green);
         return upload(out);

@@ -21,6 +21,7 @@ uniform mat4 Unseen;
 uniform float Rim;            // passe da emenda: so o fio de pixels entre a agua de verdade e o vazio
 uniform float Mute;           // passada que so marca a profundidade: nao ha cor a calcular
 uniform float Dusk;           // sol baixo: a agua fica laranja e nao pode ser confundida com sargaco
+uniform int Fan;               // quantas direcoes o leque da agua le para cada lado
 uniform float Edge;           // onde a agua de verdade termina; zero = nao ha o que copiar
 
 out vec4 fragColor;
@@ -102,14 +103,14 @@ void main() {
             vec2 turn = vec2(-dir.y, dir.x);
             // O tom geral vem de um leque na borda; o detalhe, da agua logo antes dela, espelhada.
             vec4 sum = vec4(0.0);
-            for (int i = -5; i <= 5; i++) for (int k = 0; k < 4; k++) {
-                vec2 w2 = normalize(dir + turn * float(i) * 0.06);
+            for (int i = -Fan; i <= Fan; i++) for (int k = 0; k < 4; k += Fan > 2 ? 1 : 2) {
+                vec2 w2 = normalize(dir + turn * float(i) * 0.3 / float(Fan));
                 vec4 c = water(w2, Edge * (0.97 - 0.10 * float(k) - 0.012 * abs(float(i))));
                 sum += vec4(c.rgb * c.a, c.a);
             }
             float out_ = d / Edge - 1.0;
             vec4 near = water(dir, Edge * (0.99 - 0.55 * (1.0 - exp(-max(out_, 0.0) * 1.2))));
-            float trust = smoothstep(2.0, 12.0, sum.a);
+            float trust = smoothstep(2.0, 12.0, sum.a * (Fan > 2 ? 1.0 : 4.4));
             // Perto da emenda vale o leque; ao longe, a cor media medida, que nao tem listra.
             vec3 tone = mix(color, sum.rgb / max(sum.a, 0.001), trust * (0.30 + 0.70 * exp(-max(out_, 0.0) * 2.2)));
             color = mix(tone, near.rgb, near.a * trust * exp(-max(out_, 0.0) * 1.6));

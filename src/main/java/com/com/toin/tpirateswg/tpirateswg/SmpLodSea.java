@@ -15,7 +15,7 @@ import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL21;
 
 /**
- * Cada shaderpack pinta a agua de um jeito. Le uns pixels da agua de verdade na borda dos chunks, duas vezes por segundo,
+ * Cada shaderpack pinta a agua de um jeito. Le uns pixels da agua de verdade na borda dos chunks, a cada dois segundos,
  * e empresta essa cor ao mar de longe. A leitura vai para um buffer e so e aberta dez quadros depois: a placa nunca espera.
  */
 final class SmpLodSea {
@@ -43,7 +43,7 @@ final class SmpLodSea {
         }
         long now = System.currentTimeMillis();
         if (now < next) return;
-        next = now + 125;
+        next = now + (known ? 1000 : 125);
         // Quatro direcoes em rodizio: uma ilha ou um navio na frente nao impede a leitura.
         double a = Math.toRadians(yaw + 90 + new int[]{0, 24, -24, 12}[turn++ & 3]), d = Math.max(24, cut);
         double x = eye.x + Math.cos(a) * d, z = eye.z + Math.sin(a) * d;
@@ -124,10 +124,10 @@ final class SmpLodSea {
         int from = pixels.size() / 8, count = pixels.size() * 5 / 8;
         int[] sum = new int[3];
         for (int n = 0; n < count; n++) for (int c = 0; c < 3; c++) sum[c] += pixels.get(from + n)[c];
-        next = System.currentTimeMillis() + 500;
+        next = System.currentTimeMillis() + 2000;
         for (int c = 0; c < 3; c++) {
             float value = sum[c] / (255f * count);
-            COLOR[c] = known ? Mth.lerp(.25f, COLOR[c], value) : value;
+            COLOR[c] = known ? Mth.lerp(.5f, COLOR[c], value) : value;
         }
         known = true;
     }

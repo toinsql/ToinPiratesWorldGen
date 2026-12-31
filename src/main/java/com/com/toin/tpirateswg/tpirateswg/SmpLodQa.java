@@ -25,8 +25,10 @@ final class SmpLodQa {
             "vida", List.of("ilha_da_arvore_da_vida"));
     private static final int PERTO = Integer.getInteger("tpirateswg.lodPerto", Integer.parseInt(System.getenv().getOrDefault("PIRATES_QA_LOD_PERTO", "120")));
     private static final boolean CUSTO = List.of(System.getenv().getOrDefault("PIRATES_QA_SURVIVE", "").split("_")).contains("custo");
-    private static final String[] PARTS = {"tudo", "nada", "sem mar", "sem ilhas", "sem marcos", "sem leitura da agua", "lados juntos", "uma passada", "sem pintar"};
+    private static final String[] PARTS = {"tudo", "nada", "sem mar", "sem ilhas", "sem marcos", "sem leitura da agua", "lados juntos", "so a nevoa", "nada outra vez"};
     private static final List<List<Long>> SPLIT = new ArrayList<>();
+    /** Niveis a medir, um depois do outro na mesma cena: 0 desligada ate 4 alta. */
+    private static final int[] LEVELS = Arrays.stream(System.getenv().getOrDefault("PIRATES_QA_LOD_NIVEIS", "3").split(",")).mapToInt(Integer::parseInt).toArray();
     private static List<Scene> scenes;
     private static int index, ticks, quiet;
     private static CompletableFuture<?> job;
@@ -106,7 +108,10 @@ final class SmpLodQa {
             out.add(new Scene("pacote_arvore", "ilha_da_arvore_da_vida", 1100, 1.2, 80, 6, 0, 6000));
             out.add(new Scene("pacote_noite", "ilha_dos_campos", -200, .7, 72, 6, 0, 18000));
         }
-        return out;
+        var each = new ArrayList<Scene>();
+        var only = System.getenv("PIRATES_QA_LOD_SO");
+        for (var s : out) if (only == null || s.id.contains(only)) for (int n : LEVELS) each.add(new Scene(s.id + (LEVELS.length > 1 ? "@" + n : ""), s.target, s.far, s.angle, s.y, s.chunks, s.weather, s.time));
+        return each;
     }
 
     static void tick(Minecraft mc, IntegratedServer server) {
@@ -136,6 +141,7 @@ final class SmpLodQa {
         if (!placed) {
             placed = true;
             ticks = quiet = 0;
+            FbGraphics.set("VISTA", s.id.contains("@") ? s.id.charAt(s.id.length() - 1) - '0' : LEVELS[0]);
             mc.options.renderDistance().set(s.chunks);
             job = server.submit(() -> place(level, server, s, id));
             return;
@@ -145,7 +151,7 @@ final class SmpLodQa {
         float yaw = (float) Math.toDegrees(Math.atan2(tz - mc.player.getZ(), tx - mc.player.getX())) - 90;
         mc.player.setYRot(yaw);
         mc.player.setXRot(-3);
-        boolean real = s.id.endsWith("_real");
+        boolean real = s.id.contains("_real");
         int r = real ? s.chunks - 3 : Math.min(5, s.chunks - 1), missing = 0;
         for (int a = -r; a <= r; a++) for (int b = -r; b <= r; b++) if (!SmpLodClient.loaded(mc.level, mc.player.chunkPosition().x + a, mc.player.chunkPosition().z + b)) missing++;
         quiet = missing == 0 && ticks > 60 ? quiet + 1 : 0;
@@ -161,6 +167,7 @@ final class SmpLodQa {
         if (t == 139) shot(mc, s.id + "_com");
         if (t == 160) {
             counting = null;
+            if (System.getenv("PIRATES_QA_LOD_GRAVA") != null) SmpLodClient.dump(new File(mc.gameDirectory, s.id.replace("@", "_") + ".bin"));
             SmpLodClient.muted = false;
             log("RESULTADO {} | com: {} | {} | sem: {}", s.id, fps(ON_FRAMES), SmpLodClient.stats() + " " + SmpSwatch.stats(), fps(OFF_FRAMES));
         }
@@ -168,7 +175,7 @@ final class SmpLodQa {
             // Uma parte desligada por vez, em rodizio, na mesma cena: diz quanto cada uma custa.
             int part = (t - 160) / 20 % PARTS.length;
             while (SPLIT.size() < PARTS.length) SPLIT.add(new ArrayList<>());
-            if (inside == 0) { counting = null; SmpLodClient.muted = part == 1; SmpLodClient.skip = part < 2 ? 0 : 1 << part - 2; }
+            if (inside == 0) { counting = null; SmpLodClient.muted = part == 1 || part == 8; SmpLodClient.skip = part < 2 || part == 8 ? 0 : part == 7 ? 15 : 1 << part - 2; }
             if (inside == 4) { counting = SPLIT.get(part); last = 0; }
             return;
         }

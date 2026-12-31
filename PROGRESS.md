@@ -2108,3 +2108,12 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Custo medido em vídeo por software, 960×540, sem shader:** o LOD inteiro passou de 5,2 para 9,2 ms por quadro na Linda e de 4,8 para 6,8 ms nas papoulas. **Ficou mais pesado que antes**, porque agora há copas, troncos e encostas onde antes havia chão liso. Com E-LITE, 854×480, o LOD novo soma de 17 a 36 ms (o antigo não foi medido assim).
 - **NÃO provado:** quadros numa placa de vídeo real, o modpack inteiro, vários jogadores e os biomas aspen, sunflower, prairie e pumpkin.
 - **Para distribuir:** cliente e servidor precisam do mesmo JAR (canal do LOD na versão 2). Nada foi publicado aos jogadores. **Próximo passo:** o autor medir os quadros no PC dele com e sem a vista, perto da Ilha Linda.
+
+**31/12/2026 · Vista ao longe leve, com quatro qualidades (branch `claude/relaxed-feynman-yg3140`).**
+- **Pedido do autor:** o LOD quase não custar quadros, o mar não custar nada, qualidades Batata, Baixa, Média e Alta, e a opção de desligar. Meta: de 90 sem LOD para ao menos 75 a 80 na Média, sem placa de vídeo.
+- **Feito:** faces vizinhas viram uma só (`SmpLodMesh`), as cores moram numa textura única (`SmpLodAtlas`) e o que está inteiro na tela usa programas curtos (`lodmap`, `lodmark`, `lodsea`). Ilha some tomando a cor do fundo, sem transparência, menos quando há um marco atrás. A Média tem teto de faces: ilha pesada simplifica mais perto. "Vista ao longe" em Gráficos do mod ganhou os níveis; quem usava "Perto" fica na Baixa e "Longe" na Média.
+- **Medido (vídeo por software, 960×540, sem shader, quadros sem → com LOD, rodada final `n18`):** Média: Linda 88 → 77, papoulas 86 → 73, pandas 98 → 84, lavanda 93 → 81. Batata: 75 → 69, 87 → 80, 94 → 87, 89 → 86. Alta: 90 → 53, 88 → 62, 93 → 55, 84 → 68. A Baixa ficou entre a Batata e a Média, com ruído. A base varia de rodada para rodada; comparar só o par.
+- **Mar:** antes dos últimos cortes, mar e gastos fixos somavam cerca de 0,35 ms por quadro (`n5`).
+- **Exceção:** embaixo do elefante gigante a Média ainda cai de 46 para 37.
+- **Conferido no jogo:** quatro ilhas nos quatro níveis, Árvore da Vida, Vulcão, Elefante, Escalada, capital, céu, noite, chuva, volta a ilha visitada, e Linda com E-LITE em Média, Batata e Desligada. Imagem: `docs/smp/qa/reports/LOD_NIVEIS.jpg`.
+- **NÃO provado:** placa de vídeo real, modpack inteiro, a tela de opções aberta com os níveis novos e a Alta com shaderpack. Nada foi publicado.

@@ -35,7 +35,7 @@ public final class FbGraphics {
     public enum Opt {
         NUVENS("Nuvens", "Até onde as nuvens do mod aparecem. Perto é mais leve.", 1, 1, 2, 3, "Desligadas", "Perto", "Médias", "Longe"),
         VOLUME("Forma das nuvens", "Simples usa blocos maiores cedo e tira o véu das bordas.", 0, 1, 2, 2, "Simples", "Sem véu", "Completa"),
-        VISTA("Vista ao longe", "Ilhas, mar e marcos além da distância de visão do jogo.", 1, 1, 2, 2, "Desligada", "Perto", "Longe"),
+        VISTA("Vista ao longe", "Qualidade das ilhas, do mar e dos marcos além da distância de visão do jogo. Batata: formas simples e alcance curto. Baixa: mata simplificada. Média: vegetação completa. Alta: ladeiras e copas quase como as de verdade. Desligada tira tudo.", 1, 2, 3, 4, "Desligada", "Batata", "Baixa", "Média", "Alta"),
         AURORA("Aurora boreal", "Força das luzes no céu à noite. O evento acontece do mesmo jeito.", 2, 2, 2, 2, "Desligada", "Fraca", "Normal", "Forte"),
         CADENTES("Estrelas cadentes", "Riscos no céu nas noites de chuva de estrelas. A que cai no mundo sempre aparece.", 1, 1, 2, 2, "Desligadas", "Poucas", "Todas"),
         ARCO("Arco-íris", "Arco depois da chuva.", 1, 1, 1, 1, "Desligado", "Ligado"),
@@ -81,13 +81,17 @@ public final class FbGraphics {
         try {
             if (!Files.exists(file())) return;
             var j = JsonParser.parseString(Files.readString(file())).getAsJsonObject();
-            for (var o : Opt.values()) { var k = o.name().toLowerCase(Locale.ROOT); if (j.has(k)) o.value = Math.clamp(j.get(k).getAsInt(), 0, o.steps.length - 1); }
+            // Antes a vista tinha so Perto e Longe: quem desligou continua sem ela, os outros ficam no nivel parecido.
+            if (j.has("vista") && !j.has(key(Opt.VISTA))) Opt.VISTA.value = new int[]{0, 2, 3}[Math.clamp(j.get("vista").getAsInt(), 0, 2)];
+            for (var o : Opt.values()) { var k = key(o); if (j.has(k)) o.value = Math.clamp(j.get(k).getAsInt(), 0, o.steps.length - 1); }
         } catch (IOException | RuntimeException e) { LogUtils.getLogger().warn("graficos.json ilegivel, valem os valores de fabrica: {}", e.toString()); }
     }
 
+    private static String key(Opt o) { return o == Opt.VISTA ? "vista_qualidade" : o.name().toLowerCase(Locale.ROOT); }
+
     static void save() {
         var j = new JsonObject();
-        for (var o : Opt.values()) j.addProperty(o.name().toLowerCase(Locale.ROOT), o.value);
+        for (var o : Opt.values()) j.addProperty(key(o), o.value);
         try { Files.createDirectories(file().getParent()); Files.writeString(file(), new GsonBuilder().setPrettyPrinting().create().toJson(j)); }
         catch (IOException e) { LogUtils.getLogger().warn("graficos.json nao gravado: {}", e.toString()); }
     }
