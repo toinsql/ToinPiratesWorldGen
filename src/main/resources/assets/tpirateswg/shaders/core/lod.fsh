@@ -106,10 +106,19 @@ void main() {
             float shore = Edge;
             float last = Edge;
             bool hit = false;
-            for (int s = 0; s < 12; s++) {
-                if (water(dir, shore * 0.98).a > 0.3) { hit = true; break; }
-                last = shore;
-                shore *= 0.88;
+            vec2 ahead = dir;
+            // No canto da tela a agua desta direcao pode estar fora da imagem: vale a da direcao vizinha.
+            for (int n = 0; n < 5 && !hit; n++) {
+                float lean = 0.12 * float((n + 1) / 2);
+                if (n % 2 == 1) { lean = -lean; }
+                dir = normalize(ahead + turn * lean);
+                shore = Edge;
+                last = Edge;
+                for (int s = 0; s < 12; s++) {
+                    if (water(dir, shore * 0.98).a > 0.3) { hit = true; break; }
+                    last = shore;
+                    shore *= 0.88;
+                }
             }
             if (!hit) { shore = Edge; }
             else if (shore < Edge) {
