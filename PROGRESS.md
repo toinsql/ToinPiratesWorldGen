@@ -2132,3 +2132,12 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 Na branch qa-shaders-floodborn, a [prova de movimento e nuvens](https://github.com/toinsql/ToinPiratesWorldGen/actions/runs/52975921247) passou nos seis pacotes. Mudanças de cliente em pegadas, convés, malhas e opções restauráveis de nuvem. A integração com todos os mods revelou duas traduções ausentes do Progressive Stages no Jade que abortavam o carregamento de recursos em desenvolvimento. Adicionadas as chaves e uma verificação para reprovar capturas cobertas por telas. Sem alterações nas ilhas, geração, peças ou fila de aprovação.
 
 O teste com a contagem renovada a cada quadro revelou que o Iris substitui getCloudsType() para ocultar as nuvens vanilla. A camada do FLOODBORN consulta diretamente a preferência do jogador. A fila de geração usa agora uma caixa na altura das nuvens. A correção de compatibilidade com Veil 4.3.2 se restringe à expressão afetada do fragmento astral_nebula de Relics. Sem alteração dos arquivos dos pacotes externos.
+
+**31/12/2026 · Mar de longe da cor do mar de perto e ramos na principal.**
+- **Pedido do autor:** igualar as cores e levar à principal de cada repositório o que for mais novo que ela.
+- **Causa da emenda:** a água de perto muda de cor por bioma na mesma tela e o mar de longe tinha uma cor só, lida de um ponto. Agora ele tem uma cor por direção, 16 em volta da câmera, tirada do bioma na borda do mapa carregado, com a mesma conta que o Sable Seas faz.
+- **Tentativa recusada:** calibrar pela tela. A água é meio transparente e mostra o próprio tapete; a leitura se realimenta e o mar fica verde. Sem shader, nada mais é lido da tela.
+- **Medido no pacote inteiro, sem shader, Ilha Linda ao meio-dia (0 a 255, maior diferença entre perto e longe):** azul 40 para 3, turquesa 24 para 6. Entardecer e noite conferidos em foto; o longe puxa para a cor do céu.
+- **Fica como é:** a mancha escura perto da câmera é o fundo do mar carregado visto pela água. Além dele aparece o tapete.
+- **Juntado:** `qa-shaders-floodborn` (nuvens, pegadas, brilho dos itens e convés com Iris). Os outros ramos de trabalho já estavam na `master`; `takes-*` são saídas de gravação.
+- **NÃO medido:** quadros por segundo desta mudança. Ela tira uma leitura da tela e acrescenta 16 consultas de bioma a cada meio segundo.

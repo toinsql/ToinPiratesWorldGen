@@ -127,7 +127,7 @@ final class SmpLodClient {
     private static float floodStart, floodEnd;
     private static ClientLevel world;
     private static boolean on;
-    private static float eyeHeight;
+    private static float eyeHeight, drowned;
     /** So o QA desliga, para comparar os quadros por segundo. */
     static boolean muted;
     /** Partes que o QA desliga para medir: 1 mar, 2 ilhas, 4 marcos, 8 leitura da agua, 16 corte de lados, 32 segunda passada, 64 pintura. */
@@ -136,6 +136,11 @@ final class SmpLodClient {
     /** Visibilidade (tempestade, cegueira, fumaca), presenca de mar e cor da agua, todas com transicao suave. */
     private static float clear, wet, setFog, realFog = 1e6f;
     private static float[] water;
+    /** Cor da agua na borda do mapa carregado, em volta da camera: de perto ela muda de bioma para bioma, e o mar de longe acompanha cada lado. */
+    static final int SIDES = 16;
+    private static final float[][] round = new float[SIDES][], goal = new float[SIDES][];
+    private static final float[] tones = new float[SIDES * 4];
+    private static boolean balanced;
 
     static void hello(SmpLod.Hello p) { on = p.on(); }
 
@@ -437,6 +442,7 @@ final class SmpLodClient {
         SmpLodAtlas.clear();
         SmpLodColors.forget();
         water = null;
+        java.util.Arrays.fill(round, null);
         realFog = 1e6f;
         seaNear = true;
     }
@@ -456,6 +462,7 @@ final class SmpLodClient {
             int wanted = level.getBiome(at).value().getWaterColor();
             if (water == null) water = new float[]{(wanted >> 16 & 255) / 255f, (wanted >> 8 & 255) / 255f, (wanted & 255) / 255f, wanted};
             water[3] = wanted;
+            look(mc, level, eye);
             int land = 0, open = 0;
             int reach = Math.min(100, mc.options.getEffectiveRenderDistance() * 16 - 24);
             for (int i = 0; i < 12; i++) {
@@ -484,7 +491,44 @@ final class SmpLodClient {
         }
         int c = (int) water[3];
         for (int i = 0; i < 3; i++) water[i] += ((c >> 16 - 8 * i & 255) / 255f - water[i]) * .04f;
+        for (int i = 0; i < SIDES; i++) for (int k = 0; k < 3; k++) round[i][k] += (goal[i][k] - round[i][k]) * .04f;
         wet = ease(wet, seaNear ? 1 : 0, .03f);
+    }
+
+    /** Em cada direcao, a agua mais afastada que ja chegou. Lado sem agua repete o vizinho mais perto que tenha. */
+    private static void look(Minecraft mc, ClientLevel level, Vec3 eye) {
+        balanced = net.neoforged.fml.ModList.get().isLoaded("sableseas");
+        int far = mc.options.getEffectiveRenderDistance() * 16 - 8;
+        var found = new float[SIDES][];
+        for (int i = 0; i < SIDES; i++) {
+            double a = i * Math.TAU / SIDES;
+            for (int d = far; d > 0 && found[i] == null; d -= 16) {
+                var p = BlockPos.containing(eye.x + Math.cos(a) * d, SmpLod.BASE, eye.z + Math.sin(a) * d);
+                if (loaded(level, p.getX() >> 4, p.getZ() >> 4) && level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) found[i] = tint(level, p);
+            }
+        }
+        for (int i = 0; i < SIDES; i++) {
+            var c = found[i];
+            for (int n = 1; c == null && n <= SIDES / 2; n++) c = found[i + n & SIDES - 1] != null ? found[i + n & SIDES - 1] : found[i - n & SIDES - 1];
+            goal[i] = c != null ? c : goal[i] != null ? goal[i] : tint(level, BlockPos.containing(eye));
+            if (round[i] == null) round[i] = goal[i].clone();
+        }
+    }
+
+    /** Cor que o bioma da a agua. O Sable Seas clareia os azuis fechados antes de desenhar; aqui vai a mesma conta. */
+    static float[] tint(ClientLevel level, BlockPos p) {
+        int c = level.getBiome(p).value().getWaterColor();
+        float r = (c >> 16 & 255) / 255f, g = (c >> 8 & 255) / 255f, b = (c & 255) / 255f;
+        if (balanced) { r = Math.max(.20f, r + .2f * (.45f - r)); g = Math.max(.32f, g + .2f * (.60f - g)); b = Math.max(.45f, b + .2f * (.85f - b)); }
+        return new float[]{Math.max(.05f, r), Math.max(.05f, g), Math.max(.05f, b)};
+    }
+
+    /** Cor do mar de longe na direcao de um ponto, a partir da camera. */
+    private static void sendTide(double x, double z, float[] fog, float drown) {
+        double k = Math.atan2(z, x) / Math.TAU * SIDES + SIDES;
+        int i = ((int) k & SIDES - 1) * 4, j = ((int) k + 1 & SIDES - 1) * 4;
+        float f = (float) (k - Math.floor(k));
+        send("Tide", Mth.lerp(drown, fog[0], Mth.lerp(f, tones[i], tones[j])), Mth.lerp(drown, fog[1], Mth.lerp(f, tones[i + 1], tones[j + 1])), Mth.lerp(drown, fog[2], Mth.lerp(f, tones[i + 2], tones[j + 2])), clear);
     }
 
     private static boolean seaNear = true;
@@ -547,16 +591,6 @@ final class SmpLodClient {
         // O Iris nao deixa shader de fora desenhar no meio do quadro. Com pacote ativo a vista entra depois da
         // composicao dele, atras de tudo o que ja tem profundidade.
         boolean pack = shaderpack();
-        if (!pack && event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
-            // Tambem sem pacote o mar de longe empresta a cor da agua que ja esta na tela: outro mod pode ter mudado a dela.
-            var now = Minecraft.getInstance();
-            var at = event.getCamera().getPosition();
-            if ((skip & 8) == 0 && active() && now.level != null && now.level == world && wet > .5f && at.y > 62.8 && event.getCamera().getFluidInCamera() == FogType.NONE) {
-                now.getMainRenderTarget().bindWrite(false);
-                SmpLodSea.sample(now, at, event.getCamera().getYRot(), event.getModelViewMatrix(), event.getProjectionMatrix(), (int) (now.options.getEffectiveRenderDistance() * 16 * .62f));
-            }
-            return;
-        }
         if (event.getStage() != (pack ? RenderLevelStageEvent.Stage.AFTER_LEVEL : RenderLevelStageEvent.Stage.AFTER_SKY)) return;
         var mc = Minecraft.getInstance();
         if (!active() || mc.level == null || mc.level != world || water == null || event.getCamera().getFluidInCamera() != FogType.NONE) return;
@@ -618,9 +652,16 @@ final class SmpLodClient {
             SmpLodSea.bind(shader);
         }
         now = null;
-        float[] tone = real != null ? real : new float[]{water[0] * .74f * lr, water[1] * .74f * lg + .07f * SmpClimateClient.glow + .05f * SmpClimateClient.aurora * SmpClimateClient.north(), water[2] * .80f * lb + .10f * SmpClimateClient.glow + .03f * SmpClimateClient.aurora * SmpClimateClient.north()};
+        // Com pacote vale a cor lida da tela. Sem pacote nao se le: a agua e meio transparente e mostraria o proprio tapete, cada vez mais claro.
+        // A textura dela devolve .61 da cor do bioma, medido em fotos com dois tapetes de cores diferentes por baixo da mesma agua.
+        float north = SmpClimateClient.aurora * SmpClimateClient.north();
+        for (int i = 0; i < SIDES; i++) for (int k = 0; k < 3; k++)
+            tones[i * 4 + k] = pack ? real != null ? real[k] : water[k] * .75f * (k == 0 ? lr : k == 1 ? lg : lb)
+                : round[i][k] * .61f * (k == 0 ? lr : k == 1 ? lg : lb)
+                    + (k == 0 ? 0 : k == 1 ? .07f * SmpClimateClient.glow + .05f * north : .10f * SmpClimateClient.glow + .03f * north);
+        float[] tone = tones;
         float drown = eye.y > 62.8 ? wet : 0;
-        for (var s : new ShaderInstance[]{map, box}) s.safeGetUniform("Tide").set(Mth.lerp(drown, fog[0], tone[0]), Mth.lerp(drown, fog[1], tone[1]), Mth.lerp(drown, fog[2], tone[2]), clear);
+        drowned = drown;
         try {
             if ((skip & 1) == 0 && wet > .01f && eye.y > 62.8) {
                 RenderSystem.depthMask(false);
@@ -634,7 +675,8 @@ final class SmpLodClient {
                     RenderSystem.disableDepthTest();
                     if (clear * wet > .996f) RenderSystem.disableBlend();
                     use(tide);
-                    send("ColorModulator", tone[0], tone[1], tone[2], clear * wet);
+                    send("ColorModulator", 1, 1, 1, clear * wet);
+                    for (int i = 0; i < 4; i++) { var u = now.getUniform("Round" + i); if (u != null) { u.set(new Matrix4f().set(tones, i * 16)); u.upload(); } }
                     send("Reach", 0, start, end, 1e6f);
                     send("Offset", 0, (float) (62.86 - eye.y), 0);
                     flood.bind();
@@ -812,6 +854,7 @@ final class SmpLodClient {
         use(lean ? box : shader);
         air.run();
         send("Offset", (float) at.x, (float) at.y, (float) at.z);
+        sendTide(at.x, at.z, RenderSystem.getShaderFogColor(), drowned);
         if (lean) { send("Grain", grain); RenderSystem.disableBlend(); }
         // So o que esta sumindo precisa da passada extra de profundidade.
         if (fading) twice(draw); else draw.run();
@@ -886,6 +929,7 @@ final class SmpLodClient {
         // Quando o bloco fica menor que um ponto da tela, vale a copia menor da textura.
         send("Page", SmpLodAtlas.x(p.page), SmpLodAtlas.y(p.page), dots / (p.away + 32) > 1 ? 0 : dots / (p.away + 32) > .5 ? 1 : 2);
         send("Offset", (float) (p.x * TILE - eye.x), (float) (SmpLod.BASE - eye.y), (float) (p.z * TILE - eye.z));
+        sendTide((p.x + .5) * TILE - eye.x, (p.z + .5) * TILE - eye.z, RenderSystem.getShaderFogColor(), drowned);
         p.shown.bind();
         double x = p.x * TILE - eye.x, z = p.z * TILE - eye.z, y = SmpLod.BASE - eye.y;
         p.shown.draw(x, x + TILE, z, z + TILE, y, y + p.highest + 2);
@@ -953,7 +997,8 @@ final class SmpLodClient {
     private static Mesh carpet(float start, float end) {
         try (var memory = new ByteBufferBuilder(1 << 14)) {
             var o = new BufferBuilder(memory, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-            float[] rings = {0, start, (start + end) / 2, end, Math.max(2400, end * 2)};
+            // O primeiro anel quase no centro ja tem a cor do seu lado: no centro exato as cores se misturariam ate a borda dos chunks.
+            float[] rings = {.05f, start, (start + end) / 2, end, Math.max(2400, end * 2)};
             for (int k = 0; k < SLICES; k++) for (int r = 0; r < BANDS; r++) {
                 double a = k * Math.TAU / SLICES, b = (k + 1) * Math.TAU / SLICES;
                 for (var p : new double[][]{{a, rings[r]}, {b, rings[r]}, {b, rings[r + 1]}, {a, rings[r + 1]}})

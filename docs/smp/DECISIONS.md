@@ -398,3 +398,4 @@ Decisões do agente dentro do pedido:
 - **Meta de desempenho · autor, 24/12:** 60 quadros estáveis o tempo todo em PC mais fraco que o do autor. Medir com o processo limitado e olhar os piores quadros, não só a média.
 - **Tudo no GitHub · autor, 24/12:** enviar cada avanço a `github` (`ToinPiratesWorldGen`). Publicar aos jogadores continua dependendo de ordem.
 
+- **Cor do mar de longe e ramos na principal · pedido do autor · 31/12/2026.** Fala literal: "Iguala, e aí ve todas as branches que não estão na main que são mais recentes que a main e manda pra main de todos os repositórios". E: "Verifica se oq vc mandou pra main são as versões mais recentes mesmo viu?". O mar de longe segue a cor da água de perto. A principal de cada repositório guarda a versão mais nova.
