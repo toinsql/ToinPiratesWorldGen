@@ -205,7 +205,9 @@ final class SmpLod {
         double reach = RANGE + 100;
         int inside = Math.min(level.getServer().getPlayerList().getViewDistance(), p.requestedViewDistance()) * 16 - 24;
         int tx = Math.floorDiv(p.getBlockX(), TILE), tz = Math.floorDiv(p.getBlockZ(), TILE), r = (int) reach / TILE + 1;
-        v.sent.removeIf((long k) -> Math.hypot((ChunkPos.getX(k) + .5) * TILE - p.getX(), (ChunkPos.getZ(k) + .5) * TILE - p.getZ()) > reach + 260);
+        // O cliente joga o pedaco fora a 520 blocos (SmpLodClient). Aqui tem de esquecer antes, contando os 24 de folga entre um plano e outro,
+        // senao quem se afasta e volta encontra a ilha com um buraco.
+        v.sent.removeIf((long k) -> Math.hypot((ChunkPos.getX(k) + .5) * TILE - p.getX(), (ChunkPos.getZ(k) + .5) * TILE - p.getZ()) > reach + 40);
         var wanted = new java.util.ArrayList<long[]>();
         for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
             int cx = (tx + dx) * TILE + TILE / 2, cz = (tz + dz) * TILE + TILE / 2;
