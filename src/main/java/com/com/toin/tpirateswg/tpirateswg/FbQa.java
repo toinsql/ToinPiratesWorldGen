@@ -72,9 +72,9 @@ final class FbQa {
                     // A primeira direcao pode estar limpa. Procurar uma malha real antes da segunda foto.
                     step(40, () -> {});
                     int[] search = {0};
-                    until(240, () -> {
+                    until(960, () -> {
                         if (FbClouds.drawn > 0) return true;
-                        if (++search[0] % 30 == 0) mc.player.setYRot(mc.player.getYRot() + 45);
+                        if (++search[0] % 120 == 0) mc.player.setYRot(mc.player.getYRot() + 45);
                         return false;
                     }, () -> {
                         log("shader ativo {} nuvens {} malhas {}", SmpLodClient.shaderpack(), FbPackClouds.active(), FbClouds.drawn);

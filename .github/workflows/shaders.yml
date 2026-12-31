@@ -50,7 +50,7 @@ jobs:
           echo '{"safetyScreenSeen":true,"pressureChoiceSeen":true}' > "$game/config/create_submarine_client_state.json"
           cp -r run/config/tpirateswg "$game/config/"
           echo 'earlyWindowControl = false' > "$game/config/fml.toml"
-          echo '{"pegadas":2}' > "$game/config/tpirateswg/graficos.json"
+          echo '{"pegadas":2,"nuvens":2}' > "$game/config/tpirateswg/graficos.json"
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nguiScale:2\nmaxFps:45\nrenderDistance:5\nsimulationDistance:5\nlang:pt_br\nskipMultiplayerWarning:true\n' > "$game/options.txt"
           set -o pipefail
           (while sleep 10; do
