@@ -112,15 +112,18 @@ final class SmpLodSea {
         float ratio = (1 - DATA.getFloat(BYTES)) / expected;
         if (ratio < .8f || ratio > 1.3f) return;
         // Sargaco, vitoria-regia e barco nao sao agua: so valem pixels em que o azul nao perde para o verde.
-        int[] sum = new int[3];
-        int count = 0;
+        var pixels = new java.util.ArrayList<int[]>(W * H);
         for (int n = 0; n < W * H; n++) {
             int red = DATA.get(n * 4) & 255, green = DATA.get(n * 4 + 1) & 255, blue = DATA.get(n * 4 + 2) & 255;
             if (dusk < .5f && blue + 3 < green) continue;
-            count++;
-            sum[0] += red; sum[1] += green; sum[2] += blue;
+            pixels.add(new int[]{red, green, blue});
         }
-        if (count < W * H * .7f) return;
+        if (pixels.size() < W * H * .7f) return;
+        // A espuma e branca e clareava a media: sai o quarto mais claro, e um pouco do mais escuro para nao puxar.
+        pixels.sort(java.util.Comparator.comparingInt(p -> p[0] * 2 + p[1] * 5 + p[2]));
+        int from = pixels.size() / 8, count = pixels.size() * 5 / 8;
+        int[] sum = new int[3];
+        for (int n = 0; n < count; n++) for (int c = 0; c < 3; c++) sum[c] += pixels.get(from + n)[c];
         next = System.currentTimeMillis() + 500;
         for (int c = 0; c < 3; c++) {
             float value = sum[c] / (255f * count);

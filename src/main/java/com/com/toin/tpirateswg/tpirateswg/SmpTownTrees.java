@@ -16,7 +16,7 @@ public final class SmpTownTrees {
     private SmpTownTrees() {}
 
     public static boolean refuse(ConfiguredFeature<?, ?> f, WorldGenLevel level, ChunkGenerator gen, BlockPos pos) {
-        if (!(gen instanceof NaturalChunkGenerator g) || g.naturalBiomes().chart() == null) return false;
+        if (level instanceof SmpSwatch.Plot || !(gen instanceof NaturalChunkGenerator g) || g.naturalBiomes().chart() == null) return false;
         if (!(f.config() instanceof TreeConfiguration) && !BIG.computeIfAbsent(f.feature(), k -> {
             var id = BuiltInRegistries.FEATURE.getKey(k);
             return id != null && id.getPath().matches(".*(tree|log|fallen|boulder|huge|rock|giant|stump|bush_big|spike|willow|palm).*") && !id.getPath().contains("ore");

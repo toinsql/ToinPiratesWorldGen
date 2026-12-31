@@ -2,11 +2,15 @@
 
 in vec3 rel;
 in vec4 tint;
+in vec3 spot;
+in vec3 cell;
 
 uniform vec4 ColorModulator;
 uniform vec4 FogColor;
 uniform vec4 Reach; // recorte perto, inicio da nevoa, fim da nevoa, distancia em que some
 uniform vec2 Haze;  // nevoa maxima, largura do sumico
+uniform vec3 Veil;  // forca da bruma, onde ela comeca, altura do olho sobre o mar; forca zero = so a nevoa comum
+uniform vec4 Glow;  // cor do sol baixo; o sinal do alfa diz de que lado ele esta
 uniform float Through; // com shaderpack: largura do degrade de entrada
 uniform vec3 Sea;   // tempo, camera x, camera z; tempo zero = nao e mar
 
@@ -35,6 +39,12 @@ vec4 water(vec2 dir, float at) {
     // Sargaco e folha flutuante nao sao agua: sem isto apareceriam espelhados no mar de longe.
     float plant = smoothstep(0.02, 0.10, seen.g - seen.b) * (1.0 - Dusk);
     return vec4(seen, rim.x * rim.y * (1.0 - smoothstep(2.5, 5.0, off)) * (1.0 - plant));
+}
+
+float dice(vec3 p) {
+    p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+    p += dot(p, p.yzx + 33.33);
+    return fract((p.x + p.y) * p.z);
 }
 
 void main() {
@@ -68,7 +78,15 @@ void main() {
         else if (enter < fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;
     }
     if (alpha <= 0.004) discard;
-    vec3 color = tint.rgb * ColorModulator.rgb;
+    // Flores no pasto, frestas na copa, grao da pedra: um ponto por bloco. Longe os pontos crescem junto com o pixel, em vez de
+    // virar uma cor so: papoula misturada com capim daria marrom, e de verdade se veem os dois.
+    float share = 1.0 - tint.a;
+    vec3 face = tint.rgb;
+    if (share > 0.004) {
+        vec3 size = exp2(ceil(log2(max(fwidth(cell) * 0.8, vec3(1.0)))));
+        face = mix(face, spot, step(dice(floor(cell / size)), share));
+    }
+    vec3 color = face * ColorModulator.rgb;
     if (Sea.x > 0.0) {
         vec2 w = rel.xz + Sea.yz;
         float calm = clamp(1.0 - d / 700.0, 0.0, 1.0);
@@ -93,7 +111,22 @@ void main() {
         } else color *= 1.0 + 0.07 * calm * swell;
     }
     float haze = clamp((d - Reach.y) / max(1.0, Reach.z - Reach.y), 0.0, 1.0) * Haze.x;
+    if (Veil.x > 0.0) {
+        float far = clamp((d - Veil.y) / max(1.0, Reach.w - Veil.y), 0.0, 1.0);
+        // O ar umido fica rente ao mar: o pe da ilha some antes e o cume continua recortado.
+        float low = 0.72 + 0.38 * exp(-max(rel.y + Veil.z, 0.0) / 34.0);
+        haze = 1.0 - (1.0 - haze) * exp(-Veil.x * low * far * far * sqrt(far));
+        // Antes de sumir a cor perde forca, como nas ilhas de verdade no horizonte.
+        color = mix(color, vec3(dot(color, vec3(0.299, 0.587, 0.114))), 0.22 * haze);
+    }
     // Com shaderpack a cor do ceu e do pacote: a nevoa vira transparencia e deixa o ceu dele aparecer.
     if (Through > 0.0) fragColor = vec4(color, alpha * (1.0 - haze));
-    else fragColor = vec4(mix(color, FogColor.rgb, haze), alpha);
+    else {
+        vec3 air = FogColor.rgb;
+        if (Glow.a != 0.0 && Veil.x > 0.0) {
+            float toward = max(rel.x / max(length(rel), 0.01) * sign(Glow.a), 0.0);
+            air = mix(air, Glow.rgb, 0.45 * abs(Glow.a) * toward * toward * toward);
+        }
+        fragColor = vec4(mix(color, air, haze), alpha);
+    }
 }

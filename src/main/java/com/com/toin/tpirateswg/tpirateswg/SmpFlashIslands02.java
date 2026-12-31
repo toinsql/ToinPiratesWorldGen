@@ -295,14 +295,28 @@ final class SmpFlashIslands02 {
             guard.tpirateswg$extendOutpost(Map.copyOf(guarded));
     }
 
+    /** Ilhas cuja decoracao nativa ganha cerejeiras, carvalhos floridos ou roseiras. */
+    static boolean blossoms(NaturalIslands.Island island) {
+        return island.biomeIndex()==SmpTerrain.MEADOW || island.biomeIndex()==SmpTerrain.ROSES;
+    }
+
     /** Preserve the native flower biomes; supplement only empty patches with installed flowering trees. */
     static void flowers(WorldGenLevel level,NaturalChunkGenerator gen,NaturalIslands.Island island,ChunkAccess chunk) {
-        var cp=chunk.getPos();
-        var rand=new XoroshiroRandomSource(island.salt()^cp.toLong()^0x464c4f574552L);
-        var registry=level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
         var random=level.getLevel().getChunkSource().randomState();
         var extras=plan(gen,island,level,random).sites();
         var core=gen.clearings.plan(gen,island,level,random);
+        trees(level,gen,island,chunk,(x,z)->
+                island.interior(x,z)>=12 && NaturalIslands.noise(island.salt(),x/40.,z/40.)>=-.35
+                && extras.stream().noneMatch(s->Math.abs(x-s.x())<s.model().width()/2+10 && Math.abs(z-s.z())<s.model().length()/2+10)
+                && core.stream().noneMatch(s->Math.hypot(x-s.chunk().getMiddleBlockX(),z-s.chunk().getMiddleBlockZ())<16));
+    }
+
+    interface Spot { boolean open(int x,int z); }
+
+    static void trees(WorldGenLevel level,NaturalChunkGenerator gen,NaturalIslands.Island island,ChunkAccess chunk,Spot spot) {
+        var cp=chunk.getPos();
+        var rand=new XoroshiroRandomSource(island.salt()^cp.toLong()^0x464c4f574552L);
+        var registry=level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
         boolean love=island.biomeIndex()==SmpTerrain.ROSES;
         var cherry=registry.getHolder(net.minecraft.data.worldgen.features.TreeFeatures.CHERRY);
         var oak=registry.getHolder(net.minecraft.resources.ResourceKey.<ConfiguredFeature<?,?>>create(Registries.CONFIGURED_FEATURE,
@@ -311,9 +325,7 @@ final class SmpFlashIslands02 {
                 ResourceLocation.parse("biomeswevegone:florus_rose_1")));
         for(int n=0;n<(love?6:4);n++) {
             int x=cp.getBlockX(rand.nextInt(16)),z=cp.getBlockZ(rand.nextInt(16));
-            if(island.interior(x,z)<12 || NaturalIslands.noise(island.salt(),x/40.,z/40.)<-.35)continue;
-            if(extras.stream().anyMatch(s->Math.abs(x-s.x())<s.model().width()/2+10 && Math.abs(z-s.z())<s.model().length()/2+10)
-                    || core.stream().anyMatch(s->Math.hypot(x-s.chunk().getMiddleBlockX(),z-s.chunk().getMiddleBlockZ())<16))continue;
+            if(!spot.open(x,z))continue;
             int y=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,x&15,z&15);
             var soil=new BlockPos(x,y,z);
             var state=chunk.getBlockState(soil);

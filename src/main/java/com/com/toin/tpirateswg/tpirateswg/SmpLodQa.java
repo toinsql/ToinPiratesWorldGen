@@ -19,6 +19,10 @@ final class SmpLodQa {
     static final boolean ON = System.getenv().getOrDefault("PIRATES_QA_SURVIVE", "").startsWith("lod");
     /** Alvo, distancia ao centro, angulo, altura da camera, chunks de render, clima (0 limpo, 1 chuva, 2 tempestade), hora. */
     private record Scene(String id, String target, double far, double angle, double y, int chunks, int weather, int time) {}
+    private static final java.util.Map<String, List<String>> COLORS = java.util.Map.of(
+            "flores", List.of("bioma_poppy_fields", "ilha_linda", "ilha_dos_pandas_vermelhos", "bioma_lavender_field"),
+            "cores", List.of("bioma_maple_forest", "ilha_do_amor", "bioma_aspen_boreal", "bioma_sunflower_plains", "bioma_prairie", "bioma_pumpkin_fields"));
+    private static final int PERTO = Integer.getInteger("tpirateswg.lodPerto", Integer.parseInt(System.getenv().getOrDefault("PIRATES_QA_LOD_PERTO", "120")));
     private static List<Scene> scenes;
     private static int index, ticks, quiet;
     private static CompletableFuture<?> job;
@@ -85,6 +89,13 @@ final class SmpLodQa {
             out.add(new Scene("ceu", "porto_celeste", 330, 1, 200, 6, 0, 6000));
             out.add(new Scene("dezesseis", "ilha_dos_campos", -200, .7, 76, 16, 0, 6000));
         }
+        // Cada ilha duas vezes do mesmo ponto: a vista ao longe e, com os chunks de verdade carregados, o gabarito.
+        for (var g : group) if (COLORS.containsKey(g)) for (var id : COLORS.get(g)) {
+            out.add(new Scene(id + "_lod", id, -PERTO, 2.2, 84, PERTO < 80 ? 3 : 4, 0, 6000));
+            if (!group.contains("rapido")) out.add(new Scene(id + "_real", id, -PERTO, 2.2, 84, 10, 0, 6000));
+        }
+        if (group.contains("nevoa")) for (int d : new int[]{120, 200, 290}) for (int t : new int[]{6000, 12600})
+            out.add(new Scene("nevoa_" + d + "_" + t, "bioma_maple_forest", -d, 2.2, 76, 5, 0, t));
         if (group.contains("pacote")) {
             out.add(new Scene("pacote_praia", "ilha_dos_campos", -200, .7, 72, 6, 0, 6000));
             out.add(new Scene("pacote_arvore", "ilha_da_arvore_da_vida", 1100, 1.2, 80, 6, 0, 6000));
@@ -129,11 +140,13 @@ final class SmpLodQa {
         float yaw = (float) Math.toDegrees(Math.atan2(tz - mc.player.getZ(), tx - mc.player.getX())) - 90;
         mc.player.setYRot(yaw);
         mc.player.setXRot(-3);
-        int r = Math.min(5, s.chunks - 1), missing = 0;
+        boolean real = s.id.endsWith("_real");
+        int r = real ? s.chunks - 3 : Math.min(5, s.chunks - 1), missing = 0;
         for (int a = -r; a <= r; a++) for (int b = -r; b <= r; b++) if (!SmpLodClient.loaded(mc.level, mc.player.chunkPosition().x + a, mc.player.chunkPosition().z + b)) missing++;
         quiet = missing == 0 && ticks > 60 ? quiet + 1 : 0;
-        if (quiet < 100 && ticks < 900) return;
-        int t = quiet < 100 ? ticks - 900 : quiet - 100;
+        int limit = real ? 2600 : 900;
+        if (quiet < 100 && ticks < limit) return;
+        int t = quiet < 100 ? ticks - limit : quiet - 100;
         // Alterna com e sem a vista a cada segundo, para o servidor gerando chunks pesar igual nos dois lados.
         if (t == 0) { ON_FRAMES.clear(); OFF_FRAMES.clear(); }
         int turn = t / 20, inside = t % 20;
@@ -144,7 +157,7 @@ final class SmpLodQa {
         if (t == 160) {
             counting = null;
             SmpLodClient.muted = false;
-            log("RESULTADO {} | com: {} | {} | sem: {}", s.id, fps(ON_FRAMES), SmpLodClient.stats(), fps(OFF_FRAMES));
+            log("RESULTADO {} | com: {} | {} | sem: {}", s.id, fps(ON_FRAMES), SmpLodClient.stats() + " " + SmpSwatch.stats(), fps(OFF_FRAMES));
         }
         if (t > 162) { index++; placed = false; }
     }

@@ -9,6 +9,7 @@
     "CarvedChunkMixin",
     "LeanTemplatesMixin",
     "SpentNoiseMixin",
+    "WorldgenMailboxAccessor",
     "HullImpactMixin",
     "PhysicsStepMixin",
     "StepChunkMixin",
