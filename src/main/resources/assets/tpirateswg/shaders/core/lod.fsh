@@ -126,8 +126,11 @@ void main() {
                 sum += vec4(c.rgb * c.a, c.a);
             }
             float out_ = d / shore - 1.0;
-            vec4 near = water(dir, shore * (0.99 - 0.55 * (1.0 - exp(-max(out_, 0.0) * 1.2))));
-            float trust = smoothstep(2.0, 12.0, sum.a * (Fan > 2 ? 1.0 : 4.4));
+            vec4 near = water(dir, shore * (0.96 - 0.52 * (1.0 - exp(-max(out_, 0.0) * 1.2))));
+            // O Veil reescreve o shader e perde os parenteses em volta de uma escolha com ?: a conta muda sem dar erro.
+            float share_ = 4.4;
+            if (Fan > 2) { share_ = 1.0; }
+            float trust = smoothstep(2.0, 12.0, sum.a * share_);
             // Perto da emenda vale o leque; ao longe, a cor media medida, que nao tem listra.
             vec3 tone = mix(color, sum.rgb / max(sum.a, 0.001), trust * (0.30 + 0.70 * exp(-max(out_, 0.0) * 2.2)));
             color = mix(tone, near.rgb, near.a * trust * exp(-max(out_, 0.0) * 1.6));

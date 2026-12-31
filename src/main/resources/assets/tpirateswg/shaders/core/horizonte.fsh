@@ -69,7 +69,9 @@ void main() {
             // Anda de cubo em cubo pelo chao da nuvem ate bater numa parede ou sair por cima.
             vec2 cell = floor(vec2(dir.x * z + drift, z)), side;
             float way = dir.x < 0.0 ? -1.0 : 1.0, slope = max(abs(dir.x), 1e-4), t = z, kind = 0.0;
-            side.x = ((way > 0.0 ? cell.x + 1.0 : cell.x) - drift) / (slope * way);
+            // Fora da conta: o Veil perde os parenteses em volta de uma escolha com ?.
+            float ahead = cell.x + max(way, 0.0);
+            side.x = (ahead - drift) / (slope * way);
             side.y = cell.y + 1.0;
             for (int i = 0; i < 72; i++) {
                 float y = dir.y * t - BASE, tall = heap(cell);
