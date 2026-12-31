@@ -35,6 +35,9 @@ final class SmpLodSea {
     static float[] color() { return known ? COLOR : null; }
 
     static float dusk;
+
+    private static void shrink() { shown = Math.max(.25f, shown * .85f); next = System.currentTimeMillis() + 125; }
+
     /** Parte do mapa recebido que ja esta desenhada: encurta quando a leitura cai no vazio e volta a crescer quando acha agua. */
     static float shown = 1;
 
@@ -51,7 +54,8 @@ final class SmpLodSea {
         // Do alto, o ponto mais perto fica fora da tela: a cada volta tenta um pouco mais longe.
         double x = eye.x + Math.cos(a) * d, z = eye.z + Math.sin(a) * d;
         var at = BlockPos.containing(x, 62, z);
-        if (!SmpLodClient.loaded(mc.level, at.getX() >> 4, at.getZ() >> 4) || !mc.level.getFluidState(at).is(FluidTags.WATER) || !mc.level.getBlockState(at.above()).isAir()) return;
+        if (!SmpLodClient.loaded(mc.level, at.getX() >> 4, at.getZ() >> 4)) { shrink(); return; }
+        if (!mc.level.getFluidState(at).is(FluidTags.WATER) || !mc.level.getBlockState(at.above()).isAir()) return;
         var p = new Vector4f((float) (x - eye.x), (float) (62.89 - eye.y), (float) (z - eye.z), 1).mul(view).mul(projection);
         if (p.w <= 0) return;
         float u = p.x / p.w, v = p.y / p.w;
@@ -113,7 +117,7 @@ final class SmpLodSea {
         GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER, 0);
         // Se a profundidade nao e a da agua, havia algo na frente.
         float ratio = (1 - DATA.getFloat(BYTES)) / expected;
-        if (ratio < .5f) { shown = Math.max(.25f, shown * .8f); next = 0; }
+        if (ratio < .5f) shrink();
         if (ratio < .8f || ratio > 1.3f) return;
         shown = Math.min(1, shown * 1.06f);
         // Sargaco, vitoria-regia e barco nao sao agua: so valem pixels em que o azul nao perde para o verde.
