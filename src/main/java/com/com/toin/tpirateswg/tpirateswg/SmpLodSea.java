@@ -22,14 +22,17 @@ final class SmpLodSea {
     private static final int W = 24, H = 4, BYTES = W * H * 4;
     private static final ByteBuffer DATA = BufferUtils.createByteBuffer(BYTES + 4);
     private static final float[] COLOR = new float[3];
-    private static int buffer, wait, turn;
+    /** Ultimas leituras. Vale a do meio: um rochedo escuro no fundo ou uma ilha rasa pega so algumas delas. */
+    private static final float[][] PAST = new float[8][];
+    private static final int[] SIDES = {0, 24, -24, 12, -12, 34, -34, 6};
+    private static int buffer, wait, turn, count;
     private static float expected;
     private static long next;
     private static boolean known;
 
     private SmpLodSea() {}
 
-    static void forget() { known = false; wait = 0; }
+    static void forget() { known = false; wait = 0; count = 0; }
 
     /** Cor lida, ou nulo enquanto nenhuma amostra serviu. */
     static float[] color() { return known ? COLOR : null; }
@@ -44,15 +47,23 @@ final class SmpLodSea {
         long now = System.currentTimeMillis();
         if (now < next) return;
         next = now + (known ? 1000 : 125);
-        // Quatro direcoes em rodizio: uma ilha ou um navio na frente nao impede a leitura.
-        double a = Math.toRadians(yaw + 90 + new int[]{0, 24, -24, 12}[turn++ & 3]), d = Math.max(24, cut);
-        double x = eye.x + Math.cos(a) * d, z = eye.z + Math.sin(a) * d;
-        var at = BlockPos.containing(x, 62, z);
-        if (!SmpLodClient.loaded(mc.level, at.getX() >> 4, at.getZ() >> 4) || !mc.level.getFluidState(at).is(FluidTags.WATER) || !mc.level.getBlockState(at.above()).isAir()) return;
-        var p = new Vector4f((float) (x - eye.x), (float) (62.89 - eye.y), (float) (z - eye.z), 1).mul(view).mul(projection);
-        if (p.w <= 0) return;
-        float u = p.x / p.w, v = p.y / p.w;
-        if (Math.abs(u) > .92f || Math.abs(v) > .95f) return;
+        // Direcoes em rodizio: uma ilha ou um navio na frente nao impede a leitura. Do alto o ponto de costume sai da tela por baixo, e serve um mais longe.
+        double a = Math.toRadians(yaw + 90 + SIDES[turn++ & 7]);
+        Vector4f p = null;
+        float u = 0, v = 0;
+        for (double d = Math.max(24, cut), last = mc.options.getEffectiveRenderDistance() * 16 - 8; d <= last; d += 16) {
+            double x = eye.x + Math.cos(a) * d, z = eye.z + Math.sin(a) * d;
+            var at = BlockPos.containing(x, 62, z);
+            if (!SmpLodClient.loaded(mc.level, at.getX() >> 4, at.getZ() >> 4)) return;
+            p = new Vector4f((float) (x - eye.x), (float) (62.89 - eye.y), (float) (z - eye.z), 1).mul(view).mul(projection);
+            u = p.x / p.w; v = p.y / p.w;
+            if (p.w > 0 && Math.abs(u) <= .92f && Math.abs(v) <= .95f) {
+                if (!mc.level.getFluidState(at).is(FluidTags.WATER) || !mc.level.getBlockState(at.above()).isAir()) return;
+                break;
+            }
+            p = null;
+        }
+        if (p == null) return;
         var target = mc.getMainRenderTarget();
         int px = Mth.clamp((int) ((u * .5f + .5f) * target.width) - W / 2, 0, target.width - W), py = Mth.clamp((int) ((v * .5f + .5f) * target.height) - H / 2, 0, target.height - H);
         expected = 1 - (p.z / p.w * .5f + .5f);
@@ -121,14 +132,17 @@ final class SmpLodSea {
         if (pixels.size() < W * H * .7f) return;
         // A espuma e branca e clareava a media: sai o quarto mais claro, e um pouco do mais escuro para nao puxar.
         pixels.sort(java.util.Comparator.comparingInt(p -> p[0] * 2 + p[1] * 5 + p[2]));
-        int from = pixels.size() / 8, count = pixels.size() * 5 / 8;
+        int from = pixels.size() / 8, many = pixels.size() * 5 / 8;
         int[] sum = new int[3];
-        for (int n = 0; n < count; n++) for (int c = 0; c < 3; c++) sum[c] += pixels.get(from + n)[c];
-        next = System.currentTimeMillis() + 2000;
-        for (int c = 0; c < 3; c++) {
-            float value = sum[c] / (255f * count);
-            COLOR[c] = known ? Mth.lerp(.5f, COLOR[c], value) : value;
-        }
+        for (int n = 0; n < many; n++) for (int c = 0; c < 3; c++) sum[c] += pixels.get(from + n)[c];
+        PAST[count++ & 7] = new float[]{sum[0] / (255f * many), sum[1] / (255f * many), sum[2] / (255f * many)};
+        int full = Math.min(count, 8);
+        next = System.currentTimeMillis() + (full < 8 ? 200 : 1500);
+        var order = java.util.Arrays.copyOf(PAST, full);
+        java.util.Arrays.sort(order, java.util.Comparator.comparingDouble(c -> c[0] * 2 + c[1] * 5 + c[2]));
+        // Entre as duas do meio fica a mais clara: o que engana e sempre fundo escuro, a espuma ja saiu.
+        var middle = order[full / 2];
+        for (int c = 0; c < 3; c++) COLOR[c] = known ? Mth.lerp(.4f, COLOR[c], middle[c]) : middle[c];
         known = true;
     }
 }
