@@ -278,6 +278,7 @@ final class FbFx {
     static void models(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) { for (int i = 0; i < 3; i++) e.register(model(i)); }
 
     @SubscribeEvent static void render(RenderLevelStageEvent event) {
+        if (SmpLodClient.shadowPass()) return;
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) { eye = event.getCamera().getPosition(); VIEW.set(event.getProjectionMatrix()).mul(event.getModelViewMatrix()); return; }
         var mc = Minecraft.getInstance();
         if (mc.level == null) return;
@@ -288,16 +289,20 @@ final class FbFx {
             eye = cam.getPosition();
             var buf = mc.renderBuffers().bufferSource();
             // Mesmo passe e mesma camera das entidades, inclusive com Iris.
-            if (!PRINTS.isEmpty()) prints(buf, now, partial);
+            if (!PRINTS.isEmpty()) {
+                prints(buf, now, partial);
+                buf.endBatch(net.minecraft.client.renderer.RenderType.entityTranslucent(FbDraw.art("pegada")));
+            }
             if (!EYES.isEmpty()) eyes(new PoseStack(), buf, partial, now);
-            buf.endBatch();
+            if (!EYES.isEmpty()) buf.endBatch();
         }
         if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) || arc.isEmpty() && BLOOD.isEmpty()) return;
         eye = cam.getPosition();
         FbInk.on(event);
-        if (!BLOOD.isEmpty()) stains(now, partial);
-        if (!arc.isEmpty()) arc(cam, now);
-        FbInk.off();
+        try {
+            if (!BLOOD.isEmpty()) stains(now, partial);
+            if (!arc.isEmpty()) arc(cam, now);
+        } finally { FbInk.off(); }
     }
 
     private static BufferBuilder begin(String tex) { RenderSystem.setShaderTexture(0, FbDraw.art(tex)); return Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR); }

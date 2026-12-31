@@ -32,11 +32,15 @@ public final class FbPackClouds {
         OFF.put("CLOUD_STYLE_DEFINE", List.of("0", "-1"));
         OFF.put("WORLD0_CLOUDS", List.of("0"));
         OFF.put("WORLD999_CLOUDS", List.of("0"));
-        for (var s : new String[]{"VOLUMETRIC_CLOUDS", "CLOUDS_CUMULUS", "CLOUDS_CUMULUS_CONGESTUS", "CLOUDS_CUMULONIMBUS", "CLOUDS_ALTOCUMULUS", "CLOUDS_CIRRUS", "CLOUD_SHADOWS", "GBUFFER_CLOUDS", "CLOUD_REFLECTION"}) OFF.put(s, List.of("false", "0"));
+        // Kappa separa as nuvens baixas, altas e noturnas.
+        for (var s : new String[]{"RSKY_SB_CloudVolume", "RSKY_SB_CirrocumulusCloud", "RSKY_SB_CirrusCloud",
+                "RSKY_SB_NoctilucentCloud", "cloudShadowsEnabled", "cloudReflectionsToggle", "VOLUMETRIC_CLOUDS", "CLOUDS_CUMULUS", "CLOUDS_CUMULUS_CONGESTUS", "CLOUDS_CUMULONIMBUS", "CLOUDS_ALTOCUMULUS", "CLOUDS_CIRRUS", "CLOUD_SHADOWS", "GBUFFER_CLOUDS", "CLOUD_REFLECTION"}) OFF.put(s, List.of("false", "0"));
     }
     private static JsonObject saved;
     private static String ready = "";
     private static int wait;
+    private static boolean failed;
+    private static java.lang.ref.WeakReference<Object> checked = new java.lang.ref.WeakReference<>(null);
 
     private FbPackClouds() {}
 
@@ -51,23 +55,33 @@ public final class FbPackClouds {
         return saved;
     }
 
-    private static void write() {
-        try { Files.createDirectories(file().getParent()); Files.writeString(file(), new GsonBuilder().setPrettyPrinting().create().toJson(saved())); }
-        catch (IOException e) { LogUtils.getLogger().warn("nuvens.json nao gravado: {}", e.toString()); }
+    private static boolean write() {
+        try { Files.createDirectories(file().getParent()); Files.writeString(file(), new GsonBuilder().setPrettyPrinting().create().toJson(saved())); return true; }
+        catch (IOException e) { LogUtils.getLogger().warn("nuvens.json nao gravado: {}", e.toString()); return false; }
     }
 
     static boolean on() { return saved().get("ligado").getAsBoolean(); }
     /** O pacote atual ja esta sem as nuvens dele. */
     static boolean active() { return on() && !ready.isEmpty(); }
 
-    static void toggle() { saved().addProperty("ligado", !on()); write(); ready = ""; wait = 0; }
+    static void toggle() { saved().addProperty("ligado", !on()); write(); ready = ""; checked.clear(); wait = 0; }
+
+    private static boolean mcMissing() { return Minecraft.getInstance().level == null || !SmpLodClient.shaderpack(); }
 
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
+        if (mcMissing()) { ready = ""; checked.clear(); return; }
         if (--wait > 0) return;
         wait = 20;
         var mc = Minecraft.getInstance();
-        if (mc.level == null || !SmpClimate.rules(mc.level) || !SmpLodClient.shaderpack()) { ready = ""; return; }
-        try { Pack.look(); } catch (Throwable t) { if (!ready.equals("?")) LogUtils.getLogger().warn("Nuvens do pacote de shader: {}", t.toString()); ready = "?"; }
+        try {
+            Pack.look(on() && SmpClimate.rules(mc.level) && FbGraphics.on(FbGraphics.Opt.NUVENS));
+            failed = false;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError t) {
+            ready = "";
+            checked.clear();
+            if (!failed) LogUtils.getLogger().warn("Nuvens do pacote de shader", t);
+            failed = true;
+        }
     }
 
     /** Conversa com o Iris por reflexao: ele e opcional. */
@@ -77,40 +91,68 @@ public final class FbPackClouds {
         private static Object get(Object on, String name) throws ReflectiveOperationException { var m = on.getClass().getMethod(name); m.setAccessible(true); return m.invoke(on); }
 
         @SuppressWarnings("unchecked")
-        static void look() throws ReflectiveOperationException {
-            String name = (String) IRIS.getMethod("getCurrentPackName").invoke(null);
-            if (name.equals(ready)) return;
-            var packs = saved().getAsJsonObject("pacotes");
-            boolean want = on(), done = packs.has(name);
-            if (want == done) { ready = want ? name : ""; return; }
+        static void look(boolean want) throws ReflectiveOperationException {
             var pack = ((Optional<Object>) IRIS.getMethod("getCurrentPack").invoke(null)).orElse(null);
-            if (pack == null) return;
+            if (pack == null) { ready = ""; checked.clear(); return; }
+            if (checked.get() == pack && want == !ready.isEmpty()) return;
+            ready = "";
+            String name = (String) IRIS.getMethod("getCurrentPackName").invoke(null);
+            var packs = saved().getAsJsonObject("pacotes");
+            if (!want && !packs.has(name)) { checked = new java.lang.ref.WeakReference<>(pack); return; }
             var queue = (Map<String, String>) IRIS.getMethod("getShaderPackOptionQueue").invoke(null);
-            if (want) {
-                var options = get(pack, "getShaderPackOptions");
-                var set = get(options, "getOptionSet");
-                var values = get(options, "getOptionValues");
-                var flags = (Map<String, Object>) get(set, "getBooleanOptions");
-                var texts = (Map<String, Object>) get(set, "getStringOptions");
-                var before = new JsonObject();
-                for (var o : OFF.entrySet()) {
-                    String k = o.getKey();
-                    if (flags.containsKey(k)) { before.addProperty(k, String.valueOf(values.getClass().getMethod("getBooleanValueOrDefault", String.class).invoke(values, k))); queue.put(k, "false"); }
-                    else if (texts.containsKey(k)) {
-                        var allowed = (List<String>) get(get(texts.get(k), "getOption"), "getAllowedValues");
-                        var off = o.getValue().stream().filter(allowed::contains).findFirst();
-                        if (off.isPresent()) { before.addProperty(k, String.valueOf(values.getClass().getMethod("getStringValueOrDefault", String.class).invoke(values, k))); queue.put(k, off.get()); }
-                    }
+            if (!queue.isEmpty()) return; // o jogador ainda esta editando o pacote
+            var options = get(pack, "getShaderPackOptions");
+            var set = get(options, "getOptionSet");
+            var values = get(options, "getOptionValues");
+            var flags = (Map<String, Object>) get(set, "getBooleanOptions");
+            var texts = (Map<String, Object>) get(set, "getStringOptions");
+            var original = packs.getAsJsonObject(name);
+            var before = original == null ? new JsonObject() : original.deepCopy();
+            Map<String, String> changes = new LinkedHashMap<>();
+            boolean clouds = false;
+            for (var o : OFF.entrySet()) {
+                String k = o.getKey(), off, current;
+                List<String> allowed;
+                if (flags.containsKey(k)) {
+                    allowed = List.of("true", "false");
+                    off = "false";
+                    current = String.valueOf(values.getClass().getMethod("getBooleanValueOrDefault", String.class).invoke(values, k));
+                } else if (texts.containsKey(k)) {
+                    allowed = (List<String>) get(get(texts.get(k), "getOption"), "getAllowedValues");
+                    off = o.getValue().stream().filter(allowed::contains).findFirst().orElse(null);
+                    if (off == null) continue;
+                    current = String.valueOf(values.getClass().getMethod("getStringValueOrDefault", String.class).invoke(values, k));
+                } else continue;
+                if (!k.toLowerCase(java.util.Locale.ROOT).matches(".*(shadow|reflection).*")) clouds = true;
+                if (want && !current.equals(off)) {
+                    before.addProperty(k, current);
+                    changes.put(k, off);
+                } else if (!want && current.equals(off) && before.has(k)) {
+                    String old = before.get(k).getAsString();
+                    if (allowed.contains(old) && !old.equals(current)) changes.put(k, old);
                 }
-                packs.add(name, before);
-                LogUtils.getLogger().info("Nuvens do FLOODBORN no pacote {}: {}", name, before.keySet());
-            } else {
-                for (var o : packs.getAsJsonObject(name).entrySet()) queue.put(o.getKey(), o.getValue().getAsString());
-                packs.remove(name);
             }
-            write();
+            if (want && !clouds) return;
+            // Salvar antes da troca. Uma opcao sem suporte nunca autoriza duas camadas.
+            if (want && !before.equals(original)) {
+                packs.add(name, before);
+                if (!write()) {
+                    if (original == null) packs.remove(name); else packs.add(name, original);
+                    return;
+                }
+            }
+            if (!changes.isEmpty()) {
+                queue.putAll(changes);
+                try { IRIS.getMethod("reload").invoke(null); }
+                finally { changes.forEach((key, value) -> queue.remove(key, value)); }
+                checked.clear();
+                wait = 1;
+                return;
+            }
+            if (!want && original != null) { packs.remove(name); write(); }
+            checked = new java.lang.ref.WeakReference<>(pack);
             ready = want ? name : "";
-            if (!queue.isEmpty()) IRIS.getMethod("reload").invoke(null);
+            if (want) LogUtils.getLogger().info("Nuvens do FLOODBORN no pacote {}", name);
         }
     }
 

@@ -56,6 +56,13 @@ final class FbQa {
                 step(8, () -> { log("{}", FbFx.steps()); shot("fb_perto"); });
                 pan(178, 74, 180, 42, 24);
                 step(14, () -> log("FIM_VIDEO"));
+                if (System.getenv("PIRATES_SHADER_QA") != null) {
+                    step(5, () -> mc.player.setXRot(-18));
+                    step(50, () -> {
+                        log("shader ativo {} nuvens {} malhas {}", SmpLodClient.shaderpack(), FbPackClouds.active(), FbClouds.drawn);
+                        shot("fb_ceu");
+                    });
+                }
                 step(15, () -> {});
             }
             case "vila" -> town();

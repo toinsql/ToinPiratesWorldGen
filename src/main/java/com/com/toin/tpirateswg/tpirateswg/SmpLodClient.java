@@ -599,7 +599,7 @@ final class SmpLodClient {
         else mesh.draw();
     }
 
-    private static java.lang.invoke.MethodHandle iris;
+    private static java.lang.invoke.MethodHandle iris, irisShadow;
     private static boolean irisChecked;
 
     static boolean shaderpack() {
@@ -608,11 +608,17 @@ final class SmpLodClient {
             try {
                 var api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
                 var one = api.getMethod("getInstance").invoke(null);
+                irisShadow = java.lang.invoke.MethodHandles.publicLookup().unreflect(api.getMethod("isRenderingShadowPass")).bindTo(one);
                 iris = java.lang.invoke.MethodHandles.publicLookup().unreflect(api.getMethod("isShaderPackInUse")).bindTo(one);
             } catch (ReflectiveOperationException | LinkageError e) { iris = null; }
         }
         if (iris == null) return false;
         try { return (boolean) iris.invoke(); } catch (Throwable e) { return false; }
+    }
+
+    static boolean shadowPass() {
+        if (!shaderpack() || irisShadow == null) return false;
+        try { return (boolean) irisShadow.invokeExact(); } catch (Throwable ignored) { return false; }
     }
 
     private static void giants(Vec3 eye, int cut, float start, boolean soft, net.minecraft.client.renderer.culling.Frustum view) {
