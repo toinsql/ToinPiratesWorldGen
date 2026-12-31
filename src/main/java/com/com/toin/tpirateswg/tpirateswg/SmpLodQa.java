@@ -21,7 +21,8 @@ final class SmpLodQa {
     private record Scene(String id, String target, double far, double angle, double y, int chunks, int weather, int time) {}
     private static final java.util.Map<String, List<String>> COLORS = java.util.Map.of(
             "flores", List.of("bioma_poppy_fields", "ilha_linda", "ilha_dos_pandas_vermelhos", "bioma_lavender_field"),
-            "cores", List.of("bioma_maple_forest", "ilha_do_amor", "bioma_aspen_boreal", "bioma_sunflower_plains", "bioma_prairie", "bioma_pumpkin_fields"));
+            "cores", List.of("bioma_maple_forest", "ilha_do_amor", "bioma_aspen_boreal", "bioma_sunflower_plains", "bioma_prairie", "bioma_pumpkin_fields"),
+            "vida", List.of("ilha_da_arvore_da_vida"));
     private static final int PERTO = Integer.getInteger("tpirateswg.lodPerto", Integer.parseInt(System.getenv().getOrDefault("PIRATES_QA_LOD_PERTO", "120")));
     private static final boolean CUSTO = List.of(System.getenv().getOrDefault("PIRATES_QA_SURVIVE", "").split("_")).contains("custo");
     private static final String[] PARTS = {"tudo", "nada", "sem mar", "sem ilhas", "sem marcos", "sem leitura da agua", "lados juntos", "uma passada", "sem pintar"};
@@ -61,6 +62,7 @@ final class SmpLodQa {
             out.add(new Scene("noite", "ilha_dos_campos", -200, .7, 72, 6, 0, 18000));
             out.add(new Scene("chuva", "ilha_dos_campos", -200, .7, 72, 6, 1, 6000));
         }
+        if (group.contains("capital")) out.add(new Scene("capital", "capital", 700, 2.3, 74, 6, 0, 6000));
         if (group.contains("rever")) {
             out.add(new Scene("praia_180", "ilha_dos_campos", -180, .7, 72, 6, 0, 6000));
             // Chega na praia, carrega de verdade e volta: a vista tem de guardar a forma real.

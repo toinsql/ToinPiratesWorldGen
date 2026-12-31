@@ -259,7 +259,7 @@ final class SmpLodClient {
     private static int drawn, painted;
 
     /** Faces de uma malha ainda na memoria, separadas pelo lado para que olham: oeste, leste, norte, sul, cima e baixo. */
-    private static final class Faces {
+    static final class Faces {
         final it.unimi.dsi.fastutil.ints.IntArrayList[] sides = new it.unimi.dsi.fastutil.ints.IntArrayList[6];
         { for (int i = 0; i < 6; i++) sides[i] = new it.unimi.dsi.fastutil.ints.IntArrayList(); }
     }
@@ -268,7 +268,7 @@ final class SmpLodClient {
      * Malha que so desenha os lados virados para quem olha. A placa descartaria os outros de qualquer jeito, mas depois de ja ter
      * calculado cada canto deles: assim metade da ilha nem e enviada.
      */
-    private static final class Mesh extends VertexBuffer {
+    static final class Mesh extends VertexBuffer {
         /** Vizinhos na fila sao os que se veem juntos: quase sempre basta uma ordem de desenho para os lados. */
         static final int[] ORDER = {0, 2, 1, 3, 4, 5};
         final int[] first = new int[7];
@@ -302,6 +302,21 @@ final class SmpLodClient {
         });
     }
 
+    /** Poe as faces em fila, lado por lado, e anota onde cada lado comeca. */
+    static MeshData pack(Faces faces, ByteBufferBuilder memory, int[] first) {
+        var out = new BufferBuilder(memory, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_NORMAL);
+        for (int i = 0; i < 6; i++) {
+            var side = faces.sides[Mesh.ORDER[i]];
+            for (int q = 0; q < side.size(); q += 14) for (int v = 0; v < 12; v += 3) {
+                int spot = side.getInt(q + 13);
+                out.addVertex(Float.intBitsToFloat(side.getInt(q + v)), Float.intBitsToFloat(side.getInt(q + v + 1)), Float.intBitsToFloat(side.getInt(q + v + 2)))
+                        .setColor(side.getInt(q + 12)).setNormal((spot >> 16 & 255) / 255f, (spot >> 8 & 255) / 255f, (spot & 255) / 255f);
+            }
+            first[i + 1] = first[i] + side.size() / 14;
+        }
+        return out.build();
+    }
+
     /** Monta fora da thread de video e entrega pronta para subir. */
     private static void mesh(Consumer<Faces> draw, int at, Consumer<Mesh> done) {
         var memory = new ByteBufferBuilder(1 << 16);
@@ -310,17 +325,7 @@ final class SmpLodClient {
         try {
             var faces = new Faces();
             draw.accept(faces);
-            var out = new BufferBuilder(memory, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_NORMAL);
-            for (int i = 0; i < 6; i++) {
-                var side = faces.sides[Mesh.ORDER[i]];
-                for (int q = 0; q < side.size(); q += 14) for (int v = 0; v < 12; v += 3) {
-                    int spot = side.getInt(q + 13);
-                    out.addVertex(Float.intBitsToFloat(side.getInt(q + v)), Float.intBitsToFloat(side.getInt(q + v + 1)), Float.intBitsToFloat(side.getInt(q + v + 2)))
-                            .setColor(side.getInt(q + 12)).setNormal((spot >> 16 & 255) / 255f, (spot >> 8 & 255) / 255f, (spot & 255) / 255f);
-                }
-                first[i + 1] = first[i] + side.size() / 14;
-            }
-            data = out.build();
+            data = pack(faces, memory, first);
         } catch (RuntimeException e) {
             memory.close();
             throw e;
@@ -343,7 +348,7 @@ final class SmpLodClient {
     // ---------------------------------------------------------------- malhas
 
     /** A cor leva no alfa quanto da face e salpico (255 = nada), e a cor do salpico viaja no lugar da normal. */
-    private static void quad(Faces o, int d, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz, int rgb, int spot, double k) {
+    static void quad(Faces o, int d, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz, int rgb, int spot, double k) {
         var to = o.sides[d];
         for (float f : new float[]{ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz}) to.add(Float.floatToRawIntBits(f));
         to.add(255 - (rgb >>> 24) << 24 | SmpLod.shade(rgb & 0xFFFFFF, k));
@@ -661,12 +666,8 @@ final class SmpLodClient {
         shader.apply();
         try {
             if ((skip & 1) == 0 && wet > .01f && eye.y > 62.8) {
-                // Debaixo dos chunks prontos o mar de longe nunca aparece: nem se desenha.
-                int hole = pack || !whole(mc.level, eye, cut) ? 0 : cut;
-                if (sea == null || hole != seaHole) {
-                    if (sea != null) sea.close();
-                    sea = disc(seaHole = hole);
-                }
+                // Vai tambem por baixo dos chunks: a agua de verdade e translucida e sem ele mostraria o ceu.
+                if (sea == null) sea = disc();
                 RenderSystem.depthMask(false);
                 RenderSystem.disableCull();
                 if (real != null) send("ColorModulator", real[0], real[1], real[2], clear * wet);
@@ -751,7 +752,7 @@ final class SmpLodClient {
             band(cut, start, SmpSkyline.RANGE * 1.25f, SmpSkyline.RANGE, .85f, 260);
             send("Offset", (float) -eye.x, (float) -eye.y, (float) -eye.z);
             town.bind();
-            once(town::draw, soft || Math.hypot(eye.x, eye.z) > SmpSkyline.RANGE - 260 - SmpSkyline.HALF * 1.42);
+            once(() -> town.draw(-SmpSkyline.HALF - eye.x, SmpSkyline.HALF - eye.x, -SmpSkyline.HALF - eye.z, SmpSkyline.HALF - eye.z, SmpLod.BASE - eye.y, 1), soft || Math.hypot(eye.x, eye.z) > SmpSkyline.RANGE - 260 - SmpSkyline.HALF * 1.42);
         }
         for (var m : MARKS.values()) {
             double d = Math.hypot(m.midX - eye.x, m.midZ - eye.z);
@@ -860,25 +861,10 @@ final class SmpLodClient {
         u.upload();
     }
 
-    private static int seaHole;
-    private static long wholeAt;
-    private static boolean wholeNow;
-
-    /** Todos os chunks ate essa distancia ja chegaram. Confere dez vezes por segundo. */
-    private static boolean whole(ClientLevel level, Vec3 eye, int radius) {
-        long now = System.currentTimeMillis();
-        if (now - wholeAt < 100) return wholeNow;
-        wholeAt = now;
-        int x = Mth.floor(eye.x) >> 4, z = Mth.floor(eye.z) >> 4, r = (radius >> 4) + 1;
-        for (int i = -r; i <= r; i++) for (int j = -r; j <= r; j++)
-            if (Math.hypot(i, j) * 16 < radius + 12 && !loaded(level, x + i, z + j)) return wholeNow = false;
-        return wholeNow = true;
-    }
-
-    private static VertexBuffer disc(int hole) {
+    private static VertexBuffer disc() {
         try (var memory = new ByteBufferBuilder(1 << 16)) {
             var o = new BufferBuilder(memory, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-            int[] rings = java.util.stream.IntStream.concat(java.util.stream.IntStream.of(hole), java.util.stream.IntStream.of(40, 90, 160, 260, 400, 650, 1100, 2400).filter(r -> r > hole)).toArray();
+            int[] rings = {0, 40, 90, 160, 260, 400, 650, 1100, 2400};
             for (int r = 0; r + 1 < rings.length; r++) for (int k = 0; k < 48; k++) {
                 double a = k * Math.PI / 24, b = (k + 1) * Math.PI / 24;
                 for (var p : new double[][]{{a, rings[r]}, {b, rings[r]}, {b, rings[r + 1]}, {a, rings[r + 1]}})

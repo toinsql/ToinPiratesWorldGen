@@ -1,3 +1,10 @@
+**31/12/2026 · VISTA AO LONGE FIEL E COM NÉVOA · branch `claude/relaxed-feynman-yg3140`, sem publicar.** Pedido em DECISIONS.md (22/12, "Vista fiel"), resultados no fim do PROGRESS.md.
+- **Como funciona:** `SmpSwatch` planta uma amostra de 64 x 64 de cada bioma, fora do mundo e na fila da geração; `SmpPaint` leva blocos e pesos; `SmpLodColors` tira a cor da textura instalada. Bioma que falhar volta ao palpite antigo (`guess`) e aparece no registro como `SMP LOD sem amostra`.
+- **Testar:** `PIRATES_QA_SURVIVE=lod_flores_cores_rapido` (cores), `lod_nevoa`, `lod_marco`, `lod_rever`. Sem `rapido`, cada ilha ganha a foto real do mesmo ponto; usar `PIRATES_QA_LOD_PERTO=45`, senão os chunks não chegam até ela. `lod_..._custo` diz quanto cada parte custa.
+- **Não repetir:** tirar o mar de longe de baixo dos chunks. A água real é translúcida e fica um anel claro.
+- **Falta:** placa de vídeo de verdade, pacote inteiro e servidor com mais de um jogador. O canal da vista passou à versão 2: cliente e servidor precisam do mesmo JAR para vê-la.
+
+
 **25/12/2026 · OTIMIZAÇÃO SUPREMA PARA PC DE 8 GB · PUBLICADA em 26/12 com ordem do autor (FLOODBORN `main`, `b112d66`; código em `claude/elegant-cannon-4qsfz2`, ainda fora da `master` daqui).** Para desfazer: reverter `b112d66` na `main` do FLOODBORN; os anexos antigos continuam na versão `arquivos`. O servidor precisa ser remontado com `servidor/montar_servidor.py`. Junta `codex/otimizacao-60`, `boss-zenith`, `telas-finais` e o Calmaria.
 - **Ler primeiro:** "Terceira rodada" em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md): números, recusas e como medir sem se enganar.
 - **Provar no notebook, sem publicar:** compilar, `python3 teste.py JAR RAMO` no FLOODBORN (põe os dois arquivos em `teste/`), enviar o ramo e pôr o endereço em `floodborn/manifesto_url.txt` do notebook. Já está no ar e provado em 26/12: o atualizador publicado baixa a versão nova, a segunda abertura usa o atualizador novo e apagar o arquivo devolve o pacote normal.

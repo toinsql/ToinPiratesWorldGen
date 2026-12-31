@@ -146,7 +146,13 @@ final class SmpLife {
             if (ASKED.add(island)) net.minecraft.Util.backgroundExecutor().execute(() -> { try { hamlets(gen, island, def, level); } finally { ASKED.remove(island); } });
             return true;
         }
-        var t = around(gen, island, def, level, pos.getX(), pos.getZ());
+        return thinned(gen, level, pos);
+    }
+
+    /** O mesmo, esperando o povoado ser achado se preciso. Fora das threads do jogo. */
+    static boolean thinned(NaturalChunkGenerator gen, WorldGenLevel level, BlockPos pos) {
+        var island = gen.naturalBiomes().layout().cellAt(pos.getX(), pos.getZ());
+        var t = around(gen, island, gen.naturalBiomes().chart().definition(island), level, pos.getX(), pos.getZ());
         if (t == null) return false;
         double d = Math.hypot(pos.getX() - t.x, pos.getZ() - t.z);
         if (d > t.r + 230) return false;

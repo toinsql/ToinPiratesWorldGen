@@ -75,7 +75,7 @@ final class SmpSwatch {
      * Nulo se o bioma nao deixou amostrar: a vista volta a estimativa antiga.
      */
     static SmpSwatch of(ServerLevel level, NaturalChunkGenerator g, RandomState random, Holder<Biome> biome, BlockState skin, boolean shore, int passes,
-                        NaturalIslands.Island island, int tx, int tz, int height) {
+                        NaturalIslands.Island island, int tx, int tz, int height, boolean sky) {
         int kind = passes > 0 && SmpFlashIslands02.blossoms(island) ? island.biomeIndex() : 0;
         var key = new Key(biome.value(), skin, shore, kind, passes);
         var ready = ALL.get(key);
@@ -83,7 +83,16 @@ final class SmpSwatch {
         SmpSwatch made = null;
         long t0 = System.nanoTime();
         try {
-            made = grow(level, g, random, biome, skin, passes, kind == 0 ? null : island, tx * SmpLod.TILE, tz * SmpLod.TILE, shore ? 64 : Math.clamp(height, 67, 180));
+            int ox = tx * SmpLod.TILE, oz = tz * SmpLod.TILE, h = shore ? 64 : Math.clamp(height, 67, 180);
+            if (!sky && kind == 0) {
+                // As regras de solo so valem acima do relevo previsto para o lugar. Em mar aberto nada fica acima do canteiro,
+                // e na altura da praia ele nao pega a neve do alto dos morros.
+                var sea = sea(g.naturalBiomes(), ox, oz);
+                ox = sea[0];
+                oz = sea[1];
+                h = shore ? 64 : 72;
+            }
+            made = grow(level, g, random, biome, skin, passes, kind == 0 ? null : island, ox, oz, h);
             LogUtils.getLogger().info("SMP LOD amostra {} {} em {} ms", biome.unwrapKey().map(k -> k.location().toString()).orElse("?"), shore ? "praia" : "terra", (System.nanoTime() - t0) / 1_000_000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -96,6 +105,16 @@ final class SmpSwatch {
         slowest = Math.max(slowest, ms);
         ALL.put(key, Optional.ofNullable(made));
         return made;
+    }
+
+    private static int[] sea(NaturalBiomeSource src, int x, int z) {
+        for (int r = 0; r < 60; r++) for (int k = 0; k < 8; k++) {
+            int a = x + SmpLod.TILE * 2 * r * Integer.signum((int) Math.round(2 * Math.cos(k * Math.PI / 4))), b = z + SmpLod.TILE * 2 * r * Integer.signum((int) Math.round(2 * Math.sin(k * Math.PI / 4)));
+            boolean open = true;
+            for (int q = 0; q < 9 && open; q++) open = src.coastDistance(a - 16 + 48 * (q % 3), b - 16 + 48 * (q / 3)) < -60;
+            if (open) return new int[]{a, b};
+        }
+        return new int[]{x, z};
     }
 
     private static SmpSwatch grow(ServerLevel level, NaturalChunkGenerator g, RandomState random, Holder<Biome> biome, BlockState skin, int passes,

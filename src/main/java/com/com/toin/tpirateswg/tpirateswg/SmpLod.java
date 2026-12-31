@@ -340,6 +340,7 @@ final class SmpLod {
             heights[j * (N + 1) + i] = (heights[b * (N + 1) + a] + heights[b * (N + 1) + c] + heights[d * (N + 1) + a] + heights[d * (N + 1) + c]) >> 2;
         }
         var painter = new Painter(level, g, random, tx, tz, sky);
+        var statue = moon ? null : statue(level, g, random, island, ox, oz);
         for (int j = 0; j < N; j++) for (int i = 0; i < N; i++) {
             int x = ox + i * step + 2, z = oz + j * step + 2, k = j * N + i, y = heights[j * (N + 1) + i], under = 0;
             if (moon) {
@@ -363,9 +364,10 @@ final class SmpLod {
             int slope = sky ? 0 : Math.max(Math.abs(heights[j * (N + 1) + i + 1] - y), Math.abs(heights[(j + 1) * (N + 1) + i] - y));
             out.top[k] = level(y);
             out.base[k] = level(under);
-            if (!painter.paint(out, k, i, j, x, y, z, slope, column)) guess(out, k, src.islandBiome(x, z), x, y, z, slope, column, sky);
+            boolean roofed = statue != null && summit(statue[j / 4 * 4 + i / 4], (i & 3) * 4 + 2, (j & 3) * 4 + 2) > BASE;
+            if (!painter.paint(out, k, i, j, x, y, z, slope, column, roofed)) guess(out, k, src.islandBiome(x, z), x, y, z, slope, column, sky);
         }
-        buildings(level, g, random, island, out, ox, oz);
+        buildings(level, g, random, island, out, ox, oz, statue);
         return out;
     }
 
@@ -389,12 +391,13 @@ final class SmpLod {
             if (remade != null && remade.bare != null) for (int i = 0; i < 16; i++) open[i] = SmpRemake.open(g.naturalBiomes(), new ChunkPos(tx * 4 + (i & 3), tz * 4 + (i >> 2)));
         }
 
-        SmpSwatch swatch(net.minecraft.core.Holder<Biome> biome, BlockState skin, boolean shore, int y) {
-            return SmpSwatch.of(level, g, random, biome, skin, shore, passes, island, tx, tz, y);
+        /** {@code roofed}: ha escultura por cima. O gerador pousa as plantas no alto dela, e embaixo fica so o solo. */
+        SmpSwatch swatch(net.minecraft.core.Holder<Biome> biome, BlockState skin, boolean shore, boolean roofed, int y) {
+            return SmpSwatch.of(level, g, random, biome, skin, shore, roofed ? 0 : passes, island, tx, tz, y, sky);
         }
 
         /** Falso = o bioma nao deixou amostrar. */
-        boolean paint(Tile out, int k, int i, int j, int x, int y, int z, int slope, SmpTerrain.Column column) {
+        boolean paint(Tile out, int k, int i, int j, int x, int y, int z, int slope, SmpTerrain.Column column, boolean roofed) {
             var biome = g.naturalBiomes().islandBiome(x, z);
             int id = SmpPaint.biome(level.registryAccess(), biome);
             BlockState skin = null;
@@ -406,14 +409,14 @@ final class SmpLod {
                 out.ground[k] = SmpPaint.of(id, skin == null ? net.minecraft.world.level.block.Blocks.STONE.defaultBlockState() : skin);
                 return true;
             }
-            var patch = swatch(biome, skin, !sky && y < 66, y);
+            var patch = swatch(biome, skin, !sky && y < 66, roofed, y);
             if (patch == null) return false;
             int q = SmpSwatch.cell(tx, tz, i, j);
             boolean cold = biome.value().coldEnoughToSnow(new BlockPos(x, y + 1, z)), white = cold && !biome.value().coldEnoughToSnow(new BlockPos(x, 70, z));
             var snow = SmpPaint.of(id, net.minecraft.world.level.block.Blocks.SNOW.defaultBlockState());
             // Em cima da encosta tambem ha capim e flores; terra e pedra aparecem no lado, que o cliente pinta.
             out.ground[k] = white ? snow : patch.ground[q];
-            if (patch.crown[q] == 0 || slope > 9 || open[(j / 4) * 4 + i / 4]) return true;
+            if (patch.crown[q] == 0 || slope > 9 || open[(j / 4) * 4 + i / 4] || !sky && SmpLife.thinned(g, level, new BlockPos(x & ~7, y, z & ~7))) return true;
             out.crown[k] = SmpLod.level(y + patch.crown[q]);
             out.under[k] = SmpLod.level(y + patch.under[q]);
             out.leaf[k] = white ? snow : patch.leaf[q];
@@ -421,7 +424,7 @@ final class SmpLod {
         }
 
         /** Tom medio do lugar, para os cubos grandes de um marco. */
-        SmpPaint mean(int x, int y, int z) {
+        SmpPaint mean(int x, int y, int z, boolean roofed) {
             var src = g.naturalBiomes();
             var biome = src.islandBiome(x, z);
             int id = SmpPaint.biome(level.registryAccess(), biome);
@@ -429,7 +432,7 @@ final class SmpLod {
             if (SmpTerrain.custom(src, x, z)) skin = SmpTerrain.column(src, x, z).surface().defaultBlockState();
             else if (remade != null && remade.relief != null) skin = remade.skin.at(SmpRemake.site(island), x, y, z, y, 1);
             if (skin != null && !skin.isAir() && (SmpTerrain.custom(src, x, z) || !skin.is(BlockTags.DIRT) && !skin.is(BlockTags.SAND))) return SmpPaint.of(id, skin);
-            var patch = swatch(biome, skin, y < 66, y);
+            var patch = swatch(biome, skin, y < 66, roofed, y);
             return patch == null ? null : biome.value().coldEnoughToSnow(new BlockPos(x, y + 1, z)) ? SmpPaint.of(id, net.minecraft.world.level.block.Blocks.SNOW.defaultBlockState()) : patch.mean;
         }
     }
@@ -453,17 +456,25 @@ final class SmpLod {
 
     static double hash(int x, int z) { return (Mth.getSeed(x, 11, z) >>> 16 & 1023) / 1023.0; }
 
+    /** A escultura da ilha nos 16 chunks do pedaco, ou nulo se nao ha. */
+    private static ProtoChunk[] statue(ServerLevel level, NaturalChunkGenerator g, net.minecraft.world.level.levelgen.RandomState random, NaturalIslands.Island island, int ox, int oz) {
+        if (g.naturalBiomes().chart().definition(island) == null) return null;
+        var sculpt = SmpRemake.model(g, island, level, random);
+        if (sculpt == null) return null;
+        var out = new ProtoChunk[16];
+        for (int i = 0; i < 16; i++) sculpt.draw(out[i] = blank(level, new ChunkPos((ox >> 4) + (i & 3), (oz >> 4) + (i >> 2))));
+        return out;
+    }
+
     /** Esculturas e predios previstos entram com a forma real, desenhados num chunk vazio que nunca toca o mundo. */
-    private static void buildings(ServerLevel level, NaturalChunkGenerator g, net.minecraft.world.level.levelgen.RandomState random, NaturalIslands.Island island, Tile out, int ox, int oz) {
+    private static void buildings(ServerLevel level, NaturalChunkGenerator g, net.minecraft.world.level.levelgen.RandomState random, NaturalIslands.Island island, Tile out, int ox, int oz, ProtoChunk[] statue) {
         var src = g.naturalBiomes();
         var def = src.chart().definition(island);
         if (def == null) return;
         int biome = SmpPaint.biome(level.registryAccess(), src.islandBiome(ox + TILE / 2, oz + TILE / 2));
-        var sculpt = SmpRemake.model(g, island, level, random);
         // Marco gigante chega em cubos (Voxels), que guardam o vao embaixo da copa e da barriga.
-        if (sculpt != null && !LANDMARKS.containsKey(def.id())) for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) {
-            var chunk = blank(level, new ChunkPos((ox >> 4) + a, (oz >> 4) + b));
-            sculpt.draw(chunk);
+        if (statue != null && !LANDMARKS.containsKey(def.id())) for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) {
+            var chunk = statue[b * 4 + a];
             for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) {
                 int x = i * 4 + 2, z = j * 4 + 2, y = summit(chunk, x, z);
                 if (y > BASE) raise(out, biome, (b * 4 + j) * N + a * 4 + i, y, chunk.getBlockState(new BlockPos(chunk.getPos().getMinBlockX() + x, y, chunk.getPos().getMinBlockZ() + z)),
@@ -604,7 +615,9 @@ final class SmpLod {
             // O chao desce suave ate o mar na borda do recorte, para o marco nunca flutuar no horizonte.
             y = (int) (BASE + (y - BASE) * Math.min(1, (1 - edge) * 5));
             if (y < 64) continue;
-            var paint = painter.mean(x, y, z);
+            boolean roofed = false;
+            for (int w = (y - BASE) / s + 1; w < h && !roofed; w++) roofed = cells[(w * n + v) * n + u] != 0;
+            var paint = painter.mean(x, y, z, roofed);
             if (paint == null) {
                 var look = look(g.naturalBiomes().islandBiome(x, z));
                 paint = SmpPaint.rgb(look.snow || y > 210 ? 0xE9F0F2 : y > 120 ? 0x84847F : look.bare >= 0 ? look.bare : mix(look.grass, look.leaves, look.cover));
@@ -617,6 +630,7 @@ final class SmpLod {
             }
         }
         palette.addAll(soil.keySet());
+        if (System.getenv("PIRATES_QA_SURVIVE") != null) for (var paint : soil.keySet()) LogUtils.getLogger().warn("SMP LOD chao de {}: {}", id, paint.biome() < 0 ? "palpite" : java.util.stream.IntStream.range(0, paint.parts()).mapToObj(i -> net.minecraft.world.level.block.Block.stateById(paint.mix()[2 * i]) + " x" + paint.mix()[2 * i + 1]).toList());
         var zip = new Deflater(9);
         zip.setInput(cells);
         zip.finish();
