@@ -93,11 +93,11 @@ final class SmpItemGlow {
         ItemEntity best = null;
         double close = .985;
         for (var e : near) {
-            if (e.isRemoved()) continue;
+            if (e.isRemoved() || e.isInvisible() || e.level() != mc.level || e.getItem().isEmpty()) continue;
             var to = e.position().add(0, .25, 0).subtract(eye);
             double d = to.length(), dot = to.dot(way) / Math.max(.01, d);
             if (e.onGround() && d < 7 && dot > close - .02 / Math.max(1, d)) { close = Math.max(close, dot); best = e; }
-            if (FbGraphics.on(FbGraphics.Opt.ITENS) && worth(e.getItem()) >= 2 && mc.level.random.nextInt(9) == 0) {
+            if (!FbInk.late() && FbGraphics.on(FbGraphics.Opt.ITENS) && worth(e.getItem()) >= 2 && mc.level.random.nextInt(9) == 0) {
                 int c = color(e.getItem());
                 mc.level.addParticle(new DustParticleOptions(Vec3.fromRGB24(c).toVector3f(), .55f), e.getX() + (mc.level.random.nextDouble() - .5) * .5, e.getY() + .1 + mc.level.random.nextDouble() * .9, e.getZ() + (mc.level.random.nextDouble() - .5) * .5, 0, .03, 0);
             }
@@ -111,21 +111,31 @@ final class SmpItemGlow {
     /** Com o Loot Beams no pacote, o feixe e o nome sao dele; aqui ficam o anel no chao e o brilho na mochila. */
     private static final boolean BEAMS = net.neoforged.fml.ModList.get().isLoaded("lootbeams");
 
-    @SubscribeEvent static void world(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || near.isEmpty() || !FbGraphics.on(FbGraphics.Opt.ITENS)) return;
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST) static void world(RenderLevelStageEvent event) {
+        if (near.isEmpty() || !FbGraphics.on(FbGraphics.Opt.ITENS) || !FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_PARTICLES)) return;
+        FbInk.world(event, () -> markers(event));
+    }
+
+    private static void square(BufferBuilder b, double x, double y, double z, double s, int c, double opacity) {
+        v(b, x - s, y, z - s, c, opacity); v(b, x + s, y, z - s, c, opacity);
+        v(b, x + s, y, z + s, c, opacity); v(b, x - s, y, z + s, c, opacity);
+    }
+
+    private static void markers(RenderLevelStageEvent event) {
+        boolean pack = FbInk.late();
         var mc = Minecraft.getInstance();
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         var cam = event.getCamera().getPosition();
         var side = new Vec3(event.getCamera().getLeftVector());
         RenderSystem.enableBlend();
-        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, pack ? GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA : GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         var b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         for (var e : near) {
-            if (e.isRemoved() || e.isInvisible()) continue;
+            if (e.isRemoved() || e.isInvisible() || e.level() != mc.level || e.getItem().isEmpty()) continue;
             int rank = worth(e.getItem()), c = color(e.getItem());
             var p = e.getPosition(partial).subtract(cam);
             double d = p.length(), t = e.getAge() + partial, in = SmpQuestHud.back((float) t / 12), fade = Math.clamp((26 - d) / 8, 0, 1) * (rank == 0 ? .38 : 1), pulse = .8 + .2 * Math.sin(t * .12 + e.getId());
@@ -136,15 +146,36 @@ final class SmpItemGlow {
                 double r = (.30 + .04 * rank) * in, s = .035;
                 for (int k = 0; k < bits; k++) {
                     double a = Math.TAU * k / bits + t * .025 * (rank > 1 ? 1.6 : 1), x = p.x + r * Math.cos(a), z = p.z + r * Math.sin(a), y = p.y + .025, on = fade * pulse * (k % 3 == 0 ? .95 : .45);
-                    v(b, x - s, y, z - s, c, on); v(b, x + s, y, z - s, c, on); v(b, x + s, y, z + s, c, on); v(b, x - s, y, z + s, c, on);
+                    if (pack) {
+                        // A dark rim preserves white and yellow pixels on sunlit sand.
+                        double strength = Math.clamp((26 - d) / 8, 0, 1) * (rank == 0 ? .80 : 1);
+                        square(b, x, y, z, s + .014, 0x141622, .75 * strength);
+                        on = strength * (k % 3 == 0 ? 1 : .72 + .2 * pulse);
+                    }
+                    square(b, x, y, z, s, c, on);
+                }
+            }
+            // Match the rare-item sparks to the ring without a second trip through bloom.
+            if (pack && rank >= 2) {
+                var up = new Vec3(event.getCamera().getUpVector());
+                for (int i = 0; i < 3; i++) {
+                    double f = ((t + e.getId() * 3 + 10 * i) % 30) / 30;
+                    double angle = e.getId() + i * 2.1 + t * .04;
+                    var q = p.add(.23 * Math.sin(angle), .1 + f * .95, .23 * Math.cos(angle));
+                    double size = .025 * Math.sin(f * Math.PI);
+                    for (int k = 0; k < 4; k++) {
+                        var pos = q.add(side.scale(k == 0 || k == 3 ? -size : size)).add(up.scale(k < 2 ? -size : size));
+                        v(b, pos.x, pos.y, pos.z, c, fade * .95);
+                    }
                 }
             }
             if (rank == 0 || BEAMS) continue;
             // Feixe fino com nucleo claro; quanto mais raro, mais alto.
             double h = (.9 + .75 * rank) * in * (.94 + .06 * Math.sin(t * .09));
             for (int k = 0; k < 2; k++) {
-                double w = k == 0 ? .10 + .02 * rank : .032, on = (k == 0 ? .20 : .55) * fade * pulse;
-                int tone = k == 0 ? c : SmpLod.mix(c, 0xFFFFFF, .6);
+                double w = k == 0 ? .10 + .02 * rank : .032;
+                double on = (pack ? (k == 0 ? .52 : 1) : (k == 0 ? .20 : .55)) * fade * pulse;
+                int tone = k == 0 ? c : SmpLod.mix(c, 0xFFFFFF, pack ? .28 : .6);
                 v(b, p.x - side.x * w, p.y + .05, p.z - side.z * w, tone, on); v(b, p.x + side.x * w, p.y + .05, p.z + side.z * w, tone, on);
                 v(b, p.x + side.x * w * .5, p.y + h, p.z + side.z * w * .5, tone, 0); v(b, p.x - side.x * w * .5, p.y + h, p.z - side.z * w * .5, tone, 0);
             }
@@ -155,7 +186,7 @@ final class SmpItemGlow {
         RenderSystem.enableCull();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
-        if (!BEAMS && looked != null && !looked.isRemoved() && !SmpTalkClient.active()) label(event, mc, partial);
+        if (!BEAMS && looked != null && !looked.isRemoved() && !looked.isInvisible() && looked.level() == mc.level && !SmpTalkClient.active()) label(event, mc, partial);
     }
 
     /** Placa com o nome, que abre do meio quando a pessoa olha. */
@@ -174,7 +205,7 @@ final class SmpItemGlow {
         var font = mc.font;
         var buffers = mc.renderBuffers().bufferSource();
         float left = -font.width(text) / 2f;
-        font.drawInBatch(text, left, -4, 0x20FFFFFF, false, pose.last().pose(), buffers, Font.DisplayMode.SEE_THROUGH, 0x90101820, LightTexture.FULL_BRIGHT);
+        font.drawInBatch(text, left, -4, 0x20FFFFFF, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0x90101820, LightTexture.FULL_BRIGHT);
         font.drawInBatch(text, left, -4, 0xFF000000 | color(stack), false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
         buffers.endBatch();
         pose.popPose();

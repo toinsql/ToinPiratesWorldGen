@@ -65,7 +65,7 @@ jobs:
           if grep -Ei 'GL_INVALID|shader compilation failed|disabling shaders|ShaderCompileException' build/passos.log; then exit 1; fi
           grep -E 'trilha [1-9][0-9]* pegadas' build/passos.log
           if grep -F "captura obstruida" build/passos.log; then exit 1; fi
-          for name in pegadas giro perto ceu nuvens; do test -s "$game/screenshots/cena_fb_$name.png"; done
+          for name in pegadas giro perto ceu nuvens itens contraste parede; do test -s "$game/screenshots/cena_fb_$name.png"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

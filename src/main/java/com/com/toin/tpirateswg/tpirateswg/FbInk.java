@@ -23,6 +23,34 @@ final class FbInk {
     static void view(RenderLevelStageEvent e) { RenderSystem.getModelViewStack().pushMatrix().set(e.getModelViewMatrix()); RenderSystem.applyModelViewMatrix(); }
     static void unview() { RenderSystem.getModelViewStack().popMatrix(); RenderSystem.applyModelViewMatrix(); }
 
+    /** Custom geometry uses the resolved world depth, never the shadow or deferred targets. */
+    static void world(RenderLevelStageEvent event, Runnable draw) {
+        if (SmpLodClient.shadowPass()) return;
+        boolean pack = late();
+        if (pack) Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+        float[] old = RenderSystem.getShaderColor();
+        float r = old[0], g = old[1], b = old[2], a = old[3];
+        view(event);
+        if (pack) {
+            RenderSystem.backupProjectionMatrix();
+            RenderSystem.setProjectionMatrix(event.getProjectionMatrix(), com.mojang.blaze3d.vertex.VertexSorting.DISTANCE_TO_ORIGIN);
+        }
+        try {
+            RenderSystem.setShaderColor(1, 1, 1, 1);
+            RenderSystem.enableDepthTest();
+            RenderSystem.depthFunc(515);
+            draw.run();
+        } finally {
+            RenderSystem.setShaderColor(r, g, b, a);
+            RenderSystem.depthMask(true);
+            RenderSystem.enableCull();
+            RenderSystem.defaultBlendFunc();
+            RenderSystem.disableBlend();
+            if (pack) RenderSystem.restoreProjectionMatrix();
+            unview();
+        }
+    }
+
     static void on(RenderLevelStageEvent e) {
         if (late()) Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
         view(e);

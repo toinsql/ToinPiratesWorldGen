@@ -111,7 +111,7 @@ public final class SmpVolcanoSmokeClient {
     @SubscribeEvent
     static void onRender(RenderLevelStageEvent event) {
         // Depois das nuvens: antes disso elas apareciam por cima da fumaca.
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER || scene == null) return;
+        if (!FbInk.now(event, RenderLevelStageEvent.Stage.AFTER_WEATHER) || scene == null) return;
         var mc = Minecraft.getInstance();
         if (mc.level == null) return;
         var cam = event.getCamera().getPosition();
@@ -126,7 +126,7 @@ public final class SmpVolcanoSmokeClient {
         around(puffs, cam, t);
         if (puffs.isEmpty()) return;
         puffs.sort((a, b) -> Float.compare(b.far, a.far));
-        draw(puffs, event.getCamera().getLeftVector(), event.getCamera().getUpVector());
+        FbInk.world(event, () -> draw(puffs, event.getCamera().getLeftVector(), event.getCamera().getUpVector()));
     }
 
     static double hash(int i, int salt) {

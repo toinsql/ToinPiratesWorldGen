@@ -80,6 +80,7 @@ final class FbQa {
                         log("shader ativo {} nuvens {} malhas {}", SmpLodClient.shaderpack(), FbPackClouds.active(), FbClouds.drawn);
                         shot("fb_nuvens");
                     });
+                    itemMarkers();
                     step(1, () -> at(p -> p.setInvulnerable(false)));
                 }
                 step(15, () -> {});
@@ -232,6 +233,40 @@ final class FbQa {
             mc.options.keyUp.setDown(false);
             log("pista {} blocos, {}", mc.player.getZ() - start[0].getZ(), FbFx.steps());
         });
+    }
+
+    /** A mesma pedra em quatro raridades, em piso claro, escuro e atrás de uma parede. */
+    private static void itemMarkers() {
+        step(1, () -> {
+            mc.player.setYRot(180);
+            mc.player.setXRot(12);
+            at(p -> {
+                var l = p.serverLevel();
+                var c = p.blockPosition();
+                for (var drop : l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(12))) drop.discard();
+                for (int i = 0; i < 4; i++) {
+                    var stack = new ItemStack(net.minecraft.world.item.Items.STONE);
+                    stack.set(net.minecraft.core.component.DataComponents.RARITY, net.minecraft.world.item.Rarity.values()[i]);
+                    var item = new net.minecraft.world.entity.item.ItemEntity(l, p.getX() + (i - 1.5) * 1.5, c.getY() + .1, p.getZ() - 5, stack);
+                    item.setDeltaMovement(Vec3.ZERO);
+                    item.setNeverPickUp();
+                    l.addFreshEntity(item);
+                }
+            });
+        });
+        step(50, () -> shot("fb_itens"));
+        step(1, () -> at(p -> {
+            var c = p.blockPosition();
+            for (var pos : BlockPos.betweenClosed(c.offset(-3, -1, -7), c.offset(3, -1, -3)))
+                p.serverLevel().setBlockAndUpdate(pos, Blocks.BLACK_CONCRETE.defaultBlockState());
+        }));
+        step(45, () -> shot("fb_contraste"));
+        step(1, () -> at(p -> {
+            var c = p.blockPosition();
+            for (var pos : BlockPos.betweenClosed(c.offset(-3, 0, -2), c.offset(3, 4, -2)))
+                p.serverLevel().setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+        }));
+        step(45, () -> shot("fb_parede"));
     }
 
     private static void prepareTrack() {
