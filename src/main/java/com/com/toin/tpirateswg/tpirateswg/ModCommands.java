@@ -25,7 +25,7 @@ public class ModCommands {
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
 
-        dispatcher.register(Commands.literal("logpose")
+        dispatcher.register(Commands.literal("logpose").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("info").executes(context -> {
                     ServerPlayer player = context.getSource().getPlayerOrException();
                     ItemStack stack = player.getMainHandItem();
@@ -184,13 +184,13 @@ public class ModCommands {
         // ==========================================
         dispatcher.register(Commands.literal("pirates")
                 .then(studioCommand())
-                .then(Commands.literal("gui").executes(ModCommands::openGui))
+                .then(Commands.literal("gui").requires(s -> s.hasPermission(2)).executes(ModCommands::openGui))
                 // ==========================================
                 // /pirates spawn <structure_id>
                 // Spawns any vanilla or modded structure at your location with NO restrictions
                 // Example: /pirates spawn dungeons_arise:undead_pirate_ship
                 // ==========================================
-                .then(Commands.literal("spawn")
+                .then(Commands.literal("spawn").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("structure", StringArgumentType.greedyString())
                                 .executes(context -> {
                                     String structId = StringArgumentType.getString(context, "structure");
@@ -230,7 +230,7 @@ public class ModCommands {
                                         .executes(context -> angelRecover(context.getSource(), StringArgumentType.getString(context, "peca"))))))
         );
 
-        dispatcher.register(Commands.literal("tpirates")
+        dispatcher.register(Commands.literal("tpirates").requires(s -> s.hasPermission(2))
                 .then(studioCommand())
                 .then(Commands.literal("gui").executes(ModCommands::openGui))
         );
@@ -267,7 +267,7 @@ public class ModCommands {
     }
 
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> studioCommand() {
-        return Commands.literal("studio")
+        return Commands.literal("studio").requires(s -> s.hasPermission(2))
                 .executes(ModCommands::openStudio)
                 .then(Commands.literal("gui").executes(ModCommands::openGui))
                 .then(Commands.literal("livro")

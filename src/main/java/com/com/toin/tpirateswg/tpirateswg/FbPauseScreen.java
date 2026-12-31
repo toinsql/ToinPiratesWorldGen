@@ -31,8 +31,6 @@ final class FbPauseScreen extends PauseScreen {
                 new Row("Deixar o navio", this::leave)));
         // So aparece com um pacote de shader ligado.
         if (SmpLodClient.shaderpack()) out.add(4, new Row(FbPackClouds.on() ? "Nuvens: do FLOODBORN" : "Nuvens: do shader", () -> { FbPackClouds.toggle(); fill(); }));
-        // Quem administra escolhe como as telas finais aparecem para todo mundo.
-        var me = net.minecraft.client.Minecraft.getInstance().player; if (me != null && me.hasPermissions(2)) out.add(out.size() - 1, new Row(FbKingsClient.ingame ? "Telas finais: no jogo" : "Telas finais: gravadas", () -> { FbKingsClient.ingame = !FbKingsClient.ingame; FbNet.up("telas", FbNet.tag("jogo", FbKingsClient.ingame)); fill(); }));
         rows = out;
     }
 

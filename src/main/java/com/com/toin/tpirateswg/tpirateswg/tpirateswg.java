@@ -45,12 +45,6 @@ public class tpirateswg {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> PIECE_TYPES = DeferredRegister.create(Registries.STRUCTURE_PIECE, MODID);
 
-    public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
-    public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
-
-    public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
-            .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
-
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType, net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> DUMMY_PIECE = PIECE_TYPES.register("dummy_piece", () -> (context, tag) -> new CustomBiomeStructureSpawner.DummyPiece(context, tag));
 
     // ====================================================================
@@ -61,8 +55,7 @@ public class tpirateswg {
             .icon(() -> ModRegistries.LOGUE_POSE.get().getDefaultInstance()) // Ícone da aba será o próprio Logue Pose
             .displayItems((parameters, output) -> {
                 ModRegistries.LOG_POSES.forEach(pose -> output.accept(pose.get()));
-                output.accept(ModRegistries.STUDIO_ITEM.get());
-                output.accept(ModRegistries.STRUCTURE_DETECTOR.get());
+                // Estudio e detector sao ferramentas de quem faz o mapa: so por comando, fora da lista que todos veem.
                 output.accept(ModRegistries.ASA_DO_SILENCIO.get());
                 output.accept(ModRegistries.ASA_DA_RUINA.get());
                 output.accept(ModRegistries.ASA_DA_ASCENSAO.get());
@@ -114,7 +107,6 @@ public class tpirateswg {
 
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.register(FbOldPieces.class);
-        modEventBus.addListener(this::addCreative);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
         ModRegistries.BIOME_SOURCES.register(modEventBus);
@@ -155,23 +147,10 @@ public class tpirateswg {
         IslandMath.IslandShapeRegistry.reload();
         CustomBiomeSurfaceHelper.reloadSurfaces();
         CustomBiomeStructureSpawner.reloadStructures();
-        if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
-            LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
-        }
-        LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
-        Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
-    }
-
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(EXAMPLE_BLOCK_ITEM);
-        }
     }
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        LOGGER.info("HELLO from server starting");
-
         // Export all entity types to studio/game_entities.js for autocomplete
         try {
             java.io.File studioDir = new java.io.File("studio");

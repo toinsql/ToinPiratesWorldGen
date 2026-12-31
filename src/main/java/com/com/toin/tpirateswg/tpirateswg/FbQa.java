@@ -33,6 +33,13 @@ final class FbQa {
     static void scene(String g) {
         switch (g) {
             case "telas" -> screens();
+            case "opcoes" -> {
+                beach(0);
+                step(100, () -> {});
+                step(1, () -> show(new FbPauseScreen())); step(40, () -> shot("fb_pausa"));
+                step(1, () -> show(new FbGraphics.Page(null))); step(30, () -> shot("fb_graficos"));
+                step(5, () -> mc.setScreen(null));
+            }
             case "gestos" -> gestures();
             case "pegadas" -> {
                 beach(0);

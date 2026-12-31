@@ -2117,3 +2117,8 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Exceção:** embaixo do elefante gigante a Média ainda cai de 46 para 37.
 - **Conferido no jogo:** quatro ilhas nos quatro níveis, Árvore da Vida, Vulcão, Elefante, Escalada, capital, céu, noite, chuva, volta a ilha visitada, e Linda com E-LITE em Média, Batata e Desligada. Imagem: `docs/smp/qa/reports/LOD_NIVEIS.jpg`.
 - **NÃO provado:** placa de vídeo real, modpack inteiro, a tela de opções aberta com os níveis novos e a Alta com shaderpack. Nada foi publicado.
+
+**31/12/2026 · Fim dos restos de exemplo e publicação da vista ao longe (branch `claude/relaxed-feynman-yg3140`).**
+- **Pedido do autor:** publicar para os jogadores e tirar placeholders que eles pudessem ver.
+- **Tirado:** linha "Telas finais" da pausa; bloco e comida `example_*` (o bloco aparecia em Blocos de Construção); pasta `examplemod`; chaves de exemplo da configuração. Estúdio e Detector saíram da aba criativa. `/logpose`, `/tpirates`, `/pirates spawn|gui|studio` pedem administrador: antes qualquer jogador zerava a recarga do Log Pose, via a lista de ilhas ou criava estruturas. Detector em português e 110 textos que faltavam no arquivo de inglês (em português, para não aparecer o código).
+- **Como provar o JAR final:** o cliente de desenvolvimento não abre o pacote inteiro (CustomSkinLoader e Fighting Arts só abrem em produção). Instalar o NeoForge com `--installClient`, juntar os mods do manifesto e dirigir com `-Dtpirateswg.roteiro=<arquivo>`; o condutor `NaturalClientQa` não vai no JAR.

@@ -33,7 +33,7 @@ public class StructureDetectorItem extends Item {
                     if (structure != null) {
                         ResourceLocation id = player.serverLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(structure);
                         if (id != null) {
-                            player.displayClientMessage(Component.literal("§aStructure: §e" + id.toString()), true);
+                            player.displayClientMessage(Component.literal("§aEstrutura: §e" + id.toString()), true);
                             return;
                         }
                     }
@@ -42,7 +42,7 @@ public class StructureDetectorItem extends Item {
                 // Fallback to DungeonManager bounding box tracking
                 DungeonManager.DungeonInstance dungeon = DungeonManager.getDungeonAt(pos);
                 if (dungeon != null && dungeon.structureName != null) {
-                    player.displayClientMessage(Component.literal("§aStructure: §e" + dungeon.structureName), true);
+                    player.displayClientMessage(Component.literal("§aEstrutura: §e" + dungeon.structureName), true);
                 }
             }
         }
@@ -60,7 +60,7 @@ public class StructureDetectorItem extends Item {
                 if (structure != null) {
                     ResourceLocation id = serverLevel.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(structure);
                     if (id != null) {
-                        player.displayClientMessage(Component.literal("§aYou are inside structure: §e" + id.toString()), true);
+                        player.displayClientMessage(Component.literal("§aVocê está em: §e" + id.toString()), true);
                         found = true;
                         break; // Just show the first one found
                     }
@@ -70,13 +70,13 @@ public class StructureDetectorItem extends Item {
             if (!found) {
                 DungeonManager.DungeonInstance dungeon = DungeonManager.getDungeonAt(pos);
                 if (dungeon != null && dungeon.structureName != null) {
-                    player.displayClientMessage(Component.literal("§aYou are inside structure: §e" + dungeon.structureName), true);
+                    player.displayClientMessage(Component.literal("§aVocê está em: §e" + dungeon.structureName), true);
                     found = true;
                 }
             }
             
             if (!found) {
-                player.displayClientMessage(Component.literal("§cNo structure detected at this location."), true);
+                player.displayClientMessage(Component.literal("§cNenhuma estrutura aqui."), true);
             }
         }
         return InteractionResultHolder.success(player.getItemInHand(hand));

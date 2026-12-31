@@ -1,3 +1,8 @@
+**Publicação da vista ao longe e fim dos restos de exemplo · 31/12/2026 · ordem do autor.** "Publica para os jogadores como atualização, e tira tudo que era placeholder tipo a opção de ver as telas finais no menu." Esclarecido depois: "placeholders que podem aparecer para jogadores".
+1. **Jogador não vê ferramenta de criação.** Saíram a linha "Telas finais" da pausa, o bloco e a comida de exemplo do modelo do NeoForge e as chaves de exemplo da configuração. Estúdio e Detector de Estruturas existem só por comando (`/give`), fora da aba criativa.
+2. **Comando que mexe no mundo ou fura a exploração é de administrador:** `/pirates spawn`, `/pirates gui`, `/pirates studio`, `/tpirates` e `/logpose` inteiro. Seguem abertos `/pirates diario` e `/pirates angel status`.
+3. **Ficaram:** `/floodborn telas`, `/teste` e `/floodborn navios`, já restritos a administrador, e os quatro navios do porto, que são a mercadoria até o autor enviar os dele.
+
 **Otimização geral · 24/12/2026 · pedido do autor.** Meta: 1080p com 100 quadros por segundo, ou 60 firmes, em PC com vídeo integrado e 8 GB, e servidor pago de 4 GB para o Java. Sem mudar regra, dano, saque, tempo, tamanho de ilha nem a cara do jogo.
 1. **Só fica o que mediu ganho.** Provas em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md). ImmediatelyFast, Noisium e o descanso de bichos escondidos foram testados e recusados.
 2. **Conserto de mod alheio é por mixin nosso**, sem tocar nem redistribuir o código deles: Quark, ProgressiveStages, Alex's Caves, Grappling Hook, Veil, AzureLib, GeckoLib, Sable e Sable Seas.
