@@ -35,22 +35,26 @@ final class FbQa {
             case "telas" -> screens();
             case "gestos" -> gestures();
             case "pegadas" -> {
+                boolean shaders = System.getenv("PIRATES_SHADER_QA") != null;
+                if (shaders) step(1, () -> at(p -> p.setInvulnerable(true)));
                 beach(0);
                 step(1, () -> at(p -> seed(p, "bardo", "guerreiro", 1)));
                 step(150, () -> { mc.setScreen(null); mc.options.hideGui = true; });
                 step(40, () -> log("INICIO_VIDEO"));
                 step(20, () -> {});
-                prepareTrack();
-                step(1, () -> {
-                    mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-                    mc.player.setXRot(32);
-                });
-                step(54, () -> mc.options.keyUp.setDown(false));
+                if (shaders) shaderTrack();
+                else {
+                    prepareTrack();
+                    step(1, () -> {
+                        mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                        mc.player.setXRot(32);
+                    });
+                    step(54, () -> mc.options.keyUp.setDown(false));
+                }
                 step(12, () -> mc.options.setCameraType(CameraType.FIRST_PERSON));
-                pan(0, 32, 180, 39, 40);
+                pan(0, 32, 180, 39, shaders ? 14 : 40);
                 step(10, () -> { log("trilha {}", FbFx.steps()); shot("fb_pegadas"); });
                 // No llvmpipe, um quadro pode levar varios ticks. Registrar a aproximacao antes dos 180 ticks de vida.
-                boolean shaders = System.getenv("PIRATES_SHADER_QA") != null;
                 pan(180, 39, 157, 41, shaders ? 7 : 18);
                 step(4, () -> shot("fb_giro"));
                 pan(157, 41, 204, 49, shaders ? 9 : 32);
@@ -58,12 +62,15 @@ final class FbQa {
                 step(8, () -> { log("{}", FbFx.steps()); shot("fb_perto"); });
                 pan(178, 74, 180, 42, 24);
                 step(14, () -> log("FIM_VIDEO"));
-                if (System.getenv("PIRATES_SHADER_QA") != null) {
-                    step(5, () -> mc.player.setXRot(-18));
+                if (shaders) {
+                    step(5, () -> { mc.player.setYRot(180); mc.player.setXRot(-18); });
                     step(50, () -> {
                         log("shader ativo {} nuvens {} malhas {}", SmpLodClient.shaderpack(), FbPackClouds.active(), FbClouds.drawn);
                         shot("fb_ceu");
                     });
+                    step(5, () -> mc.player.setYRot(90));
+                    step(40, () -> shot("fb_nuvens"));
+                    step(1, () -> at(p -> p.setInvulnerable(false)));
                 }
                 step(15, () -> {});
             }
@@ -186,6 +193,35 @@ final class FbQa {
                 mc.player.setXRot(tilt + (end - tilt) * t);
             });
         }
+    }
+
+    /** O servidor monta a pista antes do primeiro passo. A tecla pode ser solta por uma tela de inicio. */
+    private static void shaderTrack() {
+        var start = new BlockPos[1];
+        step(1, () -> at(p -> {
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new ItemStack(net.minecraft.world.item.Items.IRON_BOOTS));
+            var c = p.blockPosition();
+            start[0] = c;
+            for (var q : BlockPos.betweenClosed(c.offset(-3, -2, -2), c.offset(3, 3, 16))) {
+                var block = q.getY() < c.getY() ? Blocks.SAND : Blocks.AIR;
+                p.serverLevel().setBlockAndUpdate(q, block.defaultBlockState());
+            }
+            p.teleportTo(p.serverLevel(), c.getX()+.5, c.getY()+.01, c.getZ()+.5, 0, 32);
+        }));
+        until(150, () -> mc.player.onGround() && mc.level.getBlockState(mc.player.getOnPos()).is(Blocks.SAND), () -> {
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            mc.setScreen(null);
+        });
+        until(140, () -> {
+            mc.player.setYRot(0);
+            mc.player.setXRot(32);
+            mc.options.keyUp.setDown(true);
+            return mc.player.getZ() - start[0].getZ() >= 10;
+        }, () -> {
+            mc.options.keyUp.setDown(false);
+            log("pista {} blocos, {}", mc.player.getZ() - start[0].getZ(), FbFx.steps());
+        });
     }
 
     private static void prepareTrack() {

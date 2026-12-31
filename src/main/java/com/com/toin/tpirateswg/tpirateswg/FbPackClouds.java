@@ -40,6 +40,7 @@ public final class FbPackClouds {
     private static String ready = "";
     private static int wait;
     private static boolean failed;
+    private static String pending = "";
     private static java.lang.ref.WeakReference<Object> checked = new java.lang.ref.WeakReference<>(null);
 
     private FbPackClouds() {}
@@ -64,15 +65,13 @@ public final class FbPackClouds {
     /** O pacote atual ja esta sem as nuvens dele. */
     static boolean active() { return on() && !ready.isEmpty(); }
 
-    static void toggle() { saved().addProperty("ligado", !on()); write(); ready = ""; checked.clear(); wait = 0; }
-
-    private static boolean mcMissing() { return Minecraft.getInstance().level == null || !SmpLodClient.shaderpack(); }
+    static void toggle() { saved().addProperty("ligado", !on()); write(); ready = pending = ""; checked.clear(); wait = 0; }
 
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
-        if (mcMissing()) { ready = ""; checked.clear(); return; }
+        var mc = Minecraft.getInstance();
+        if (mc.level == null || !SmpLodClient.shaderpack()) { ready = pending = ""; checked.clear(); return; }
         if (--wait > 0) return;
         wait = 20;
-        var mc = Minecraft.getInstance();
         try {
             Pack.look(on() && SmpClimate.rules(mc.level) && FbGraphics.on(FbGraphics.Opt.NUVENS));
             failed = false;
@@ -93,7 +92,7 @@ public final class FbPackClouds {
         @SuppressWarnings("unchecked")
         static void look(boolean want) throws ReflectiveOperationException {
             var pack = ((Optional<Object>) IRIS.getMethod("getCurrentPack").invoke(null)).orElse(null);
-            if (pack == null) { ready = ""; checked.clear(); return; }
+            if (pack == null) { ready = pending = ""; checked.clear(); return; }
             if (checked.get() == pack && want == !ready.isEmpty()) return;
             ready = "";
             String name = (String) IRIS.getMethod("getCurrentPackName").invoke(null);
@@ -133,6 +132,10 @@ public final class FbPackClouds {
                 }
             }
             if (want && !clouds) return;
+            // Se o pacote ignorar uma opcao, nao recarregar o mundo em ciclo.
+            String request = name + want + changes;
+            if (!changes.isEmpty() && request.equals(pending)) return;
+            pending = "";
             // Salvar antes da troca. Uma opcao sem suporte nunca autoriza duas camadas.
             if (want && !before.equals(original)) {
                 packs.add(name, before);
@@ -142,6 +145,7 @@ public final class FbPackClouds {
                 }
             }
             if (!changes.isEmpty()) {
+                pending = request;
                 queue.putAll(changes);
                 try { IRIS.getMethod("reload").invoke(null); }
                 finally { changes.forEach((key, value) -> queue.remove(key, value)); }

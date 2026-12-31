@@ -517,7 +517,7 @@ final class SmpLodClient {
         SmpLodSea.dusk = Math.clamp((.42f - Mth.cos(mc.level.getSunAngle(partial))) * 5, 0, 1);
         shader.safeGetUniform("Dusk").set(SmpLodSea.dusk);
         if (pack) {
-            mc.getMainRenderTarget().bindWrite(false);
+            mc.getMainRenderTarget().bindWrite(true);
             if (wet > .5f && eye.y > 62.8) SmpLodSea.sample(mc, eye, event.getCamera().getYRot(), event.getModelViewMatrix(), event.getProjectionMatrix(), (int) (far * .62f));
             real = SmpLodSea.color();
         }
