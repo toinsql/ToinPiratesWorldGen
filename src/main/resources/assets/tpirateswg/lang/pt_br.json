@@ -1,4 +1,6 @@
 {
+  "config.jade.plugin_progressivestages.stage_lock": "Bloqueio por etapa",
+  "config.jade.plugin_progressivestages.stage_lock_entity": "Bloqueio de entidades por etapa",
   "shore.tpirateswg.cast": "Pesque entre os trapiches e depois em mar aberto, além da ponta do cais.",
   "shore.tpirateswg.inner": "Agora lance o anzol entre os trapiches da vila.",
   "shore.tpirateswg.outer": "Agora pesque na ponta do cais, de frente para o mar.",

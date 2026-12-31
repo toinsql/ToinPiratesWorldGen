@@ -2098,3 +2098,7 @@ Provas no jogo, cópia do mundo do autor, 223 mods, janela 854x480. Roteiros dA,
 - **Pedido do autor:** todos os mods feitos por nós com suporte entre si.
 - **Feito aqui:** quem está caído ou morto guarda as armas do estilo de luta (`FbPowers.tick`), porque os golpes do Fighting Arts não passam pelo ataque comum do jogo. O roteiro de testes ganhou `estilo` e `luta` (`FbDuelQa`).
 - **Nos outros mods:** Fighting Arts, branch `compat-mods` (chefes que nada paralisa, partes e cristais). Zenith, branch `compat-mods` (esquiva desligada com o modo ataque ligado).
+
+### Compatibilidade Iris no FLOODBORN · 31/12/2026
+
+Na branch qa-shaders-floodborn, a [prova de movimento e nuvens](https://github.com/toinsql/ToinPiratesWorldGen/actions/runs/52975921247) passou nos seis pacotes. Mudanças de cliente em pegadas, convés, malhas e opções restauráveis de nuvem. A integração com todos os mods revelou duas traduções ausentes do Progressive Stages no Jade que abortavam o carregamento de recursos em desenvolvimento. Adicionadas as chaves e uma verificação para reprovar capturas cobertas por telas. Sem alterações nas ilhas, geração, peças ou fila de aprovação.

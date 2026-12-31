@@ -1,4 +1,6 @@
 {
+  "config.jade.plugin_progressivestages.stage_lock": "Stage lock",
+  "config.jade.plugin_progressivestages.stage_lock_entity": "Stage lock on entities",
   "shore.tpirateswg.cast": "Fish between the docks and beyond the end of the pier.",
   "shore.tpirateswg.inner": "Now cast between the village docks.",
   "shore.tpirateswg.outer": "Now fish off the seaward end of the pier.",
