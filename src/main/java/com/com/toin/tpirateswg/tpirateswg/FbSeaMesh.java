@@ -18,7 +18,11 @@ import org.joml.Matrix4f;
  * Quem decide quando repetir e FbPace. Para a borda da tela nao abrir quando a camera gira, a malha guardada nasce com uma margem de poucos graus.
  */
 public final class FbSeaMesh {
-    private static final float WIDE = .88f;
+    /** Margem da malha guardada, e quanto a camera pode virar (graus) e andar (blocos ao quadrado) ate ela deixar de servir: curta com folga, larga quando os quadros demoram e a camera vira mais entre um e outro. */
+    private static float wide() { return FbPace.mean() > 24 ? .74f : .88f; }
+    private static float turn() { return wide < .8f ? 6.5f : 2.6f; }
+    private static double walk() { return wide < .8f ? 2.3 : .5; }
+    private static float wide = .88f;
     private static final class Part { VertexBuffer buffer; RenderType type; boolean live; }
     private static final Part[] PARTS = {new Part(), new Part(), new Part()};
     private static MethodHandle spray, flush, uniforms, marine, window;
@@ -52,7 +56,7 @@ public final class FbSeaMesh {
     }
 
     /** Margem da malha que esta nascendo; fora dela, ou com folga, nada muda. */
-    public static Matrix4f wide(Matrix4f projection) { return building ? new Matrix4f().scaling(WIDE, WIDE, 1).mul(projection) : projection; }
+    public static Matrix4f wide(Matrix4f projection) { return building ? new Matrix4f().scaling(wide, wide, 1).mul(projection) : projection; }
     public static Frustum wide(Frustum was) {
         if (!building || was == null) return was;
         var wide = new Frustum(new Matrix4f(view), wide(RenderSystem.getProjectionMatrix()));
@@ -66,8 +70,8 @@ public final class FbSeaMesh {
         // Iris usa buffers proprios antes de desenhar agua e espuma em passes diferentes.
         if (SmpLodClient.shaderpack()) { valid = building = false; return false; }
         var c = e.getCamera(); var p = c.getPosition();
-        if (FbPace.reuse() && valid && level == Minecraft.getInstance().level && p.distanceToSqr(eye) < .5
-                && Math.abs(net.minecraft.util.Mth.wrapDegrees(c.getYRot() - yaw)) < 2.6f && Math.abs(c.getXRot() - pitch) < 2.6f) try {
+        if (FbPace.reuse() && valid && level == Minecraft.getInstance().level && p.distanceToSqr(eye) < walk()
+                && Math.abs(net.minecraft.util.Mth.wrapDegrees(c.getYRot() - yaw)) < turn() && Math.abs(c.getXRot() - pitch) < turn()) try {
             spray.invoke(e);
             Minecraft.getInstance().renderBuffers().bufferSource().endBatch(RenderType.solid());
             var at = new Matrix4f(RenderSystem.getModelViewMatrix()).translate((float) (eye.x - p.x), (float) (eye.y - p.y), (float) (eye.z - p.z));
@@ -81,7 +85,7 @@ public final class FbSeaMesh {
         } catch (Throwable t) { broken = true; valid = false; com.mojang.logging.LogUtils.getLogger().warn("Malha do mar deixou de repetir: {}", t.toString()); }
         valid = false; next = 0;
         building = FbPace.level() > 0 && ready();
-        if (building) { eye = p; yaw = c.getYRot(); pitch = c.getXRot(); level = Minecraft.getInstance().level; view.set(RenderSystem.getModelViewMatrix()); for (var x : PARTS) x.live = false; }
+        if (building) { wide = wide(); eye = p; yaw = c.getYRot(); pitch = c.getXRot(); level = Minecraft.getInstance().level; view.set(RenderSystem.getModelViewMatrix()); for (var x : PARTS) x.live = false; }
         FbPace.drawn(false); built++;
         return false;
     }

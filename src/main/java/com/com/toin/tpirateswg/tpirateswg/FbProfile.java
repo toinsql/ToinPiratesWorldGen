@@ -20,7 +20,7 @@ public final class FbProfile {
     enum Kind {
         BATATA("Batata", 6, 5, 0, 2, .5, false, ParticleStatus.MINIMAL, GraphicsStatus.FAST, "FRACO"),
         LEVE("Leve", 8, 5, 1, 2, .75, false, ParticleStatus.DECREASED, GraphicsStatus.FAST, "FRACO"),
-        MEDIO("Médio", 10, 6, 2, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "MEDIO"),
+        MEDIO("Médio", 8, 5, 1, 4, .85, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "MEDIO"),
         BONITO("Bonito", 12, 8, 3, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "BONITO");
         final String title; final int far, live, blend, mip; final double bodies; final boolean shadows; final ParticleStatus dust; final GraphicsStatus look; final String sea;
         Kind(String title, int far, int live, int blend, int mip, double bodies, boolean shadows, ParticleStatus dust, GraphicsStatus look, String sea) {
@@ -30,8 +30,9 @@ public final class FbProfile {
 
     private static boolean fresh;
     private static Kind mine;
-    /** Versao dos conjuntos que ja valeu nesta pasta. Na 1 o nivel antigo do mar passava por cima dos perfis do Sable Seas. */
-    private static final int EDITION = 2;
+    /** Versao dos conjuntos que ja valeu nesta pasta. Na 1 o nivel antigo do mar passava por cima dos perfis do Sable Seas; na 2 o Medio via 10 chunks e nao cabia em video integrado. */
+    private static final int EDITION = 3;
+    private static int was = EDITION;
     private static boolean stale;
 
     private FbProfile() {}
@@ -41,7 +42,7 @@ public final class FbProfile {
     /** Antes de o jogo gravar as opcoes dele: pasta nova e a que ainda tem so as poucas linhas que vem no pacote. */
     static void register() {
         try {
-            if (Files.exists(file())) { var a = Files.readString(file()).strip().split("\\s+"); mine = Kind.valueOf(a[0].toUpperCase(Locale.ROOT)); stale = a.length < 2 || Integer.parseInt(a[1]) < EDITION; }
+            if (Files.exists(file())) { var a = Files.readString(file()).strip().split("\\s+"); mine = Kind.valueOf(a[0].toUpperCase(Locale.ROOT)); was = a.length < 2 ? 1 : Integer.parseInt(a[1]); stale = was < EDITION; }
             else { var o = FMLPaths.GAMEDIR.get().resolve("options.txt"); fresh = !Files.exists(o) || Files.readAllLines(o).size() < 20; }
         } catch (Exception e) { com.mojang.logging.LogUtils.getLogger().warn("Perfil de video: {}", e.toString()); }
         FbGraphics.load(mine == null ? -1 : mine.ordinal());
@@ -58,14 +59,20 @@ public final class FbProfile {
     /** Quem ja tinha um conjunto recebe o mar certo dele. So passa ao Batata o PC que e dele e que nunca mexeu nas opcoes do Leve. */
     private static void renew(Minecraft mc) {
         var o = mc.options; var k = Kind.LEVE;
+        // O Medio ficou mais leve. So muda quem nunca mexeu nas opcoes que ele escreveu.
+        if (mine == Kind.MEDIO && o.renderDistance().get() == 10 && o.simulationDistance().get() == 6 && o.biomeBlendRadius().get() == 2 && o.particles().get() == ParticleStatus.ALL) {
+            apply(Kind.MEDIO);
+            net.minecraft.client.gui.components.toasts.SystemToast.add(mc.getToasts(), net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION, Component.literal("Desempenho: Médio"), Component.literal("Ficou mais leve. Troque em Opções."));
+            return;
+        }
         boolean same = mine == k && o.renderDistance().get() == k.far && o.simulationDistance().get() == k.live && o.biomeBlendRadius().get() == k.blend && o.particles().get() == k.dust && o.graphicsMode().get() == k.look;
-        if (same && fit() == Kind.BATATA) {
+        if (was < 2 && same && fit() == Kind.BATATA) {
             apply(Kind.BATATA);
             net.minecraft.client.gui.components.toasts.SystemToast.add(mc.getToasts(), net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION, Component.literal("Desempenho: Batata"), Component.literal("Mais leve para este PC. Troque em Opções."));
             return;
         }
         // O nivel antigo do mar so sai do caminho se ainda for o que o conjunto antigo escreveu.
-        try { if (FbSea.old().equals(mine == Kind.LEVE ? "MEDIUM" : "HIGH")) FbSea.apply(mine); }
+        if (was < 2) try { if (FbSea.old().equals(mine == Kind.LEVE ? "MEDIUM" : "HIGH")) FbSea.apply(mine); }
         catch (ReflectiveOperationException | RuntimeException | LinkageError t) { com.mojang.logging.LogUtils.getLogger().warn("Nivel do mar: {}", t.toString()); }
         write();
     }

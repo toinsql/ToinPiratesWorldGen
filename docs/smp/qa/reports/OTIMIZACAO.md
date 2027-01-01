@@ -212,6 +212,27 @@ Servidor de 3.072 MB montado do canal de teste, vazio por mais de um minuto, jog
 2. Primeiros dois minutos e as limpezas do Java de 20 a 50 ms, que formam boa parte do 1 % pior.
 3. Vários jogadores juntos com o Calmaria.
 
+## Quarta rodada: mínimo de 30 quadros (01/01/2027, nuvem)
+
+Pacote inteiro, mundo novo, 3.000 MB, 1920x991, jogo antigo e novo ao mesmo tempo, cada um preso a 2 núcleos. **Os comandos de vídeo são descartados**, então os números são só do processador e só servem para comparar antes com depois. Cada linha é uma rodada única.
+
+| Cena | Antes | Depois |
+|---|---|---|
+| Batata, praia, 2º trecho de 15 s após entrar | 22,8 | 36,3 |
+| Batata, praia, 3º trecho | 48,8 | 76,7 |
+| Batata, praia, 4º trecho | 75,6 | 113,9 |
+| Médio, praia, 2º trecho | 4,6 | 4,9 |
+| Médio, praia, 3º trecho | 12,6 | 30,5 |
+| Médio, praia, 4º trecho | 10,1 | 49,4 |
+| Médio, limite em 60 | 26,8 | 48,3 |
+| Batata, mar à noite com mapa novo, versão final, 1º trecho | 68,1 | 74,2 |
+
+- O primeiro minuto depois de entrar quase não muda (2 a 5 quadros com 2 núcleos): é o Java compilando o pacote.
+- Pausa de limpeza de memória: a mais longa, no Remark, foi de 185 a 265 ms para 7 a 21 ms. Varredura em segundo plano de 31% para 16% do tempo.
+- Argumentos recusados: início da varredura em 72% sem teto para a parte nova deu uma limpeza completa de 2 s; sem `MetaspaceSize`, sete limpezas completas na abertura. Os finais não deram nenhuma nas duas rodadas.
+- Com desenho feito pelo processador, no Médio: as imagens de antes e de cada redução foram comparadas em foto e a praia ficou igual, com menos nuvem no degrau mais alto.
+- **Sem prova:** quadros por segundo no PC do pedido. Não há placa Intel na bancada.
+
 ## O que pesava e o que mudou
 
 | Peso achado | O que foi feito | Antes | Depois |

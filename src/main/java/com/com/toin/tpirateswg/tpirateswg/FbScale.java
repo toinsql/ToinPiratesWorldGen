@@ -13,7 +13,7 @@ import org.lwjgl.opengl.GL33;
  * Com folga no video, ou com shader ligado, nada disto acontece.
  */
 public final class FbScale {
-    private static final float[] STEPS = {1, .9f, .8f, .7f, .6f};
+    private static final float[] STEPS = {1, .9f, .8f, .7f, .6f, .5f};
     private static final int[][] ASK = new int[4][];
     private static final boolean[] SENT = new boolean[4];
     static int fixed = -1;
@@ -32,7 +32,7 @@ public final class FbScale {
         if (ASK[slot] == null) { ASK[slot] = new int[2]; GL33.glGenQueries(ASK[slot]); }
         else if (SENT[slot] && GL33.glGetQueryObjecti(ASK[slot][1], GL33.GL_QUERY_RESULT_AVAILABLE) != 0) {
             double ms = (GL33.glGetQueryObjectui64(ASK[slot][1], GL33.GL_QUERY_RESULT) - GL33.glGetQueryObjectui64(ASK[slot][0], GL33.GL_QUERY_RESULT)) / 1e6;
-            if (ms >= 0 && ms < 200) video += (ms - video) * .05;
+            if (ms >= 0 && ms < 400) video = video == 0 ? ms : video + (ms - video) * Math.clamp(ms / 350, .04, .25);
         }
         SENT[slot] = false;
         GL33.glQueryCounter(ASK[slot][0], GL33.GL_TIMESTAMP);
@@ -42,7 +42,14 @@ public final class FbScale {
     /** Duas vezes por segundo. Desce logo, sobe devagar e so com folga prevista no tamanho maior. */
     static void judge() {
         if (pause > 0) { pause--; return; }
-        if (video > 13.5 && step < STEPS.length - 1) { step++; pause = 3; calm = 0; }
+        // O ultimo tamanho ja se nota, entao so entra quando sem ele nem 30 quadros cabem no video.
+        int last = video > 22 || step == STEPS.length - 1 ? STEPS.length - 1 : STEPS.length - 2;
+        if (video > 13.5 && step < last) {
+            // Vai direto ao tamanho que a medida pede: um passo por vez levava meio minuto em PC fraco.
+            double here = STEPS[step];
+            do step++; while (step < STEPS.length - 2 && video * Math.pow(STEPS[step] / here, 2) > 12.5);
+            video *= Math.pow(STEPS[step] / here, 2); pause = 3; calm = 0;
+        }
         else if (step > 0 && video * Math.pow(STEPS[step - 1] / STEPS[step], 2) < 10.5) { if (++calm > 10) { step--; pause = 3; calm = 0; } }
         else calm = 0;
     }

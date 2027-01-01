@@ -4,6 +4,7 @@
   "package": "com.com.toin.tpirateswg.tpirateswg.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "SafeListenersMixin",
     "LateSaveMixin",
     "LatePlayerMixin",
     "CarvedChunkMixin",
@@ -86,6 +87,7 @@
     "BackSlotScreenMixin",
     "MainTargetAccessor",
     "WorldScaleMixin",
+    "ReliefReachMixin",
     "GlassRestMixin",
     "HandDepthMixin",
     "OutlineRestMixin",
@@ -97,6 +99,7 @@
     "LaterDripMixin",
     "DryHoldMixin",
     "HotspotReachMixin",
+    "HotspotFishMixin",
     "ThinMotesMixin",
     "SeaReuseMixin",
     "SeaMarginMixin",

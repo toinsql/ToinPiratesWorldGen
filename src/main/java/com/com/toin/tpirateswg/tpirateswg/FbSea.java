@@ -47,13 +47,19 @@ public final class FbSea {
 
     private static ModConfigSpec.BooleanValue caps() throws ReflectiveOperationException { return (ModConfigSpec.BooleanValue) Class.forName("com.toin.piratesableseas.SableSeasConfig").getField("enableWhitecaps").get(null); }
 
+    /** O que a pessoa escolheu, sem o alivio temporario do minimo de 30 quadros. Versoes antigas do Sable Seas so tem o valor de agora. */
+    private static Object picked() throws ReflectiveOperationException {
+        var type = Class.forName(QUALITY);
+        try { return type.getMethod("chosen").invoke(null); } catch (NoSuchMethodException old) { return type.getMethod("now").invoke(null); }
+    }
+
     /** Nivel que esta valendo, contando o que o perfil do Sable Seas decide sozinho; -1 quando nao existe. */
     static int get(Opt o) {
         try {
             if (o == Opt.CASCO) return !has("calmaria") || spec(CALM, "SPEC") == null ? -1 : (boolean) Class.forName(CALM).getMethod("plain").invoke(null) ? 0 : 1;
             if (!has("sableseas") || spec(QUALITY, "SPEC") == null) return -1;
             if (o == Opt.CRISTAS) return spec("com.toin.piratesableseas.SableSeasConfig", "CLIENT_SPEC") == null ? -1 : caps().get() ? 1 : 0;
-            var now = Class.forName(QUALITY).getMethod("now").invoke(null);
+            var now = picked();
             var v = now.getClass().getMethod(o.part).invoke(now);
             if (v instanceof Enum<?> e) { for (int i = 0; i < o.each.length; i++) if (e.name().equals(o.each[i])) return i; return 2; }
             double n = v instanceof Boolean b ? b ? 1 : 0 : ((Number) v).doubleValue() * (o == Opt.BORRIFO ? 100 : 1);
@@ -108,6 +114,8 @@ public final class FbSea {
                 put(s, "ajustes.mar", k == FbProfile.Kind.LEVE ? "MEDIUM" : "CUSTOM");
                 if (k == FbProfile.Kind.BATATA) for (var o : List.of(Opt.PRAIA, Opt.BORRIFO, Opt.CORDAS, Opt.VELAS, Opt.PECAS)) put(s, "ajustes." + o.key, o.each[0]);
                 if (k == FbProfile.Kind.BATATA) put(s, "ajustes.corda_volume", 0);
+                // No Medio as ondas sao as mesmas, mas a conta cheia sai dez vezes por segundo em vez de vinte.
+                if (k == FbProfile.Kind.MEDIO) put(s, "ajustes.mar_ticks", 2);
                 s.save();
                 refresh();
                 set(Opt.CRISTAS, k == FbProfile.Kind.BATATA ? 0 : 1);

@@ -2151,3 +2151,10 @@ O teste com a contagem renovada a cada quadro revelou que o Iris substitui getCl
 - **Conserto:** sem o atributo, o ataque conta como zero. **Regra:** `getAttributeValue` em criatura qualquer só depois de `hasAttribute`.
 - **Provado no pacote inteiro com o JAR final:** dez criaturas, golpe de verdade no porco e flecha na vaca. Servidor de pé e itens no chão.
 - **Enviado por ordem do autor:** FLOODBORN `main` `8a022e60`, junto com o Fighting Arts novo. O JAR é o de `e0cf9eaa` com só essa classe trocada e mora no ramo `qa-fighting-arts-0101` de lá, que não pode ser apagado enquanto `downloads.tsv` apontar para ele.
+
+**01/01/2027 · Mínimo de 30 quadros em vídeo integrado.**
+- **Pedido do autor:** pelo menos 30 quadros no Médio, ou no Baixo, num i5-1334U com Intel UHD, 1920x991 e 3.000 MB para o jogo.
+- **Causa:** naquele PC a soma do processador pesa mais que o vídeo. Nos primeiros minutos o compilador do Java e a limpeza de memória disputam o mesmo processador com o jogo e com o servidor do mundo local.
+- **Feito:** `FbRelief` (opção Mínimo de 30 quadros, quatro degraus, nada gravado), `FbPace` e `FbScale` por tempo e não por número de quadros, `FbSeaMesh` com mais folga em quadro lento, Médio com visão 8, simulação 5 e resolução 0,85, uma sombra de peixe por cardume e menos gotas no nível mais alto.
+- **Queda consertada:** mod que cadastra evento do Architectury noutra linha durante a abertura fechava o jogo no menu com `ConcurrentModificationException`. Visto uma vez na bancada, com o JAR antigo desta rodada; a causa foi lida no código dele. `SafeListenersMixin` troca a lista em vez de mudá-la.
+- **Medidas e limites:** [OTIMIZACAO.md](docs/smp/qa/reports/OTIMIZACAO.md#quarta-rodada-mínimo-de-30-quadros-01012027-nuvem). **NÃO medido:** placa de vídeo real.

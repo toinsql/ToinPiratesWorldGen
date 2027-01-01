@@ -353,6 +353,7 @@ final class FbRemoteQa {
             case "volta_ao_menu" -> { wait = 40; mc.tell(() -> { mc.level.disconnect(); mc.disconnect(new net.minecraft.client.gui.screens.TitleScreen()); }); }
             case "prio" -> { Thread.currentThread().setPriority(Integer.parseInt(v)); log("desenho em prioridade " + Thread.currentThread().getPriority() + " na linha " + Thread.currentThread().getName()); }
             case "escala" -> { FbScale.fixed = v.equals("auto") ? -1 : Integer.parseInt(v); log(FbPace.state()); }
+            case "alivio" -> { FbRelief.fixed = v.equals("auto") ? -1 : Integer.parseInt(v); FbRelief.judge(FbPace.mean(), 0); log(FbPace.state()); }
             case "folga" -> { FbPace.on = !v.equals("0"); FbPace.fixed = v.equals("auto") || v.equals("0") ? -1 : Integer.parseInt(v); log(FbPace.state()); }
             case "memoria" -> FbProbe.memory(v);
             case "despejo" -> FbProbe.dump(v);
