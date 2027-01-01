@@ -15,9 +15,11 @@
     "PhysicsStepMixin",
     "StepChunkMixin",
     "BackSlotMixin",
+    "ArrivalBlockMixin",
     "ArrivalChunkMixin",
     "ArrivalLifeMixin",
     "ArrivalMoveMixin",
+    "ArrivalPoseMixin",
     "ArrivalTickMixin",
     "ArrivalWaitMixin",
     "ChunkWaitMixin",
@@ -83,6 +85,7 @@
     "SurfaceSequenceMixin"
   ],
   "client": [
+    "ArrivalFallMixin",
     "FinaleWorldMixin",
     "BackSlotScreenMixin",
     "MainTargetAccessor",

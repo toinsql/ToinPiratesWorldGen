@@ -28,4 +28,14 @@ public final class SmpChunkWait {
         if (TOLD.size() < 64 && TOLD.add(who)) com.mojang.logging.LogUtils.getLogger().warn("[floodborn] {} pediu um chunk pronto durante a geracao; respondi vazio para nao travar", who);
         return new EmptyLevelChunk(level, new ChunkPos(x, z), level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.PLAINS));
     }
+
+    /**
+     * O bloco de apoio continua sendo o do lugar antigo ate a pessoa pisar de novo. Quem o le fazia o servidor recarregar aquele mapa
+     * (22,7 s medidos). Apoio em mapa carregado, como o conves de um navio, fica.
+     */
+    public static void forget(net.minecraft.server.level.ServerPlayer p) {
+        if (p.mainSupportingBlockPos.isEmpty()) return;
+        var at = p.mainSupportingBlockPos.get();
+        if (!at.closerThan(p.blockPosition(), 8) && !p.serverLevel().getChunkSource().hasChunk(at.getX() >> 4, at.getZ() >> 4)) p.mainSupportingBlockPos = java.util.Optional.empty();
+    }
 }

@@ -225,7 +225,6 @@ Pacote inteiro, mundo novo, 3.000 MB, 1920x991, jogo antigo e novo ao mesmo temp
 | Médio, praia, 3º trecho | 12,6 | 30,5 |
 | Médio, praia, 4º trecho | 10,1 | 49,4 |
 | Médio, limite em 60 | 26,8 | 48,3 |
-| Batata, mar à noite com mapa novo, versão final, 1º trecho | 68,1 | 74,2 |
 
 - O primeiro minuto depois de entrar quase não muda (2 a 5 quadros com 2 núcleos): é o Java compilando o pacote.
 - Pausa de limpeza de memória: a mais longa, no Remark, foi de 185 a 265 ms para 7 a 21 ms. Varredura em segundo plano de 31% para 16% do tempo.

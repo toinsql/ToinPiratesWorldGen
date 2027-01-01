@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ArrivalTickMixin {
     @Inject(method = "tickNonPassenger", at = @At("HEAD"), cancellable = true)
     private void tpirateswg$ground(Entity entity, CallbackInfo ci) {
+        if (entity instanceof ServerPlayer q) com.com.toin.tpirateswg.tpirateswg.SmpChunkWait.forget(q);
         if (entity instanceof ServerPlayer p && p.serverLevel().getChunkSource().getChunkNow(p.getBlockX() >> 4, p.getBlockZ() >> 4) == null) {
             p.serverLevel().getChunkSource().move(p);
             ci.cancel();

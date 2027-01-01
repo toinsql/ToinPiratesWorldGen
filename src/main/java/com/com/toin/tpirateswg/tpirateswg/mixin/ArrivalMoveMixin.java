@@ -16,6 +16,7 @@ public abstract class ArrivalMoveMixin {
 
     @Inject(method = "handleMovePlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V", shift = At.Shift.AFTER), cancellable = true)
     private void tpirateswg$ground(ServerboundMovePlayerPacket packet, CallbackInfo ci) {
+        com.com.toin.tpirateswg.tpirateswg.SmpChunkWait.forget(player);
         var chunks = player.serverLevel().getChunkSource();
         int cx = player.getBlockX() >> 4, cz = player.getBlockZ() >> 4;
         if (chunks.getChunkNow(cx, cz) != null) {
