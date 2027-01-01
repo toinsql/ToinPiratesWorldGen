@@ -219,9 +219,11 @@ final class FbHorizon {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getEntity() == p) return;
         var dead = e.getEntity();
         String id = BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType()).toString();
-        double hp = dead.getMaxHealth(), power = Math.sqrt(hp) * (1 + dead.getAttributeValue(Attributes.ATTACK_DAMAGE) / 12);
+        // Porco, vaca, aldeao e outros mansos nao tem o atributo de ataque, e pedir o valor dele derruba o servidor.
+        boolean armed = dead.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE);
+        double hp = dead.getMaxHealth(), power = Math.sqrt(hp) * (1 + (armed ? dead.getAttributeValue(Attributes.ATTACK_DAMAGE) : 0) / 12);
         if (dead instanceof ServerPlayer foe) { deed(p, Path.COMBATENTE, "rival/" + foe.getUUID(), 20, "Venci " + foe.getGameProfile().getName() + " em combate."); return; }
-        if (!(dead instanceof Enemy) && dead.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) == false) { deed(p, Path.COMBATENTE, "mob/" + id, .5, null); return; }
+        if (!(dead instanceof Enemy) && !armed) { deed(p, Path.COMBATENTE, "mob/" + id, .5, null); return; }
         if (stars(p, Path.COMBATENTE) >= 5) p.heal(2);
         // Monstro mais forte de ilha longe ensina mais.
         power *= 1 + .25 * SmpTough.of(dead);
