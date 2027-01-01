@@ -2145,3 +2145,9 @@ O teste com a contagem renovada a cada quadro revelou que o Iris substitui getCl
 - **Veil:** ele recompila os shaders do jogo e recusou `lodsea.vsh` com função que devolve matriz indexada e escolha com `?`. Reescrito só com `if`; a recusa sumiu do registro.
 - **Causa da cor errada com shader, provada pintando no mar o que ele lia:** o Veil perde os parênteses de `x * (cond ? a : b)`. Em `lod.fsh` isso zerava o peso da cor copiada da borda, sem nenhum erro no registro, e só com o pacote inteiro. Corrigido ali e em `horizonte.fsh`. **Regra:** em shader nosso, nunca usar `? :` dentro de parênteses de uma conta; separar em variável com `if`.
 - **Prova final (JAR de `e0cf9eaa`, pacote de 226 mods):** E-LITE 5.2 do barco, do alto, ao entardecer e à noite, e sem shader nas quatro vistas da Ilha Linda. Restam, com shader, um filete escuro nos cantos da tela e uma mancha clara enquanto um pedaço do mapa carrega. **NÃO testado:** os outros cinco shaders com a cor nova, placa de vídeo real e quadros por segundo.
+
+**01/01/2027 · Matar bicho manso não derruba mais o servidor.**
+- **Defeito:** `FbHorizon.kill` lia o ataque de quem morreu antes de ver se ele tem esse atributo. Porco, vaca, ovelha, galinha, aldeão, cavalo e lula não têm. Flecha de jogador numa vaca derrubava o servidor, e no golpe direto o bicho não soltava item. Estava no código desde 23/12.
+- **Conserto:** sem o atributo, o ataque conta como zero. **Regra:** `getAttributeValue` em criatura qualquer só depois de `hasAttribute`.
+- **Provado no pacote inteiro com o JAR final:** dez criaturas, golpe de verdade no porco e flecha na vaca. Servidor de pé e itens no chão.
+- **Enviado por ordem do autor:** FLOODBORN `main` `8a022e60`, junto com o Fighting Arts novo. O JAR é o de `e0cf9eaa` com só essa classe trocada e mora no ramo `qa-fighting-arts-0101` de lá, que não pode ser apagado enquanto `downloads.tsv` apontar para ele.
