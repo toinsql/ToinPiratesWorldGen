@@ -2162,3 +2162,8 @@ O teste com a contagem renovada a cada quadro revelou que o Iris substitui getCl
 - **Bloco de apoio velho:** depois do teleporte o servidor recarregava o mapa antigo para ler o bloco de apoio (22,7 s). `SmpChunkWait.forget` o esquece.
 - **PENDENTE:** em seis teleportes longos ainda houve uma parada de 4,8 s, em `Level.getFluidState` dentro de `Entity.move`.
 - **Medidas e limites:** [OTIMIZACAO.md](docs/smp/qa/reports/OTIMIZACAO.md#quarta-rodada-mínimo-de-30-quadros-01012027-nuvem). **NÃO medido:** placa de vídeo real.
+
+### 2027-01-02 · Claude Code (nuvem)
+- **Pedido do autor:** Batata ainda mais leve no notebook i5-1334U, com nuvens quadradas como as do jogo seguindo o clima local.
+- **IMPLEMENTADO** em `claude/festive-brown-0075zs`: nuvens lisas, painel a 9 vezes por segundo, braços simples, ponto de pesca mínimo e relatório de desempenho. Detalhes em [OTIMIZACAO.md](docs/smp/qa/reports/OTIMIZACAO.md#quinta-rodada-batata-mínimo-02012027-nuvem).
+- **Conferido no jogo:** dia, pôr do sol, nascer, noite, chuva e temporal; F3, mochila, espada, golpe, arco e mão vazia. **NÃO medido:** placa de vídeo real.

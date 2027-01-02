@@ -49,6 +49,7 @@ public final class FbGraphics {
         TREMOR("Tremor da tela", "Força do tremor nas pancadas e explosões.", 3, 3, 3, 3, "Desligado", "Fraco", "Médio", "Normal"),
         CLAROES("Clarões", "Força dos clarões que cobrem a tela.", 2, 2, 2, 2, "Mínimos", "Fracos", "Normais"),
         PAINEL("Painel do jogo", "Barra de itens, vida, bússola e textos. Aliviado redesenha nove vezes por segundo em vez de a cada quadro.", 0, 1, 1, 1, "Aliviado", "A cada quadro"),
+        BRACOS("Braços na primeira pessoa", "Animados são os braços do Punchy, com balanço, física e poses próprias. Simples são os do jogo, mais leves.", 0, 1, 1, 1, "Simples", "Animados"),
         GUARDA("Guarda dos 60 quadros", "Quando o jogo pesa, espalha o trabalho do mar, das velas e das partículas entre os quadros. Com folga não muda nada.", 1, 1, 1, 1, "Desligada", "Ligada"),
         MINIMO("Mínimo de 30 quadros", "Se nem assim o jogo chega a 30 quadros, diminui por um tempo nuvens, vista ao longe, mar e, por último, a distância de visão. Com folga tudo volta sozinho.", 1, 1, 1, 1, "Desligado", "Ligado"),
         RESOLUCAO("Resolução do mundo", "Automática desenha o mundo um pouco menor só enquanto o vídeo não dá conta. Letras e menus ficam sempre nítidos.", 0, 0, 0, 0, "Automática", "Sempre cheia");
@@ -144,7 +145,7 @@ public final class FbGraphics {
             if (began == -2) began = FbSea.get(FbSea.Opt.TEXTURAS);
             part("Mar e navios", sea);
             part("Efeitos", rows(Opt.FUMACA, Opt.PEGADAS, Opt.ITENS, Opt.PEDACOS, Opt.TREMOR, Opt.CLAROES));
-            part("Desempenho", rows(Opt.PAINEL, Opt.GUARDA, Opt.MINIMO, Opt.RESOLUCAO));
+            part("Desempenho", rows(Opt.PAINEL, Opt.BRACOS, Opt.GUARDA, Opt.MINIMO, Opt.RESOLUCAO));
             list.addSmall(Button.builder(Component.literal("Escolher tudo pelo meu PC"), b -> { FbProfile.apply(FbProfile.fit()); minecraft.setScreen(new Page(lastScreen)); })
                 .tooltip(Tooltip.create(Component.literal("Olha a memória e o vídeo deste computador e põe o conjunto que cabe nele, também nas opções do jogo."))).width(150).build(), null);
         }

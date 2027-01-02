@@ -388,3 +388,18 @@ Pasta da instância do autor: a do Prism chamada `pirata aiai novo`. Fechar o Pr
 - **Mods novos:** nenhum. **Mods retirados:** nenhum.
 - As opções de vídeo do autor ficam como estão. Quem quiser outro conjunto usa o botão "Desempenho" na tela de Opções.
 - Nos arquivos do pacote (`F:/Minecraft/PiratesWorldGen/FLOODBORN`) isso já está aplicado, junto de `arquivos/options.txt` com `mipmapLevels:2`. **Não foi publicado.**
+
+## Quinta rodada: Batata mínimo (02/01/2027, nuvem)
+
+Pedido: o i5-1334U com UHD e 8 GB seguiu entre 14 e 23 quadros no Batata em 1280×649; nuvens do Batata como as do jogo, no lugar e na cor do clima.
+
+- `FbFlatClouds`: uma folha de 128×128 quadrados de 12 blocos, malha feita em thread própria a cada 400 tiques ou 3 quadrados andados, um desenho. Clima amostrado a cada 4 quadrados.
+- `FbHud` + `HudSheetMixin` + `HudBlendMixin`: painel numa folha transparente refeita a cada 110 ms. Não usar `RenderTarget.blitToScreen` para colar: o Sodium o troca por uma cópia sem mistura e o mundo sai preto.
+- `PunchyArmsMixin`: com a opção BRACOS em 0, o Punchy responde como desligado. A configuração gravada dele não muda.
+- `HotspotFishMixin`, `HotspotRingMixin`: ponto de pesca mínimo.
+- `FbReport`: grava `floodborn/desempenho.txt` quando fica abaixo de 30 quadros.
+- `FbProfile` edição 4 entrega isso a quem já estava no Batata.
+
+Praia à noite, `GL` sem desenhar, 1,5 núcleo, uma rodada: desenho 4,94 → 2,85 ms por quadro; servidor 18,5 → 19,0 ms. Sobra no quadro: mar 12%, frutas 6%, braço 8%, tique do cliente 39%.
+
+**NÃO medido:** vídeo Intel real, batalha e navio grande com esta versão. O freio com 75% de ocupação em todos os núcleos não serve: o jogo não aquece (0,6 quadro).

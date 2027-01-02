@@ -104,6 +104,7 @@
     "HotspotReachMixin",
     "HotspotFishMixin",
     "HotspotRingMixin",
+    "PunchyArmsMixin",
     "HudBlendMixin",
     "HudSheetMixin",
     "ThinMotesMixin",
