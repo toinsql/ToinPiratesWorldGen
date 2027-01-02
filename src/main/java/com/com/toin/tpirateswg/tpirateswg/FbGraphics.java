@@ -34,7 +34,7 @@ public final class FbGraphics {
     /** Nome, explicacao, valor em cada conjunto (Batata, Leve, Medio, Bonito) e os niveis, do mais leve para o mais bonito. */
     public enum Opt {
         NUVENS("Nuvens", "Até onde as nuvens do mod aparecem. Perto é mais leve.", 1, 1, 2, 3, "Desligadas", "Perto", "Médias", "Longe"),
-        VOLUME("Forma das nuvens", "Simples usa blocos maiores cedo e tira o véu das bordas.", 0, 1, 1, 2, "Simples", "Sem véu", "Completa"),
+        VOLUME("Forma das nuvens", "Quadradas são lisas como as do jogo, no lugar e na cor do clima: as mais leves. Simples usa blocos maiores cedo e tira o véu das bordas.", 0, 2, 2, 3, "Quadradas", "Simples", "Sem véu", "Completa"),
         VISTA("Vista ao longe", "Qualidade das ilhas, do mar e dos marcos além da distância de visão do jogo. Batata: formas simples e alcance curto. Baixa: mata simplificada. Média: vegetação completa. Alta: ladeiras e copas quase como as de verdade. Desligada tira tudo.", 1, 2, 3, 4, "Desligada", "Batata", "Baixa", "Média", "Alta"),
         AURORA("Aurora boreal", "Força das luzes no céu à noite. O evento acontece do mesmo jeito.", 2, 2, 2, 2, "Desligada", "Fraca", "Normal", "Forte"),
         CADENTES("Estrelas cadentes", "Riscos no céu nas noites de chuva de estrelas. A que cai no mundo sempre aparece.", 1, 1, 2, 2, "Desligadas", "Poucas", "Todas"),
@@ -48,6 +48,7 @@ public final class FbGraphics {
         PEDACOS("Blocos no ar", "Pedaços do chão que voam nos golpes da Divindade.", 1, 1, 2, 2, "Desligados", "Poucos", "Todos"),
         TREMOR("Tremor da tela", "Força do tremor nas pancadas e explosões.", 3, 3, 3, 3, "Desligado", "Fraco", "Médio", "Normal"),
         CLAROES("Clarões", "Força dos clarões que cobrem a tela.", 2, 2, 2, 2, "Mínimos", "Fracos", "Normais"),
+        PAINEL("Painel do jogo", "Barra de itens, vida, bússola e textos. Aliviado redesenha nove vezes por segundo em vez de a cada quadro.", 0, 1, 1, 1, "Aliviado", "A cada quadro"),
         GUARDA("Guarda dos 60 quadros", "Quando o jogo pesa, espalha o trabalho do mar, das velas e das partículas entre os quadros. Com folga não muda nada.", 1, 1, 1, 1, "Desligada", "Ligada"),
         MINIMO("Mínimo de 30 quadros", "Se nem assim o jogo chega a 30 quadros, diminui por um tempo nuvens, vista ao longe, mar e, por último, a distância de visão. Com folga tudo volta sozinho.", 1, 1, 1, 1, "Desligado", "Ligado"),
         RESOLUCAO("Resolução do mundo", "Automática desenha o mundo um pouco menor só enquanto o vídeo não dá conta. Letras e menus ficam sempre nítidos.", 0, 0, 0, 0, "Automática", "Sempre cheia");
@@ -84,11 +85,13 @@ public final class FbGraphics {
             var j = JsonParser.parseString(Files.readString(file())).getAsJsonObject();
             // Antes a vista tinha so Perto e Longe: quem desligou continua sem ela, os outros ficam no nivel parecido.
             if (j.has("vista") && !j.has(key(Opt.VISTA))) Opt.VISTA.value = new int[]{0, 2, 3}[Math.clamp(j.get("vista").getAsInt(), 0, 2)];
+            // Antes a forma comecava na Simples; as quadradas entraram embaixo dela.
+            if (j.has("volume") && !j.has(key(Opt.VOLUME))) Opt.VOLUME.value = Math.clamp(j.get("volume").getAsInt() + 1, 1, 3);
             for (var o : Opt.values()) { var k = key(o); if (j.has(k)) o.value = Math.clamp(j.get(k).getAsInt(), 0, o.steps.length - 1); }
         } catch (IOException | RuntimeException e) { LogUtils.getLogger().warn("graficos.json ilegivel, valem os valores de fabrica: {}", e.toString()); }
     }
 
-    private static String key(Opt o) { return o == Opt.VISTA ? "vista_qualidade" : o.name().toLowerCase(Locale.ROOT); }
+    private static String key(Opt o) { return o == Opt.VISTA ? "vista_qualidade" : o == Opt.VOLUME ? "nuvens_forma" : o.name().toLowerCase(Locale.ROOT); }
 
     static void save() {
         var j = new JsonObject();
@@ -141,7 +144,7 @@ public final class FbGraphics {
             if (began == -2) began = FbSea.get(FbSea.Opt.TEXTURAS);
             part("Mar e navios", sea);
             part("Efeitos", rows(Opt.FUMACA, Opt.PEGADAS, Opt.ITENS, Opt.PEDACOS, Opt.TREMOR, Opt.CLAROES));
-            part("Desempenho", rows(Opt.GUARDA, Opt.MINIMO, Opt.RESOLUCAO));
+            part("Desempenho", rows(Opt.PAINEL, Opt.GUARDA, Opt.MINIMO, Opt.RESOLUCAO));
             list.addSmall(Button.builder(Component.literal("Escolher tudo pelo meu PC"), b -> { FbProfile.apply(FbProfile.fit()); minecraft.setScreen(new Page(lastScreen)); })
                 .tooltip(Tooltip.create(Component.literal("Olha a memória e o vídeo deste computador e põe o conjunto que cabe nele, também nas opções do jogo."))).width(150).build(), null);
         }

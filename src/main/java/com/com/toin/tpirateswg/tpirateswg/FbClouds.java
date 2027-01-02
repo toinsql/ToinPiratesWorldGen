@@ -54,7 +54,7 @@ public final class FbClouds {
         return dark == null ? 1 : 1 - dark.getBlendFactor(p, 1);
     }
     /** Deriva das frentes de SmpClimate.front, para nuvem e chuva andarem juntas. */
-    private static final double DX = 1500 / 26000., DZ = -1500 / 61000.;
+    static final double DX = 1500 / 26000., DZ = -1500 / 61000.;
     private static final int[] SPLIT = {0, 440, 1150}, LIFE = {160, 420, 900};
 
     private static ShaderInstance shader;
@@ -102,7 +102,7 @@ public final class FbClouds {
         };
     }
 
-    private static double noise(byte[] p, double x, double y, double z) {
+    static double noise(byte[] p, double x, double y, double z) {
         int xi = Mth.floor(x), yi = Mth.floor(y), zi = Mth.floor(z);
         x -= xi; y -= yi; z -= zi;
         xi &= 255; yi &= 255; zi &= 255;
@@ -110,6 +110,12 @@ public final class FbClouds {
         int a = (p[xi] & 255) + yi, b = (p[xi + 1] & 255) + yi, aa = (p[a & 255] & 255) + zi, ab = (p[a + 1 & 255] & 255) + zi, ba = (p[b & 255] & 255) + zi, bb = (p[b + 1 & 255] & 255) + zi;
         return Mth.lerp(w, Mth.lerp(v, Mth.lerp(u, grad(p[aa & 255], x, y, z), grad(p[ba & 255], x - 1, y, z)), Mth.lerp(u, grad(p[ab & 255], x, y - 1, z), grad(p[bb & 255], x - 1, y - 1, z))),
                 Mth.lerp(v, Mth.lerp(u, grad(p[aa + 1 & 255], x, y, z - 1), grad(p[ba + 1 & 255], x - 1, y, z - 1)), Mth.lerp(u, grad(p[ab + 1 & 255], x, y - 1, z - 1), grad(p[bb + 1 & 255], x - 1, y - 1, z - 1))));
+    }
+
+    /** Quanto de nuvem ha nesta coluna; acima de zero, tem. */
+    static double body(byte[] p, double x, double z, double morph, float humid, float rain) {
+        double c = .5 + .62 * noise(p, x / 430, morph * .22, z / 430) + .34 * noise(p, x / 170 + 40, morph * .5, z / 170) + .14 * noise(p, x / 66, morph, z / 66 + 90);
+        return (c - Mth.lerp(rain, Mth.lerp(humid, .64, .44), .08)) / .30;
     }
 
     /** Monta um pedaco. Roda fora da thread do jogo e so le dados imutaveis. */
@@ -143,8 +149,7 @@ public final class FbClouds {
             gloom[i + k * side] = Math.min(1, rain * .55f + storm * .45f);
             if (storms && rain < .03f) continue;
             double x = ox + (i - .5) * voxel, z = oz + (k - .5) * voxel;
-            double c = .5 + .62 * noise(p, x / 430, morph * .22, z / 430) + .34 * noise(p, x / 170 + 40, morph * .5, z / 170) + .14 * noise(p, x / 66, morph, z / 66 + 90);
-            double edge = Mth.lerp(rain, Mth.lerp(humid, .64, .44), .08), body = (c - edge) / .30;
+            double body = body(p, x, z, morph, humid, rain);
             if (body < -.12) continue;
             double lift = Math.min(1.25, Math.max(0, body));
             double tower = Mth.clamp(.5 + 1.1 * noise(p, x / 210 + 7, morph * .3, z / 210 - 31), 0, 1);
@@ -244,15 +249,14 @@ public final class FbClouds {
     static float inside(double wx, double wy, double wz, long now) {
         boolean deep = wx > 47000;
         double at = wy - base(wx);
-        if (at < -12 || at > TALL || wx < -47000 || seed == Long.MIN_VALUE || SmpClimate.CLIENT.rules == null) return 0;
+        if (flat() || at < -12 || at > TALL || wx < -47000 || seed == Long.MIN_VALUE || SmpClimate.CLIENT.rules == null) return 0;
         var p = table;
         var clima = SmpClimate.CLIENT;
         float rain = clima.rain(wx, wz, now), humid = storms ? rain * .6f : clima.humid(wx, wz, now), storm = rain > .02f ? clima.thunder(wx, wz, now) : 0;
         if (storms && rain < .03f) return 0;
         if (deep) { humid = .9f; rain = Math.min(.35f, rain); storm = 0; }
         double x = wx - now * DX, z = wz - now * DZ, morph = now / 2600.;
-        double c = .5 + .62 * noise(p, x / 430, morph * .22, z / 430) + .34 * noise(p, x / 170 + 40, morph * .5, z / 170) + .14 * noise(p, x / 66, morph, z / 66 + 90);
-        double body = (c - Mth.lerp(rain, Mth.lerp(humid, .64, .44), .08)) / .30;
+        double body = body(p, x, z, morph, humid, rain);
         if (body < -.12) return 0;
         double lift = Math.min(1.25, Math.max(0, body)), tower = Mth.clamp(.5 + 1.1 * noise(p, x / 210 + 7, morph * .3, z / 210 - 31), 0, 1);
         double high = lift * (34 + 62 * humid + 22 * rain) * (.55 + .95 * tower) + storm * lift * (30 + 190 * tower * tower);
@@ -269,6 +273,7 @@ public final class FbClouds {
 
     static void clear() {
         epoch++;
+        FbFlatClouds.clear();
         NODES.values().forEach(Node::close);
         NODES.clear();
         for (Work w; (w = DONE.poll()) != null; ) drop(w);
@@ -305,6 +310,9 @@ public final class FbClouds {
 
     // ---- Desenho ------------------------------------------------------------------------------------------------------------
 
+    /** So a folha de quadrados, como as nuvens do jogo. Com pacote de shader quem manda e a opcao dele. */
+    static boolean flat() { return FbGraphics.get(FbGraphics.Opt.VOLUME) == 0 && !SmpLodClient.shaderpack(); }
+
     private static final List<Node> SHOW = new ArrayList<>();
     private static Node wanted;
     private static double want;
@@ -328,7 +336,7 @@ public final class FbClouds {
     private static void walk(Node n, double x, double z, long now, Frustum view, double reach) {
         double d = far(n, x, z);
         if (d > reach) return;
-        if (n.level > 0 && d < SPLIT[n.level] * FbGraphics.of(FbGraphics.Opt.VOLUME, .5f, 1)) {
+        if (n.level > 0 && d < SPLIT[n.level] * FbGraphics.of(FbGraphics.Opt.VOLUME, .5f, .5f, 1)) {
             boolean all = true;
             var sub = new Node[4];
             for (int i = 0; i < 4; i++) { sub[i] = node(n.level - 1, n.x * 2 + (i & 1), n.z * 2 + (i >> 1)); all &= sub[i].ready; }
@@ -369,6 +377,9 @@ public final class FbClouds {
             System.arraycopy(order, 0, order, 256, 256);
             table = order;
         }
+        boolean flat = !only && flat();
+        float seen = alpha;
+        if (flat && !NODES.isEmpty() && BUSY.get() == 0) { NODES.values().forEach(Node::close); NODES.clear(); }
         for (int n = 0; n < 3; n++) {
             var w = DONE.poll();
             if (w == null) break;
@@ -388,6 +399,11 @@ public final class FbClouds {
         final int BASE = base(cx);
         ground = BASE;
         double time = now + partial, x = cx - time * DX, z = cz - time * DZ, reach = (fancy ? REACH : 2200) * FbGraphics.of(FbGraphics.Opt.NUVENS, 0, .35f, .65f, 1);
+        if (flat) {
+            drawn = 0;
+            FbFlatClouds.draw(view, projection, x, BASE - cy, z, now, table, () -> light(FbFlatClouds.shader, level, view, projection, partial, seen, FbFlatClouds.reach()));
+            return;
+        }
         // O jogo corta a vista em quatro vezes a distancia de blocos; as nuvens vao muito alem.
         float f0 = .05f, f1 = 7000;
         var frustum = new Frustum(view, new Matrix4f(projection).m22(-(f1 + f0) / (f1 - f0)).m32(-2 * f1 * f0 / (f1 - f0)));
@@ -420,25 +436,13 @@ public final class FbClouds {
         SHOW.sort((a, b) -> Double.compare(far(a, x, z), far(b, x, z)));
         drawn = SHOW.size();
 
-        float a = -projection.m22(), b = -projection.m32(), near = mc.options.getEffectiveRenderDistance() * 16;
-        float angle = level.getTimeOfDay(partial), sun = level.getSunAngle(partial), day = Mth.clamp(Mth.cos(angle * Mth.TWO_PI) * 2 + .5f, 0, 1);
-        float wet = SmpClimateClient.rain;
-        var base = SmpClimateClient.sky(new Vec3(day * .9 + .10, day * .9 + .11, day * .84 + .17), true).scale(1 - .16 * wet);
-        float[] dawn = level.effects().getSunriseColor(angle, partial);
-        float glow = dawn == null ? 0 : dawn[3] * (1 - .8f * wet) * (1 - SmpClimateClient.eclipse);
-        var fog = RenderSystem.getShaderFogColor();
         RenderSystem.enableBlend();
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(GL11.GL_LEQUAL);
         RenderSystem.enableCull();
         RenderSystem.setShader(() -> shader);
-        shader.setDefaultUniforms(VertexFormat.Mode.QUADS, view, projection, mc.getWindow());
-        shader.safeGetUniform("Slab").set(a, b, Math.max(b * .3f, b - (a - 1) * near * 1.1f));
-        shader.safeGetUniform("Day").set((float) base.x, (float) base.y, (float) base.z, alpha);
-        shader.safeGetUniform("Dawn").set(dawn == null ? 0 : dawn[0], dawn == null ? 0 : dawn[1], dawn == null ? 0 : dawn[2], glow);
-        shader.safeGetUniform("Sun").set(-Mth.sin(sun), Mth.cos(sun), 0f);
-        shader.safeGetUniform("Haze").set(fog[0], fog[1], fog[2], (float) reach);
+        light(shader, level, view, projection, partial, alpha, (float) reach);
         shader.safeGetUniform("Flash").set((float) (flashAt.x - cx), (float) (flashAt.y - cy), (float) (flashAt.z - cz), Mth.lerp(partial, flashBefore, flash));
         shader.apply();
         var offset = shader.getUniform("Offset");
@@ -448,7 +452,7 @@ public final class FbClouds {
         for (var n : SHOW) if (n.solid != null && (alpha < .99f || far(n, x, z) < 24 && cy > BASE - 24 || far(n, x, z) + n.size() * 1.42 > reach * .6)) one(n, n.solid, offset, x, cy, z);
         RenderSystem.colorMask(true, true, true, true);
         for (var n : SHOW) if (n.solid != null) one(n, n.solid, offset, x, cy, z);
-        if (fancy && (only || FbGraphics.get(FbGraphics.Opt.VOLUME) > 1)) {
+        if (fancy && (only || FbGraphics.get(FbGraphics.Opt.VOLUME) > 2)) {
             RenderSystem.depthMask(false);
             for (int i = SHOW.size() - 1; i >= 0; i--) if (SHOW.get(i).soft != null) one(SHOW.get(i), SHOW.get(i).soft, offset, x, cy, z);
             RenderSystem.depthMask(true);
@@ -457,6 +461,24 @@ public final class FbClouds {
         shader.clear();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
+    }
+
+    /** Cor da hora, do clima e do horizonte, e a emenda da profundidade com a vista ao longe. */
+    private static void light(ShaderInstance shader, ClientLevel level, Matrix4f view, Matrix4f projection, float partial, float alpha, float reach) {
+        var mc = Minecraft.getInstance();
+        float a = -projection.m22(), b = -projection.m32(), near = mc.options.getEffectiveRenderDistance() * 16;
+        float angle = level.getTimeOfDay(partial), sun = level.getSunAngle(partial), day = Mth.clamp(Mth.cos(angle * Mth.TWO_PI) * 2 + .5f, 0, 1);
+        float wet = SmpClimateClient.rain;
+        var base = SmpClimateClient.sky(new Vec3(day * .9 + .10, day * .9 + .11, day * .84 + .17), true).scale(1 - .16 * wet);
+        float[] dawn = level.effects().getSunriseColor(angle, partial);
+        float glow = dawn == null ? 0 : dawn[3] * (1 - .8f * wet) * (1 - SmpClimateClient.eclipse);
+        var fog = RenderSystem.getShaderFogColor();
+        shader.setDefaultUniforms(VertexFormat.Mode.QUADS, view, projection, mc.getWindow());
+        shader.safeGetUniform("Slab").set(a, b, Math.max(b * .3f, b - (a - 1) * near * 1.1f));
+        shader.safeGetUniform("Day").set((float) base.x, (float) base.y, (float) base.z, alpha);
+        shader.safeGetUniform("Dawn").set(dawn == null ? 0 : dawn[0], dawn == null ? 0 : dawn[1], dawn == null ? 0 : dawn[2], glow);
+        shader.safeGetUniform("Sun").set(-Mth.sin(sun), Mth.cos(sun), 0f);
+        shader.safeGetUniform("Haze").set(fog[0], fog[1], fog[2], reach);
     }
 
     private static int ground = BASE;
@@ -486,6 +508,7 @@ public final class FbClouds {
     static final class Setup {
         @SubscribeEvent static void shaders(RegisterShadersEvent e) throws java.io.IOException {
             e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "nuvem"), DefaultVertexFormat.POSITION_COLOR_NORMAL), s -> shader = s);
+            e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(tpirateswg.MODID, "nuvemplana"), DefaultVertexFormat.POSITION_COLOR), s -> FbFlatClouds.shader = s);
         }
     }
 }

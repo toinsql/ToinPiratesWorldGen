@@ -18,7 +18,7 @@ public final class FbSea {
         MALHA("Detalhe do mar", "Até onde as ondas têm forma fina. É o que mais pesa em alto-mar.", "mar", "sea", new Object[]{"LOW", "MEDIUM", "HIGH", "ULTRA"}, "Baixo", "Médio", "Alto", "Máximo"),
         CONTA("Movimento do mar", "Suavizado calcula as ondas dez vezes por segundo e completa o resto.", "mar_ticks", "seaTicks", new Object[]{2, 1}, "Suavizado", "Completo"),
         CRISTAS("Cristas brancas", "Espuma nas pontas das ondas em alto-mar.", null, null, new Object[]{0, 1}, "Desligadas", "Ligadas"),
-        PRAIA("Ondas na praia", "Até onde aparecem as ondas quebrando e a areia molhada.", "praia", "surf", new Object[]{32, 64, 96, 160}, "Bem perto", "Perto", "Médias", "Longe"),
+        PRAIA("Ondas na praia", "Até onde aparecem as ondas quebrando e a areia molhada. Simples deixa só a onda, mais lisa e bem perto.", "praia", "surf", new Object[]{32, 64, 96, 160}, "Simples", "Perto", "Médias", "Longe"),
         BORRIFO("Borrifo", "Quantidade de respingo e névoa do mar.", "borrifo", "drops", new Object[]{20, 40, 70, 100}, "Pouco", "Médio", "Bastante", "Todo"),
         CORDAS("Cordas dos navios", "Até onde as cordas balançam.", "corda_balanca", "ropeMotion", new Object[]{0, 10, 20, 40, 64}, "Paradas", "Só perto", "Médias", "Longe", "Bem longe"),
         VELAS("Pano das velas", "Quantas dobras a vela tem de perto.", "vela", "cloth", new Object[]{8, 12, 16, 24}, "Simples", "Médio", "Bom", "Completo"),
@@ -113,7 +113,7 @@ public final class FbSea {
                 // No Leve a onda perto do barco continua com forma: a malha LOW a achata, e so o Batata precisa dela.
                 put(s, "ajustes.mar", k == FbProfile.Kind.LEVE ? "MEDIUM" : "CUSTOM");
                 if (k == FbProfile.Kind.BATATA) for (var o : List.of(Opt.PRAIA, Opt.BORRIFO, Opt.CORDAS, Opt.VELAS, Opt.PECAS)) put(s, "ajustes." + o.key, o.each[0]);
-                if (k == FbProfile.Kind.BATATA) put(s, "ajustes.corda_volume", 0);
+                if (k == FbProfile.Kind.BATATA) { put(s, "ajustes.corda_volume", 0); put(s, "ajustes.mar_ticks", 3); }
                 // No Medio as ondas sao as mesmas, mas a conta cheia sai dez vezes por segundo em vez de vinte.
                 if (k == FbProfile.Kind.MEDIO) put(s, "ajustes.mar_ticks", 2);
                 s.save();

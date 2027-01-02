@@ -123,6 +123,7 @@ final class FbRemoteQa {
                 mc.createWorldOpenFlows().createFreshLevel("filme", new net.minecraft.world.level.LevelSettings("filme", net.minecraft.world.level.GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new net.minecraft.world.level.GameRules(), net.minecraft.world.level.WorldDataConfiguration.DEFAULT), new net.minecraft.world.level.levelgen.WorldOptions(seed, true, false),
                         r -> r.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(preset).value().createWorldDimensions(), mc.screen); }); }
             case "vivo" -> forever = true;
+            case "relatorio" -> FbReport.start(mc, v.isEmpty() ? "pedido" : v);
             case "comoeu" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); s.getCommands().performPrefixedCommand(me.createCommandSourceStack().withPermission(4), v); }); }
             // Tela final com N pessoas inventadas; a primeira e quem joga.
             case "reis" -> { var s = mc.getSingleplayerServer(); s.execute(() -> { var me = s.getPlayerList().getPlayers().getFirst(); var l = new net.minecraft.nbt.ListTag(); int n = Integer.parseInt(v);

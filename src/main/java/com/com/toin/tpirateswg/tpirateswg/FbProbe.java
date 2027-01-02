@@ -203,7 +203,7 @@ final class FbProbe {
         worker.start();
     }
 
-    private static String mod(String c, String m) {
+    static String mod(String c, String m) {
         if (m.contains("$")) { var p = m.split("\\$"); if (p.length >= 3 && (p[0].equals("handler") || p[0].startsWith("redirect") || p[0].startsWith("wrap") || p[0].startsWith("modify") || p[0].equals("localvar") || p[0].equals("constant"))) return "mixin " + (p.length > 3 ? p[2] : p[1]) + "." + p[p.length - 1]; }
         if (c.startsWith("java.") || c.startsWith("jdk.") || c.startsWith("sun.") || c.startsWith("net.minecraft.") || c.startsWith("com.mojang.") || c.startsWith("org.lwjgl.") || c.startsWith("it.unimi") || c.startsWith("net.neoforged") || c.startsWith("com.google") || c.startsWith("org.joml") || c.startsWith("io.netty") || c.startsWith("cpw.") || c.startsWith("org.apache") || c.startsWith("com.llamalad7") || c.startsWith("org.spongepowered")) return null;
         var p = c.split("\\."); return String.join(".", java.util.Arrays.copyOf(p, Math.min(p.length - 1, 4)));

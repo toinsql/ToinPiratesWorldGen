@@ -24,6 +24,8 @@ public final class FbRelief {
     private FbRelief() {}
 
     static int step() { return step; }
+    /** Hora de tirar tudo que e enfeite: o conjunto mais leve, ou qualquer um que ja desceu quase todos os degraus. */
+    public static boolean bare() { return FbProfile.bare() || step > 2; }
     static String state() { return step == 0 ? "" : ", alívio " + step + " de " + TOP; }
 
     /** Duas vezes por segundo, com o quadro tipico de agora. */
@@ -57,9 +59,9 @@ public final class FbRelief {
         boolean down = to < step;
         step = to;
         FbGraphics.uncap();
-        if (step > 0) { cap(Opt.VOLUME, 0); cap(Opt.CHUVA, 0); cap(Opt.MAR, 1); cap(Opt.FUMACA, 0); cap(Opt.CADENTES, 1); cap(Opt.AURORA, 1); cap(Opt.PEDACOS, 1); cap(Opt.PEGADAS, 0); }
+        if (step > 0) { cap(Opt.VOLUME, 1); cap(Opt.CHUVA, 0); cap(Opt.MAR, 1); cap(Opt.FUMACA, 0); cap(Opt.CADENTES, 1); cap(Opt.AURORA, 1); cap(Opt.PEDACOS, 1); cap(Opt.PEGADAS, 0); }
         if (step > 1) { cap(Opt.NUVENS, 1); cap(Opt.VISTA, 2); }
-        if (step > 2) cap(Opt.VISTA, 1);
+        if (step > 2) { cap(Opt.VISTA, 1); cap(Opt.VOLUME, 0); cap(Opt.PAINEL, 0); }
         sea(Math.min(step, 3));
         com.mojang.logging.LogUtils.getLogger().info("Minimo de 30 quadros: {} degrau {} de {}", down ? "volta ao" : "desce ao", step, TOP);
     }

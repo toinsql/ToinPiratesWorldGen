@@ -30,8 +30,8 @@ public final class FbProfile {
 
     private static boolean fresh;
     private static Kind mine;
-    /** Versao dos conjuntos que ja valeu nesta pasta. Na 1 o nivel antigo do mar passava por cima dos perfis do Sable Seas; na 2 o Medio via 10 chunks e nao cabia em video integrado. */
-    private static final int EDITION = 3;
+    /** Versao dos conjuntos que ja valeu nesta pasta. Na 1 o nivel antigo do mar passava por cima dos perfis do Sable Seas; na 2 o Medio via 10 chunks e nao cabia em video integrado; na 3 o Batata tinha nuvem de volume. */
+    private static final int EDITION = 4;
     private static int was = EDITION;
     private static boolean stale;
 
@@ -60,11 +60,20 @@ public final class FbProfile {
     private static void renew(Minecraft mc) {
         var o = mc.options; var k = Kind.LEVE;
         // O Medio ficou mais leve. So muda quem nunca mexeu nas opcoes que ele escreveu.
-        if (mine == Kind.MEDIO && o.renderDistance().get() == 10 && o.simulationDistance().get() == 6 && o.biomeBlendRadius().get() == 2 && o.particles().get() == ParticleStatus.ALL) {
+        if (was < 3 && mine == Kind.MEDIO && o.renderDistance().get() == 10 && o.simulationDistance().get() == 6 && o.biomeBlendRadius().get() == 2 && o.particles().get() == ParticleStatus.ALL) {
             apply(Kind.MEDIO);
             net.minecraft.client.gui.components.toasts.SystemToast.add(mc.getToasts(), net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION, Component.literal("Desempenho: Médio"), Component.literal("Ficou mais leve. Troque em Opções."));
             return;
         }
+        if (mine == Kind.BATATA) {
+            // So reescreve tudo para quem nunca mexeu; nos outros entram apenas as nuvens quadradas.
+            var b = Kind.BATATA;
+            if (o.renderDistance().get() == b.far && o.simulationDistance().get() == b.live && o.biomeBlendRadius().get() == b.blend && o.particles().get() == b.dust) apply(b);
+            else { FbGraphics.set("VOLUME", 0); FbGraphics.save(); write(); }
+            net.minecraft.client.gui.components.toasts.SystemToast.add(mc.getToasts(), net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION, Component.literal("Desempenho: Batata"), Component.literal("Ficou bem mais leve, com nuvens quadradas."));
+            return;
+        }
+        if (was >= 3) { write(); return; }
         boolean same = mine == k && o.renderDistance().get() == k.far && o.simulationDistance().get() == k.live && o.biomeBlendRadius().get() == k.blend && o.particles().get() == k.dust && o.graphicsMode().get() == k.look;
         if (was < 2 && same && fit() == Kind.BATATA) {
             apply(Kind.BATATA);
@@ -123,6 +132,8 @@ public final class FbProfile {
             if ((boolean) c.getMethod("areShadersEnabled").invoke(config)) c.getMethod("setShadersEnabledAndApply", boolean.class).invoke(config, false);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) { com.mojang.logging.LogUtils.getLogger().warn("Shader fica como esta: {}", e.toString()); }
     }
+
+    static boolean bare() { return mine == Kind.BATATA; }
 
     static String title() { return mine == null ? "sem conjunto" : mine.title; }
 
