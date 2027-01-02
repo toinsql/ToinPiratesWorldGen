@@ -48,7 +48,7 @@ public final class FbGraphics {
         PEDACOS("Blocos no ar", "Pedaços do chão que voam nos golpes da Divindade.", 1, 1, 2, 2, "Desligados", "Poucos", "Todos"),
         TREMOR("Tremor da tela", "Força do tremor nas pancadas e explosões.", 3, 3, 3, 3, "Desligado", "Fraco", "Médio", "Normal"),
         CLAROES("Clarões", "Força dos clarões que cobrem a tela.", 2, 2, 2, 2, "Mínimos", "Fracos", "Normais"),
-        PAINEL("Painel do jogo", "Barra de itens, vida, bússola e textos. Aliviado redesenha nove vezes por segundo em vez de a cada quadro.", 0, 1, 1, 1, "Aliviado", "A cada quadro"),
+        PAINEL("Painel do jogo", "Barra de itens, vida, bússola e textos. Suave refaz um quadro sim e outro não quando o jogo pesa, sem diferença para o olho. Aliviado refaz nove vezes por segundo. A mira é sempre na hora.", 0, 1, 1, 2, "Aliviado", "Suave", "A cada quadro"),
         BRACOS("Braços na primeira pessoa", "Animados são os braços do Punchy, com balanço, física e poses próprias. Simples são os do jogo, mais leves.", 0, 1, 1, 1, "Simples", "Animados"),
         GUARDA("Guarda dos 60 quadros", "Quando o jogo pesa, espalha o trabalho do mar, das velas e das partículas entre os quadros. Com folga não muda nada.", 1, 1, 1, 1, "Desligada", "Ligada"),
         MINIMO("Mínimo de 30 quadros", "Se nem assim o jogo chega a 30 quadros, diminui por um tempo nuvens, vista ao longe, mar e, por último, a distância de visão. Com folga tudo volta sozinho.", 1, 1, 1, 1, "Desligado", "Ligado"),
@@ -164,8 +164,8 @@ public final class FbGraphics {
 
         @Override public void onClose() {
             super.onClose();
-            // As figuras so mudam de tamanho quando o jogo as le de novo.
-            if (began != FbSea.get(FbSea.Opt.TEXTURAS)) minecraft.reloadResourcePacks();
+            // No Sable Seas antigo as figuras so mudam de tamanho quando o jogo le tudo de novo.
+            if (began != FbSea.get(FbSea.Opt.TEXTURAS) && !FbSea.redraws()) minecraft.reloadResourcePacks();
             began = -2;
         }
     }

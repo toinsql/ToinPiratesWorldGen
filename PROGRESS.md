@@ -2167,3 +2167,10 @@ O teste com a contagem renovada a cada quadro revelou que o Iris substitui getCl
 - **Pedido do autor:** Batata ainda mais leve no notebook i5-1334U, com nuvens quadradas como as do jogo seguindo o clima local.
 - **IMPLEMENTADO** em `claude/festive-brown-0075zs`: nuvens lisas, painel a 9 vezes por segundo, braços simples, ponto de pesca mínimo e relatório de desempenho. Detalhes em [OTIMIZACAO.md](docs/smp/qa/reports/OTIMIZACAO.md#quinta-rodada-batata-mínimo-02012027-nuvem).
 - **Conferido no jogo:** dia, pôr do sol, nascer, noite, chuva e temporal; F3, mochila, espada, golpe, arco e mão vazia. **NÃO medido:** placa de vídeo real.
+
+### 2027-01-02 · Claude Code (nuvem), abertura e troca de qualidade
+- **Pedido do autor:** Médio mais leve com a mesma aparência, abertura e troca de qualidade mais rápidas, com a ideia do SwiftBoot dentro do pacote.
+- **IMPLEMENTADO** em `claude/kind-heisenberg-r19j1n`: troca de qualidade sem recarregar o jogo, classes da abertura adiantadas, modelos em vários núcleos, painel Suave e copas sem a face escondida. Detalhes em [OTIMIZACAO.md](docs/smp/qa/reports/OTIMIZACAO.md#sexta-rodada-abertura-e-troca-de-qualidade-02012027-nuvem).
+- **Regra:** linha própria que abre classe durante a abertura nunca pode esperar por nada (trava do Mixin ou outra classe) enquanto segura uma classe. Quem ela espera pode estar esperando essa mesma classe, e o jogo para para sempre. Visto na bancada logo nas primeiras aberturas. `FbWarm.early` só trabalha com a `floodborn-largada` do FLOODBORN, que deixa passar as classes sem remendo e recusa as outras na hora.
+- **Conferido no pacote inteiro:** nove aberturas sem travar, troca Leve e Médio com a folha certa, fotos do Médio iguais, nenhum erro novo. **NÃO medido:** placa de vídeo real.
+- **PENDENTE:** ordem do autor para publicar aos jogadores.

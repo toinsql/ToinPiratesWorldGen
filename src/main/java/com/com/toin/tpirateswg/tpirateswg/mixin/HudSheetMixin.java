@@ -10,9 +10,9 @@ import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-/** No painel aliviado, o que fica por cima do mundo so e redesenhado algumas vezes por segundo. */
+/** O que fica por cima do mundo pode vir de uma folha pronta em vez de ser desenhado a cada quadro. */
 @Mixin(GameRenderer.class)
 public abstract class HudSheetMixin {
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V"), require = 0)
-    private void tpirateswg$sheet(Gui gui, GuiGraphics g, DeltaTracker time, Operation<Void> original) { FbHud.draw(g, () -> original.call(gui, g, time)); }
+    private void tpirateswg$sheet(Gui gui, GuiGraphics g, DeltaTracker time, Operation<Void> original) { FbHud.draw(g, time, () -> original.call(gui, g, time)); }
 }

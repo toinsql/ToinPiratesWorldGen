@@ -18,13 +18,13 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 /** Quatro conjuntos de opcoes de video. O primeiro sai sozinho na primeira abertura do pacote, pelo video e pela memoria do PC; depois quem manda e a pessoa. */
 public final class FbProfile {
     enum Kind {
-        BATATA("Batata", 6, 5, 0, 2, .5, false, ParticleStatus.MINIMAL, GraphicsStatus.FAST, "FRACO"),
-        LEVE("Leve", 8, 5, 1, 2, .75, false, ParticleStatus.DECREASED, GraphicsStatus.FAST, "FRACO"),
-        MEDIO("Médio", 8, 5, 1, 4, .85, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "MEDIO"),
-        BONITO("Bonito", 12, 8, 3, 4, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "BONITO");
-        final String title; final int far, live, blend, mip; final double bodies; final boolean shadows; final ParticleStatus dust; final GraphicsStatus look; final String sea;
-        Kind(String title, int far, int live, int blend, int mip, double bodies, boolean shadows, ParticleStatus dust, GraphicsStatus look, String sea) {
-            this.title = title; this.far = far; this.live = live; this.blend = blend; this.mip = mip; this.bodies = bodies; this.shadows = shadows; this.dust = dust; this.look = look; this.sea = sea;
+        BATATA("Batata", 6, 5, 0, .5, false, ParticleStatus.MINIMAL, GraphicsStatus.FAST, "FRACO"),
+        LEVE("Leve", 8, 5, 1, .75, false, ParticleStatus.DECREASED, GraphicsStatus.FAST, "FRACO"),
+        MEDIO("Médio", 8, 5, 1, .85, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "MEDIO"),
+        BONITO("Bonito", 12, 8, 3, 1, true, ParticleStatus.ALL, GraphicsStatus.FANCY, "BONITO");
+        final String title; final int far, live, blend; final double bodies; final boolean shadows; final ParticleStatus dust; final GraphicsStatus look; final String sea;
+        Kind(String title, int far, int live, int blend, double bodies, boolean shadows, ParticleStatus dust, GraphicsStatus look, String sea) {
+            this.title = title; this.far = far; this.live = live; this.blend = blend; this.bodies = bodies; this.shadows = shadows; this.dust = dust; this.look = look; this.sea = sea;
         }
     }
 
@@ -34,6 +34,11 @@ public final class FbProfile {
     private static final int EDITION = 4;
     private static int was = EDITION;
     private static boolean stale;
+    /** Igual em todos os conjuntos: trocar este numero faz o jogo ler todas as texturas de novo, e as copias pequenas ate aliviam o video. */
+    private static final int MIP = 4;
+    /** Escolhido no botao, mas ainda nao posto: quem passa pelos conjuntos procurando o seu nao paga cada um deles. */
+    private static Kind next;
+    private static long ripe;
 
     private FbProfile() {}
 
@@ -45,12 +50,16 @@ public final class FbProfile {
             if (Files.exists(file())) { var a = Files.readString(file()).strip().split("\\s+"); mine = Kind.valueOf(a[0].toUpperCase(Locale.ROOT)); was = a.length < 2 ? 1 : Integer.parseInt(a[1]); stale = was < EDITION; }
             else { var o = FMLPaths.GAMEDIR.get().resolve("options.txt"); fresh = !Files.exists(o) || Files.readAllLines(o).size() < 20; }
         } catch (Exception e) { com.mojang.logging.LogUtils.getLogger().warn("Perfil de video: {}", e.toString()); }
+        // Os conjuntos Batata e Leve gravavam 2. Aqui as texturas ainda nao foram lidas, entao subir nao custa uma segunda leitura.
+        try { var o = Minecraft.getInstance().options; if (fresh || (mine == Kind.BATATA || mine == Kind.LEVE) && o.mipmapLevels().get() == 2) o.mipmapLevels().set(MIP); }
+        catch (RuntimeException e) { com.mojang.logging.LogUtils.getLogger().warn("Texturas de longe ficam como estao: {}", e.toString()); }
         FbGraphics.load(mine == null ? -1 : mine.ordinal());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(FbProfile.class);
     }
 
     @SubscribeEvent static void first(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
+        if (next != null && (System.nanoTime() > ripe || !(mc.screen instanceof OptionsScreen))) { var k = next; next = null; if (k != mine) apply(k); }
         if (!fresh && !stale || mc.getOverlay() != null || mc.screen == null) return;
         if (fresh) apply(fit()); else renew(mc);
         fresh = stale = false;
@@ -105,18 +114,21 @@ public final class FbProfile {
 
     static void apply(Kind k) {
         var mc = Minecraft.getInstance(); var o = mc.options;
-        mine = k;
+        long began = System.nanoTime();
+        // As folhas ja montadas no terreno so mudam quando ele e refeito, e o jogo so o refaz sozinho quando a distancia muda.
+        boolean leaves = o.graphicsMode().get() != k.look;
+        mine = k; next = null;
         o.renderDistance().set(k.far); o.simulationDistance().set(k.live); o.biomeBlendRadius().set(k.blend);
         o.entityDistanceScaling().set(k.bodies); o.entityShadows().set(k.shadows); o.particles().set(k.dust); o.graphicsMode().set(k.look);
-        boolean atlas = o.mipmapLevels().get() != k.mip;
-        o.mipmapLevels().set(k.mip);
-        if (atlas) { mc.updateMaxMipLevel(k.mip); mc.delayTextureReload(); }
+        // Quem desligou ou mudou por conta propria passa a ter o de todos na proxima abertura, sem reler nada agora.
+        o.mipmapLevels().set(MIP);
         o.save();
         FbGraphics.preset(k.ordinal());
         FbSea.apply(k);
+        if (leaves && mc.level != null) mc.levelRenderer.allChanged();
         if (k == Kind.BATATA) plain();
         write();
-        com.mojang.logging.LogUtils.getLogger().info("Perfil de video: {}", k.title);
+        com.mojang.logging.LogUtils.getLogger().info("Perfil de video: {} em {} ms", k.title, (System.nanoTime() - began) / 1_000_000);
     }
 
     private static void write() {
@@ -139,8 +151,8 @@ public final class FbProfile {
 
     @SubscribeEvent static void button(ScreenEvent.Init.Post e) {
         if (!(e.getScreen() instanceof OptionsScreen s)) return;
-        e.addListener(CycleButton.<Kind>builder(k -> Component.literal(k.title)).withValues(Kind.values()).withInitialValue(mine == null ? Kind.MEDIO : mine)
+        e.addListener(CycleButton.<Kind>builder(k -> Component.literal(k.title)).withValues(Kind.values()).withInitialValue(next != null ? next : mine == null ? Kind.MEDIO : mine)
             .withTooltip(k -> Tooltip.create(Component.literal(switch (k) { case BATATA -> "Notebook de 8 GB sem placa de vídeo. Desliga os shaders"; case LEVE -> "Vídeo integrado mais novo ou PC de 12 GB"; case MEDIO -> "Meio-termo"; case BONITO -> "Placa de vídeo própria. Aqui cabem os shaders"; })))
-            .create(s.width - 126, 6, 120, 20, Component.literal("Desempenho"), (b, k) -> apply(k)));
+            .create(s.width - 126, 6, 120, 20, Component.literal("Desempenho"), (b, k) -> { next = k; ripe = System.nanoTime() + 600_000_000L; }));
     }
 }

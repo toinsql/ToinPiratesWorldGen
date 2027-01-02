@@ -1,3 +1,8 @@
+**02/01/2027 · ABERTURA E TROCA DE QUALIDADE · PRONTA, AINDA NÃO ENVIADA AOS JOGADORES.** Ramo `claude/kind-heisenberg-r19j1n` aqui, no Sable Seas e no FLOODBORN. Publicar só com ordem do autor, e com os três juntos: o adiantamento de classes depende da `floodborn-largada`.
+- **Ler primeiro:** "Sexta rodada" em [OTIMIZACAO.md](qa/reports/OTIMIZACAO.md).
+- **Não repetir:** abrir classe em linha própria que possa esperar a trava do Mixin ou outra classe. O jogo para na abertura.
+
+
 **31/12/2026 · VISTA AO LONGE FIEL E COM NÉVOA · ENVIADA AOS JOGADORES em 31/12 por ordem do autor (FLOODBORN `main`, `3b99b67` e depois `e78190db`, com a cor do mar e os shaders; código já na `master` daqui).** Para desfazer só a última: reverter `e78190db` na `main` do FLOODBORN. Também não apagar lá o ramo `qa-shaders-floodborn`, de onde vêm três JARs. O JAR mora no ramo `claude/relaxed-feynman-yg3140` do FLOODBORN: não apagar esse ramo enquanto `downloads.tsv` apontar para ele. Pedido em DECISIONS.md (22/12, "Vista fiel"), resultados no fim do PROGRESS.md.
 - **Como funciona:** `SmpSwatch` planta uma amostra de 64 x 64 de cada bioma, fora do mundo e na fila da geração; `SmpPaint` leva blocos e pesos; `SmpLodColors` tira a cor da textura instalada. Bioma que falhar volta ao palpite antigo (`guess`) e aparece no registro como `SMP LOD sem amostra`.
 - **Testar:** `PIRATES_QA_SURVIVE=lod_flores_cores_rapido` (cores), `lod_nevoa`, `lod_marco`, `lod_rever`. Sem `rapido`, cada ilha ganha a foto real do mesmo ponto; usar `PIRATES_QA_LOD_PERTO=45`, senão os chunks não chegam até ela. `lod_..._custo` diz quanto cada parte custa.

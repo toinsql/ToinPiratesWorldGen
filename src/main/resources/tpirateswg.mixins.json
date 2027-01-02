@@ -4,6 +4,7 @@
   "package": "com.com.toin.tpirateswg.tpirateswg.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "PlainAttributeMixin",
     "SafeListenersMixin",
     "LateSaveMixin",
     "LatePlayerMixin",
@@ -98,6 +99,10 @@
     "AtlasDoneMixin",
     "SodiumPixelsMixin",
     "SharedModelMixin",
+    "HeadStartMixin",
+    "CanopyMixin",
+    "ManyHandsMixin",
+    "LaterFacesMixin",
     "EmiQuietMixin",
     "LaterDripMixin",
     "DryHoldMixin",

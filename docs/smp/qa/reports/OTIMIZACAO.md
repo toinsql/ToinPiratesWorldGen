@@ -403,3 +403,18 @@ Pedido: o i5-1334U com UHD e 8 GB seguiu entre 12 e 23 quadros no Batata em 1280
 Praia à noite, `GL` sem desenhar, 1,5 núcleo, uma rodada: desenho 4,94 → 2,85 ms por quadro; servidor 18,5 → 19,0 ms. Sobra no quadro: mar 12%, frutas 6%, braço 8%, tique do cliente 39%.
 
 **NÃO medido:** vídeo Intel real, batalha e navio grande com esta versão. O freio com 75% de ocupação em todos os núcleos não serve: o jogo não aquece (0,6 quadro).
+
+## Sexta rodada: abertura e troca de qualidade (02/01/2027, nuvem)
+
+- `FbProfile`: todas as qualidades usam `mipmapLevels` 4, então trocar não recarrega o jogo. O Sable Seas 0.16.1 relê só as figuras dele. Mudou o tipo de folha: `allChanged()`.
+- `FbWarm.early` + `HeadStartMixin` + `tpirateswg_abertura.txt`: adianta as classes na ordem em que a abertura pede. Um núcleo até 7, dois a partir de 8, nenhum abaixo de 4. Só trabalha com a `floodborn-largada`, que deixa passar só classe sem remendo nem coremod e com a mãe já aberta: assim a linha nunca espera segurando uma classe. A primeira versão esperava a trava do Mixin e parou o jogo numa abertura. Lista refeita com `tools/teste/pc_fraco/abertura.py`. Desliga com `-Dtpirateswg.semAquecer=true`.
+- `FbBake` + `ManyHandsMixin`: modelos montados em vários núcleos.
+- `LaterFacesMixin` e `PlainAttributeMixin`: FerriteCore e ModernFix não repetem na abertura o que `FbShare` faz depois.
+- `FbHud`: nível Suave do painel (Leve e Médio), só quando o quadro passa de 9 ms. Mira e efeitos de tela ficam fora da folha.
+- `FbCanopy` + `CanopyMixin`: pula a face entre duas folhas cercadas. Poupa perto de 8% das faces internas. `-Dtpirateswg.copaInteira=true` desliga.
+- **Medido e deixado de fora:** desligar a conferência de classes do Java (2 s, risco), memória inicial maior (2 a 4 s, ruído), menos nuvens, vela, cordas ou distância no Médio (não mudam o bastante ou mudam a aparência).
+- **Médio x Leve:** num computador sem placa de vídeo, quase toda a diferença é o terreno entre 6 e 8 mapas de distância. Não dá para tirar isso sem encurtar a vista.
+
+Abertura: 88 e 94 s → 70 a 76 s (nove aberturas). Troca: mais de 27 s → 0,03 a 0,13 s. Médio no navio, processador por quadro, sem desenhar: 12,4 a 12,8 → 10,0 a 11,7 ms. Modelos: 547.374 conferidos, nenhum diferente.
+
+**NÃO medido:** vídeo Intel real.

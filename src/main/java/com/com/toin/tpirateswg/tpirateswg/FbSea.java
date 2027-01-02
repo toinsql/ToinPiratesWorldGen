@@ -24,7 +24,7 @@ public final class FbSea {
         VELAS("Pano das velas", "Quantas dobras a vela tem de perto.", "vela", "cloth", new Object[]{8, 12, 16, 24}, "Simples", "Médio", "Bom", "Completo"),
         PECAS("Peças do convés", "Até onde aparecem canhão, leme, sino e bomba dos navios.", "pecas", "small", new Object[]{24, 48, 96, 256}, "Bem perto", "Perto", "Médias", "Longe"),
         JANELAS("Janelas submersas", "Vista limpa pelas janelas do navio quando ele está submerso.", "janelas", "windows", new Object[]{0, 1}, "Simples", "Limpas"),
-        TEXTURAS("Texturas do mar", "Tamanho das figuras do Sable Seas. O jogo recarrega ao sair desta tela.", "texturas", "looks", new Object[]{4, 2, 1}, "Um quarto", "Metade", "Inteiras"),
+        TEXTURAS("Texturas do mar", "Tamanho das figuras do Sable Seas.", "texturas", "looks", new Object[]{4, 2, 1}, "Um quarto", "Metade", "Inteiras"),
         CASCO("Luz dos navios", "Simples tira a luz que muda no casco quando o navio vira e a sombra dele no chão.", null, null, new Object[]{0, 1}, "Simples", "Completa");
 
         final String title, tip, key, part;
@@ -85,6 +85,9 @@ public final class FbSea {
         ModConfigSpec.ConfigValue c = s.getValues().get(path);
         c.set(c instanceof ModConfigSpec.EnumValue && v instanceof String name ? Enum.valueOf((Class) c.getDefault().getClass(), name) : v);
     }
+
+    /** O Sable Seas de agora troca sozinho o tamanho das figuras dele. */
+    static boolean redraws() { try { return (boolean) Class.forName(QUALITY).getMethod("redraws").invoke(null); } catch (ReflectiveOperationException | LinkageError old) { return false; } }
 
     private static void refresh() throws ReflectiveOperationException { Class.forName(QUALITY).getMethod("refresh").invoke(null); }
 

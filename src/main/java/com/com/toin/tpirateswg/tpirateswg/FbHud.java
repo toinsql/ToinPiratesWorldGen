@@ -9,16 +9,26 @@ import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.renderer.GameRenderer;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Painel aliviado: o que fica por cima do mundo (barra, vida, bussola, textos, F3) vai para uma folha transparente, refeita algumas vezes por segundo.
- * Nos outros quadros a folha pronta e so colada, um desenho no lugar de dezenas. Telas abertas continuam desenhadas na hora.
+ * O que fica por cima do mundo (barra, vida, bussola, textos, F3) vai para uma folha transparente, e nos outros quadros a folha pronta e so colada, um
+ * desenho no lugar de dezenas. No painel aliviado ela e refeita nove vezes por segundo; no suave, um quadro sim e outro nao, que o olho nao separa.
+ * Telas abertas continuam desenhadas na hora.
  */
+@net.neoforged.fml.common.EventBusSubscriber(modid = tpirateswg.MODID, value = net.neoforged.api.distmarker.Dist.CLIENT)
 public final class FbHud {
-    private static final long EVERY = 110_000_000L;
+    /** Quanto a folha serve: no aliviado, um tempo fixo; no suave, pouco mais de um quadro, entre 28 e 50 ms. */
+    private static long every() { return FbGraphics.get(FbGraphics.Opt.PAINEL) == 0 ? 110_000_000L : (long) (Math.clamp(1.5f * FbPace.mean(), 28, 50) * 1e6f); }
+    /** A mira inverte a cor do mundo e a borda escura o multiplica: nenhuma das duas cabe numa folha transparente. Saem dela e sao desenhadas a cada quadro. */
+    private static LayeredDraw.Layer edges, cross;
     private static RenderTarget sheet;
     private static boolean taking, broken, inner;
     private static long taken;
@@ -28,16 +38,31 @@ public final class FbHud {
     private FbHud() {}
 
     private static boolean fits() {
-        return !broken && FbPace.on && FbGraphics.get(FbGraphics.Opt.PAINEL) == 0 && FbPace.mean() > 9 && !FbQuiet.bar() && !FbQuiet.jailed() && !SmpLodClient.shaderpack();
+        return !broken && FbPace.on && FbGraphics.get(FbGraphics.Opt.PAINEL) < 2 && FbPace.mean() > 9 && !FbQuiet.bar() && !FbQuiet.jailed() && !SmpLodClient.shaderpack();
     }
 
-    public static void draw(GuiGraphics g, Runnable hud) {
+    @net.neoforged.bus.api.SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST) static void live(RenderGuiLayerEvent.Pre e) {
+        if (!taking) return;
+        if (e.getName().equals(VanillaGuiLayers.CAMERA_OVERLAYS)) edges = e.getLayer();
+        else if (e.getName().equals(VanillaGuiLayers.CROSSHAIR)) cross = e.getLayer();
+        else return;
+        e.setCanceled(true);
+    }
+
+    /** Uma camada fora da folha, com os mesmos avisos que o jogo da aos outros mods. */
+    private static void live(GuiGraphics g, DeltaTracker time, net.minecraft.resources.ResourceLocation name, LayeredDraw.Layer layer) {
+        if (layer == null || NeoForge.EVENT_BUS.post(new RenderGuiLayerEvent.Pre(g, time, name, layer)).isCanceled()) return;
+        layer.render(g, time);
+        NeoForge.EVENT_BUS.post(new RenderGuiLayerEvent.Post(g, time, name, layer));
+    }
+
+    public static void draw(GuiGraphics g, DeltaTracker time, Runnable hud) {
         if (!fits()) { taken = 0; hud.run(); return; }
         var mc = Minecraft.getInstance(); var main = mc.getMainRenderTarget();
         int w = main.width, h = main.height, at = mc.player == null ? 0 : mc.player.getInventory().selected;
         long now = System.nanoTime();
         g.flush();
-        if (sheet == null || sheet.width != w || sheet.height != h || now - taken > EVERY || at != slot || mc.screen != screen) {
+        if (sheet == null || sheet.width != w || sheet.height != h || now - taken > every() || at != slot || mc.screen != screen) {
             if (sheet == null) sheet = new TextureTarget(w, h, true, Minecraft.ON_OSX);
             else if (sheet.width != w || sheet.height != h) sheet.resize(w, h, Minecraft.ON_OSX);
             slot = at; screen = mc.screen; taken = now;
@@ -54,6 +79,9 @@ public final class FbHud {
                 main.bindWrite(true);
             }
         }
+        RenderSystem.enableBlend(); RenderSystem.defaultBlendFunc();
+        live(g, time, VanillaGuiLayers.CAMERA_OVERLAYS, edges); live(g, time, VanillaGuiLayers.CROSSHAIR, cross);
+        g.flush();
         RenderSystem.enableBlend();
         // A folha ja guarda a cor multiplicada pela transparencia.
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
