@@ -391,7 +391,7 @@ Pasta da instância do autor: a do Prism chamada `pirata aiai novo`. Fechar o Pr
 
 ## Quinta rodada: Batata mínimo (02/01/2027, nuvem)
 
-Pedido: o i5-1334U com UHD e 8 GB seguiu entre 14 e 23 quadros no Batata em 1280×649; nuvens do Batata como as do jogo, no lugar e na cor do clima.
+Pedido: o i5-1334U com UHD e 8 GB seguiu entre 12 e 23 quadros no Batata em 1280×649; nuvens do Batata como as do jogo, no lugar e na cor do clima.
 
 - `FbFlatClouds`: uma folha de 128×128 quadrados de 12 blocos, malha feita em thread própria a cada 400 tiques ou 3 quadrados andados, um desenho. Clima amostrado a cada 4 quadrados.
 - `FbHud` + `HudSheetMixin` + `HudBlendMixin`: painel numa folha transparente refeita a cada 110 ms. Não usar `RenderTarget.blitToScreen` para colar: o Sodium o troca por uma cópia sem mistura e o mundo sai preto.
